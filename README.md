@@ -2,6 +2,14 @@
 
 # Tiny Tapeout Verilog Project Template
 
+This local repository is the Jane Street protocol-emulator development baseline.
+The RTL remains the template adder used to check the tools. It is not yet a
+protocol emulator. See [the build baseline](docs/build-baseline.md) for rules,
+confirmed capacity, pinned tools, machine details and actual test evidence.
+
+Run local tools through `scripts/run-tool.sh` to select the isolated Python
+environment and the CMOS5L PDK. Nothing from this repository has been published.
+
 - [Read the documentation for project](docs/info.md)
 
 ## What is Tiny Tapeout?
