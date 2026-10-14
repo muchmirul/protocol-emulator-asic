@@ -1,0 +1,37 @@
+# Scaffold provenance and license
+
+Project: js-challenge. RTL top: tt_um_muchmirul_js_challenge.
+Local repository: /home/dev/protocol-emulator-asic; no public project remote.
+The existing `template` remote is upstream, not a destination to publish to.
+GitHub creation/publication requires a separate user decision.
+
+## Origin
+
+Based on the official TinyTapeout/ttihp-verilog-template cmos5l branch,
+commit b86a2a781484bcab7ba522dc5de540086695a430. Existing Git history and official
+src/, test/, docs/, info.yaml and workflow paths are preserved.
+The project's Apache-2.0 LICENSE is retained unchanged from that template.
+The template RTL copyright comment still says "2024 Your Name"; it is an
+upstream placeholder, not a claimed project author. The upstream test's
+Tiny Tapeout SPDX attribution is retained. No third-party license is replaced
+or new personal copyright owner asserted in this setup.
+
+## Local changes and limits
+
+Changes so far: project name/top-module name, CMOS5L 6x4 allocation, pinned
+flow/dependencies, local wrappers, metadata, fixture documentation and saved
+evidence. The RTL logic remains the upstream combinational adder. Author
+metadata stays "dev (local development baseline)" pending release identity
+confirmation. Pin labels describe the current adder, not future protocol pins.
+No instruction set, programming interface or protocol implementation is chosen.
+
+Tool/template/PDK pins are recorded in evidence/G0/toolchain-manifest.json;
+that original manifest is an immutable G0.01 snapshot, not a current source
+manifest. See the G0.02 scaffold manifest for current source hashes.
+PDK files live outside the repository and have their own upstream licensing;
+they are not relicensed or published by this project. The support-tools Git
+submodule and Docker image are separately pinned dependencies.
+
+Full CI dependency pinning and final release attribution remain release work.
+A passing fixture build is not ASIC protocol correctness, electrical
+characterization or independent signoff. A reviewed G0 stage is still required.

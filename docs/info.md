@@ -1,20 +1,20 @@
-<!---
-
-This file is used to generate your project datasheet. Please fill in the information below and delete any unused
-sections.
-
-You can also include images in this folder and reference them in the markdown. Each image must be less than
-512 kb in size, and the combined size of all images must be less than 1 MB.
--->
-
 ## How it works
 
-Explain how your project works
+js-challenge is the Jane Street protocol-emulator ASIC project. At this scaffold
+revision, the hardware is still the official Tiny Tapeout combinational adder
+fixture, not a protocol emulator. `uo_out = (ui_in + uio_in) mod 256`.
+Bidirectional output data and enables are zero, so the bidirectional pins are
+inputs. The fixture ignores clock, reset and enable; it cannot demonstrate
+reset recovery, program loading or new protocols on unchanged silicon.
 
 ## How to test
 
-Explain how to use your project
+Run `scripts/run-tool.sh make -C test` from the repository root. The current
+fixture test checks 20 + 30 = 50. For CMOS5L configuration generation use
+`scripts/run-tool.sh ./tt/tt_tool.py --ihp --create-user-config`.
+Physical reports only apply to their recorded source/module revision.
 
 ## External hardware
 
-List external hardware used in your project (e.g. PMOD, LED display, etc), if any
+No external board or silicon measurement is part of this fixture result.
+Input/output electrical behavior is not validated by RTL simulation.
