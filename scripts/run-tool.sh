@@ -4,7 +4,7 @@ project_root="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$project_root"
 # A fresh group context makes the administrator's Docker-group change usable
 # without restarting the desktop session. Shell-quote every argument.
-if ! id -Gn | tr ' ' '\n' | rg -qx docker && getent group docker | cut -d: -f4 | tr ',' '\n' | rg -qx "$(id -un)"; then
+if ! id -Gn | tr ' ' '\n' | grep -qx docker && getent group docker | cut -d: -f4 | tr ',' '\n' | grep -qx "$(id -un)"; then
     printf -v tool_command '%q ' "$project_root/scripts/run-tool.sh" "$@"
     exec sg docker -c "exec $tool_command"
 fi

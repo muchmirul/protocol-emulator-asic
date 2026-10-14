@@ -15,3 +15,12 @@ Changing the tool/template/PDK pins, tile size, RTL, constraints or tests requir
 repeating the affected configuration, simulation and physical checks. A later
 RTL change invalidates the template simulation result as evidence for that RTL.
 No physical signoff result exists at this baseline.
+
+## 2026-10-14 — G0.01 baseline recheck
+
+Re-ran template simulation, CMOS5L 6x4 configuration generation and machine
+inventory. Simulation XML has one testcase, zero failures/errors. Replaced
+missing `rg` uses in the wrapper/inventory with `grep`; original warning logs
+are retained. No RTL, design constants or tool/PDK pins changed. Evidence is in
+`evidence/G0/recheck-2026-10-14`. G0.01 remains in Review; physical G0 acceptance
+is not established. Rule updates and weekly capacity were not reconfirmed.

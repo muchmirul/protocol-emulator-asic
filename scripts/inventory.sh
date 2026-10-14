@@ -2,7 +2,7 @@
 set -uo pipefail
 date --iso-8601=seconds
 uname -srm
-rg '^(PRETTY_NAME|VERSION_ID)=' /etc/os-release
+grep -E '^(PRETTY_NAME|VERSION_ID)=' /etc/os-release
 lscpu | sed -n '1,20p'
 nproc
 free -h
