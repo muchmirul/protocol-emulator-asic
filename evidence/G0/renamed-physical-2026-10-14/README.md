@@ -6,7 +6,10 @@ Hardening passed, exit 0, all 80 stages, in 2560.4 seconds.
 Magic DRC, LVS and routing DRC error counts: zero.
 GDS SHA-256: `38997defc508f0fca43e994f9edbe02c232864df1b49a9bbef931c8610b3a7be`.
 
-Separate pinned precheck RUNNING; do not claim it passed yet.
+Separate pinned precheck attempt 1 failed: 8/9 checks passed, but pin check
+could not open the omitted adjacent LEF. Attempt retained in precheck-attempt-1/.
+Matching final LEF added; full precheck retry RUNNING on unchanged GDS.
+Do not claim precheck passed yet.
 Gate-level simulation NOT RUN. No counter, reset or protocol verification.
 No sequential clock sinks; generic SDC is not a sequential timing signoff.
 Full flow warnings remain in harden.log and flow-warning.log.

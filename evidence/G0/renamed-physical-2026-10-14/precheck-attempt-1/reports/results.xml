@@ -1,0 +1,25 @@
+<testsuites>
+  <testsuite name="Tiny Tapeout Prechecks">
+    <testcase name="KLayout pin label overlapping drawing" time="2.58" />
+    <testcase name="KLayout SG13CMOS5L DRC" time="881.98" />
+    <testcase name="KLayout zero area" time="2.18" />
+    <testcase name="KLayout Checks" time="0.04" />
+    <testcase name="Pin check" time="0.0">
+      <error message="[Errno 2] No such file or directory: '/home/dev/protocol-emulator-asic/evidence/G0/renamed-physical-2026-10-14/layout/tt_um_muchmirul_js_challenge.lef'">Traceback (most recent call last):
+  File "/home/dev/protocol-emulator-asic/evidence/G0/physical-2026-10-14/precheck-setup/reference-work/precheck/precheck.py", line 463, in main
+    check["check"]()
+  File "/home/dev/protocol-emulator-asic/evidence/G0/physical-2026-10-14/precheck-setup/reference-work/precheck/precheck.py", line 426, in &lt;lambda&gt;
+    "check": lambda: pin_check(
+                     ^^^^^^^^^^
+  File "/home/dev/protocol-emulator-asic/evidence/G0/physical-2026-10-14/precheck-setup/reference-work/precheck/pin_check.py", line 213, in pin_check
+    with open(lef) as f:
+         ^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/home/dev/protocol-emulator-asic/evidence/G0/renamed-physical-2026-10-14/layout/tt_um_muchmirul_js_challenge.lef'
+</error>
+    </testcase>
+    <testcase name="Boundary check" time="0.1" />
+    <testcase name="Layer check" time="0.05" />
+    <testcase name="Cell name check" time="0.03" />
+    <testcase name="Analog pin check" time="0.0" />
+  </testsuite>
+</testsuites>
