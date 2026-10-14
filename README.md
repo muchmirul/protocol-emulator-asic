@@ -1,6 +1,6 @@
 ![](../../workflows/gds/badge.svg) ![](../../workflows/docs/badge.svg) ![](../../workflows/test/badge.svg) ![](../../workflows/fpga/badge.svg)
 
-# Tiny Tapeout Verilog Project Template
+# js-challenge
 
 This local repository is the Jane Street protocol-emulator development baseline.
 The RTL remains the template adder used to check the tools. It is not yet a
