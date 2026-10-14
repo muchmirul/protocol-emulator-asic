@@ -22,9 +22,9 @@ SG13G2 sibling directory omitted by the prior sparse checkout. Restored that
 sibling at the same PDK commit and corrected scripts/install-pdk.sh. CMOS5L
 selection and all design constants/RTL/tool pins are unchanged.
 
-Hardening remains running at Magic full DRC; full build PASS is not claimed.
-Final GDS hash must match the checked streamout snapshot. Gate-level simulation
-has not run. The adder has no clock sinks, uses fallback SDC and does not verify
+Hardening completed PASS (exit 0), all 80 stages, in 2200.6 seconds
+(36 min 41 sec). Magic DRC, LVS and routing DRC error counts are zero. Final GDS
+SHA-256 matches the prechecked snapshot exactly. Gate-level simulation has not run. The adder has no clock sinks, uses fallback SDC and does not verify
 sequential timing, reset or program loading. G0.02/G0.03 acceptance and the G0
 review are not established. IR source-location warning and unsupported routing
 rule warnings remain in logs; selected passing timing metrics are not a chip
