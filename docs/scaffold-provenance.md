@@ -35,3 +35,12 @@ submodule and Docker image are separately pinned dependencies.
 Full CI dependency pinning and final release attribution remain release work.
 A passing fixture build is not ASIC protocol correctness, electrical
 characterization or independent signoff. A reviewed G0 stage is still required.
+
+## Python banner clarification
+
+A same-process simulator probe confirms current Python runtime 3.11.16 through
+sys.version, Py_GetVersion and the loaded libpython path. Cocotb 2.0.1's banner
+prints compile-time PY_VERSION from its wheel build (3.11.9), not the runtime
+version. No dependency change is needed for this discrepancy. Old logs alone
+cannot establish the runtime at their original timestamp. Exact probe commands
+and output are in evidence/G0/scaffold-2026-10-14/python-provenance.md.
