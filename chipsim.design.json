@@ -1,0 +1,49 @@
+{
+  "format": "chipsim-design",
+  "version": 1,
+  "id": "js-challenge",
+  "name": "js-challenge adder integration baseline",
+  "tasks": {
+    "regression": {
+      "adapter": "cocotb",
+      "inputs": [
+        "src/project.v",
+        "test/tb.v",
+        "test/test.py",
+        "test/Makefile"
+      ],
+      "options": {
+        "makefile": "test/Makefile",
+        "simulator": "icarus",
+        "makeArgs": [
+          "PWD={workspace}/test",
+          "PYTHONPATH={workspace}/test",
+          "FST=",
+          "COMPILE_ARGS=-DCHIPSIM_VCD -I{workspace}/src"
+        ],
+        "results": "results.xml"
+      },
+      "outputs": [
+        {
+          "path": "results.xml",
+          "kind": "test-report"
+        },
+        {
+          "path": "tb.vcd",
+          "kind": "waveform-vcd"
+        }
+      ]
+    }
+  },
+  "targets": {
+    "simulation": {
+      "tasks": [
+        "regression"
+      ],
+      "requiredChecks": [
+        "regression:tests",
+        "regression:outputs"
+      ]
+    }
+  }
+}

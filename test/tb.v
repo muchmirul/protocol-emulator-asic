@@ -8,7 +8,11 @@ module tb ();
 
   // Dump the signals to a FST file. You can view it with gtkwave or surfer.
   initial begin
+`ifdef CHIPSIM_VCD
+    $dumpfile("tb.vcd");
+`else
     $dumpfile("tb.fst");
+`endif
     $dumpvars(0, tb);
     #1;
   end
