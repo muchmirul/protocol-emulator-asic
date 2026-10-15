@@ -83,9 +83,21 @@ requirements and image digest were reused without installation or changes.
 
 ## Scope and review
 
-Evidence assessment: G0.04 local automation acceptance is satisfied and ready for
-human review. This does not approve the G0 gate. Tests cover the counter teaching
+Evidence assessment: G0.04 local automation acceptance is satisfied for labelled
+self-review under D07. This alone does not approve the G0 gate. Tests cover the counter teaching
 fixture only, not protocol behavior, independent project verification, physical
 signoff or silicon. The preferred combined ChipSim RTL/source and waveform
 review remains documented in [G0.03](g003-smoke-test.md); these cocotb waveforms
 alone are replay, not source-event debug evidence.
+
+## Review follow-up — 2026-10-15
+
+The read-only evidence audit found one small fail-closed gap: an absent terminal
+job run ID could skip evidence export/verification. The wrapper now fails in that
+case and otherwise always exports/verifies. No RTL/test/tool/physical inputs changed.
+Real positive/isolated +2 runs were repeated with the reviewed script:
+`g004-reviewed-positive-2026-10-15` exit0,2/2 pass; reviewed-negative exit1,
+2/2 real expected1/got2 assertions. Both exported bundles verified again.
+Earlier records preserve the original script hashes; reviewed records contain
+new hashes. D07 permits explicitly labelled self-review; independent human
+certification is not claimed or required to complete this scoped local check.

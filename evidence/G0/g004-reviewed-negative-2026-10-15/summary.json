@@ -1,0 +1,292 @@
+{
+  "source": "/home/dev/protocol-emulator-asic/evidence/G0/g004-mutant-source-2026-10-15",
+  "evidence": "/home/dev/protocol-emulator-asic/evidence/G0/g004-reviewed-negative-2026-10-15",
+  "commands": [
+    {
+      "name": "version-python",
+      "argv": [
+        "python",
+        "--version"
+      ],
+      "exit_code": 0
+    },
+    {
+      "name": "version-iverilog",
+      "argv": [
+        "iverilog",
+        "-V"
+      ],
+      "exit_code": 0
+    },
+    {
+      "name": "version-vvp",
+      "argv": [
+        "vvp",
+        "-V"
+      ],
+      "exit_code": 0
+    },
+    {
+      "name": "version-make",
+      "argv": [
+        "make",
+        "--version"
+      ],
+      "exit_code": 0
+    },
+    {
+      "name": "version-docker",
+      "argv": [
+        "docker",
+        "--version"
+      ],
+      "exit_code": 0
+    },
+    {
+      "name": "version-cocotb-config",
+      "argv": [
+        "cocotb-config",
+        "--version"
+      ],
+      "exit_code": 0
+    },
+    {
+      "name": "container-image",
+      "argv": [
+        "docker",
+        "image",
+        "inspect",
+        "ghcr.io/librelane/librelane@sha256:d109140b8f17fc54f4fca998beb8124f4949404ec52e339eebd2250854a18b5a"
+      ],
+      "exit_code": 0
+    },
+    {
+      "name": "version-verilator",
+      "argv": [
+        "docker",
+        "run",
+        "--rm",
+        "--network",
+        "none",
+        "--pull",
+        "never",
+        "--volume",
+        "/home/dev/protocol-emulator-asic/evidence/G0/g004-reviewed-negative-2026-10-15/project:/work:ro",
+        "--workdir",
+        "/work",
+        "--entrypoint",
+        "verilator",
+        "ghcr.io/librelane/librelane@sha256:d109140b8f17fc54f4fca998beb8124f4949404ec52e339eebd2250854a18b5a",
+        "--version"
+      ],
+      "exit_code": 0
+    },
+    {
+      "name": "syntax",
+      "argv": [
+        "iverilog",
+        "-g2012",
+        "-Wall",
+        "-t",
+        "null",
+        "-s",
+        "tt_um_muchmirul_js_challenge",
+        "/home/dev/protocol-emulator-asic/evidence/G0/g004-reviewed-negative-2026-10-15/project/src/project.v"
+      ],
+      "exit_code": 0
+    },
+    {
+      "name": "lint",
+      "argv": [
+        "docker",
+        "run",
+        "--rm",
+        "--network",
+        "none",
+        "--pull",
+        "never",
+        "--volume",
+        "/home/dev/protocol-emulator-asic/evidence/G0/g004-reviewed-negative-2026-10-15/project:/work:ro",
+        "--workdir",
+        "/work",
+        "--entrypoint",
+        "verilator",
+        "ghcr.io/librelane/librelane@sha256:d109140b8f17fc54f4fca998beb8124f4949404ec52e339eebd2250854a18b5a",
+        "--lint-only",
+        "--Wall",
+        "-Wno-DECLFILENAME",
+        "--top-module",
+        "tt_um_muchmirul_js_challenge",
+        "src/project.v"
+      ],
+      "exit_code": 0
+    },
+    {
+      "name": "chipsim-doctor",
+      "argv": [
+        "chipsim",
+        "design",
+        "doctor",
+        "--project",
+        "/home/dev/protocol-emulator-asic/evidence/G0/g004-reviewed-negative-2026-10-15/project",
+        "--target",
+        "simulation"
+      ],
+      "exit_code": 0
+    },
+    {
+      "name": "chipsim-run",
+      "argv": [
+        "chipsim",
+        "design",
+        "run",
+        "--project",
+        "/home/dev/protocol-emulator-asic/evidence/G0/g004-reviewed-negative-2026-10-15/project",
+        "--target",
+        "simulation",
+        "--no-reuse",
+        "--wait",
+        "--timeout-ms",
+        "30000"
+      ],
+      "exit_code": 1
+    },
+    {
+      "name": "chipsim-export",
+      "argv": [
+        "chipsim",
+        "artifact",
+        "export",
+        "f879f33fea47b195f8e564c6e692aab1696c538774d03aa1344cea320e958117",
+        "--project",
+        "/home/dev/protocol-emulator-asic/evidence/G0/g004-reviewed-negative-2026-10-15/project",
+        "--out",
+        "/home/dev/protocol-emulator-asic/evidence/G0/g004-reviewed-negative-2026-10-15/bundle"
+      ],
+      "exit_code": 0
+    },
+    {
+      "name": "chipsim-verify",
+      "argv": [
+        "chipsim",
+        "artifact",
+        "verify",
+        "f879f33fea47b195f8e564c6e692aab1696c538774d03aa1344cea320e958117",
+        "--project",
+        "/home/dev/protocol-emulator-asic/evidence/G0/g004-reviewed-negative-2026-10-15/project"
+      ],
+      "exit_code": 0
+    },
+    {
+      "name": "chipsim-checks",
+      "argv": [
+        "chipsim",
+        "checks",
+        "--project",
+        "/home/dev/protocol-emulator-asic/evidence/G0/g004-reviewed-negative-2026-10-15/project",
+        "--target",
+        "simulation"
+      ],
+      "exit_code": 1
+    }
+  ],
+  "started_utc": "20261015T094214.285023Z",
+  "passed": false,
+  "input_sha256": {
+    "src/project.v": "fe325412e361e8b62a9cecf3b6960fa223366d068de8e8e59999f8ee52769584",
+    "test/tb.v": "8ae0effa06d04aa99ed71967a0b6d1801f489266b7f3c361dc1747a4b482c62e",
+    "test/test.py": "3f99f93b90d1cac658d62eca1f095cee55ff7a1ddb489b16ad9160fa1538cebe",
+    "test/Makefile": "065071826636006dc366908ac054ce285af4ebdc8e952972bba31a9bd686ded3",
+    "chipsim.design.json": "ce090213c5a25b03032205fba639f187160eb94b2724d5dc4a2a0bf2696b671b",
+    "chipsim.lock.json": "668af22d77f186bcaecb764284feb200348b336c280cd8e3c0a91bfa40e69fe8"
+  },
+  "check_sha256": {
+    "scripts/check.sh": "a7f0a1f60989e787742b34aaf41d7a54735a3553d5f007fcb81acde9a0699413",
+    "scripts/check.py": "9e986d8196de8de64574af3c980f3536dc0cedd5b01c3f76d05729e41846eaff",
+    "scripts/run-tool.sh": "ead345e548090d0d6df3460aabc2cc199b70cbbd6923fdcb941e112b1848c6db"
+  },
+  "environment": {
+    "PDK": "ihp-sg13cmos5l",
+    "PDK_ROOT": "/home/dev/opt/asic-tools/pdk",
+    "LIBRELANE_TAG": "3.1.0.dev3",
+    "LIBRELANE_IMAGE_OVERRIDE": "ghcr.io/librelane/librelane@sha256:d109140b8f17fc54f4fca998beb8124f4949404ec52e339eebd2250854a18b5a"
+  },
+  "tools": {
+    "python": {
+      "path": "/home/dev/protocol-emulator-asic/.venv/bin/python",
+      "resolved": "/home/dev/.local/share/uv/python/cpython-3.11.16-linux-x86_64-gnu/bin/python3.11",
+      "sha256": "1e761eb19d6f2594ab8dc64bd99ad4e1753589f3bf1ec199e4eef3aaa21e3930"
+    },
+    "chipsim": {
+      "path": "/home/dev/.local/bin/chipsim",
+      "resolved": "/home/dev/chipsim/scripts/chipsim.mjs",
+      "sha256": "9eff73db1ea1b7a0b830ae1695e3a10b08a7b54ee974e6cd720989b2f4946c43"
+    },
+    "iverilog": {
+      "path": "/home/dev/.local/bin/iverilog",
+      "resolved": "/home/dev/.local/bin/iverilog",
+      "sha256": "922003963cefc46b90433a52af8af806a9342cea8b785d243dacadcbad44c85b"
+    },
+    "vvp": {
+      "path": "/home/dev/.local/bin/vvp",
+      "resolved": "/home/dev/.local/bin/vvp",
+      "sha256": "7c66189ee6eca9c5affb23a9297eb7d02ee41699264dcc1245416e3d98ccfb17"
+    },
+    "make": {
+      "path": "/usr/bin/make",
+      "resolved": "/usr/bin/make",
+      "sha256": "d78b8f1d099fbcfb6f2f49ab87223b9b68fb3956642f92d6ec6de812e8afa965"
+    },
+    "docker": {
+      "path": "/usr/bin/docker",
+      "resolved": "/usr/bin/docker",
+      "sha256": "7ed12b00293d64742419a6601ae97960a367a0ce97c88b06e3278cc0a409557b"
+    },
+    "cocotb-config": {
+      "path": "/home/dev/protocol-emulator-asic/.venv/bin/cocotb-config",
+      "resolved": "/home/dev/protocol-emulator-asic/.venv/bin/cocotb-config",
+      "sha256": "5e7f1696e5fc30c397a6928859ebe7cbab231c47a76f11ea4d595e5c4605df49"
+    }
+  },
+  "duration_seconds": 3.423,
+  "job": {
+    "format": "chipsim-job",
+    "version": 1,
+    "id": "161b1ac8-fcae-4bf9-bdd1-8308a87af0b5",
+    "project": "/home/dev/protocol-emulator-asic/evidence/G0/g004-reviewed-negative-2026-10-15/project",
+    "target": "simulation",
+    "plan": "433015b76179e342cbd4921c6fb5fa93baa1ee5f4e447fc9ce7602e2b147ea87",
+    "snapshot": "09bccf7e9517f571ee75df091f49e6717d35c9075c4ad23450ecf97d6c6f8853",
+    "state": "failed",
+    "created": "2026-10-15T09:42:15.847Z",
+    "updated": "2026-10-15T09:42:17.139Z",
+    "generation": 1,
+    "attempts": [
+      "d11dd590a844649c798412016380803d5e8f44a9327e68552102b10b1ffc1153"
+    ],
+    "tasks": {
+      "regression": {
+        "state": "failed",
+        "attempt": "d11dd590a844649c798412016380803d5e8f44a9327e68552102b10b1ffc1153"
+      }
+    },
+    "owner": {
+      "pid": 14641,
+      "start": "826941"
+    },
+    "reuse": false,
+    "token": "00f374bc-ca7e-4981-8922-77d2fe5f2e61",
+    "run": "f879f33fea47b195f8e564c6e692aab1696c538774d03aa1344cea320e958117",
+    "ready": false
+  },
+  "tests": {
+    "count": 2,
+    "failures_or_errors": 2,
+    "skipped": 0,
+    "names": [
+      "test_count_and_wraparound",
+      "test_synchronous_reset_and_restart"
+    ]
+  },
+  "error": "smoke tests or required checks failed (see XML/logs)"
+}

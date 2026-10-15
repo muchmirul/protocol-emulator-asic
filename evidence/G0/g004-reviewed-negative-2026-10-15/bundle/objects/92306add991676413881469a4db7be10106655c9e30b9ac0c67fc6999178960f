@@ -1,0 +1,82 @@
+#! /usr/bin/vvp
+:ivl_version "12.0 (stable)";
+:ivl_delay_selection "TYPICAL";
+:vpi_time_precision - 12;
+:vpi_module "/home/dev/.local/share/chipsim-hdl-tools/usr/lib/x86_64-linux-gnu/ivl/system.vpi";
+:vpi_module "/home/dev/.local/share/chipsim-hdl-tools/usr/lib/x86_64-linux-gnu/ivl/vhdl_sys.vpi";
+:vpi_module "/home/dev/.local/share/chipsim-hdl-tools/usr/lib/x86_64-linux-gnu/ivl/vhdl_textio.vpi";
+:vpi_module "/home/dev/.local/share/chipsim-hdl-tools/usr/lib/x86_64-linux-gnu/ivl/v2005_math.vpi";
+:vpi_module "/home/dev/.local/share/chipsim-hdl-tools/usr/lib/x86_64-linux-gnu/ivl/va_math.vpi";
+:vpi_module "/home/dev/.local/share/chipsim-hdl-tools/usr/lib/x86_64-linux-gnu/ivl/v2009.vpi";
+S_0x6175e6548550 .scope package, "$unit" "$unit" 2 1;
+ .timescale 0 0;
+S_0x6175e65486e0 .scope module, "tb" "tb" 3 7;
+ .timescale -9 -12;
+v0x6175e65993d0_0 .var "clk", 0 0;
+v0x6175e6599490_0 .var "ena", 0 0;
+v0x6175e6599530_0 .var "rst_n", 0 0;
+v0x6175e65995d0_0 .var "ui_in", 7 0;
+v0x6175e65996a0_0 .var "uio_in", 7 0;
+L_0x7be63d557060 .functor BUFT 1, C4<00000000>, C4<0>, C4<0>, C4<0>;
+v0x6175e6599740_0 .net "uio_oe", 7 0, L_0x7be63d557060;  1 drivers
+L_0x7be63d557018 .functor BUFT 1, C4<00000000>, C4<0>, C4<0>, C4<0>;
+v0x6175e6599810_0 .net "uio_out", 7 0, L_0x7be63d557018;  1 drivers
+v0x6175e65998e0_0 .net "uo_out", 7 0, L_0x6175e65999b0;  1 drivers
+S_0x6175e6584a20 .scope module, "user_project" "tt_um_muchmirul_js_challenge" 3 30, 4 8 0, S_0x6175e65486e0;
+ .timescale 0 0;
+    .port_info 0 /INPUT 8 "ui_in";
+    .port_info 1 /OUTPUT 8 "uo_out";
+    .port_info 2 /INPUT 8 "uio_in";
+    .port_info 3 /OUTPUT 8 "uio_out";
+    .port_info 4 /OUTPUT 8 "uio_oe";
+    .port_info 5 /INPUT 1 "ena";
+    .port_info 6 /INPUT 1 "clk";
+    .port_info 7 /INPUT 1 "rst_n";
+L_0x6175e65999b0 .functor BUFZ 8, v0x6175e6598bc0_0, C4<00000000>, C4<00000000>, C4<00000000>;
+L_0x7be63d5570a8 .functor BUFT 1, C4<0>, C4<0>, C4<0>, C4<0>;
+v0x6175e6548870_0 .net/2u *"_ivl_6", 0 0, L_0x7be63d5570a8;  1 drivers
+v0x6175e6598980_0 .net *"_ivl_8", 17 0, L_0x6175e6599b10;  1 drivers
+v0x6175e6598a60_0 .net "_unused", 0 0, L_0x6175e6599d50;  1 drivers
+v0x6175e6598b00_0 .net "clk", 0 0, v0x6175e65993d0_0;  1 drivers
+v0x6175e6598bc0_0 .var "count", 7 0;
+v0x6175e6598cf0_0 .net "ena", 0 0, v0x6175e6599490_0;  1 drivers
+v0x6175e6598db0_0 .net "rst_n", 0 0, v0x6175e6599530_0;  1 drivers
+v0x6175e6598e70_0 .net "ui_in", 7 0, v0x6175e65995d0_0;  1 drivers
+v0x6175e6598f50_0 .net "uio_in", 7 0, v0x6175e65996a0_0;  1 drivers
+v0x6175e6599030_0 .net "uio_oe", 7 0, L_0x7be63d557060;  alias, 1 drivers
+v0x6175e6599110_0 .net "uio_out", 7 0, L_0x7be63d557018;  alias, 1 drivers
+v0x6175e65991f0_0 .net "uo_out", 7 0, L_0x6175e65999b0;  alias, 1 drivers
+E_0x6175e6586af0 .event posedge, v0x6175e6598b00_0;
+L_0x6175e6599b10 .concat [ 1 1 8 8], L_0x7be63d5570a8, v0x6175e6599490_0, v0x6175e65996a0_0, v0x6175e65995d0_0;
+L_0x6175e6599d50 .reduce/and L_0x6175e6599b10;
+    .scope S_0x6175e6584a20;
+T_0 ;
+    %wait E_0x6175e6586af0;
+    %load/vec4 v0x6175e6598db0_0;
+    %nor/r;
+    %flag_set/vec4 8;
+    %jmp/0xz  T_0.0, 8;
+    %pushi/vec4 0, 0, 8;
+    %assign/vec4 v0x6175e6598bc0_0, 0;
+    %jmp T_0.1;
+T_0.0 ;
+    %load/vec4 v0x6175e6598bc0_0;
+    %addi 2, 0, 8;
+    %assign/vec4 v0x6175e6598bc0_0, 0;
+T_0.1 ;
+    %jmp T_0;
+    .thread T_0;
+    .scope S_0x6175e65486e0;
+T_1 ;
+    %vpi_call/w 3 12 "$dumpfile", "tb.vcd" {0 0 0};
+    %vpi_call/w 3 16 "$dumpvars", 32'sb00000000000000000000000000000000, S_0x6175e65486e0 {0 0 0};
+    %delay 1000, 0;
+    %end;
+    .thread T_1;
+# The file index is used to find the file name in the following table.
+:file_names 5;
+    "N/A";
+    "<interactive>";
+    "-";
+    "/home/dev/protocol-emulator-asic/evidence/G0/g004-reviewed-negative-2026-10-15/project/.chipsim/design/jobs/161b1ac8-fcae-4bf9-bdd1-8308a87af0b5/work/08d26423-bfc8-45cb-9de4-f1fb2b13caaa/test/tb.v";
+    "/home/dev/protocol-emulator-asic/evidence/G0/g004-reviewed-negative-2026-10-15/project/.chipsim/design/jobs/161b1ac8-fcae-4bf9-bdd1-8308a87af0b5/work/08d26423-bfc8-45cb-9de4-f1fb2b13caaa/test/../src/project.v";

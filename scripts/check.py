@@ -128,12 +128,13 @@ def main():
         summary["tests"] = {"count": len(cases), "failures_or_errors": len(failures),
                             "skipped": len(skipped), "names": [c.get("name") for c in cases]}
         run_id = job.get("run")
-        if run_id:
-            require(run("chipsim-export", ["chipsim", "artifact", "export", run_id,
-                                            "--project", snapshot, "--out", out / "bundle"]),
-                    "ChipSim evidence export failed")
-            require(run("chipsim-verify", ["chipsim", "artifact", "verify", run_id,
-                                            "--project", snapshot]), "artifact verification failed")
+        if not run_id:
+            raise RuntimeError("ChipSim job is missing the run ID required for evidence export")
+        require(run("chipsim-export", ["chipsim", "artifact", "export", run_id,
+                                        "--project", snapshot, "--out", out / "bundle"]),
+                "ChipSim evidence export failed")
+        require(run("chipsim-verify", ["chipsim", "artifact", "verify", run_id,
+                                        "--project", snapshot]), "artifact verification failed")
         checks = run("chipsim-checks", ["chipsim", "checks", "--project", snapshot,
                                         "--target", "simulation"])
         summary["passed"] = (result.returncode == 0 and checks.returncode == 0

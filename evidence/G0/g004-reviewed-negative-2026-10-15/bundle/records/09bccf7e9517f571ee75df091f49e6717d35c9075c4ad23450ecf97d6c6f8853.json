@@ -1,0 +1,110 @@
+{
+  "projectId": "js-challenge",
+  "config": {
+    "format": "chipsim-design",
+    "version": 1,
+    "id": "js-challenge",
+    "name": "js-challenge G0.03 counter smoke test",
+    "tasks": {
+      "regression": {
+        "adapter": "cocotb",
+        "inputs": [
+          "src/project.v",
+          "test/tb.v",
+          "test/test.py",
+          "test/Makefile"
+        ],
+        "options": {
+          "makefile": "test/Makefile",
+          "simulator": "icarus",
+          "makeArgs": [
+            "PWD={workspace}/test",
+            "PYTHONPATH={workspace}/test",
+            "FST=",
+            "COMPILE_ARGS=-DCHIPSIM_VCD -I{workspace}/src"
+          ],
+          "results": "results.xml"
+        },
+        "outputs": [
+          {
+            "path": "results.xml",
+            "kind": "test-report"
+          },
+          {
+            "path": "tb.vcd",
+            "kind": "waveform-vcd"
+          }
+        ]
+      },
+      "debug": {
+        "adapter": "hdl",
+        "options": {
+          "project": "counter-debug.project.json",
+          "debug": true
+        },
+        "outputs": [
+          {
+            "path": "out/debug.json",
+            "kind": "hdl-debug"
+          }
+        ]
+      }
+    },
+    "targets": {
+      "simulation": {
+        "tasks": [
+          "regression"
+        ],
+        "requiredChecks": [
+          "regression:tests",
+          "regression:outputs"
+        ]
+      },
+      "debugging": {
+        "tasks": [
+          "debug"
+        ],
+        "requiredChecks": [
+          "debug:simulation",
+          "debug:outputs"
+        ]
+      }
+    }
+  },
+  "lock": {
+    "format": "chipsim-lock",
+    "version": 1,
+    "dependencies": []
+  },
+  "inputs": [
+    {
+      "path": "src/project.v",
+      "sha256": "fe325412e361e8b62a9cecf3b6960fa223366d068de8e8e59999f8ee52769584",
+      "bytes": 893
+    },
+    {
+      "path": "test/tb.v",
+      "sha256": "8ae0effa06d04aa99ed71967a0b6d1801f489266b7f3c361dc1747a4b482c62e",
+      "bytes": 1054
+    },
+    {
+      "path": "test/test.py",
+      "sha256": "3f99f93b90d1cac658d62eca1f095cee55ff7a1ddb489b16ad9160fa1538cebe",
+      "bytes": 2020
+    },
+    {
+      "path": "test/Makefile",
+      "sha256": "065071826636006dc366908ac054ce285af4ebdc8e952972bba31a9bd686ded3",
+      "bytes": 1219
+    }
+  ],
+  "runtime": {
+    "sha256": "c9f32912ed2df72bd14b47585852fe4d343463fcf9752455c4b236943bd19f34",
+    "node": "22.23.2",
+    "platform": "linux",
+    "arch": "x64"
+  },
+  "format": "chipsim-input-snapshot",
+  "version": 1,
+  "id": "09bccf7e9517f571ee75df091f49e6717d35c9075c4ad23450ecf97d6c6f8853"
+}
