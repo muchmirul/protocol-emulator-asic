@@ -53,3 +53,15 @@ docs/g003-smoke-test.md. Prior adder physical evidence is historical only.
 No G0 gate, full reset recovery or protocol claim. Human review pending;
 G0.02 acceptance remains open. User deleted GitHub repository and requested
 local development first; no push or repository recreation performed.
+
+## 2026-10-15 — G1.01 classification review draft (local only)
+
+Added docs/requirements.md and a dated, sanitized 28-row classification snapshot
+under evidence/G1/g101-2026-10-15. Notion remains master; this is not a second
+live requirement register. Source review reused the same-day public announcement
+snapshot and recorded private-FAQ limitations. All 28 rows have basis/priority;
+existing protocol rates remain project choices; REQ-028 stays Deferred/Could.
+Nine structural document checks pass using the project .venv interpreter.
+Scope awaits owner review; no requirements Approved/Verified and no G1 gate pass.
+No RTL, tests, clock/area/pin constants, tool pins or project targets changed.
+No new hardware/tool-flow verification is claimed and nothing was pushed.
