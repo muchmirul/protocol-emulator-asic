@@ -1,0 +1,40 @@
+CHIPSIM  G0.03 counter RTL debug review · HDL event replay                                                              
+I Combined debug · 9 Source · 2 Hardware · 1 Signals · 3 Events · Tab views                                             
+complete · run ca054863 · e47/3955 · 25 us · active · process · paused                                                  
+◆ HDL SOURCE · e47                                         │◇ RTL HARDWARE · e47                                        
+counter_debug_tb.user_project.always@21 (p:T_1) · src/proj…│counter_debug_tb.user_project                               
+    13     output wire [7:0] uio_oe,   // IOs: Enable path…│   [block] counter_debug_tb                                 
+    14     input  wire       ena,      // always 1 when th…│   [block] counter_debug_tb.user_project                    
+    15     input  wire       clk,      // clock            │›▶ [proc] always@21 (p:T_1)                                
+    16     input  wire       rst_n     // reset_n - low to…│   [op] buffer Z                                            
+    17 );                                                  │   [op] reduce AND                                          
+    18                                                     │   [input] clk                                              
+    19   reg [7:0] count;                                  │   [input] ena                                              
+    20                                                     │   [input] rst_n                                            
+▶›  21   always @(posedge clk) begin                      │   [input] ui_in                                            
+    22     if (!rst_n)                                     │   [input] uio_in                                           
+    23       count <= 8'd0;                                │   [output] uio_oe                                          
+    24     else                                            │   [output] uio_out                                         
+    25       count <= count + 8'd1;                        │Static connections · ▶ executed · * changed                
+    26   end                                               │clk = 0x1 ─posedge→ always@21 (p:T_1)                       
+    27                                                     │counter_debug_tb.clk = 0x1 ─posedge→ always@21 (p:T_1)      
+    28   assign uo_out = count;                            │rst_n = 0x1 ─reads→ always@21 (p:T_1)                       
+◇ SIGNALS · e47                                                                                                         
+EVENT ORDER →                0              15             30             45             60             75              
+   _unused                           ┐                                      ┃                                           
+  0x0                        Z·······│                                      ┃                                           
+                                     └──────────────────────────────────────┃───────────────────────────────────────────
+   clk                           ┐             ┌─────────┐   ┌─────────┐   ┌┃─────────┐   ┌──────────┐   ┌──────────┐   
+  0x1                        X···│             │         │   │         │   │┃         │   │          │   │          │   
+                                 └─────────────┘         └───┘         └───┘┃         └───┘          └───┘          └───
+›  count                     ─────────────────────┬─────────────────────────┃─┬──────────────┬──────────────┬───────────
+  0x00                       XXXXXXXX             │0x00                     ┃ │0x01          │0x02          │0x03       
+                             ─────────────────────┴─────────────────────────┃─┴──────────────┴──────────────┴───────────
+   rst_n                          ┐                                 ┌───────┃───────────────────────────────────────────
+  0x1                        X····│                                 │       ┃                                           
+                                  └─────────────────────────────────┘       ┃                                           
+Same-time events stay separate · ≋ mixed column · Enter exact values                                                    
+                                                                                                                        
+─ COMMANDS ─────────────────────────────────────────────────────────────────────────────────────────────────────────────
+HDL debug · I combined · h/l event · F2 pane · F3 expand · K stops · G follow event                                     
+q quit · ? help · h/l event · Space replay · F2 pane · F3 expand · K stops · C next · Enter detail                      

@@ -1,0 +1,35 @@
+[
+  {
+    "stage": "compile",
+    "ok": true,
+    "command": "/home/dev/.local/share/chipsim-debug-tools/iverilog/bin/iverilog",
+    "args": [
+      "-g2012",
+      "-s",
+      "counter_debug_tb",
+      "-o",
+      "/home/dev/protocol-emulator-asic/.chipsim/design/jobs/5a36d01f-6586-4e62-8a58-ecdb8dcffbf4/work/48f8994b-c036-417d-9606-cb7c294b4594/out/simulation.vvp",
+      "./src/project.v",
+      "./test/counter_debug_tb.v"
+    ],
+    "code": 0,
+    "signal": null,
+    "reason": null,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "stage": "simulate",
+    "ok": true,
+    "command": "/home/dev/.local/share/chipsim-debug-tools/iverilog/bin/vvp",
+    "args": [
+      "-n",
+      "/home/dev/protocol-emulator-asic/.chipsim/design/jobs/5a36d01f-6586-4e62-8a58-ecdb8dcffbf4/work/48f8994b-c036-417d-9606-cb7c294b4594/out/simulation.vvp"
+    ],
+    "code": 0,
+    "signal": null,
+    "reason": null,
+    "stdout": "VCD info: dumpfile trace.vcd opened for output.\nG0.03 debug harness: reset, counting and wraparound PASS\n./test/counter_debug_tb.v:46: $finish called at 2635000000 (1ps)\n",
+    "stderr": ""
+  }
+]

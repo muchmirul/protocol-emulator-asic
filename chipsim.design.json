@@ -33,6 +33,19 @@
           "kind": "waveform-vcd"
         }
       ]
+    },
+    "debug": {
+      "adapter": "hdl",
+      "options": {
+        "project": "counter-debug.project.json",
+        "debug": true
+      },
+      "outputs": [
+        {
+          "path": "out/debug.json",
+          "kind": "hdl-debug"
+        }
+      ]
     }
   },
   "targets": {
@@ -43,6 +56,15 @@
       "requiredChecks": [
         "regression:tests",
         "regression:outputs"
+      ]
+    },
+    "debugging": {
+      "tasks": [
+        "debug"
+      ],
+      "requiredChecks": [
+        "debug:simulation",
+        "debug:outputs"
       ]
     }
   }

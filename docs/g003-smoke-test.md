@@ -53,3 +53,23 @@ Tool/PDK versions and 6x4 allocation stay unchanged. Work is local Git only per
 user instruction; do not recreate the deleted GitHub repo or push.
 G0.02 acceptance review and G0 gate approval remain open. Task results are
 separate from human approval; AI review is assistance, not certification.
+
+## Preferred review: combined RTL/source and waveform debugger
+
+The native cocotb adapter above records waveform evidence, not source events.
+For interactive review, the supplementary HDL harness test/counter_debug_tb.v
+instantiates the SAME src/project.v and checks reset, counting and wraparound.
+It does not replace the positive/negative cocotb acceptance evidence.
+The debugging target uses installed instrumented Icarus v12_0, not a dependency
+change to the stock Icarus/cocotb regression. No design constants or RTL changed.
+
+```sh
+scripts/run-tool.sh node /home/dev/chipsim/scripts/chipsim.mjs design run --project . --target debugging
+node /home/dev/chipsim/scripts/chipsim.mjs --hdl-debug evidence/G0/g003-counter-2026-10-15/debug-review/debug.json --view debug --at-event 47
+```
+
+Saved capture is complete, 3956 events. Combined view: I; move events: arrows;
+F2 switches pane focus; F3 expands the focused pane; 9/2/1 select full source,
+hardware or signals. This is recorded event replay, not live statement stepping.
+Source highlighting marks process activation, not every executed statement.
+This combined terminal view is the user's default review preference going forward.
