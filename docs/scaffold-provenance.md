@@ -32,7 +32,10 @@ No instruction set, programming interface or protocol implementation is chosen.
 
 Tool/template/PDK pins are recorded in evidence/G0/toolchain-manifest.json;
 that original manifest is an immutable G0.01 snapshot, not a current source
-manifest. See the G0.02 scaffold manifest for current source hashes.
+manifest. The G0.02 scaffold manifest is also a historical renamed-adder
+snapshot. Current counter input hashes are in
+evidence/G0/completion-2026-10-15/counter-physical/run-inputs.json; the final
+completion report links their actual results. Do not rewrite historical hashes.
 PDK files live outside the repository and have their own upstream licensing;
 they are not relicensed or published by this project. The support-tools Git
 submodule and Docker image are separately pinned dependencies.

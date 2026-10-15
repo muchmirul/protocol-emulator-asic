@@ -1,0 +1,79 @@
+{
+  "G0.01": {
+    "Task": "G0.01 \u2014 Confirm rules, capacity and development environment",
+    "Task ID": "G0.01",
+    "Acceptance": "Record official rule sources, selected machine/OS, storage/RAM and realistic weekly hours; revise estimates if capacity differs from the provisional 20 h/week.",
+    "Output": "docs/[build-baseline.md](http://build-baseline.md) with source dates, compute environment and confirmed weekly capacity.",
+    "Dependency IDs": "None",
+    "Requirements": [
+      "https://app.notion.com/p/3f8c71b6018381b5b779e7bbd13f3238",
+      "https://app.notion.com/p/3f8c71b60183810aa443c45b79a82dfe",
+      "https://app.notion.com/p/3f8c71b6018381f989fcf9a1df1b1928"
+    ]
+  },
+  "G0.02": {
+    "Task": "G0.02 \u2014 Establish versioned project scaffold",
+    "Task ID": "G0.02",
+    "Acceptance": "Unique top-module naming chosen; official template paths retained; resolved tool/PDK/template versions recorded; license/provenance started.",
+    "Output": "Selected repository, correct Tiny Tapeout template, metadata and revision manifest.",
+    "Dependency IDs": "G0.01",
+    "Requirements": [
+      "https://app.notion.com/p/3f8c71b6018381b5b779e7bbd13f3238",
+      "https://app.notion.com/p/3f8c71b6018381f989fcf9a1df1b1928"
+    ]
+  },
+  "G0.03": {
+    "Task": "G0.03 \u2014 Build a minimal RTL simulation smoke test",
+    "Task ID": "G0.03",
+    "Acceptance": "Reset and expected pin sequence pass; an intentional pin-sequence error causes the test to fail.",
+    "Output": "Minimal pin-output RTL, external-pin smoke test and reproducible simulation command.",
+    "Dependency IDs": "G0.02",
+    "Requirements": [
+      "https://app.notion.com/p/3f8c71b6018381e58549cf46b5867718",
+      "https://app.notion.com/p/3f8c71b6018381f98ccbddf1be00009e"
+    ]
+  },
+  "G0.04": {
+    "Task": "G0.04 \u2014 Add fast automated checks",
+    "Task ID": "G0.04",
+    "Acceptance": "Clean pass recorded; deliberate test failure returns nonzero status; resolved tools and artifacts retained.",
+    "Output": "CI/local check command for syntax/lint and smoke tests with saved logs.",
+    "Dependency IDs": "G0.03",
+    "Requirements": [
+      "https://app.notion.com/p/3f8c71b6018381f989fcf9a1df1b1928",
+      "https://app.notion.com/p/3f8c71b6018381f98ccbddf1be00009e"
+    ]
+  },
+  "G0.05": {
+    "Task": "G0.05 \u2014 Run the first official CMOS5L physical build",
+    "Task ID": "G0.05",
+    "Acceptance": "Official required checks pass; CMOS5L selection verified; runtime, peak memory, warnings and output hashes recorded.",
+    "Output": "Minimal design netlist/GDS, precheck and implementation logs.",
+    "Dependency IDs": "G0.03",
+    "Requirements": [
+      "https://app.notion.com/p/3f8c71b6018381b5b779e7bbd13f3238",
+      "https://app.notion.com/p/3f8c71b6018381f79f2efe65694da989"
+    ]
+  },
+  "G0.06": {
+    "Task": "G0.06 \u2014 Qualify allocation options and freeze flow inputs",
+    "Task ID": "G0.06",
+    "Acceptance": "6x4 baseline retained; 8x4 remains conditional unless current authorization/template and complete project build support it.",
+    "Output": "Allocation decision and pinned fallback configuration.",
+    "Dependency IDs": "G0.05",
+    "Requirements": [
+      "https://app.notion.com/p/3f8c71b6018381f79f2efe65694da989",
+      "https://app.notion.com/p/3f8c71b6018381f989fcf9a1df1b1928"
+    ]
+  },
+  "G0.07": {
+    "Task": "G0.07 \u2014 Review flow readiness",
+    "Task ID": "G0.07",
+    "Acceptance": "Stage checklist reviewed; artifacts linked; capacity updated; blockers have owners; no missing physical result hidden by a simulation pass.",
+    "Output": "G0 review record and calibrated plan.",
+    "Dependency IDs": "G0.04, G0.05, G0.06",
+    "Requirements": [
+      "https://app.notion.com/p/3f8c71b601838182a613efd92c749c2b"
+    ]
+  }
+}

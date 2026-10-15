@@ -15,7 +15,9 @@ info.yaml records a 100 kHz fixture clock, not measured silicon timing.
 
 ## External hardware
 
-No board or silicon measurement is part of this result. Prior physical reports
-cover the older adder RTL only; the changed counter has not been hardened.
+No board or silicon measurement is part of this result. The current counter
+passed the official CMOS5L6x4 hardening flow and9/9pinned prechecks; see the
+[G0 completion report](g0-completion-report.md) for exact inputs, hashes and limits.
+Earlier adder reports remain historical only.
 Loading, reprogrammability, electrical behavior and full reset recovery are
 outside this fixture's scope.

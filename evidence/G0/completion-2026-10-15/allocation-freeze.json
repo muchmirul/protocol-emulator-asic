@@ -1,0 +1,40 @@
+{
+  "scope": "G0 counter fixture only; current physical result pending",
+  "publication": "local only",
+  "process": "ihp-sg13cmos5l",
+  "allocation": "6x4",
+  "die_area_um": [
+    0,
+    0,
+    1289.28,
+    710.64
+  ],
+  "routing_max": "Metal4",
+  "template_revision": "b86a2a781484bcab7ba522dc5de540086695a430",
+  "support_tools_revision": "d66cf179e7bc4d296362ab7e2e3b344dc3c4f665",
+  "pdk_revision": "2bbec755dc67ca3db0261c3d6163e15735d66710",
+  "librelane": "3.1.0.dev3",
+  "container": "ghcr.io/librelane/librelane@sha256:d109140b8f17fc54f4fca998beb8124f4949404ec52e339eebd2250854a18b5a",
+  "precheck": {
+    "source_revision": "d66cf179e7bc4d296362ab7e2e3b344dc3c4f665",
+    "klayout": "0.30.4",
+    "magic": "8.3.568",
+    "execution": "official Python checks on host venv; exact Nix tool CLI wrappers in existing Docker container; not native CI nix-shell"
+  },
+  "clock": {
+    "simulation_period_us": 10,
+    "info_hz": 100000,
+    "physical_sdc_period_ns": 20,
+    "meaning": "physical constraints retain stricter upstream 50MHz target, not a change to simulation clock; no measured silicon frequency"
+  },
+  "8x4": "not authorized, not built, not relied on",
+  "memory": "8 count flip-flops only; no SRAM/loader/protocol storage qualified",
+  "hashes": {
+    "src/project.v": "3be1b6e0dbebd27bb550249f50e9344d2b538f16de46737bb0d5f3861467a22e",
+    "src/config.json": "4b192dffa877dcefa4ab969af9dedf105375921aa179c677524fa88ac94bb510",
+    "src/user_config.json": "3f342b1059a7ad8140694e9d755945fd6445bf7bec710e693c138902c3fc9274",
+    "info.yaml": "2aa40e10a0922d300434338097ebf5a8fa8efda48a65becde2d9721cdb832f69",
+    "requirements-dev.lock": "853b9f2f87f80ae36f0f5ee0f8c69d70ae1f75ac0180b2f211982d70e6fe1414",
+    "scripts/run-tool.sh": "ead345e548090d0d6df3460aabc2cc199b70cbbd6923fdcb941e112b1848c6db"
+  }
+}

@@ -1,0 +1,4 @@
+#!/bin/sh
+set -eu
+TOOL_PATH=$(cat /home/dev/protocol-emulator-asic/evidence/G0/physical-2026-10-14/precheck-setup/magic-pinned-path.txt)
+exec docker exec --workdir "$PWD" --env PDK --env PDK_ROOT tt-precheck-protocol-emulator-asic-20261014 /nix/store/6a08ghhhzl5a07nr0ly762yh1ah6m5bj-python3-3.13.13-env/bin/python3 -c 'import os,sys; os.setgroups([]); os.setgid(1000); os.setuid(1000); os.execv(sys.argv[1],sys.argv[1:])' "$TOOL_PATH" "$@"

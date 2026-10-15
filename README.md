@@ -5,7 +5,10 @@
 This local repository is the Jane Street protocol-emulator development baseline.
 The RTL is the [G0.03 counter smoke-test fixture](docs/g003-smoke-test.md).
 It is not yet a protocol emulator. Earlier adder physical results do not cover
-the current counter RTL. See [the build baseline](docs/build-baseline.md) for rules,
+the current counter RTL. The counter now passes official CMOS5L6×4 hardening
+and9/9pinned prechecks; see the [G0 completion report](docs/g0-completion-report.md).
+Run `scripts/check.sh` for fast local syntax/lint/smoke checks.
+See [the build baseline](docs/build-baseline.md) for rules,
 confirmed capacity, pinned tools, machine details and actual test evidence.
 
 Run local tools through `scripts/run-tool.sh` to select the isolated Python

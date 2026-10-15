@@ -45,9 +45,11 @@ Metal4 routing limit was preserved.
 
 The user requested a new local project. Selected path:
 `/home/dev/protocol-emulator-asic`, branch `main`, with the official source remote
-named `template`. There is no public project remote and nothing was pushed.
-The template Apache-2.0 license is retained. The RTL is still the official adder
-fixture; it provides no protocol-emulation functionality.
+named `template`. An earlier revision was published, then the user deleted the
+GitHub repository and directed local-only development. Any stale origin entry
+is not permission to push or recreate it. The Apache-2.0 license is retained.
+The current RTL is the G0.03 counter fixture, not the original adder; neither
+implements protocol emulation. Historical evidence below retains its original scope.
 
 | Resource | Observed |
 | --- | --- |
@@ -65,8 +67,9 @@ fixture; it provides no protocol-emulation functionality.
 
 Docker initially returned permission denied. The user ran
 `sudo usermod -aG docker dev`; group membership and daemon access were then
-verified. The current desktop session has older supplementary groups.
-`scripts/run-tool.sh` opens a fresh Docker group context with `sg` when needed;
+verified. The initial desktop session had older supplementary groups; the fresh inventory
+now includes docker membership. `scripts/run-tool.sh` opens a fresh Docker
+group context with `sg` when needed;
 a new login also picks up membership. No socket permissions were loosened.
 
 The user Python environment lives at `.venv`; exact installed dependencies are
@@ -124,9 +127,10 @@ or error nodes. A shell exit status alone is insufficient for the template's
 simulation workflow. The PDK installer uses a sparse checkout of the official
 action's exact revision, after its initial full download timed out. Preserve
 its SOURCES file and revision. Container image identity is recorded with the logs.
-The next physical session should run the official CMOS5L hardening and precheck
-and attach actual reports before advancing the G0 gate. Do not reuse this adder
-test as proof for future protocol RTL.
+Historical adder physical builds/prechecks subsequently passed, recorded in
+evidence/G0/renamed-physical-2026-10-14. They do not qualify current counter RTL.
+The G0 completion review records the current counter run separately. Do not reuse
+an adder result as proof for later RTL.
 
 ## Completion audit
 
@@ -140,9 +144,29 @@ their limits are recorded above.
 Evidence assessment: PASS for the development baseline only, based on captured
 commands and inspected artifacts. Agent assessment is not independent review;
 reviewer unassigned. G0.01 is ready for Review. Full G0 and linked release
-requirements remain unpassed until their separate physical and release evidence
-exists. Current external follow-ups are the precise organizer cutoff and final
-submission form; they do not prevent local development. Local precheck's Nix
-environment is not installed; the pinned official CI action supplies that route,
-and local precheck setup remains subsequent G0 work. No hardware is qualified by
-this document.
+requirements remain separate from this setup assessment. Current external
+follow-ups are the precise organizer cutoff and final submission form; they do
+not prevent local development. Pinned local precheck tools subsequently became
+available in an isolated Docker/Nix environment; the host was not modified for
+Nix. See evidence/G0/physical-2026-10-14/precheck-setup/setup-README.md.
+No hardware is qualified by this development-baseline document alone.
+
+## G0 completion refresh — 2026-10-15
+
+The official public announcement was fetched successfully again; CMOS5L and
+6x4 remain the published rules. 8x4 is still a possibility, not authorization.
+Deadline remains January 18, 2027; exact cutoff and final form remain external
+follow-ups. Private correspondence was not accessed in this refresh.
+New snapshot: evidence/G0/completion-2026-10-15/environment.txt. Approximately
+15 GiB RAM and 166 GiB free storage at run start. Actual inventory is authoritative.
+Capacity uses the prior explicit user confirmation of 20 hands-on hours/week;
+not newly reconfirmed. About 12.6 weeks remain to the January 11 internal target,
+roughly 251 available hours at that rate, before holidays/review contingency.
+Machine runtime is separate. No broader G1-G7 schedule is promised by a G0 pass.
+Cocotb's 3.11.9 startup banner is its wheel compile-time Python; actual runtime
+is 3.11.16 (same-process probe in scaffold evidence). This discrepancy is resolved.
+Current design contract and debugger: docs/g003-smoke-test.md.
+Completed counter hardening80/80exit0 and pinned precheck9/9pass with matching
+finalGDS+LEF: docs/g0-completion-report.md and docs/g007-flow-review.md.
+The dated initial Review/NOT RUN wording above is historical, superseded by the
+explicit2026-10-15scoped self-review and actual completion evidence.
