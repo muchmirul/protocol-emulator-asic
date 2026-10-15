@@ -1,9 +1,13 @@
 # Scaffold provenance and license
 
 Project: js-challenge. RTL top: tt_um_muchmirul_js_challenge.
-Local repository: /home/dev/protocol-emulator-asic; no public project remote.
-The existing `template` remote is upstream, not a destination to publish to.
-GitHub creation/publication requires a separate user decision.
+Local repository: /home/dev/protocol-emulator-asic.
+User authorized GitHub publication on 2026-10-15 to
+https://github.com/muchmirul/protocolsim (`origin`).
+The existing `template` remote remains upstream, not a publication destination.
+Historical manifests describing no public remote are snapshots of earlier state.
+Only committed source, configuration and selected evidence are pushed; local
+GDS snapshots, PDK/tools and generated workspaces are not included.
 
 ## Origin
 

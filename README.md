@@ -8,7 +8,9 @@ protocol emulator. See [the build baseline](docs/build-baseline.md) for rules,
 confirmed capacity, pinned tools, machine details and actual test evidence.
 
 Run local tools through `scripts/run-tool.sh` to select the isolated Python
-environment and the CMOS5L PDK. Nothing from this repository has been published.
+environment and the CMOS5L PDK. The user-selected GitHub tracking repository is
+[muchmirul/protocolsim](https://github.com/muchmirul/protocolsim).
+Project name: `js-challenge`; local folder: `protocol-emulator-asic`.
 
 - [Read the documentation for project](docs/info.md)
 
