@@ -38,3 +38,18 @@ Prior GDS/precheck reports remain evidence for the old `tt_um_example` revision;
 they are not a physical signoff for the renamed top. A renamed physical build
 and precheck must be rerun before claiming matching current physical artifacts.
 G0.02 is not complete solely from naming.
+
+## 2026-10-15 — G0.03 counter smoke test (local only)
+
+Replaced the adder with a synchronous active-low reset, 8-bit counter.
+Output is count; bidirectional data/enables stay zero; ena/ui/uio ignored.
+info.yaml clock_hz changes 0 to 100000 for the existing 10 us test period;
+no silicon frequency claim, PDK/tool pin or allocation change.
+ChipSim native cocotb positive run passes 2/2 tests. Isolated +2 increment
+mutation with byte-identical tests fails 2/2 with expected 1, observed 2.
+Standalone tests and configuration generation also pass. Evidence and
+AI static review: evidence/G0/g003-counter-2026-10-15; behavior contract:
+docs/g003-smoke-test.md. Prior adder physical evidence is historical only.
+No G0 gate, full reset recovery or protocol claim. Human review pending;
+G0.02 acceptance remains open. User deleted GitHub repository and requested
+local development first; no push or repository recreation performed.

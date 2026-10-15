@@ -1,0 +1,32 @@
+make: Entering directory '/home/dev/protocol-emulator-asic/test'
+rm -f /home/dev/protocol-emulator-asic/evidence/G0/g003-counter-2026-10-15/standalone-results.xml
+"make" -f Makefile /home/dev/protocol-emulator-asic/evidence/G0/g003-counter-2026-10-15/standalone-results.xml
+make[1]: Entering directory '/home/dev/protocol-emulator-asic/test'
+mkdir -p sim_build/g003-counter
+/home/dev/.local/bin/iverilog -o sim_build/g003-counter/sim.vvp -s tb -g2012 -I/home/dev/protocol-emulator-asic/test/../src -f sim_build/g003-counter/cmds.f  /home/dev/protocol-emulator-asic/test/../src/project.v /home/dev/protocol-emulator-asic/test/tb.v
+rm -f /home/dev/protocol-emulator-asic/evidence/G0/g003-counter-2026-10-15/standalone-results.xml
+COCOTB_TEST_MODULES=test COCOTB_TESTCASE= COCOTB_TEST_FILTER= COCOTB_TOPLEVEL=tb TOPLEVEL_LANG=verilog \
+         /home/dev/.local/bin/vvp -M /home/dev/protocol-emulator-asic/.venv/lib/python3.11/site-packages/cocotb/libs -m libcocotbvpi_icarus   sim_build/g003-counter/sim.vvp -fst   
+     -.--ns INFO     gpi                                ..mbed/gpi_embed.cpp:93   in _embed_init_python              Using Python 3.11.9 interpreter at /home/dev/protocol-emulator-asic/.venv/bin/python
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:79   in gpi_print_registered_impl       VPI registered
+     0.00ns INFO     cocotb                             Running on Icarus Verilog version 12.0 (stable)
+     0.00ns INFO     cocotb                             Seeding Python random module with 1792051695
+     0.00ns INFO     cocotb                             Initialized cocotb v2.0.1 from /home/dev/protocol-emulator-asic/.venv/lib/python3.11/site-packages/cocotb
+     0.00ns INFO     cocotb                             Running tests
+     0.00ns INFO     cocotb.regression                  running test.test_count_and_wraparound (1/2)
+2590000.00ns INFO     cocotb.tb                          Checked output sequence 1..255, 0, 1; falling edges hold
+2590000.00ns INFO     cocotb.regression                  test.test_count_and_wraparound passed
+2590000.00ns INFO     cocotb.regression                  running test.test_synchronous_reset_and_restart (2/2)
+2725000.00ns INFO     cocotb.tb                          Checked synchronous reset while counting, reset hold and restart
+2725000.00ns INFO     cocotb.regression                  test.test_synchronous_reset_and_restart passed
+2725000.00ns INFO     cocotb.regression                  *************************************************************************************************
+                                                         ** TEST                                     STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+                                                         *************************************************************************************************
+                                                         ** test.test_count_and_wraparound            PASS     2590000.00           0.03   101071327.58  **
+                                                         ** test.test_synchronous_reset_and_restart   PASS      135000.00           0.00   119006103.40  **
+                                                         *************************************************************************************************
+                                                         ** TESTS=2 PASS=2 FAIL=0 SKIP=0                       2725000.00           0.03   92821466.08  **
+                                                         *************************************************************************************************
+FST info: dumpfile tb.fst opened for output.
+make[1]: Leaving directory '/home/dev/protocol-emulator-asic/test'
+make: Leaving directory '/home/dev/protocol-emulator-asic/test'

@@ -2,12 +2,12 @@
 
 Project: js-challenge. RTL top: tt_um_muchmirul_js_challenge.
 Local repository: /home/dev/protocol-emulator-asic.
-User authorized GitHub publication on 2026-10-15 to
-https://github.com/muchmirul/protocolsim (`origin`).
+An earlier revision was pushed on 2026-10-15. The user subsequently deleted
+the GitHub repository and requested LOCAL-ONLY development first. The stale
+origin configuration is historical, not permission to push or recreate it.
 The existing `template` remote remains upstream, not a publication destination.
-Historical manifests describing no public remote are snapshots of earlier state.
-Only committed source, configuration and selected evidence are pushed; local
-GDS snapshots, PDK/tools and generated workspaces are not included.
+Historical manifests reflect their original state. Local GDS snapshots,
+PDK/tools and generated workspaces remain outside the tracked source set.
 
 ## Origin
 
@@ -24,9 +24,10 @@ or new personal copyright owner asserted in this setup.
 
 Changes so far: project name/top-module name, CMOS5L 6x4 allocation, pinned
 flow/dependencies, local wrappers, metadata, fixture documentation and saved
-evidence. The RTL logic remains the upstream combinational adder. Author
-metadata stays "dev (local development baseline)" pending release identity
-confirmation. Pin labels describe the current adder, not future protocol pins.
+evidence. G0.03 replaces the upstream adder with a locally authored 8-bit
+synchronous-reset counter smoke-test fixture. Author metadata stays
+"dev (local development baseline)" pending release identity confirmation.
+Pin labels describe count outputs, not future protocol pins.
 No instruction set, programming interface or protocol implementation is chosen.
 
 Tool/template/PDK pins are recorded in evidence/G0/toolchain-manifest.json;

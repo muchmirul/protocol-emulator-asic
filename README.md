@@ -3,13 +3,15 @@
 # js-challenge
 
 This local repository is the Jane Street protocol-emulator development baseline.
-The RTL remains the template adder used to check the tools. It is not yet a
-protocol emulator. See [the build baseline](docs/build-baseline.md) for rules,
+The RTL is the [G0.03 counter smoke-test fixture](docs/g003-smoke-test.md).
+It is not yet a protocol emulator. Earlier adder physical results do not cover
+the current counter RTL. See [the build baseline](docs/build-baseline.md) for rules,
 confirmed capacity, pinned tools, machine details and actual test evidence.
 
 Run local tools through `scripts/run-tool.sh` to select the isolated Python
-environment and the CMOS5L PDK. The user-selected GitHub tracking repository is
-[muchmirul/protocolsim](https://github.com/muchmirul/protocolsim).
+environment and the CMOS5L PDK. Work is local-only: the user deleted the
+GitHub repository and requested local development first. Do not push or
+recreate a remote repository without new authorization.
 Project name: `js-challenge`; local folder: `protocol-emulator-asic`.
 
 - [Read the documentation for project](docs/info.md)

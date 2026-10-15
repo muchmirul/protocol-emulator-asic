@@ -1,0 +1,52 @@
+{
+  "task": "G0.03",
+  "scope": "8-bit counter external-pin simulation smoke test",
+  "status": "Execution evidence ready for human review; not G0 approval",
+  "local_only": true,
+  "positive": {
+    "job": "842623ed-3c41-4d8d-af29-f93d0e4958ad",
+    "tests": 2,
+    "failures": 0,
+    "ready": true,
+    "snapshot": "ee2f489620d94af068904bcdc55b54f5208c68052831467a4b2eb6ad2be24865"
+  },
+  "negative": {
+    "job": "9d2802db-72aa-4f4c-91e8-44a4ac5e3cae",
+    "tests": 2,
+    "failures": 2,
+    "expected_failure": "after rising edge: expected output 1, got 2",
+    "mutation": "increment 8'd1 -> 8'd2 in isolated source copy",
+    "same_test_sha256": "3f99f93b90d1cac658d62eca1f095cee55ff7a1ddb489b16ad9160fa1538cebe",
+    "simulator_make_exit": 2,
+    "snapshot": "c490c30d821bc25fe40473f317f308d40a6d4044a4344aa15829c324ca1c4f2f"
+  },
+  "standalone": "2 tests PASS; unchanged template Makefile path",
+  "configuration": "CMOS5L 6x4 generation PASS",
+  "waveform": "ChipSim successfully loaded positive VCD; waveform-only replay",
+  "source_hashes": {
+    "chipsim.design.json": "b50d9c176565647b765ecc07031ab0bb43d419e4d4f9ebca05a63bdd27cfd239",
+    "chipsim.lock.json": "668af22d77f186bcaecb764284feb200348b336c280cd8e3c0a91bfa40e69fe8",
+    "src/project.v": "3be1b6e0dbebd27bb550249f50e9344d2b538f16de46737bb0d5f3861467a22e",
+    "test/tb.v": "8ae0effa06d04aa99ed71967a0b6d1801f489266b7f3c361dc1747a4b482c62e",
+    "test/test.py": "3f99f93b90d1cac658d62eca1f095cee55ff7a1ddb489b16ad9160fa1538cebe",
+    "test/Makefile": "065071826636006dc366908ac054ce285af4ebdc8e952972bba31a9bd686ded3",
+    "info.yaml": "2aa40e10a0922d300434338097ebf5a8fa8efda48a65becde2d9721cdb832f69",
+    "docs/g003-smoke-test.md": "9cd5613d28708922a8e83f659973d61b5655e56624bd291dd0ae9db5c5caf158"
+  },
+  "chosen_constants": {
+    "width": 8,
+    "reset": "active-low synchronous",
+    "increment": 1,
+    "modulus": 256,
+    "simulation_period_us": 10,
+    "info_yaml_clock_hz": 100000,
+    "ena": "ignored"
+  },
+  "physical": "Old adder GDS/precheck results do not cover current counter RTL",
+  "limits": [
+    "No program loader, validity, protocol functionality or power-loss recovery",
+    "REQ-008 and REQ-021 full acceptance NOT verified",
+    "No gate-level simulation, formal proof, sequential timing signoff or physical counter build",
+    "G0.02 acceptance and human G0 approval remain open"
+  ]
+}

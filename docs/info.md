@@ -1,20 +1,21 @@
 ## How it works
 
-js-challenge is the Jane Street protocol-emulator ASIC project. At this scaffold
-revision, the hardware is still the official Tiny Tapeout combinational adder
-fixture, not a protocol emulator. `uo_out = (ui_in + uio_in) mod 256`.
-Bidirectional output data and enables are zero, so the bidirectional pins are
-inputs. The fixture ignores clock, reset and enable; it cannot demonstrate
-reset recovery, program loading or new protocols on unchanged silicon.
+js-challenge currently contains the G0.03 8-bit counter smoke-test fixture,
+not a protocol emulator. On each rising clock edge, active-low rst_n resets
+count to zero; otherwise count increments modulo 256. uo_out exposes count.
+Reset is synchronous; no initial value is guaranteed before a sampled reset.
+Bidirectional output data/enables are zero. ui_in, uio_in and ena are unused.
 
 ## How to test
 
-Run `scripts/run-tool.sh make -C test` from the repository root. The current
-fixture test checks 20 + 30 = 50. For CMOS5L configuration generation use
-`scripts/run-tool.sh ./tt/tt_tool.py --ihp --create-user-config`.
-Physical reports only apply to their recorded source/module revision.
+Use ChipSim's simulation target as described in [G0.03](g003-smoke-test.md).
+Tests cover reset/hold/restart, counting, wraparound and unused output enables.
+Run `scripts/run-tool.sh make -C test` for the standalone template test path.
+info.yaml records a 100 kHz fixture clock, not measured silicon timing.
 
 ## External hardware
 
-No external board or silicon measurement is part of this fixture result.
-Input/output electrical behavior is not validated by RTL simulation.
+No board or silicon measurement is part of this result. Prior physical reports
+cover the older adder RTL only; the changed counter has not been hardened.
+Loading, reprogrammability, electrical behavior and full reset recovery are
+outside this fixture's scope.
