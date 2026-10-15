@@ -1,0 +1,52 @@
+rm -f results.xml
+"/usr/bin/make" -f test/Makefile results.xml
+make[1]: Entering directory '/home/dev/protocol-emulator-asic/evidence/G0/g004-negative-2026-10-15/project/.chipsim/design/jobs/3e709f05-ef5d-4f0d-aae7-e67bcbda8a67/work/70caa2b1-4b44-48ce-8162-9e364d05b323'
+mkdir -p sim_build/rtl
+/home/dev/.local/bin/iverilog -o sim_build/rtl/sim.vvp -s tb -g2012 -DCHIPSIM_VCD -I/home/dev/protocol-emulator-asic/evidence/G0/g004-negative-2026-10-15/project/.chipsim/design/jobs/3e709f05-ef5d-4f0d-aae7-e67bcbda8a67/work/70caa2b1-4b44-48ce-8162-9e364d05b323/src  /home/dev/protocol-emulator-asic/evidence/G0/g004-negative-2026-10-15/project/.chipsim/design/jobs/3e709f05-ef5d-4f0d-aae7-e67bcbda8a67/work/70caa2b1-4b44-48ce-8162-9e364d05b323/test/../src/project.v /home/dev/protocol-emulator-asic/evidence/G0/g004-negative-2026-10-15/project/.chipsim/design/jobs/3e709f05-ef5d-4f0d-aae7-e67bcbda8a67/work/70caa2b1-4b44-48ce-8162-9e364d05b323/test/tb.v
+rm -f results.xml
+COCOTB_TEST_MODULES=test COCOTB_TESTCASE= COCOTB_TEST_FILTER= COCOTB_TOPLEVEL=tb TOPLEVEL_LANG=verilog \
+         /home/dev/.local/bin/vvp -M /home/dev/protocol-emulator-asic/.venv/lib/python3.11/site-packages/cocotb/libs -m libcocotbvpi_icarus   sim_build/rtl/sim.vvp   
+     -.--ns INFO     gpi                                ..mbed/gpi_embed.cpp:93   in _embed_init_python              Using Python 3.11.9 interpreter at /home/dev/protocol-emulator-asic/.venv/bin/python
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:79   in gpi_print_registered_impl       VPI registered
+     0.00ns INFO     cocotb                             Running on Icarus Verilog version 12.0 (stable)
+     0.00ns INFO     cocotb                             Seeding Python random module with 1792056968
+     0.00ns INFO     cocotb                             Initialized cocotb v2.0.1 from /home/dev/protocol-emulator-asic/.venv/lib/python3.11/site-packages/cocotb
+     0.00ns INFO     cocotb                             Running tests
+     0.00ns INFO     cocotb.regression                  running test.test_count_and_wraparound (1/2)
+ 30000.00ns WARNING  ..around.test_count_and_wraparound after rising edge: expected output 1, got 2
+                                                        assert 2 == 1
+                                                        Traceback (most recent call last):
+                                                          File "/home/dev/protocol-emulator-asic/evidence/G0/g004-negative-2026-10-15/project/.chipsim/design/jobs/3e709f05-ef5d-4f0d-aae7-e67bcbda8a67/work/70caa2b1-4b44-48ce-8162-9e364d05b323/test/test.py", line 44, in test_count_and_wraparound
+                                                            await cycle(dut, edge % 256, previous=(edge - 1) % 256)
+                                                          File "/home/dev/protocol-emulator-asic/evidence/G0/g004-negative-2026-10-15/project/.chipsim/design/jobs/3e709f05-ef5d-4f0d-aae7-e67bcbda8a67/work/70caa2b1-4b44-48ce-8162-9e364d05b323/test/test.py", line 22, in cycle
+                                                            check_pins(dut, expected, "after rising edge")
+                                                          File "/home/dev/protocol-emulator-asic/evidence/G0/g004-negative-2026-10-15/project/.chipsim/design/jobs/3e709f05-ef5d-4f0d-aae7-e67bcbda8a67/work/70caa2b1-4b44-48ce-8162-9e364d05b323/test/test.py", line 10, in check_pins
+                                                            assert actual == expected, f"{phase}: expected output {expected}, got {actual}"
+                                                        AssertionError: after rising edge: expected output 1, got 2
+                                                        assert 2 == 1
+ 30000.00ns WARNING  cocotb.regression                  test.test_count_and_wraparound failed
+ 30000.00ns INFO     cocotb.regression                  running test.test_synchronous_reset_and_restart (2/2)
+ 60000.00ns WARNING  ..st_synchronous_reset_and_restart after rising edge: expected output 1, got 2
+                                                        assert 2 == 1
+                                                        Traceback (most recent call last):
+                                                          File "/home/dev/protocol-emulator-asic/evidence/G0/g004-negative-2026-10-15/project/.chipsim/design/jobs/3e709f05-ef5d-4f0d-aae7-e67bcbda8a67/work/70caa2b1-4b44-48ce-8162-9e364d05b323/test/test.py", line 53, in test_synchronous_reset_and_restart
+                                                            await cycle(dut, expected, previous=expected - 1)
+                                                          File "/home/dev/protocol-emulator-asic/evidence/G0/g004-negative-2026-10-15/project/.chipsim/design/jobs/3e709f05-ef5d-4f0d-aae7-e67bcbda8a67/work/70caa2b1-4b44-48ce-8162-9e364d05b323/test/test.py", line 22, in cycle
+                                                            check_pins(dut, expected, "after rising edge")
+                                                          File "/home/dev/protocol-emulator-asic/evidence/G0/g004-negative-2026-10-15/project/.chipsim/design/jobs/3e709f05-ef5d-4f0d-aae7-e67bcbda8a67/work/70caa2b1-4b44-48ce-8162-9e364d05b323/test/test.py", line 10, in check_pins
+                                                            assert actual == expected, f"{phase}: expected output {expected}, got {actual}"
+                                                        AssertionError: after rising edge: expected output 1, got 2
+                                                        assert 2 == 1
+ 60000.00ns WARNING  cocotb.regression                  test.test_synchronous_reset_and_restart failed
+ 60000.00ns INFO     cocotb.regression                  *************************************************************************************************
+                                                        ** TEST                                     STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+                                                        *************************************************************************************************
+                                                        ** test.test_count_and_wraparound            FAIL       30000.00           0.00   23808726.58  **
+                                                        ** test.test_synchronous_reset_and_restart   FAIL       30000.00           0.00   39457234.24  **
+                                                        *************************************************************************************************
+                                                        ** TESTS=2 PASS=0 FAIL=2 SKIP=0                         60000.00           0.01    6313553.54  **
+                                                        *************************************************************************************************
+VCD info: dumpfile tb.vcd opened for output.
+make[1]: *** [/home/dev/protocol-emulator-asic/.venv/lib/python3.11/site-packages/cocotb_tools/makefiles/simulators/Makefile.icarus:67: results.xml] Error 2
+make[1]: Leaving directory '/home/dev/protocol-emulator-asic/evidence/G0/g004-negative-2026-10-15/project/.chipsim/design/jobs/3e709f05-ef5d-4f0d-aae7-e67bcbda8a67/work/70caa2b1-4b44-48ce-8162-9e364d05b323'
+make: *** [/home/dev/protocol-emulator-asic/.venv/lib/python3.11/site-packages/cocotb_tools/makefiles/Makefile.inc:17: sim] Error 2

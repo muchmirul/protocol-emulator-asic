@@ -1,0 +1,46 @@
+{
+  "positive_command": [
+    "scripts/check.sh",
+    "--out",
+    "evidence/G0/g004-positive-2026-10-15"
+  ],
+  "negative_command": [
+    "scripts/check.sh",
+    "--source-root",
+    "evidence/G0/g004-mutant-source-2026-10-15",
+    "--out",
+    "evidence/G0/g004-negative-2026-10-15"
+  ],
+  "positive_exit_code": 0,
+  "negative_exit_code": 1,
+  "only_input_difference": [
+    "src/project.v"
+  ],
+  "identical_test_inputs": true,
+  "rtl_change": {
+    "from": "count <= count + 8'd1;",
+    "to": "count <= count + 8'd2;"
+  },
+  "normal_rtl_unchanged": true,
+  "positive_xml": {
+    "count": 2,
+    "failures_or_errors": 0,
+    "skipped": 0,
+    "names": [
+      "test_count_and_wraparound",
+      "test_synchronous_reset_and_restart"
+    ]
+  },
+  "negative_xml": {
+    "count": 2,
+    "failures_or_errors": 2,
+    "skipped": 0,
+    "names": [
+      "test_count_and_wraparound",
+      "test_synchronous_reset_and_restart"
+    ]
+  },
+  "negative_failure_reason": "after rising edge: expected output 1, got 2",
+  "positive_job": "53036270-03f4-43a5-b6c1-1627518ecb10",
+  "negative_job": "3e709f05-ef5d-4f0d-aae7-e67bcbda8a67"
+}

@@ -1,0 +1,143 @@
+{
+  "format": "chipsim-design-result",
+  "version": 1,
+  "command": "checks",
+  "ok": false,
+  "ready": false,
+  "policy": {
+    "tasks": [
+      "regression"
+    ],
+    "requiredChecks": [
+      "regression:tests",
+      "regression:outputs"
+    ]
+  },
+  "required": [
+    {
+      "name": "regression:tests",
+      "verdict": "fail",
+      "check": "410f61f1550a5dc44293f5ae64c58889035e19aa6878bbb6403fabe3fd411df4"
+    },
+    {
+      "name": "regression:outputs",
+      "verdict": "pass",
+      "check": "8e3fc88074b1f8da6c42a9ed61421def399f6c6c40132a7259130c49c9ae84b7"
+    }
+  ],
+  "checks": [
+    {
+      "name": "execution",
+      "verdict": "fail",
+      "scope": "Process execution only",
+      "evidence": [
+        "23fabd23c6e3b40148e7bf9269ab5fe7f8cc41178df618d373edf84e6c8cbae7"
+      ],
+      "assumptions": [],
+      "subject": {
+        "snapshot": "09bccf7e9517f571ee75df091f49e6717d35c9075c4ad23450ecf97d6c6f8853",
+        "task": "regression",
+        "fingerprint": "6c7dc0ec481c612ea4b8a4f062aab4a2dc30267ce6b9ce6d7ab5c90e3478f42e"
+      },
+      "producer": {
+        "job": "3e709f05-ef5d-4f0d-aae7-e67bcbda8a67",
+        "attempt": "70caa2b1-4b44-48ce-8162-9e364d05b323"
+      },
+      "format": "chipsim-check",
+      "version": 1,
+      "id": "8881fb223499639bc32ba301dfb4d4a92e3c95f3710c42311cffd51ac79ba9f3"
+    },
+    {
+      "name": "test-0",
+      "verdict": "fail",
+      "scope": "test_count_and_wraparound",
+      "evidence": [
+        "e10589909d822cf18ebd27ec86d721ec508730d07ecf25a497cfba38e51e6fb3"
+      ],
+      "assumptions": [],
+      "subject": {
+        "snapshot": "09bccf7e9517f571ee75df091f49e6717d35c9075c4ad23450ecf97d6c6f8853",
+        "task": "regression",
+        "fingerprint": "6c7dc0ec481c612ea4b8a4f062aab4a2dc30267ce6b9ce6d7ab5c90e3478f42e"
+      },
+      "producer": {
+        "job": "3e709f05-ef5d-4f0d-aae7-e67bcbda8a67",
+        "attempt": "70caa2b1-4b44-48ce-8162-9e364d05b323"
+      },
+      "format": "chipsim-check",
+      "version": 1,
+      "id": "ab2a8b3ba43ecdb121a82dcb22f34943c5a45deada9e3dc63adc897ad8eec704"
+    },
+    {
+      "name": "test-1",
+      "verdict": "fail",
+      "scope": "test_synchronous_reset_and_restart",
+      "evidence": [
+        "e10589909d822cf18ebd27ec86d721ec508730d07ecf25a497cfba38e51e6fb3"
+      ],
+      "assumptions": [],
+      "subject": {
+        "snapshot": "09bccf7e9517f571ee75df091f49e6717d35c9075c4ad23450ecf97d6c6f8853",
+        "task": "regression",
+        "fingerprint": "6c7dc0ec481c612ea4b8a4f062aab4a2dc30267ce6b9ce6d7ab5c90e3478f42e"
+      },
+      "producer": {
+        "job": "3e709f05-ef5d-4f0d-aae7-e67bcbda8a67",
+        "attempt": "70caa2b1-4b44-48ce-8162-9e364d05b323"
+      },
+      "format": "chipsim-check",
+      "version": 1,
+      "id": "f2d681b22b1fe86ff96ea187ce62c74a558cafe7ef24a57f37ace40d304d55dd"
+    },
+    {
+      "name": "tests",
+      "verdict": "fail",
+      "scope": "Executed cocotb test suite",
+      "evidence": [
+        "e10589909d822cf18ebd27ec86d721ec508730d07ecf25a497cfba38e51e6fb3"
+      ],
+      "assumptions": [],
+      "subject": {
+        "snapshot": "09bccf7e9517f571ee75df091f49e6717d35c9075c4ad23450ecf97d6c6f8853",
+        "task": "regression",
+        "fingerprint": "6c7dc0ec481c612ea4b8a4f062aab4a2dc30267ce6b9ce6d7ab5c90e3478f42e"
+      },
+      "producer": {
+        "job": "3e709f05-ef5d-4f0d-aae7-e67bcbda8a67",
+        "attempt": "70caa2b1-4b44-48ce-8162-9e364d05b323"
+      },
+      "format": "chipsim-check",
+      "version": 1,
+      "id": "410f61f1550a5dc44293f5ae64c58889035e19aa6878bbb6403fabe3fd411df4"
+    },
+    {
+      "name": "outputs",
+      "verdict": "pass",
+      "scope": "Declared required outputs",
+      "evidence": [
+        "23fabd23c6e3b40148e7bf9269ab5fe7f8cc41178df618d373edf84e6c8cbae7",
+        "e10589909d822cf18ebd27ec86d721ec508730d07ecf25a497cfba38e51e6fb3",
+        "9baa3b5087c4252bedbd3c5acbbdb591abb87d0fb73b01ccb42c4be333f00054",
+        "7c08fee70a54a814a80161a646cb33438e18b7d4d07092af25bf85030c4871f4",
+        "0c660bed2cbe6b63a6b007fbb8461245806298e16de3f6dea601bdbad305e349",
+        "c0a140f1b5e1e19e7f4a672bccba21d49f1590ed93e060db7e55f7c4ea218012",
+        "8fe1a74d62ce06c69fd0516db048b817615ef19c8aea8e56c240ec1824f448d7"
+      ],
+      "assumptions": [],
+      "missing": [],
+      "subject": {
+        "snapshot": "09bccf7e9517f571ee75df091f49e6717d35c9075c4ad23450ecf97d6c6f8853",
+        "task": "regression",
+        "fingerprint": "6c7dc0ec481c612ea4b8a4f062aab4a2dc30267ce6b9ce6d7ab5c90e3478f42e"
+      },
+      "producer": {
+        "job": "3e709f05-ef5d-4f0d-aae7-e67bcbda8a67",
+        "attempt": "70caa2b1-4b44-48ce-8162-9e364d05b323"
+      },
+      "format": "chipsim-check",
+      "version": 1,
+      "id": "8e3fc88074b1f8da6c42a9ed61421def399f6c6c40132a7259130c49c9ae84b7"
+    }
+  ],
+  "run": "ce375c0b9a6425561f62c243df7e12d612ade524f05acaeb9b8463ad0dcbf895"
+}

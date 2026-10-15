@@ -1,0 +1,131 @@
+{
+  "projectId": "js-challenge",
+  "target": "simulation",
+  "policy": {
+    "tasks": [
+      "regression"
+    ],
+    "requiredChecks": [
+      "regression:tests",
+      "regression:outputs"
+    ]
+  },
+  "snapshot": "0be6fa0b36a5ef2d828034a8697eb2b2da57cd6575ce458b755571445357d130",
+  "tasks": [
+    {
+      "task": "regression",
+      "definition": {
+        "adapter": "cocotb",
+        "inputs": [
+          "src/project.v",
+          "test/tb.v",
+          "test/test.py",
+          "test/Makefile"
+        ],
+        "options": {
+          "makefile": "test/Makefile",
+          "simulator": "icarus",
+          "makeArgs": [
+            "PWD={workspace}/test",
+            "PYTHONPATH={workspace}/test",
+            "FST=",
+            "COMPILE_ARGS=-DCHIPSIM_VCD -I{workspace}/src"
+          ],
+          "results": "results.xml"
+        },
+        "outputs": [
+          {
+            "path": "results.xml",
+            "kind": "test-report"
+          },
+          {
+            "path": "tb.vcd",
+            "kind": "waveform-vcd"
+          }
+        ]
+      },
+      "profile": {},
+      "inputs": [
+        {
+          "path": "src/project.v",
+          "sha256": "3be1b6e0dbebd27bb550249f50e9344d2b538f16de46737bb0d5f3861467a22e",
+          "bytes": 893
+        },
+        {
+          "path": "test/tb.v",
+          "sha256": "8ae0effa06d04aa99ed71967a0b6d1801f489266b7f3c361dc1747a4b482c62e",
+          "bytes": 1054
+        },
+        {
+          "path": "test/test.py",
+          "sha256": "3f99f93b90d1cac658d62eca1f095cee55ff7a1ddb489b16ad9160fa1538cebe",
+          "bytes": 2020
+        },
+        {
+          "path": "test/Makefile",
+          "sha256": "065071826636006dc366908ac054ce285af4ebdc8e952972bba31a9bd686ded3",
+          "bytes": 1219
+        }
+      ],
+      "tools": [
+        {
+          "command": "make",
+          "versionArgs": [
+            "--version"
+          ],
+          "path": "/usr/bin/make",
+          "available": true,
+          "sha256": "d78b8f1d099fbcfb6f2f49ab87223b9b68fb3956642f92d6ec6de812e8afa965",
+          "bytes": 259808,
+          "version": "GNU Make 4.3\nBuilt for x86_64-pc-linux-gnu\nCopyright (C) 1988-2020 Free Software Foundation, Inc.\nLicense GPLv3+: GNU GPL version 3 or later <http://gnu.org/licenses/gpl.html>\nThis is free software: you are free to change and redistribute it.\nThere is NO WARRANTY, to the extent permitted by law."
+        },
+        {
+          "command": "cocotb-config",
+          "versionArgs": [
+            "--version"
+          ],
+          "path": "/home/dev/protocol-emulator-asic/.venv/bin/cocotb-config",
+          "available": true,
+          "sha256": "5e7f1696e5fc30c397a6928859ebe7cbab231c47a76f11ea4d595e5c4605df49",
+          "bytes": 334,
+          "version": "2.0.1"
+        },
+        {
+          "command": "iverilog",
+          "versionArgs": [
+            "-V"
+          ],
+          "path": "/home/dev/.local/bin/iverilog",
+          "available": true,
+          "sha256": "922003963cefc46b90433a52af8af806a9342cea8b785d243dacadcbad44c85b",
+          "bytes": 151,
+          "version": "Icarus Verilog version 12.0 (stable) ()\n\nCopyright (c) 2000-2021 Stephen Williams (steve@icarus.com)\n\n  This program is free software; you can redistribute it and/or modify\n  it under the terms of the GNU General Public License as published by\n  the Free Software Foundation; either version 2 of the License, or\n  (at your option) any later version.\n\n  This program is distributed in the hope that it will be useful,\n  but WITHOUT ANY WARRANTY; without even the implied warranty of\n  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the\n  GNU General Public License for more details.\n\n  You should have received a copy of the GNU General Public License along\n  with this program; if not, write to the Free Software Foundation, Inc.,\n  51 Franklin Street, Fifth Floor, Boston, MA 02110-1301, USA.\n\nIcarus Verilog Preprocessor version 12.0 (stable) ()\n\nCopyright (c) 1999-2021 Stephen Williams (steve@icarus.com)\n\n  This program is free software; you can redistribute it and/or modify\n  it under the terms of the GNU General Public License as published by\n  the Free Software Foundation; either version 2 of the License, or\n  (at your option) any later version.\n\n  This program is distributed in the hope that it will be useful,\n  but WITHOUT ANY WARRANTY; without even the implied warranty of\n  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the\n  GNU General Public License for more details.\n\n  You should have received a copy of the GNU General Public License along\n  with this program; if not, write to the Free Software Foundation, Inc.,\n  51 Franklin Street, Fifth Floor, Boston, MA 02110-1301, USA.\n\nIcarus Verilog Parser/Elaborator version 12.0 (stable) ()\n\nCopyright (c) 1998-2021 Stephen Williams (steve@icarus.com)\n\n  This program is free software; you can redistribute it and/or modify\n  it under the terms of the GNU General Public License as published by\n  the Free Software Foundation; either version 2 of the License, or\n  (at your option) any later version.\n\n  This program is distributed in the hope that it will be useful,\n  but WITHOUT ANY WARRANTY; without even the implied warranty of\n  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the\n  GNU General Public License for more details.\n\n  You should have received a copy of the GNU General Public License along\n  with this program; if not, write to the Free Software Foundation, Inc.,\n  51 Franklin Street, Fifth Floor, Boston, MA 02110-1301, USA.\n\n FLAGS DLL vvp.tgt\nvvp.tgt: Icarus Verilog VVP Code Generator 12.0 (stable) ()\n\nCopyright (c) 2001-2021 Stephen Williams (steve@icarus.com)\n\n  This program is free software; you can redistribute it and/or modify\n  it under the terms of the GNU General Public License as published by\n  the Free Software Foundation; either version 2 of the License, or\n  (at your option) any later version.\n\n  This program is distributed in the hope that it will be useful,\n  but WITHOUT ANY WARRANTY; without even the implied warranty of\n  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the\n  GNU General Public License for more details.\n\n  You should have received a copy of the GNU General Public License along\n  with this program; if not, write to the Free Software Foundation, Inc.,\n  51 Franklin Street, Fifth Floor, Boston, MA 02110-1301, USA."
+        },
+        {
+          "command": "vvp",
+          "versionArgs": [
+            "-V"
+          ],
+          "path": "/home/dev/.local/bin/vvp",
+          "available": true,
+          "sha256": "7c66189ee6eca9c5affb23a9297eb7d02ee41699264dcc1245416e3d98ccfb17",
+          "bytes": 146,
+          "version": "Icarus Verilog runtime version 12.0 (stable) ()\n\nCopyright (c) 2001-2021 Stephen Williams (steve@icarus.com)\n\n  This program is free software; you can redistribute it and/or modify\n  it under the terms of the GNU General Public License as published by\n  the Free Software Foundation; either version 2 of the License, or\n  (at your option) any later version.\n\n  This program is distributed in the hope that it will be useful,\n  but WITHOUT ANY WARRANTY; without even the implied warranty of\n  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the\n  GNU General Public License for more details.\n\n  You should have received a copy of the GNU General Public License along\n  with this program; if not, write to the Free Software Foundation, Inc.,\n  51 Franklin Street, Fifth Floor, Boston, MA 02110-1301, USA."
+        }
+      ],
+      "dependencies": [],
+      "runtime": {
+        "sha256": "c9f32912ed2df72bd14b47585852fe4d343463fcf9752455c4b236943bd19f34",
+        "node": "22.23.2",
+        "platform": "linux",
+        "arch": "x64"
+      },
+      "backend": {},
+      "fingerprint": "6e743d05542b6c8074f4ebf539dafefb03108f3088b5b6925106aeea4df13396",
+      "needs": []
+    }
+  ],
+  "format": "chipsim-execution-plan",
+  "version": 1,
+  "id": "316f7168460122c1cb500c5def0f49df2e16914b18f70d476b966a44b2ad0a2b"
+}
