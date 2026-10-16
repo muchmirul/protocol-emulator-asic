@@ -1,6 +1,6 @@
 # G1 — System requirements review and per-step report
 
-Revision 1.0 review candidate,2026-10-16. **Disposition: IN REVIEW; OWNER APPROVAL
+Revision 1.1 review candidate,2026-10-16. **Disposition: IN REVIEW; OWNER APPROVAL
 PENDING.** User explicitly requested each step's main result, reason and impact
 on completing the Jane Street challenge, then an approval question. G1.01 was
 already approved. No remaining task or G1 gate is marked passed by this draft.
@@ -19,6 +19,22 @@ not a qualification of current uncommitted user RTL. Read Notion G1.01–G1.07,
 D02/D05/D07/D09 and all 28 requirements, fresh official public source, primary
 protocol/device references and final G0 source/physical reports. Source metadata
 and reproducible checks are in evidence/G1/specification-2026-10-16.
+
+## Revision 1.1 correction and review scope
+
+The user requested correction after the current-Notion rules recheck. See
+`g1-correction.md`. V02 now requires V24 new-protocol evidence for closure:
+a previously unimplemented protocol distinct from UART/SPI/I2C, chosen after
+hardware freeze, on identical RTL/synthesis parameters/mapped hardware and the
+same generic loader, with independent data/pin-timing checks. A baseline
+rate/mode/length variation cannot substitute. V05/V07 now explicitly check
+team/entry identity and one entry per team before final submission.
+
+This fixes an evidence-plan weakness and a release-check omission; it is not
+proof that hardware previously failed. No held-out protocol is selected now.
+The original revision1.0 evidence and manifests remain unchanged at commit8efdccd;
+current matrix and correction checks are in `evidence/G1/correction-2026-10-16/`.
+All design verification remains Not run, and G1 approval remains pending.
 
 ## Per-step result, reason and challenge impact
 
@@ -102,8 +118,10 @@ approved G1.01 only; the remaining numerical choices are presented for review.
 
 - CMOS5L pad/board voltage, thresholds, delays, slew, sink current and load need
   real data; selected budgets are conditional. No unconditional external speed.
-- Original private organizer FAQ not reread. Public rules freshly checked; their
-  private-source attributions stay explicitly unconfirmed in this review.
+- Historical G1 work did not reread the original private organizer FAQ. Current
+  Notion MASTER/D09 record a later original-email review; this correction read
+  those records, not the email. The source addendum in g1-correction.md preserves
+  that distinction and does not qualify pad electrical behavior.
 - Program fit, memory implementation, achieved clock and routed capacity need
   candidate evidence. Failed mapping requires change review, not silent waiver.
 - 8x4 still conditional and unused. Official cutoff/timezone and final submission
@@ -142,7 +160,7 @@ request, not to verify hardware. Notion MCP supplies project control records;
 Git supplies local artifact history. AI assistance is disclosed and is not
 independent human certification.
 
-## Final document-review outcome
+## Revision 1.0 document-review outcome (historical)
 
 27/27 document, arithmetic and preservation checks pass in the project .venv;
 `git diff --check` passes. This is not27 hardware tests. Five pre-existing modified
@@ -155,6 +173,10 @@ cancellation, fault priority, NACK diagnostic scope, malformed COMMIT handling,
 SPI peer recovery, UART reciprocal arithmetic and reporting tense. See evidence
 integration-review-findings.md, integration-clarifications.md and
 integration-review-closure.md. The review is not independent human certification.
+
+Revision1.1 correction checks: original27 document checks and12 corrected
+document/readback/preservation checks pass; exact outputs are in
+`evidence/G1/correction-2026-10-16/`. These are not hardware tests.
 
 Ready for owner review, not gate acceptance. Fast-I2C input latency compensation,
 actual peer/board/pad qualification and candidate fit remain explicit G2/physical

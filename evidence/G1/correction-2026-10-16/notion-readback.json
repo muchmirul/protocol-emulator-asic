@@ -1,0 +1,58 @@
+{
+  "requirements": {
+    "REQ-002": {
+      "Req ID": "REQ-002",
+      "Statement": "The architecture shall permit protocol changes by loading programs or configuration after fabrication.",
+      "Acceptance": "Baseline examples and at least one previously unimplemented protocol distinct from UART/SPI/I2C run on identical RTL, synthesis parameters and mapped hardware through the same generic loader; only loaded program/configuration changes. REQ-024 protocol selection postdates hardware/interface freeze and independent data/pin-timing checks pass; baseline-only evidence cannot close this requirement.",
+      "Basis": "Competition",
+      "Priority": "Must",
+      "State": "External baseline",
+      "Verification state": "Not run"
+    },
+    "REQ-024": {
+      "Req ID": "REQ-024",
+      "Statement": "After freezing baseline hardware and loader/interface, select and implement at least one previously unimplemented protocol distinct from UART/SPI/I2C without changing RTL, synthesis parameters or mapped hardware.",
+      "Acceptance": "Protocol selection postdates frozen RTL, synthesis-parameter, mapped-hardware and loader/interface hashes; a generic loaded program meets its declared finite resource/electrical/worst-case timing contract using an independent data/pin-timing checker. A UART/SPI/I2C rate/mode/length variation or host offload of the claimed timed behavior is not sufficient. Preserve failed attempts; if hardware changes, re-freeze and select a different unimplemented protocol.",
+      "Basis": "Project target",
+      "Priority": "Must",
+      "State": "Proposed",
+      "Verification state": "Not run"
+    },
+    "REQ-005": {
+      "Req ID": "REQ-005",
+      "Statement": "The submitted repository shall be public and open source, with RTL, tests, architecture/ISA or configuration documentation, tools, examples and verification write-up.",
+      "Acceptance": "Public release URLs work; licenses and third-party provenance are reviewed; required files and matching physical reports are present. Team/entry identity is recorded and the current one-entry-per-team rule is checked before submission; duplicate or unconfirmed team entries block release.",
+      "Basis": "Competition",
+      "Priority": "Must",
+      "State": "External baseline",
+      "Verification state": "Not run"
+    },
+    "REQ-007": {
+      "Req ID": "REQ-007",
+      "Statement": "The complete entry shall be submitted by January 18, 2027 using the official submission process.",
+      "Acceptance": "Actual official receipt and release record unambiguously link the same team/entry, public repository, release commit and on-time timestamp within the confirmed cutoff; the REQ-005 one-entry-per-team check is recorded. Recheck exact cutoff time/time zone and final form; internal target is January 11.",
+      "Basis": "Competition",
+      "Priority": "Must",
+      "State": "External baseline",
+      "Verification state": "Not run"
+    }
+  },
+  "review_states": {
+    "G1 In review": true,
+    "G1.01 Done": true,
+    "G1.02 Review": true,
+    "G1.03 Review": true,
+    "G1.04 Review": true,
+    "G1.05 Review": true,
+    "G1.06 Review": true,
+    "G1.07 Review": true,
+    "G4.07 Backlog": true,
+    "G5.05 Backlog": true
+  },
+  "content_checks": {
+    "D08 one-entry checklist": true,
+    "G4.07 freeze before protocol selection": true,
+    "G5.05 corrected acceptance": true,
+    "MASTER correction note": true
+  }
+}

@@ -1,0 +1,90 @@
+{
+  "scope": "G1 revision1.1 document consistency/readback/preservation only; no hardware tests",
+  "checks": {
+    "all_28_ids_and_classifications_preserved": {
+      "pass": true,
+      "detail": "Same 28 IDs, titles, basis, priority and accountability; 26 Must unchanged"
+    },
+    "all_design_obligations_not_run": {
+      "pass": true,
+      "detail": "No acceptance correction is a hardware result"
+    },
+    "sources_resolve": {
+      "pass": true,
+      "detail": "Source references resolve; presence is not independent authentication"
+    },
+    "all_markdown_obligations_match_current_matrix": {
+      "pass": true,
+      "detail": {
+        "mismatches": [],
+        "normalization": "Whitespace and en-dash versus .. range typography only"
+      }
+    },
+    "only_four_audited_requirement_rows_changed": {
+      "pass": true,
+      "detail": [
+        "REQ-002",
+        "REQ-005",
+        "REQ-007",
+        "REQ-024"
+      ]
+    },
+    "complete_acceptance_fields": {
+      "pass": true,
+      "detail": "All obligations retain method, assumptions, pass/fail, artifact and stage"
+    },
+    "notion_requirement_readback_matches": {
+      "pass": true,
+      "detail": "Four live rows match corrected acceptance and retain original class/priority/state/Not run"
+    },
+    "notion_review_states_unchanged": {
+      "pass": true,
+      "detail": {
+        "review_states": {
+          "G1 In review": true,
+          "G1.01 Done": true,
+          "G1.02 Review": true,
+          "G1.03 Review": true,
+          "G1.04 Review": true,
+          "G1.05 Review": true,
+          "G1.06 Review": true,
+          "G1.07 Review": true,
+          "G4.07 Backlog": true,
+          "G5.05 Backlog": true
+        },
+        "content_checks": {
+          "D08 one-entry checklist": true,
+          "G4.07 freeze before protocol selection": true,
+          "G5.05 corrected acceptance": true,
+          "MASTER correction note": true
+        }
+      }
+    },
+    "user_implementation_files_unchanged": {
+      "pass": true,
+      "detail": {
+        "count": 11,
+        "mismatches": []
+      }
+    },
+    "original_specification_evidence_unchanged": {
+      "pass": true,
+      "detail": {
+        "count": 30,
+        "mismatches": []
+      }
+    },
+    "revision_1_0_manifest_valid_at_recorded_commit": {
+      "pass": true,
+      "detail": {
+        "commit": "8efdccdf64bfc7c5a9056a0f3e21fa7d680ef632",
+        "mismatches": []
+      }
+    },
+    "original_27_document_checks_still_pass": {
+      "pass": true,
+      "detail": "Historical plan/arithmetic/preservation only; not new-protocol execution"
+    }
+  },
+  "pass": true
+}

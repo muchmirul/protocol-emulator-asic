@@ -1,12 +1,38 @@
 # G1.01 — Requirements classification and initial scope
 
-Current requirements package: revision1.0, 2026-10-16. Notion remains the master
+Current requirements package: revision1.1, 2026-10-16. Notion remains the master
 register; local documents are versioned review artifacts, not a second live board.
 The owner approved the G1.01 classification and initial scope in conversation;
 Notion records G1.01 Done. Its original revision0.1 review and matrix below are
 retained as dated history (including then-Proposed/Not run states), not current
 approval status. The original evidence manifest binds commit606f60e, not this
 later document revision. G1.02-G1.07 disposition is recorded in `g1-review.md`.
+
+## Current correction — revision 1.1, 2026-10-16
+
+User requested correction after the rules-coverage recheck. This section
+supersedes the weaker held-out-case alternative in the historical G1.01 tables
+below; it does not rewrite that approved snapshot or imply G1 gate approval.
+
+- **REQ-002 / REQ-024:** new-protocol closure requires at least one previously
+  unimplemented protocol distinct from UART/SPI/I2C, selected only after hardware
+  freeze. Identical RTL, synthesis parameters, mapped hardware and loader must
+  execute its generic loaded program; independent data and pin-timing checks
+  must pass within implemented resources. A rate, mode or length variation of a
+  baseline protocol is extra stress evidence, not a substitute. Do not select
+  the held-out protocol now or offload the ASIC's claimed timed behavior to a host.
+- **REQ-005 / REQ-007:** G7 must record team/entry identity, confirm the current
+  one-entry-per-team rule, reject duplicate team entries and link the actual
+  submission receipt to the entry and release commit.
+- These are corrected acceptance methods; the organizer requires new-protocol
+  programmability, not this particular freeze/test procedure. Numerical workload,
+  memory, pin, clock and timer proposals are unchanged. All design evidence
+  remains Not run. See `verification-plan.md` and the revision1.1 matrix in
+  `evidence/G1/correction-2026-10-16/`.
+- Current Notion MASTER/D09 record a later original-FAQ review. This correction
+  reads that source-review record, not the private email itself; it preserves
+  the historical source limitations below. Detailed provenance is in
+  `g1-correction.md`.
 
 ## Complete G1 package
 

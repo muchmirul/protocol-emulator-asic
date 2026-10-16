@@ -83,3 +83,24 @@ for those files is claimed. No RTL/SDC/tool/PDK/allocation constants changed.
 All design verification remains separate from G1 document/calculation checks.
 Work local-only; no push or public release. Notion is master, Git contains the
 versioned review snapshot and reproducibility evidence.
+
+## 2026-10-16 — G1 revision 1.1 acceptance correction
+
+User requested correction of the rules/Notion recheck findings. REQ-002/V02 and
+REQ-024/V24 now require at least one previously unimplemented protocol distinct
+from UART/SPI/I2C, selected after hardware freeze, through the same generic loader
+on identical RTL/synthesis parameters/mapped hardware with independent data and
+pin-timing checks. Baseline rate/mode/length variations are supplementary stress
+evidence only. No held-out protocol is selected now. REQ-005/V05 and REQ-007/V07
+explicitly check team/entry identity and one entry per team before submission.
+
+Current Notion MASTER/D09 record a later original-FAQ source review; this
+correction read that record, not the private email. Historical G1.01 and G1
+revision1.0 evidence remain immutable at commits606f60e/8efdccd. Current matrix
+and check evidence are in evidence/G1/correction-2026-10-16. See g1-correction.md
+for rationale, source distinction, affected future checks and limitations.
+
+No numeric constants, workload limits, architecture, RTL, tests, configuration,
+PDK/tool pins or publication permission changed. G1.01 remains approved; G1.02–
+G1.07 and G1 gate remain owner-approval pending. All design obligations Not run;
+no G2 implementation, hardware test, physical run or public push is authorized.

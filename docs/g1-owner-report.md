@@ -1,6 +1,6 @@
 # G1 — Owner review report
 
-Date: 2026-10-16. Status: **awaiting your approval** for G1.02–G1.07.
+Revision1.1, 2026-10-16. Status: **awaiting your approval** for G1.02–G1.07.
 G1.01 is already approved. This report concerns specifications, not a built chip.
 
 | Step | Main result | Why this approach | Effect on completing the Jane Street challenge |
@@ -12,6 +12,21 @@ G1.01 is already approved. This report concerns specifications, not a built chip
 | G1.05 — Verification plan | All 26 Must requirements have planned checks, assumptions, failure conditions and evidence paths | Define what would fail before writing hardware; use independent pin monitors | Creates credible, reproducible evidence instead of unsupported claims of flexibility |
 | G1.06 — Reset and faults | Explicit safe startup, image validity, stop, timeout, error and recovery behavior | Partial programs or failed transfers must not cause uncontrolled execution or pin activity | Allows safe repeated reprogramming and useful failure diagnosis on fixed silicon |
 | G1.07 — Review | Cross-check the contracts and record remaining risks and evidence limitations | Catch mismatched timing, pin, memory and recovery assumptions before G2 | Provides a coherent requirements baseline for architecture selection |
+
+## Correction included in this review
+
+- **New-protocol evidence:** at least one previously unimplemented protocol
+  distinct from UART/SPI/I2C must be selected after hardware freeze and pass
+  independent data/pin-timing checks on unchanged hardware and the same generic
+  loader. A baseline rate/mode/length variation is not enough. No held-out
+  protocol is selected now; this is our evidence method, not an official test recipe.
+- **Submission eligibility:** record team/entry identity and explicitly check
+  one entry per team before submitting; link the receipt to that entry and commit.
+- Current Notion records a later original-FAQ source review. Historical G1 evidence
+  is preserved. This correction read that record, not the private email.
+
+These changes correct acceptance coverage, not hardware. Numerical constants
+and all workload/electrical limits remain unchanged. See `docs/g1-correction.md`.
 
 ## New project choices to approve
 
@@ -48,9 +63,9 @@ G1.01 is already approved. This report concerns specifications, not a built chip
 
 Exact wire timing, electrical assumptions, framing, state and error tables are
 in the detailed documents. Rates still need pad/board characterization before
-unconditional external-speed claims. The original private organizer FAQ was not
-reread. Architecture fit, implemented clock, protocol correctness and physical
-closure still need future evidence.
+unconditional external-speed claims. The original G1 source-review limitation is
+preserved; the later Notion FAQ review is described above. Architecture fit,
+implemented clock, protocol correctness and physical closure need future evidence.
 
 ## Files to review
 
@@ -62,6 +77,7 @@ closure still need future evidence.
 - docs/reset-recovery.md — safe states, faults and recovery
 - docs/g1-decisions.md — detailed reasons and alternatives
 - docs/g1-review.md — technical review and evidence
+- docs/g1-correction.md — corrected acceptance, source addendum and change impact
 
 ## Approval question
 

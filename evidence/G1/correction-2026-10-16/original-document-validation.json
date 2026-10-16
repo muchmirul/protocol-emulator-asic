@@ -1,0 +1,150 @@
+{
+  "scope": "G1 document/comparison arithmetic checks only; no hardware runs or source-authentication proof",
+  "checks": {
+    "complete_unique_requirement_ids": {
+      "pass": true,
+      "detail": "28 IDs preserved"
+    },
+    "all_must_obligations": {
+      "pass": true,
+      "detail": "26 Must requirements have planned obligations"
+    },
+    "obligations_have_failure_and_environment": {
+      "pass": true,
+      "detail": "Method, assumptions, pass/fail and artifact required"
+    },
+    "source_keys_present_not_authenticated": {
+      "pass": true,
+      "detail": "Source identities/revisions assigned, including source-authentication limitation"
+    },
+    "no_design_execution_claim": {
+      "pass": true,
+      "detail": "Plan is not verification success"
+    },
+    "watchdog_representable_21_bits": {
+      "pass": true,
+      "detail": "2M tick watchdog count fits21bits"
+    },
+    "stretch_timeout_representable_16_bits": {
+      "pass": true,
+      "detail": "22k tick timeout fits16bits"
+    },
+    "host_timeout_width_explicit": {
+      "pass": true,
+      "detail": "65536 literal terminal count needs17bits;16bit overflow is an implementation alternative"
+    },
+    "raw_storage_max": {
+      "pass": true,
+      "detail": "2304raw bits excluding metadata/control/CDC/timers"
+    },
+    "raw_with_host_staging_max": {
+      "pass": true,
+      "detail": "2688raw bits including24+24host staging; excludes remaining state"
+    },
+    "stretch_timeout_has_margin": {
+      "pass": true,
+      "detail": "Even fastest clock allows1ms event plus5us detection/rise allowance; actual electrical contract separate"
+    },
+    "bounded_i2c_fits_run": {
+      "pass": true,
+      "detail": {
+        "conservative_seconds": 0.05280526315789474,
+        "earliest_watchdog_seconds": 0.0999900009999
+      }
+    },
+    "bounded_uart_fits_12ms_deadline": {
+      "pass": true,
+      "detail": {
+        "seconds": 0.011410039481105472
+      }
+    },
+    "bounded_spi_fits_350us_deadline": {
+      "pass": true,
+      "detail": {
+        "seconds": 0.00030700000000000004
+      }
+    },
+    "uart_proposed_phase_budget": {
+      "pass": true,
+      "detail": {
+        "bit_fraction": 0.3553934010152269,
+        "scope": "allocated margin, not unknown receiver proof"
+      }
+    },
+    "spi_two_cycle_critical_budget": {
+      "pass": true,
+      "detail": {
+        "nanoseconds": 440.01000100010003,
+        "scope": "conditional Lin/Lout budgets, not achieved path"
+      }
+    },
+    "i2c_fast_data_response_budget": {
+      "pass": true,
+      "detail": {
+        "nanoseconds": 750.0200020002001
+      }
+    },
+    "i2c_pullup_window": {
+      "pass": true,
+      "detail": {
+        "min_ohm": 1021.6666666666666,
+        "max_ohm": 3540.658562492623
+      }
+    },
+    "i2c_passive_rise_window": {
+      "pass": true,
+      "detail": {
+        "min_ns": 35.417139999999996,
+        "max_ns": 195.72630000000004,
+        "scope": "ideal RC estimate, qualification still required"
+      }
+    },
+    "host_input_pin_budget": {
+      "pass": true,
+      "detail": "request nibble+valid+ready+stop+reserved"
+    },
+    "host_output_pin_budget": {
+      "pass": true,
+      "detail": "response nibble+requestready+responsevalid+running+alert"
+    },
+    "host_begin_envelope_length": {
+      "pass": true,
+      "detail": "architecture,format,length,entry,CRC and4policybytes"
+    },
+    "host_capability_length": {
+      "pass": true,
+      "detail": "DISCOVER bounded24bytepayload"
+    },
+    "image_block_frame_fits": {
+      "pass": true,
+      "detail": "WRITE_IMAGE offset+16 and ARM_DATA counts+16 fit staging"
+    },
+    "crc_contract_reference_vector": {
+      "pass": true,
+      "detail": "document algorithm matches common vector; not DUT loader tested"
+    },
+    "preexisting_modified_files_unchanged": {
+      "pass": true,
+      "detail": {
+        "count": 5,
+        "mismatches": []
+      }
+    },
+    "preexisting_untracked_files_unchanged": {
+      "pass": true,
+      "detail": {
+        "count": 6,
+        "mismatches": []
+      }
+    }
+  },
+  "pass": true,
+  "clock_hz": {
+    "min": 19998000.0,
+    "max": 20002000.0
+  },
+  "run_timeout_ms": {
+    "min": 99.9900009999,
+    "max": 100.0100010001
+  }
+}

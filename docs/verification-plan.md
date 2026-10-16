@@ -1,9 +1,11 @@
 # G1.05 — Verification plan and requirements matrix
 
-Revision 1.0, 2026-10-16. Plan only: all design verification obligations below
+Revision 1.1, 2026-10-16. Plan only: all design verification obligations below
 are NOT RUN. G1 document arithmetic/traceability checks are separate evidence.
 Notion remains master for requirements and review state. Machine-readable,
-dated matrix: `evidence/G1/specification-2026-10-16/verification-matrix.json`.
+dated current matrix: `evidence/G1/correction-2026-10-16/verification-matrix.json`.
+The revision1.0 matrix/evidence stays immutable at commit8efdccd. See
+`g1-correction.md` for the user-requested acceptance corrections and source update.
 
 ## Approach and reason
 
@@ -61,8 +63,10 @@ unavailable. Current ChipSim project does not establish these proofs.
 
 Every row lists the assumptions, pass condition, negative check and planned
 artifact. There are 26 Must rows,1Should and1Deferred/Could; all are mapped. Source
-revisions use the keys below. The original FAQ was not reread; original source
-authentication stays a disclosed limitation, not silently repaired by a test.
+revisions use the keys below. Historical G1 work did not reread the original FAQ.
+Current Notion MASTER/D09 record a later original-email review; this correction
+read those records, not the private email. Preserve that distinction and the
+original source evidence; no document test authenticates private correspondence.
 
 - **PUB-2026-10-16:** Official public announcement, publication 2026-09-10, refresh 2026-10-16 (source audit records fetch outcome).
 - **FAQ-2026-10-10:** Organizer FAQ as recorded in existing Notion D09 revision 0.1; original email not reread; external attribution not independently authenticated here.
@@ -71,6 +75,8 @@ authentication stays a disclosed limitation, not silently repaired by a test.
 - **D05-0.1:** Notion D05 verification plan revision 0.1; tailored engineering policy, no standard-conformance claim.
 - **D07-0.1:** Notion D07 review/change-control revision 0.1; self-review permitted with explicit limitation.
 - **FLOW-G0:** Pinned G0 official CMOS5L template/action/PDK plus final counter reports; not current dirty RTL qualification.
+- **CORRECTION-1.1:** User-requested acceptance correction,2026-10-16; the held-out procedure is our engineering method, not an organizer-prescribed test.
+- **NOTION-FAQ-REVIEW-2026-10-16:** Current MASTER/D09 record the later original FAQ review; read as a source-review record, not a direct email reread or measured electrical qualification.
 
 ### REQ-001 — Official CMOS5L implementation flow (Must)
 Sources: PUB-2026-10-16. Execution: **NOT RUN**.
@@ -81,12 +87,12 @@ Sources: PUB-2026-10-16. Execution: **NOT RUN**.
 - Planned artifact: `evidence/G6/<run>/manifest-and-official-reports`.
 
 ### REQ-002 — Post-fabrication reprogramming (Must)
-Sources: PUB-2026-10-16. Execution: **NOT RUN**.
-- **V02-FIXED-HW**, Inspection / simulation / demonstration; stageG4.
-- Environment: One exact RTL, synthesis-parameter and mapped-hardware revision; load transport and finite operating envelope.
-- Pass: Baseline examples run by changing program/configuration only; freeze hashes unchanged across cases.
-- Failure check: Alter RTL or mapping parameters to make a case run; comparison must reject same-hardware claim.
-- Planned artifact: `evidence/G4/<run>/hardware-and-program-hashes+pin-checks`.
+Sources: PUB-2026-10-16, CORRECTION-1.1. Execution: **NOT RUN**.
+- **V02-FIXED-HW**, Inspection / simulation / demonstration; stageG4 baseline; G5 closure.
+- Environment: One exact RTL, synthesis-parameter and mapped-hardware revision; generic loader and finite operating envelope; V24 held-out protocol selection after hardware freeze.
+- Pass: Baseline examples run by loaded program/configuration changes only; closure also requires V24: at least one previously unimplemented protocol distinct from UART/SPI/I2C, selected after hardware freeze, passes independent data and pin-timing checks on the same hardware.
+- Failure check: Changing RTL, synthesis parameters or mapped hardware; accepting only baseline examples or a rate/mode/length variation; or offloading the claimed timed protocol behavior to the host rejects new-protocol closure.
+- Planned artifact: `evidence/G4/<run>/hardware-and-program-hashes+pin-checks; evidence/G5/<run>/heldout-selection-and-results`.
 
 ### REQ-003 — Digital pin budget (Must)
 Sources: FAQ-2026-10-10. Execution: **NOT RUN**.
@@ -105,11 +111,11 @@ Sources: FAQ-2026-10-10. Execution: **NOT RUN**.
 - Planned artifact: `evidence/G7/<run>/clean-replay.log+image-hashes`.
 
 ### REQ-005 — Public complete submission (Must)
-Sources: FAQ-2026-10-10, PUB-2026-10-16. Execution: **NOT RUN**.
+Sources: FAQ-2026-10-10, PUB-2026-10-16, CORRECTION-1.1, NOTION-FAQ-REVIEW-2026-10-16. Execution: **NOT RUN**.
 - **V05-SUBMISSION**, Inspection; stageG7.
-- Environment: Publication separately authorized by owner; official submission contents rechecked.
-- Pass: Public links work; source/tests/docs/tools/examples/verification and matching physical reports present; licenses/private-data review recorded.
-- Failure check: Missing artifact/license, inaccessible link or exposed private correspondence blocks publishing.
+- Environment: Publication separately authorized by owner; current official submission contents and one-entry-per-team rule rechecked.
+- Pass: Public links work; source/tests/docs/tools/examples/verification and matching physical reports present; licenses/private-data review recorded; team/entry identity recorded and one-entry-per-team check passes before submission.
+- Failure check: Missing artifact/license, inaccessible link, exposed private correspondence, duplicate team entry or unconfirmed team/entry identity blocks release.
 - Planned artifact: `evidence/G7/<release>/submission-checklist`.
 
 ### REQ-006 — External-component disclosure (Must)
@@ -121,11 +127,11 @@ Sources: FAQ-2026-10-10. Execution: **NOT RUN**.
 - Planned artifact: `evidence/G4/<board>/electrical-review`.
 
 ### REQ-007 — Submission before organizer cutoff (Must)
-Sources: FAQ-2026-10-10, PUB-2026-10-16. Execution: **NOT RUN**.
+Sources: FAQ-2026-10-10, PUB-2026-10-16, CORRECTION-1.1, NOTION-FAQ-REVIEW-2026-10-16. Execution: **NOT RUN**.
 - **V07-RECEIPT**, Inspection; stageG7.
-- Environment: Official final form and exact cutoff/timezone confirmed before submission; internalJan11 target.
-- Pass: Actual submission receipt identifies repository/release commit and timestamp within confirmed cutoff.
-- Failure check: Sign-up receipt mistaken for submission or late/unknown deadline rejects completion.
+- Environment: Official final form, exact cutoff/timezone and one-entry-per-team eligibility confirmed before submission; internalJan11 target.
+- Pass: Actual official submission receipt and release record unambiguously link the same team/entry, repository/release commit and on-time timestamp within confirmed cutoff; V05 one-entry-per-team check recorded.
+- Failure check: Sign-up mistaken for submission, duplicate team entry, missing team/entry identity or late/unknown cutoff rejects completion.
 - Planned artifact: `evidence/G7/<release>/receipt-and-cutoff-record`.
 
 ### REQ-008 — Reset and loss-of-state recovery (Must)
@@ -257,11 +263,11 @@ Sources: SCOPE-0.1, CONTRACT-1.0. Execution: **NOT RUN**.
 - Planned artifact: `evidence/G2/<review>/candidate-comparison`.
 
 ### REQ-024 — Held-out protocol after freeze (Must)
-Sources: SCOPE-0.1, CONTRACT-1.0. Execution: **NOT RUN**.
+Sources: SCOPE-0.1, CONTRACT-1.0, CORRECTION-1.1. Execution: **NOT RUN**.
 - **V24-HELDOUT**, Hash inspection / independent protocol demonstration; stageG5.
-- Environment: Hardware freeze hash predates case choice; candidate fixed RTL/parameters and implemented resources.
-- Pass: New case selected after freeze mapped, checked and timed on identical hardware; program/checker hashes recorded.
-- Failure check: Choose case before freeze or modify hardware to succeed; invalidate held-out success and record failure/reopen decision.
+- Environment: RTL, synthesis parameters, mapped-hardware and loader/interface freeze hashes predate protocol selection; finite implemented resources; no held-out protocol selected at G1.
+- Pass: At least one previously unimplemented protocol distinct from UART/SPI/I2C is selected after hardware freeze, mapped using generic loaded operations through the same loader, and meets its declared finite resource/electrical/worst-case timing contract using an independent data/pin-timing checker on identical RTL, synthesis parameters and mapped-hardware hashes; selection, program and checker hashes recorded.
+- Failure check: Preselecting the protocol before freeze, changing frozen hardware/parameters/loader, accepting only a UART/SPI/I2C rate/mode/length variation, or host offload of claimed timed behavior invalidates held-out success. Preserve failed attempts; after a hardware change, re-freeze and select a different unimplemented protocol.
 - Planned artifact: `evidence/G5/<run>/heldout-selection-and-results`.
 
 ### REQ-025 — Configuration and change control (Must)

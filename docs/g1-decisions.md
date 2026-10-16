@@ -1,6 +1,6 @@
 # G1 — Decisions and reasons
 
-Revision 1.0, 2026-10-16. This is the reasoning record for completing G1. It
+Revision 1.1, 2026-10-16. This is the reasoning record for completing G1. It
 retains owner-approved G1.01 scope. New numeric limits are project specification
 choices for architecture evaluation, not organizer mandates or achieved results.
 Final interpretation and gate disposition live in `g1-review.md` and Notion.
@@ -16,6 +16,25 @@ choices below are proposed for that review, not already owner-approved.
 | G1.05 | Contract-derived independent pin monitors plus architectural model, directed corners, fault tests and targeted formal plan | Prevent common RTL/checker errors and define failure before code exists; keeps requirement traceability complete | Loopback-only tests or code coverage alone can accept two matching bugs; one random seed is not coverage |
 | G1.06 | Explicit validity/state/error rules, independent stop/watchdog, reset control not every RAM word, passive safe pins | Prevent execution of partial/uninitialized images and unsafe pin activity without forcing costly RAM reset hardware | Resetting all memory can prevent SRAM use; automatic bus clearing can alter external devices unexpectedly; silently restarting after a fault hides errors |
 | G1.07 | Cross-document numeric/source/coverage audit and D07 explicit self-review | Gives G2 a consistent bounded baseline; allows requirements completion without pretending physical implementation is done | Task counts, calendar dates or an AI confidence statement are not gate evidence |
+
+## Acceptance correction — revision 1.1
+
+The user requested correction of the rules audit findings. Baseline examples
+alone do not establish new-protocol programmability; allowing only a materially
+different baseline case could leave the central claim untested. V02/V24 now
+require a previously unimplemented protocol distinct from UART/SPI/I2C, chosen
+after hardware freeze, through the same loader on unchanged hardware with an
+independent data/pin-timing checker. Baseline variations remain useful stress
+cases but cannot alone close this claim. Do not preselect the held-out protocol.
+This is an internal verification method, not an organizer-mandated procedure.
+
+V05/V07 and Notion D08 also require team/entry identity and an explicit
+one-entry-per-team check. See `g1-correction.md` for sources and change impact.
+No numerical bounds changed. G2 must assess how the combined finite image,
+buffer, no-streaming, host-pin and timeout limits constrain useful future
+protocols; failed mappings require reviewed changes, not silent relaxation.
+The host may provide clock/loading/status, not substitute for the ASIC's claimed
+timed protocol behavior. No G2 work or hardware qualification is performed here.
 
 ## Selected bounds and rationale
 
