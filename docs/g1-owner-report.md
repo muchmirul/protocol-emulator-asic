@@ -1,5 +1,12 @@
 # G1 — Owner review report
 
+> **Owner approval — 2026-10-16:** G1 is approved as a **provisional baseline for G2**.
+> See [g1-approval.md](g1-approval.md) for the questionnaire decisions and conditions.
+> Resource targets are temporary; detailed timing/electrical/interface proposals
+> remain assumptions to test. Material changes need owner review. Pending-approval
+> wording in the earlier review text below is historical, not the current status.
+> This approval is not hardware verification or public-release permission.
+
 Revision1.1, 2026-10-16. Status: **awaiting your approval** for G1.02–G1.07.
 G1.01 is already approved. This report concerns specifications, not a built chip.
 

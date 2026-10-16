@@ -1,5 +1,12 @@
 # G1.02 — Bounded protocol workloads and timing contracts
 
+> **Owner approval — 2026-10-16:** G1 is approved as a **provisional baseline for G2**.
+> See [g1-approval.md](g1-approval.md) for the questionnaire decisions and conditions.
+> Resource targets are temporary; detailed timing/electrical/interface proposals
+> remain assumptions to test. Material changes need owner review. Pending-approval
+> wording in the earlier review text below is historical, not the current status.
+> This approval is not hardware verification or public-release permission.
+
 Revision 0.2 review draft, 2026-10-16. **Self-reviewed; ready for owner review, not approved.** These are proposed requirements and arithmetic, not measured hardware capability. No RTL, configuration, tests, git state or Notion state was changed by this work. The latest parent coordination file was read; all constants below use its final decisions, not earlier discussions.
 
 ## 1. Main result, reasoning and challenge contribution

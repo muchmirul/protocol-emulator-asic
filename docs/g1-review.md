@@ -1,5 +1,12 @@
 # G1 — System requirements review and per-step report
 
+> **Owner approval — 2026-10-16:** G1 is approved as a **provisional baseline for G2**.
+> See [g1-approval.md](g1-approval.md) for the questionnaire decisions and conditions.
+> Resource targets are temporary; detailed timing/electrical/interface proposals
+> remain assumptions to test. Material changes need owner review. Pending-approval
+> wording in the earlier review text below is historical, not the current status.
+> This approval is not hardware verification or public-release permission.
+
 Revision 1.1 review candidate,2026-10-16. **Disposition: IN REVIEW; OWNER APPROVAL
 PENDING.** User explicitly requested each step's main result, reason and impact
 on completing the Jane Street challenge, then an approval question. G1.01 was

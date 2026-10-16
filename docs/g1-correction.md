@@ -1,5 +1,12 @@
 # G1 revision 1.1 — Acceptance corrections
 
+> **Owner approval — 2026-10-16:** G1 is approved as a **provisional baseline for G2**.
+> See [g1-approval.md](g1-approval.md) for the questionnaire decisions and conditions.
+> Resource targets are temporary; detailed timing/electrical/interface proposals
+> remain assumptions to test. Material changes need owner review. Pending-approval
+> wording in the earlier review text below is historical, not the current status.
+> This approval is not hardware verification or public-release permission.
+
 Date: 2026-10-16. User authorized the correction, not G1 gate approval.
 G1.01 remains owner-approved; G1.02–G1.07 remain Review and G1 In review.
 This is a specification/acceptance correction, not hardware verification.

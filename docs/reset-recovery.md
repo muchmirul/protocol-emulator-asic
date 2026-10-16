@@ -1,5 +1,12 @@
 # G1.06 — Reset, invalid-request and recovery contract
 
+> **Owner approval — 2026-10-16:** G1 is approved as a **provisional baseline for G2**.
+> See [g1-approval.md](g1-approval.md) for the questionnaire decisions and conditions.
+> Resource targets are temporary; detailed timing/electrical/interface proposals
+> remain assumptions to test. Material changes need owner review. Pending-approval
+> wording in the earlier review text below is historical, not the current status.
+> This approval is not hardware verification or public-release permission.
+
 Revision 0.1, 2026-10-16. Companion to G1.03 wire revision 1. Specification only: no protocol RTL, reset implementation, test pass, formal proof, pad characterization or silicon result is claimed. Principal requirements: REQ-008/012/013/014/015/019/021/022. G1.03 defines frames/opcodes, masks and buffers; G1.02 defines protocol workload/timing limits. This document defines their lifecycle and priorities, not an ISA.
 
 ## 1. Decisions and reasons

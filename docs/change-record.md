@@ -1,5 +1,22 @@
 # Baseline change record
 
+## 2026-10-16 — G1 owner approval with temporary targets
+
+Owner completed the short questionnaire and answered "ok approve" to the final
+G1 provisional-baseline/G2 question. See `g1-approval.md` for exact scope and
+conditions. Bounded workloads, host adapter/preload-run-read, independent
+verification and fail-closed safety are accepted. Resource figures remain
+initial comparison targets; actual budgets must follow evidence. Detailed
+numerical timing/electrical/interface proposals are working assumptions, not
+certified capabilities; material changes require owner review before freeze.
+
+G1.02–G1.07 specification/review deliverables are approved, and G1 is approved
+for progression to G2 with those conditions. All design verification stays Not
+run. No architecture selected, constants changed, hardware jobs or public push.
+Existing implementation files and historical evidence are preserved. Current
+document approval annotations supersede their historical pending-review text;
+evidence/G1/approval-2026-10-16 records readbacks and preservation checks.
+
 ## 2026-10-13 — G0.01 development baseline
 
 Created a local project from the official CMOS5L template. Pinned the official
