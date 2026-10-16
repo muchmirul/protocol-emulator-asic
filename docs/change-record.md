@@ -65,3 +65,21 @@ Nine structural document checks pass using the project .venv interpreter.
 Scope awaits owner review; no requirements Approved/Verified and no G1 gate pass.
 No RTL, tests, clock/area/pin constants, tool pins or project targets changed.
 No new hardware/tool-flow verification is claimed and nothing was pushed.
+
+## 2026-10-16 — G1 specification package
+
+Owner-approved G1.01 scope retained; complete protocol timing, host/pin/service,
+resource, verification-plan and reset/recovery specifications added for G1.02-
+G1.07. See g1-decisions.md for selected values, reasons and alternatives. These
+are specification choices, not implemented constants: finite16-byte payloads,
+128..256-byte image exploration,20MHz provisional comparison clock +/-100ppm,
+2,000,000-cycle run watchdog,65,536-cycle host timeout, bounded I2C stretching.
+No architecture selected and no required behavior silently dropped. G1 review
+records exact final outcome and remaining scoped external risks.
+
+Existing uncommitted protocol RTL/config/tests and architecture draft belong to
+other work and are preserved byte-for-byte. No simulation or physical result
+for those files is claimed. No RTL/SDC/tool/PDK/allocation constants changed.
+All design verification remains separate from G1 document/calculation checks.
+Work local-only; no push or public release. Notion is master, Git contains the
+versioned review snapshot and reproducibility evidence.

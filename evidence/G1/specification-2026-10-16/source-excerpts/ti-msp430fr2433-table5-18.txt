@@ -1,0 +1,43 @@
+Source: TI MSP430FR2433 SLASE59F,December2019,Table5-18p32. Retrieved2026-10-16.
+                                                                              Specifications   31
+                                                          Submit Documentation Feedback
+                                                        Product Folder Links: MSP430FR2433
+MSP430FR2433
+SLASE59F – OCTOBER 2015 – REVISED DECEMBER 2019                                                                                    www.ti.com
+
+
+
+           Table 5-18 lists the characteristics of the eUSCI in SPI slave mode.
+
+                                                   Table 5-18. eUSCI (SPI Slave Mode)
+over recommended ranges of supply voltage and operating free-air temperature (unless otherwise noted) (1)
+                             PARAMETER                                   TEST CONDITIONS               VCC           MIN       MAX      UNIT
+                                                                                                       2V              55
+tSTE,LEAD     STE lead time, STE active to clock                                                                                         ns
+                                                                                                       3V              45
+                                                                                                       2V              20
+tSTE,LAG      STE lag time, Last clock to STE inactive                                                                                   ns
+                                                                                                       3V              20
+                                                                                                       2V                         65
+tSTE,ACC      STE access time, STE active to SOMI data out                                                                               ns
+                                                                                                       3V                         40
+              STE disable time, STE inactive to SOMI high                                              2V                         40
+tSTE,DIS                                                                                                                                 ns
+              impedance                                                                                3V                         35
+                                                                                                       2V               6
+tSU,SI        SIMO input data setup time                                                                                                 ns
+                                                                                                       3V               4
+                                                                                                       2V              12
+tHD,SI        SIMO input data hold time                                                                                                  ns
+                                                                                                       3V              12
+                                                                     UCLK edge to SOMI valid,          2V                         65
+tVALID,SO     SOMI output data valid time (2)                                                                                            ns
+                                                                     CL = 20 pF                        3V                         40
+                                                                                                       2V               5
+tHD,SO        SOMI output data hold time (3)                         CL = 20 pF                                                          ns
+                                                                                                       3V               5
+(1)   fUCxCLK = 1/2tLO/HI with tLO/HI ≥ max(tVALID,MO(Master) + tSU,SI(eUSCI), tSU,MI(Master) + tVALID,SO(eUSCI))
+      For the master parameters tSU,MI(Master) and tVALID,MO(Master), see the SPI parameters of the attached master.
+(2)   Specifies the time to drive the next valid data to the SOMI output after the output changing UCLK clock edge. See the timing diagrams
+      in Figure 5-14 and Figure 5-15.
+(3)   Specifies how long data on the SOMI output is valid after the output changing UCLK clock edge. Se

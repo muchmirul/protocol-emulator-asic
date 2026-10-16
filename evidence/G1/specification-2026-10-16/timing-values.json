@@ -1,0 +1,365 @@
+{
+  "revision": "0.2",
+  "date": "2026-10-16",
+  "status": "self-reviewed draft ready for owner review; not approved; no hardware verification claim",
+  "authority": {
+    "normative": "Vendor/source requirements only where explicitly marked",
+    "project": "All finite sizes, timeouts, rate/tolerance envelopes and conditional latency allocations are project proposals"
+  },
+  "sources": [
+    {
+      "file": "UM10204.pdf",
+      "url": "https://www.nxp.com/docs/en/user-guide/UM10204.pdf",
+      "revision": "NXP UM10204 Rev.7.0, 1 October 2021",
+      "sections": "\u00a7\u00a73.1.1\u20133.1.6,3.1.9\u20133.1.12,3.1.16,6.1 Tables10\u201311/Fig38,7.1 Equations1\u20132",
+      "sha256": "dc91f00f65584e06ef36e26c93bf9d91a95fb3c8a1830a9223e53caf678b36af",
+      "bytes": 750958,
+      "fetch_date_utc": "2026-10-16"
+    },
+    {
+      "file": "ATmega328P.pdf",
+      "url": "https://ww1.microchip.com/downloads/en/DeviceDoc/Atmel-7810-Automotive-Microcontrollers-ATmega328P_Datasheet.pdf",
+      "revision": "Atmel ATmega328P 7810D\u2013AVR\u201301/15",
+      "sections": "\u00a719.4 p147\u2013148;\u00a7\u00a719.8.1\u201319.8.3 pp155\u2013158/Table19-2",
+      "sha256": "fb84858d0b12c695a12b13f0c74b962d81210247d440c7a24c0ed23dfabfdfaf",
+      "bytes": 8585103,
+      "fetch_date_utc": "2026-10-16"
+    },
+    {
+      "file": "msp430fr2433.pdf",
+      "url": "https://www.ti.com/lit/ds/symlink/msp430fr2433.pdf",
+      "revision": "TI MSP430FR2433 SLASE59F, revised December 2019",
+      "sections": "\u00a75.3 p16;\u00a75.11.7 Table5-18 p32/Figs5-14\u201315 p33",
+      "sha256": "70c1ef07c0fc79ff4625533a9aba76a610f5a757a2857e3d7afa50ab1a6cf1e7",
+      "bytes": 2676717,
+      "fetch_date_utc": "2026-10-16"
+    },
+    {
+      "file": "slau445i.pdf",
+      "url": "https://www.ti.com/lit/ug/slau445i/slau445i.pdf",
+      "revision": "TI MSP430FR4xx/FR2xx User Guide SLAU445I, revised March 2019",
+      "sections": "\u00a7\u00a723.2\u201323.3.6.1 pp604\u2013610/Fig23-4;\u00a723.4.1 p613/Table23-3",
+      "sha256": "51a7bf416ee131898fa0c9da2efa72058caff887112a5da526783e7cd4ebddcf",
+      "bytes": 4015801,
+      "fetch_date_utc": "2026-10-16"
+    }
+  ],
+  "shared": {
+    "one_active_protocol": true,
+    "uart_tx_rx_simultaneous": false,
+    "program_capacity_exploration_bytes": [
+      128,
+      256
+    ],
+    "tx_buffer_bytes": 16,
+    "rx_buffer_bytes": 16,
+    "host_data_service_during_run": false,
+    "clock": {
+      "status": "provisional selected source requirement, not measured",
+      "nominal_hz": 20000000,
+      "tolerance_ppm": 100,
+      "min_hz": 19998000,
+      "max_hz": 20002000
+    },
+    "run_watchdog_ticks": 2000000,
+    "run_watchdog_min_ms": 99.9900009999,
+    "run_watchdog_max_ms": 100.0100010001,
+    "run_counter_min_bits": 21,
+    "host_watchdog_ticks": 65536,
+    "safe_uio_oe_mask": 0,
+    "pin_aliases": {
+      "uart": {
+        "tx": 0,
+        "rx": 1
+      },
+      "spi": {
+        "sclk": 0,
+        "mosi": 1,
+        "miso": 2,
+        "cs_n": 3
+      },
+      "i2c": {
+        "scl": 0,
+        "sda": 1
+      }
+    }
+  },
+  "uart": {
+    "workloads": [
+      "U-TX",
+      "U-RX"
+    ],
+    "source": "U \u00a7\u00a719.4,19.8.1\u201319.8.3/Table19-2",
+    "format": "8N1 LSB-first",
+    "baud": 115200,
+    "data_bytes_min": 1,
+    "data_bytes_max": 16,
+    "adjacent_frames": true,
+    "local_mean_baud_error_fraction": 0.005,
+    "peer_mean_baud_error_fraction": 0.015,
+    "worst_pair_relative_baud_error_fraction": 0.02030456852791862,
+    "edge_displacement_bound_bit_fraction": 0.02,
+    "edge_displacement_definition": "Each edge relative to ideal frame grid, not cumulative per-bit jitter",
+    "start_quantization_max_bit_fraction": 0.0625,
+    "sample_residual_max_bit_fraction": 0.04,
+    "front_end_asymmetry_max_bit_fraction": 0.02,
+    "stop_center_total_phase_bound_bit_fraction": 0.3553934010152269,
+    "rx_idle_before_arm_min_nominal_bits": 1,
+    "rx_first_start_max_ms": 10,
+    "rx_first_start_observation_timeout_ticks": 202000,
+    "rx_completion_deadline_ms": 12,
+    "tx_completion_from_first_start_deadline_ms": 1.5,
+    "on_framing_error": "discard bad byte; fault and release; complete prior RX prefix marked partial; reload and new idle required",
+    "deadline_epoch": "RUN entry on final START-OK response nibble, not ARM_DATA"
+  },
+  "spi": {
+    "workloads": [
+      "S0",
+      "S1",
+      "S2",
+      "S3"
+    ],
+    "peer": "TI MSP430FR2433 eUSCI four-pin slave",
+    "peer_source": "S Table5-18; M \u00a7\u00a723.2\u201323.3.6.1/Table23-3",
+    "peer_voltage_characterized_v": 3.0,
+    "peer_operating_temperature_c": [
+      -40,
+      85
+    ],
+    "peer_somi_max_load_pf": 20,
+    "peer_supply_logic_qualification_required": true,
+    "mode_to_ti_bits": [
+      {
+        "mode": 0,
+        "cpol": 0,
+        "cpha": 0,
+        "ucckpl": 0,
+        "ucckph": 1
+      },
+      {
+        "mode": 1,
+        "cpol": 0,
+        "cpha": 1,
+        "ucckpl": 0,
+        "ucckph": 0
+      },
+      {
+        "mode": 2,
+        "cpol": 1,
+        "cpha": 0,
+        "ucckpl": 1,
+        "ucckph": 1
+      },
+      {
+        "mode": 3,
+        "cpol": 1,
+        "cpha": 1,
+        "ucckpl": 1,
+        "ucckph": 0
+      }
+    ],
+    "bits_per_byte": 8,
+    "msb_first": true,
+    "full_duplex": true,
+    "bytes_per_cs": [
+      1,
+      16
+    ],
+    "nominal_clock_hz": 1000000,
+    "mean_clock_error_fraction": 0.005,
+    "half_cycle_ns": [
+      450,
+      550
+    ],
+    "edge_transition_max_ns": 50,
+    "cs_lead_ns": [
+      500,
+      600
+    ],
+    "cs_lag_ns": [
+      500,
+      600
+    ],
+    "cs_high_between_transfers_us": [
+      2,
+      3
+    ],
+    "additional_idle_interbyte_gap_us": [
+      10,
+      11
+    ],
+    "peer_service_max_us": 10,
+    "peer_ready_before_run": true,
+    "preloaded_peer_pattern_bytes": 16,
+    "miso_delay_allowance_ns": 65,
+    "mosi_setup_min_ns": 100,
+    "mosi_hold_min_ns": 100,
+    "complete_from_cs_assert_max_ms": 0.35,
+    "path_budget": {
+      "shortest_half_cycle_ns": 450,
+      "peer_delay_ns": 65,
+      "external_roundtrip_max_ns": 100,
+      "input_conditioning_max_ns": 150,
+      "capture_guard_ns": 25,
+      "compute_available_ns": 110,
+      "compute_whole_cycles_at_fmin": 2,
+      "status": "conditional qualification limits not achieved delays"
+    },
+    "source_3v_timing_ns": {
+      "ste_lead_min": 45,
+      "ste_lag_min": 20,
+      "ste_access_max": 40,
+      "ste_disable_max": 35,
+      "simo_setup_min": 4,
+      "simo_hold_min": 12,
+      "somi_valid_max": 40,
+      "somi_hold_min": 5
+    },
+    "after_abort": "Reset/reinitialize TI SPI module, drain RX, reload TX and confirm readiness; CS-high alone does not reset byte phase"
+  },
+  "i2c": {
+    "workloads": [
+      "I-SW",
+      "I-SR",
+      "I-SC",
+      "I-FW",
+      "I-FR",
+      "I-FC"
+    ],
+    "source": "I Rev7.0 \u00a7\u00a73.1,6.1/Table10/Table11,7.1",
+    "role": "single controller",
+    "address_bits": 7,
+    "allowed_address_min": 8,
+    "allowed_address_max": 119,
+    "write_data_bytes": [
+      1,
+      16
+    ],
+    "read_data_bytes": [
+      1,
+      16
+    ],
+    "combined_each_phase_min_data_bytes": 1,
+    "combined_total_data_bytes_max": 16,
+    "combined_total_addr_data_bytes_max": 18,
+    "combined_clock_periods_max": 162,
+    "repeated_start": true,
+    "final_read_nack": true,
+    "external_target_added_stretch_per_event_max_ms": 1,
+    "external_target_added_stretch_total_max_ms": 50,
+    "external_bus_acquisition_max_ms": 1,
+    "wait_timeout_ticks": 22000,
+    "wait_timeout_definition": "SCL release command to observed high; also bus acquisition",
+    "wait_timeout_min_ms": 1.0998900109989003,
+    "wait_timeout_max_ms": 1.1001100110011,
+    "auto_bus_clear": false,
+    "electrical_project": {
+      "supply_v": 3.3,
+      "supply_tolerance_fraction": 0.05,
+      "load_pf": [
+        20,
+        100
+      ],
+      "pullup_ohm": 2200,
+      "pullup_tolerance_fraction": 0.05,
+      "predicted_rise_ns": [
+        35.41714,
+        195.7263
+      ],
+      "selected_rise_ns": [
+        20,
+        200
+      ],
+      "selected_fall_ns": [
+        15,
+        150
+      ],
+      "total_high_state_leakage_max_ua": 20,
+      "low_voltage_max_v": 0.4,
+      "sink_load_at_vol04_max_ma": 1.4665071770334928,
+      "pad_voltage_compatibility": "unverified; require qualified interface/translation",
+      "fast_spike_rejection_required_ns": 50
+    },
+    "path_budget_project_ns": {
+      "input_observation_max": 250,
+      "output_command_to_threshold_start_max": 100,
+      "data_transition_max": 200,
+      "fast_data_valid_max": 800,
+      "fast_data_path_example_4cycles_at_fmin": 750.0200020002001
+    },
+    "completion": {
+      "wire_standard_at_95khz_max_ms": 1.7052631578947368,
+      "wire_fast_at_380khz_max_ms": 0.4263157894736842,
+      "special_phases_control_max_ms": 0.1,
+      "standard_total_environment_max_ms": 52.805263157894736,
+      "periods_include_rise_fall_observation": true
+    },
+    "standard": {
+      "normative": {
+        "scl_max_hz": 100000,
+        "tlow_min_ns": 4700,
+        "thigh_min_ns": 4000,
+        "thd_sta_min_ns": 4000,
+        "tsu_sta_min_ns": 4700,
+        "tsu_sto_min_ns": 4000,
+        "tbuf_min_ns": 4700,
+        "tsu_dat_min_ns": 250,
+        "thd_dat_min_ns": 0,
+        "tr_max_ns": 1000,
+        "tf_max_ns": 300,
+        "cb_max_pf": 400,
+        "tvd_dat_max_ns": 3450,
+        "tvd_ack_max_ns": 3450
+      },
+      "project": {
+        "scl_no_stretch_min_hz": 95000,
+        "scl_max_hz": 100000,
+        "tlow_min_ns": 4900,
+        "thigh_min_ns": 4200,
+        "thd_sta_min_ns": 4200,
+        "tsu_sta_min_ns": 4900,
+        "tsu_sto_min_ns": 4200,
+        "tbuf_min_ns": 4900,
+        "tsu_dat_min_ns": 300,
+        "tvd_dat_max_ns": 3000,
+        "tvd_ack_max_ns": 3000
+      }
+    },
+    "fast": {
+      "normative": {
+        "scl_max_hz": 400000,
+        "tlow_min_ns": 1300,
+        "thigh_min_ns": 600,
+        "thd_sta_min_ns": 600,
+        "tsu_sta_min_ns": 600,
+        "tsu_sto_min_ns": 600,
+        "tbuf_min_ns": 1300,
+        "tsu_dat_min_ns": 100,
+        "thd_dat_min_ns": 0,
+        "tr_min_ns": 20,
+        "tr_max_ns": 300,
+        "tf_min_ns_formula": "20 * (VDD/5.5V)",
+        "tf_max_ns": 300,
+        "cb_max_pf": 400,
+        "tvd_dat_max_ns": 900,
+        "tvd_ack_max_ns": 900
+      },
+      "project": {
+        "scl_no_stretch_min_hz": 380000,
+        "scl_max_hz": 400000,
+        "tlow_min_ns": 1400,
+        "thigh_min_ns": 750,
+        "thd_sta_min_ns": 750,
+        "tsu_sta_min_ns": 750,
+        "tsu_sto_min_ns": 750,
+        "tbuf_min_ns": 1500,
+        "tsu_dat_min_ns": 200,
+        "tvd_dat_max_ns": 800,
+        "tvd_ack_max_ns": 800
+      }
+    },
+    "deadline_epoch": "RUN entry on final START-OK response nibble, not ARM_DATA",
+    "nack_host_diagnostic": "PEER_NACK only; no phase or byte index in wire revision1"
+  },
+  "verification": "Document/source extraction and arithmetic only. No DUT simulation, formal, synthesis, physical or silicon evidence."
+}

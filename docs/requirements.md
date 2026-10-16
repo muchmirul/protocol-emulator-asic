@@ -1,9 +1,26 @@
 # G1.01 — Requirements classification and initial scope
 
-Revision: 0.1 review draft, 2026-10-15. Notion's existing Requirements and
-Verification Matrix remains the master register. This is a dated review snapshot,
-not a second live register. G1.01 is ready for owner review, not G1 approval.
-No requirement is newly Approved or Verified by this document.
+Current requirements package: revision1.0, 2026-10-16. Notion remains the master
+register; local documents are versioned review artifacts, not a second live board.
+The owner approved the G1.01 classification and initial scope in conversation;
+Notion records G1.01 Done. Its original revision0.1 review and matrix below are
+retained as dated history (including then-Proposed/Not run states), not current
+approval status. The original evidence manifest binds commit606f60e, not this
+later document revision. G1.02-G1.07 disposition is recorded in `g1-review.md`.
+
+## Complete G1 package
+
+- `workloads.md`: normative source-backed protocol timing/environment contracts.
+- `interfaces.md`: host transport, pin map, loading/execute/data service boundary.
+- `resource-budgets.md`: finite architecture exploration budgets and owned risks.
+- `verification-plan.md`: all28requirement obligations, independent checkers,
+  formal scope and explicit failure criteria; design checks remain NOT RUN.
+- `reset-recovery.md`: reset/load/run/stop/fault and safe pin/status contracts.
+- `g1-decisions.md`: each step's approach, reasoning and selected constants.
+- `g1-review.md`: current gate review, exact evidence and limitations.
+
+The following sections preserve the G1.01 review snapshot from2026-10-15.
+No physical or design verification is established by any requirements approval.
 
 ## Purpose and authority
 

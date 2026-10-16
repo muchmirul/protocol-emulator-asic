@@ -1,0 +1,69 @@
+Source: ATmega328P7810D-AVR-01/15,19.8.3/Table19-2. Retrieved2026-10-16. Vendor-specific example, not our receiver proof.
+ stop bit is registered to have a
+      logic 0 value, the frame error (FEn) flag will be set.
+      A new high to low transition indicating the start bit of a new frame can come right after the last of the bits used for majority
+      voting. For normal speed mode, the first low level sample can be at point marked (A) in Figure 19-7. For double speed mode
+      the first low level must be delayed to (B). (C) marks a stop bit of full length. The early start bit detection influences the
+      operational range of the receiver.
+
+
+
+
+156   ATmega328P [DATASHEET]
+      7810D–AVR–01/15
+19.8.3 Asynchronous Operational Range
+      The operational range of the receiver is dependent on the mismatch between the received bit rate and the internally
+      generated baud rate. If the transmitter is sending frames at too fast or too slow bit rates, or the internally generated baud rate
+      of the receiver does not have a similar (see Table 19-2) base frequency, the receiver will not be able to synchronize the
+      frames to the start bit.
+      The following equations can be used to calculate the ratio of the incoming data rate and internal receiver baud rate.
+
+
+
+
+                             D + 1 S                                                               D + 2 S
+        R slow = ---------------------------------------------                      R fast = ------------------------------------
+                 S – 1 + D  S + SF                                                           D + 1 S + S M
+
+
+
+                  D                  Sum of character size and parity size (D = 5 to 10 bit)
+                  S                  Samples per bit. S = 16 for normal speed mode and S = 8 for double speed
+                                     mode.
+                  SF                 First sample number used for majority voting. SF = 8 for normal speed and
+                                     SF = 4 for double speed mode.
+                  SM                 Middle sample number used for majority voting. SM = 9 for normal speed and
+                                     SM = 5 for double speed mode.
+                  Rslow              is the ratio of the slowest incoming data rate that can be accepted in relation to
+                                     the receiver baud rate. Rfast is the ratio of the fastest incoming data rate that can
+                                     be accepted in relation to the receiver baud rate.
+      Table 19-2 and Table 19-3 list the maximum receiver baud rate error that can be tolerated. Note that normal speed mode has
+      higher toleration of baud rate variations.
+
+      Table 19-2. Recommended Maximum Receiver Baud Rate Error for Normal Speed Mode (U2Xn = 0)
+
+                      D                                                                                                                   Recommended Max Receiver
+              # (Data+Parity Bit)                                Rslow (%)   Rfast (%)                   Max Total Error (%)                     Error (%)
+                                 5                                93.20       106.67                               +6.67/–6.8                        ±3.0
+                                 6                                94.12       105.79                              +5.79/–5.88                        ±2.5
+                                 7                                94.81       105.11                              +5.11/–5.19                        ±2.0
+                                 8                                95.36       104.58                              +4.58/–4.54                        ±2.0
+                                 9                                95.81       104.14                              +4.14/–4.19                        ±1.5
+                                10                                96.17       103.78                              +3.78/–3.83                        ±1.5
+
+
+      Table 19-3. Recommended Maximum Receiver Baud Rate Error for Double Speed Mode (U2Xn = 1)
+                      D                                                                                                                   Recommended Max Receiver
+              # (Data+Parity Bit)                                Rslow (%)   Rfast (%)                 Max Total Error (%)                       Error (%)
+                                 5                                94.12      105.66                             +5.66/–5.88                         ±2.5
+                                 6                                94.92      104.92                             +4.92/–5.08                         ±2.0
+                                 7                                95.52      104,35                             +4.35/–4.48                         ±1.5
+                                 8                                96.00      103.90                             +3.90/–4.00                         ±1.5
+                                 9                                96.39      103.53                             +3.53/–3.61                         ±1.5
+                                10                                96.70      103.23                             +3.23/–3.30                         ±1.0
+
+
+
+
+                                                                                                                                    ATmega328P [DATASHEET]       157
+                   
