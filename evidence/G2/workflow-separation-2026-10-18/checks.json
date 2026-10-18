@@ -1,0 +1,76 @@
+{
+  "date": "2026-10-18",
+  "user_request": "Separate earlier AI-generated CPU from independent Notion-tracked workflow; put it in another repository.",
+  "main": "/home/dev/protocol-emulator-asic",
+  "experiment": "/home/dev/protocol-emulator-asic-experiment-qwen",
+  "source_head": "8c6c4b8af6b7873207b591cd9059d3e01b3618d6",
+  "experiment_files_preserved": {
+    "chipsim.design.json": true,
+    "info.yaml": true,
+    "src/project.v": true,
+    "test/Makefile": true,
+    "test/test.py": true,
+    "docs/architecture.md": true,
+    "src/pe_core.v": true,
+    "src/pe_boot.v": true,
+    "src/pe_pmem.v": true,
+    "tools/assembler.py": true
+  },
+  "runtime_files_preserved": {
+    "files": 272,
+    "all_match": true,
+    "workbench_files": 258
+  },
+  "main_preservation": {
+    "inputs_checked": 871,
+    "changes": [
+      "docs/g2-evaluation-plan.md"
+    ],
+    "allowed_changes": [
+      "docs/g2-evaluation-plan.md"
+    ]
+  },
+  "main_baseline_restored": [
+    "chipsim.design.json",
+    "info.yaml",
+    "src/project.v",
+    "test/Makefile",
+    "test/test.py"
+  ],
+  "main_untracked_cpu_removed_after_archive_check": [
+    "docs/architecture.md",
+    "src/pe_core.v",
+    "src/pe_boot.v",
+    "src/pe_pmem.v",
+    "tools/assembler.py"
+  ],
+  "main_g0_generated_test_runtime_retained": [
+    "test/results.xml",
+    "test/tb.fst",
+    "test/sim_build",
+    "test/__pycache__"
+  ],
+  "original_chip_cache_destination": "/home/dev/protocol-emulator-asic-experiment-qwen/archive/runtime/chipsim-workbench",
+  "main_active_chip_cache_present": false,
+  "main_g1_g0_historical_evidence_modified": false,
+  "hardware_tests_run": false,
+  "physical_jobs_run": false,
+  "public_push": false,
+  "numerical_targets_changed": false,
+  "limitations": [
+    "CPU has not been fixed or qualified",
+    "Fresh runs required for current readiness",
+    "Archive has no independent Python tool environment",
+    "No candidate or evaluator method approved by separation"
+  ],
+  "structural_check_exit_codes": {
+    "status": 0,
+    "diffcheck": 0,
+    "baseline": 0,
+    "archive-status": 0,
+    "archive-remotes": 0,
+    "archive-diffcheck": 0,
+    "archive-history-whitespace": 2
+  },
+  "historical_archive_whitespace_note": "Historical patch/log bytes contain existing whitespace; retained exactly. Active source/docs check excludes archive/."
+}

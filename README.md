@@ -17,6 +17,11 @@ GitHub repository and requested local development first. Do not push or
 recreate a remote repository without new authorization.
 Project name: `js-challenge`; local folder: `protocol-emulator-asic`.
 
+The earlier AI-generated CPU experiment is isolated in the separate local repo
+`/home/dev/protocol-emulator-asic-experiment-qwen`. This repository follows the
+independent G1/G2 workflow tracked in Notion; the experiment is not candidate A.
+See [the separation record](docs/workflow-separation.md).
+
 - [Read the documentation for project](docs/info.md)
 
 ## What is Tiny Tapeout?
