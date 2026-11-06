@@ -1,0 +1,100 @@
+{
+  "scope": "Document analysis/preservation checks only, not executable protocol verification",
+  "ownerDirection": [
+    "we need to create a logic table first",
+    "continue"
+  ],
+  "taskStatus": "In progress",
+  "G2Accepted": false,
+  "newNumericalConstants": false,
+  "RTLChanged": false,
+  "logicRowsBySection": {
+    "## 1. Scope and how to read the table": 0,
+    "## 2. State and timing notation \u2014 proposed description, not allocated registers": 0,
+    "## 3. Elementary logic table \u2014 proposed generic transitions": 11,
+    "## 4. SPI logic table \u2014 four modes, one full-duplex instance": 8,
+    "## 5. I2C logic table \u2014 Standard and Fast, write/read/combined": 14,
+    "## 6. UART logic table \u2014 TX and RX separately": 9,
+    "## 7. Common lifecycle, loading, results and safety logic": 15,
+    "## 8. Required combinations and unresolved implementation choices": 0,
+    "## 9. Review and evidence status": 0
+  },
+  "totalLogicRows": 57,
+  "documentShapeIssues": [],
+  "trailingWhitespace": {
+    "docs/g2-logic-table-draft.md": [],
+    "docs/g2-state-representation-draft.md": [],
+    "docs/g2-evaluation-plan.md": []
+  },
+  "staticFindingCorrection": {
+    "sample8RoutesToFinalReturn": true,
+    "cp1Sample8RoutesToByteFinish": true,
+    "clockOnlyFinalReturn": true,
+    "returnRetainsHoldAndCsOrigin": true
+  },
+  "protectedUnchanged": true,
+  "protectedSha256Before": {
+    "AGENTS.md": "1865fa53680697f15c0679f973d7c8ff8f738dcb74aa41e84f37cd27f3759bdc",
+    "src/project.v": "3be1b6e0dbebd27bb550249f50e9344d2b538f16de46737bb0d5f3861467a22e",
+    "test/Makefile": "065071826636006dc366908ac054ce285af4ebdc8e952972bba31a9bd686ded3",
+    "test/test.py": "3f99f93b90d1cac658d62eca1f095cee55ff7a1ddb489b16ad9160fa1538cebe",
+    "chipsim.design.json": "ce090213c5a25b03032205fba639f187160eb94b2724d5dc4a2a0bf2696b671b",
+    "chipsim.lock.json": "668af22d77f186bcaecb764284feb200348b336c280cd8e3c0a91bfa40e69fe8",
+    "info.yaml": "2aa40e10a0922d300434338097ebf5a8fa8efda48a65becde2d9721cdb832f69",
+    "docs/g1-approval.md": "8054f70f7799a8867d8dd47b8aecf2e6d77e4dfc2f104a07335d0c91b572076e",
+    "docs/requirements.md": "07c81510f200bd382abd0d9a5aa5d9f764241cc673b10885060f2884538b7613",
+    "docs/workloads.md": "45220bddf2d949ed1eaac000e1bfce1bf7d0593091138d0b400ae893fc6660fa",
+    "docs/resource-budgets.md": "75a15cc8e125bddabddee423d338abd8f71210ce67dd0d5d6eddac192621a0bc",
+    "docs/interfaces.md": "fce995ade0b95fd6f4be451c90ac5a6d2fa5d7d698165d4e3f5af46393976ad3",
+    "docs/reset-recovery.md": "c7787d4eefb8b62fc6786a72f6babcd9143ccf8d18dd7c2d9f4ab41380f571ad"
+  },
+  "toyMatchesFrozenReview": {
+    "examples/g2-control-model/control_model.sv": true,
+    "examples/g2-control-model/control_tb.sv": true
+  },
+  "notionIntendedUpdates": {
+    "theses": {
+      "propertiesUnchanged": true,
+      "surroundingContentUnchanged": true,
+      "newWordingMatchesAfterFormattingNormalization": true,
+      "sectionMatchDetails": [
+        true,
+        true
+      ]
+    },
+    "task": {
+      "propertiesUnchanged": true,
+      "surroundingContentUnchanged": true,
+      "newWordingMatchesAfterFormattingNormalization": true,
+      "sectionMatchDetails": [
+        true,
+        true
+      ]
+    }
+  },
+  "notionReviewAddition": {
+    "propertiesUnchanged": true,
+    "reviewWordingPresent": true,
+    "onlyReviewAddition": true,
+    "immediateNextLogicTableFirst": true,
+    "statusStillInProgress": true
+  },
+  "gitDiffCheckExitCode": 0,
+  "documentSha256": {
+    "docs/g2-logic-table-draft.md": "27c2ab0b0f2927a6dc62d40745283eeb241df9fe45f3dee611fb4d09151770ef",
+    "docs/g2-state-representation-draft.md": "c26efe104629bcd9a1d850e9c69502760f68e01533c5992509d82054c4a49a11",
+    "docs/g2-evaluation-plan.md": "e08c85a1776693833d8dc5ce76655e20e257490a02e399af6f4715cc16e01cf7"
+  },
+  "earlierChecksRetained": "Initial table separator shape failure and rejected ambiguous edit documented in session artifacts; no requirement relaxation.",
+  "notPerformed": [
+    "executable mapping",
+    "compiler",
+    "simulation",
+    "formal",
+    "synthesis",
+    "physical qualification",
+    "owner approval"
+  ],
+  "notionSourceMetadataCaveat": "Fetch response header reports as of 2026-10-21, despite step date 2026-10-27; this is recorded source response metadata, not independently established latest-edit freshness.",
+  "rowCountNote": "Counted row identifiers in all sections, including elementary G rows which do not use phase slash labels; not a hardware capacity."
+}

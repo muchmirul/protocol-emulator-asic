@@ -1,0 +1,29 @@
+{
+  "schema": "g201-c128-passive-extra-fields-v1",
+  "status": "description of initialacceptedimplementation; notnewISAorcoverage",
+  "base_schema": "/home/dev/protocol-emulator-asic/examples/g2-evaluation-harness/ac-execution-independent/trace-schema.json",
+  "field_map": "/home/dev/protocol-emulator-asic/examples/g2-evaluation-harness/c128-execution/trace-field-map.json",
+  "pc_units": "byte_address",
+  "fire": "Accepted controller decision. PHASE eachresidentedgeinclwait/noevent; BYTEeachfixedsubstep; SCALARWAITeacheligibleedgeinclincomplete. Not external-eventcount.",
+  "pre_veto_intents": [
+    "retire_intent",
+    "serial_drive",
+    "serial_shift",
+    "rx_push",
+    "tx_load",
+    "entering",
+    "transition",
+    "gate_recognize",
+    "gate_expired",
+    "phase_missed"
+  ],
+  "effects": "Pre-veto intentions may1 onSTOP/faultedges. Ordinarycommitsrequirefire&&!global_veto. ENDspecialtermination mayfire1global_veto1 tocancelpendingpayload; onlyE STAMP canupdateonacceptednormalEND.",
+  "autonomous_effects": {
+    "tx_response_fire": "OldTXpending andRUN andnotveto; commitq+1 regardlessofactionaccept/fetch/earlyD.",
+    "rx_commit_fire": "OldRXpending andRUN andnotveto; commitq+1 regardlessofactionaccept/fetch/earlyD."
+  },
+  "private_state": "B/O/phase/remaining/started/gate_seen/byte_step exposefinitebookkeeping. Checker shouldcheckauthorityschedulingandstateeffects, nottreatprivatebyte_stepnumericenumasISA.",
+  "static_raw": "static_illegal/static_boundsareindependentoldheldactiveRUNflags; everyfieldfourstatewidthpreserved.",
+  "callbacks": "Initialactualsampleimmediateafterfileopen; everypublicvalue/OE/raw/observed/RUNchange immediatecallback; emissionseqdoesnotassertdeltacausality.",
+  "constants_changed": []
+}

@@ -1,0 +1,623 @@
+[
+  {
+    "study": "uart-rx",
+    "requested_signals": [
+      "rx_pin",
+      "sample_strobe",
+      "sample_index",
+      "partial_byte",
+      "received_byte",
+      "byte_valid"
+    ],
+    "connections": [
+      {
+        "id": "e:0",
+        "from": "port:s:uart_rx_tb.receiver.byte_valid",
+        "to": "s:uart_rx_tb.receiver.byte_valid",
+        "kind": "port"
+      },
+      {
+        "id": "e:4",
+        "from": "port:s:uart_rx_tb.receiver.partial_byte",
+        "to": "s:uart_rx_tb.receiver.partial_byte",
+        "kind": "port"
+      },
+      {
+        "id": "e:5",
+        "from": "port:s:uart_rx_tb.receiver.received_byte",
+        "to": "s:uart_rx_tb.receiver.received_byte",
+        "kind": "port"
+      },
+      {
+        "id": "e:6",
+        "from": "port:s:uart_rx_tb.receiver.sample_index",
+        "to": "s:uart_rx_tb.receiver.sample_index",
+        "kind": "port"
+      },
+      {
+        "id": "e:7",
+        "from": "port:s:uart_rx_tb.receiver.sample_strobe",
+        "to": "s:uart_rx_tb.receiver.sample_strobe",
+        "kind": "port"
+      },
+      {
+        "id": "e:11",
+        "from": "s:uart_rx_tb.rx_pin",
+        "to": "o:logic:0x5b4f4efee7a0",
+        "kind": "reads"
+      },
+      {
+        "id": "e:13",
+        "from": "s:uart_rx_tb.byte_valid",
+        "to": "s:uart_rx_tb.receiver.byte_valid",
+        "kind": "alias"
+      },
+      {
+        "id": "e:16",
+        "from": "s:uart_rx_tb.partial_byte",
+        "to": "s:uart_rx_tb.receiver.partial_byte",
+        "kind": "alias"
+      },
+      {
+        "id": "e:19",
+        "from": "s:uart_rx_tb.received_byte",
+        "to": "s:uart_rx_tb.receiver.received_byte",
+        "kind": "alias"
+      },
+      {
+        "id": "e:21",
+        "from": "o:lpm:0x5b4f4efee6a0",
+        "to": "s:uart_rx_tb.rx_pin",
+        "kind": "writes"
+      },
+      {
+        "id": "e:22",
+        "from": "s:uart_rx_tb.sample_index",
+        "to": "s:uart_rx_tb.receiver.sample_index",
+        "kind": "alias"
+      },
+      {
+        "id": "e:23",
+        "from": "s:uart_rx_tb.sample_strobe",
+        "to": "s:uart_rx_tb.receiver.sample_strobe",
+        "kind": "alias"
+      },
+      {
+        "id": "e:25",
+        "from": "s:uart_rx_tb.receiver.byte_valid",
+        "to": "s:uart_rx_tb.byte_valid",
+        "kind": "alias"
+      },
+      {
+        "id": "e:29",
+        "from": "s:uart_rx_tb.receiver.partial_byte",
+        "to": "s:uart_rx_tb.partial_byte",
+        "kind": "alias"
+      },
+      {
+        "id": "e:30",
+        "from": "s:uart_rx_tb.receiver.received_byte",
+        "to": "s:uart_rx_tb.received_byte",
+        "kind": "alias"
+      },
+      {
+        "id": "e:31",
+        "from": "s:uart_rx_tb.receiver.sample_index",
+        "to": "s:uart_rx_tb.sample_index",
+        "kind": "alias"
+      },
+      {
+        "id": "e:32",
+        "from": "s:uart_rx_tb.receiver.sample_strobe",
+        "to": "s:uart_rx_tb.sample_strobe",
+        "kind": "alias"
+      },
+      {
+        "id": "e:34",
+        "from": "p:T_0",
+        "to": "s:uart_rx_tb.receiver.sample_strobe",
+        "kind": "writes"
+      },
+      {
+        "id": "e:35",
+        "from": "p:T_0",
+        "to": "s:uart_rx_tb.receiver.sample_index",
+        "kind": "writes"
+      },
+      {
+        "id": "e:36",
+        "from": "p:T_0",
+        "to": "s:uart_rx_tb.receiver.partial_byte",
+        "kind": "writes"
+      },
+      {
+        "id": "e:37",
+        "from": "p:T_0",
+        "to": "s:uart_rx_tb.receiver.received_byte",
+        "kind": "writes"
+      },
+      {
+        "id": "e:38",
+        "from": "p:T_0",
+        "to": "s:uart_rx_tb.receiver.byte_valid",
+        "kind": "writes"
+      },
+      {
+        "id": "e:46",
+        "from": "p:T_1",
+        "to": "s:uart_rx_tb.receiver.sample_index",
+        "kind": "writes"
+      },
+      {
+        "id": "e:47",
+        "from": "p:T_1",
+        "to": "s:uart_rx_tb.receiver.partial_byte",
+        "kind": "writes"
+      },
+      {
+        "id": "e:48",
+        "from": "p:T_1",
+        "to": "s:uart_rx_tb.receiver.sample_strobe",
+        "kind": "writes"
+      },
+      {
+        "id": "e:54",
+        "from": "s:uart_rx_tb.receiver.partial_byte",
+        "to": "p:T_1",
+        "kind": "reads"
+      },
+      {
+        "id": "e:55",
+        "from": "p:T_1",
+        "to": "s:uart_rx_tb.receiver.received_byte",
+        "kind": "writes"
+      },
+      {
+        "id": "e:56",
+        "from": "p:T_1",
+        "to": "s:uart_rx_tb.receiver.byte_valid",
+        "kind": "writes"
+      },
+      {
+        "id": "e:57",
+        "from": "s:uart_rx_tb.receiver.received_byte",
+        "to": "p:T_1",
+        "kind": "reads"
+      },
+      {
+        "id": "e:77",
+        "from": "s:uart_rx_tb.receiver.sample_strobe",
+        "to": "p:T_4",
+        "kind": "posedge"
+      },
+      {
+        "id": "e:78",
+        "from": "s:uart_rx_tb.sample_strobe",
+        "to": "p:T_4",
+        "kind": "posedge"
+      },
+      {
+        "id": "e:85",
+        "from": "s:uart_rx_tb.sample_index",
+        "to": "p:T_4",
+        "kind": "reads"
+      },
+      {
+        "id": "e:87",
+        "from": "s:uart_rx_tb.receiver.byte_valid",
+        "to": "p:T_5",
+        "kind": "posedge"
+      },
+      {
+        "id": "e:88",
+        "from": "s:uart_rx_tb.byte_valid",
+        "to": "p:T_5",
+        "kind": "posedge"
+      },
+      {
+        "id": "e:90",
+        "from": "s:uart_rx_tb.received_byte",
+        "to": "p:T_5",
+        "kind": "reads"
+      },
+      {
+        "id": "e:94",
+        "from": "s:uart_rx_tb.rx_pin",
+        "to": "p:T_6",
+        "kind": "sensitivity"
+      },
+      {
+        "id": "e:101",
+        "from": "s:uart_rx_tb.rx_pin",
+        "to": "p:T_6",
+        "kind": "reads"
+      },
+      {
+        "id": "e:102",
+        "from": "s:uart_rx_tb.rx_pin",
+        "to": "p:T_7",
+        "kind": "negedge"
+      },
+      {
+        "id": "e:106",
+        "from": "s:uart_rx_tb.rx_pin",
+        "to": "p:T_7",
+        "kind": "reads"
+      },
+      {
+        "id": "e:108",
+        "from": "s:uart_rx_tb.byte_valid",
+        "to": "p:T_7",
+        "kind": "reads"
+      },
+      {
+        "id": "e:110",
+        "from": "s:uart_rx_tb.received_byte",
+        "to": "p:T_7",
+        "kind": "reads"
+      }
+    ]
+  },
+  {
+    "study": "spi-mode0",
+    "requested_signals": [
+      "csn_pin",
+      "sclk_pin",
+      "mosi_pin",
+      "miso_pin",
+      "controller_sample_strobe",
+      "controller_rx_partial"
+    ],
+    "connections": [
+      {
+        "id": "e:12",
+        "from": "s:spi_study.miso_pin",
+        "to": "o:logic:0x59481f7c8cb0",
+        "kind": "reads"
+      },
+      {
+        "id": "e:15",
+        "from": "s:spi_study.mosi_pin",
+        "to": "o:logic:0x59481f7c8d20",
+        "kind": "reads"
+      },
+      {
+        "id": "e:18",
+        "from": "s:spi_study.sclk_pin",
+        "to": "o:logic:0x59481f7c8d90",
+        "kind": "reads"
+      },
+      {
+        "id": "e:21",
+        "from": "s:spi_study.sclk_pin",
+        "to": "o:logic:0x59481f7c8e00",
+        "kind": "reads"
+      },
+      {
+        "id": "e:24",
+        "from": "s:spi_study.csn_pin",
+        "to": "o:logic:0x59481f7c8e70",
+        "kind": "reads"
+      },
+      {
+        "id": "e:27",
+        "from": "s:spi_study.csn_pin",
+        "to": "o:logic:0x59481f7c8ee0",
+        "kind": "reads"
+      },
+      {
+        "id": "e:43",
+        "from": "s:spi_study.controller_sample_strobe",
+        "to": "s:spi_study.check.controller_capture",
+        "kind": "alias"
+      },
+      {
+        "id": "e:45",
+        "from": "s:spi_study.csn_pin",
+        "to": "s:spi_study.check.csn",
+        "kind": "alias"
+      },
+      {
+        "id": "e:46",
+        "from": "o:lpm:0x59481f7b8340",
+        "to": "s:spi_study.csn_pin",
+        "kind": "writes"
+      },
+      {
+        "id": "e:47",
+        "from": "s:spi_study.miso_pin",
+        "to": "s:spi_study.check.miso",
+        "kind": "alias"
+      },
+      {
+        "id": "e:48",
+        "from": "o:lpm:0x59481f7c8ae0",
+        "to": "s:spi_study.miso_pin",
+        "kind": "writes"
+      },
+      {
+        "id": "e:49",
+        "from": "s:spi_study.mosi_pin",
+        "to": "s:spi_study.check.mosi",
+        "kind": "alias"
+      },
+      {
+        "id": "e:50",
+        "from": "o:lpm:0x59481f7c8950",
+        "to": "s:spi_study.mosi_pin",
+        "kind": "writes"
+      },
+      {
+        "id": "e:57",
+        "from": "s:spi_study.sclk_pin",
+        "to": "s:spi_study.check.sclk",
+        "kind": "alias"
+      },
+      {
+        "id": "e:58",
+        "from": "o:lpm:0x59481f7c87e0",
+        "to": "s:spi_study.sclk_pin",
+        "kind": "writes"
+      },
+      {
+        "id": "e:59",
+        "from": "s:spi_study.check.controller_capture",
+        "to": "s:spi_study.controller_sample_strobe",
+        "kind": "alias"
+      },
+      {
+        "id": "e:61",
+        "from": "s:spi_study.check.csn",
+        "to": "s:spi_study.csn_pin",
+        "kind": "alias"
+      },
+      {
+        "id": "e:63",
+        "from": "s:spi_study.check.miso",
+        "to": "s:spi_study.miso_pin",
+        "kind": "alias"
+      },
+      {
+        "id": "e:65",
+        "from": "s:spi_study.check.mosi",
+        "to": "s:spi_study.mosi_pin",
+        "kind": "alias"
+      },
+      {
+        "id": "e:72",
+        "from": "s:spi_study.check.sclk",
+        "to": "s:spi_study.sclk_pin",
+        "kind": "alias"
+      },
+      {
+        "id": "e:101",
+        "from": "s:spi_study.mosi_pin",
+        "to": "p:T_1",
+        "kind": "sensitivity"
+      },
+      {
+        "id": "e:111",
+        "from": "s:spi_study.miso_pin",
+        "to": "p:T_2",
+        "kind": "sensitivity"
+      },
+      {
+        "id": "e:114",
+        "from": "s:spi_study.csn_pin",
+        "to": "p:T_3",
+        "kind": "negedge"
+      },
+      {
+        "id": "e:119",
+        "from": "s:spi_study.sclk_pin",
+        "to": "p:T_4",
+        "kind": "sensitivity"
+      },
+      {
+        "id": "e:174",
+        "from": "s:spi_study.controller_sample_strobe",
+        "to": "p:T_7",
+        "kind": "posedge"
+      },
+      {
+        "id": "e:190",
+        "from": "s:spi_study.csn_pin",
+        "to": "p:T_8",
+        "kind": "posedge"
+      },
+      {
+        "id": "e:222",
+        "from": "p:T_9",
+        "to": "s:spi_study.controller_rx_partial",
+        "kind": "writes"
+      },
+      {
+        "id": "e:228",
+        "from": "p:T_9",
+        "to": "s:spi_study.controller_sample_strobe",
+        "kind": "writes"
+      },
+      {
+        "id": "e:271",
+        "from": "p:T_14",
+        "to": "s:spi_study.controller_sample_strobe",
+        "kind": "writes"
+      },
+      {
+        "id": "e:272",
+        "from": "p:T_14",
+        "to": "s:spi_study.controller_rx_partial",
+        "kind": "writes"
+      },
+      {
+        "id": "e:273",
+        "from": "s:spi_study.controller_rx_partial",
+        "to": "p:T_14",
+        "kind": "reads"
+      }
+    ]
+  },
+  {
+    "study": "i2c-stretch",
+    "requested_signals": [
+      "c_scl_low",
+      "t_scl_low",
+      "scl_pin",
+      "controller_waiting_high",
+      "sda_pin",
+      "controller_rx_byte"
+    ],
+    "connections": [
+      {
+        "id": "e:4",
+        "from": "s:i2c_study.c_scl_low",
+        "to": "o:logic:0x6515c01de1c0",
+        "kind": "reads"
+      },
+      {
+        "id": "e:8",
+        "from": "s:i2c_study.t_scl_low",
+        "to": "o:logic:0x6515c01e8e60",
+        "kind": "reads"
+      },
+      {
+        "id": "e:12",
+        "from": "s:i2c_study.scl_pin",
+        "to": "o:logic:0x6515c019a480",
+        "kind": "reads"
+      },
+      {
+        "id": "e:14",
+        "from": "s:i2c_study.sda_pin",
+        "to": "o:logic:0x6515c01fcb40",
+        "kind": "reads"
+      },
+      {
+        "id": "e:16",
+        "from": "s:i2c_study.scl_pin",
+        "to": "o:logic:0x6515c01fd2d0",
+        "kind": "reads"
+      },
+      {
+        "id": "e:18",
+        "from": "s:i2c_study.sda_pin",
+        "to": "o:logic:0x6515c0220f10",
+        "kind": "reads"
+      },
+      {
+        "id": "e:27",
+        "from": "o:lpm:0x6515c0220920",
+        "to": "s:i2c_study.scl_pin",
+        "kind": "writes"
+      },
+      {
+        "id": "e:28",
+        "from": "o:lpm:0x6515c0220a40",
+        "to": "s:i2c_study.scl_pin",
+        "kind": "writes"
+      },
+      {
+        "id": "e:29",
+        "from": "o:lpm:0x6515c0220bd0",
+        "to": "s:i2c_study.sda_pin",
+        "kind": "writes"
+      },
+      {
+        "id": "e:30",
+        "from": "o:lpm:0x6515c0220d10",
+        "to": "s:i2c_study.sda_pin",
+        "kind": "writes"
+      },
+      {
+        "id": "e:35",
+        "from": "p:T_5",
+        "to": "s:i2c_study.c_scl_low",
+        "kind": "writes"
+      },
+      {
+        "id": "e:37",
+        "from": "p:T_5",
+        "to": "s:i2c_study.t_scl_low",
+        "kind": "writes"
+      },
+      {
+        "id": "e:40",
+        "from": "p:T_5",
+        "to": "s:i2c_study.controller_rx_byte",
+        "kind": "writes"
+      },
+      {
+        "id": "e:46",
+        "from": "p:T_5",
+        "to": "s:i2c_study.controller_waiting_high",
+        "kind": "writes"
+      },
+      {
+        "id": "e:104",
+        "from": "p:T_7",
+        "to": "s:i2c_study.t_scl_low",
+        "kind": "writes"
+      },
+      {
+        "id": "e:106",
+        "from": "s:i2c_study.sda_pin",
+        "to": "p:T_8",
+        "kind": "sensitivity"
+      },
+      {
+        "id": "e:107",
+        "from": "s:i2c_study.scl_pin",
+        "to": "p:T_8",
+        "kind": "sensitivity"
+      },
+      {
+        "id": "e:108",
+        "from": "s:i2c_study.scl_pin",
+        "to": "p:T_8",
+        "kind": "reads"
+      },
+      {
+        "id": "e:109",
+        "from": "s:i2c_study.sda_pin",
+        "to": "p:T_8",
+        "kind": "reads"
+      },
+      {
+        "id": "e:157",
+        "from": "p:T_9",
+        "to": "s:i2c_study.c_scl_low",
+        "kind": "writes"
+      },
+      {
+        "id": "e:169",
+        "from": "p:T_9",
+        "to": "s:i2c_study.controller_waiting_high",
+        "kind": "writes"
+      },
+      {
+        "id": "e:186",
+        "from": "p:T_9",
+        "to": "s:i2c_study.controller_rx_byte",
+        "kind": "writes"
+      },
+      {
+        "id": "e:189",
+        "from": "s:i2c_study.controller_rx_byte",
+        "to": "p:T_9",
+        "kind": "reads"
+      },
+      {
+        "id": "e:197",
+        "from": "s:i2c_study.scl_pin",
+        "to": "p:T_9",
+        "kind": "reads"
+      },
+      {
+        "id": "e:198",
+        "from": "s:i2c_study.sda_pin",
+        "to": "p:T_9",
+        "kind": "reads"
+      }
+    ]
+  }
+]

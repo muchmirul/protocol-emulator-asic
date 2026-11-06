@@ -1,0 +1,50 @@
+{
+  "format": "candidate-b64-experimental-v1",
+  "rows": [
+    {
+      "kind": "DATA",
+      "operation": "TX_TO_SHIFT"
+    },
+    {
+      "kind": "SET",
+      "target": 2,
+      "W": 1,
+      "D": 0,
+      "O": 1,
+      "route_write": 1,
+      "route_enable": 1,
+      "route_pin": 0,
+      "route_open_drain": 1
+    },
+    {
+      "kind": "ACT",
+      "due": 40,
+      "serial_mode": "SHIFT_ONE",
+      "drive": 1
+    },
+    {
+      "kind": "ACT",
+      "due": 60,
+      "drive": 1
+    },
+    {
+      "kind": "SET",
+      "target": 5,
+      "W": 1,
+      "D": 0,
+      "O": 1,
+      "route_write": 1
+    },
+    {
+      "kind": "ACT",
+      "due": 80,
+      "W": 1,
+      "D": 0,
+      "O": 0
+    },
+    {
+      "kind": "TERM",
+      "reason": "COMPLETE"
+    }
+  ]
+}

@@ -1,0 +1,106 @@
+{
+  "schema": "g201-c128-public-stimulus-v1",
+  "total_width": 288,
+  "file": "stimulus.mem",
+  "row_count_plusarg": "stimulus_rows",
+  "format": "One288-bit binarywordperline readmemb: [287:224] absolute_time_ps64; [223:112] fieldmask112; [111:0] fieldvalues112. Binaryx/z preserveunknownbits withouthexnibbleexpansion. Unusedmask/valuesbitszero. Wholefieldmaskonesupdatesfield;wholefieldmaskzero holds;partialfieldmaskinvalid.",
+  "fields": {
+    "clear": {
+      "lsb": 0,
+      "width": 1
+    },
+    "stop": {
+      "lsb": 1,
+      "width": 1
+    },
+    "begin_load": {
+      "lsb": 2,
+      "width": 1
+    },
+    "image_we": {
+      "lsb": 3,
+      "width": 1
+    },
+    "image_address": {
+      "lsb": 4,
+      "width": 8
+    },
+    "image_data": {
+      "lsb": 12,
+      "width": 8
+    },
+    "seal": {
+      "lsb": 20,
+      "width": 1
+    },
+    "tx_we": {
+      "lsb": 21,
+      "width": 1
+    },
+    "tx_address": {
+      "lsb": 22,
+      "width": 4
+    },
+    "tx_input": {
+      "lsb": 26,
+      "width": 8
+    },
+    "arm": {
+      "lsb": 34,
+      "width": 1
+    },
+    "arm_tx_count": {
+      "lsb": 35,
+      "width": 5
+    },
+    "arm_rx_capacity": {
+      "lsb": 40,
+      "width": 5
+    },
+    "start": {
+      "lsb": 45,
+      "width": 1
+    },
+    "entry_row": {
+      "lsb": 46,
+      "width": 4
+    },
+    "initial_value": {
+      "lsb": 50,
+      "width": 8
+    },
+    "initial_oe": {
+      "lsb": 58,
+      "width": 8
+    },
+    "drive_allow": {
+      "lsb": 66,
+      "width": 8
+    },
+    "open_drain": {
+      "lsb": 74,
+      "width": 8
+    },
+    "rx_re": {
+      "lsb": 82,
+      "width": 1
+    },
+    "rx_read_address": {
+      "lsb": 83,
+      "width": 4
+    },
+    "peer_value": {
+      "lsb": 87,
+      "width": 8
+    },
+    "peer_oe": {
+      "lsb": 95,
+      "width": 8
+    }
+  },
+  "time": "Absolutepsfromsimulationtime0. Eventtimesatfixednegativeedgesornonclocksubcycleoffsets. NotDUTPC/fire/runningtriggered. All sortedascending; consecutiveequalstamps forbidden. DefaultloaderownsfieldsuntilpostSTART.",
+  "reference": "ConfiguredSTARTpositiveedge E0 occurs at (Nstart-1)*50000+25000ps; Nstart=2clear+1begin+image_bytes+tx_extent+1seal+1arm+1start. before_tick k occurs E0+k*50000-25000ps. Peerbeforetickk first affects oldregisteredObserved at k+1.",
+  "fourstate": "readmemb preservesexactx/z perbit invalues. Knownfieldmask. TBassigns4statepackedvector directly; nointconversion ofx/z.",
+  "capture": "Same100field JSONL (79frozencommon+21C) andimmediateactualcallbacks asinitial. Nohardwarestatewrites.",
+  "configuration": "case fields capacity_bytes/entry_row/tx_bytes/rx_capacity/initial/run_edges/terminal_tail_edges/rx_drain_addresses/peer_events/public_command_events. Privatearrays/force forbidden."
+}

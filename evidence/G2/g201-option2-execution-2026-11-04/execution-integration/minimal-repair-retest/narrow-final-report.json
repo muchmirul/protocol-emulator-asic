@@ -1,0 +1,142 @@
+{
+  "schema": "g201-narrow-minimal-checker-repair-synthetic-report-v1",
+  "status": "FROZEN_SYNTHETIC_ONLY_READY_NOT_EXECUTION_AUTHORIZED",
+  "created_utc": "2026-11-04T08:51:09.251490+00:00",
+  "freeze": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/minimal-repair-retest-20261104T084138113376Z/narrow/checker-freeze-20261104T084949784112Z",
+  "live_edits": [
+    "/home/dev/protocol-emulator-asic/examples/g2-evaluation-harness/ac-defect-regressions/check_defects.py",
+    "/home/dev/protocol-emulator-asic/examples/g2-evaluation-harness/ac-defect-regressions/test_check_defects.py"
+  ],
+  "changed_sources": [
+    {
+      "relative": "repo/examples/g2-evaluation-harness/ac-defect-regressions/check_defects.py",
+      "prior_path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/independent-defect-regressions/checker-freeze-20261104T070329674560Z/sources/repo/examples/g2-evaluation-harness/ac-defect-regressions/check_defects.py",
+      "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/minimal-repair-retest-20261104T084138113376Z/narrow/checker-freeze-20261104T084949784112Z/sources/repo/examples/g2-evaluation-harness/ac-defect-regressions/check_defects.py",
+      "prior_sha256": "cdf45ac1629c32bdfb973c67607f3411ec1bce776793e46f1de21223cfede3dd",
+      "sha256": "84bcbdf904d9543942a1697036f790797363992815b3abf02ee88cd15c040696",
+      "changed": true
+    },
+    {
+      "relative": "repo/examples/g2-evaluation-harness/ac-defect-regressions/test_check_defects.py",
+      "prior_path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/independent-defect-regressions/checker-freeze-20261104T070329674560Z/sources/repo/examples/g2-evaluation-harness/ac-defect-regressions/test_check_defects.py",
+      "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/minimal-repair-retest-20261104T084138113376Z/narrow/checker-freeze-20261104T084949784112Z/sources/repo/examples/g2-evaluation-harness/ac-defect-regressions/test_check_defects.py",
+      "prior_sha256": "ecd981e145b6d9ddf51de9c5aaaa47d12161d4c8fe5a85f8efcf7d0e088efe8f",
+      "sha256": "d7bfddf45158f60c9033d678bb06023aaeba5914ecb6f033258b156f80ff7703",
+      "changed": true
+    }
+  ],
+  "repairs": [
+    "Only edge1 PRE clear=1/running=x bypasses offRUN initialization expectation; first clear POST must be known RUN0; known1, Z and later X/1 offRUN prestate are rejected.",
+    "All callback records remain in envelope/evidence. Only each timestamp final callback is required to resolve; every timestamp final tuple independently matches end-of-timestamp native VCD; paired settled PRE/POST raw resolution and OLD raw sampling stay unchanged."
+  ],
+  "assumptions": [
+    "Immediate callbacks can expose valid four-state intermediate delta tuples. Sequence preserves capture order, not exact simulator event-region causality. No transient callback filtering or per-time debounce is performed.",
+    "Synchronous clear makes first POST RUN known zero; only first PRE RUNx is uninitialized.",
+    "The ideal pull-up resolved-wire model, fixed clock, finite programs and hardware revisions are unchanged."
+  ],
+  "synthetic": {
+    "live": {
+      "schema": "g201-synthetic-checker-command-v1",
+      "argv": [
+        "/home/dev/protocol-emulator-asic/.venv/bin/python",
+        "-B",
+        "/home/dev/protocol-emulator-asic/examples/g2-evaluation-harness/ac-defect-regressions/test_check_defects.py"
+      ],
+      "cwd": "/home/dev/protocol-emulator-asic",
+      "shell_command": "/home/dev/protocol-emulator-asic/.venv/bin/python -B /home/dev/protocol-emulator-asic/examples/g2-evaluation-harness/ac-defect-regressions/test_check_defects.py > /home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/minimal-repair-retest-20261104T084138113376Z/narrow/synthetic-live.stdout.log 2> /home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/minimal-repair-retest-20261104T084138113376Z/narrow/synthetic-live.stderr.log",
+      "started_utc": "2026-11-04T08:47:23.679572+00:00",
+      "checker_sha256": "84bcbdf904d9543942a1697036f790797363992815b3abf02ee88cd15c040696",
+      "tests_sha256": "d7bfddf45158f60c9033d678bb06023aaeba5914ecb6f033258b156f80ff7703",
+      "root_hold_sha256": "d7a2fb5898a88d8a2ce3dcef8bd292681f46133307b1bec2ea9540d81e8626fa",
+      "scope": "Only fabricated synthetic tests; no HDL/native/assembler/checker on DUT evidence",
+      "stdout_log": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/minimal-repair-retest-20261104T084138113376Z/narrow/synthetic-live.stdout.log",
+      "stderr_log": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/minimal-repair-retest-20261104T084138113376Z/narrow/synthetic-live.stderr.log",
+      "exit_code": 0,
+      "finished_utc": "2026-11-04T08:48:33.251715+00:00",
+      "duration_seconds": 3.958181075999164,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "a215d8d8c15ed1727b7469d3d52cfc7f746b76f5a40e8dfa0368d48cbef2699d"
+    },
+    "frozen": {
+      "schema": "g201-synthetic-checker-command-v1",
+      "argv": [
+        "/home/dev/protocol-emulator-asic/.venv/bin/python",
+        "-B",
+        "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/minimal-repair-retest-20261104T084138113376Z/narrow/checker-freeze-20261104T084949784112Z/sources/repo/examples/g2-evaluation-harness/ac-defect-regressions/test_check_defects.py"
+      ],
+      "command": "/home/dev/protocol-emulator-asic/.venv/bin/python -B /home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/minimal-repair-retest-20261104T084138113376Z/narrow/checker-freeze-20261104T084949784112Z/sources/repo/examples/g2-evaluation-harness/ac-defect-regressions/test_check_defects.py",
+      "cwd": "/home/dev/protocol-emulator-asic",
+      "shell_command": "/home/dev/protocol-emulator-asic/.venv/bin/python -B /home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/minimal-repair-retest-20261104T084138113376Z/narrow/checker-freeze-20261104T084949784112Z/sources/repo/examples/g2-evaluation-harness/ac-defect-regressions/test_check_defects.py > /home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/minimal-repair-retest-20261104T084138113376Z/narrow/checker-freeze-20261104T084949784112Z/synthetic-frozen.stdout.log 2> /home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/minimal-repair-retest-20261104T084138113376Z/narrow/checker-freeze-20261104T084949784112Z/synthetic-frozen.stderr.log",
+      "started_utc": "2026-11-04T08:49:49.855590+00:00",
+      "source_identity_sha256": "d5c9c1250106ec27fb6e0159554e31bdf8a4d9f7d6736e73f1328fb4a8f0cc0a",
+      "checker_sha256": "84bcbdf904d9543942a1697036f790797363992815b3abf02ee88cd15c040696",
+      "tests_sha256": "d7bfddf45158f60c9033d678bb06023aaeba5914ecb6f033258b156f80ff7703",
+      "root_hold_sha256": "32cc2877bcbd122cf9fc32de8c1c25ac9c5b2e514539e3456aee523fb958ac3b",
+      "scope": "Synthetic checker sensitivity only. No HDL/native/assembler/version/checker-on-DUT execution.",
+      "stdout_log": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/minimal-repair-retest-20261104T084138113376Z/narrow/checker-freeze-20261104T084949784112Z/synthetic-frozen.stdout.log",
+      "stderr_log": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/minimal-repair-retest-20261104T084138113376Z/narrow/checker-freeze-20261104T084949784112Z/synthetic-frozen.stderr.log",
+      "exit_code": 0,
+      "finished_utc": "2026-11-04T08:51:09.192525+00:00",
+      "duration_seconds": 3.042002160989796,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "94749c702aa8c49db14ead9bd68e99a2c23ec6d9e7774a2b45df5746b9b1e3d8",
+      "method_count": 13,
+      "positive_case_count": 10,
+      "evidence_class": "SYNTHETIC_ONLY_NOT_HDL_NATIVE"
+    },
+    "original_test_methods_retained": [
+      "test_all_ten_finite_checkers_positive_synthetic_not_hdl",
+      "test_fault_reason_fire_and_stamp_corruptions",
+      "test_runread_gpio_and_pending_tx_cancel_sensitivity",
+      "test_fixed_time_controls_no_pc_or_fire_stimulus",
+      "test_bytepc_oldheld_finalfill_and_raw_image_sensitivity",
+      "test_terminal_release_elapsed_and_tail_prefix",
+      "test_manifest_hash_time_config_and_hierarchy_corruptions",
+      "test_hardware_compile_join_and_raw_provenance",
+      "test_callbacks_time0_vcd_tail_and_xz_preserved"
+    ],
+    "new_test_methods": [
+      "test_first_synchronous_clear_unknown_only_and_known_post",
+      "test_un_debounced_four_state_callbacks_with_final_vcd_join",
+      "test_final_callback_resolution_and_settled_wire_sensitivity",
+      "test_final_callback_independent_vcd_and_time0_sensitivity"
+    ],
+    "positive_case_count": 10,
+    "validation": "13 test methods pass including all10 fabricated complete positive manifests, unknown pre-clear acceptance, real offRUN1/X/Z rejection, same-time transient capture acceptance, unresolved final/removed recovery rejection, settled raw rejection, VCD mismatch and missing time0 rejection.",
+    "native_results": false,
+    "failed_DUT_trace_oracle_used": false
+  },
+  "preservation": {
+    "old_freeze_all_files_unchanged": true,
+    "old_freeze_file_count": 84,
+    "all_38_reviewed_attempt_files_unchanged": true,
+    "live_other_44_files_unchanged": true,
+    "unchanged_prior_source_count": 74,
+    "prior_source_count": 76,
+    "new_authority_source_count": 2,
+    "protected_authority_case_program_manual_image_schema_controls_profile_hardware_bytes": "unchanged",
+    "original_failed_checker_result": "Preserved as accepted:false with four errors; not rechecked or converted to PASS."
+  },
+  "authority": {
+    "root_hold_sha256": "32cc2877bcbd122cf9fc32de8c1c25ac9c5b2e514539e3456aee523fb958ac3b",
+    "status": "HOLD_AFTER_LIMITED_TEST_FAILURES",
+    "A_allowed_cases": {},
+    "C_allowed_cases": {},
+    "stage": "AUTHORING_AND_SYNTHETIC_ONLY; no producer/preparation/checker-on-DUT grants",
+    "notion_snapshot": {
+      "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/minimal-repair-retest-20261104T084138113376Z/narrow/checker-freeze-20261104T084949784112Z/current-notion-authority.json",
+      "sha256": "1b63c4a41bda0a9940c79d026e28e9e2dd882803ed3b71d9a37e95c5a189df96"
+    }
+  },
+  "scope_limits": [
+    "exhaustive Cartesian coverage",
+    "protocol completion",
+    "physical/CDC/asynchronous reset qualification",
+    "corrected-source native acceptance",
+    "task completion"
+  ],
+  "remaining_gap": [
+    "A scalar RX_PUSH q+1 RUNread after earlier committed RX prefix"
+  ],
+  "constants_changed": []
+}

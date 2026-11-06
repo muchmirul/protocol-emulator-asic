@@ -1,0 +1,628 @@
+{
+  "profile": "b64-class-trace-v1",
+  "timescale": "ns/ps",
+  "edge_sampling": "pre active-region read followed by1ps settled post; no hardware writes",
+  "host_tick": "-1 before public start, startedge0 then contiguous physical clocks",
+  "state_fields": {
+    "running": {
+      "sv_read_only_expression": "running",
+      "width": 1,
+      "encoding": "binary-fourstate-string"
+    },
+    "done": {
+      "sv_read_only_expression": "done",
+      "width": 1,
+      "encoding": "binary-fourstate-string"
+    },
+    "fault": {
+      "sv_read_only_expression": "fault",
+      "width": 1,
+      "encoding": "binary-fourstate-string"
+    },
+    "reason": {
+      "sv_read_only_expression": "reason",
+      "width": 8,
+      "encoding": "binary-fourstate-string"
+    },
+    "run_ticks": {
+      "sv_read_only_expression": "run_ticks",
+      "width": 21,
+      "encoding": "binary-fourstate-string"
+    },
+    "consumed_tx": {
+      "sv_read_only_expression": "consumed_tx",
+      "width": 5,
+      "encoding": "binary-fourstate-string"
+    },
+    "rx_count": {
+      "sv_read_only_expression": "rx_count",
+      "width": 5,
+      "encoding": "binary-fourstate-string"
+    },
+    "shift": {
+      "sv_read_only_expression": "shift_q",
+      "width": 8,
+      "encoding": "binary-fourstate-string"
+    },
+    "driven": {
+      "sv_read_only_expression": "driven_q",
+      "width": 1,
+      "encoding": "binary-fourstate-string"
+    },
+    "pin_value": {
+      "sv_read_only_expression": "pin_value",
+      "width": 8,
+      "encoding": "binary-fourstate-string"
+    },
+    "pin_oe": {
+      "sv_read_only_expression": "pin_oe",
+      "width": 8,
+      "encoding": "binary-fourstate-string"
+    },
+    "raw": {
+      "sv_read_only_expression": "raw_pins",
+      "width": 8,
+      "encoding": "binary-fourstate-string"
+    },
+    "observed": {
+      "sv_read_only_expression": "observed_pins",
+      "width": 8,
+      "encoding": "binary-fourstate-string"
+    },
+    "peer_oe": {
+      "sv_read_only_expression": "peer_oe",
+      "width": 8,
+      "encoding": "binary-fourstate-string"
+    },
+    "peer_value": {
+      "sv_read_only_expression": "peer_value",
+      "width": 8,
+      "encoding": "binary-fourstate-string"
+    },
+    "rx_read_address": {
+      "sv_read_only_expression": "rx_read_address",
+      "width": 4,
+      "encoding": "binary-fourstate-string"
+    },
+    "rx_read_data": {
+      "sv_read_only_expression": "rx_read_data",
+      "width": 8,
+      "encoding": "binary-fourstate-string"
+    },
+    "rx_read_valid": {
+      "sv_read_only_expression": "rx_read_valid",
+      "width": 1,
+      "encoding": "binary-fourstate-string"
+    },
+    "clear": {
+      "sv_read_only_expression": "clear_execution",
+      "width": 1,
+      "encoding": "binary-fourstate-string"
+    },
+    "stop": {
+      "sv_read_only_expression": "stop",
+      "width": 1,
+      "encoding": "binary-fourstate-string"
+    },
+    "begin_load": {
+      "sv_read_only_expression": "begin_load",
+      "width": 1,
+      "encoding": "binary-fourstate-string"
+    },
+    "image_we": {
+      "sv_read_only_expression": "image_we",
+      "width": 1,
+      "encoding": "binary-fourstate-string"
+    },
+    "image_address": {
+      "sv_read_only_expression": "image_address",
+      "width": 8,
+      "encoding": "binary-fourstate-string"
+    },
+    "image_data": {
+      "sv_read_only_expression": "image_data",
+      "width": 8,
+      "encoding": "binary-fourstate-string"
+    },
+    "seal": {
+      "sv_read_only_expression": "seal",
+      "width": 1,
+      "encoding": "binary-fourstate-string"
+    },
+    "tx_we": {
+      "sv_read_only_expression": "tx_we",
+      "width": 1,
+      "encoding": "binary-fourstate-string"
+    },
+    "tx_address": {
+      "sv_read_only_expression": "tx_address",
+      "width": 4,
+      "encoding": "binary-fourstate-string"
+    },
+    "tx_data": {
+      "sv_read_only_expression": "tx_data",
+      "width": 8,
+      "encoding": "binary-fourstate-string"
+    },
+    "arm": {
+      "sv_read_only_expression": "arm",
+      "width": 1,
+      "encoding": "binary-fourstate-string"
+    },
+    "arm_tx_count": {
+      "sv_read_only_expression": "arm_tx_count",
+      "width": 5,
+      "encoding": "binary-fourstate-string"
+    },
+    "arm_rx_capacity": {
+      "sv_read_only_expression": "arm_rx_capacity",
+      "width": 5,
+      "encoding": "binary-fourstate-string"
+    },
+    "start": {
+      "sv_read_only_expression": "start",
+      "width": 1,
+      "encoding": "binary-fourstate-string"
+    },
+    "entry_row": {
+      "sv_read_only_expression": "entry_row",
+      "width": 5,
+      "encoding": "binary-fourstate-string"
+    },
+    "initial_value": {
+      "sv_read_only_expression": "initial_value",
+      "width": 8,
+      "encoding": "binary-fourstate-string"
+    },
+    "initial_oe": {
+      "sv_read_only_expression": "initial_oe",
+      "width": 8,
+      "encoding": "binary-fourstate-string"
+    },
+    "drive_allow": {
+      "sv_read_only_expression": "drive_allow",
+      "width": 8,
+      "encoding": "binary-fourstate-string"
+    },
+    "open_drain": {
+      "sv_read_only_expression": "open_drain",
+      "width": 8,
+      "encoding": "binary-fourstate-string"
+    },
+    "phase_origin": {
+      "sv_read_only_expression": "dut.phase_origin",
+      "width": 21,
+      "encoding": "binary-fourstate-string"
+    },
+    "wait_origin": {
+      "sv_read_only_expression": "dut.wait_origin",
+      "width": 21,
+      "encoding": "binary-fourstate-string"
+    },
+    "wait_started": {
+      "sv_read_only_expression": "dut.wait_started",
+      "width": 1,
+      "encoding": "binary-fourstate-string"
+    },
+    "condition_run": {
+      "sv_read_only_expression": "dut.condition_run",
+      "width": 1,
+      "encoding": "binary-fourstate-string"
+    },
+    "stable_span": {
+      "sv_read_only_expression": "dut.stable_span",
+      "width": 16,
+      "encoding": "binary-fourstate-string"
+    },
+    "route_enable": {
+      "sv_read_only_expression": "dut.route_enable",
+      "width": 1,
+      "encoding": "binary-fourstate-string"
+    },
+    "route_od": {
+      "sv_read_only_expression": "dut.route_od",
+      "width": 1,
+      "encoding": "binary-fourstate-string"
+    },
+    "route_pin": {
+      "sv_read_only_expression": "dut.route_pin",
+      "width": 3,
+      "encoding": "binary-fourstate-string"
+    },
+    "v_q": {
+      "sv_read_only_expression": "dut.v_q",
+      "width": 8,
+      "encoding": "binary-fourstate-string"
+    },
+    "e_q": {
+      "sv_read_only_expression": "dut.e_q",
+      "width": 8,
+      "encoding": "binary-fourstate-string"
+    },
+    "active_valid": {
+      "sv_read_only_expression": "dut.active_valid",
+      "width": 1,
+      "encoding": "binary-fourstate-string"
+    },
+    "active_pc": {
+      "sv_read_only_expression": "dut.active_pc",
+      "width": 5,
+      "encoding": "binary-fourstate-string"
+    },
+    "active_row": {
+      "sv_read_only_expression": "dut.active_row",
+      "width": 64,
+      "encoding": "binary-fourstate-string"
+    },
+    "look_valid": {
+      "sv_read_only_expression": "dut.look_valid",
+      "width": 1,
+      "encoding": "binary-fourstate-string"
+    },
+    "look_pc": {
+      "sv_read_only_expression": "dut.look_pc",
+      "width": 5,
+      "encoding": "binary-fourstate-string"
+    },
+    "look_row": {
+      "sv_read_only_expression": "dut.look_row",
+      "width": 64,
+      "encoding": "binary-fourstate-string"
+    },
+    "fill_busy": {
+      "sv_read_only_expression": "dut.fill_busy",
+      "width": 1,
+      "encoding": "binary-fourstate-string"
+    },
+    "fill_pc": {
+      "sv_read_only_expression": "dut.fill_pc",
+      "width": 5,
+      "encoding": "binary-fourstate-string"
+    },
+    "fill_issued": {
+      "sv_read_only_expression": "dut.fill_issued",
+      "width": 4,
+      "encoding": "binary-fourstate-string"
+    },
+    "wanted_pc": {
+      "sv_read_only_expression": "dut.wanted_pc",
+      "width": 5,
+      "encoding": "binary-fourstate-string"
+    },
+    "tx_requested": {
+      "sv_read_only_expression": "dut.tx_requested",
+      "width": 1,
+      "encoding": "binary-fourstate-string"
+    },
+    "tx_pending": {
+      "sv_read_only_expression": "dut.tx_pending",
+      "width": 1,
+      "encoding": "binary-fourstate-string"
+    },
+    "tx_response_valid": {
+      "sv_read_only_expression": "dut.tx_response_valid",
+      "width": 1,
+      "encoding": "binary-fourstate-string"
+    },
+    "tx_response_data": {
+      "sv_read_only_expression": "dut.tx_response_data",
+      "width": 8,
+      "encoding": "binary-fourstate-string"
+    },
+    "image_response_valid": {
+      "sv_read_only_expression": "dut.image_response_valid",
+      "width": 1,
+      "encoding": "binary-fourstate-string"
+    },
+    "image_response_lane": {
+      "sv_read_only_expression": "dut.image_response_lane",
+      "width": 3,
+      "encoding": "binary-fourstate-string"
+    },
+    "image_response_pc": {
+      "sv_read_only_expression": "dut.image_response_pc",
+      "width": 5,
+      "encoding": "binary-fourstate-string"
+    },
+    "image_response_data": {
+      "sv_read_only_expression": "dut.image_response_data",
+      "width": 8,
+      "encoding": "binary-fourstate-string"
+    },
+    "l0": {
+      "sv_read_only_expression": "dut.l0",
+      "width": 5,
+      "encoding": "binary-fourstate-string"
+    },
+    "l1": {
+      "sv_read_only_expression": "dut.l1",
+      "width": 5,
+      "encoding": "binary-fourstate-string"
+    },
+    "return_pc": {
+      "sv_read_only_expression": "dut.return_pc",
+      "width": 5,
+      "encoding": "binary-fourstate-string"
+    },
+    "return_valid": {
+      "sv_read_only_expression": "dut.return_valid",
+      "width": 1,
+      "encoding": "binary-fourstate-string"
+    },
+    "loading": {
+      "sv_read_only_expression": "dut.loading",
+      "width": 1,
+      "encoding": "binary-fourstate-string"
+    },
+    "sealed": {
+      "sv_read_only_expression": "dut.sealed",
+      "width": 1,
+      "encoding": "binary-fourstate-string"
+    },
+    "armed": {
+      "sv_read_only_expression": "dut.armed",
+      "width": 1,
+      "encoding": "binary-fourstate-string"
+    },
+    "image_count": {
+      "sv_read_only_expression": "dut.image_count",
+      "width": 9,
+      "encoding": "binary-fourstate-string"
+    },
+    "tx_loaded": {
+      "sv_read_only_expression": "dut.tx_loaded",
+      "width": 5,
+      "encoding": "binary-fourstate-string"
+    },
+    "tx_limit": {
+      "sv_read_only_expression": "dut.tx_limit",
+      "width": 5,
+      "encoding": "binary-fourstate-string"
+    },
+    "rx_limit": {
+      "sv_read_only_expression": "dut.rx_limit",
+      "width": 5,
+      "encoding": "binary-fourstate-string"
+    },
+    "edge_time": {
+      "sv_read_only_expression": "dut.edge_time",
+      "width": 22,
+      "encoding": "binary-fourstate-string"
+    },
+    "kind": {
+      "sv_read_only_expression": "dut.kind",
+      "width": 3,
+      "encoding": "binary-fourstate-string"
+    },
+    "data_op": {
+      "sv_read_only_expression": "dut.data_op",
+      "width": 3,
+      "encoding": "binary-fourstate-string"
+    },
+    "flow": {
+      "sv_read_only_expression": "dut.flow",
+      "width": 3,
+      "encoding": "binary-fourstate-string"
+    },
+    "target": {
+      "sv_read_only_expression": "dut.target",
+      "width": 5,
+      "encoding": "binary-fourstate-string"
+    },
+    "due": {
+      "sv_read_only_expression": "dut.due",
+      "width": 16,
+      "encoding": "binary-fourstate-string"
+    },
+    "phase_age": {
+      "sv_read_only_expression": "dut.phase_age",
+      "width": 22,
+      "encoding": "binary-fourstate-string"
+    },
+    "wait_age": {
+      "sv_read_only_expression": "dut.wait_age",
+      "width": 22,
+      "encoding": "binary-fourstate-string"
+    },
+    "wait_base": {
+      "sv_read_only_expression": "dut.wait_base",
+      "width": 22,
+      "encoding": "binary-fourstate-string"
+    },
+    "wait_predicate": {
+      "sv_read_only_expression": "dut.wait_predicate",
+      "width": 1,
+      "encoding": "binary-fourstate-string"
+    },
+    "wait_success": {
+      "sv_read_only_expression": "dut.wait_success",
+      "width": 1,
+      "encoding": "binary-fourstate-string"
+    },
+    "wait_expired": {
+      "sv_read_only_expression": "dut.wait_expired",
+      "width": 1,
+      "encoding": "binary-fourstate-string"
+    },
+    "span_next": {
+      "sv_read_only_expression": "dut.span_next",
+      "width": 16,
+      "encoding": "binary-fourstate-string"
+    },
+    "encoded_bad": {
+      "sv_read_only_expression": "dut.encoded_bad",
+      "width": 1,
+      "encoding": "binary-fourstate-string"
+    },
+    "action_ready": {
+      "sv_read_only_expression": "dut.action_ready",
+      "width": 1,
+      "encoding": "binary-fourstate-string"
+    },
+    "branch_value": {
+      "sv_read_only_expression": "dut.branch_value",
+      "width": 1,
+      "encoding": "binary-fourstate-string"
+    },
+    "reject_reason": {
+      "sv_read_only_expression": "dut.reject_reason",
+      "width": 8,
+      "encoding": "binary-fourstate-string"
+    },
+    "next_pc": {
+      "sv_read_only_expression": "dut.next_pc",
+      "width": 6,
+      "encoding": "binary-fourstate-string"
+    },
+    "predicted": {
+      "sv_read_only_expression": "dut.predicted",
+      "width": 6,
+      "encoding": "binary-fourstate-string"
+    },
+    "raw_next_value": {
+      "sv_read_only_expression": "dut.raw_next_value",
+      "width": 8,
+      "encoding": "binary-fourstate-string"
+    },
+    "raw_next_oe": {
+      "sv_read_only_expression": "dut.raw_next_oe",
+      "width": 8,
+      "encoding": "binary-fourstate-string"
+    },
+    "v_next": {
+      "sv_read_only_expression": "dut.v_next",
+      "width": 8,
+      "encoding": "binary-fourstate-string"
+    },
+    "e_next": {
+      "sv_read_only_expression": "dut.e_next",
+      "width": 8,
+      "encoding": "binary-fourstate-string"
+    },
+    "driven_next": {
+      "sv_read_only_expression": "dut.driven_next",
+      "width": 1,
+      "encoding": "binary-fourstate-string"
+    },
+    "route_next_enable": {
+      "sv_read_only_expression": "dut.route_next_enable",
+      "width": 1,
+      "encoding": "binary-fourstate-string"
+    },
+    "route_next_od": {
+      "sv_read_only_expression": "dut.route_next_od",
+      "width": 1,
+      "encoding": "binary-fourstate-string"
+    },
+    "route_next_pin": {
+      "sv_read_only_expression": "dut.route_next_pin",
+      "width": 3,
+      "encoding": "binary-fourstate-string"
+    },
+    "image_request": {
+      "sv_read_only_expression": "dut.image_request",
+      "width": 1,
+      "encoding": "binary-fourstate-string"
+    },
+    "image_read_address": {
+      "sv_read_only_expression": "dut.image_read_address",
+      "width": 8,
+      "encoding": "binary-fourstate-string"
+    },
+    "reject_now": {
+      "sv_read_only_expression": "dut.reject_now",
+      "width": 1,
+      "encoding": "binary-fourstate-string"
+    },
+    "fire": {
+      "sv_read_only_expression": "dut.fire",
+      "width": 1,
+      "encoding": "binary-fourstate-string"
+    },
+    "allow_q": {
+      "sv_read_only_expression": "dut.allow_q",
+      "width": 8,
+      "encoding": "binary-fourstate-string"
+    },
+    "od_q": {
+      "sv_read_only_expression": "dut.od_q",
+      "width": 8,
+      "encoding": "binary-fourstate-string"
+    },
+    "host_bad": {
+      "sv_read_only_expression": "dut.host_bad",
+      "width": 1,
+      "encoding": "binary-fourstate-string"
+    },
+    "due_ready": {
+      "sv_read_only_expression": "dut.due_ready",
+      "width": 1,
+      "encoding": "binary-fourstate-string"
+    },
+    "due_late": {
+      "sv_read_only_expression": "dut.due_late",
+      "width": 1,
+      "encoding": "binary-fourstate-string"
+    },
+    "wm": {
+      "sv_read_only_expression": "dut.wm",
+      "width": 8,
+      "encoding": "binary-fourstate-string"
+    },
+    "wd": {
+      "sv_read_only_expression": "dut.wd",
+      "width": 8,
+      "encoding": "binary-fourstate-string"
+    },
+    "we": {
+      "sv_read_only_expression": "dut.we",
+      "width": 8,
+      "encoding": "binary-fourstate-string"
+    },
+    "serial_load": {
+      "sv_read_only_expression": "dut.serial_load",
+      "width": 1,
+      "encoding": "binary-fourstate-string"
+    },
+    "serial_shift": {
+      "sv_read_only_expression": "dut.serial_shift",
+      "width": 1,
+      "encoding": "binary-fourstate-string"
+    },
+    "serial_drive": {
+      "sv_read_only_expression": "dut.serial_drive",
+      "width": 1,
+      "encoding": "binary-fourstate-string"
+    },
+    "serial_input": {
+      "sv_read_only_expression": "dut.serial_input",
+      "width": 1,
+      "encoding": "binary-fourstate-string"
+    },
+    "request_pc": {
+      "sv_read_only_expression": "dut.request_pc",
+      "width": 5,
+      "encoding": "binary-fourstate-string"
+    },
+    "request_lane": {
+      "sv_read_only_expression": "dut.request_lane",
+      "width": 3,
+      "encoding": "binary-fourstate-string"
+    },
+    "row_count": {
+      "sv_read_only_expression": "dut.row_count",
+      "width": 6,
+      "encoding": "binary-fourstate-string"
+    }
+  },
+  "pin_callbacks": "immediate whenever pin intent/peer/resolved/observed changes, emitted without coalescing or delay; same timestamp order is simulator scheduling, not source/delta causality",
+  "window": "from time0 to fixed start+window_ticks*50000ps+2ps;16 public RX addresses driven at fixed half-clock offsets from configured start, no done/PC sensitivity",
+  "pin_callback_fields": [
+    "pin_value",
+    "pin_oe",
+    "peer_oe",
+    "peer_value",
+    "raw",
+    "observed"
+  ]
+}

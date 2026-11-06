@@ -1,0 +1,40 @@
+CHIPSIM  G2 isolated record fetch: native memory boundary / compact independent checker · HDL event replay              
+I Combined debug · 9 Source · 2 Hardware · 1 Signals · 3 Events · Tab views                                             
+PARTIAL · run 93ff8941 · e2433/4751 · 50 ns · active · boundary · paused                                                
+◇ HDL SOURCE · e2433                                       │◇ RTL HARDWARE · e2433                                      
+g2_record_fetch.sv:166 · BROWSE                            │record_fetch_checker.dut                                    
+   158                     response_lane <= issued_count[L…│   [block] record_fetch_checker                             
+   159                     response_valid <= 1'b1;         │   [block] record_fetch_checker.dut                         
+   160                     issued_count <= issued_count + …│   [proc] always_ff@95 (p:T_12)                             
+   161                     read_address <= issue_address[7…│   [proc] initial@87 (p:T_11)                               
+   162                     read_issued <= 1'b1;            │   [op] add                                                 
+   163                 end                                 │   [op] add                                                 
+   164                                                     │   [op] add                                                 
+   165                 if (response_valid) begin           │   [op] add                                                 
+ › 166                     // Old response only: never byp…│   [op] add                                                 
+   167                     record_data[8*response_lane +: …│   [op] add                                                 
+   168                     assembled_count <= assembled_co…│   [op] AND                                                 
+   169                     assemble_lane <= response_lane; │   [op] AND                                                 
+   170                     assemble_event <= 1'b1;         │   [op] AND                                                 
+   171                     if (assembled_count == RECORD_C…│   [op] AND                                                 
+   172                         record_valid <= 1'b1;       │   [op] AND                                                 
+   173                         busy <= 1'b0;               │Static connections · ▶ executed · * changed                
+◆ SIGNALS · e2433                                                                                                       
+EVENT ORDER →                1930           2050           2170           2290           2410           2530            
+   read_issued               ─────────────────╎┐┌───────────────────╎╎┌───────────────────╎┃                            
+  0x0                                         ≋││                   ≋≋│                   ≋┃                            
+                                              ╎└┘                   ╎╎┘                   ╎┃────────────────────────────
+   record_data               ───────────────────╎┬────────────────────┬───────────────────╎┃────────────────────────────
+  0x924900B7                 …                  ≋│…                   │…                  ≋┃0x924900B7                  
+                             ───────────────────╎┴────────────────────┴───────────────────╎┃────────────────────────────
+›  record_valid                                                                            ┃┌───────────────────────────
+  0x1                                                                                      ≋│                           
+                             ──────────────────────────────────────────────────────────────┃┘                           
+   reject_now                                                                              ┃                            
+  0x0                                                                                      ┃                            
+                             ──────────────────────────────────────────────────────────────┃────────────────────────────
+Same-time events stay separate · ≋ mixed column · Enter exact values                                                    
+                                                                                                                        
+─ COMMANDS ─────────────────────────────────────────────────────────────────────────────────────────────────────────────
+HDL debug · I combined · h/l event · F2 pane · F3 expand · K stops · G follow event                                     
+q quit · ? help · h/l event · Space replay · F2 pane · F3 expand · K stops · C next · Enter detail                      

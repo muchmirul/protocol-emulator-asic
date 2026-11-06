@@ -1,0 +1,87 @@
+{
+  "case_id": "c128-runread-gpio",
+  "branch": "C128",
+  "status": "AUTHORING_ONLY: independently frozen finite defect regression; root GO required",
+  "scenario": "runread-gpio",
+  "program": "../programs/c128-runread-gpio.json",
+  "capacity_bytes": 128,
+  "entry_row": 0,
+  "manual_record_words_hex": [
+    "01108000600000000000000000000000",
+    "011a8000040000000000000000000000"
+  ],
+  "manual_image_hex": "0000000000000000000000600080100100000000000000000000000400801a01",
+  "fixture": {
+    "period_ps": 50000,
+    "settled_ps": 1,
+    "clear_edges": 2,
+    "initial_value": 0,
+    "initial_oe": 1,
+    "drive_allow": 1,
+    "open_drain": 0,
+    "tx_bytes": [],
+    "arm_rx_capacity": 0,
+    "initial_peer_value": 0,
+    "initial_peer_oe": 0,
+    "peer_events": [],
+    "host_events": [
+      {
+        "after_run_tick": 18,
+        "rx_re": 1,
+        "rx_read_address": 0
+      },
+      {
+        "after_run_tick": 19,
+        "rx_re": 0
+      }
+    ],
+    "run_edges": 19,
+    "terminal_tail_edges": 4,
+    "rx_drain_addresses": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+    ]
+  },
+  "expected": {
+    "first_old_held_tick": 19,
+    "actions": [],
+    "fault_landmark": {
+      "tick": 19,
+      "static_illegal": 0,
+      "static_bounds": 0,
+      "selected_reason": 19,
+      "fire": 0,
+      "global_veto": 1,
+      "ordinary_writes": false,
+      "fetch_consume": false
+    },
+    "terminal": {
+      "tick": 19,
+      "running": 0,
+      "done": 0,
+      "fault": 1,
+      "reason": 19,
+      "run_ticks": 19,
+      "rx_count": 0,
+      "consumed_tx": 0,
+      "pin_value": 0,
+      "pin_oe": 0
+    },
+    "pending_tx_cancel_tick": null
+  },
+  "derivation": "Literal A/C format fields and first action R+3 from public START; q+1 TX response automatically canceled by onRUN rx_re. Invalid FAULT operands are never programmed reason candidates. No native/DUT observations."
+}

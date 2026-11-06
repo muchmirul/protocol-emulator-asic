@@ -1,0 +1,10 @@
+read_verilog -sv /home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g2-execution-2026-10-30/candidate-b-state-cost/source-snapshots/g2_serial_slice.sv /home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g2-execution-2026-10-30/candidate-b-state-cost/source-snapshots/g2_b64.sv
+hierarchy -check -top g2_b64 -chparam IMAGE_BYTES 256
+proc
+memory_collect
+tee -o /home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g2-execution-2026-10-30/candidate-b-state-cost/image-256/proc-stat.json stat -json
+write_json /home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g2-execution-2026-10-30/candidate-b-state-cost/image-256/proc-netlist.json
+opt
+check
+tee -o /home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g2-execution-2026-10-30/candidate-b-state-cost/image-256/opt-stat.json stat -json
+write_json /home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g2-execution-2026-10-30/candidate-b-state-cost/image-256/opt-netlist.json

@@ -1,0 +1,123 @@
+{
+  "format": "candidate-b64-experimental-v1",
+  "status": "assembled-not-execution-or-timing-qualified",
+  "architecture_id": null,
+  "image_format_revision": null,
+  "identifier_status": "experimental encoding; no assigned G1 transport identifiers",
+  "capacity_bytes": 256,
+  "image_bytes": 32,
+  "row_count": 4,
+  "entry_row": 0,
+  "entry_byte_offset": 0,
+  "crc16_ccitt_false": "9053",
+  "sha256": "4e6d10751044b9e7eb05a8ae0e4f16fc9ed90ad769478423fbfbc60ce4e7324c",
+  "byte_order": "little-endian eight-byte rows; hex is one physical-address byte per line",
+  "labels": {
+    "tx_load": {
+      "row": 0,
+      "byte_address": 0
+    },
+    "old_shift_action": {
+      "row": 1,
+      "byte_address": 8
+    },
+    "actual_p2": {
+      "row": 2,
+      "byte_address": 16
+    },
+    "finished": {
+      "row": 3,
+      "byte_address": 24
+    }
+  },
+  "experiment": {
+    "scope": "observation-adapter fixture only; not a protocol mapping or approved G1 resource change",
+    "clock_hz": 20000000,
+    "tx_hex": "a6",
+    "rx_capacity": 1,
+    "stimulus_scenarios": [
+      "happy",
+      "timeout",
+      "stop"
+    ]
+  },
+  "pin_policy": {
+    "initial_value": "0x00",
+    "initial_oe": "0x00",
+    "drive_allow": "0x01",
+    "open_drain": "0x00"
+  },
+  "rows": [
+    {
+      "row": 0,
+      "byte_address": 0,
+      "label": "tx_load",
+      "kind": "DATA",
+      "word_hex": "2000000200000000",
+      "bytes_hex": "0000000002000020",
+      "fields": {
+        "due": 0,
+        "phase_reset": 0,
+        "flow": 0,
+        "target": 0,
+        "operation": 1,
+        "immediate": 0
+      },
+      "note": "Untimed load pays actual separate TX request/response/old-valid consume."
+    },
+    {
+      "row": 1,
+      "byte_address": 8,
+      "label": "old_shift_action",
+      "kind": "ACT",
+      "word_hex": "0003c000101010e0",
+      "bytes_hex": "e010101000c00300",
+      "fields": {
+        "due": 30,
+        "phase_reset": 0,
+        "flow": 0,
+        "target": 0,
+        "W": 1,
+        "D": 1,
+        "O": 1,
+        "input_pin": 0,
+        "lsb_first": 0,
+        "serial_mode": 3,
+        "drive": 1
+      },
+      "note": "At absolute phase age30: Shift A6 ->4D, Driven old Shift[7]=1; GPIO P0 drives1."
+    },
+    {
+      "row": 2,
+      "byte_address": 16,
+      "label": "actual_p2",
+      "kind": "WAIT",
+      "word_hex": "5000140000810106",
+      "bytes_hex": "0601810000140050",
+      "fields": {
+        "reference": 2,
+        "timeout": 80,
+        "stable_ticks": 2,
+        "M": 4,
+        "X": 4,
+        "success_target": 3,
+        "expiry_reason": 0
+      },
+      "note": "Public P2 resolved line; absolute timeout is not renewed by a subclock pulse."
+    },
+    {
+      "row": 3,
+      "byte_address": 24,
+      "label": "finished",
+      "kind": "TERM",
+      "word_hex": "a010000000000000",
+      "bytes_hex": "00000000000010a0",
+      "fields": {
+        "fault": 0,
+        "reason": 1
+      },
+      "note": ""
+    }
+  ],
+  "source": "/home/dev/protocol-emulator-asic/evidence/G2/g201-evaluation-harness-2026-11-03/native-01/sources/examples/g2-evaluation-harness/programs/observer-witness.json"
+}

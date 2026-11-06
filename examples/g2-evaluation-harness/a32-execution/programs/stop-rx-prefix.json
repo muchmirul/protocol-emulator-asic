@@ -1,0 +1,49 @@
+{
+  "rows": [
+    {
+      "op": "LSET",
+      "next": 1,
+      "which": 1,
+      "value": 2
+    },
+    {
+      "op": "LIT_LOAD",
+      "next": 2,
+      "literal": 0,
+      "collect": 1
+    },
+    {
+      "op": "LSET",
+      "next": 3,
+      "which": 0,
+      "value": 8
+    },
+    {
+      "op": "SHIFT",
+      "next": 4,
+      "src": 1,
+      "dir": 0
+    },
+    {
+      "op": "LOOP",
+      "next": 5,
+      "which": 0,
+      "target": 3
+    },
+    {
+      "op": "RX_PUSH",
+      "next": 6
+    },
+    {
+      "op": "LOOP",
+      "next": 7,
+      "which": 1,
+      "target": 1
+    },
+    {
+      "op": "END",
+      "next": 7,
+      "reason": 1
+    }
+  ]
+}

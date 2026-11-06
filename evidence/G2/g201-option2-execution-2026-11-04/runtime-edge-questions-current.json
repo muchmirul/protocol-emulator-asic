@@ -1,0 +1,45 @@
+[
+  {
+    "id": "C-origin0",
+    "scope": "C PHASE ORIGIN0",
+    "status": "owner_selected_immediate_missed_deadline_fault",
+    "choices": [
+      "fault first edge strictly after enabled event/end deadline even while gate false",
+      "defer missed-schedule fault until true gate; gate timeout independently active"
+    ],
+    "recommendation": "first option; no late/catch-up events; equality allowed if no earlier miss",
+    "owner_verbatim": "1. i think for high reliability peformance chip, fault immediately is better.",
+    "disposition": {
+      "deadline": "For an enabled resident event/end whose deadline was missed under ORIGIN0, fault at the first clock edge strictly after that deadline, even if the input gate remains false.",
+      "no_catch_up": "Do not defer rejection until a late gate, retime the event, or execute a late catch-up event.",
+      "equality": "Gate recognition exactly at the deadline may allow the on-time event/transition only if no earlier enabled deadline was missed; existing STOP/expiry/global-veto priorities still apply.",
+      "reason": "Existing ILLEGAL_EXECUTION hexadecimal13 participates in unchanged simultaneous-fault arbitration; physical STOP overrides new faults.",
+      "safety": "Existing terminal/global-veto rules suppress ordinary effects and release actual outputs; retain only the previously committed RX prefix.",
+      "independent_bounds": "Gate expiry, persistent limit and RUN watchdog continue under their existing definitions and priority. No numeric limit changed.",
+      "immediate_scope": "Synchronous first edge after a missed deadline, not an asynchronous response or measured physical timing guarantee."
+    }
+  },
+  {
+    "id": "A-WCFG-due",
+    "scope": "A/C scalar WCFG under armed D",
+    "status": "resolved_by_literal_authority_and_independent_audit",
+    "source": "next non-timer action; timer/WCFG STAMP0; no exact timer-op classification table",
+    "proposed_interpretation": "timer opcodes0F..13 exclude WCFG17; WCFG is non-timer, can only act at D when armed and consumes D",
+    "disposition": "timer bypass only OP0F..13; WCFG17 non-timer, gated by armedD, consumesD; STAMP0"
+  },
+  {
+    "id": "A-known-illegal-before-due",
+    "scope": "A/C scalar resident invalid encoding/source during Now<D",
+    "status": "owner_selected_immediate_known_static_rejection",
+    "source": "if source/encoding illegal at that edge faults; does not explicitly define earlier detection edge",
+    "proposed_interpretation": "static row/target illegal rejected immediately once old-held-valid; dynamic source/byte/pin/loopguards checked at eligible action edge",
+    "owner_verbatim": "2. reject known immediatlely, we put observability after actions reactions",
+    "disposition": {
+      "static": "Once the complete resident record is OLD held-valid, reject a known static encoding/reserved-field/target/bounds error immediately, including Now<D; do not defer until due.",
+      "dynamic": "Existing dynamic source-valid, byte lifetime, pin policy and loop/action guards remain eligible-action-edge checks. Do not fault early solely because a future action is not yet ready.",
+      "commit": "Evaluate fault predicates from old state before the atomic commit. Global veto suppresses all ordinary/automatic effects on a fault edge. Terminal output release and previously committed RX prefix preservation remain required.",
+      "observability": "Record resulting state and reactions after the edge has settled; retain paired pre/post records and immediate resolved four-state pin-event callbacks. Observability does not permit an ordinary effect before an already-known fault or reorder hardware execution.",
+      "arbitration": "Existing physical STOP and simultaneous numeric-fault arbitration remain unchanged. Static illegal encoding and static bounds report their existing reasons; no new reason or priority selected."
+    }
+  }
+]

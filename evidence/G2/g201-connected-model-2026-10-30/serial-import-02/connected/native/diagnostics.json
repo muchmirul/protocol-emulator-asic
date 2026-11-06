@@ -1,0 +1,35 @@
+[
+  {
+    "stage": "compile",
+    "ok": true,
+    "command": "iverilog",
+    "args": [
+      "-g2012",
+      "-s",
+      "circuit_tb",
+      "-o",
+      "/home/dev/protocol-emulator-asic/evidence/G2/g201-connected-model-2026-10-30/serial-import-02/connected/native/simulation.vvp",
+      "./circuit.sv",
+      "./testbench.sv"
+    ],
+    "code": 0,
+    "signal": null,
+    "reason": null,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "stage": "simulate",
+    "ok": true,
+    "command": "vvp",
+    "args": [
+      "-n",
+      "/home/dev/protocol-emulator-asic/evidence/G2/g201-connected-model-2026-10-30/serial-import-02/connected/native/simulation.vvp"
+    ],
+    "code": 0,
+    "signal": null,
+    "reason": null,
+    "stdout": "VCD info: dumpfile trace.vcd opened for output.\n./testbench.sv:48676: $finish called at 7298000 (1ps)\n",
+    "stderr": ""
+  }
+]

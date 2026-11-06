@@ -1,0 +1,7 @@
+{
+  "source_snapshot_sha256": "cd407ce207d908138ad05bd648a90c2fbf98466d63650bfc96ebb28a0e4564fd",
+  "issue": "same-edge final-response handoff into retiring active violates required old lookahead-valid boundary",
+  "location": "last fire branch of g2_b64.sv read 2026-10-30",
+  "resolution": "requested preserve source/run, remove bypass or explicitly review semantics/cost revision; add nextedge promotion for activeinvalid completedlookslot; do not hide misseddeadline",
+  "scope": "parent static review, not runtime counterexample"
+}

@@ -1,0 +1,228 @@
+{
+  "schema": "g201-c128-raw-case-proposal-v0",
+  "status": "AUTHORING ONLY; independentcheckerworkerowns expectedfreeze; noillegalassemblercall",
+  "notes": "Illegalimagebytesmustbeexplicitlyannotatedandfrozenbeforebuild; baselegalofflineencode plus documentedbitpatchcreatespublicloaderbytes, neverinternalRAMwrites.",
+  "cases": [
+    {
+      "name": "static13-and-bounds14",
+      "base_program": {
+        "rows": [
+          {
+            "kind": "SCALAR",
+            "op": "NOP",
+            "next": 0,
+            "alt": 0,
+            "stamp": 0
+          }
+        ]
+      },
+      "manual_word_hex": "0ff00000000000000000000000000001",
+      "annotated_fields": [
+        "KIND0",
+        "NEXT15/ALT15 beyondcommittedone-recordlength",
+        "SCALARpaddingbit0=1"
+      ],
+      "run_edges": 23,
+      "expected_reason_from_spec": "13 lowerthan14",
+      "purpose": "Bothrawknownstatic13andbounds14mustbe1 onfirstheldedge19, minimumreason13; noordinaryeffect."
+    },
+    {
+      "name": "bounds14-only",
+      "manual_word_hex": "0ff00000000000000000000000000000",
+      "annotated_fields": [
+        "KIND0 NOP ARG0",
+        "NEXT15 ALT15 beyondcommittedone-recordlength"
+      ],
+      "run_edges": 23,
+      "expected_reason_from_spec": "14",
+      "purpose": "EveryNEXTALTchecked evenifunused. Boundsbeforeaction."
+    },
+    {
+      "name": "phase-reserved0-and-bounds14",
+      "base_program_path": "programs/gate-origin1-delayed.json",
+      "patch": {
+        "row": 1,
+        "set_bits": [
+          48
+        ],
+        "set_next": 15,
+        "set_alt": 15
+      },
+      "annotated_fields": [
+        "phase0 localreservedbit0=1",
+        "NEXT/ALT15 beyond3recordimage"
+      ],
+      "run_edges": 42,
+      "expected_reason_from_spec": "13",
+      "purpose": "PHASEstaticfieldnotdecodeSCALARbits; immediateheldstaticillegal andboundsraw independently."
+    },
+    {
+      "name": "byte-reserved-and-bounds14",
+      "base_program_path": "programs/byte-no-drive.json",
+      "patch": {
+        "row": 0,
+        "set_bits": [
+          0
+        ],
+        "set_next": 15,
+        "set_alt": 15
+      },
+      "annotated_fields": [
+        "BYTEreservedbit0=1",
+        "NEXT/ALT15beyond6recordimage"
+      ],
+      "run_edges": 23,
+      "expected_reason_from_spec": "13",
+      "purpose": "BYTEstaticindependentofscalar;paddinginvalidbeforefixedsubsteps."
+    },
+    {
+      "name": "static-immediate-early-due",
+      "base_rows": [
+        {
+          "kind": "SCALAR",
+          "op": "TABS",
+          "next": 1,
+          "alt": 1,
+          "stamp": 0,
+          "tick": 200
+        },
+        {
+          "kind": "SCALAR",
+          "op": "NOP",
+          "next": 1,
+          "alt": 1,
+          "stamp": 0
+        }
+      ],
+      "patch": {
+        "row": 1,
+        "set_bits": [
+          0
+        ]
+      },
+      "run_edges": 42,
+      "expected_reason_from_spec": "13",
+      "purpose": "TABS19armsD200;invalidpaddingoldheldrowavailablebeforeNow200, rejectsfirstheld38 notdelay200."
+    },
+    {
+      "name": "wait-plus-due-immediate",
+      "base_rows": [
+        {
+          "kind": "SCALAR",
+          "op": "TABS",
+          "next": 1,
+          "alt": 1,
+          "stamp": 0,
+          "tick": 200
+        },
+        {
+          "kind": "SCALAR",
+          "op": "WAIT",
+          "next": 1,
+          "alt": 1,
+          "stamp": 0,
+          "cond": 1,
+          "invert": 0,
+          "stable_ticks": 0
+        }
+      ],
+      "run_edges": 42,
+      "expected_reason_from_spec": "13",
+      "purpose": "WAIT+due immediatelyoldheld38 illegalevenlimitmissing, notdelay200."
+    },
+    {
+      "name": "wcfg-not-due-bypass",
+      "base_rows": [
+        {
+          "kind": "SCALAR",
+          "op": "TABS",
+          "next": 1,
+          "alt": 1,
+          "stamp": 0,
+          "tick": 100
+        },
+        {
+          "kind": "SCALAR",
+          "op": "WCFG",
+          "next": 2,
+          "alt": 2,
+          "stamp": 0,
+          "busy_reason": 0,
+          "gate_wait_limit": 20
+        },
+        {
+          "kind": "SCALAR",
+          "op": "END",
+          "next": 2,
+          "alt": 2,
+          "stamp": 0,
+          "reason": 1
+        }
+      ],
+      "run_edges": 123,
+      "expected_reason_from_spec": "normalEND01",
+      "purpose": "TABS19;WCFGoldheld38holduntil100(no19edgefastbypass), Eunchanged; END119."
+    },
+    {
+      "name": "missed-due-during-fetch",
+      "base_rows": [
+        {
+          "kind": "SCALAR",
+          "op": "TABS",
+          "next": 1,
+          "alt": 1,
+          "stamp": 0,
+          "tick": 25
+        },
+        {
+          "kind": "SCALAR",
+          "op": "NOP",
+          "next": 2,
+          "alt": 2,
+          "stamp": 0
+        },
+        {
+          "kind": "SCALAR",
+          "op": "END",
+          "next": 2,
+          "alt": 2,
+          "stamp": 0,
+          "reason": 1
+        }
+      ],
+      "run_edges": 30,
+      "expected_reason_from_spec": "13at26",
+      "purpose": "Missingcompleteheldactionat25 no effect, overdue26faultduringfetch; returningopaqueinvalidbitscannotact."
+    },
+    {
+      "name": "programmed-fault13-min-with-pinpolicy",
+      "base_rows": [
+        {
+          "kind": "SCALAR",
+          "op": "GPIO",
+          "next": 0,
+          "alt": 0,
+          "stamp": 0,
+          "pin": 1,
+          "value": 0,
+          "oe": 1
+        }
+      ],
+      "patch": {
+        "row": 0,
+        "set_bits": [
+          0
+        ]
+      },
+      "initial": {
+        "value": 0,
+        "oe": 1,
+        "allow": 1,
+        "od": 0
+      },
+      "run_edges": 23,
+      "expected_reason_from_spec": "13",
+      "purpose": "Staticpadding13lowerthanproposedGPIOpolicy15; allcandidatewriteveto."
+    }
+  ]
+}

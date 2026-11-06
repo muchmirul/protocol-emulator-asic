@@ -1,0 +1,23 @@
+{
+  "schema": "g201-check-v1",
+  "ok": false,
+  "checks": 157,
+  "errors": [
+    "missing cost must remain unknown, not zero: conditioning"
+  ],
+  "metrics": {},
+  "scope": "native trace plumbing and limited B64 composition only; not full protocol/G1/physical qualification",
+  "not_established": [
+    "RX write/complete-prefix lifetime",
+    "taken branch/call/loop and cancellation paths",
+    "arbitrary B64 programs or other candidates",
+    "standalone record-fetch variants",
+    "successful WAIT/expiry tie (fixture high is not stability-ready)",
+    "full G1 protocol and safety",
+    "asynchronous reset/isolation",
+    "host framing",
+    "input conditioning",
+    "physical timing/area",
+    "candidate-family decision"
+  ]
+}

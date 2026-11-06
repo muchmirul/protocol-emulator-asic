@@ -1,0 +1,195 @@
+{
+  "schema": "g201-limited-corrected-correctness-checkpoint-v1",
+  "created_utc": "2026-11-04T08:37:28.387321+00:00",
+  "scope": "owner-approved corrected scalar smoke plus five narrow defect regressions per A/C; stopped on first branch failure",
+  "authority_history": {
+    "prepare_sha256": "924368fb427906f2a6968b7e8d0aa0b77179d3bfe0b26bf4fa55e5be3654c813",
+    "execution_sha256": "9663fc3a67f326a4bf20401818d255191006ade051de8ba30a6b36130e55c794",
+    "current_hold_sha256": "0787d635411c405107dfabd89fae16106ca1d61f405893ef769ed0cf5ff0ed25",
+    "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/root-current-execution-authorization.json"
+  },
+  "branch_A": {
+    "hardware_sha256": "0e5a654427dc82fc7390c7a04f6fcd5dcf4f6cdc52e99a3184eff9fc870dea35",
+    "outer_invocations": 1,
+    "native_cases": 0,
+    "checker_cases": 0,
+    "accepted_cases": 0,
+    "remaining_cases_not_invoked": 5,
+    "failure": "prefreeze tool_files treats ivl/include directory as required file; no attempt/claim/manifest created"
+  },
+  "branch_C": {
+    "hardware_sha256": "1ff81bd578b7334f0573c4c83f8de8d17367d7932b4acc80924ac247ee89a253",
+    "copy_only_prepares": 6,
+    "outer_execute_invocations": 2,
+    "producer_commands": 13,
+    "native_cases": 2,
+    "checker_cases": 2,
+    "accepted_cases": 1,
+    "rejected_cases": 1,
+    "remaining_prepared_not_executed": 4,
+    "results": [
+      {
+        "case_id": "scalar-smoke",
+        "manifest": {
+          "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/C/limited-corrected-scalar-smoke-20261104T080953156152Z/manifest.json",
+          "sha256": "1bbd5c6c428a387c641c16143040966cb655005e07ce46ad6b3ff2db9bcfa9a4",
+          "bytes": 238719
+        },
+        "result": {
+          "schema": "g201-ac-independent-check-result-v1",
+          "branch": "C128",
+          "case": "scalar-smoke",
+          "accepted": true,
+          "checks": 54767,
+          "errors": [],
+          "metrics": {
+            "action_ticks": [
+              19,
+              38,
+              57,
+              76,
+              95,
+              114
+            ],
+            "request_ticks": [
+              1,
+              20,
+              39,
+              58,
+              77,
+              96
+            ],
+            "stall_edges": 108,
+            "stall_scope": "nonfiring RUN edges; this scalar smoke has only actual image/TX occupancy, no WAIT/due attribution"
+          },
+          "scope": "six-row scalar loaded smoke only; no PHASE/BYTE, timing/fault/RX-prefix/physical acceptance"
+        },
+        "checker_receipt": {
+          "command": "/home/dev/protocol-emulator-asic/.venv/bin/python /home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/C/limited-corrected-scalar-smoke-20261104T080953156152Z/frozen/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/independent/checker-freeze-v2-20261104T060423824439Z/sources/check_trace.py /home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/C/limited-corrected-scalar-smoke-20261104T080953156152Z/manifest.json --output /home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/C/limited-corrected-scalar-smoke-20261104T080953156152Z/independent-check.json",
+          "argv": [
+            "/home/dev/protocol-emulator-asic/.venv/bin/python",
+            "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/C/limited-corrected-scalar-smoke-20261104T080953156152Z/frozen/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/independent/checker-freeze-v2-20261104T060423824439Z/sources/check_trace.py",
+            "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/C/limited-corrected-scalar-smoke-20261104T080953156152Z/manifest.json",
+            "--output",
+            "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/C/limited-corrected-scalar-smoke-20261104T080953156152Z/independent-check.json"
+          ],
+          "cwd": "/home/dev/protocol-emulator-asic",
+          "started_utc": "2026-11-04T08:23:24.009151+00:00",
+          "authorization": {
+            "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/root-current-execution-authorization.json",
+            "sha256": "9663fc3a67f326a4bf20401818d255191006ade051de8ba30a6b36130e55c794"
+          },
+          "exit_code": 0,
+          "finished_utc": "2026-11-04T08:23:24.347054+00:00",
+          "stdout_log": {
+            "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/C/limited-corrected-scalar-smoke-20261104T080953156152Z/independent-check.stdout.log",
+            "sha256": "01b66b53265f4fd7f7f25f2e51ee3563c6a645772ca3f1280078f0b75afce80e"
+          },
+          "stderr_log": {
+            "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/C/limited-corrected-scalar-smoke-20261104T080953156152Z/independent-check.stderr.log",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "consumed_completed_producer_manifest": {
+            "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/C/limited-corrected-scalar-smoke-20261104T080953156152Z/manifest.json",
+            "sha256": "1bbd5c6c428a387c641c16143040966cb655005e07ce46ad6b3ff2db9bcfa9a4"
+          },
+          "checker_result": {
+            "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/C/limited-corrected-scalar-smoke-20261104T080953156152Z/independent-check.json",
+            "sha256": "aeb8bdd20d00327ab15ace1acfc87c1e85c9c3c6abeeaa2b80001ca7b88dd2e5"
+          }
+        }
+      },
+      {
+        "case_id": "c128-fault00",
+        "manifest": {
+          "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/C/limited-corrected-c128-fault00-20261104T080953156152Z/manifest.json",
+          "sha256": "67d2d7957eeb616535473c5edd1a604cb940931f5297a1586a143dfd9564f6be",
+          "bytes": 320311
+        },
+        "result": {
+          "schema": "g201-ac-defect-independent-check-result-v1",
+          "case": "c128-fault00",
+          "branch": "C128",
+          "accepted": false,
+          "checks": 21902,
+          "errors": [
+            "RUN cannot extend beyond fixed window running",
+            "immediate callback actual resolved wire",
+            "immediate callback actual resolved wire",
+            "immediate callback actual resolved wire"
+          ],
+          "scope": "Ten finite scalar defect cases only; synthetic checker sensitivity is not HDL/native coverage",
+          "manifest_sha256": "67d2d7957eeb616535473c5edd1a604cb940931f5297a1586a143dfd9564f6be",
+          "case_sha256": "d79e9765c436d92c1ccc0972a50fc50f841f95c86d58128b798ce551d45bb0d2",
+          "checker_sha256": "cdf45ac1629c32bdfb973c67607f3411ec1bce776793e46f1de21223cfede3dd"
+        },
+        "checker_receipt": {
+          "command": "/home/dev/protocol-emulator-asic/.venv/bin/python /home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/C/limited-corrected-c128-fault00-20261104T080953156152Z/frozen/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/independent-defect-regressions/checker-freeze-20261104T070329674560Z/sources/repo/examples/g2-evaluation-harness/ac-defect-regressions/check_defects.py /home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/C/limited-corrected-c128-fault00-20261104T080953156152Z/manifest.json --case /home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/C/limited-corrected-c128-fault00-20261104T080953156152Z/frozen/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/independent-defect-regressions/checker-freeze-20261104T070329674560Z/sources/repo/examples/g2-evaluation-harness/ac-defect-regressions/cases/c128-fault00.json --output /home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/C/limited-corrected-c128-fault00-20261104T080953156152Z/independent-check.json",
+          "argv": [
+            "/home/dev/protocol-emulator-asic/.venv/bin/python",
+            "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/C/limited-corrected-c128-fault00-20261104T080953156152Z/frozen/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/independent-defect-regressions/checker-freeze-20261104T070329674560Z/sources/repo/examples/g2-evaluation-harness/ac-defect-regressions/check_defects.py",
+            "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/C/limited-corrected-c128-fault00-20261104T080953156152Z/manifest.json",
+            "--case",
+            "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/C/limited-corrected-c128-fault00-20261104T080953156152Z/frozen/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/independent-defect-regressions/checker-freeze-20261104T070329674560Z/sources/repo/examples/g2-evaluation-harness/ac-defect-regressions/cases/c128-fault00.json",
+            "--output",
+            "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/C/limited-corrected-c128-fault00-20261104T080953156152Z/independent-check.json"
+          ],
+          "cwd": "/home/dev/protocol-emulator-asic",
+          "started_utc": "2026-11-04T08:24:25.640640+00:00",
+          "authorization": {
+            "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/root-current-execution-authorization.json",
+            "sha256": "9663fc3a67f326a4bf20401818d255191006ade051de8ba30a6b36130e55c794"
+          },
+          "exit_code": 1,
+          "finished_utc": "2026-11-04T08:24:26.957875+00:00",
+          "stdout_log": {
+            "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/C/limited-corrected-c128-fault00-20261104T080953156152Z/independent-check.stdout.log",
+            "sha256": "419d22688dedea110aeea8673e7896ff0598471b5d56ab3b09aa2a93c17afced"
+          },
+          "stderr_log": {
+            "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/C/limited-corrected-c128-fault00-20261104T080953156152Z/independent-check.stderr.log",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "consumed_completed_producer_manifest": {
+            "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/C/limited-corrected-c128-fault00-20261104T080953156152Z/manifest.json",
+            "sha256": "67d2d7957eeb616535473c5edd1a604cb940931f5297a1586a143dfd9564f6be"
+          },
+          "checker_result": {
+            "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/C/limited-corrected-c128-fault00-20261104T080953156152Z/independent-check.json",
+            "sha256": "1808d7d28de9e57660e1a1efd3659a13f099f69e5720922576410a18fc6773cd"
+          }
+        }
+      }
+    ],
+    "accepted_cases_scope": "One functional checker accepted scalar case, provenance-qualified; not an unqualified evidence acceptance.",
+    "fault00_failure_diagnosis": "Recorded four errors map to one uninitialized pre-first-clear RUN expectation and three immediate pre-resolution callbacks with same-time later resolution. Read-only evidence supports checker expectation defects, not demonstrated DUT RUN overrun/steady-state wire faults. Rejected result is unchanged; no PASS conversion."
+  },
+  "constants_changed": [],
+  "hardware_changes": [],
+  "G201_status": "In progress",
+  "G2_passed": false,
+  "winner": null,
+  "timing_or_physical_approval": false,
+  "receipt_limitations": {
+    "required_prechecker_manifest_length_bound": false,
+    "path_and_sha_bound": true,
+    "current_lengths_are_postrun_observations": true,
+    "functional_checker_PASS_is_not_unqualified_evidence_acceptance": true
+  },
+  "independent_readonly_reviews": {
+    "A_prefreeze": {
+      "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/source-review/A-first-outer-prefreeze-failure-disposition-20261104T083039138392Z.md",
+      "sha256": "74f9b38663208de4b21c0d02338dce4d6541634a718eaf9d4443ad005a228b4b"
+    },
+    "C_scalar": {
+      "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/independent/corrected-C-scalar-read-only-review-20261104T083455031543Z.json",
+      "sha256": "cbf246f5d083f100143c21129f41c42c8347f33c94436ba245759abac8e1b5bc"
+    },
+    "C_fault00": {
+      "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/independent-defect-regressions/c128-fault00-failed-attempt-readonly-review-20261104T083517416691Z.md",
+      "sha256": "8d6a2c2807370fa37f5d932463b99759444b3c10999aa54f8980efc4e22fd502"
+    }
+  },
+  "current_status": "STOPPED_AND_HOLD; no repair or retry authorized",
+  "next_action": "Owner decision on minimal harness/checker/receipt repair and exact retest scope. No hardware change indicated by these bounded failure reviews; no expanded execution inferred."
+}

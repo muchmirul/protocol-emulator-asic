@@ -1,0 +1,193 @@
+{
+  "format": "candidate-b64-experimental-v1",
+  "entry": "setup",
+  "pin_policy": {
+    "drive_allow_mask": 11,
+    "open_drain_mask": 0,
+    "initial_oe_mask": 11,
+    "initial_output_value": 8
+  },
+  "experiment": {
+    "name": "SPI mode1 1..16-byte full-duplex experimental nested loops",
+    "mode": 1,
+    "tx_count": "1..16",
+    "rx_capacity": "TX count..16",
+    "bit_order": "MSB first",
+    "input_pin": 2,
+    "output_route_pin": 1,
+    "initial_fetch": "starts at RUN; no READY prefetch",
+    "half_cycle_ticks": 10,
+    "cs_lead_lag_ticks": 11,
+    "timing_status": "not qualified",
+    "assumptions": [
+      "20 MHz +/-100 ppm comparison clock; output/input path budgets not proved.",
+      "One active row and one lookahead row; cold successor action at k+10.",
+      "TX request at k; response at k+1; DATA may consume old valid at k+2.",
+      "11-tick CS lead/lag is experimental, not a changed G1 requirement.",
+      "1..16 bytes under one CS; L0 is initialized from actual TX remaining, L1 is a seven-iteration within-byte loop. RX capacity must cover TX count.",
+      "CPHA1 first change drives old Shift MSB; every trailing capture shifts Observed[p2]; later change drives old endpoint. SCLK updates on the same ACT row.",
+      "Host/fixture must enforce inter-transaction CS-high gap before another RUN.",
+      "Every complete RX byte is published before loading the next TX byte.",
+      "Additional byte idle is210ticks (10.5us nominal), plus10ticks normal half-cycle: next leading capture is strictly due220 after prior final trailing edge.",
+      "Final trailing capture decrements outer L0 and predicts direct11tick CS deassert or byte-reload path; no extra row steals the short final CS lag."
+    ],
+    "extra_byte_gap_ticks": 210,
+    "last_trailing_to_next_leading_ticks": 220
+  },
+  "rows": [
+    {
+      "label": "setup",
+      "kind": "SET",
+      "target": "outer_count",
+      "W": 11,
+      "D": 8,
+      "O": 11,
+      "route_write": 1,
+      "route_enable": 1,
+      "route_pin": 1,
+      "L1_write": 1,
+      "L1_value": 7,
+      "note": "Untimed startup. L1 counts first7 captures; eighth capture has explicit row for outer-byte loop."
+    },
+    {
+      "label": "outer_count",
+      "kind": "DATA",
+      "operation": "LOAD_L0_TX_REMAINING",
+      "note": "Actual initialized TX remaining1..16 becomes outer-byte L0."
+    },
+    {
+      "label": "tx_load",
+      "kind": "DATA",
+      "operation": "TX_TO_SHIFT",
+      "note": "Untimed real registered TX response; no payload literal."
+    },
+    {
+      "label": "cs_assert",
+      "kind": "SET",
+      "target": "first_change",
+      "W": 8,
+      "D": 0,
+      "O": 8,
+      "phase_reset": 1,
+      "note": "CS assertion anchors phase after cold startup/TX read."
+    },
+    {
+      "label": "first_change",
+      "kind": "ACT",
+      "due": 11,
+      "phase_reset": 1,
+      "W": 1,
+      "D": 1,
+      "O": 1,
+      "drive": 1,
+      "note": "First leading rising edge drives old Shift[7]."
+    },
+    {
+      "label": "capture",
+      "kind": "ACT",
+      "due": 10,
+      "phase_reset": 1,
+      "W": 1,
+      "D": 0,
+      "O": 1,
+      "input_pin": 2,
+      "serial_mode": "SHIFT_INPUT",
+      "flow": "LOOP1",
+      "target": "change",
+      "note": "Seven trailing falling captures bits7..1. Final visit falls through to eighth leading edge."
+    },
+    {
+      "label": "final_change",
+      "kind": "ACT",
+      "due": 10,
+      "phase_reset": 1,
+      "W": 1,
+      "D": 1,
+      "O": 1,
+      "drive": 1,
+      "note": "Eighth leading edge drives old Shift[7], original last payload bit0."
+    },
+    {
+      "label": "final_capture",
+      "kind": "ACT",
+      "due": 10,
+      "phase_reset": 1,
+      "W": 1,
+      "D": 0,
+      "O": 1,
+      "input_pin": 2,
+      "serial_mode": "SHIFT_INPUT",
+      "flow": "LOOP0",
+      "target": "next_rx",
+      "note": "Eighth trailing capture produces complete RX; old outer L0 predicts nextRX or final CS lag path."
+    },
+    {
+      "label": "cs_deassert",
+      "kind": "ACT",
+      "due": 11,
+      "phase_reset": 1,
+      "W": 8,
+      "D": 8,
+      "O": 8,
+      "note": "Direct final-byte path preserves11tick CS lag without RX/branch rows in this window."
+    },
+    {
+      "label": "final_rx",
+      "kind": "DATA",
+      "operation": "SHIFT_TO_RX",
+      "note": "Publish last complete received byte before TERM."
+    },
+    {
+      "label": "done",
+      "kind": "TERM",
+      "reason": "COMPLETE",
+      "note": "Terminal request only; waveform/tolerance proof remains separate."
+    },
+    {
+      "label": "change",
+      "kind": "ACT",
+      "due": 10,
+      "phase_reset": 1,
+      "W": 1,
+      "D": 1,
+      "O": 1,
+      "drive": 1,
+      "flow": "JUMP",
+      "target": "capture",
+      "note": "Six intermediate leading changes, known jump back to capture."
+    },
+    {
+      "label": "next_rx",
+      "kind": "DATA",
+      "operation": "SHIFT_TO_RX",
+      "note": "Publish completed byte before replacement; CS low, SCLK at CPOL."
+    },
+    {
+      "label": "next_tx",
+      "kind": "DATA",
+      "operation": "TX_TO_SHIFT",
+      "note": "Untimed real TX read/response consumes bounded portion of byte idle interval."
+    },
+    {
+      "label": "next_bits",
+      "kind": "SET",
+      "target": "next_change",
+      "L1_write": 1,
+      "L1_value": 7,
+      "note": "Reset only bit counter, not phase origin at last trailing edge."
+    },
+    {
+      "label": "next_change",
+      "kind": "ACT",
+      "due": 220,
+      "phase_reset": 1,
+      "W": 1,
+      "D": 1,
+      "O": 1,
+      "drive": 1,
+      "flow": "JUMP",
+      "target": "capture",
+      "note": "Next first leading change:10 normal half-cycle+210 additional idle ticks after last trailing edge."
+    }
+  ]
+}

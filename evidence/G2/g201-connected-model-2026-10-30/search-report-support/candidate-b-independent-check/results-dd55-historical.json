@@ -1,0 +1,145 @@
+{
+  "status": "historical_revision_dd55_only_new_loop_bound_fix_pending",
+  "core_sha256": "dd55d49bca426dd9a0b073a5cfcb33e7c6c4bef37267d66af4d18dd1f5215a9c",
+  "spi_runs": [
+    {
+      "mode": 0,
+      "case": "a6-3d",
+      "directory": "runs/mode0-a6-3d-02",
+      "exit_code": 0
+    },
+    {
+      "mode": 0,
+      "case": "zeros",
+      "directory": "runs/mode0-zeros-02",
+      "exit_code": 0
+    },
+    {
+      "mode": 0,
+      "case": "ones",
+      "directory": "runs/mode0-ones-02",
+      "exit_code": 0
+    },
+    {
+      "mode": 0,
+      "case": "alternating",
+      "directory": "runs/mode0-alternating-02",
+      "exit_code": 0
+    },
+    {
+      "mode": 1,
+      "case": "a6-3d",
+      "directory": "runs/mode1-a6-3d-02",
+      "exit_code": 0
+    },
+    {
+      "mode": 1,
+      "case": "zeros",
+      "directory": "runs/mode1-zeros-02",
+      "exit_code": 0
+    },
+    {
+      "mode": 1,
+      "case": "ones",
+      "directory": "runs/mode1-ones-02",
+      "exit_code": 0
+    },
+    {
+      "mode": 1,
+      "case": "alternating",
+      "directory": "runs/mode1-alternating-02",
+      "exit_code": 0
+    },
+    {
+      "mode": 2,
+      "case": "a6-3d",
+      "directory": "runs/mode2-a6-3d-02",
+      "exit_code": 0
+    },
+    {
+      "mode": 2,
+      "case": "zeros",
+      "directory": "runs/mode2-zeros-02",
+      "exit_code": 0
+    },
+    {
+      "mode": 2,
+      "case": "ones",
+      "directory": "runs/mode2-ones-02",
+      "exit_code": 0
+    },
+    {
+      "mode": 2,
+      "case": "alternating",
+      "directory": "runs/mode2-alternating-02",
+      "exit_code": 0
+    },
+    {
+      "mode": 3,
+      "case": "a6-3d",
+      "directory": "runs/mode3-a6-3d-02",
+      "exit_code": 0
+    },
+    {
+      "mode": 3,
+      "case": "zeros",
+      "directory": "runs/mode3-zeros-02",
+      "exit_code": 0
+    },
+    {
+      "mode": 3,
+      "case": "ones",
+      "directory": "runs/mode3-ones-02",
+      "exit_code": 0
+    },
+    {
+      "mode": 3,
+      "case": "alternating",
+      "directory": "runs/mode3-alternating-02",
+      "exit_code": 0
+    }
+  ],
+  "uart_runs": [
+    {
+      "case": "a6",
+      "directory": "runs/uart-tx-a6-01",
+      "exit_code": 0,
+      "intentional_negative": false
+    },
+    {
+      "case": "zeros",
+      "directory": "runs/uart-tx-zeros-01",
+      "exit_code": 0,
+      "intentional_negative": false
+    },
+    {
+      "case": "ones",
+      "directory": "runs/uart-tx-ones-01",
+      "exit_code": 0,
+      "intentional_negative": false
+    },
+    {
+      "case": "alternating",
+      "directory": "runs/uart-tx-alternating-01",
+      "exit_code": 0,
+      "intentional_negative": false
+    },
+    {
+      "case": "negative-byte",
+      "directory": "runs/uart-tx-negative-byte-01",
+      "exit_code": 1,
+      "intentional_negative": true
+    }
+  ],
+  "uart_measurement": {
+    "bit_period_ns": 8700,
+    "baud_hz": 114942.52873563218,
+    "rate_error_percent": -0.2234993614304015,
+    "start_to_done_observation_ns": 87074.999
+  },
+  "limits": [
+    "single frame TX only, no UART RX or baud/phase/jitter sweep",
+    "UART checker will retain pin transition monitoring past stop midpoint in next revision; prior compiled snapshots preserved",
+    "Latest core not yet checked until final source freeze"
+  ]
+}

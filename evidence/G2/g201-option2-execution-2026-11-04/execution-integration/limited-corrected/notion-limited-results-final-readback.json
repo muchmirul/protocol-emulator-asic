@@ -1,0 +1,50 @@
+{
+  "schema": "g201-notion-limited-results-final-readback-v1",
+  "created_utc": "2026-11-04T08:38:29.671787+00:00",
+  "page_id": "3f8c71b60183814089b5f88f87d82319",
+  "checks": {
+    "properties_unchanged": true,
+    "status_in_progress": true,
+    "body_exact": true
+  },
+  "properties_after": {
+    "Acceptance": "Candidates share approved workload and environment assumptions; pin events, stalls, memory latency and total-cost metrics are observable.",
+    "Dependency IDs": "G1.07, G0.07",
+    "Estimate h": 4,
+    "Evidence": "docs/g2-state-representation-draft.md; isolated ChipSim lessons in examples/g2-state-demo/; hand-review evidence in evidence/G2/g201-representation-examples-2026-10-18/. Owner adopted control-table + timing-controller decomposition with explicit offset/bounds; implementation/physical timing unqualified. G2.01 incomplete.",
+    "Gate critical": "__YES__",
+    "Output": "Trace-capable evaluation harness and explicit parameter/operation definitions for three bounded candidates.",
+    "Owner": [
+      "user://39bd872b-594c-81e0-964f-0002fcb402bc"
+    ],
+    "Priority": "P0 Baseline",
+    "Problem": "Architecture alternatives cannot be compared without consistent workload, timing and cost definitions.",
+    "Requirements": [
+      "https://app.notion.com/p/3f8c71b60183814d8475ddd2aa4518c2",
+      "https://app.notion.com/p/3f8c71b6018381a1a03df49cc025cda9",
+      "https://app.notion.com/p/3f8c71b6018381b09fe7cb543ce35bb7"
+    ],
+    "Stage": [
+      "https://app.notion.com/p/3f8c71b60183816898a8dad3876e1550"
+    ],
+    "Status": "In progress",
+    "Task": "G2.01 \u2014 Define candidate semantics and evaluation harness",
+    "Task ID": "G2.01",
+    "Track": "Architecture",
+    "date:Finish:is_datetime": 0,
+    "date:Finish:start": "2026-10-26",
+    "date:Start:is_datetime": 0,
+    "date:Start:start": "2026-10-26",
+    "url": "https://app.notion.com/p/3f8c71b60183814089b5f88f87d82319"
+  },
+  "previous_readback": {
+    "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/limited-corrected-correctness-20261104T081254922507Z/notion-limited-results-readback.json",
+    "sha256": "7c839acf5aa0a068a2f7ff3a5dddf1389c1cc43e4c2e4391e1565c9e3f5dde8b"
+  },
+  "final_update": {
+    "old_str": "C fault00 completed native exit0/reason13 but the frozen checker rejected one RUN-window and three immediate-resolved-wire conditions; the failed capture remains rejected.",
+    "new_str": "C fault00 completed native exit0/reason13 but the frozen checker rejected one RUN-window and three immediate-resolved-wire conditions. Read-only source/trace/VCD review maps these to uninitialized pre-first-clear RUN and immediate callbacks before same-timestamp net resolution; this supports checker expectation defects, not demonstrated DUT overrun/steady-state wire faults. The failed capture remains rejected, with no PASS conversion or rerun."
+  },
+  "response": "{\"page_id\":\"3f8c71b6-0183-8140-89b5-f88f87d82319\"}",
+  "body_sha256": "df743525f0642c6655cf5d673e0b7c769cf9207af58aa1d068446926a31482c1"
+}

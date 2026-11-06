@@ -1,0 +1,648 @@
+{
+  "schema": "g201-cost-v1",
+  "status": "draft-for-owner-review",
+  "created_date": "2026-11-03",
+  "scope": "Existing experimental B64 source state and historical generic synthesis only; no new measurement or complete-chip estimate.",
+  "common_assumptions": {
+    "path": "examples/g2-evaluation-harness/common-assumptions.json",
+    "sha256": "93f99da08be95a45d96d5abb92a11f25a2203084ef4fae1f51b8b70893f6f5f8",
+    "bytes": 28969
+  },
+  "source_identity": {
+    "original_b64": {
+      "path": "examples/g2-connected-model/candidate-b/g2_b64.sv",
+      "sha256": "fc9e90d4717e9437d1753fec85fd23cc405ac95f131355300d7a0ebff5b5a6af",
+      "bytes": 16048
+    },
+    "original_serial": {
+      "path": "examples/g2-connected-model/g2_serial_slice.sv",
+      "sha256": "1d51a3d3ff154882e80fc77fd682ff99ae617122d9d66facdb94ef70aa5cc1f4",
+      "bytes": 1245
+    },
+    "historical_inventory": "state_inventory",
+    "historical_snapshot_sources": [
+      "source-snapshots_g2_b64_sv",
+      "source-snapshots_g2_serial_slice_sv"
+    ],
+    "identity_check": "Current original B64/serial bytes match historical inventory and preserved snapshots exactly. Current resource-budgets and g1-approval also match those historical report snapshots; other preserved reports retain original identities and do not automatically qualify later models/contracts."
+  },
+  "categories": {
+    "execution": {
+      "status": "historically_counted_experimental_model_favorable_lower_bound",
+      "present_items": [
+        {
+          "name": "Execution: active/lookahead records",
+          "declared_bits": 140,
+          "optimized_unique_bits": 140,
+          "registers": {
+            "active_row": 64,
+            "look_row": 64,
+            "active_valid": 1,
+            "look_valid": 1,
+            "active_pc": 5,
+            "look_pc": 5
+          },
+          "provenance": "state_inventory"
+        },
+        {
+          "name": "Execution: image fetch/response/control",
+          "declared_bits": 32,
+          "optimized_unique_bits": 27,
+          "registers": {
+            "fill_busy": 1,
+            "fill_pc": 5,
+            "fill_issued": 4,
+            "image_response_data": 8,
+            "image_response_pc": 5,
+            "image_response_lane": 3,
+            "image_response_valid": 1,
+            "wanted_pc": 5
+          },
+          "provenance": "state_inventory"
+        },
+        {
+          "name": "Execution: loop and return control",
+          "declared_bits": 16,
+          "optimized_unique_bits": 16,
+          "registers": {
+            "l0": 5,
+            "l1": 5,
+            "return_pc": 5,
+            "return_valid": 1
+          },
+          "provenance": "state_inventory"
+        },
+        {
+          "name": "Execution: phase/wait scheduling",
+          "declared_bits": 60,
+          "optimized_unique_bits": 60,
+          "registers": {
+            "phase_origin": 21,
+            "wait_origin": 21,
+            "wait_started": 1,
+            "condition_run": 1,
+            "stable_span": 16
+          },
+          "provenance": "state_inventory"
+        },
+        {
+          "name": "Execution: TX runtime delivery",
+          "declared_bits": 11,
+          "optimized_unique_bits": 11,
+          "registers": {
+            "tx_requested": 1,
+            "tx_pending": 1,
+            "tx_response_valid": 1,
+            "tx_response_data": 8
+          },
+          "provenance": "state_inventory"
+        },
+        {
+          "name": "Execution: serial shift datapath",
+          "declared_bits": 8,
+          "optimized_unique_bits": 8,
+          "registers": {
+            "serial.shift_state": 8
+          },
+          "provenance": "state_inventory"
+        }
+      ],
+      "present_declared_bits": 267,
+      "present_optimized_unique_bits": 262,
+      "missing_items": [
+        {
+          "name": "support reclassification or later whole-model additions",
+          "bits": null,
+          "status": "unknown_not_in_this_lower_bound"
+        }
+      ],
+      "missing_bits": null,
+      "combinational_cost": "successor/row decode, legality/policy/due compares, row assembly, selectors, loop/control and arithmetic present; mapped area/delay unknown"
+    },
+    "image": {
+      "status": "logical_arrays_only_not_physical_memory_qualification",
+      "present_items": [
+        {
+          "name": "image",
+          "width_bits": 8,
+          "depth_bytes_variants": [
+            128,
+            256
+          ],
+          "raw_bits_variants": [
+            1024,
+            2048
+          ],
+          "ports": "one byte registered RUN read, off-RUN ordered write; responses/slot copies charged execution, metadata charged loader_host"
+        }
+      ],
+      "missing_items": [
+        {
+          "name": "G1 image metadata/CRC/entry-validator support beyond experimental sealed/count guards",
+          "bits": null,
+          "status": "not_implemented_unknown"
+        }
+      ],
+      "missing_bits": null
+    },
+    "payload": {
+      "status": "logical_arrays_only_not_physical_memory_qualification",
+      "present_items": [
+        {
+          "name": "tx",
+          "width_bits": 8,
+          "depth": 16,
+          "bits": 128,
+          "ports": "off-RUN ordered write; separate RUN byte read/response; response bits charged execution"
+        },
+        {
+          "name": "rx",
+          "width_bits": 8,
+          "depth": 16,
+          "bits": 128,
+          "ports": "RUN atomic byte-write/count; off-RUN initialized-prefix read"
+        }
+      ],
+      "missing_items": [
+        {
+          "name": "full G1 complete-byte/partial-result lifecycle and host-drain integration",
+          "bits": null,
+          "status": "not_implemented_unknown"
+        }
+      ],
+      "missing_bits": null
+    },
+    "loader_host": {
+      "status": "partial_direct_loader_not_G1_host",
+      "present_items": [
+        {
+          "name": "Separate loader/lifecycle/status/length",
+          "declared_bits": 48,
+          "optimized_unique_bits": 48,
+          "registers": {
+            "loading": 1,
+            "sealed": 1,
+            "armed": 1,
+            "image_count": 9,
+            "tx_loaded": 5,
+            "tx_limit": 5,
+            "rx_limit": 5,
+            "consumed_tx": 5,
+            "rx_count": 5,
+            "done": 1,
+            "fault": 1,
+            "reason": 8,
+            "running": 1
+          },
+          "provenance": "state_inventory"
+        }
+      ],
+      "present_declared_bits": 48,
+      "present_optimized_unique_bits": 48,
+      "missing_items": [
+        {
+          "name": "framed nibble host/parser/CRC/image CRC/atomic commit/architecture-format metadata/entry validation/replies/status snapshot/host timeout/service bounds",
+          "bits": null,
+          "status": "not_implemented_unknown"
+        },
+        {
+          "name": "request staging up to24B and response snapshot up to24B",
+          "bits": null,
+          "source_bound_bits_if_unshared": 384,
+          "status": "not_implemented_unknown; bound is not implemented cost; sharing unproved"
+        }
+      ],
+      "missing_bits": null
+    },
+    "pin_policy": {
+      "status": "partial_digital_output_policy_route",
+      "present_items": [
+        {
+          "name": "Separate GPIO/policy/route/drive",
+          "declared_bits": 38,
+          "optimized_unique_bits": 38,
+          "registers": {
+            "allow_q": 8,
+            "od_q": 8,
+            "v_q": 8,
+            "e_q": 8,
+            "route_enable": 1,
+            "route_od": 1,
+            "route_pin": 3,
+            "serial.driven_state": 1
+          },
+          "provenance": "state_inventory"
+        }
+      ],
+      "present_declared_bits": 38,
+      "present_optimized_unique_bits": 38,
+      "missing_items": [
+        {
+          "name": "qualified output isolation/selection/pad/board/translator support",
+          "bits": null,
+          "status": "not_implemented_or_not_qualified_unknown"
+        }
+      ],
+      "missing_bits": null,
+      "combinational_cost": "Persistent route composer, GPIO/output muxing, allow/OD enforcement present; physical buffers/drive cost unknown"
+    },
+    "conditioning": {
+      "status": "not_implemented_unknown",
+      "present_items": [],
+      "present_declared_bits": null,
+      "present_optimized_unique_bits": null,
+      "missing_items": [
+        {
+          "name": "host/protocol CDC, input synchronizers/filter, metastability qualification, actual-line/threshold input frontend",
+          "bits": null,
+          "status": "not_implemented_unknown"
+        }
+      ],
+      "missing_bits": 0
+    },
+    "safety_reset": {
+      "status": "partial_synchronous_fixture_safety_not_G1_reset",
+      "present_items": [
+        {
+          "name": "Separate watchdog/shared time base",
+          "declared_bits": 21,
+          "optimized_unique_bits": 21,
+          "registers": {
+            "run_ticks": 21
+          },
+          "provenance": "state_inventory"
+        },
+        {
+          "name": "synchronous clear/STOP/reject combinational veto",
+          "bits": null,
+          "accounting": "no additional storage beyond listed state; combinational logic area unknown",
+          "status": "present_digital_fixture_only"
+        }
+      ],
+      "present_declared_bits": 21,
+      "present_optimized_unique_bits": 21,
+      "missing_items": [
+        {
+          "name": "asynchronous reset assertion/release stages, ena-loss isolation/session lockout, qualified independent watchdog/reset/selection paths, full partial-result lifecycle",
+          "bits": null,
+          "status": "not_implemented_unknown"
+        }
+      ],
+      "missing_bits": null,
+      "limits": "run_ticks also drives execution timing; structural sharing is not physically qualified watchdog independence. Phase/wait state is charged execution, not charged twice."
+    },
+    "clock_physical": {
+      "status": "not_implemented_or_not_qualified_unknown",
+      "present_items": [],
+      "present_declared_bits": null,
+      "present_optimized_unique_bits": null,
+      "missing_items": [
+        {
+          "name": "clock source accuracy/clock-tree/reset-tree/physical buffers/pad-ring/power integration",
+          "bits": null,
+          "status": "unknown_not_qualified"
+        }
+      ],
+      "missing_bits": null
+    }
+  },
+  "historical_logical_storage": {
+    "declared_execution_bits": 267,
+    "optimized_execution_bits": 262,
+    "support_bits": 107,
+    "declared_nonarray_bits": 374,
+    "optimized_nonarray_bits": 369,
+    "support_breakdown_bits": {
+      "loader_host": 48,
+      "pin_policy": 38,
+      "safety_reset_run_ticks": 21
+    },
+    "variants": [
+      {
+        "image_bytes": 128,
+        "image_raw_bits": 1024,
+        "tx_raw_bits": 128,
+        "rx_raw_bits": 128,
+        "raw_store_bits": 1280,
+        "total_declared_logical_stored_bits": 1654,
+        "total_optimized_logical_stored_bits": 1649
+      },
+      {
+        "image_bytes": 256,
+        "image_raw_bits": 2048,
+        "tx_raw_bits": 128,
+        "rx_raw_bits": 128,
+        "raw_store_bits": 2304,
+        "total_declared_logical_stored_bits": 2678,
+        "total_optimized_logical_stored_bits": 2673
+      }
+    ],
+    "meaning": "Implemented experiment logical state only, not total required ASIC storage/cost. Missing categories are not zero and cannot be absorbed into these sums."
+  },
+  "historical_generic_synthesis": {
+    "date": "2026-10-30",
+    "source": "report_md",
+    "tool": "Yosys0.69+286 git37f25dae9, explicit existing OSS-CAD executable through project wrapper",
+    "command_method": "read_verilog -sv frozen serial+B64; hierarchy IMAGE_BYTES128/256;proc;memory_collect;stat/write_json;opt;check;stat/write_json",
+    "native_results": "Both generic variant scripts exit0, check0problems, no warnings in historical evidence. Default wrapper yosys PATH probe exit127 preserved in yosys-project-probe.log; not rerun.",
+    "optimization": "438 proc Qbits minus64 dead synthetic write-port intermediary bits minus5 equivalent fill_pc/image_response_pc bits=369. No other declared state removed.",
+    "generic_memories": "Three $mem_v2 arrays with actual width8 x depth IMAGE_BYTES/16/16, one read and one write representation each; num_memory_bits0 after collection is not zero array cost. No memory_dff folding into arrays.",
+    "physical_mapping": null,
+    "physical_timing": null,
+    "formal_correspondence": null
+  },
+  "guardrail_comparison": {
+    "authority": "docs/resource-budgets.md read with docs/g1-approval.md via common assumptions",
+    "provisional_execution_bits": 256,
+    "declared_excess_bits": 11,
+    "optimized_minimum_excess_bits": 6,
+    "decision": "Recorded mismatch, not candidate rejection/selection or permission to raise limit.",
+    "favorable_classification": "run_ticks21, running1, consumed_tx5/rx_count5 and driven_state1 are separately charged support. Stricter execution classification increases mismatch; shared run_ticks charged execution would give283 optimized bits."
+  },
+  "existing_component_physical_context": {
+    "status": "historical_component_plus_adapter_synthesis_prePnR_not_B64",
+    "source_sha256": "197b805d23d834724d05fde53a02679e79c5635fc63e7b20d31e87be57815150",
+    "sources": [
+      "synthesis-results-01_json",
+      "synthesis-review-01_md",
+      "input-manifest_json",
+      "input-review_md"
+    ],
+    "variants": [
+      {
+        "image_bytes": 128,
+        "mapped_area_um2": 101398.4622,
+        "image_store_bits_retained": 1024,
+        "slow_prePnR_setup_slack_ns": 16.032889
+      },
+      {
+        "image_bytes": 256,
+        "mapped_area_um2": 192704.3622,
+        "image_store_bits_retained": 2048,
+        "slow_prePnR_setup_slack_ns": -15.456334
+      }
+    ],
+    "limits": "Complete component+TT observable adapter area, not B64 area; includes8 held-address flops/folded logic. Do not subtract invented adapter area or sum into whole-chip estimate. Hold/slew/fanout/cap failures remain. Constraints49.9950005ns,0.5ns uncertainty,IOmax5/min0 and inherited defaults are screening assumptions, not G1 pad qualification. PNR/signoff SDC used; pyosys SYNTH_SDC_FILE unsupported/commented, not proof full SDC reached synthesis. This source-backed historical synthesis/prePnR report is intentionally scoped; no later/final physical-run result is adjudicated or newly verified."
+  },
+  "whole_system": {
+    "total_required_storage_bits": null,
+    "mapped_area_um2": null,
+    "routed_timing": null,
+    "power_W": null,
+    "pass": null,
+    "status": "not_established; no area/timing/power sum or complete-chip pass"
+  },
+  "sources": {
+    "state-inventory_json": {
+      "path": "evidence/G2/g201-connected-model-2026-10-30/search-report-support/candidate-b-state-cost/state-inventory.json",
+      "sha256": "614ca0f85fba83486b0117ce5e7326465ac60879ac405585d27824f7c0e4eb44",
+      "bytes": 6170
+    },
+    "report_md": {
+      "path": "evidence/G2/g201-connected-model-2026-10-30/search-report-support/candidate-b-state-cost/report.md",
+      "sha256": "c1284a5324cf9175d48df20d53fd245f2d6f31c0663e4774bd52fff6a681f778",
+      "bytes": 10218
+    },
+    "summary_json": {
+      "path": "evidence/G2/g201-connected-model-2026-10-30/search-report-support/candidate-b-state-cost/summary.json",
+      "sha256": "10f143aad25cdff938272dd149dcf64006247d7468d41a055043c7ba044eceac",
+      "bytes": 2249
+    },
+    "source-identity_json": {
+      "path": "evidence/G2/g201-connected-model-2026-10-30/search-report-support/candidate-b-state-cost/source-identity.json",
+      "sha256": "38a7ff6571ef702a22ffec47a9b47433c3317b85b95014699421ed9f084fa9bc",
+      "bytes": 1498
+    },
+    "current-source-drift_json": {
+      "path": "evidence/G2/g201-connected-model-2026-10-30/search-report-support/candidate-b-state-cost/current-source-drift.json",
+      "sha256": "a37c5ec67128da1990f0c48a48c44515f61e6abce14faaa69147a9af9c1dce91",
+      "bytes": 646
+    },
+    "optimization-disposition_json": {
+      "path": "evidence/G2/g201-connected-model-2026-10-30/search-report-support/candidate-b-state-cost/optimization-disposition.json",
+      "sha256": "48260007b40d2c8e23784e7bf958d6527739190703e28a13845a0186cb83da06",
+      "bytes": 363
+    },
+    "artifact-sha256_json": {
+      "path": "evidence/G2/g201-connected-model-2026-10-30/search-report-support/candidate-b-state-cost/artifact-sha256.json",
+      "sha256": "5f0b3ebc1825ef416247167b8eed41cfd56b11aea4b92631aea57a8d15b50864",
+      "bytes": 2542
+    },
+    "yosys-project-probe_log": {
+      "path": "evidence/G2/g201-connected-model-2026-10-30/search-report-support/candidate-b-state-cost/yosys-project-probe.log",
+      "sha256": "d30bd15c7c38bfa01ceeb5f8b1aa2b3c93ad8321d5ebd6893ddf1cd182367ebc",
+      "bytes": 86
+    },
+    "yosys-oss-version_log": {
+      "path": "evidence/G2/g201-connected-model-2026-10-30/search-report-support/candidate-b-state-cost/yosys-oss-version.log",
+      "sha256": "25728ce407f839dd26922e5a320350ce0845851d8b72cdfc2a7ce1abab0faa87",
+      "bytes": 76
+    },
+    "image-128_state-count_ys": {
+      "path": "evidence/G2/g201-connected-model-2026-10-30/search-report-support/candidate-b-state-cost/image-128/state-count.ys",
+      "sha256": "e7df970e21e426f74d15c4d6a9a0e7a43069a1384d085c134a36c1b3ff95f473",
+      "bytes": 1076
+    },
+    "image-128_command_txt": {
+      "path": "evidence/G2/g201-connected-model-2026-10-30/search-report-support/candidate-b-state-cost/image-128/command.txt",
+      "sha256": "579dfce8ade73f0ee1e449656dcae4c5ce4790a9f069670492ff60550ac93876",
+      "bytes": 411
+    },
+    "image-256_state-count_ys": {
+      "path": "evidence/G2/g201-connected-model-2026-10-30/search-report-support/candidate-b-state-cost/image-256/state-count.ys",
+      "sha256": "37ea603e714d7493a02767b62e6e8e6fe84d2b3290d2af9c24816069d3f05ccb",
+      "bytes": 1076
+    },
+    "image-256_command_txt": {
+      "path": "evidence/G2/g201-connected-model-2026-10-30/search-report-support/candidate-b-state-cost/image-256/command.txt",
+      "sha256": "c05dabaf590049f1725e254f056e0330436a3132e5e7476ef74d241e5b67084c",
+      "bytes": 411
+    },
+    "source-snapshots_g2_b64_sv": {
+      "path": "evidence/G2/g201-connected-model-2026-10-30/search-report-support/candidate-b-state-cost/source-snapshots/g2_b64.sv",
+      "sha256": "fc9e90d4717e9437d1753fec85fd23cc405ac95f131355300d7a0ebff5b5a6af",
+      "bytes": 16048
+    },
+    "source-snapshots_g2_serial_slice_sv": {
+      "path": "evidence/G2/g201-connected-model-2026-10-30/search-report-support/candidate-b-state-cost/source-snapshots/g2_serial_slice.sv",
+      "sha256": "1d51a3d3ff154882e80fc77fd682ff99ae617122d9d66facdb94ef70aa5cc1f4",
+      "bytes": 1245
+    },
+    "source-snapshots_resource-budgets_md": {
+      "path": "evidence/G2/g201-connected-model-2026-10-30/search-report-support/candidate-b-state-cost/source-snapshots/resource-budgets.md",
+      "sha256": "75a15cc8e125bddabddee423d338abd8f71210ce67dd0d5d6eddac192621a0bc",
+      "bytes": 9442
+    },
+    "source-snapshots_g1-approval_md": {
+      "path": "evidence/G2/g201-connected-model-2026-10-30/search-report-support/candidate-b-state-cost/source-snapshots/g1-approval.md",
+      "sha256": "8054f70f7799a8867d8dd47b8aecf2e6d77e4dfc2f104a07335d0c91b572076e",
+      "bytes": 5272
+    },
+    "state_inventory": {
+      "path": "evidence/G2/g201-connected-model-2026-10-30/search-report-support/candidate-b-state-cost/state-inventory.json",
+      "sha256": "614ca0f85fba83486b0117ce5e7326465ac60879ac405585d27824f7c0e4eb44",
+      "bytes": 6170
+    },
+    "original_b64": {
+      "path": "examples/g2-connected-model/candidate-b/g2_b64.sv",
+      "sha256": "fc9e90d4717e9437d1753fec85fd23cc405ac95f131355300d7a0ebff5b5a6af",
+      "bytes": 16048
+    },
+    "original_serial": {
+      "path": "examples/g2-connected-model/g2_serial_slice.sv",
+      "sha256": "1d51a3d3ff154882e80fc77fd682ff99ae617122d9d66facdb94ef70aa5cc1f4",
+      "bytes": 1245
+    },
+    "synthesis-results-01_json": {
+      "path": "/home/dev/protocol-emulator-asic-g2-physical/record-fetch-20261030/synthesis-results-01.json",
+      "sha256": "20f3d88cb23c2a1a1fab906dfcd71d90bbbed99821498fab1dd3f0a3546e1f98",
+      "bytes": 15074
+    },
+    "synthesis-review-01_md": {
+      "path": "/home/dev/protocol-emulator-asic-g2-physical/record-fetch-20261030/synthesis-review-01.md",
+      "sha256": "420316ff4f19c90490776289a72cb4b92281a377861263cd0cccb45cee7c1393",
+      "bytes": 7248
+    },
+    "input-review_md": {
+      "path": "/home/dev/protocol-emulator-asic-g2-physical/record-fetch-20261030/input-review.md",
+      "sha256": "c8ba916669cdf9089cac901c11196fc9bdcee498d84854ba579659a214cdedbf",
+      "bytes": 2242
+    },
+    "input-manifest_json": {
+      "path": "/home/dev/protocol-emulator-asic-g2-physical/record-fetch-20261030/input-manifest.json",
+      "sha256": "b8414e8aade6e865c49872446a3bc1ded2dad8ee193e37d6d1b4c97f1d98d69c",
+      "bytes": 2220
+    },
+    "physical_128_info_yaml": {
+      "path": "/home/dev/protocol-emulator-asic-g2-physical/record-fetch-20261030/ff128/info.yaml",
+      "sha256": "4c783c85d0eed95acfbac51e0a01e970b5a034dd1836e242b3edaa74130175dd",
+      "bytes": 1415
+    },
+    "physical_128_constraints_screening_sdc": {
+      "path": "/home/dev/protocol-emulator-asic-g2-physical/record-fetch-20261030/ff128/constraints/screening.sdc",
+      "sha256": "78ac1cd6570f25a6a90a6d97252b3c4a06675e87a93baecbc56ac7778d0e0dae",
+      "bytes": 3373
+    },
+    "physical_128_test_adapter_sanity_sv": {
+      "path": "/home/dev/protocol-emulator-asic-g2-physical/record-fetch-20261030/ff128/test/adapter_sanity.sv",
+      "sha256": "954b768f83a50a58e116385a98d4affeacca46678cb9469c35860bb87866ef2d",
+      "bytes": 2431
+    },
+    "physical_128_src_g2_record_fetch_sv": {
+      "path": "/home/dev/protocol-emulator-asic-g2-physical/record-fetch-20261030/ff128/src/g2_record_fetch.sv",
+      "sha256": "197b805d23d834724d05fde53a02679e79c5635fc63e7b20d31e87be57815150",
+      "bytes": 7256
+    },
+    "physical_128_src_config_merged_json": {
+      "path": "/home/dev/protocol-emulator-asic-g2-physical/record-fetch-20261030/ff128/src/config_merged.json",
+      "sha256": "52e5ac4a6a390df2d25af032975c408c55c7ecea63680e68a0435b50b32b8ad1",
+      "bytes": 1142
+    },
+    "physical_128_src_config_json": {
+      "path": "/home/dev/protocol-emulator-asic-g2-physical/record-fetch-20261030/ff128/src/config.json",
+      "sha256": "9d43a15bd5251ca8cbd580d0db27332033a3ea723d1aebec54d4fb892ac6396a",
+      "bytes": 881
+    },
+    "physical_128_src_user_config_json": {
+      "path": "/home/dev/protocol-emulator-asic-g2-physical/record-fetch-20261030/ff128/src/user_config.json",
+      "sha256": "fb9b5fe6203ab457f1db91ef02cfb3c8e7258a6931bfce8ab61742980da16827",
+      "bytes": 332
+    },
+    "physical_128_src_tt_um_g2_record_fetch_128_v": {
+      "path": "/home/dev/protocol-emulator-asic-g2-physical/record-fetch-20261030/ff128/src/tt_um_g2_record_fetch_128.v",
+      "sha256": "409f01e5344a945bc6565ea971d43a24f769678ce2509e2f9be3a23335e9c01e",
+      "bytes": 2559
+    },
+    "physical_256_info_yaml": {
+      "path": "/home/dev/protocol-emulator-asic-g2-physical/record-fetch-20261030/ff256/info.yaml",
+      "sha256": "a87b7f9bcb36b479760747461c188c75f357c88d26b092a7ce88885df6bb0233",
+      "bytes": 1415
+    },
+    "physical_256_constraints_screening_sdc": {
+      "path": "/home/dev/protocol-emulator-asic-g2-physical/record-fetch-20261030/ff256/constraints/screening.sdc",
+      "sha256": "78ac1cd6570f25a6a90a6d97252b3c4a06675e87a93baecbc56ac7778d0e0dae",
+      "bytes": 3373
+    },
+    "physical_256_test_adapter_sanity_sv": {
+      "path": "/home/dev/protocol-emulator-asic-g2-physical/record-fetch-20261030/ff256/test/adapter_sanity.sv",
+      "sha256": "a678df6068f39f3a38a85ff42e62d0b62486059df5c152cedfa2ef4863bb3542",
+      "bytes": 2431
+    },
+    "physical_256_src_g2_record_fetch_sv": {
+      "path": "/home/dev/protocol-emulator-asic-g2-physical/record-fetch-20261030/ff256/src/g2_record_fetch.sv",
+      "sha256": "197b805d23d834724d05fde53a02679e79c5635fc63e7b20d31e87be57815150",
+      "bytes": 7256
+    },
+    "physical_256_src_config_merged_json": {
+      "path": "/home/dev/protocol-emulator-asic-g2-physical/record-fetch-20261030/ff256/src/config_merged.json",
+      "sha256": "51a577135ffeea0e958500c4e0a0f4246d153bcd67fe71e56f7d2facf7618ad4",
+      "bytes": 1142
+    },
+    "physical_256_src_config_json": {
+      "path": "/home/dev/protocol-emulator-asic-g2-physical/record-fetch-20261030/ff256/src/config.json",
+      "sha256": "9d43a15bd5251ca8cbd580d0db27332033a3ea723d1aebec54d4fb892ac6396a",
+      "bytes": 881
+    },
+    "physical_256_src_user_config_json": {
+      "path": "/home/dev/protocol-emulator-asic-g2-physical/record-fetch-20261030/ff256/src/user_config.json",
+      "sha256": "0cc25675f83f46f56347fffff83ef6e9ddf93fa852ba95febcc2b3f3e57986f6",
+      "bytes": 332
+    },
+    "physical_256_src_tt_um_g2_record_fetch_256_v": {
+      "path": "/home/dev/protocol-emulator-asic-g2-physical/record-fetch-20261030/ff256/src/tt_um_g2_record_fetch_256.v",
+      "sha256": "c664c72f06e70ca54a47203f2bb8c8f7b04d4833f10d61b397a024739fed37a8",
+      "bytes": 2559
+    },
+    "image_128_proc-netlist_json": {
+      "path": "evidence/G2/g201-connected-model-2026-10-30/search-report-support/candidate-b-state-cost/image-128/proc-netlist.json",
+      "sha256": "74730775ef7be8c49fd6b543953d96e4ee21f1e6d10c200c21241d58caf91405",
+      "bytes": 1849943
+    },
+    "image_128_opt-netlist_json": {
+      "path": "evidence/G2/g201-connected-model-2026-10-30/search-report-support/candidate-b-state-cost/image-128/opt-netlist.json",
+      "sha256": "1bc8564a80a725877fd78b90c99cac59f8ac7b570c01ca14c339cfbbfbe6994b",
+      "bytes": 1146936
+    },
+    "image_128_proc-stat_json": {
+      "path": "evidence/G2/g201-connected-model-2026-10-30/search-report-support/candidate-b-state-cost/image-128/proc-stat.json",
+      "sha256": "8c725f37e5112009777070b0abb6f4d0821e644fb6181013ec3dfb978da13198",
+      "bytes": 3020
+    },
+    "image_128_opt-stat_json": {
+      "path": "evidence/G2/g201-connected-model-2026-10-30/search-report-support/candidate-b-state-cost/image-128/opt-stat.json",
+      "sha256": "c492e89f4b978ae497180bce34c8d0aa6091b434de94ac7ca8736127e7f259ca",
+      "bytes": 3138
+    },
+    "image_128_yosys_log": {
+      "path": "evidence/G2/g201-connected-model-2026-10-30/search-report-support/candidate-b-state-cost/image-128/yosys.log",
+      "sha256": "c6a0986d8e48aa7810bdbe2ed99c15aef8bb9cfeb93c729a51b2781f5e133ffc",
+      "bytes": 85276
+    },
+    "image_256_proc-netlist_json": {
+      "path": "evidence/G2/g201-connected-model-2026-10-30/search-report-support/candidate-b-state-cost/image-256/proc-netlist.json",
+      "sha256": "736f396e78f1269b3f34c6dafc64b2d5f854741f8bc43882664e1eb92fd5f2b5",
+      "bytes": 1850967
+    },
+    "image_256_opt-netlist_json": {
+      "path": "evidence/G2/g201-connected-model-2026-10-30/search-report-support/candidate-b-state-cost/image-256/opt-netlist.json",
+      "sha256": "87b8441071bbf521a1d53c7f5af70cf08ce401279078e64ace2c5390a1226e6a",
+      "bytes": 1147960
+    },
+    "image_256_proc-stat_json": {
+      "path": "evidence/G2/g201-connected-model-2026-10-30/search-report-support/candidate-b-state-cost/image-256/proc-stat.json",
+      "sha256": "8c725f37e5112009777070b0abb6f4d0821e644fb6181013ec3dfb978da13198",
+      "bytes": 3020
+    },
+    "image_256_opt-stat_json": {
+      "path": "evidence/G2/g201-connected-model-2026-10-30/search-report-support/candidate-b-state-cost/image-256/opt-stat.json",
+      "sha256": "c492e89f4b978ae497180bce34c8d0aa6091b434de94ac7ca8736127e7f259ca",
+      "bytes": 3138
+    },
+    "image_256_yosys_log": {
+      "path": "evidence/G2/g201-connected-model-2026-10-30/search-report-support/candidate-b-state-cost/image-256/yosys.log",
+      "sha256": "51af6b9a66b951a474ba91325ec4357860977bce8410b122ff388d0726c0fe7b",
+      "bytes": 85272
+    }
+  },
+  "validation_scope": "Documentary JSON/arithmetic/path/hash validation only. Existing generic and physical component evidence remains historical; no design execution or new measurements."
+}

@@ -1,0 +1,413 @@
+{
+  "schema": "g201-c128-expanded-trace-map-v1",
+  "fields": {
+    "running": {
+      "expression": "running",
+      "width": 1
+    },
+    "done": {
+      "expression": "done",
+      "width": 1
+    },
+    "fault": {
+      "expression": "fault",
+      "width": 1
+    },
+    "reason": {
+      "expression": "reason",
+      "width": 8
+    },
+    "run_ticks": {
+      "expression": "run_ticks",
+      "width": 21
+    },
+    "pc": {
+      "expression": "dut.pc",
+      "width": 8
+    },
+    "held_valid": {
+      "expression": "dut.held_valid",
+      "width": 1
+    },
+    "row": {
+      "expression": "dut.held_record",
+      "width": 128
+    },
+    "pin_value": {
+      "expression": "pin_value",
+      "width": 8
+    },
+    "pin_oe": {
+      "expression": "pin_oe",
+      "width": 8
+    },
+    "shift": {
+      "expression": "dut.shift_data",
+      "width": 8
+    },
+    "driven": {
+      "expression": "dut.driven",
+      "width": 1
+    },
+    "shift_valid": {
+      "expression": "dut.shift_valid",
+      "width": 1
+    },
+    "nbit": {
+      "expression": "dut.nbit",
+      "width": 4
+    },
+    "collect": {
+      "expression": "dut.collect",
+      "width": 1
+    },
+    "consumed_tx": {
+      "expression": "consumed_tx",
+      "width": 5
+    },
+    "rx_count": {
+      "expression": "rx_count",
+      "width": 5
+    },
+    "tx_pending": {
+      "expression": "dut.tx_pending",
+      "width": 1
+    },
+    "tx_response_valid": {
+      "expression": "dut.tx_response_valid",
+      "width": 1
+    },
+    "tx_data": {
+      "expression": "dut.tx_response_data",
+      "width": 8
+    },
+    "rx_pending": {
+      "expression": "dut.rx_pending_valid",
+      "width": 1
+    },
+    "rx_snapshot": {
+      "expression": "dut.rx_pending_data",
+      "width": 8
+    },
+    "fetch_busy": {
+      "expression": "dut.busy",
+      "width": 1
+    },
+    "fetch_response_valid": {
+      "expression": "dut.response_valid",
+      "width": 1
+    },
+    "fetch_response_lane": {
+      "expression": "dut.response_lane",
+      "width": 4
+    },
+    "fetch_response_data": {
+      "expression": "dut.fetch_unit.response_data",
+      "width": 8
+    },
+    "fetch_issued": {
+      "expression": "dut.issued_count",
+      "width": 5
+    },
+    "fetch_assembled": {
+      "expression": "dut.assembled_count",
+      "width": 5
+    },
+    "E": {
+      "expression": "dut.E",
+      "width": 21
+    },
+    "D": {
+      "expression": "dut.D",
+      "width": 21
+    },
+    "L": {
+      "expression": "dut.L",
+      "width": 21
+    },
+    "due_valid": {
+      "expression": "dut.due_valid",
+      "width": 1
+    },
+    "limit_valid": {
+      "expression": "dut.limit_valid",
+      "width": 1
+    },
+    "loop0": {
+      "expression": "dut.L0",
+      "width": 5
+    },
+    "loop1": {
+      "expression": "dut.L1",
+      "width": 5
+    },
+    "flag": {
+      "expression": "dut.F",
+      "width": 1
+    },
+    "cmask": {
+      "expression": "dut.CMask",
+      "width": 8
+    },
+    "cvalue": {
+      "expression": "dut.CValue",
+      "width": 8
+    },
+    "wait_count": {
+      "expression": "dut.wait_count",
+      "width": 14
+    },
+    "wait_seen": {
+      "expression": "dut.wait_seen",
+      "width": 1
+    },
+    "stop": {
+      "expression": "stop",
+      "width": 1
+    },
+    "clear": {
+      "expression": "clear_execution",
+      "width": 1
+    },
+    "start": {
+      "expression": "start",
+      "width": 1
+    },
+    "peer_value": {
+      "expression": "peer_value",
+      "width": 8
+    },
+    "peer_oe": {
+      "expression": "peer_oe",
+      "width": 8
+    },
+    "raw": {
+      "expression": "raw",
+      "width": 8
+    },
+    "observed": {
+      "expression": "observed",
+      "width": 8
+    },
+    "fire": {
+      "expression": "fire",
+      "width": 1
+    },
+    "reject_now": {
+      "expression": "reject_now",
+      "width": 1
+    },
+    "reject_reason": {
+      "expression": "dut.reject_reason",
+      "width": 8
+    },
+    "global_veto": {
+      "expression": "dut.global_veto",
+      "width": 1
+    },
+    "tx_request": {
+      "expression": "dut.tx_request",
+      "width": 1
+    },
+    "fetch_request": {
+      "expression": "dut.fetch_request",
+      "width": 1
+    },
+    "fetch_address": {
+      "expression": "dut.pc",
+      "width": 8
+    },
+    "fetch_read": {
+      "expression": "dut.read_issued",
+      "width": 1
+    },
+    "fetch_read_address": {
+      "expression": "dut.read_address",
+      "width": 8
+    },
+    "now22": {
+      "expression": "dut.Now",
+      "width": 22
+    },
+    "begin_load": {
+      "expression": "begin_load",
+      "width": 1
+    },
+    "image_we": {
+      "expression": "image_we",
+      "width": 1
+    },
+    "image_address": {
+      "expression": "image_address",
+      "width": 8
+    },
+    "image_data": {
+      "expression": "image_data",
+      "width": 8
+    },
+    "seal": {
+      "expression": "seal",
+      "width": 1
+    },
+    "tx_we": {
+      "expression": "tx_we",
+      "width": 1
+    },
+    "tx_address": {
+      "expression": "tx_address",
+      "width": 4
+    },
+    "tx_input": {
+      "expression": "tx_data",
+      "width": 8
+    },
+    "arm": {
+      "expression": "arm",
+      "width": 1
+    },
+    "arm_tx_count": {
+      "expression": "arm_tx_count",
+      "width": 5
+    },
+    "arm_rx_capacity": {
+      "expression": "arm_rx_capacity",
+      "width": 5
+    },
+    "entry_row": {
+      "expression": "{4'b0,entry_row}",
+      "width": 8
+    },
+    "initial_value": {
+      "expression": "initial_value",
+      "width": 8
+    },
+    "initial_oe": {
+      "expression": "initial_oe",
+      "width": 8
+    },
+    "drive_allow": {
+      "expression": "drive_allow",
+      "width": 8
+    },
+    "open_drain": {
+      "expression": "open_drain",
+      "width": 8
+    },
+    "rx_re": {
+      "expression": "rx_re",
+      "width": 1
+    },
+    "rx_read_address": {
+      "expression": "rx_read_address",
+      "width": 4
+    },
+    "rx_read_data": {
+      "expression": "rx_read_data",
+      "width": 8
+    },
+    "rx_read_valid": {
+      "expression": "rx_read_valid",
+      "width": 1
+    },
+    "static_illegal": {
+      "expression": "dut.static_illegal",
+      "width": 1
+    },
+    "static_bounds": {
+      "expression": "dut.static_bounds",
+      "width": 1
+    },
+    "B": {
+      "expression": "dut.B",
+      "width": 21
+    },
+    "O": {
+      "expression": "dut.O",
+      "width": 21
+    },
+    "phase": {
+      "expression": "dut.phase",
+      "width": 1
+    },
+    "remaining": {
+      "expression": "dut.remaining",
+      "width": 5
+    },
+    "started": {
+      "expression": "dut.started",
+      "width": 1
+    },
+    "gate_seen": {
+      "expression": "dut.gate_seen",
+      "width": 1
+    },
+    "gate_predicate": {
+      "expression": "dut.gate_predicate",
+      "width": 1
+    },
+    "gate_recognize": {
+      "expression": "dut.gate_recognize",
+      "width": 1
+    },
+    "gate_expired": {
+      "expression": "dut.gate_expired",
+      "width": 1
+    },
+    "phase_missed": {
+      "expression": "dut.phase_missed",
+      "width": 1
+    },
+    "entering": {
+      "expression": "dut.entering",
+      "width": 1
+    },
+    "transition": {
+      "expression": "dut.transition",
+      "width": 1
+    },
+    "byte_step": {
+      "expression": "dut.byte_step",
+      "width": 3
+    },
+    "retire_intent": {
+      "expression": "dut.retire_intent",
+      "width": 1
+    },
+    "serial_drive": {
+      "expression": "dut.serial_drive",
+      "width": 1
+    },
+    "serial_shift": {
+      "expression": "dut.serial_shift",
+      "width": 1
+    },
+    "rx_push": {
+      "expression": "dut.rx_push",
+      "width": 1
+    },
+    "tx_load": {
+      "expression": "dut.tx_load",
+      "width": 1
+    },
+    "tx_response_fire": {
+      "expression": "dut.tx_response_fire",
+      "width": 1
+    },
+    "rx_commit_fire": {
+      "expression": "dut.rx_commit_fire",
+      "width": 1
+    },
+    "host_illegal": {
+      "expression": "dut.host_illegal",
+      "width": 1
+    },
+    "gate_wait_limit": {
+      "expression": "dut.gate_wait_limit",
+      "width": 19
+    },
+    "wait_reason": {
+      "expression": "dut.wait_busy_reason",
+      "width": 1
+    }
+  }
+}

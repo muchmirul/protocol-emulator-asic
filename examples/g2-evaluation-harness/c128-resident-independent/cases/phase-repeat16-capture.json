@@ -1,0 +1,930 @@
+{
+  "schema": "g201-c128-resident-case-v1",
+  "case_id": "phase-repeat16-capture",
+  "branch": "C128",
+  "status": "preregistered spec only; no native observations",
+  "authority": "exact packing + C executable audit section4 + owner ORIGIN0/timing clarifications",
+  "capacity_bytes": 128,
+  "entry_row": 0,
+  "program": "../programs/phase-repeat16-capture.json",
+  "manual_record_words_hex": [
+    "01150000000000000000000000000000",
+    "123f0a840001ff0028600001ffff3000",
+    "033b0000600000000000000000000000",
+    "033a8000040000000000000000000000"
+  ],
+  "manual_image_hex": "000000000000000000000000000015010030ffff0100602800ff0100840a3f1200000000000000000000006000003b0300000000000000000000000400803a03",
+  "fixture": {
+    "period_ps": 50000,
+    "settled_ps": 1,
+    "clear_edges": 2,
+    "initial_value": 0,
+    "initial_oe": 2,
+    "drive_allow": 2,
+    "open_drain": 0,
+    "tx_bytes": [],
+    "arm_tx_count": 0,
+    "arm_rx_capacity": 0,
+    "initial_peer_value": 0,
+    "initial_peer_oe": 0,
+    "run_edges": 94,
+    "terminal_tail_edges": 4,
+    "rx_drain_addresses": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "peer_events": [],
+    "public_command_events": []
+  },
+  "expected": {
+    "events": {
+      "fire": {
+        "fields": [
+          "fire"
+        ],
+        "ticks": [
+          19,
+          38,
+          39,
+          40,
+          41,
+          42,
+          43,
+          44,
+          45,
+          46,
+          47,
+          48,
+          49,
+          50,
+          51,
+          52,
+          53,
+          54,
+          55,
+          56,
+          57,
+          58,
+          59,
+          60,
+          61,
+          62,
+          63,
+          64,
+          65,
+          66,
+          67,
+          68,
+          69,
+          70,
+          89
+        ]
+      },
+      "retire": {
+        "fields": [
+          "fire",
+          "retire_intent"
+        ],
+        "ticks": [
+          19,
+          70,
+          89
+        ]
+      },
+      "serial_drive": {
+        "fields": [
+          "fire",
+          "serial_drive"
+        ],
+        "ticks": []
+      },
+      "serial_shift": {
+        "fields": [
+          "fire",
+          "serial_shift"
+        ],
+        "ticks": []
+      },
+      "tx_request": {
+        "fields": [
+          "tx_request"
+        ],
+        "ticks": []
+      },
+      "tx_response": {
+        "fields": [
+          "tx_response_fire"
+        ],
+        "ticks": []
+      },
+      "tx_load": {
+        "fields": [
+          "fire",
+          "tx_load"
+        ],
+        "ticks": []
+      },
+      "rx_push": {
+        "fields": [
+          "fire",
+          "rx_push"
+        ],
+        "ticks": []
+      },
+      "rx_commit": {
+        "fields": [
+          "rx_commit_fire"
+        ],
+        "ticks": []
+      },
+      "reject": {
+        "fields": [
+          "reject_now"
+        ],
+        "ticks": []
+      }
+    },
+    "tracks": {
+      "flag": {
+        "first": 0,
+        "last": 88,
+        "changes": [
+          [
+            0,
+            0
+          ],
+          [
+            38,
+            1
+          ]
+        ]
+      },
+      "nbit": {
+        "first": 0,
+        "last": 88,
+        "changes": [
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      "shift_valid": {
+        "first": 0,
+        "last": 88,
+        "changes": [
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      "driven": {
+        "first": 0,
+        "last": 88,
+        "changes": [
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      "pin_oe": {
+        "first": 0,
+        "last": 88,
+        "changes": [
+          [
+            0,
+            2
+          ]
+        ]
+      },
+      "pin_value": {
+        "first": 0,
+        "last": 88,
+        "changes": [
+          [
+            0,
+            0
+          ],
+          [
+            38,
+            0
+          ],
+          [
+            39,
+            2
+          ],
+          [
+            40,
+            0
+          ],
+          [
+            41,
+            2
+          ],
+          [
+            42,
+            0
+          ],
+          [
+            43,
+            2
+          ],
+          [
+            44,
+            0
+          ],
+          [
+            45,
+            2
+          ],
+          [
+            46,
+            0
+          ],
+          [
+            47,
+            2
+          ],
+          [
+            48,
+            0
+          ],
+          [
+            49,
+            2
+          ],
+          [
+            50,
+            0
+          ],
+          [
+            51,
+            2
+          ],
+          [
+            52,
+            0
+          ],
+          [
+            53,
+            2
+          ],
+          [
+            54,
+            0
+          ],
+          [
+            55,
+            2
+          ],
+          [
+            56,
+            0
+          ],
+          [
+            57,
+            2
+          ],
+          [
+            58,
+            0
+          ],
+          [
+            59,
+            2
+          ],
+          [
+            60,
+            0
+          ],
+          [
+            61,
+            2
+          ],
+          [
+            62,
+            0
+          ],
+          [
+            63,
+            2
+          ],
+          [
+            64,
+            0
+          ],
+          [
+            65,
+            2
+          ],
+          [
+            66,
+            0
+          ],
+          [
+            67,
+            2
+          ],
+          [
+            68,
+            0
+          ],
+          [
+            69,
+            2
+          ]
+        ]
+      },
+      "remaining": {
+        "first": 38,
+        "last": 69,
+        "changes": [
+          [
+            38,
+            16
+          ],
+          [
+            40,
+            15
+          ],
+          [
+            42,
+            14
+          ],
+          [
+            44,
+            13
+          ],
+          [
+            46,
+            12
+          ],
+          [
+            48,
+            11
+          ],
+          [
+            50,
+            10
+          ],
+          [
+            52,
+            9
+          ],
+          [
+            54,
+            8
+          ],
+          [
+            56,
+            7
+          ],
+          [
+            58,
+            6
+          ],
+          [
+            60,
+            5
+          ],
+          [
+            62,
+            4
+          ],
+          [
+            64,
+            3
+          ],
+          [
+            66,
+            2
+          ],
+          [
+            68,
+            1
+          ]
+        ]
+      },
+      "phase": {
+        "first": 38,
+        "last": 69,
+        "changes": [
+          [
+            38,
+            0
+          ],
+          [
+            39,
+            1
+          ],
+          [
+            40,
+            0
+          ],
+          [
+            41,
+            1
+          ],
+          [
+            42,
+            0
+          ],
+          [
+            43,
+            1
+          ],
+          [
+            44,
+            0
+          ],
+          [
+            45,
+            1
+          ],
+          [
+            46,
+            0
+          ],
+          [
+            47,
+            1
+          ],
+          [
+            48,
+            0
+          ],
+          [
+            49,
+            1
+          ],
+          [
+            50,
+            0
+          ],
+          [
+            51,
+            1
+          ],
+          [
+            52,
+            0
+          ],
+          [
+            53,
+            1
+          ],
+          [
+            54,
+            0
+          ],
+          [
+            55,
+            1
+          ],
+          [
+            56,
+            0
+          ],
+          [
+            57,
+            1
+          ],
+          [
+            58,
+            0
+          ],
+          [
+            59,
+            1
+          ],
+          [
+            60,
+            0
+          ],
+          [
+            61,
+            1
+          ],
+          [
+            62,
+            0
+          ],
+          [
+            63,
+            1
+          ],
+          [
+            64,
+            0
+          ],
+          [
+            65,
+            1
+          ],
+          [
+            66,
+            0
+          ],
+          [
+            67,
+            1
+          ],
+          [
+            68,
+            0
+          ],
+          [
+            69,
+            1
+          ]
+        ]
+      },
+      "B": {
+        "first": 38,
+        "last": 69,
+        "changes": [
+          [
+            38,
+            38
+          ],
+          [
+            39,
+            39
+          ],
+          [
+            40,
+            40
+          ],
+          [
+            41,
+            41
+          ],
+          [
+            42,
+            42
+          ],
+          [
+            43,
+            43
+          ],
+          [
+            44,
+            44
+          ],
+          [
+            45,
+            45
+          ],
+          [
+            46,
+            46
+          ],
+          [
+            47,
+            47
+          ],
+          [
+            48,
+            48
+          ],
+          [
+            49,
+            49
+          ],
+          [
+            50,
+            50
+          ],
+          [
+            51,
+            51
+          ],
+          [
+            52,
+            52
+          ],
+          [
+            53,
+            53
+          ],
+          [
+            54,
+            54
+          ],
+          [
+            55,
+            55
+          ],
+          [
+            56,
+            56
+          ],
+          [
+            57,
+            57
+          ],
+          [
+            58,
+            58
+          ],
+          [
+            59,
+            59
+          ],
+          [
+            60,
+            60
+          ],
+          [
+            61,
+            61
+          ],
+          [
+            62,
+            62
+          ],
+          [
+            63,
+            63
+          ],
+          [
+            64,
+            64
+          ],
+          [
+            65,
+            65
+          ],
+          [
+            66,
+            66
+          ],
+          [
+            67,
+            67
+          ],
+          [
+            68,
+            68
+          ],
+          [
+            69,
+            69
+          ]
+        ]
+      },
+      "O": {
+        "first": 38,
+        "last": 69,
+        "changes": [
+          [
+            38,
+            38
+          ],
+          [
+            39,
+            39
+          ],
+          [
+            40,
+            40
+          ],
+          [
+            41,
+            41
+          ],
+          [
+            42,
+            42
+          ],
+          [
+            43,
+            43
+          ],
+          [
+            44,
+            44
+          ],
+          [
+            45,
+            45
+          ],
+          [
+            46,
+            46
+          ],
+          [
+            47,
+            47
+          ],
+          [
+            48,
+            48
+          ],
+          [
+            49,
+            49
+          ],
+          [
+            50,
+            50
+          ],
+          [
+            51,
+            51
+          ],
+          [
+            52,
+            52
+          ],
+          [
+            53,
+            53
+          ],
+          [
+            54,
+            54
+          ],
+          [
+            55,
+            55
+          ],
+          [
+            56,
+            56
+          ],
+          [
+            57,
+            57
+          ],
+          [
+            58,
+            58
+          ],
+          [
+            59,
+            59
+          ],
+          [
+            60,
+            60
+          ],
+          [
+            61,
+            61
+          ],
+          [
+            62,
+            62
+          ],
+          [
+            63,
+            63
+          ],
+          [
+            64,
+            64
+          ],
+          [
+            65,
+            65
+          ],
+          [
+            66,
+            66
+          ],
+          [
+            67,
+            67
+          ],
+          [
+            68,
+            68
+          ],
+          [
+            69,
+            69
+          ]
+        ]
+      },
+      "E": {
+        "first": 0,
+        "last": 88,
+        "changes": [
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      "consumed_tx": {
+        "first": 0,
+        "last": 89,
+        "changes": [
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      "rx_count": {
+        "first": 0,
+        "last": 89,
+        "changes": [
+          [
+            0,
+            0
+          ]
+        ]
+      }
+    },
+    "assertions": [
+      {
+        "tick": 38,
+        "pre": {
+          "flag": 0,
+          "nbit": 0
+        },
+        "post": {
+          "flag": 1,
+          "nbit": 0
+        }
+      },
+      {
+        "tick": 70,
+        "pre": {
+          "phase": 1,
+          "remaining": 1,
+          "flag": 1,
+          "pin_value": 2
+        },
+        "post": {
+          "pin_value": 2,
+          "nbit": 0
+        }
+      }
+    ],
+    "rx_prefix": [],
+    "resident_intervals": [
+      {
+        "first": 19,
+        "last": 19,
+        "row": 0
+      },
+      {
+        "first": 38,
+        "last": 70,
+        "row": 1
+      },
+      {
+        "first": 89,
+        "last": 89,
+        "row": 3
+      }
+    ],
+    "fetch_requests": [
+      {
+        "tick": 1,
+        "row": 0
+      },
+      {
+        "tick": 20,
+        "row": 1
+      },
+      {
+        "tick": 71,
+        "row": 3
+      }
+    ],
+    "terminal": {
+      "tick": 89,
+      "running": 0,
+      "done": 1,
+      "fault": 0,
+      "reason": 1,
+      "run_ticks": 89,
+      "rx_count": 0,
+      "consumed_tx": 0,
+      "pin_value": 0,
+      "pin_oe": 0
+    }
+  },
+  "constants_changed": [],
+  "derivation": "CMP0 at19 leavesF0. successor activation38; phase0 even38..68 captures constant1 toF, phase1 odd39..69, paircount16..1; every transition accepts newentry immediately. Final oldphase1 at70 retiresALT3 withF1 but does not enter0 or change P1high. No destructive shifts. Fetch71..88 then END89."
+}

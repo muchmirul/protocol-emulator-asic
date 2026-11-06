@@ -1,0 +1,57 @@
+{
+  "format": "candidate-b64-experimental-v1",
+  "entry": "tx_load",
+  "experiment": {
+    "scope": "observation-adapter fixture only; not a protocol mapping or approved G1 resource change",
+    "clock_hz": 20000000,
+    "tx_hex": "a6",
+    "rx_capacity": 1,
+    "stimulus_scenarios": [
+      "happy",
+      "timeout",
+      "stop"
+    ]
+  },
+  "pin_policy": {
+    "initial_value": "0x00",
+    "initial_oe": "0x00",
+    "drive_allow": "0x01",
+    "open_drain": "0x00"
+  },
+  "rows": [
+    {
+      "kind": "DATA",
+      "label": "tx_load",
+      "operation": "TX_TO_SHIFT",
+      "note": "Untimed load pays actual separate TX request/response/old-valid consume."
+    },
+    {
+      "kind": "ACT",
+      "label": "old_shift_action",
+      "due": 30,
+      "W": "0x01",
+      "D": "0x01",
+      "O": "0x01",
+      "serial_mode": "SHIFT_ONE",
+      "drive": 1,
+      "note": "At absolute phase age30: Shift A6 ->4D, Driven old Shift[7]=1; GPIO P0 drives1."
+    },
+    {
+      "kind": "WAIT",
+      "label": "actual_p2",
+      "reference": "RUN_ENTRY",
+      "timeout": 80,
+      "stable_ticks": 2,
+      "M": "0x04",
+      "X": "0x04",
+      "success_target": "finished",
+      "expiry_reason": "WAIT_TIMEOUT",
+      "note": "Public P2 resolved line; absolute timeout is not renewed by a subclock pulse."
+    },
+    {
+      "kind": "TERM",
+      "label": "finished",
+      "reason": "COMPLETE"
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "date": "2026-10-30",
+  "scope": "boundedG2architecturesearch; does not claim originalgateacceptance",
+  "recommendation": "noarchitectureselected; B strongestexecutableevidence but aboveguardrail/fullbaselineincomplete",
+  "candidates": {
+    "A": {
+      "evidence": "analyticalformatonly",
+      "SPI_min_ticks_per_steady_bit": 28,
+      "SPI_available_nominal_ticks": 20,
+      "full_mapping": false
+    },
+    "B": {
+      "evidence": "loadednativeSV + independentpinchecks",
+      "core_sha256": "fc9e90d4717e9437d1753fec85fd23cc405ac95f131355300d7a0ebff5b5a6af",
+      "positive_pin_runs": 20,
+      "comparisons": 28892,
+      "wrong_requirement_runs_rejected": 3,
+      "execution_bits_optimized_favorable": 262,
+      "guardrail_bits": 256,
+      "full_mapping": false
+    },
+    "C": {
+      "evidence": "analyticalformatonly",
+      "execution_bits_proposed": 391,
+      "descriptor_boundary_ticks": 19,
+      "full_mapping": false
+    }
+  },
+  "physical": {
+    "type": "isolatedR8FFstore/fetch+adapter",
+    "synthesis_area_um2": {
+      "128B": 101398.4622,
+      "256B": 192704.3622
+    },
+    "slow_prepnr_setup_slack_ns": {
+      "128B": 16.032889,
+      "256B": -15.456334
+    },
+    "full256_status": "incomplete at report cutoff; detailed routing running",
+    "intermediate_post_globalroute_area_um2": 276143,
+    "no_final_timing_DRC_LVS_claim": true
+  },
+  "protected_count": 13,
+  "requirements_changed": false,
+  "report_status": "bounded research report delivered; original G2 gate not accepted",
+  "cutoff_utc": "2026-10-30T12:45:40.049114+00:00"
+}

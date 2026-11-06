@@ -1,0 +1,73 @@
+{
+  "status": "first_loaded_mode0_bounded_pin_checks_passed",
+  "core_sha256": "cd407ce207d908138ad05bd648a90c2fbf98466d63650bfc96ebb28a0e4564fd",
+  "input_sha256": {
+    "/home/dev/protocol-emulator-asic/examples/g2-connected-model/candidate-b/g2_b64.sv": "cd407ce207d908138ad05bd648a90c2fbf98466d63650bfc96ebb28a0e4564fd",
+    "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g2-execution-2026-10-30/candidate-b-independent-check/candidate_b_spi_checker.sv": "051ce487b11c6752660f4f9eaab69bec1d574cdbb1c2dc2c62959f22f9ea1834",
+    "/home/dev/protocol-emulator-asic/examples/g2-connected-model/g2_serial_slice.sv": "1d51a3d3ff154882e80fc77fd682ff99ae617122d9d66facdb94ef70aa5cc1f4",
+    "/home/dev/protocol-emulator-asic/examples/g2-connected-model/candidate-b/images/spi-mode0-byte.hex": "4f5e40d12eb490c67659075342d28749b28c80d1ac0252de1e4f3d9a6c51cd12"
+  },
+  "nominal_fixture": {
+    "clock_hz": 20000000,
+    "peer_delay_ns": 65,
+    "observed_input_delay_ns": 0,
+    "output_pad_delay_ns": 0
+  },
+  "positive_runs": [
+    {
+      "name": "a6-3d",
+      "dir": "runs/mode0-a6-3d-01",
+      "exit_code": 0,
+      "checks": 796
+    },
+    {
+      "name": "zeros",
+      "dir": "runs/mode0-zeros-01",
+      "exit_code": 0
+    },
+    {
+      "name": "ones",
+      "dir": "runs/mode0-ones-01",
+      "exit_code": 0
+    },
+    {
+      "name": "alternating",
+      "dir": "runs/mode0-alternating-01",
+      "exit_code": 0
+    }
+  ],
+  "measured_a6_3d": {
+    "sclk_edges": 16,
+    "samples": 8,
+    "CS_lead_ns": 550,
+    "CS_lag_ns": 550,
+    "halfcycle_min_ns": 500,
+    "halfcycle_max_ns": 500,
+    "mosi_setup_min_ns": 500,
+    "mosi_hold_min_ns": 500,
+    "mean_sclk_hz": 1000000,
+    "rx_byte": 61
+  },
+  "negative_runs": [
+    {
+      "name": "negative-byte",
+      "dir": "runs/mode0-negative-byte-01",
+      "exit_code": 1,
+      "named_failure": "wrong_rx"
+    },
+    {
+      "name": "negative-timing",
+      "dir": "runs/mode0-negative-timing-01",
+      "exit_code": 1,
+      "named_failure": "wrong_timing"
+    }
+  ],
+  "limits": [
+    "One byte/one transaction: interbyte/intertransaction gaps not exercised",
+    "Ideal observed input and pad delay: no G1 physical/CDC timing qualification",
+    "No full host/reset/watchdog/STOP safety proof",
+    "Other modes/UART pending images",
+    "min_setup/min_hold sentinel 1000000 in constant-zero trace means no observed transition, not a measured million-ns interval",
+    "DUT implementation source not inspected; public ports only; no control events supplied during RUN"
+  ]
+}

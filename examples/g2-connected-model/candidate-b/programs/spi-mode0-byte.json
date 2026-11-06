@@ -1,0 +1,139 @@
+{
+  "format": "candidate-b64-experimental-v1",
+  "entry": "setup",
+  "pin_policy": {
+    "drive_allow_mask": 11,
+    "open_drain_mask": 0,
+    "initial_oe_mask": 11,
+    "initial_output_value": 8
+  },
+  "experiment": {
+    "name": "SPI mode0 one-byte full-duplex experimental loop",
+    "mode": 0,
+    "tx_count": 1,
+    "rx_capacity": 1,
+    "bit_order": "MSB first",
+    "input_pin": 2,
+    "output_route_pin": 1,
+    "initial_fetch": "starts at RUN; no READY prefetch",
+    "half_cycle_ticks": 10,
+    "cs_lead_lag_ticks": 11,
+    "timing_status": "not qualified",
+    "assumptions": [
+      "20 MHz +/-100 ppm comparison clock; output/input path budgets not proved.",
+      "One active row and one lookahead row; cold successor action at k+10.",
+      "TX request at k; response at k+1; DATA may consume old valid at k+2.",
+      "11-tick CS lead/lag is experimental, not a changed G1 requirement.",
+      "Only one byte; no byte-gap or multi-byte completion claim.",
+      "First capture shifts Observed[p2]; later change drives old Shift MSB through held Driven, with SCLK on the same row.",
+      "Host/fixture must enforce inter-transaction CS-high gap before another RUN."
+    ]
+  },
+  "rows": [
+    {
+      "label": "setup",
+      "kind": "SET",
+      "target": "tx_load",
+      "W": 11,
+      "D": 8,
+      "O": 11,
+      "route_write": 1,
+      "route_enable": 1,
+      "route_pin": 1,
+      "L0_write": 1,
+      "L0_value": 7,
+      "note": "Untimed startup; holds CS high, SCLK low; route uses held reset Driven=0."
+    },
+    {
+      "label": "tx_load",
+      "kind": "DATA",
+      "operation": "TX_TO_SHIFT",
+      "note": "Untimed; wait for real TX response. No image literal substitutes for payload."
+    },
+    {
+      "label": "first_mosi",
+      "kind": "ACT",
+      "drive": 1,
+      "note": "Untimed CPHA0 preload: Driven gets old loaded Shift[7], no shift."
+    },
+    {
+      "label": "cs_assert",
+      "kind": "SET",
+      "target": "first_capture",
+      "W": 8,
+      "D": 0,
+      "O": 8,
+      "phase_reset": 1,
+      "note": "First phase origin is accepted CS assertion, after cold startup and TX latency."
+    },
+    {
+      "label": "first_capture",
+      "kind": "ACT",
+      "due": 11,
+      "phase_reset": 1,
+      "W": 1,
+      "D": 1,
+      "O": 1,
+      "input_pin": 2,
+      "serial_mode": "SHIFT_INPUT",
+      "note": "Leading rising edge, sample MISO into Shift; Driven holds bit7."
+    },
+    {
+      "label": "change",
+      "kind": "ACT",
+      "due": 10,
+      "phase_reset": 1,
+      "W": 1,
+      "D": 0,
+      "O": 1,
+      "drive": 1,
+      "note": "Trailing falling edge; Driven gets old Shift[7] for next bit. No shift."
+    },
+    {
+      "label": "capture",
+      "kind": "ACT",
+      "due": 10,
+      "phase_reset": 1,
+      "W": 1,
+      "D": 1,
+      "O": 1,
+      "input_pin": 2,
+      "serial_mode": "SHIFT_INPUT",
+      "flow": "LOOP0",
+      "target": "change",
+      "note": "Seven visits sample bits6..0. Old L0 selects known successor; final visit falls through."
+    },
+    {
+      "label": "final_return",
+      "kind": "ACT",
+      "due": 10,
+      "phase_reset": 1,
+      "W": 1,
+      "D": 0,
+      "O": 1,
+      "note": "Eighth trailing edge returns CPOL; do not corrupt complete RX Shift or MOSI hold."
+    },
+    {
+      "label": "cs_deassert",
+      "kind": "ACT",
+      "due": 11,
+      "phase_reset": 1,
+      "W": 8,
+      "D": 8,
+      "O": 8,
+      "note": "CS high after experimental 11-tick lag; full RX byte still in Shift."
+    },
+    {
+      "label": "rx_publish",
+      "kind": "DATA",
+      "operation": "SHIFT_TO_RX",
+      "note": "Publish old complete Shift atomically with RX count before terminal release."
+    },
+    {
+      "label": "done",
+      "kind": "TERM",
+      "reason": "COMPLETE",
+      "note": "Normal terminal request only; independent waveform checker must establish protocol correctness."
+    }
+  ]
+}

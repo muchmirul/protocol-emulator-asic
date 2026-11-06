@@ -1,0 +1,379 @@
+{
+  "schema": "g201-independent-cost-observability-A-fixture-delta-v1",
+  "created_utc": "2026-11-04T07:29:58.483055+00:00",
+  "status": "BOUNDED_READ_ONLY_DELTA_COST_STATEMENTS_UNCHANGED",
+  "authority": "Parent g2 requested only current A tb_execution.sv 078b937f versus original read-cut 3b08148c cost/fixture delta, dated separate artifacts; preserve old reports. Constants/HOLD unchanged per parent.",
+  "finding": "Observation8 + peer16 remain separate fixture registers. Only top-level TB change is line28 include selection. No DUT or support cost/count change is established by this observer selection; original cost conclusions and physical/acceptance limitations remain unchanged.",
+  "method": "Read-only Python file/JSON reads, hashes, line comparisons, text inspection and two new external artifact writes. No project imports, shell/tool/project/DUT execution, source/Notion changes, old-report edits or refreeze.",
+  "original_reports_preserved": {
+    "md": {
+      "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/independent/whole-system-cost-observability-review.md",
+      "sha256": "257a93f861be9ad9c2470deb0669a01e91aeb8f8f1ad8347f9d780bdef4d02c2",
+      "bytes": 16342
+    },
+    "json": {
+      "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/independent/whole-system-cost-observability-review.json",
+      "sha256": "183d482e22d9a916ef887a1ea6c538f06dc1d4becf24449d826525446b03a735",
+      "bytes": 29240
+    },
+    "scope": "Historical source read-cut retained, not rewritten as current40 match."
+  },
+  "tb_before": {
+    "path": "/home/dev/protocol-emulator-asic/examples/g2-evaluation-harness/a32-execution/tb_execution.sv",
+    "sha256": "3b08148cf15a685945881d159fb1e2a4fdd72db51944f846e82ac605afa84a14",
+    "bytes": 2190,
+    "recovered_frozen_snapshot": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/A/A-smoke-20261104T060657988500Z/sources/examples/g2-evaluation-harness/a32-execution/tb_execution.sv"
+  },
+  "tb_current": {
+    "path": "/home/dev/protocol-emulator-asic/examples/g2-evaluation-harness/a32-execution/tb_execution.sv",
+    "sha256": "078b937f5cd473c741d203c39c7b09764344fb7264ad93dc24820fea863cbd9a",
+    "bytes": 2200
+  },
+  "exact_tb_delta": [
+    {
+      "line": 28,
+      "old": " `include \"observer.svh\"",
+      "current": " `include \"observer_initial79.svh\""
+    }
+  ],
+  "observer_readback": {
+    "current_selected_initial79": {
+      "path": "/home/dev/protocol-emulator-asic/examples/g2-evaluation-harness/a32-execution/observer_initial79.svh",
+      "sha256": "f2006f5461c4b995722f135359178c3b257098b46c4f391abfd51ce864f2045b",
+      "state_fields": 79
+    },
+    "current_general81": {
+      "path": "/home/dev/protocol-emulator-asic/examples/g2-evaluation-harness/a32-execution/observer.svh",
+      "sha256": "58f607a8421b37d1d75b9d6da4863f740942c3fb4f0709cf6d4d08cd526e8388",
+      "state_fields": 81
+    },
+    "current_general_fields_not_in_selected": [
+      "gate_wait_limit",
+      "wait_reason"
+    ],
+    "difference": "Selected79 lacks only these two state_json format fields and corresponding hierarchical read arguments compared with current general81. Same observer counters/strings, edge capture, +1ps settle, pin callback sensitivity and file I/O; no assignment to DUT, observed_pins or peer registers in either observer.",
+    "archived_initial_observer": {
+      "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/A/A-smoke-20261104T060657988500Z/sources/examples/g2-evaluation-harness/a32-execution/observer.svh",
+      "sha256": "f2006f5461c4b995722f135359178c3b257098b46c4f391abfd51ce864f2045b",
+      "byte_equal_to_current_selected": true
+    },
+    "limit": "Original40-input report did not inventory observer.svh; its contents at that report read-cut are not inferred from the current general81. Archived initial79 byte match is a separate explicit witness. This is no behavior/trace correctness requalification."
+  },
+  "cost_effect": {
+    "A_fixture_observation_Q_bits": 8,
+    "A_fixture_peer_intent_Q_bits": 16,
+    "fixture_Q_bits_total_these_groups": 24,
+    "included_in_A_DUT_358": false,
+    "DUT_declared_nonarray_bits": 358,
+    "DUT_plus_arrays_bits": {
+      "128B": 1638,
+      "256B": 2662
+    },
+    "bench_image_array": "Unchanged simulation support, not an additional DUT image; top-level loading/driving/selfchecks unchanged.",
+    "observer_bookkeeping": "Same simulation-only trace_fd, seq, edge_id and string variables; no hardware-equivalent physical/area credit or debit inferred.",
+    "conditioning": "Still one clocked resolved observation byte in A fixture, not complete CDC/filter/pad/conditioning implementation.",
+    "remaining_unknowns": "All original unmeasured mapped/combinational/system/physical costs remain unknown; no resource/physical pass, G2.01 acceptance or winner claim."
+  },
+  "assertions": {
+    "one_include_line_only": true,
+    "observation_register_8_unchanged": true,
+    "peer_fixture_registers_16_unchanged": true,
+    "old_current_body_other_than_include_identical": true,
+    "new_observer_identical_archived_initial79": true,
+    "current_general81_to_selected79_only_trace_fields": true,
+    "other39_original_input_identities_match": true
+  },
+  "original40_input_recheck": {
+    "matches": 39,
+    "total": 40,
+    "only_difference": "/home/dev/protocol-emulator-asic/examples/g2-evaluation-harness/a32-execution/tb_execution.sv",
+    "identities": [
+      {
+        "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/A/A-smoke-20261104T060657988500Z/images/smoke.bin",
+        "expected_sha256": "75503687baedc4f596a5b29321c620189bd60d92f5a04c048673fc6d91e3d8b4",
+        "current_sha256": "75503687baedc4f596a5b29321c620189bd60d92f5a04c048673fc6d91e3d8b4",
+        "match": true
+      },
+      {
+        "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/A/A-smoke-20261104T060657988500Z/images/smoke.meta.json",
+        "expected_sha256": "eca970f0067623502680bb42076ad5bda09c8391dcf292f6c9dc6e68498fe562",
+        "current_sha256": "eca970f0067623502680bb42076ad5bda09c8391dcf292f6c9dc6e68498fe562",
+        "match": true
+      },
+      {
+        "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/A/A-smoke-20261104T060657988500Z/manifest.json",
+        "expected_sha256": "f7daffc6d29521aba345051d29421b468b217daeb4a0411b90aebe02dd52adc5",
+        "current_sha256": "f7daffc6d29521aba345051d29421b468b217daeb4a0411b90aebe02dd52adc5",
+        "match": true
+      },
+      {
+        "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/A/A-smoke-20261104T060657988500Z/sources/examples/g2-evaluation-harness/a32-execution/cost.json",
+        "expected_sha256": "f2d8d1e3a7dbb32f87e09e6d8bc9b79fb74146acad91ef6d439500f40a009002",
+        "current_sha256": "f2d8d1e3a7dbb32f87e09e6d8bc9b79fb74146acad91ef6d439500f40a009002",
+        "match": true
+      },
+      {
+        "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/B-class-supplement/independent/check-20261104T064205084982Z/B-class-independent-readback.json",
+        "expected_sha256": "08ec553612fae057604789c1a3308e09f309a392117bd74fb68e051b7a3b5d9e",
+        "current_sha256": "08ec553612fae057604789c1a3308e09f309a392117bd74fb68e051b7a3b5d9e",
+        "match": true
+      },
+      {
+        "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/B-class-supplement/independent/check-20261104T064205084982Z/whole-B-coverage-ledger-after.json",
+        "expected_sha256": "c7283e823bd8c4b18a5a53294425a574e5af21e27af9d0d5cd2098b500a0814d",
+        "current_sha256": "c7283e823bd8c4b18a5a53294425a574e5af21e27af9d0d5cd2098b500a0814d",
+        "match": true
+      },
+      {
+        "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/C/smoke-20261104T061101047901Z/image.bin",
+        "expected_sha256": "127143bd5c00cf2aa20b214874561bed00f873d4151966045a98669c0b1835fd",
+        "current_sha256": "127143bd5c00cf2aa20b214874561bed00f873d4151966045a98669c0b1835fd",
+        "match": true
+      },
+      {
+        "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/C/smoke-20261104T061101047901Z/image.meta.json",
+        "expected_sha256": "3f37c644d99eb11192d739bb5a8a0e53d68e9dcc0dc627cd60a76e3666b90a3d",
+        "current_sha256": "3f37c644d99eb11192d739bb5a8a0e53d68e9dcc0dc627cd60a76e3666b90a3d",
+        "match": true
+      },
+      {
+        "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/C/smoke-20261104T061101047901Z/manifest.json",
+        "expected_sha256": "cb35f999136915a80a64c6c9c7df5612f31f73f7c27f55cd4a6d676552a5fbae",
+        "current_sha256": "cb35f999136915a80a64c6c9c7df5612f31f73f7c27f55cd4a6d676552a5fbae",
+        "match": true
+      },
+      {
+        "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/C/smoke-20261104T061101047901Z/sources/examples/g2-evaluation-harness/c128-execution/cost.json",
+        "expected_sha256": "b23f5c5d8d9be3d343e1c5a94fd8db8de6a0b719c1df2dc9c458ebf3efb9cb75",
+        "current_sha256": "b23f5c5d8d9be3d343e1c5a94fd8db8de6a0b719c1df2dc9c458ebf3efb9cb75",
+        "match": true
+      },
+      {
+        "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/all-three-execution-acceptance-audit.md",
+        "expected_sha256": "e1e2d3475d1fe1bf5c482288b90af28c4ade5f8a3351b3fcfca5a6a26ccdabfc",
+        "current_sha256": "e1e2d3475d1fe1bf5c482288b90af28c4ade5f8a3351b3fcfca5a6a26ccdabfc",
+        "match": true
+      },
+      {
+        "path": "/home/dev/protocol-emulator-asic/docs/resource-budgets.md",
+        "expected_sha256": "75a15cc8e125bddabddee423d338abd8f71210ce67dd0d5d6eddac192621a0bc",
+        "current_sha256": "75a15cc8e125bddabddee423d338abd8f71210ce67dd0d5d6eddac192621a0bc",
+        "match": true
+      },
+      {
+        "path": "/home/dev/protocol-emulator-asic/evidence/G2/g201-connected-model-2026-10-30/candidate-network-proposals.md",
+        "expected_sha256": "70431cfe7ed267d7c9ed973041ae5c1c314e2664713a3b96e1439abb4041d9e9",
+        "current_sha256": "70431cfe7ed267d7c9ed973041ae5c1c314e2664713a3b96e1439abb4041d9e9",
+        "match": true
+      },
+      {
+        "path": "/home/dev/protocol-emulator-asic/evidence/G2/g201-connected-model-2026-10-30/search-report-support/candidate-ac-control-formats.md",
+        "expected_sha256": "016d570e746d416ef801b7881506062e9d6162cda97da694508665a132e5497e",
+        "current_sha256": "016d570e746d416ef801b7881506062e9d6162cda97da694508665a132e5497e",
+        "match": true
+      },
+      {
+        "path": "/home/dev/protocol-emulator-asic/evidence/G2/g201-connected-model-2026-10-30/search-report-support/candidate-b-state-cost/report.md",
+        "expected_sha256": "c1284a5324cf9175d48df20d53fd245f2d6f31c0663e4774bd52fff6a681f778",
+        "current_sha256": "c1284a5324cf9175d48df20d53fd245f2d6f31c0663e4774bd52fff6a681f778",
+        "match": true
+      },
+      {
+        "path": "/home/dev/protocol-emulator-asic/evidence/G2/g201-connected-model-2026-10-30/search-report-support/candidate-b-state-cost/state-inventory.json",
+        "expected_sha256": "614ca0f85fba83486b0117ce5e7326465ac60879ac405585d27824f7c0e4eb44",
+        "current_sha256": "614ca0f85fba83486b0117ce5e7326465ac60879ac405585d27824f7c0e4eb44",
+        "match": true
+      },
+      {
+        "path": "/home/dev/protocol-emulator-asic/examples/g2-connected-model/ac-pins/g2_ac_pins.sv",
+        "expected_sha256": "00c2aee19a1d8e23af1893825e36dc217cda977d7ff1d99c5d750587029d19f4",
+        "current_sha256": "00c2aee19a1d8e23af1893825e36dc217cda977d7ff1d99c5d750587029d19f4",
+        "match": true
+      },
+      {
+        "path": "/home/dev/protocol-emulator-asic/examples/g2-connected-model/ac-scalar-decode/g2_ac_scalar_decode.sv",
+        "expected_sha256": "a7c3c95166c83d1dea9d067e2cadf1fdf7cc4369b8b5f895196ae9c62394b7e4",
+        "current_sha256": "a7c3c95166c83d1dea9d067e2cadf1fdf7cc4369b8b5f895196ae9c62394b7e4",
+        "match": true
+      },
+      {
+        "path": "/home/dev/protocol-emulator-asic/examples/g2-connected-model/ac-shared/g2_ac_serial_payload.sv",
+        "expected_sha256": "647f631c7a39e278e787f81fd95ab49093946767b72924be250293c6135acf84",
+        "current_sha256": "647f631c7a39e278e787f81fd95ab49093946767b72924be250293c6135acf84",
+        "match": true
+      },
+      {
+        "path": "/home/dev/protocol-emulator-asic/examples/g2-connected-model/candidate-a/runtime/g2_a32.sv",
+        "expected_sha256": "0e5a654427dc82fc7390c7a04f6fcd5dcf4f6cdc52e99a3184eff9fc870dea35",
+        "current_sha256": "0e5a654427dc82fc7390c7a04f6fcd5dcf4f6cdc52e99a3184eff9fc870dea35",
+        "match": true
+      },
+      {
+        "path": "/home/dev/protocol-emulator-asic/examples/g2-connected-model/candidate-b/g2_b64.sv",
+        "expected_sha256": "fc9e90d4717e9437d1753fec85fd23cc405ac95f131355300d7a0ebff5b5a6af",
+        "current_sha256": "fc9e90d4717e9437d1753fec85fd23cc405ac95f131355300d7a0ebff5b5a6af",
+        "match": true
+      },
+      {
+        "path": "/home/dev/protocol-emulator-asic/examples/g2-connected-model/candidate-c/runtime/g2_c128.sv",
+        "expected_sha256": "1ff81bd578b7334f0573c4c83f8de8d17367d7932b4acc80924ac247ee89a253",
+        "current_sha256": "1ff81bd578b7334f0573c4c83f8de8d17367d7932b4acc80924ac247ee89a253",
+        "match": true
+      },
+      {
+        "path": "/home/dev/protocol-emulator-asic/examples/g2-connected-model/g2_record_fetch.sv",
+        "expected_sha256": "197b805d23d834724d05fde53a02679e79c5635fc63e7b20d31e87be57815150",
+        "current_sha256": "197b805d23d834724d05fde53a02679e79c5635fc63e7b20d31e87be57815150",
+        "match": true
+      },
+      {
+        "path": "/home/dev/protocol-emulator-asic/examples/g2-connected-model/g2_serial_slice.sv",
+        "expected_sha256": "1d51a3d3ff154882e80fc77fd682ff99ae617122d9d66facdb94ef70aa5cc1f4",
+        "current_sha256": "1d51a3d3ff154882e80fc77fd682ff99ae617122d9d66facdb94ef70aa5cc1f4",
+        "match": true
+      },
+      {
+        "path": "/home/dev/protocol-emulator-asic/examples/g2-evaluation-harness/COST.md",
+        "expected_sha256": "d6e17ed956e1385aacc9eeb1f69b8fd039740e10c0aae6226d5b0d9f189921e1",
+        "current_sha256": "d6e17ed956e1385aacc9eeb1f69b8fd039740e10c0aae6226d5b0d9f189921e1",
+        "match": true
+      },
+      {
+        "path": "/home/dev/protocol-emulator-asic/examples/g2-evaluation-harness/a32-execution/cost.json",
+        "expected_sha256": "e892a66958c0674f94b6b48f4793611d4bf98042345c5cddfffee8fc8cad67fb",
+        "current_sha256": "e892a66958c0674f94b6b48f4793611d4bf98042345c5cddfffee8fc8cad67fb",
+        "match": true
+      },
+      {
+        "path": "/home/dev/protocol-emulator-asic/examples/g2-evaluation-harness/a32-execution/port-inventory.json",
+        "expected_sha256": "8378d80c955c5098439e63b4f037d14b433dae4000a51b29f1df1793dc7a348c",
+        "current_sha256": "8378d80c955c5098439e63b4f037d14b433dae4000a51b29f1df1793dc7a348c",
+        "match": true
+      },
+      {
+        "path": "/home/dev/protocol-emulator-asic/examples/g2-evaluation-harness/a32-execution/public-fixture-interface.md",
+        "expected_sha256": "5c7f76f93a573f62b8499c43e0f5925eaa680de0cb672af73696a9575031c446",
+        "current_sha256": "5c7f76f93a573f62b8499c43e0f5925eaa680de0cb672af73696a9575031c446",
+        "match": true
+      },
+      {
+        "path": "/home/dev/protocol-emulator-asic/examples/g2-evaluation-harness/a32-execution/run.py",
+        "expected_sha256": "c1a9acf560b7b96c8e4a079058993f3917706278e85fa87296eee44481388702",
+        "current_sha256": "c1a9acf560b7b96c8e4a079058993f3917706278e85fa87296eee44481388702",
+        "match": true
+      },
+      {
+        "path": "/home/dev/protocol-emulator-asic/examples/g2-evaluation-harness/a32-execution/tb_execution.sv",
+        "expected_sha256": "3b08148cf15a685945881d159fb1e2a4fdd72db51944f846e82ac605afa84a14",
+        "current_sha256": "078b937f5cd473c741d203c39c7b09764344fb7264ad93dc24820fea863cbd9a",
+        "match": false
+      },
+      {
+        "path": "/home/dev/protocol-emulator-asic/examples/g2-evaluation-harness/a32-execution/tb_focused.sv",
+        "expected_sha256": "c313b62837a7cdff17492c83b7ed21ff601725dc0f19bdb09bc0b245fedabec5",
+        "current_sha256": "c313b62837a7cdff17492c83b7ed21ff601725dc0f19bdb09bc0b245fedabec5",
+        "match": true
+      },
+      {
+        "path": "/home/dev/protocol-emulator-asic/examples/g2-evaluation-harness/a32-execution/tb_independent.sv",
+        "expected_sha256": "4f27da94a067ccfdf9243bb835c2e9df4fcf9463ff2b291485f77bc8502c2cef",
+        "current_sha256": "4f27da94a067ccfdf9243bb835c2e9df4fcf9463ff2b291485f77bc8502c2cef",
+        "match": true
+      },
+      {
+        "path": "/home/dev/protocol-emulator-asic/examples/g2-evaluation-harness/a32-execution/tb_watchdog.sv",
+        "expected_sha256": "4e7514ea6ca872813d6e72fbe01430878ff9296280e9144e458d91683872856d",
+        "current_sha256": "4e7514ea6ca872813d6e72fbe01430878ff9296280e9144e458d91683872856d",
+        "match": true
+      },
+      {
+        "path": "/home/dev/protocol-emulator-asic/examples/g2-evaluation-harness/b64-class-supplement/cost.json",
+        "expected_sha256": "32538614fc471bac4cb6713cb523ecbb5648017d7508c8a4e25b83d9139bf0ac",
+        "current_sha256": "32538614fc471bac4cb6713cb523ecbb5648017d7508c8a4e25b83d9139bf0ac",
+        "match": true
+      },
+      {
+        "path": "/home/dev/protocol-emulator-asic/examples/g2-evaluation-harness/b64-class-supplement/tb.sv",
+        "expected_sha256": "9cd49e0664f1dfb65085b3b135a9a42592a22c1bb547203ada48e2088e115339",
+        "current_sha256": "9cd49e0664f1dfb65085b3b135a9a42592a22c1bb547203ada48e2088e115339",
+        "match": true
+      },
+      {
+        "path": "/home/dev/protocol-emulator-asic/examples/g2-evaluation-harness/bounded-definitions-review.md",
+        "expected_sha256": "0b10fd654da1c59110bbdd447e23d362d2d6d585e44a0e8583ec4d5df74820db",
+        "current_sha256": "0b10fd654da1c59110bbdd447e23d362d2d6d585e44a0e8583ec4d5df74820db",
+        "match": true
+      },
+      {
+        "path": "/home/dev/protocol-emulator-asic/examples/g2-evaluation-harness/c128-execution/cost.json",
+        "expected_sha256": "b23f5c5d8d9be3d343e1c5a94fd8db8de6a0b719c1df2dc9c458ebf3efb9cb75",
+        "current_sha256": "b23f5c5d8d9be3d343e1c5a94fd8db8de6a0b719c1df2dc9c458ebf3efb9cb75",
+        "match": true
+      },
+      {
+        "path": "/home/dev/protocol-emulator-asic/examples/g2-evaluation-harness/c128-execution/run.py",
+        "expected_sha256": "ed14e12b3802bd8e131a20ec1fb92e9cbcd245e9a1669c54eeb339986edd2517",
+        "current_sha256": "ed14e12b3802bd8e131a20ec1fb92e9cbcd245e9a1669c54eeb339986edd2517",
+        "match": true
+      },
+      {
+        "path": "/home/dev/protocol-emulator-asic/examples/g2-evaluation-harness/c128-execution/tb-expanded.sv",
+        "expected_sha256": "52554d2ce3611e4871286c8afd99f6a2edfe1f11dbc22b09a8ce652a50f92644",
+        "current_sha256": "52554d2ce3611e4871286c8afd99f6a2edfe1f11dbc22b09a8ce652a50f92644",
+        "match": true
+      },
+      {
+        "path": "/home/dev/protocol-emulator-asic/examples/g2-evaluation-harness/c128-execution/tb.sv",
+        "expected_sha256": "4be1bd492ae8467109ce8f4b0d1d4d4bdfda0b41b1b5128f33a1643adb7bcf6d",
+        "current_sha256": "4be1bd492ae8467109ce8f4b0d1d4d4bdfda0b41b1b5128f33a1643adb7bcf6d",
+        "match": true
+      }
+    ]
+  },
+  "inputs": [
+    {
+      "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/independent/whole-system-cost-observability-review.md",
+      "sha256": "257a93f861be9ad9c2470deb0669a01e91aeb8f8f1ad8347f9d780bdef4d02c2",
+      "bytes": 16342
+    },
+    {
+      "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/independent/whole-system-cost-observability-review.json",
+      "sha256": "183d482e22d9a916ef887a1ea6c538f06dc1d4becf24449d826525446b03a735",
+      "bytes": 29240
+    },
+    {
+      "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/A/A-smoke-20261104T060657988500Z/sources/examples/g2-evaluation-harness/a32-execution/tb_execution.sv",
+      "sha256": "3b08148cf15a685945881d159fb1e2a4fdd72db51944f846e82ac605afa84a14",
+      "bytes": 2190
+    },
+    {
+      "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/A/A-smoke-20261104T060657988500Z/sources/examples/g2-evaluation-harness/a32-execution/observer.svh",
+      "sha256": "f2006f5461c4b995722f135359178c3b257098b46c4f391abfd51ce864f2045b",
+      "bytes": 4381
+    },
+    {
+      "path": "/home/dev/protocol-emulator-asic/examples/g2-evaluation-harness/a32-execution/tb_execution.sv",
+      "sha256": "078b937f5cd473c741d203c39c7b09764344fb7264ad93dc24820fea863cbd9a",
+      "bytes": 2200
+    },
+    {
+      "path": "/home/dev/protocol-emulator-asic/examples/g2-evaluation-harness/a32-execution/observer.svh",
+      "sha256": "58f607a8421b37d1d75b9d6da4863f740942c3fb4f0709cf6d4d08cd526e8388",
+      "bytes": 4480
+    },
+    {
+      "path": "/home/dev/protocol-emulator-asic/examples/g2-evaluation-harness/a32-execution/observer_initial79.svh",
+      "sha256": "f2006f5461c4b995722f135359178c3b257098b46c4f391abfd51ce864f2045b",
+      "bytes": 4381
+    }
+  ],
+  "assumptions": [
+    "Parent constants/HOLD unchanged assertion is retained without widening scope to reread/edit authority.",
+    "Text equality and read-only inspection support only this narrow fixture/cost delta; no native or compile result is implied."
+  ],
+  "constants_changed": [],
+  "source_changes": [],
+  "old_reports_edited": false,
+  "acceptance_claim": false,
+  "physical_pass_claim": false
+}

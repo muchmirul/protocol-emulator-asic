@@ -1,0 +1,96 @@
+{
+  "case_id": "a32-runread-tx-response",
+  "branch": "A32",
+  "status": "AUTHORING_ONLY: independently frozen finite defect regression; root GO required",
+  "scenario": "runread-tx-response",
+  "program": "../programs/a32-runread-tx-response.json",
+  "capacity_bytes": 128,
+  "entry_row": 0,
+  "manual_record_words_hex": [
+    "20200000",
+    "a8200001"
+  ],
+  "manual_image_hex": "00002020010020a8",
+  "fixture": {
+    "period_ps": 50000,
+    "settled_ps": 1,
+    "clear_edges": 2,
+    "initial_value": 0,
+    "initial_oe": 1,
+    "drive_allow": 1,
+    "open_drain": 0,
+    "tx_bytes": [
+      166
+    ],
+    "arm_rx_capacity": 0,
+    "initial_peer_value": 0,
+    "initial_peer_oe": 0,
+    "peer_events": [],
+    "host_events": [
+      {
+        "after_run_tick": 7,
+        "rx_re": 1,
+        "rx_read_address": 0
+      },
+      {
+        "after_run_tick": 8,
+        "rx_re": 0
+      }
+    ],
+    "run_edges": 8,
+    "terminal_tail_edges": 4,
+    "rx_drain_addresses": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+    ]
+  },
+  "expected": {
+    "first_old_held_tick": 7,
+    "actions": [
+      {
+        "tick": 7,
+        "row": 0,
+        "pc": 0,
+        "op": "TX_REQ"
+      }
+    ],
+    "fault_landmark": {
+      "tick": 8,
+      "static_illegal": 0,
+      "static_bounds": 0,
+      "selected_reason": 19,
+      "fire": 0,
+      "global_veto": 1,
+      "ordinary_writes": false,
+      "fetch_consume": false
+    },
+    "terminal": {
+      "tick": 8,
+      "running": 0,
+      "done": 0,
+      "fault": 1,
+      "reason": 19,
+      "run_ticks": 8,
+      "rx_count": 0,
+      "consumed_tx": 0,
+      "pin_value": 0,
+      "pin_oe": 0
+    },
+    "pending_tx_cancel_tick": 8
+  },
+  "derivation": "Literal A/C format fields and first action R+3 from public START; q+1 TX response automatically canceled by onRUN rx_re. Invalid FAULT operands are never programmed reason candidates. No native/DUT observations."
+}

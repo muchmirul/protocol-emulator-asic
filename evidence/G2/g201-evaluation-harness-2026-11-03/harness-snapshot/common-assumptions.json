@@ -1,0 +1,577 @@
+{
+  "schema": "g201-common-assumptions-v1",
+  "status": "draft-for-owner-review",
+  "created_date": "2026-11-03",
+  "scope": "Source-backed references and fixture differences for observation-only existing component/B64 harness. Not a new requirements register, candidate proposal, architecture choice or G1 numerical change.",
+  "authority": {
+    "decision_source": "Notion remains current decision/thesis authority; supplied fresh parent-fetched snapshots are referenced, not independently fetched here.",
+    "theses_snapshot": "notion-theses-harness-start.json",
+    "task_snapshot": "notion-task-harness-start.json",
+    "task_status": "In progress",
+    "task_output": "Trace-capable evaluation harness and explicit parameter/operation definitions for three bounded candidates.",
+    "task_acceptance": "Candidates share approved workload and environment assumptions; pin events, stalls, memory latency and total-cost metrics are observable.",
+    "approved_contracts": [
+      "docs/requirements.md",
+      "docs/g1-approval.md",
+      "docs/g1-correction.md",
+      "docs/workloads.md",
+      "docs/interfaces.md",
+      "docs/reset-recovery.md",
+      "docs/resource-budgets.md",
+      "docs/verification-plan.md",
+      "evidence/G1/correction-2026-10-16/verification-matrix.json"
+    ],
+    "precedence": "Read all referenced contracts with docs/g1-approval.md. Its provisional approval supersedes historical pending-approval prose; the revision1.1 correction matrix remains current. Summaries here do not replace exact source clauses.",
+    "snapshot_provenance": "Fresh parent-supplied fetch captures saved2026-11-03; embedded Notion page edit timestamps remain2026-10-30. No child live fetch or Notion modification."
+  },
+  "candidate_set": {
+    "status": "unresolved_owner_decision",
+    "selected_candidate": null,
+    "selected_architecture": null,
+    "comparison_count_disposition": null,
+    "implemented_observation_targets": [
+      "existing g2_serial_slice",
+      "existing g2_record_fetch",
+      "existing experimental g2_b64"
+    ],
+    "limits": "B64 is one bounded experiment, not the default architecture. No new A/C/reset implementation is authorized by this record; no held-out protocol selected."
+  },
+  "approved_required_envelope_by_reference": {
+    "workloads": {
+      "source": "docs/workloads.md",
+      "sections": [
+        "3",
+        "4",
+        "5",
+        "6"
+      ],
+      "summary": "One active protocol; UART TX/RX separately 115200 8N1; SPI controller modes0-3 1MHz within bytes with specified gaps; I2C7-bit controller Standard/Fast read/write/combined with ACK/NACK, repeated START and bounded stretch. Finite1-16 data bytes; combined I2C total<=16. No streaming."
+    },
+    "clock_resources": {
+      "sources": [
+        "docs/resource-budgets.md",
+        "docs/g1-approval.md"
+      ],
+      "provisional_nominal_hz": 20000000,
+      "provisional_tolerance_ppm": 100,
+      "image_exploration_bytes": [
+        128,
+        256
+      ],
+      "tx_bytes": 16,
+      "rx_bytes": 16,
+      "execution_guardrail_bits": 256,
+      "area_objective": "<=0.40*(Acore-Amacro-Areserved), entire mapped non-filler system, not organizer maximum or achieved capability",
+      "limits": "Exploration targets; report mismatch and seek review before changing, not automatic architecture rejection."
+    },
+    "host_pins": {
+      "source": "docs/interfaces.md",
+      "sections": [
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7"
+      ],
+      "summary": "Dedicated ui/uo host; all8 uio available to programs. Local synchronous MCU/FPGA adapter supplies continuous clock. Preload/CRC validate/commit/arm; RUN only on final START success-response nibble; drain off RUN. No payload service during RUN or free runtime memory port."
+    },
+    "safety": {
+      "source": "docs/reset-recovery.md",
+      "sections": [
+        "2",
+        "3",
+        "4",
+        "5"
+      ],
+      "summary": "Asynchronous reset/selection masking; synchronized release/reselection lockout; physical STOP; independent bounded watchdog; same-edge veto before side effects; complete RX prefix/partial results; validity not RAM bulk clear. Clock loss needs qualified asynchronous safety, not synchronous timer capability."
+    },
+    "verification": {
+      "source": "docs/verification-plan.md",
+      "limits": "Independent data/pin/fault checks, full declared corners and negative cases remain obligations. Documentary or observation-fixture checks are not full baseline verification or human certification."
+    }
+  },
+  "experimental_fixture_profile": {
+    "status": "simplified_digital_observation_fixture_not_approved_physical_envelope",
+    "sources": [
+      "examples/g2-evaluation-harness/b64_harness_tb.sv",
+      "examples/g2-evaluation-harness/programs/observer-witness.json",
+      "examples/g2-evaluation-harness/b64_observer.sv",
+      "examples/g2-evaluation-harness/trace-contract.json"
+    ],
+    "nominal_hz": 20000000,
+    "nominal_period_ps": 50000,
+    "clock_tolerance_sweep": "not_checked",
+    "input_model": "Actual resolved ideal digital wires feed observed_pins directly, already observed; no synchronizer/filter/pad/board front-end.",
+    "output_model": "Ideal digital drive/OE/resolve. Any zero front-end/output latency is a declared stimulus simplification only, never manufactured capability.",
+    "pin_topology": "P0..5 ideal pull-ups, P2 external open-drain low/release, P6 selected external unknown driver, P7 undriven/unpulled Z. DUT uses P0 only; unused X/Z remain observable.",
+    "image_capacity_bytes": 256,
+    "loaded_witness_bytes": 32,
+    "tx_bytes": 1,
+    "rx_capacity_bytes": 1,
+    "witness_constants": {
+      "tx_hex": "a6",
+      "act_due_ticks": 30,
+      "wait_timeout_ticks": 80,
+      "wait_stability_ticks": 2,
+      "pin": "P2",
+      "subclock_pulse_ps": 10000,
+      "timeout_line_release_before_expiry_ps": 1,
+      "post_edge_observation_delay_ps": 1,
+      "observation_window_ticks": 100
+    },
+    "stimulus": "External changes use fixed offsets from public START edge, never candidate PC/fire/fetch or state. Scenarios happy,timeout,stop are adapter witnesses, not UART/SPI/I2C programs.",
+    "run_epoch": "Experimental public START edge, post.run_ticks0; NOT G1 START final success-response nibble handshake.",
+    "loader": "Direct public begin_load/ordered byte writes/seal/TX write/arm/start. No framed host parser/CRC/atomic command/reply transport.",
+    "clear": "clear_execution is synchronous fixture clear, NOT asynchronous reset, selection isolation or release synchronization.",
+    "memory": "Real finite arrays; no array initialization/bulk clear for visualization. Public valid/count lifecycle guards use; response/record copies count as actual state.",
+    "coverage": "This profile states supplied fixture assumptions only. Named native run/checker outcomes live in separate exact run manifests and logs. No clock-corner sweep, full host/reset, UART-RX/I2C/multibyte or physical/electrical coverage follows.",
+    "identity_rule": "Each run must pin actual bench/observer/model/image/trace contract/checker/native evidence and these shared documentary files. Changed fixture sources require impact review, profile refresh and new runs.",
+    "observation_order": "Edge records pair old controls with post-state sampled1ps later. Pin callbacks emit immediate four-state observations in adapter emission order, without#0 or timestamp merging. No settled/delta-complete or source-statement causal ordering is claimed."
+  },
+  "model_identity": {
+    "b64": {
+      "path": "examples/g2-connected-model/candidate-b/g2_b64.sv",
+      "sha256": "fc9e90d4717e9437d1753fec85fd23cc405ac95f131355300d7a0ebff5b5a6af",
+      "bytes": 16048
+    },
+    "serial": {
+      "path": "examples/g2-connected-model/g2_serial_slice.sv",
+      "sha256": "1d51a3d3ff154882e80fc77fd682ff99ae617122d9d66facdb94ef70aa5cc1f4",
+      "bytes": 1245
+    },
+    "record_fetch_component": {
+      "path": "examples/g2-connected-model/g2_record_fetch.sv",
+      "sha256": "197b805d23d834724d05fde53a02679e79c5635fc63e7b20d31e87be57815150",
+      "bytes": 7256
+    },
+    "semantics": "Original native SystemVerilog is authoritative and unchanged. Python may analyze observations only. B64 two-slot fetch is not the independent g2_record_fetch component.",
+    "b64_memory_contract": {
+      "source": "examples/g2-connected-model/candidate-b/README.md",
+      "image": "1 byte request port + registered response data/lane/PC; next edge consumes OLD response;8 bytes assemble64-bit row; active+lookahead finite slots; no final-fill/retirement bypass",
+      "tx": "Separate byte request port, pending/response latch; old response consumed after valid; untimed DATA stalls, unavailable exact due faults",
+      "rx": "Separate atomic byte-write/count port, read only off RUN; no hidden delayed consumer",
+      "physical_memory_technology": null,
+      "read_during_write": "Legal loading and RUN are mutually exclusive; illegal overlap is rejected, not a qualified RAM read-during-write mode"
+    }
+  },
+  "manufacturing_envelope_register": {
+    "use": "Inputs/unknowns must be carried at every modeling, mapping, cost and later implementation stage. Unknowns are null/not_established, not zeros; digital fixture success cannot close them.",
+    "official_public_source": {
+      "source": "official-source-review.json",
+      "retrieved_utc": "2026-11-03T08:31:23.473443+00:00",
+      "facts": "IHP130nm CMOS5L through official TinyTapeout Verilog flow;6x4 bound;8x4 conditional; leave room for clock/routing and require full physical timing for final implementation. Approx200x150um/tile and1Kcells/tile are rough estimates, not exact floorplan/cell budget."
+    },
+    "allocation": {
+      "sources": [
+        "src/user_config.json",
+        "info.yaml",
+        "tt/tech/ihp-sg13cmos5l/def/tt_block_6x4_pgvdd.def",
+        "docs/g006-allocation.md"
+      ],
+      "tiles": "6x4",
+      "die_um": [
+        1289.28,
+        710.64
+      ],
+      "outer_area_um2": 916213.9392,
+      "meaning": "Exact pinned template outer geometry, not usable logic area. G0 historical core902417.2416um2 is not all available candidate capacity. No8x4 dependency.",
+      "max_signal_routing_layer": "Metal4",
+      "supply_names": [
+        "VPWR",
+        "VGND"
+      ],
+      "placement_density_pct": 60
+    },
+    "pinned_flow": {
+      "sources": [
+        "scripts/run-tool.sh",
+        "docs/build-baseline.md",
+        "evidence/G0/completion-2026-10-15/allocation-freeze.json",
+        "pdk_sources"
+      ],
+      "template_revision": "b86a2a781484bcab7ba522dc5de540086695a430",
+      "gds_action_revision": "3412659307918422f3f0727917cf9b499aaca588",
+      "support_tools_revision": "d66cf179e7bc4d296362ab7e2e3b344dc3c4f665",
+      "pdk_revision": "2bbec755dc67ca3db0261c3d6163e15735d66710",
+      "librelane": "3.1.0.dev3",
+      "container": "ghcr.io/librelane/librelane@sha256:d109140b8f17fc54f4fca998beb8124f4949404ec52e339eebd2250854a18b5a",
+      "fresh_tool_probe": "not_run; recorded revisions are source-backed pins, not fresh availability or execution verification"
+    },
+    "stdcell_corners": {
+      "source": "pdk_stdcell_config",
+      "sta": [
+        "typ1.20V25C",
+        "slow1.08V125C",
+        "fast1.32V-40C"
+      ],
+      "default_violation_filter": "*typ*",
+      "limits": "Exit0/default typical-only violation gate is not explicit all-corner closure. Site0.48x3.78um; driving buf4, output6fF,fanout10, uncertainty0.25ns,transition0.15ns,derate5% are flow defaults, not package/board qualification."
+    },
+    "clock_identity": {
+      "sources": [
+        "src/config.json",
+        "info.yaml",
+        "docs/g006-allocation.md"
+      ],
+      "frozen_counter_constraint_ns": 20,
+      "frozen_counter_fixture_hz": 100000,
+      "actual_candidate_achievable_hz": null,
+      "limits": "Neither counter value establishes50MHz capability or changes provisional20MHz protocol clock. Clock source accuracy, physical clock tree, setup/hold, jitter and reset crossings remain unqualified."
+    },
+    "conditional_sram": {
+      "source_keys": [
+        "sram_doc",
+        "sram_verilog",
+        "sram_behavioral",
+        "sram_fast_lib",
+        "sram_typ_lib",
+        "sram_slow_lib",
+        "RM_IHPSG13_1P_64x16_c2_lef",
+        "RM_IHPSG13_1P_256x8_c3_bm_bist_lef",
+        "RM_IHPSG13_2P_256x8_c2_bm_bist_lef"
+      ],
+      "resolved_library_path": "/home/dev/opt/asic-tools/pdk/ihp-sg13g2/libs.ref/sg13g2_sram",
+      "status": "views_exist_not_selected_or_integration_qualified",
+      "lef_footprints": [
+        {
+          "macro": "64x16_1P",
+          "um": [
+            236.8,
+            64.36
+          ],
+          "area_um2": 15240.448
+        },
+        {
+          "macro": "256x8_1P",
+          "um": [
+            236.8,
+            74.1
+          ],
+          "area_um2": 17546.88
+        },
+        {
+          "macro": "256x8_2P",
+          "um": [
+            278.51,
+            136.97
+          ],
+          "area_um2": 38147.5147
+        }
+      ],
+      "limits": [
+        "Native128x8 absent from inspected LEF set; clipping capacity does not shrink macro. Wider word needs explicit lane/packing/RMW semantics; extra ports cost real footprint/controller.",
+        "Selected macro documentation says metal usage up toM4, positive-edge access, A_DLY mandatory1, explicit MEN/REN/WEN/BM/BIST rules, no bulk array-reset pin. FUNCTIONAL needs matching behavioral core; placeholder timing model is not qualified timing.",
+        "SRAM fast Liberty1.32V/-55C differs from stdcell-40C. Legal mixed-corner policy unresolved.",
+        "Power/view names VDD!/VDDARRAY!/VSS! and logical/Liberty naming need explicit integration. LEF footprint excludes halo, PDN, routing, controller and blockages.",
+        "Source-backed CMOS5L compatibility, legal layer/power/view set and underlying linked-library revision must be reviewed before relying on these conditional SRAM views."
+      ],
+      "legal_corner_policy": null,
+      "power_integration": null,
+      "placement_routing_qualification": null,
+      "provenance": "CMOS5L libs.ref/sg13cmos5l_sram is a symlink to ../../ihp-sg13g2/libs.ref/sg13g2_sram. Exact inspected view bytes are hashed below; path existence is not proof these views are manufacturing-qualified for this CMOS5L shuttle.",
+      "underlying_library_revision": null
+    },
+    "physical_limits": {
+      "whole_system_mapped_area_um2": null,
+      "whole_system_routed_timing": null,
+      "whole_system_power": null,
+      "pad_board_delays": null,
+      "voltage_threshold_load_VOL_rise_fall": null,
+      "CDC_filter_metastability": null,
+      "qualified_async_safety": null,
+      "limits": "No whole-chip area/timing/power sum/pass. Default-activity power prints are not measured energy. Independent optimized block areas are not additive integration evidence."
+    },
+    "timing_obligation": {
+      "source": "docs/resource-budgets.md",
+      "inequality": "Lin,max+Cpath,max/fmin+Lout,max<=Dmin",
+      "notes": "Keep min/max pulse, endpoint and correlated-path constraints. Include pad/board/translator/conditioning, branch/fetch/wait and output effects. SPI shortest450ns half-cycle and Fast-I2C250ns observation/100ns output/200ns transition budgets remain conditional requirements, not proven delays. Never subtract only maximum observation latency to claim minimum high-time or zero-delay capability."
+    }
+  },
+  "sources": {
+    "AGENTS.md": {
+      "path": "AGENTS.md",
+      "sha256": "1865fa53680697f15c0679f973d7c8ff8f738dcb74aa41e84f37cd27f3759bdc",
+      "bytes": 1303
+    },
+    "docs/workflow-separation.md": {
+      "path": "docs/workflow-separation.md",
+      "sha256": "1812b4d29f2c9da37d5898284d1408c72c460b31034afe122fa66b5d922467bc",
+      "bytes": 3428
+    },
+    "docs/g1-approval.md": {
+      "path": "docs/g1-approval.md",
+      "sha256": "8054f70f7799a8867d8dd47b8aecf2e6d77e4dfc2f104a07335d0c91b572076e",
+      "bytes": 5272
+    },
+    "docs/g1-correction.md": {
+      "path": "docs/g1-correction.md",
+      "sha256": "cf9b82bd46fd76ced6a1769fd3c7f8d294afe97db1c4da5f2d248bfdf1616b2d",
+      "bytes": 6723
+    },
+    "docs/requirements.md": {
+      "path": "docs/requirements.md",
+      "sha256": "07c81510f200bd382abd0d9a5aa5d9f764241cc673b10885060f2884538b7613",
+      "bytes": 15264
+    },
+    "docs/workloads.md": {
+      "path": "docs/workloads.md",
+      "sha256": "45220bddf2d949ed1eaac000e1bfce1bf7d0593091138d0b400ae893fc6660fa",
+      "bytes": 31665
+    },
+    "docs/interfaces.md": {
+      "path": "docs/interfaces.md",
+      "sha256": "fce995ade0b95fd6f4be451c90ac5a6d2fa5d7d698165d4e3f5af46393976ad3",
+      "bytes": 25827
+    },
+    "docs/reset-recovery.md": {
+      "path": "docs/reset-recovery.md",
+      "sha256": "c7787d4eefb8b62fc6786a72f6babcd9143ccf8d18dd7c2d9f4ab41380f571ad",
+      "bytes": 25239
+    },
+    "docs/resource-budgets.md": {
+      "path": "docs/resource-budgets.md",
+      "sha256": "75a15cc8e125bddabddee423d338abd8f71210ce67dd0d5d6eddac192621a0bc",
+      "bytes": 9442
+    },
+    "docs/verification-plan.md": {
+      "path": "docs/verification-plan.md",
+      "sha256": "bfb90de8eb429a3cb6034e72d4618daf3041c28bfa43e915fcea1926a317f2b7",
+      "bytes": 25682
+    },
+    "docs/g2-evaluation-plan.md": {
+      "path": "docs/g2-evaluation-plan.md",
+      "sha256": "393bd67f621e8983f1ba603e1129786961582707e727142dd9265237c61d5410",
+      "bytes": 14494
+    },
+    "docs/g006-allocation.md": {
+      "path": "docs/g006-allocation.md",
+      "sha256": "b73cab218d39a460b4d00edad6625ce9ba1c1b23f38d97a11f7db6668d898d21",
+      "bytes": 1814
+    },
+    "docs/build-baseline.md": {
+      "path": "docs/build-baseline.md",
+      "sha256": "8b76fafe0de604dba523c1408a82d8653cf4f36e8830937e02903a31e47f4127",
+      "bytes": 11029
+    },
+    "evidence/G1/correction-2026-10-16/verification-matrix.json": {
+      "path": "evidence/G1/correction-2026-10-16/verification-matrix.json",
+      "sha256": "53be6f8ca1c6c696f55d44be5e9255b146d528a0425e033bf0e868210ba0c52b",
+      "bytes": 34640
+    },
+    "examples/g2-connected-model/candidate-b/g2_b64.sv": {
+      "path": "examples/g2-connected-model/candidate-b/g2_b64.sv",
+      "sha256": "fc9e90d4717e9437d1753fec85fd23cc405ac95f131355300d7a0ebff5b5a6af",
+      "bytes": 16048
+    },
+    "examples/g2-connected-model/g2_serial_slice.sv": {
+      "path": "examples/g2-connected-model/g2_serial_slice.sv",
+      "sha256": "1d51a3d3ff154882e80fc77fd682ff99ae617122d9d66facdb94ef70aa5cc1f4",
+      "bytes": 1245
+    },
+    "examples/g2-connected-model/g2_record_fetch.sv": {
+      "path": "examples/g2-connected-model/g2_record_fetch.sv",
+      "sha256": "197b805d23d834724d05fde53a02679e79c5635fc63e7b20d31e87be57815150",
+      "bytes": 7256
+    },
+    "examples/g2-connected-model/candidate-b/README.md": {
+      "path": "examples/g2-connected-model/candidate-b/README.md",
+      "sha256": "fbc4e6caa7ee3f576249579860cdb598c898b807c36284ac366726afda8247be",
+      "bytes": 8741
+    },
+    "examples/g2-connected-model/candidate-b/tb_smoke.sv": {
+      "path": "examples/g2-connected-model/candidate-b/tb_smoke.sv",
+      "sha256": "36318b179360e411f16b818ed8a79ae7db01798405e50fae74fb15a46ddc19d4",
+      "bytes": 3436
+    },
+    "examples/g2-connected-model/candidate-b/artifact-identities.json": {
+      "path": "examples/g2-connected-model/candidate-b/artifact-identities.json",
+      "sha256": "64228dad846b4c3a652a6bdee46ad4b78aaabfe0129c15f0d23790b5555f6401",
+      "bytes": 2284
+    },
+    "scripts/run-tool.sh": {
+      "path": "scripts/run-tool.sh",
+      "sha256": "ead345e548090d0d6df3460aabc2cc199b70cbbd6923fdcb941e112b1848c6db",
+      "bytes": 916
+    },
+    "requirements-dev.lock": {
+      "path": "requirements-dev.lock",
+      "sha256": "853b9f2f87f80ae36f0f5ee0f8c69d70ae1f75ac0180b2f211982d70e6fe1414",
+      "bytes": 1295
+    },
+    "src/config.json": {
+      "path": "src/config.json",
+      "sha256": "4b192dffa877dcefa4ab969af9dedf105375921aa179c677524fa88ac94bb510",
+      "bytes": 2543
+    },
+    "src/user_config.json": {
+      "path": "src/user_config.json",
+      "sha256": "3f342b1059a7ad8140694e9d755945fd6445bf7bec710e693c138902c3fc9274",
+      "bytes": 286
+    },
+    "info.yaml": {
+      "path": "info.yaml",
+      "sha256": "2aa40e10a0922d300434338097ebf5a8fa8efda48a65becde2d9721cdb832f69",
+      "bytes": 1697
+    },
+    "tt/tech/ihp-sg13cmos5l/def/tt_block_6x4_pgvdd.def": {
+      "path": "tt/tech/ihp-sg13cmos5l/def/tt_block_6x4_pgvdd.def",
+      "sha256": "b46d9a0ee8352160e48dbc8312f092f985629061df736c7f46d58686535a76f4",
+      "bytes": 21163
+    },
+    "evidence/G0/completion-2026-10-15/allocation-freeze.json": {
+      "path": "evidence/G0/completion-2026-10-15/allocation-freeze.json",
+      "sha256": "658e0f1799e6244f7c6206c39da9bc9e71224df30267aa3c21014b2a06f0b0c1",
+      "bytes": 1825
+    },
+    "notion-theses-harness-start.json": {
+      "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-completion-20261103T082820Z/notion-theses-harness-start.json",
+      "sha256": "f3b0d5110d3ac1db48130aab37785c75c4fdb217dd6015a73cee47742fae818f",
+      "bytes": 36202
+    },
+    "notion-task-harness-start.json": {
+      "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-completion-20261103T082820Z/notion-task-harness-start.json",
+      "sha256": "5ae0ee503ef34e600968198410f209373d8b16ca1ffa660d3c0af19585437c7e",
+      "bytes": 70635
+    },
+    "harness-gap-review.md": {
+      "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-completion-20261103T082820Z/harness-gap-review.md",
+      "sha256": "3c6ac50b510aa517b8a219b2f981b57cb0e2cd01c778668d05d6ab5b1198c343",
+      "bytes": 33060
+    },
+    "acceptance-gap-audit.md": {
+      "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-completion-20261103T082820Z/acceptance-gap-audit.md",
+      "sha256": "ea1be3a7d9f2303c3e3adbb239f552e5e21bd1ed79f80d626faf09d725bdf1cc",
+      "bytes": 25278
+    },
+    "baseline-contract-identity.json": {
+      "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-completion-20261103T082820Z/baseline-contract-identity.json",
+      "sha256": "84a2810ae9b41e991a02fc81fc42df087afb3fac12f04057ebd76c1048e3ccda",
+      "bytes": 665
+    },
+    "official-source-review.json": {
+      "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-completion-20261103T082820Z/official-source-review.json",
+      "sha256": "c33b08cdb639aa7c581f47139fa2e3df3edf42ccc561691fef35f572dd7ada03",
+      "bytes": 1022
+    },
+    "official-announcement.html": {
+      "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-completion-20261103T082820Z/official-announcement.html",
+      "sha256": "ea7b5391c587e7e4462409feff18bc5a1670023a3bef870ff7cf8eab5f1bb5ef",
+      "bytes": 37470
+    },
+    "official-announcement.txt": {
+      "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-completion-20261103T082820Z/official-announcement.txt",
+      "sha256": "c74fd289c8b138f1d05ebd960d108c30fab67e01033049c060de1711f2573013",
+      "bytes": 5805
+    },
+    "pdk_sources": {
+      "path": "/home/dev/opt/asic-tools/pdk/ihp-sg13cmos5l/SOURCES",
+      "sha256": "38db3c8334e9f1fee0be3e0a9bb5bfe8a9dcdc02ad6bbd23a82372eaffdcfe55",
+      "bytes": 54
+    },
+    "pdk_stdcell_config": {
+      "path": "/home/dev/opt/asic-tools/pdk/ihp-sg13cmos5l/libs.tech/librelane/sg13cmos5l_stdcell/config.tcl",
+      "sha256": "9ffb30a2547a5e4f701bb1eca58854af55d4df2f0a436188b902ec83a2342fa4",
+      "bytes": 3421
+    },
+    "RM_IHPSG13_1P_64x16_c2_lef": {
+      "path": "/home/dev/opt/asic-tools/pdk/ihp-sg13cmos5l/libs.ref/sg13cmos5l_sram/lef/RM_IHPSG13_1P_64x16_c2.lef",
+      "sha256": "c4f569509aabce950785903cc835312539e504a94d3a03579405e5b84b984bc3",
+      "bytes": 49080
+    },
+    "RM_IHPSG13_1P_256x8_c3_bm_bist_lef": {
+      "path": "/home/dev/opt/asic-tools/pdk/ihp-sg13cmos5l/libs.ref/sg13cmos5l_sram/lef/RM_IHPSG13_1P_256x8_c3_bm_bist.lef",
+      "sha256": "bda0f26584e62016a3fc7eb04c1cafc5c0dbb92b65c3dd340497bf908c76bac3",
+      "bytes": 49802
+    },
+    "RM_IHPSG13_2P_256x8_c2_bm_bist_lef": {
+      "path": "/home/dev/opt/asic-tools/pdk/ihp-sg13cmos5l/libs.ref/sg13cmos5l_sram/lef/RM_IHPSG13_2P_256x8_c2_bm_bist.lef",
+      "sha256": "6540cf46b4eec4917d6fdba3fb66a1495b23fa2756b37849aa58f956cc27572f",
+      "bytes": 80923
+    },
+    "sram_doc": {
+      "path": "/home/dev/opt/asic-tools/pdk/ihp-sg13cmos5l/libs.ref/sg13cmos5l_sram/doc/RM_IHPSG13_1P_256x8_c3_bm_bist.txt",
+      "sha256": "6cb43b8aa73fc3205764603073ab495052e7385575200280dcf5aead72a23637",
+      "bytes": 18917
+    },
+    "sram_verilog": {
+      "path": "/home/dev/opt/asic-tools/pdk/ihp-sg13cmos5l/libs.ref/sg13cmos5l_sram/verilog/RM_IHPSG13_1P_256x8_c3_bm_bist.v",
+      "sha256": "79cac79b0b1b2e5666bce3cd50689d4d2e605e421fe3f88eaa9fe5cda4037552",
+      "bytes": 7492
+    },
+    "sram_behavioral": {
+      "path": "/home/dev/opt/asic-tools/pdk/ihp-sg13cmos5l/libs.ref/sg13cmos5l_sram/verilog/RM_IHPSG13_1P_core_behavioral_bm_bist.v",
+      "sha256": "d0a6258f8e9c93d1d5b1f78c0a1d66f30d28b1ad8037e5e07f53d1a4e3670b12",
+      "bytes": 3951
+    },
+    "sram_fast_lib": {
+      "path": "/home/dev/opt/asic-tools/pdk/ihp-sg13cmos5l/libs.ref/sg13cmos5l_sram/lib/RM_IHPSG13_1P_256x8_c3_bm_bist_fast_1p32V_m55C.lib",
+      "sha256": "eb1b2e482449055124f7acd08280808e0c7c02ab8ac32327f13b54ab59042f13",
+      "bytes": 48990
+    },
+    "sram_typ_lib": {
+      "path": "/home/dev/opt/asic-tools/pdk/ihp-sg13cmos5l/libs.ref/sg13cmos5l_sram/lib/RM_IHPSG13_1P_256x8_c3_bm_bist_typ_1p20V_25C.lib",
+      "sha256": "8f0b8d69cd41c982961d2a5abecfa8e25578d0c0e9ca310855519d63d297ea43",
+      "bytes": 48997
+    },
+    "sram_slow_lib": {
+      "path": "/home/dev/opt/asic-tools/pdk/ihp-sg13cmos5l/libs.ref/sg13cmos5l_sram/lib/RM_IHPSG13_1P_256x8_c3_bm_bist_slow_1p08V_125C.lib",
+      "sha256": "11d498b210a56addb5f81892113b9a0c99145438eb2c3ac23352a51f9faf6b8d",
+      "bytes": 49057
+    },
+    "examples/g2-evaluation-harness/b64_harness_tb.sv": {
+      "path": "examples/g2-evaluation-harness/b64_harness_tb.sv",
+      "sha256": "1af220656c0c047e5ffed7fd6d39a19c3cbc420601f7a3d878f904a20b27d2f2",
+      "bytes": 5351
+    },
+    "examples/g2-evaluation-harness/programs/observer-witness.json": {
+      "path": "examples/g2-evaluation-harness/programs/observer-witness.json",
+      "sha256": "63dd7b1b59fbabf760b46b18d459a81e66f469ccabcc378f2563302f1e50c73f",
+      "bytes": 1402
+    },
+    "historical_spi_checker": {
+      "path": "evidence/G2/g201-connected-model-2026-10-30/search-report-support/candidate-b-independent-check/candidate_b_spi_checker.sv",
+      "sha256": "eb08656168ea0fcfddb8ee14488c5fe5b07a6b24a68c917901836294c7b35cd5",
+      "bytes": 10165
+    },
+    "historical_spi_uart_results": {
+      "path": "evidence/G2/g201-connected-model-2026-10-30/search-report-support/candidate-b-independent-check/results-final-pin-checks.json",
+      "sha256": "23506ca77af99ada86e6892a6798a02994b55127ab787581c1c31c2981acd6e5",
+      "bytes": 28754
+    },
+    "examples/g2-evaluation-harness/b64_observer.sv": {
+      "path": "examples/g2-evaluation-harness/b64_observer.sv",
+      "sha256": "746ceb64150dcedf7199604866851352f3ad869c1b6a42724dc525fc4b1cf1aa",
+      "bytes": 5443
+    },
+    "examples/g2-evaluation-harness/trace-contract.json": {
+      "path": "examples/g2-evaluation-harness/trace-contract.json",
+      "sha256": "fc635f6fa277a40d4b335a082daa2e581537c83674ce3226913239cd4584a64e",
+      "bytes": 2152
+    }
+  },
+  "change_boundary": {
+    "changed_G1_constants": [],
+    "changed_authoritative_sources": [],
+    "new_candidate_or_reset_implementation": false,
+    "new_native_or_physical_runs": false,
+    "notion_changes": false,
+    "archive_reuse": false
+  },
+  "validation_scope": "Documentary JSON, arithmetic and referenced-file identities only. This record is not model execution, synthesis, physical/electrical qualification, architecture approval or G2.01 acceptance.",
+  "historical_fixture_context": {
+    "status": "historical_evidence_not_current_observer_witness",
+    "sources": [
+      "examples/g2-connected-model/candidate-b/README.md",
+      "historical_spi_checker",
+      "historical_spi_uart_results"
+    ],
+    "nominal_hz": 20000000,
+    "spi_peer_valid_delay_ps": 65000,
+    "spi_image_constants": {
+      "half_cycle_ticks": 10,
+      "cs_lead_lag_ticks": 11
+    },
+    "limits": "Existing bounded one-byte SPI modes0-3/UART-TX checks; supplied ideal already-observed inputs and digital output, not approved clock/electrical capability or full protocol coverage. Historical constants are not applied to the separate observer witness."
+  }
+}

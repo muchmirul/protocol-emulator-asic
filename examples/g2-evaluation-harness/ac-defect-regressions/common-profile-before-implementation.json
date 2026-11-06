@@ -1,0 +1,128 @@
+{
+  "schema": "g201-ac-integration-profile-v1",
+  "status": "preimplementation experimental profile; not executed evidence",
+  "recorded_utc": "2026-11-04T05:50:20.789581+00:00",
+  "authority": {
+    "theses": "https://www.notion.so/3fdc71b601838188b94dd4a0235247f6",
+    "task": "https://www.notion.so/3f8c71b60183814089b5f88f87d82319",
+    "completion": "Separate A/B/C executable and tested; no B-only closure. G2.01 In progress.",
+    "exact_formats": "/home/dev/protocol-emulator-asic/evidence/G2/g201-connected-model-2026-10-30/search-report-support/candidate-ac-control-formats.md",
+    "exact_formats_sha256": "016d570e746d416ef801b7881506062e9d6162cda97da694508665a132e5497e",
+    "owner_decision": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/owner-C-origin0-immediate-20261104T054104230362Z/owner-decision.json",
+    "owner_decision_sha256": "038b936c2f38a3c10cfd65a15d70e492e777716d28b6c8ace07c0890b9e3e24e",
+    "integration_review_sha256": "f5aa643095c3756d3d05a5b3b31e0a25a355e6158f24c45724742679c0245e06"
+  },
+  "required_common_assumptions": {
+    "source_documents": [
+      "docs/g1-approval.md",
+      "docs/workloads.md",
+      "docs/interfaces.md",
+      "docs/reset-recovery.md",
+      "docs/resource-budgets.md"
+    ],
+    "provisional_clock_hz": 20000000,
+    "provisional_clock_tolerance_ppm": 100,
+    "fixed_image_variants_bytes": [
+      128,
+      256
+    ],
+    "TX_bytes": 16,
+    "RX_bytes": 16,
+    "watchdog_actual_limit_ticks": 2000000,
+    "bus_acquisition_provisional_ticks": 22000,
+    "provisional_execution_guardrail_bits": 256,
+    "protocols": [
+      "UART1152008N1 separateTX/RX finite1..16",
+      "SPIcontroller1MHz modes0..3",
+      "I2C7bit100/400kHz finite1..16 combinedtotal<=16"
+    ],
+    "no_full_mapping_claim": true
+  },
+  "fixture_assumptions": {
+    "nominal_clock_period_ns": 50,
+    "settled_sample_ps_after_posedge": 1,
+    "ideal_conditioned_frontend": true,
+    "observations": "Native registered observation of actual resolved wires; consumer reads old register value. No own-release==high or peer-intent substitution.",
+    "unqualified": [
+      "PVT/pad/boarddelay",
+      "CDC/filter/conditioning",
+      "asynchronous reset/selection",
+      "clockloss",
+      "framedhost/CRC/COMMIT/recovery",
+      "silicon"
+    ]
+  },
+  "branch_members": {
+    "A32": {
+      "record_bits": 32,
+      "one_held_record": true,
+      "request_to_first_eligible_ticks": 6,
+      "retire_to_next_first_eligible_ticks": 7,
+      "advertised_OP_hex": "00..17",
+      "known_conflict": "SPI bit lowerbound>=28ticks vsnominal20; retain failure, do not add free waveformgenerator"
+    },
+    "C128": {
+      "record_bits": 128,
+      "one_held_record": true,
+      "request_to_first_eligible_ticks": 18,
+      "retire_to_next_first_eligible_ticks": 19,
+      "advertised_KINDS": [
+        "SCALAR all24OP",
+        "PHASE2resident48bit phases1..16pairs",
+        "BYTEfinitefixedsubsteps"
+      ],
+      "known_conflict": "FastI2C descriptorboundary>=19ticks (950nsnominal) vs4computecycleallocation beforeotherdelays; not qualifiedpass"
+    }
+  },
+  "resolved_semantics": {
+    "C_origin0": "Earliest missed enabled event/end faults firststrictlylateredge evengatefalse; no catchup; equalityonlynoearliermiss; gatedoffset0missBfaultB+1.",
+    "static": "CurrentactiveRUN completeOLDheldvalid staticencoding/reserved/selectors/targets/bounds rejectimmediatelyincludingNow<D. Staticencodingreason13/addressbounds14 remainseparate andparticipateinminreason. No stale/partial/bypassdecode.",
+    "dynamic": "Eligible-action-edge sourcevalid/serialbyte/pinpolicy/loop guards; no speculative early failure.",
+    "global_priority": "STOPoverridesnewfaults; minimumhexreason10<11<12<13<14<15<16<17<18; newfaultvetoordinaryandautomaticcommits, terminalRUN0pinrelease.",
+    "autostages": "Withoutveto TXresponse/RXcommit q+1 independentofaction_accept/fetch/earlyDhold.",
+    "observability": "Oldstateguards/RHS\u2192priority/atomiccommit\u2192settledpostedgeobservations; retainprestate/immediatefourstatecallbacks. Pythonneverhardwarebehavior.",
+    "WAIT": "Freshcount/seenonretirement;firsttruecount0;Nsubsequentconsecutivetrue;falseonlymatchresetnotL;STAMPfirstmatch/retrynotcompletion.",
+    "WCFG": "17nontimer;only0F..13bypassD;STAMP0;reasonchangingwhileLarmedrejectuntilTCLEAR.",
+    "fetch": "Acyclicselfrejectandexternalcancel;noclear_controlatRUNstart;no sameedgefinalfill/consume/promotionforwarding."
+  },
+  "common_cost_categories": [
+    "execution",
+    "image",
+    "payload",
+    "loader_host",
+    "pin_policy",
+    "conditioning",
+    "safety_reset",
+    "clock_physical"
+  ],
+  "whole_system_unknowns": {
+    "mapped_area_um2": null,
+    "routed_delay_ns": null,
+    "power": null,
+    "qualification_pass": null,
+    "conditioning_cost_bits": null,
+    "full_host_cost_bits": null,
+    "async_safety_cost_bits": null
+  },
+  "evidence_requirements": [
+    "Unique frozenattempts beforecommands; toolresolvedidentitybeforebuild and mutableenvlimits qualified",
+    "Actualcommands/exits/stdout/stderr retained includingfailedattempts",
+    "Programs/config independentexpectationsfrozenbeforenativeobservations",
+    "Publicpreload/start/drain realbyteimages;noDUTforce/privatewrites",
+    "Shortfullpairedprepost+immediatepincallback+VCDthroughtail",
+    "Long2Mactualedges nativeassertions + boundedlandmarks explicitnotindependentfulledge",
+    "Separate independentchecker and artifactjoins; sensitivitycorruptionsnotHDLcases",
+    "Actualentirestoredstate/ports/diagnostics/supportinventory, unknownnotzero",
+    "Never sumattemptcoverage orclaimcomponent/encoderasloadedcandidateproof"
+  ],
+  "not_claimed": [
+    "G2.01/G2 completion",
+    "REQ-023/016/002 closure",
+    "final architecture/ISA/member/winner",
+    "threefabricatedchips",
+    "reset implementationapproval",
+    "physical timing/electrical reliability",
+    "new heldoutprotocolselection",
+    "complete baseline mappings"
+  ]
+}

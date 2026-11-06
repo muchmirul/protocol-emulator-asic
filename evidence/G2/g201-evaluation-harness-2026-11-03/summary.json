@@ -1,0 +1,1026 @@
+{
+  "schema": "g201-harness-validation-v1",
+  "date": "2026-11-03",
+  "g201_status": "in_progress_owner_decisions_pending",
+  "candidate_set_approved": false,
+  "scope": "Existing B64 native observation fixture plus bounded definitions review; not three executable candidates or protocol/physical acceptance.",
+  "native": {
+    "happy": {
+      "compile_exit_code": 0,
+      "native_exit_code": 0,
+      "checker_ok": true,
+      "checks": 11920,
+      "metrics": {
+        "operations": [
+          {
+            "edge_id": 51,
+            "tick": 12,
+            "pc": 0,
+            "label": "DATA",
+            "row": "0010000000000000000000000000001000000000000000000000000000000000"
+          },
+          {
+            "edge_id": 69,
+            "tick": 30,
+            "pc": 1,
+            "label": "ACT",
+            "row": "0000000000000011110000000000000000010000000100000001000011100000"
+          },
+          {
+            "edge_id": 87,
+            "tick": 48,
+            "pc": 2,
+            "label": "WAIT",
+            "row": "0101000000000000000101000000000000000000100000010000000100000110"
+          },
+          {
+            "edge_id": 88,
+            "tick": 49,
+            "pc": 3,
+            "label": "TERM",
+            "row": "1010000000010000000000000000000000000000000000000000000000000000"
+          }
+        ],
+        "stall_edge_counts": {
+          "active_record_unavailable": 15,
+          "lookahead_unavailable": 35,
+          "image_fetch": 35,
+          "tx_response": 2,
+          "scheduled_hold": 11,
+          "input_wait": 17
+        },
+        "stall_counts_overlap": true,
+        "stall_semantics": "observed readiness/occupancy causes on nonfiring RUN edges; overlapping, not attributed lost cycles",
+        "memory_phase_convention": "B64 fixed pipeline only: accepted byte at pre(edge N), registered response at post(edge N), old response assembly at pre(edge N+1); not a standalone g2_record_fetch latency result",
+        "tx_phase_convention": "request at pre(edge N), pending post(N), response-valid post(N+1), consume pre(N+2)",
+        "memory": [
+          {
+            "request_edge": 40,
+            "response_edge": 40,
+            "pc": 0,
+            "lane": 0,
+            "assembly_edge": 41,
+            "request_tick": 1
+          },
+          {
+            "request_edge": 41,
+            "response_edge": 41,
+            "pc": 0,
+            "lane": 1,
+            "assembly_edge": 42,
+            "request_tick": 2
+          },
+          {
+            "request_edge": 42,
+            "response_edge": 42,
+            "pc": 0,
+            "lane": 2,
+            "assembly_edge": 43,
+            "request_tick": 3
+          },
+          {
+            "request_edge": 43,
+            "response_edge": 43,
+            "pc": 0,
+            "lane": 3,
+            "assembly_edge": 44,
+            "request_tick": 4
+          },
+          {
+            "request_edge": 44,
+            "response_edge": 44,
+            "pc": 0,
+            "lane": 4,
+            "assembly_edge": 45,
+            "request_tick": 5
+          },
+          {
+            "request_edge": 45,
+            "response_edge": 45,
+            "pc": 0,
+            "lane": 5,
+            "assembly_edge": 46,
+            "request_tick": 6
+          },
+          {
+            "request_edge": 46,
+            "response_edge": 46,
+            "pc": 0,
+            "lane": 6,
+            "assembly_edge": 47,
+            "request_tick": 7
+          },
+          {
+            "request_edge": 47,
+            "response_edge": 47,
+            "pc": 0,
+            "lane": 7,
+            "assembly_edge": 48,
+            "request_tick": 8
+          },
+          {
+            "request_edge": 49,
+            "response_edge": 49,
+            "pc": 1,
+            "lane": 0,
+            "assembly_edge": 50,
+            "request_tick": 10
+          },
+          {
+            "request_edge": 50,
+            "response_edge": 50,
+            "pc": 1,
+            "lane": 1,
+            "assembly_edge": 51,
+            "request_tick": 11
+          },
+          {
+            "request_edge": 51,
+            "response_edge": 51,
+            "pc": 1,
+            "lane": 2,
+            "assembly_edge": 52,
+            "request_tick": 12
+          },
+          {
+            "request_edge": 52,
+            "response_edge": 52,
+            "pc": 1,
+            "lane": 3,
+            "assembly_edge": 53,
+            "request_tick": 13
+          },
+          {
+            "request_edge": 53,
+            "response_edge": 53,
+            "pc": 1,
+            "lane": 4,
+            "assembly_edge": 54,
+            "request_tick": 14
+          },
+          {
+            "request_edge": 54,
+            "response_edge": 54,
+            "pc": 1,
+            "lane": 5,
+            "assembly_edge": 55,
+            "request_tick": 15
+          },
+          {
+            "request_edge": 55,
+            "response_edge": 55,
+            "pc": 1,
+            "lane": 6,
+            "assembly_edge": 56,
+            "request_tick": 16
+          },
+          {
+            "request_edge": 56,
+            "response_edge": 56,
+            "pc": 1,
+            "lane": 7,
+            "assembly_edge": 57,
+            "request_tick": 17
+          },
+          {
+            "request_edge": 58,
+            "response_edge": 58,
+            "pc": 2,
+            "lane": 0,
+            "assembly_edge": 59,
+            "request_tick": 19
+          },
+          {
+            "request_edge": 59,
+            "response_edge": 59,
+            "pc": 2,
+            "lane": 1,
+            "assembly_edge": 60,
+            "request_tick": 20
+          },
+          {
+            "request_edge": 60,
+            "response_edge": 60,
+            "pc": 2,
+            "lane": 2,
+            "assembly_edge": 61,
+            "request_tick": 21
+          },
+          {
+            "request_edge": 61,
+            "response_edge": 61,
+            "pc": 2,
+            "lane": 3,
+            "assembly_edge": 62,
+            "request_tick": 22
+          },
+          {
+            "request_edge": 62,
+            "response_edge": 62,
+            "pc": 2,
+            "lane": 4,
+            "assembly_edge": 63,
+            "request_tick": 23
+          },
+          {
+            "request_edge": 63,
+            "response_edge": 63,
+            "pc": 2,
+            "lane": 5,
+            "assembly_edge": 64,
+            "request_tick": 24
+          },
+          {
+            "request_edge": 64,
+            "response_edge": 64,
+            "pc": 2,
+            "lane": 6,
+            "assembly_edge": 65,
+            "request_tick": 25
+          },
+          {
+            "request_edge": 65,
+            "response_edge": 65,
+            "pc": 2,
+            "lane": 7,
+            "assembly_edge": 66,
+            "request_tick": 26
+          },
+          {
+            "request_edge": 70,
+            "response_edge": 70,
+            "pc": 3,
+            "lane": 0,
+            "assembly_edge": 71,
+            "request_tick": 31
+          },
+          {
+            "request_edge": 71,
+            "response_edge": 71,
+            "pc": 3,
+            "lane": 1,
+            "assembly_edge": 72,
+            "request_tick": 32
+          },
+          {
+            "request_edge": 72,
+            "response_edge": 72,
+            "pc": 3,
+            "lane": 2,
+            "assembly_edge": 73,
+            "request_tick": 33
+          },
+          {
+            "request_edge": 73,
+            "response_edge": 73,
+            "pc": 3,
+            "lane": 3,
+            "assembly_edge": 74,
+            "request_tick": 34
+          },
+          {
+            "request_edge": 74,
+            "response_edge": 74,
+            "pc": 3,
+            "lane": 4,
+            "assembly_edge": 75,
+            "request_tick": 35
+          },
+          {
+            "request_edge": 75,
+            "response_edge": 75,
+            "pc": 3,
+            "lane": 5,
+            "assembly_edge": 76,
+            "request_tick": 36
+          },
+          {
+            "request_edge": 76,
+            "response_edge": 76,
+            "pc": 3,
+            "lane": 6,
+            "assembly_edge": 77,
+            "request_tick": 37
+          },
+          {
+            "request_edge": 77,
+            "response_edge": 77,
+            "pc": 3,
+            "lane": 7,
+            "assembly_edge": 78,
+            "request_tick": 38
+          }
+        ],
+        "tx": [
+          {
+            "request_edge": 49,
+            "request_tick": 10,
+            "response_edge": 50,
+            "consume_edge": 51
+          }
+        ],
+        "encoded_image_bytes": 32,
+        "pin_events": 11,
+        "edge_observations": 139
+      }
+    },
+    "timeout": {
+      "compile_exit_code": 0,
+      "native_exit_code": 0,
+      "checker_ok": true,
+      "checks": 11929,
+      "metrics": {
+        "operations": [
+          {
+            "edge_id": 51,
+            "tick": 12,
+            "pc": 0,
+            "label": "DATA",
+            "row": "0010000000000000000000000000001000000000000000000000000000000000"
+          },
+          {
+            "edge_id": 69,
+            "tick": 30,
+            "pc": 1,
+            "label": "ACT",
+            "row": "0000000000000011110000000000000000010000000100000001000011100000"
+          }
+        ],
+        "stall_edge_counts": {
+          "active_record_unavailable": 15,
+          "lookahead_unavailable": 35,
+          "image_fetch": 35,
+          "tx_response": 2,
+          "scheduled_hold": 11,
+          "input_wait": 49
+        },
+        "stall_counts_overlap": true,
+        "stall_semantics": "observed readiness/occupancy causes on nonfiring RUN edges; overlapping, not attributed lost cycles",
+        "memory_phase_convention": "B64 fixed pipeline only: accepted byte at pre(edge N), registered response at post(edge N), old response assembly at pre(edge N+1); not a standalone g2_record_fetch latency result",
+        "tx_phase_convention": "request at pre(edge N), pending post(N), response-valid post(N+1), consume pre(N+2)",
+        "memory": [
+          {
+            "request_edge": 40,
+            "response_edge": 40,
+            "pc": 0,
+            "lane": 0,
+            "assembly_edge": 41,
+            "request_tick": 1
+          },
+          {
+            "request_edge": 41,
+            "response_edge": 41,
+            "pc": 0,
+            "lane": 1,
+            "assembly_edge": 42,
+            "request_tick": 2
+          },
+          {
+            "request_edge": 42,
+            "response_edge": 42,
+            "pc": 0,
+            "lane": 2,
+            "assembly_edge": 43,
+            "request_tick": 3
+          },
+          {
+            "request_edge": 43,
+            "response_edge": 43,
+            "pc": 0,
+            "lane": 3,
+            "assembly_edge": 44,
+            "request_tick": 4
+          },
+          {
+            "request_edge": 44,
+            "response_edge": 44,
+            "pc": 0,
+            "lane": 4,
+            "assembly_edge": 45,
+            "request_tick": 5
+          },
+          {
+            "request_edge": 45,
+            "response_edge": 45,
+            "pc": 0,
+            "lane": 5,
+            "assembly_edge": 46,
+            "request_tick": 6
+          },
+          {
+            "request_edge": 46,
+            "response_edge": 46,
+            "pc": 0,
+            "lane": 6,
+            "assembly_edge": 47,
+            "request_tick": 7
+          },
+          {
+            "request_edge": 47,
+            "response_edge": 47,
+            "pc": 0,
+            "lane": 7,
+            "assembly_edge": 48,
+            "request_tick": 8
+          },
+          {
+            "request_edge": 49,
+            "response_edge": 49,
+            "pc": 1,
+            "lane": 0,
+            "assembly_edge": 50,
+            "request_tick": 10
+          },
+          {
+            "request_edge": 50,
+            "response_edge": 50,
+            "pc": 1,
+            "lane": 1,
+            "assembly_edge": 51,
+            "request_tick": 11
+          },
+          {
+            "request_edge": 51,
+            "response_edge": 51,
+            "pc": 1,
+            "lane": 2,
+            "assembly_edge": 52,
+            "request_tick": 12
+          },
+          {
+            "request_edge": 52,
+            "response_edge": 52,
+            "pc": 1,
+            "lane": 3,
+            "assembly_edge": 53,
+            "request_tick": 13
+          },
+          {
+            "request_edge": 53,
+            "response_edge": 53,
+            "pc": 1,
+            "lane": 4,
+            "assembly_edge": 54,
+            "request_tick": 14
+          },
+          {
+            "request_edge": 54,
+            "response_edge": 54,
+            "pc": 1,
+            "lane": 5,
+            "assembly_edge": 55,
+            "request_tick": 15
+          },
+          {
+            "request_edge": 55,
+            "response_edge": 55,
+            "pc": 1,
+            "lane": 6,
+            "assembly_edge": 56,
+            "request_tick": 16
+          },
+          {
+            "request_edge": 56,
+            "response_edge": 56,
+            "pc": 1,
+            "lane": 7,
+            "assembly_edge": 57,
+            "request_tick": 17
+          },
+          {
+            "request_edge": 58,
+            "response_edge": 58,
+            "pc": 2,
+            "lane": 0,
+            "assembly_edge": 59,
+            "request_tick": 19
+          },
+          {
+            "request_edge": 59,
+            "response_edge": 59,
+            "pc": 2,
+            "lane": 1,
+            "assembly_edge": 60,
+            "request_tick": 20
+          },
+          {
+            "request_edge": 60,
+            "response_edge": 60,
+            "pc": 2,
+            "lane": 2,
+            "assembly_edge": 61,
+            "request_tick": 21
+          },
+          {
+            "request_edge": 61,
+            "response_edge": 61,
+            "pc": 2,
+            "lane": 3,
+            "assembly_edge": 62,
+            "request_tick": 22
+          },
+          {
+            "request_edge": 62,
+            "response_edge": 62,
+            "pc": 2,
+            "lane": 4,
+            "assembly_edge": 63,
+            "request_tick": 23
+          },
+          {
+            "request_edge": 63,
+            "response_edge": 63,
+            "pc": 2,
+            "lane": 5,
+            "assembly_edge": 64,
+            "request_tick": 24
+          },
+          {
+            "request_edge": 64,
+            "response_edge": 64,
+            "pc": 2,
+            "lane": 6,
+            "assembly_edge": 65,
+            "request_tick": 25
+          },
+          {
+            "request_edge": 65,
+            "response_edge": 65,
+            "pc": 2,
+            "lane": 7,
+            "assembly_edge": 66,
+            "request_tick": 26
+          },
+          {
+            "request_edge": 70,
+            "response_edge": 70,
+            "pc": 3,
+            "lane": 0,
+            "assembly_edge": 71,
+            "request_tick": 31
+          },
+          {
+            "request_edge": 71,
+            "response_edge": 71,
+            "pc": 3,
+            "lane": 1,
+            "assembly_edge": 72,
+            "request_tick": 32
+          },
+          {
+            "request_edge": 72,
+            "response_edge": 72,
+            "pc": 3,
+            "lane": 2,
+            "assembly_edge": 73,
+            "request_tick": 33
+          },
+          {
+            "request_edge": 73,
+            "response_edge": 73,
+            "pc": 3,
+            "lane": 3,
+            "assembly_edge": 74,
+            "request_tick": 34
+          },
+          {
+            "request_edge": 74,
+            "response_edge": 74,
+            "pc": 3,
+            "lane": 4,
+            "assembly_edge": 75,
+            "request_tick": 35
+          },
+          {
+            "request_edge": 75,
+            "response_edge": 75,
+            "pc": 3,
+            "lane": 5,
+            "assembly_edge": 76,
+            "request_tick": 36
+          },
+          {
+            "request_edge": 76,
+            "response_edge": 76,
+            "pc": 3,
+            "lane": 6,
+            "assembly_edge": 77,
+            "request_tick": 37
+          },
+          {
+            "request_edge": 77,
+            "response_edge": 77,
+            "pc": 3,
+            "lane": 7,
+            "assembly_edge": 78,
+            "request_tick": 38
+          }
+        ],
+        "tx": [
+          {
+            "request_edge": 49,
+            "request_tick": 10,
+            "response_edge": 50,
+            "consume_edge": 51
+          }
+        ],
+        "encoded_image_bytes": 32,
+        "pin_events": 7,
+        "edge_observations": 139
+      }
+    },
+    "stop": {
+      "compile_exit_code": 0,
+      "native_exit_code": 0,
+      "checker_ok": true,
+      "checks": 11660,
+      "metrics": {
+        "operations": [
+          {
+            "edge_id": 51,
+            "tick": 12,
+            "pc": 0,
+            "label": "DATA",
+            "row": "0010000000000000000000000000001000000000000000000000000000000000"
+          }
+        ],
+        "stall_edge_counts": {
+          "active_record_unavailable": 15,
+          "lookahead_unavailable": 26,
+          "image_fetch": 26,
+          "tx_response": 2,
+          "scheduled_hold": 11
+        },
+        "stall_counts_overlap": true,
+        "stall_semantics": "observed readiness/occupancy causes on nonfiring RUN edges; overlapping, not attributed lost cycles",
+        "memory_phase_convention": "B64 fixed pipeline only: accepted byte at pre(edge N), registered response at post(edge N), old response assembly at pre(edge N+1); not a standalone g2_record_fetch latency result",
+        "tx_phase_convention": "request at pre(edge N), pending post(N), response-valid post(N+1), consume pre(N+2)",
+        "memory": [
+          {
+            "request_edge": 40,
+            "response_edge": 40,
+            "pc": 0,
+            "lane": 0,
+            "assembly_edge": 41,
+            "request_tick": 1
+          },
+          {
+            "request_edge": 41,
+            "response_edge": 41,
+            "pc": 0,
+            "lane": 1,
+            "assembly_edge": 42,
+            "request_tick": 2
+          },
+          {
+            "request_edge": 42,
+            "response_edge": 42,
+            "pc": 0,
+            "lane": 2,
+            "assembly_edge": 43,
+            "request_tick": 3
+          },
+          {
+            "request_edge": 43,
+            "response_edge": 43,
+            "pc": 0,
+            "lane": 3,
+            "assembly_edge": 44,
+            "request_tick": 4
+          },
+          {
+            "request_edge": 44,
+            "response_edge": 44,
+            "pc": 0,
+            "lane": 4,
+            "assembly_edge": 45,
+            "request_tick": 5
+          },
+          {
+            "request_edge": 45,
+            "response_edge": 45,
+            "pc": 0,
+            "lane": 5,
+            "assembly_edge": 46,
+            "request_tick": 6
+          },
+          {
+            "request_edge": 46,
+            "response_edge": 46,
+            "pc": 0,
+            "lane": 6,
+            "assembly_edge": 47,
+            "request_tick": 7
+          },
+          {
+            "request_edge": 47,
+            "response_edge": 47,
+            "pc": 0,
+            "lane": 7,
+            "assembly_edge": 48,
+            "request_tick": 8
+          },
+          {
+            "request_edge": 49,
+            "response_edge": 49,
+            "pc": 1,
+            "lane": 0,
+            "assembly_edge": 50,
+            "request_tick": 10
+          },
+          {
+            "request_edge": 50,
+            "response_edge": 50,
+            "pc": 1,
+            "lane": 1,
+            "assembly_edge": 51,
+            "request_tick": 11
+          },
+          {
+            "request_edge": 51,
+            "response_edge": 51,
+            "pc": 1,
+            "lane": 2,
+            "assembly_edge": 52,
+            "request_tick": 12
+          },
+          {
+            "request_edge": 52,
+            "response_edge": 52,
+            "pc": 1,
+            "lane": 3,
+            "assembly_edge": 53,
+            "request_tick": 13
+          },
+          {
+            "request_edge": 53,
+            "response_edge": 53,
+            "pc": 1,
+            "lane": 4,
+            "assembly_edge": 54,
+            "request_tick": 14
+          },
+          {
+            "request_edge": 54,
+            "response_edge": 54,
+            "pc": 1,
+            "lane": 5,
+            "assembly_edge": 55,
+            "request_tick": 15
+          },
+          {
+            "request_edge": 55,
+            "response_edge": 55,
+            "pc": 1,
+            "lane": 6,
+            "assembly_edge": 56,
+            "request_tick": 16
+          },
+          {
+            "request_edge": 56,
+            "response_edge": 56,
+            "pc": 1,
+            "lane": 7,
+            "assembly_edge": 57,
+            "request_tick": 17
+          },
+          {
+            "request_edge": 58,
+            "response_edge": 58,
+            "pc": 2,
+            "lane": 0,
+            "assembly_edge": 59,
+            "request_tick": 19
+          },
+          {
+            "request_edge": 59,
+            "response_edge": 59,
+            "pc": 2,
+            "lane": 1,
+            "assembly_edge": 60,
+            "request_tick": 20
+          },
+          {
+            "request_edge": 60,
+            "response_edge": 60,
+            "pc": 2,
+            "lane": 2,
+            "assembly_edge": 61,
+            "request_tick": 21
+          },
+          {
+            "request_edge": 61,
+            "response_edge": 61,
+            "pc": 2,
+            "lane": 3,
+            "assembly_edge": 62,
+            "request_tick": 22
+          },
+          {
+            "request_edge": 62,
+            "response_edge": 62,
+            "pc": 2,
+            "lane": 4,
+            "assembly_edge": 63,
+            "request_tick": 23
+          },
+          {
+            "request_edge": 63,
+            "response_edge": 63,
+            "pc": 2,
+            "lane": 5,
+            "assembly_edge": 64,
+            "request_tick": 24
+          },
+          {
+            "request_edge": 64,
+            "response_edge": 64,
+            "pc": 2,
+            "lane": 6,
+            "assembly_edge": 65,
+            "request_tick": 25
+          },
+          {
+            "request_edge": 65,
+            "response_edge": 65,
+            "pc": 2,
+            "lane": 7,
+            "assembly_edge": 66,
+            "request_tick": 26
+          }
+        ],
+        "tx": [
+          {
+            "request_edge": 49,
+            "request_tick": 10,
+            "response_edge": 50,
+            "consume_edge": 51
+          }
+        ],
+        "encoded_image_bytes": 32,
+        "pin_events": 3,
+        "edge_observations": 139
+      }
+    }
+  },
+  "unit_tests": {
+    "exit_code": 0,
+    "methods": 14
+  },
+  "deliberate_corruptions": {
+    "old-fire": {
+      "exit_code": 1,
+      "ok": false,
+      "errors": [
+        "hand fixture OLD fire/tick/pc mismatch",
+        "hand ACT SHIFT_ONE A6->4D and OLD endpoint1"
+      ]
+    },
+    "image-response": {
+      "exit_code": 1,
+      "ok": false,
+      "errors": [
+        "edge 40: image response lane/pc/data identity",
+        "edge 41: pre/post continuity image_response_data"
+      ]
+    },
+    "pulse-lost": {
+      "exit_code": 1,
+      "ok": false,
+      "errors": [
+        "missing required subclock/expiry pin event at 1757000",
+        "missing required subclock/expiry pin event at 1767000"
+      ]
+    },
+    "x-coerced": {
+      "exit_code": 1,
+      "ok": false,
+      "errors": [
+        "hand pulse/raw/ownership/X/Z expectation",
+        "hand pulse/raw/ownership/X/Z expectation",
+        "hand pulse/raw/ownership/X/Z expectation",
+        "required real X/Z observations missing/coerced"
+      ]
+    },
+    "stop-effect": {
+      "exit_code": 1,
+      "ok": false,
+      "errors": [
+        "edge 69: STOP forbidden effect/reason",
+        "edge 70: pre/post continuity shift",
+        "STOP at30 must veto ACT"
+      ]
+    },
+    "timeout-priority": {
+      "exit_code": 1,
+      "ok": false,
+      "errors": [
+        "edge 119: fault reason/priority",
+        "hand terminal reason/release"
+      ]
+    },
+    "native-failed": {
+      "exit_code": 1,
+      "ok": false,
+      "errors": [
+        "native execution failed or absent"
+      ]
+    },
+    "unknown-cost-zero": {
+      "exit_code": 1,
+      "ok": false,
+      "errors": [
+        "missing cost must remain unknown, not zero: conditioning"
+      ]
+    },
+    "tail-truncated": {
+      "exit_code": 1,
+      "ok": false,
+      "errors": [
+        "fixed witness capture truncated/extended: expected 139 edges",
+        "fixed witness must retain 100-tick post-RUN capture window"
+      ]
+    },
+    "act-pin-lost": {
+      "exit_code": 1,
+      "ok": false,
+      "errors": [
+        "missing event-driven output callback at edge 69"
+      ]
+    },
+    "terminal-pin-lost": {
+      "exit_code": 1,
+      "ok": false,
+      "errors": [
+        "missing event-driven output callback at edge 88"
+      ]
+    },
+    "source-snapshot-edit": {
+      "exit_code": 1,
+      "ok": false,
+      "errors": [
+        "build snapshot SHA256 mismatch: /home/dev/protocol-emulator-asic/evidence/G2/g201-evaluation-harness-2026-11-03/negative-checks/source-snapshot-edit/sources/examples/g2-evaluation-harness/b64_observer.sv",
+        "build source snapshot/hash/role does not match manifest artifact: /home/dev/protocol-emulator-asic/evidence/G2/g201-evaluation-harness-2026-11-03/negative-checks/source-snapshot-edit/sources/examples/g2-evaluation-harness/b64_observer.sv"
+      ]
+    }
+  },
+  "documentary_validation": {
+    "identity_records": 108,
+    "unique_paths": 100,
+    "scope": "Historical cost and assumptions/source identity only, not fresh design/physical run.",
+    "result": "documentary-validation/result.json"
+  },
+  "capture": {
+    "native_sim_exit_code": 0,
+    "collector_exit_code": 1,
+    "status": "invalid_not_valid_partial",
+    "error": "HDL debug: process event lacks an elaborated process.",
+    "valid_events": 0,
+    "stock_public_port_vcd_comparison": {
+      "ports": 47,
+      "samples": 421,
+      "differences": 0
+    },
+    "original_path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-completion-20261103T082820Z/b64-chipsim-native-20261103T085709788148Z"
+  },
+  "protected_files": {
+    "count": 13,
+    "unchanged": true,
+    "sha256": {
+      "AGENTS.md": "1865fa53680697f15c0679f973d7c8ff8f738dcb74aa41e84f37cd27f3759bdc",
+      "src/project.v": "3be1b6e0dbebd27bb550249f50e9344d2b538f16de46737bb0d5f3861467a22e",
+      "test/Makefile": "065071826636006dc366908ac054ce285af4ebdc8e952972bba31a9bd686ded3",
+      "test/test.py": "3f99f93b90d1cac658d62eca1f095cee55ff7a1ddb489b16ad9160fa1538cebe",
+      "chipsim.design.json": "ce090213c5a25b03032205fba639f187160eb94b2724d5dc4a2a0bf2696b671b",
+      "chipsim.lock.json": "668af22d77f186bcaecb764284feb200348b336c280cd8e3c0a91bfa40e69fe8",
+      "info.yaml": "2aa40e10a0922d300434338097ebf5a8fa8efda48a65becde2d9721cdb832f69",
+      "docs/requirements.md": "07c81510f200bd382abd0d9a5aa5d9f764241cc673b10885060f2884538b7613",
+      "docs/g1-approval.md": "8054f70f7799a8867d8dd47b8aecf2e6d77e4dfc2f104a07335d0c91b572076e",
+      "docs/workloads.md": "45220bddf2d949ed1eaac000e1bfce1bf7d0593091138d0b400ae893fc6660fa",
+      "docs/interfaces.md": "fce995ade0b95fd6f4be451c90ac5a6d2fa5d7d698165d4e3f5af46393976ad3",
+      "docs/reset-recovery.md": "c7787d4eefb8b62fc6786a72f6babcd9143ccf8d18dd7c2d9f4ab41380f571ad",
+      "docs/resource-budgets.md": "75a15cc8e125bddabddee423d338abd8f71210ce67dd0d5d6eddac192621a0bc"
+    }
+  },
+  "owner_questions": [
+    "Retain original A sequential/B concurrent I/O/C configurable timer-shifter plus sequencer families, treating A32/B64/C128 as experimental bounded members rather than architecture approval?",
+    "May G2.01 close on explicit definitions plus reusable HDL harness with only existing B64 exercised, leaving A/C consumer execution to G2.02/G2.04?"
+  ],
+  "unsupported": [
+    "All three candidate executable coverage",
+    "full protocol mappings",
+    "host framing/CRC/COMMIT",
+    "asynchronous reset/selection implementation",
+    "RX complete-prefix safety",
+    "taken branch/call/loop cancellation composition",
+    "successful WAIT vs expiry tie",
+    "characterized conditioning/pad/CDC delays",
+    "clock-tolerance sweep",
+    "whole-system technology cost or physical signoff"
+  ],
+  "independent_review": {
+    "report": "harness-independent-review.md",
+    "sha256": "b8768a4313aa13fff1d899b8341fa0e8ccc24e5d58e569efdb1e1012d2fbcff4",
+    "result": "Three integrity findings fixed by readback; fixed witness supported, owner decisions pending."
+  }
+}

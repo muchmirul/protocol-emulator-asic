@@ -1,0 +1,36 @@
+# Candidate-B experimental 64-bit rows; not a timing/execution pass
+# 88 bytes; entry byte 0; CRC de69
+# row byte 64-bit-word       physical bytes (lowest address first) label/kind
+00 000 810b090bca700000 00 00 70 ca 0b 09 0b 81 setup SET
+    {"D": 9, "L0_value": 7, "L0_write": 1, "L1_value": 0, "L1_write": 0, "O": 11, "W": 11, "phase_reset": 0, "route_enable": 1, "route_open_drain": 0, "route_pin": 1, "route_write": 1, "target": 1, "wait_origin_reset": 0}
+    # Untimed startup; holds CS high, SCLK high; route uses held reset Driven=0.
+01 008 2000000200000000 00 00 00 00 02 00 00 20 tx_load DATA
+    {"due": 0, "flow": 0, "immediate": 0, "operation": 1, "phase_reset": 0, "target": 0}
+    # Untimed; wait for real TX response. No image literal substitutes for payload.
+02 010 0000000000000020 20 00 00 00 00 00 00 00 first_mosi ACT
+    {"D": 0, "O": 0, "W": 0, "drive": 1, "due": 0, "flow": 0, "input_pin": 0, "lsb_first": 0, "phase_reset": 0, "serial_mode": 0, "target": 0}
+    # Untimed CPHA0 preload: Driven gets old loaded Shift[7], no shift.
+03 018 8408000800002000 00 20 00 00 08 00 08 84 cs_assert SET
+    {"D": 0, "L0_value": 0, "L0_write": 0, "L1_value": 0, "L1_write": 0, "O": 8, "W": 8, "phase_reset": 1, "route_enable": 0, "route_open_drain": 0, "route_pin": 0, "route_write": 0, "target": 4, "wait_origin_reset": 0}
+    # First phase origin is accepted CS assertion, after cold startup and TX latency.
+04 020 0001700010001440 40 14 00 10 00 70 01 00 first_capture ACT
+    {"D": 0, "O": 1, "W": 1, "drive": 0, "due": 11, "flow": 0, "input_pin": 2, "lsb_first": 0, "phase_reset": 1, "serial_mode": 1, "target": 0}
+    # Leading falling edge, sample MISO into Shift; Driven holds bit7.
+05 028 0001500010101020 20 10 10 10 00 50 01 00 change ACT
+    {"D": 1, "O": 1, "W": 1, "drive": 1, "due": 10, "flow": 0, "input_pin": 0, "lsb_first": 0, "phase_reset": 1, "serial_mode": 0, "target": 0}
+    # Trailing rising edge; Driven gets old Shift[7] for next bit. No shift.
+06 030 0001545010001440 40 14 00 10 50 54 01 00 capture ACT
+    {"D": 0, "O": 1, "W": 1, "drive": 0, "due": 10, "flow": 2, "input_pin": 2, "lsb_first": 0, "phase_reset": 1, "serial_mode": 1, "target": 5}
+    # Seven visits sample bits6..0. Old L0 selects known successor; final visit falls through.
+07 038 0001500010101000 00 10 10 10 00 50 01 00 final_return ACT
+    {"D": 1, "O": 1, "W": 1, "drive": 0, "due": 10, "flow": 0, "input_pin": 0, "lsb_first": 0, "phase_reset": 1, "serial_mode": 0, "target": 0}
+    # Eighth trailing edge returns CPOL; do not corrupt complete RX Shift or MOSI hold.
+08 040 0001700080808000 00 80 80 80 00 70 01 00 cs_deassert ACT
+    {"D": 8, "O": 8, "W": 8, "drive": 0, "due": 11, "flow": 0, "input_pin": 0, "lsb_first": 0, "phase_reset": 1, "serial_mode": 0, "target": 0}
+    # CS high after experimental 11-tick lag; full RX byte still in Shift.
+09 048 2000000400000000 00 00 00 00 04 00 00 20 rx_publish DATA
+    {"due": 0, "flow": 0, "immediate": 0, "operation": 2, "phase_reset": 0, "target": 0}
+    # Publish old complete Shift atomically with RX count before terminal release.
+10 050 a010000000000000 00 00 00 00 00 00 10 a0 done TERM
+    {"fault": 0, "reason": 1}
+    # Normal terminal request only; independent waveform checker must establish protocol correctness.

@@ -1,0 +1,301 @@
+{
+  "schema": "g201-c128-expanded-case-ledger-v0",
+  "status": "Draftinputsauthoredfromencoding+fixedfixture; noexecution/independentexpectedclaim",
+  "programs_sha256": {
+    "scalar-control": "658f7d31876e0bb3bbf3f6dfcdc23e98817e6f3e46d4e4c3e07ad80688aafdd4",
+    "scalar-timers": "451b6a081c46f8f7fa99bacf1c39c9230c6a7f136875ea2be201d201c8d87299",
+    "wait-retry": "24f4ccce3a57e84f6e8af14cc7bb585e82f3052a1193abec2a363185d33ec2c5",
+    "wait-timeout": "ae95bb0feaffac134ce92305bd5a6518965ddbc173e7677c301c8c5dab8cfccc",
+    "wcfg-same-then-change": "561da7ef04084f60a0e0aaf149f1e98e47f3321bc8292e4d33696f8ee3247d70",
+    "phase-repeat-oldtail": "19972535389154f556f7c0d63b5cac1c88c818f3b42a202797c89dc3e411c039",
+    "phase-capture-tail": "ed180671b6f6b0ff14f13b7a682a5096a9dec1b7fe366138a7c39fdfa9f02bcd",
+    "gate-origin0-equality": "d02cdd941a2454e93e0def7827b2967fc627880ad5a32ab4e4e4e18195804b90",
+    "gate-origin0-miss": "d02cdd941a2454e93e0def7827b2967fc627880ad5a32ab4e4e4e18195804b90",
+    "gate-origin0-offset0": "35d345286437bd70b4b297289d8d6c255d219cefd7ad65d4130de99aa5bd45c7",
+    "gate-origin1-delayed": "ae3ec1104eca2423634038591067c25418951a944b4709e79648f5ed086f28ca",
+    "gate-expiry-high": "c7ff07e01c982535072e93f3ec49f35a83417a04218134aece746fd392db7fc9",
+    "byte-all-handoffs": "9b0c7edc879fa4c95e6dcf6662e9ef327f0703022057b556d6ea5442f61e2dc6",
+    "byte-no-drive": "91b2cedf35a95c1b3c47d12051b86f52b8b9c6082a225f6b36b20752b024b07e",
+    "scalar-rx-loop": "4cc9a4237dac9ac962a64e648b06d7bb4536f2dfe07e0681daec45c11cb24a43",
+    "rx-prefix-stop-commit": "24a1301c7b62c6abbe310060cd9d097d16423c9eab965a60f073799cca779d48",
+    "tx-empty": "3a702c68f70a0479c2173d643c71f26e5112ab6f82515273d4cb885df75920c3",
+    "rx-full": "9374f4740ee19c1ed048fdd0876104e3aec588f93ba7f503b98192dab1a097c5",
+    "ninth-shift": "bd325bb9222cc639d889e8a134a1e14d2430e55d7a85e1ab281818cbc0fd9de8",
+    "pin-od-route": "c8d863f90c1f450332c7af0b9aa69cc4dd05ced6a7a4e42d0ba55006bd64edd6",
+    "pin-policy-fault": "7f2997fe001f5c9896522ef11ffd2602facbe2de8a0d6ceedd8bfab45906ac2f",
+    "programmed-fault18": "20a91358db135d9bb3c2c2fb86f062410934558935b5fad0336cbbc745478ec7",
+    "stop-dominates-fault": "20a91358db135d9bb3c2c2fb86f062410934558935b5fad0336cbbc745478ec7",
+    "cold-last-128": "cd0943076f7f355d989ff12154f847c18fa794fe0e0cea0f4b5e0bf79f42ca8c",
+    "cold-last-256": "e9224e22f5153c1abc6fa90462b2c6750e2314b20e66d1ff717715a6f5732dda",
+    "watchdog-actual-2m": "32f9b61f9b2e00e712ac7e1a5334e6a44ba9dfea586862f327e983efae03647f"
+  },
+  "cases": [
+    {
+      "name": "scalar-control",
+      "covers": [
+        "00 NOP+STAMP",
+        "01 GPIO",
+        "02 ROUTE inactive",
+        "0A CMP oldmask/F",
+        "0B CMASK",
+        "0C LSET both",
+        "0D LOOP both/decrement/exhaust",
+        "0E BRANCH truefalse",
+        "15 END02+STAMP"
+      ],
+      "notes": "All peers released/pullups. F first1 from ObservedP2&mask, thenCMP F inverted ->0. ExecutedPCs 0,16,32,48,64,64,80,96,112,144,160,176,192,208. Faultrow8 unexecuted. Terminaltick266;285-run window includes19 offRUN clocks."
+    },
+    {
+      "name": "scalar-timers",
+      "covers": [
+        "0F TABS exactearly",
+        "10 TEVT oldE",
+        "11 LIMITABS",
+        "12 LIMITEVT oldE",
+        "13 TCLEAR",
+        "17 WCFG",
+        "due hold fetch",
+        "timerSTAMP0",
+        "ENDSTAMP"
+      ],
+      "notes": "Actionticks19,38,57,100,119,160,179,198,217,236. E100then160then236; D100 then160; L700then460. Timerbypass only0F..13; WCFG not duebypass."
+    },
+    {
+      "name": "wait-retry",
+      "covers": [
+        "14 WAIT firstmatch/retry",
+        "oldregisteredObserved",
+        "WAIT3subsequentticks",
+        "STAMPfirstnotcompletion"
+      ],
+      "notes": "WAITresident57. P2oldlow through58; firsttrue59 writesE59,count0;true60count1;false61 clears;secondfirsttrue64 E64,complete67 (count3), thenTCLEAR86 END105. Fixedpeerchanges atnegatives before58/60/63, neverfire/PC."
+    },
+    {
+      "name": "wait-timeout",
+      "covers": [
+        "WAIT persistentL",
+        "WCFGbusyreason12",
+        "Lexpiry90"
+      ],
+      "notes": "WAITfalseuntilL90. Nativefault12at90; noordinary/autonomouswrite."
+    },
+    {
+      "name": "wcfg-same-then-change",
+      "covers": [
+        "WCFG samearmedreason allowed",
+        "WCFG changedarmedreason13"
+      ],
+      "notes": "WCFG19/L38/samereason57;changedreasonfault13tick76; oldgate_limit30 andoldreason0preserved."
+    },
+    {
+      "name": "phase-repeat-oldtail",
+      "covers": [
+        "BYTEliteral+drive",
+        "PHASErepeat4finite",
+        "PHASEsameedgeDRIVESHIFToldendpoint",
+        "PHASEno-bubbletransition",
+        "PHASEGPIO+exitrouteDetach",
+        "SCALARRX_PUSH",
+        "SCALARDROP",
+        "RXautomaticcommitduringfetch"
+      ],
+      "notes": "BYTEliteralS19/load19 drive20 retire21;ROUTE40;PHASEentry59;phaseB59,61,63,65,67,69,71,73;exit75 usesoldnbit8/collect1 ->ALT4;RX_PUSH94 commit95 duringfetch;DROP113 END132. SameedgeDrive+Shift readsoldA6 endpoint thenold4D etc;8src1shifts finalFF. ExitGPIOhighdetachesroute."
+    },
+    {
+      "name": "phase-capture-tail",
+      "covers": [
+        "PHASESAMPLE_MODE3toFonly",
+        "oldtailF",
+        "exitrelease",
+        "DIR0DRIVE"
+      ],
+      "notes": "LIT19 CMP38 PHASE57;FfromoldObservedP2=1tick58 withoutShift/nbit;phase1entry60 DRIVEoldMSB1;tail63takesALT4;END82."
+    },
+    {
+      "name": "gate-origin0-equality",
+      "covers": [
+        "PHASEgate",
+        "ORIGIN0",
+        "gateB+1start"
+      ],
+      "notes": "B38;peerhighbefore40->oldObservedtrue41 exactlyB+3;SAMPLEF/stamp41 accepted,phaseend44,nextentry44,end46,END65. Noearliermiss."
+    },
+    {
+      "name": "gate-origin0-miss",
+      "covers": [
+        "PHASEgate",
+        "ORIGIN0",
+        "gateB+1start"
+      ],
+      "notes": "B38;sampledeadline41whilegatefalse,firstmiss42 evennewgateappears42;fault13, nostamp/sample. No catchup."
+    },
+    {
+      "name": "gate-origin0-offset0",
+      "covers": [
+        "PHASEgate",
+        "ORIGIN0",
+        "gateB+1start"
+      ],
+      "notes": "B38 withgatefalse/offset0 notearlierstaticinvalid;firstmissB+1=39 faults13 evengatefalse."
+    },
+    {
+      "name": "gate-origin1-delayed",
+      "covers": [
+        "PHASEgate",
+        "ORIGIN1",
+        "gateB+1start"
+      ],
+      "notes": "B38;gateG44 frompublicpeer43, O44 stamp+sampleoffset0onG;phaseend50,nextphaseend52,END71;noevents38..43."
+    },
+    {
+      "name": "gate-expiry-high",
+      "covers": [
+        "PHASEgate",
+        "ORIGIN1",
+        "gateB+1start"
+      ],
+      "notes": "B38,Lgate43;peerbefore42 -> oldgatehigh43 exactlyexpiry, expiry11 winsrecognize/stamp/sample; noeffects43."
+    },
+    {
+      "name": "byte-all-handoffs",
+      "covers": [
+        "BYTETXonlyrequestresponseLoadDriveRetire",
+        "BYTEPUSH+TX",
+        "BYTEPUSH+literal",
+        "BYTEPUSHonly",
+        "BYTEdir1+dir0",
+        "RXsnapshotcommitprefix3",
+        "BYTEfixedsubsteps"
+      ],
+      "notes": "BYTE1S19 TXreq19 resp20 load21 drive22 retire23;PHASE42..50;PUSH+TXS69 snapshot69 commit70 req71 resp72 load73 drive74 retire75;PHASE94..102;PUSH+LITS121 snapshot121 commit122 load123 drive124 retire125;PHASE144..152;PUSHonlyS171 snapshot171 commit172 retire173;END192. Draftrun190need196."
+    },
+    {
+      "name": "byte-no-drive",
+      "covers": [
+        "BYTEliteralnodrive",
+        "BYTETXnodrive",
+        "scalarDRIVEdir1",
+        "scalarDROP"
+      ],
+      "notes": "LiteralS19load19retire20;DRIVE39 oldLSB0;DROP58;TXBYTE77req77resp78load79retire80;DRIVE99oldMSB1;END118."
+    },
+    {
+      "name": "scalar-rx-loop",
+      "covers": [
+        "03 LIT_LOADcollect",
+        "07 SHIFTdir1Observed",
+        "08 RX_PUSH",
+        "09 DROP",
+        "0D LOOP8",
+        "RXautomaticcommitfetch",
+        "oldObserved"
+      ],
+      "notes": "LIT19 LSET38;SHIFT57/95/133/171/209/247/285/323;LOOP76/114/...342;RX_PUSH361 commit362;DROP380 END399;rxFFfromreleasedP2."
+    },
+    {
+      "name": "rx-prefix-stop-commit",
+      "covers": [
+        "STOPvetoRXcommitsameedge",
+        "publishedprefixpreserved",
+        "RUNrelease"
+      ],
+      "notes": "LIT19ret20;PHASE39..47;PUSH+LIT66 snapshot66 commit67 load68 ret69;PHASE88..96;PUSH115 snapshot115. STOPpublic116 wins secondcommit;prefixfirstFF count1 preserved,secondnotpublished;pendingclears, collectheld1 untilacceptedbegin."
+    },
+    {
+      "name": "tx-empty",
+      "covers": [
+        "TXextent0fault16",
+        "BYTE noimplicitwait"
+      ],
+      "notes": "BYTErequest19 invalid consumed0>=initialized0 ->fault16, noload/retire."
+    },
+    {
+      "name": "rx-full",
+      "covers": [
+        "RXcapacity0fault17",
+        "snapshotveto"
+      ],
+      "notes": "LIT19ret20 PHASE39..47 PUSH66 withcompleteFF+collect1 butcap0 ->fault17."
+    },
+    {
+      "name": "ninth-shift",
+      "covers": [
+        "ninthSHIFTfault13",
+        "sameedgeDRIVEveto"
+      ],
+      "notes": "LIT19 PHASE38..;8shifts38..45;9th46 faults13, noDRIVE/SHIFT ordinarycommit."
+    },
+    {
+      "name": "pin-od-route",
+      "covers": [
+        "ODrouteDriven1release",
+        "ODrouteDriven0low",
+        "GPIOdetach",
+        "actualresolvedpeer",
+        "fetchholds"
+      ],
+      "notes": "LIT19 ROUTE38 initiallyDriven0driveslow;DRIVE57oldMSB1releases;peerholdsactualrawlow58..64thenreleasedhigh;SHIFT76 zeroesShift;DRIVE95oldMSB0low;GPIO114detach/release;END133."
+    },
+    {
+      "name": "pin-policy-fault",
+      "covers": [
+        "policy15",
+        "knownfaultvetoGPIO",
+        "actualoutputrelease"
+      ],
+      "notes": "ForbiddenP1GPIO19 faults15, oldGPIOstateunchanged; RUN0releasesP0."
+    },
+    {
+      "name": "programmed-fault18",
+      "covers": [
+        "16 FAULT18",
+        "knownfaultveto"
+      ],
+      "notes": "Fault18at19; noordinaryeffects."
+    },
+    {
+      "name": "stop-dominates-fault",
+      "covers": [
+        "STOPdominatesnewfault18",
+        "STOPreason03"
+      ],
+      "notes": "PhysicalSTOPatfirstaction19 givesfault0 done0 reason03; noordinaryeffects."
+    },
+    {
+      "name": "cold-last-128",
+      "covers": [
+        "capacity128coldelaboration",
+        "lastrecordfullbounds"
+      ],
+      "notes": "Entrylastvalid7 publicARM/START;readsfull16bytesbyteoffset112..127;END19."
+    },
+    {
+      "name": "cold-last-256",
+      "covers": [
+        "capacity256coldelaboration",
+        "lastrecordfullbounds"
+      ],
+      "notes": "Entrylastvalid15 publicARM/START;readsfull16bytesbyteoffset240..255;END19."
+    },
+    {
+      "name": "watchdog-actual-2m",
+      "covers": [
+        "actual2Mwatchdog",
+        "watchdogbeforecompletion",
+        "everyedgeRUNassertions",
+        "terminalrelease"
+      ],
+      "notes": "Every19tickNOPretirement; RUN remains1 through1999999;fault10at2000000 andrun_ticks2M. No privatewrite/force/divider/changedwatchdog. BoundedJSON/VCDlandmarks plusnativeeveryedgeassertionsplanned."
+    }
+  ],
+  "open_authoring": [
+    "COMMONprograms/expectations tobereplacedbyindependentcommonworker freeze.",
+    "Cresidentworkerderivescompactphase/BYTE9paths;ownCproposalsnotfinalnativeinputs.",
+    "ExpandedTB/runnerauthoringpendingparentconfirmation;zeroexpandednative.",
+    "No assertedDUTmeasurementortraceused; only authorityderiveddraftspecnotes."
+  ],
+  "additional_proposals": [
+    "raw-cases.json",
+    "subclock-case.json"
+  ]
+}

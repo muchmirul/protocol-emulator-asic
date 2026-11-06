@@ -1,0 +1,484 @@
+{
+  "status": "PRE-NATIVE LEDGER; no supplement native pass",
+  "model_sha256": "fc9e90d4717e9437d1753fec85fd23cc405ac95f131355300d7a0ebff5b5a6af",
+  "serial_sha256": "1d51a3d3ff154882e80fc77fd682ff99ae617122d9d66facdb94ef70aa5cc1f4",
+  "parameters": {
+    "IMAGE_BYTES": 256,
+    "TX": 16,
+    "RX": 16
+  },
+  "evidence_sets": {
+    "D": {
+      "name": "B control format",
+      "path": "/home/dev/protocol-emulator-asic/evidence/G2/g201-connected-model-2026-10-30/candidate-b-control-format.md",
+      "sha256": "cf6dc234b7d4ed25b06cf6fc4ea51d88c6d55fb780ca33e0f2826c81950fa40b"
+    },
+    "P20": {
+      "name": "final current-SHA20",
+      "path": "/home/dev/protocol-emulator-asic/evidence/G2/g201-connected-model-2026-10-30/search-report-support/candidate-b-independent-check/results-final-pin-checks.json",
+      "sha256": "23506ca77af99ada86e6892a6798a02994b55127ab787581c1c31c2981acd6e5"
+    },
+    "H32": {
+      "name": "original32B witness",
+      "path": "/home/dev/protocol-emulator-asic/evidence/G2/g201-evaluation-harness-2026-11-03/summary.json",
+      "sha256": "bebbbcc77d7da4c7764b4391422840245e633910b819705a7c80688bd5854cdd"
+    },
+    "E25": {
+      "name": "extended25 final",
+      "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/B-extended-20261104T024607025275Z/result-index.json",
+      "sha256": "a2998b39a5cfc41b93b798d18a58ea58b9e08d1220f9bc0ad2539fbb0fa0fd35"
+    },
+    "COST": {
+      "name": "historical state inventory",
+      "path": "/home/dev/protocol-emulator-asic/evidence/G2/g201-connected-model-2026-10-30/search-report-support/candidate-b-state-cost/state-inventory.json",
+      "sha256": "614ca0f85fba83486b0117ce5e7326465ac60879ac405585d27824f7c0e4eb44"
+    }
+  },
+  "S13": "planned13 scenarios/new7 source programs, no test-count acceptance rubric",
+  "older_revisions_excluded_from_current_coverage": {
+    "runs/compile-mode3-03/source-snapshots/g2_b64.sv": "fc9e90d4717e9437d1753fec85fd23cc405ac95f131355300d7a0ebff5b5a6af",
+    "runs/compile-mode0-03/source-snapshots/g2_b64.sv": "fc9e90d4717e9437d1753fec85fd23cc405ac95f131355300d7a0ebff5b5a6af",
+    "runs/compile-mode3-02/source-snapshots/g2_b64.sv": "dd55d49bca426dd9a0b073a5cfcb33e7c6c4bef37267d66af4d18dd1f5215a9c",
+    "runs/compile-uart-tx-02/source-snapshots/g2_b64.sv": "dd55d49bca426dd9a0b073a5cfcb33e7c6c4bef37267d66af4d18dd1f5215a9c",
+    "runs/compile-mode2-02/source-snapshots/g2_b64.sv": "dd55d49bca426dd9a0b073a5cfcb33e7c6c4bef37267d66af4d18dd1f5215a9c",
+    "runs/compile-mode1-03/source-snapshots/g2_b64.sv": "fc9e90d4717e9437d1753fec85fd23cc405ac95f131355300d7a0ebff5b5a6af",
+    "runs/compile-mode0-02/source-snapshots/g2_b64.sv": "dd55d49bca426dd9a0b073a5cfcb33e7c6c4bef37267d66af4d18dd1f5215a9c",
+    "runs/compile-mode2-03/source-snapshots/g2_b64.sv": "fc9e90d4717e9437d1753fec85fd23cc405ac95f131355300d7a0ebff5b5a6af",
+    "runs/compile-mode0-01/source-snapshots/g2_b64.sv": "cd407ce207d908138ad05bd648a90c2fbf98466d63650bfc96ebb28a0e4564fd",
+    "runs/compile-uart-tx-03/source-snapshots/g2_b64.sv": "fc9e90d4717e9437d1753fec85fd23cc405ac95f131355300d7a0ebff5b5a6af",
+    "runs/compile-mode1-02/source-snapshots/g2_b64.sv": "dd55d49bca426dd9a0b073a5cfcb33e7c6c4bef37267d66af4d18dd1f5215a9c"
+  },
+  "rows": [
+    {
+      "class": "ACT.HOLD",
+      "field_scope": "serial_mode0; drive0/1; GPIO W/D/O; input0..7 bitfield defined",
+      "evidence": [
+        "D",
+        "P20",
+        "H32",
+        "E25"
+      ],
+      "status": "independently checked selected compositions",
+      "limits": "Not exhaustive input pin/flow/mask Cartesian combinations; no physical pad qualification."
+    },
+    {
+      "class": "ACT.SHIFT_INPUT",
+      "field_scope": "mode1; MSB; old observed selected pin",
+      "evidence": [
+        "D",
+        "P20",
+        "E25"
+      ],
+      "status": "independently checked loaded",
+      "limits": "P20 binary effective wires, E25 resolved4state; no hardware input conditioning."
+    },
+    {
+      "class": "ACT.SHIFT_ZERO",
+      "field_scope": "mode2 LSB; drive old Shift",
+      "evidence": [
+        "D",
+        "P20 UART_TX"
+      ],
+      "status": "independently checked loaded",
+      "limits": "Not a new E25 pass; current-SHA separate fixture."
+    },
+    {
+      "class": "ACT.SHIFT_ONE",
+      "field_scope": "mode3 MSB; shift+drive old endpoint",
+      "evidence": [
+        "D",
+        "H32",
+        "E25"
+      ],
+      "status": "independently checked loaded",
+      "limits": "No all direction/mode Cartesian matrix."
+    },
+    {
+      "class": "DATA.0.LOAD_IMMEDIATE",
+      "field_scope": "due16b,phase_reset1b,flow3b,target5b,operation3b,immediate8b",
+      "evidence": [
+        "D",
+        "P20",
+        "H32",
+        "E25"
+      ],
+      "status": "independently checked selected loaded",
+      "limits": "DATA3/4 0/16 and DATA5/6 remaining2/1/0 planned; opposite-loop old decrement planned; same-loop conflicts planned raw. Immediate field legality not exhaustive."
+    },
+    {
+      "class": "DATA.1.TX_TO_SHIFT",
+      "field_scope": "due16b,phase_reset1b,flow3b,target5b,operation3b,immediate8b",
+      "evidence": [
+        "D",
+        "P20",
+        "H32",
+        "E25"
+      ],
+      "status": "independently checked selected loaded",
+      "limits": "DATA3/4 0/16 and DATA5/6 remaining2/1/0 planned; opposite-loop old decrement planned; same-loop conflicts planned raw. Immediate field legality not exhaustive."
+    },
+    {
+      "class": "DATA.2.SHIFT_TO_RX",
+      "field_scope": "due16b,phase_reset1b,flow3b,target5b,operation3b,immediate8b",
+      "evidence": [
+        "D",
+        "P20",
+        "H32",
+        "E25"
+      ],
+      "status": "independently checked selected loaded",
+      "limits": "DATA3/4 0/16 and DATA5/6 remaining2/1/0 planned; opposite-loop old decrement planned; same-loop conflicts planned raw. Immediate field legality not exhaustive."
+    },
+    {
+      "class": "DATA.3.LOAD_L0_IMMEDIATE",
+      "field_scope": "due16b,phase_reset1b,flow3b,target5b,operation3b,immediate8b",
+      "evidence": [
+        "D",
+        "S13 status planned"
+      ],
+      "status": "planned missing-class supplement, no native pass yet",
+      "limits": "DATA3/4 0/16 and DATA5/6 remaining2/1/0 planned; opposite-loop old decrement planned; same-loop conflicts planned raw. Immediate field legality not exhaustive."
+    },
+    {
+      "class": "DATA.4.LOAD_L1_IMMEDIATE",
+      "field_scope": "due16b,phase_reset1b,flow3b,target5b,operation3b,immediate8b",
+      "evidence": [
+        "D",
+        "S13 status planned"
+      ],
+      "status": "planned missing-class supplement, no native pass yet",
+      "limits": "DATA3/4 0/16 and DATA5/6 remaining2/1/0 planned; opposite-loop old decrement planned; same-loop conflicts planned raw. Immediate field legality not exhaustive."
+    },
+    {
+      "class": "DATA.5.LOAD_L0_TX_REMAINING",
+      "field_scope": "due16b,phase_reset1b,flow3b,target5b,operation3b,immediate8b",
+      "evidence": [
+        "D",
+        "S13 status planned"
+      ],
+      "status": "planned missing-class supplement, no native pass yet",
+      "limits": "DATA3/4 0/16 and DATA5/6 remaining2/1/0 planned; opposite-loop old decrement planned; same-loop conflicts planned raw. Immediate field legality not exhaustive."
+    },
+    {
+      "class": "DATA.6.LOAD_L1_RX_REMAINING",
+      "field_scope": "due16b,phase_reset1b,flow3b,target5b,operation3b,immediate8b",
+      "evidence": [
+        "D",
+        "S13 status planned"
+      ],
+      "status": "planned missing-class supplement, no native pass yet",
+      "limits": "DATA3/4 0/16 and DATA5/6 remaining2/1/0 planned; opposite-loop old decrement planned; same-loop conflicts planned raw. Immediate field legality not exhaustive."
+    },
+    {
+      "class": "BRANCH.0.TRUE",
+      "field_scope": "condition4b,input_pin3b,invert1b,targets5b,immediate21b",
+      "evidence": [
+        "D",
+        "S13 status/time-origin planned"
+      ],
+      "status": "planned missing-class supplement, no native pass yet",
+      "limits": "Invert0 existing INPUT; TRUE invert0/1 planned. Time false/equality planned; not all immediate range/target combinations."
+    },
+    {
+      "class": "BRANCH.1.INPUT",
+      "field_scope": "condition4b,input_pin3b,invert1b,targets5b,immediate21b",
+      "evidence": [
+        "D",
+        "E25"
+      ],
+      "status": "independently checked both public input decisions",
+      "limits": "Invert0 existing INPUT; TRUE invert0/1 planned. Time false/equality planned; not all immediate range/target combinations."
+    },
+    {
+      "class": "BRANCH.2.L0_ZERO",
+      "field_scope": "condition4b,input_pin3b,invert1b,targets5b,immediate21b",
+      "evidence": [
+        "D",
+        "S13 status/time-origin planned"
+      ],
+      "status": "planned missing-class supplement, no native pass yet",
+      "limits": "Invert0 existing INPUT; TRUE invert0/1 planned. Time false/equality planned; not all immediate range/target combinations."
+    },
+    {
+      "class": "BRANCH.3.L1_ZERO",
+      "field_scope": "condition4b,input_pin3b,invert1b,targets5b,immediate21b",
+      "evidence": [
+        "D",
+        "S13 status/time-origin planned"
+      ],
+      "status": "planned missing-class supplement, no native pass yet",
+      "limits": "Invert0 existing INPUT; TRUE invert0/1 planned. Time false/equality planned; not all immediate range/target combinations."
+    },
+    {
+      "class": "BRANCH.4.TX_REMAINING",
+      "field_scope": "condition4b,input_pin3b,invert1b,targets5b,immediate21b",
+      "evidence": [
+        "D",
+        "S13 status/time-origin planned"
+      ],
+      "status": "planned missing-class supplement, no native pass yet",
+      "limits": "Invert0 existing INPUT; TRUE invert0/1 planned. Time false/equality planned; not all immediate range/target combinations."
+    },
+    {
+      "class": "BRANCH.5.RX_REMAINING",
+      "field_scope": "condition4b,input_pin3b,invert1b,targets5b,immediate21b",
+      "evidence": [
+        "D",
+        "S13 status/time-origin planned"
+      ],
+      "status": "planned missing-class supplement, no native pass yet",
+      "limits": "Invert0 existing INPUT; TRUE invert0/1 planned. Time false/equality planned; not all immediate range/target combinations."
+    },
+    {
+      "class": "BRANCH.6.RUN_AGE",
+      "field_scope": "condition4b,input_pin3b,invert1b,targets5b,immediate21b",
+      "evidence": [
+        "D",
+        "S13 status/time-origin planned"
+      ],
+      "status": "planned missing-class supplement, no native pass yet",
+      "limits": "Invert0 existing INPUT; TRUE invert0/1 planned. Time false/equality planned; not all immediate range/target combinations."
+    },
+    {
+      "class": "BRANCH.7.PHASE_AGE",
+      "field_scope": "condition4b,input_pin3b,invert1b,targets5b,immediate21b",
+      "evidence": [
+        "D",
+        "S13 status/time-origin planned"
+      ],
+      "status": "planned missing-class supplement, no native pass yet",
+      "limits": "Invert0 existing INPUT; TRUE invert0/1 planned. Time false/equality planned; not all immediate range/target combinations."
+    },
+    {
+      "class": "BRANCH.8.WAIT_AGE",
+      "field_scope": "condition4b,input_pin3b,invert1b,targets5b,immediate21b",
+      "evidence": [
+        "D",
+        "S13 status/time-origin planned"
+      ],
+      "status": "planned missing-class supplement, no native pass yet",
+      "limits": "Invert0 existing INPUT; TRUE invert0/1 planned. Time false/equality planned; not all immediate range/target combinations."
+    },
+    {
+      "class": "WAIT.0.WAIT_ENTRY",
+      "field_scope": "reference2b,timeout21b,stable16b,M/X8b,target5b,expiry_reason1b",
+      "evidence": [
+        "D",
+        "E25"
+      ],
+      "status": "independently checked success/expiry true tie",
+      "limits": "No full stable saturation/timeout Cartesian coverage; callback/clock-latency assumptions remain fixture-specific."
+    },
+    {
+      "class": "WAIT.1.WAIT_ORIGIN",
+      "field_scope": "reference2b,timeout21b,stable16b,M/X8b,target5b,expiry_reason1b",
+      "evidence": [
+        "D",
+        "S13 origin cases planned"
+      ],
+      "status": "planned missing-class supplement, no native pass yet",
+      "limits": "No full stable saturation/timeout Cartesian coverage; callback/clock-latency assumptions remain fixture-specific."
+    },
+    {
+      "class": "WAIT.2.RUN_ENTRY",
+      "field_scope": "reference2b,timeout21b,stable16b,M/X8b,target5b,expiry_reason1b",
+      "evidence": [
+        "D",
+        "H32"
+      ],
+      "status": "independently checked success/timeout",
+      "limits": "No full stable saturation/timeout Cartesian coverage; callback/clock-latency assumptions remain fixture-specific."
+    },
+    {
+      "class": "SET",
+      "field_scope": "target; W/D/O; route_write/enable/pin/OD; L0/L1 write/value; phase_reset;wait_origin_reset",
+      "evidence": [
+        "D",
+        "P20",
+        "E25",
+        "S13 time-origin planned"
+      ],
+      "status": "selected loaded route/loop/phase independently checked; wait_origin reset planned",
+      "limits": "Conditional unused-field and finite-count legality definitions exist; not exhaustive malformed fields."
+    },
+    {
+      "class": "flow.0.NEXT",
+      "field_scope": "ACT/DATA shared flow,target,old-loop/return semantics",
+      "evidence": [
+        "D",
+        "P20",
+        "E25"
+      ],
+      "status": "independently checked selected loaded",
+      "limits": "Same-loop DATA load conflicts and opposite-loop DATA5/6 planned; arbitrary stack absent by design one return slot."
+    },
+    {
+      "class": "flow.1.JUMP",
+      "field_scope": "ACT/DATA shared flow,target,old-loop/return semantics",
+      "evidence": [
+        "D",
+        "P20",
+        "E25"
+      ],
+      "status": "independently checked selected loaded",
+      "limits": "Same-loop DATA load conflicts and opposite-loop DATA5/6 planned; arbitrary stack absent by design one return slot."
+    },
+    {
+      "class": "flow.2.LOOP0",
+      "field_scope": "ACT/DATA shared flow,target,old-loop/return semantics",
+      "evidence": [
+        "D",
+        "P20",
+        "E25"
+      ],
+      "status": "independently checked selected loaded",
+      "limits": "Same-loop DATA load conflicts and opposite-loop DATA5/6 planned; arbitrary stack absent by design one return slot."
+    },
+    {
+      "class": "flow.3.LOOP1",
+      "field_scope": "ACT/DATA shared flow,target,old-loop/return semantics",
+      "evidence": [
+        "D",
+        "E25",
+        "E25"
+      ],
+      "status": "independently checked selected loaded",
+      "limits": "Same-loop DATA load conflicts and opposite-loop DATA5/6 planned; arbitrary stack absent by design one return slot."
+    },
+    {
+      "class": "flow.4.CALL",
+      "field_scope": "ACT/DATA shared flow,target,old-loop/return semantics",
+      "evidence": [
+        "D",
+        "E25",
+        "E25"
+      ],
+      "status": "independently checked selected loaded",
+      "limits": "Same-loop DATA load conflicts and opposite-loop DATA5/6 planned; arbitrary stack absent by design one return slot."
+    },
+    {
+      "class": "flow.5.RETURN",
+      "field_scope": "ACT/DATA shared flow,target,old-loop/return semantics",
+      "evidence": [
+        "D",
+        "E25",
+        "E25"
+      ],
+      "status": "independently checked selected loaded",
+      "limits": "Same-loop DATA load conflicts and opposite-loop DATA5/6 planned; arbitrary stack absent by design one return slot."
+    },
+    {
+      "class": "TERM.COMPLETE",
+      "field_scope": "fault1b,reason8b;reserved52b; hardware fault/STOP priority",
+      "evidence": [
+        "D",
+        "P20",
+        "H32",
+        "E25"
+      ],
+      "status": "independently checked loaded",
+      "limits": "Requested reason is a program result, not proof named protocol event occurred. No all reason enumeration needed."
+    },
+    {
+      "class": "TERM.PEER_NACK",
+      "field_scope": "fault1b,reason8b;reserved52b; hardware fault/STOP priority",
+      "evidence": [
+        "D",
+        "S13 status planned"
+      ],
+      "status": "planned missing-class supplement, no native pass yet",
+      "limits": "Requested reason is a program result, not proof named protocol event occurred. No all reason enumeration needed."
+    },
+    {
+      "class": "TERM.requested_FAULT",
+      "field_scope": "fault1b,reason8b;reserved52b; hardware fault/STOP priority",
+      "evidence": [
+        "D",
+        "S13 origin-success planned"
+      ],
+      "status": "planned missing-class supplement, no native pass yet",
+      "limits": "Requested reason is a program result, not proof named protocol event occurred. No all reason enumeration needed."
+    },
+    {
+      "class": "raw.reserved_KIND6",
+      "field_scope": "KIND6 invalid",
+      "evidence": [
+        "D",
+        "S13 negatives planned"
+      ],
+      "status": "planned representative raw legality, no native pass yet",
+      "limits": "No broad decoder exhaustive proof claimed; assembled encoder negatives stay separate."
+    },
+    {
+      "class": "raw.reserved_ACT_bit0",
+      "field_scope": "ready multi-effect ACT+forbidden policy13vs15",
+      "evidence": [
+        "D",
+        "S13 negatives planned"
+      ],
+      "status": "planned representative raw legality, no native pass yet",
+      "limits": "No broad decoder exhaustive proof claimed; assembled encoder negatives stay separate."
+    },
+    {
+      "class": "raw.reserved_DATA_selector7",
+      "field_scope": "invalid source op7",
+      "evidence": [
+        "D",
+        "S13 negatives planned"
+      ],
+      "status": "planned representative raw legality, no native pass yet",
+      "limits": "No broad decoder exhaustive proof claimed; assembled encoder negatives stay separate."
+    },
+    {
+      "class": "raw.untaken_branch_target31",
+      "field_scope": "bounds for unchosen target",
+      "evidence": [
+        "D",
+        "S13 negatives planned"
+      ],
+      "status": "planned representative raw legality, no native pass yet",
+      "limits": "No broad decoder exhaustive proof claimed; assembled encoder negatives stay separate."
+    },
+    {
+      "class": "raw.invalid_DONE_reason3",
+      "field_scope": "TERM reason illegal",
+      "evidence": [
+        "D",
+        "S13 negatives planned"
+      ],
+      "status": "planned representative raw legality, no native pass yet",
+      "limits": "No broad decoder exhaustive proof claimed; assembled encoder negatives stay separate."
+    },
+    {
+      "class": "raw.same_loop_DATA3to6",
+      "field_scope": "conflicting load destination vs LOOP decrement",
+      "evidence": [
+        "D",
+        "S13 negatives planned"
+      ],
+      "status": "planned representative raw legality, no native pass yet",
+      "limits": "No broad decoder exhaustive proof claimed; assembled encoder negatives stay separate."
+    },
+    {
+      "class": "existing_legality",
+      "field_scope": "source empty/unready,RXzero/full16,zero-loop,emptyreturn,nestedcall,policyOE/ODhigh,due_late",
+      "evidence": [
+        "D",
+        "P20 regression current core",
+        "H32",
+        "E25"
+      ],
+      "status": "selected native/independent checks; regressions label self authored",
+      "limits": "Assembler16 rejects/component stress are not loaded integration; cd407/dd55 historical defects not current passes."
+    }
+  ],
+  "cost_limit": "374declared/369optimized nonarray vs256 provisional; unknownmapped/supportnull preserved",
+  "checker_unit_methods": "synthetic corruption sensitivity only; no HDLcoverage",
+  "remaining_limits": [
+    "complete baseline protocols later",
+    "host/reset/conditioning/physical later",
+    "bounded-long historical limits unchanged",
+    "operation class evidence not exhaustive program proof",
+    "G2.01/humanacceptance/winner not claimed"
+  ]
+}

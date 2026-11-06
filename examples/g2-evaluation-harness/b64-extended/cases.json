@@ -1,0 +1,982 @@
+{
+  "cases": {
+    "route_pp": {
+      "name": "route_pp",
+      "length": 56,
+      "tx_loaded": 1,
+      "tx_count": 1,
+      "rx_capacity": 2,
+      "allow": 1,
+      "od": 0,
+      "initial_value": 0,
+      "initial_oe": 0,
+      "peer_value": 0,
+      "window": 120,
+      "long": false
+    },
+    "route_od": {
+      "name": "route_od",
+      "length": 56,
+      "tx_loaded": 1,
+      "tx_count": 1,
+      "rx_capacity": 2,
+      "allow": 1,
+      "od": 1,
+      "initial_value": 0,
+      "initial_oe": 0,
+      "peer_value": 0,
+      "window": 120,
+      "long": false
+    },
+    "rx_stop": {
+      "name": "rx_stop",
+      "length": 64,
+      "tx_loaded": 1,
+      "tx_count": 1,
+      "rx_capacity": 2,
+      "allow": 1,
+      "od": 0,
+      "initial_value": 0,
+      "initial_oe": 0,
+      "peer_value": 0,
+      "window": 310,
+      "long": false
+    },
+    "rx_full": {
+      "name": "rx_full",
+      "length": 64,
+      "tx_loaded": 1,
+      "tx_count": 1,
+      "rx_capacity": 1,
+      "allow": 1,
+      "od": 0,
+      "initial_value": 0,
+      "initial_oe": 0,
+      "peer_value": 0,
+      "window": 310,
+      "long": false
+    },
+    "tx_empty": {
+      "name": "tx_empty",
+      "length": 16,
+      "tx_loaded": 0,
+      "tx_count": 0,
+      "rx_capacity": 2,
+      "allow": 1,
+      "od": 0,
+      "initial_value": 0,
+      "initial_oe": 0,
+      "peer_value": 0,
+      "window": 120,
+      "long": false
+    },
+    "tx_twice": {
+      "name": "tx_twice",
+      "length": 24,
+      "tx_loaded": 1,
+      "tx_count": 1,
+      "rx_capacity": 2,
+      "allow": 1,
+      "od": 0,
+      "initial_value": 0,
+      "initial_oe": 0,
+      "peer_value": 0,
+      "window": 120,
+      "long": false
+    },
+    "rx_zero": {
+      "name": "rx_zero",
+      "length": 16,
+      "tx_loaded": 1,
+      "tx_count": 1,
+      "rx_capacity": 0,
+      "allow": 1,
+      "od": 0,
+      "initial_value": 0,
+      "initial_oe": 0,
+      "peer_value": 0,
+      "window": 120,
+      "long": false
+    },
+    "branch_true": {
+      "name": "branch_true",
+      "length": 40,
+      "tx_loaded": 1,
+      "tx_count": 1,
+      "rx_capacity": 2,
+      "allow": 1,
+      "od": 0,
+      "initial_value": 0,
+      "initial_oe": 0,
+      "peer_value": 4,
+      "window": 120,
+      "long": false
+    },
+    "branch_false": {
+      "name": "branch_false",
+      "length": 40,
+      "tx_loaded": 1,
+      "tx_count": 1,
+      "rx_capacity": 2,
+      "allow": 1,
+      "od": 0,
+      "initial_value": 0,
+      "initial_oe": 0,
+      "peer_value": 0,
+      "window": 120,
+      "long": false
+    },
+    "control": {
+      "name": "control",
+      "length": 48,
+      "tx_loaded": 1,
+      "tx_count": 1,
+      "rx_capacity": 2,
+      "allow": 1,
+      "od": 0,
+      "initial_value": 0,
+      "initial_oe": 0,
+      "peer_value": 0,
+      "window": 120,
+      "long": false
+    },
+    "zero_loop": {
+      "name": "zero_loop",
+      "length": 16,
+      "tx_loaded": 1,
+      "tx_count": 1,
+      "rx_capacity": 2,
+      "allow": 1,
+      "od": 0,
+      "initial_value": 0,
+      "initial_oe": 0,
+      "peer_value": 0,
+      "window": 120,
+      "long": false
+    },
+    "return_empty": {
+      "name": "return_empty",
+      "length": 16,
+      "tx_loaded": 1,
+      "tx_count": 1,
+      "rx_capacity": 2,
+      "allow": 1,
+      "od": 0,
+      "initial_value": 0,
+      "initial_oe": 0,
+      "peer_value": 0,
+      "window": 120,
+      "long": false
+    },
+    "nested_call": {
+      "name": "nested_call",
+      "length": 32,
+      "tx_loaded": 1,
+      "tx_count": 1,
+      "rx_capacity": 2,
+      "allow": 1,
+      "od": 0,
+      "initial_value": 0,
+      "initial_oe": 0,
+      "peer_value": 0,
+      "window": 120,
+      "long": false
+    },
+    "policy_forbidden": {
+      "name": "policy_forbidden",
+      "length": 16,
+      "tx_loaded": 1,
+      "tx_count": 1,
+      "rx_capacity": 2,
+      "allow": 1,
+      "od": 0,
+      "initial_value": 0,
+      "initial_oe": 0,
+      "peer_value": 0,
+      "window": 120,
+      "long": false
+    },
+    "policy_od_high": {
+      "name": "policy_od_high",
+      "length": 16,
+      "tx_loaded": 1,
+      "tx_count": 1,
+      "rx_capacity": 2,
+      "allow": 1,
+      "od": 1,
+      "initial_value": 0,
+      "initial_oe": 0,
+      "peer_value": 0,
+      "window": 120,
+      "long": false
+    },
+    "fault_priority": {
+      "name": "fault_priority",
+      "length": 16,
+      "tx_loaded": 1,
+      "tx_count": 1,
+      "rx_capacity": 2,
+      "allow": 1,
+      "od": 0,
+      "initial_value": 0,
+      "initial_oe": 0,
+      "peer_value": 0,
+      "window": 120,
+      "long": false
+    },
+    "wait_tie": {
+      "name": "wait_tie",
+      "length": 16,
+      "tx_loaded": 1,
+      "tx_count": 1,
+      "rx_capacity": 2,
+      "allow": 1,
+      "od": 0,
+      "initial_value": 0,
+      "initial_oe": 0,
+      "peer_value": 4,
+      "window": 120,
+      "long": false
+    },
+    "wait_success": {
+      "name": "wait_success",
+      "length": 16,
+      "tx_loaded": 1,
+      "tx_count": 1,
+      "rx_capacity": 2,
+      "allow": 1,
+      "od": 0,
+      "initial_value": 0,
+      "initial_oe": 0,
+      "peer_value": 4,
+      "window": 120,
+      "long": false
+    },
+    "wait_pulse": {
+      "name": "wait_pulse",
+      "length": 16,
+      "tx_loaded": 1,
+      "tx_count": 1,
+      "rx_capacity": 2,
+      "allow": 1,
+      "od": 0,
+      "initial_value": 0,
+      "initial_oe": 0,
+      "peer_value": 0,
+      "window": 120,
+      "long": false
+    },
+    "watchdog_wait": {
+      "name": "watchdog_wait",
+      "length": 16,
+      "tx_loaded": 1,
+      "tx_count": 1,
+      "rx_capacity": 2,
+      "allow": 1,
+      "od": 0,
+      "initial_value": 1,
+      "initial_oe": 1,
+      "peer_value": 0,
+      "window": 2000004,
+      "long": true
+    },
+    "watchdog_term": {
+      "name": "watchdog_term",
+      "length": 16,
+      "tx_loaded": 1,
+      "tx_count": 1,
+      "rx_capacity": 2,
+      "allow": 1,
+      "od": 0,
+      "initial_value": 1,
+      "initial_oe": 1,
+      "peer_value": 0,
+      "window": 2000004,
+      "long": true
+    },
+    "finalfill_hit": {
+      "name": "finalfill_hit",
+      "length": 24,
+      "tx_loaded": 1,
+      "tx_count": 1,
+      "rx_capacity": 2,
+      "allow": 1,
+      "od": 0,
+      "initial_value": 0,
+      "initial_oe": 0,
+      "peer_value": 0,
+      "window": 120,
+      "long": false
+    },
+    "finalfill_late": {
+      "name": "finalfill_late",
+      "length": 24,
+      "tx_loaded": 1,
+      "tx_count": 1,
+      "rx_capacity": 2,
+      "allow": 1,
+      "od": 0,
+      "initial_value": 0,
+      "initial_oe": 0,
+      "peer_value": 0,
+      "window": 120,
+      "long": false
+    },
+    "tx_due_unready": {
+      "name": "tx_due_unready",
+      "length": 16,
+      "tx_loaded": 1,
+      "tx_count": 1,
+      "rx_capacity": 2,
+      "allow": 1,
+      "od": 0,
+      "initial_value": 0,
+      "initial_oe": 0,
+      "peer_value": 0,
+      "window": 120,
+      "long": false
+    },
+    "rx_full16": {
+      "name": "rx_full16",
+      "length": 40,
+      "tx_loaded": 1,
+      "tx_count": 1,
+      "rx_capacity": 16,
+      "allow": 1,
+      "od": 0,
+      "initial_value": 0,
+      "initial_oe": 0,
+      "peer_value": 0,
+      "window": 410,
+      "long": false
+    }
+  },
+  "expected": {
+    "route_pp": {
+      "fires": [
+        [
+          12,
+          0
+        ],
+        [
+          19,
+          1
+        ],
+        [
+          40,
+          2
+        ],
+        [
+          60,
+          3
+        ],
+        [
+          61,
+          4
+        ],
+        [
+          80,
+          5
+        ],
+        [
+          81,
+          6
+        ]
+      ],
+      "terminal": [
+        81,
+        1,
+        1,
+        0
+      ],
+      "rx": []
+    },
+    "route_od": {
+      "fires": [
+        [
+          12,
+          0
+        ],
+        [
+          19,
+          1
+        ],
+        [
+          40,
+          2
+        ],
+        [
+          60,
+          3
+        ],
+        [
+          61,
+          4
+        ],
+        [
+          80,
+          5
+        ],
+        [
+          81,
+          6
+        ]
+      ],
+      "terminal": [
+        81,
+        1,
+        1,
+        0
+      ],
+      "rx": []
+    },
+    "rx_stop": {
+      "fires": [
+        [
+          10,
+          0
+        ],
+        [
+          40,
+          1
+        ],
+        [
+          60,
+          2
+        ],
+        [
+          80,
+          2
+        ],
+        [
+          100,
+          2
+        ],
+        [
+          120,
+          2
+        ],
+        [
+          140,
+          2
+        ],
+        [
+          160,
+          2
+        ],
+        [
+          180,
+          2
+        ],
+        [
+          200,
+          2
+        ],
+        [
+          220,
+          3
+        ],
+        [
+          240,
+          4
+        ],
+        [
+          260,
+          5
+        ]
+      ],
+      "terminal": [
+        280,
+        3,
+        0,
+        0
+      ],
+      "rx": [
+        61
+      ]
+    },
+    "rx_full": {
+      "fires": [
+        [
+          10,
+          0
+        ],
+        [
+          40,
+          1
+        ],
+        [
+          60,
+          2
+        ],
+        [
+          80,
+          2
+        ],
+        [
+          100,
+          2
+        ],
+        [
+          120,
+          2
+        ],
+        [
+          140,
+          2
+        ],
+        [
+          160,
+          2
+        ],
+        [
+          180,
+          2
+        ],
+        [
+          200,
+          2
+        ],
+        [
+          220,
+          3
+        ],
+        [
+          240,
+          4
+        ],
+        [
+          260,
+          5
+        ]
+      ],
+      "terminal": [
+        261,
+        23,
+        0,
+        1
+      ],
+      "rx": [
+        61
+      ]
+    },
+    "tx_empty": {
+      "fires": [],
+      "terminal": [
+        10,
+        22,
+        0,
+        1
+      ],
+      "rx": []
+    },
+    "tx_twice": {
+      "fires": [
+        [
+          12,
+          0
+        ]
+      ],
+      "terminal": [
+        19,
+        22,
+        0,
+        1
+      ],
+      "rx": []
+    },
+    "rx_zero": {
+      "fires": [],
+      "terminal": [
+        10,
+        23,
+        0,
+        1
+      ],
+      "rx": []
+    },
+    "branch_true": {
+      "fires": [
+        [
+          10,
+          0
+        ],
+        [
+          20,
+          3
+        ],
+        [
+          29,
+          4
+        ]
+      ],
+      "terminal": [
+        29,
+        1,
+        1,
+        0
+      ],
+      "rx": []
+    },
+    "branch_false": {
+      "fires": [
+        [
+          10,
+          0
+        ],
+        [
+          19,
+          1
+        ],
+        [
+          28,
+          4
+        ]
+      ],
+      "terminal": [
+        28,
+        1,
+        1,
+        0
+      ],
+      "rx": []
+    },
+    "control": {
+      "fires": [
+        [
+          10,
+          0
+        ],
+        [
+          19,
+          1
+        ],
+        [
+          28,
+          1
+        ],
+        [
+          37,
+          2
+        ],
+        [
+          46,
+          5
+        ],
+        [
+          55,
+          3
+        ],
+        [
+          64,
+          2
+        ],
+        [
+          73,
+          5
+        ],
+        [
+          82,
+          3
+        ],
+        [
+          91,
+          4
+        ]
+      ],
+      "terminal": [
+        91,
+        1,
+        1,
+        0
+      ],
+      "rx": []
+    },
+    "zero_loop": {
+      "fires": [],
+      "terminal": [
+        10,
+        19,
+        0,
+        1
+      ],
+      "rx": []
+    },
+    "return_empty": {
+      "fires": [],
+      "terminal": [
+        10,
+        19,
+        0,
+        1
+      ],
+      "rx": []
+    },
+    "nested_call": {
+      "fires": [
+        [
+          10,
+          0
+        ]
+      ],
+      "terminal": [
+        19,
+        19,
+        0,
+        1
+      ],
+      "rx": []
+    },
+    "policy_forbidden": {
+      "fires": [],
+      "terminal": [
+        10,
+        21,
+        0,
+        1
+      ],
+      "rx": []
+    },
+    "policy_od_high": {
+      "fires": [],
+      "terminal": [
+        10,
+        21,
+        0,
+        1
+      ],
+      "rx": []
+    },
+    "fault_priority": {
+      "fires": [],
+      "terminal": [
+        10,
+        19,
+        0,
+        1
+      ],
+      "rx": []
+    },
+    "wait_tie": {
+      "fires": [],
+      "terminal": [
+        15,
+        17,
+        0,
+        1
+      ],
+      "rx": []
+    },
+    "wait_success": {
+      "fires": [
+        [
+          15,
+          0
+        ],
+        [
+          19,
+          1
+        ]
+      ],
+      "terminal": [
+        19,
+        1,
+        1,
+        0
+      ],
+      "rx": []
+    },
+    "wait_pulse": {
+      "fires": [
+        [
+          16,
+          0
+        ],
+        [
+          19,
+          1
+        ]
+      ],
+      "terminal": [
+        19,
+        1,
+        1,
+        0
+      ],
+      "rx": []
+    },
+    "watchdog_wait": {
+      "fires": [],
+      "terminal": [
+        2000000,
+        16,
+        0,
+        1
+      ],
+      "rx": []
+    },
+    "watchdog_term": {
+      "fires": [
+        [
+          1999999,
+          0
+        ]
+      ],
+      "terminal": [
+        2000000,
+        16,
+        0,
+        1
+      ],
+      "rx": []
+    },
+    "finalfill_hit": {
+      "fires": [
+        [
+          18,
+          0
+        ],
+        [
+          20,
+          1
+        ],
+        [
+          29,
+          2
+        ]
+      ],
+      "terminal": [
+        29,
+        1,
+        1,
+        0
+      ],
+      "rx": []
+    },
+    "finalfill_late": {
+      "fires": [
+        [
+          18,
+          0
+        ]
+      ],
+      "terminal": [
+        20,
+        19,
+        0,
+        1
+      ],
+      "rx": []
+    },
+    "tx_due_unready": {
+      "fires": [],
+      "terminal": [
+        10,
+        19,
+        0,
+        1
+      ],
+      "rx": []
+    },
+    "rx_full16": {
+      "fires": [
+        [
+          10,
+          0
+        ],
+        [
+          40,
+          1
+        ],
+        [
+          60,
+          2
+        ],
+        [
+          80,
+          2
+        ],
+        [
+          100,
+          2
+        ],
+        [
+          120,
+          2
+        ],
+        [
+          140,
+          2
+        ],
+        [
+          160,
+          2
+        ],
+        [
+          180,
+          2
+        ],
+        [
+          200,
+          2
+        ],
+        [
+          220,
+          2
+        ],
+        [
+          240,
+          2
+        ],
+        [
+          260,
+          2
+        ],
+        [
+          280,
+          2
+        ],
+        [
+          300,
+          2
+        ],
+        [
+          320,
+          2
+        ],
+        [
+          340,
+          2
+        ],
+        [
+          360,
+          2
+        ]
+      ],
+      "terminal": [
+        361,
+        23,
+        0,
+        1
+      ],
+      "rx": [
+        61,
+        61,
+        61,
+        61,
+        61,
+        61,
+        61,
+        61,
+        61,
+        61,
+        61,
+        61,
+        61,
+        61,
+        61,
+        61
+      ]
+    }
+  }
+}

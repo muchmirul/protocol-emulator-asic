@@ -1,0 +1,203 @@
+{
+  "date": "2026-10-30",
+  "status": "six_variants_passed_stated_directed_bounds",
+  "scope": "Isolated byte-store to held-record primitive; no G1 host/reset or G2 acceptance claim",
+  "source_independence": "DUT header only inspected; no DUT implementation source read to derive tests; no ChipSim oracle; zero hierarchical reads/writes",
+  "input_sha256": {
+    "/home/dev/protocol-emulator-asic/examples/g2-connected-model/g2_record_fetch.sv": "197b805d23d834724d05fde53a02679e79c5635fc63e7b20d31e87be57815150",
+    "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g2-execution-2026-10-30/record-fetch-checker/record_fetch_checker.sv": "7bd0845d839dc1fa8e65706863c837cb1d78299f8c5ca9be4634b15646abb59b",
+    "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g2-execution-2026-10-30/record-fetch-contract.md": "9ccf38678eae7c4a06a26c54b97942f1fabb20ef033e85dc921c1ca832194884"
+  },
+  "input_sha256_after_runs": {
+    "/home/dev/protocol-emulator-asic/examples/g2-connected-model/g2_record_fetch.sv": "197b805d23d834724d05fde53a02679e79c5635fc63e7b20d31e87be57815150",
+    "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g2-execution-2026-10-30/record-fetch-checker/record_fetch_checker.sv": "7bd0845d839dc1fa8e65706863c837cb1d78299f8c5ca9be4634b15646abb59b",
+    "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g2-execution-2026-10-30/record-fetch-contract.md": "9ccf38678eae7c4a06a26c54b97942f1fabb20ef033e85dc921c1ca832194884"
+  },
+  "variants": [
+    {
+      "store_bytes": 128,
+      "record_bytes": 4,
+      "run_dir": "runs/acceptance-s128-r4-01",
+      "compile_exit_code": 0,
+      "simulation_exit_code": 0,
+      "metrics": {
+        "STORE": 128,
+        "RECORD": 4,
+        "edges": 2313,
+        "checks": 78433,
+        "accepted": 169,
+        "consumed": 52,
+        "completed": 87,
+        "reads": 507,
+        "assemblies": 462,
+        "errors": 341,
+        "writes": 525
+      }
+    },
+    {
+      "store_bytes": 128,
+      "record_bytes": 8,
+      "run_dir": "runs/acceptance-s128-r8-01",
+      "compile_exit_code": 0,
+      "simulation_exit_code": 0,
+      "metrics": {
+        "STORE": 128,
+        "RECORD": 8,
+        "edges": 3183,
+        "checks": 110935,
+        "accepted": 161,
+        "consumed": 48,
+        "completed": 83,
+        "reads": 1029,
+        "assemblies": 972,
+        "errors": 361,
+        "writes": 665
+      }
+    },
+    {
+      "store_bytes": 128,
+      "record_bytes": 16,
+      "run_dir": "runs/acceptance-s128-r16-01",
+      "compile_exit_code": 0,
+      "simulation_exit_code": 0,
+      "metrics": {
+        "STORE": 128,
+        "RECORD": 16,
+        "edges": 5715,
+        "checks": 205171,
+        "accepted": 193,
+        "consumed": 64,
+        "completed": 99,
+        "reads": 2505,
+        "assemblies": 2424,
+        "errors": 377,
+        "writes": 945
+      }
+    },
+    {
+      "store_bytes": 256,
+      "record_bytes": 4,
+      "run_dir": "runs/acceptance-s256-r4-01",
+      "compile_exit_code": 0,
+      "simulation_exit_code": 0,
+      "metrics": {
+        "STORE": 256,
+        "RECORD": 4,
+        "edges": 2921,
+        "checks": 99041,
+        "accepted": 233,
+        "consumed": 84,
+        "completed": 119,
+        "reads": 635,
+        "assemblies": 590,
+        "errors": 309,
+        "writes": 909
+      }
+    },
+    {
+      "store_bytes": 256,
+      "record_bytes": 8,
+      "run_dir": "runs/acceptance-s256-r8-01",
+      "compile_exit_code": 0,
+      "simulation_exit_code": 0,
+      "metrics": {
+        "STORE": 256,
+        "RECORD": 8,
+        "edges": 3743,
+        "checks": 130007,
+        "accepted": 193,
+        "consumed": 64,
+        "completed": 99,
+        "reads": 1157,
+        "assemblies": 1100,
+        "errors": 345,
+        "writes": 1049
+      }
+    },
+    {
+      "store_bytes": 256,
+      "record_bytes": 16,
+      "run_dir": "runs/acceptance-s256-r16-01",
+      "compile_exit_code": 0,
+      "simulation_exit_code": 0,
+      "metrics": {
+        "STORE": 256,
+        "RECORD": 16,
+        "edges": 6251,
+        "checks": 223475,
+        "accepted": 209,
+        "consumed": 72,
+        "completed": 107,
+        "reads": 2633,
+        "assemblies": 2552,
+        "errors": 369,
+        "writes": 1329
+      }
+    }
+  ],
+  "acceptance_totals": {
+    "edges": 24126,
+    "checks": 847062,
+    "accepted": 1158,
+    "consumed": 384,
+    "completed": 594,
+    "reads": 8466,
+    "assemblies": 8100,
+    "errors": 2102,
+    "writes": 5422
+  },
+  "negative_expectations": [
+    {
+      "run": "negative-s128-r4",
+      "directory": "runs/negative-latency-s128-r4-01",
+      "exit_code": 1,
+      "expected_named_failure": true
+    },
+    {
+      "run": "negative-s128-r8",
+      "directory": "runs/negative-latency-s128-r8-01",
+      "exit_code": 1,
+      "expected_named_failure": true
+    },
+    {
+      "run": "negative-s128-r16",
+      "directory": "runs/negative-latency-s128-r16-01",
+      "exit_code": 1,
+      "expected_named_failure": true
+    },
+    {
+      "run": "negative-s256-r4",
+      "directory": "runs/negative-latency-s256-r4-01",
+      "exit_code": 1,
+      "expected_named_failure": true
+    },
+    {
+      "run": "negative-s256-r8",
+      "directory": "runs/negative-latency-s256-r8-01",
+      "exit_code": 1,
+      "expected_named_failure": true
+    },
+    {
+      "run": "negative-s256-r16",
+      "directory": "runs/negative-latency-s256-r16-01",
+      "exit_code": 1,
+      "expected_named_failure": true
+    }
+  ],
+  "compact_native_capture": {
+    "run_dir": "runs/compact-s128-r4-01",
+    "exit_code": 0,
+    "edges": 33,
+    "checks": 1117,
+    "vcd": "runs/compact-s128-r4-01/trace.vcd",
+    "chipsim_combined_session": "Not generated by this child; parent may link native VCD/source evidence"
+  },
+  "limits": [
+    "Six deterministic finite variants, directed matrix rather than full state/input or arbitrary trace proof.",
+    "No-array-clear after clear_control cannot be dynamically observed through lawful public reload; parent source review required.",
+    "Local reject_now/veto tested; no global consumer wiring or full-chip fault guarantee.",
+    "Memory/record data uninitialized; synchronous clear required before operations, no silicon power-up assumption.",
+    "No actual protocol peer/timing, host wire/CRC/COMMIT, physical macro, reset release, STOP/watchdog, area or physical qualification.",
+    "AI checker independence is not human certification; no G1/G2 acceptance claim."
+  ]
+}

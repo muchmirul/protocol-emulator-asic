@@ -1,0 +1,51 @@
+# Candidate-B experimental 64-bit rows; not a timing/execution pass
+# 128 bytes; entry byte 0; CRC 3347
+# row byte 64-bit-word       physical bytes (lowest address first) label/kind
+00 000 810b090bc809c000 00 c0 09 c8 0b 09 0b 81 setup SET
+    {"D": 9, "L0_value": 0, "L0_write": 0, "L1_value": 7, "L1_write": 1, "O": 11, "W": 11, "phase_reset": 0, "route_enable": 1, "route_open_drain": 0, "route_pin": 1, "route_write": 1, "target": 1, "wait_origin_reset": 0}
+    # Untimed startup. L1 counts first7 captures; eighth capture has explicit row for outer-byte loop.
+01 008 2000000a00000000 00 00 00 00 0a 00 00 20 outer_count DATA
+    {"due": 0, "flow": 0, "immediate": 0, "operation": 5, "phase_reset": 0, "target": 0}
+    # Actual initialized TX remaining1..16 becomes outer-byte L0.
+02 010 2000000200000000 00 00 00 00 02 00 00 20 tx_load DATA
+    {"due": 0, "flow": 0, "immediate": 0, "operation": 1, "phase_reset": 0, "target": 0}
+    # Untimed real registered TX response; no payload literal.
+03 018 8408000800002000 00 20 00 00 08 00 08 84 cs_assert SET
+    {"D": 0, "L0_value": 0, "L0_write": 0, "L1_value": 0, "L1_write": 0, "O": 8, "W": 8, "phase_reset": 1, "route_enable": 0, "route_open_drain": 0, "route_pin": 0, "route_write": 0, "target": 4, "wait_origin_reset": 0}
+    # CS assertion anchors phase after cold startup/TX read.
+04 020 0001700010001020 20 10 00 10 00 70 01 00 first_change ACT
+    {"D": 0, "O": 1, "W": 1, "drive": 1, "due": 11, "flow": 0, "input_pin": 0, "lsb_first": 0, "phase_reset": 1, "serial_mode": 0, "target": 0}
+    # First leading falling edge drives old Shift[7].
+05 028 000156b010101440 40 14 10 10 b0 56 01 00 capture ACT
+    {"D": 1, "O": 1, "W": 1, "drive": 0, "due": 10, "flow": 3, "input_pin": 2, "lsb_first": 0, "phase_reset": 1, "serial_mode": 1, "target": 11}
+    # Seven trailing rising captures bits7..1. Final visit falls through to eighth leading edge.
+06 030 0001500010001020 20 10 00 10 00 50 01 00 final_change ACT
+    {"D": 0, "O": 1, "W": 1, "drive": 1, "due": 10, "flow": 0, "input_pin": 0, "lsb_first": 0, "phase_reset": 1, "serial_mode": 0, "target": 0}
+    # Eighth leading edge drives old Shift[7], original last payload bit0.
+07 038 000154c010101440 40 14 10 10 c0 54 01 00 final_capture ACT
+    {"D": 1, "O": 1, "W": 1, "drive": 0, "due": 10, "flow": 2, "input_pin": 2, "lsb_first": 0, "phase_reset": 1, "serial_mode": 1, "target": 12}
+    # Eighth trailing capture produces complete RX; old outer L0 predicts nextRX or final CS lag path.
+08 040 0001700080808000 00 80 80 80 00 70 01 00 cs_deassert ACT
+    {"D": 8, "O": 8, "W": 8, "drive": 0, "due": 11, "flow": 0, "input_pin": 0, "lsb_first": 0, "phase_reset": 1, "serial_mode": 0, "target": 0}
+    # Direct final-byte path preserves11tick CS lag without RX/branch rows in this window.
+09 048 2000000400000000 00 00 00 00 04 00 00 20 final_rx DATA
+    {"due": 0, "flow": 0, "immediate": 0, "operation": 2, "phase_reset": 0, "target": 0}
+    # Publish last complete received byte before TERM.
+10 050 a010000000000000 00 00 00 00 00 00 10 a0 done TERM
+    {"fault": 0, "reason": 1}
+    # Terminal request only; waveform/tolerance proof remains separate.
+11 058 0001525010001020 20 10 00 10 50 52 01 00 change ACT
+    {"D": 0, "O": 1, "W": 1, "drive": 1, "due": 10, "flow": 1, "input_pin": 0, "lsb_first": 0, "phase_reset": 1, "serial_mode": 0, "target": 5}
+    # Six intermediate leading changes, known jump back to capture.
+12 060 2000000400000000 00 00 00 00 04 00 00 20 next_rx DATA
+    {"due": 0, "flow": 0, "immediate": 0, "operation": 2, "phase_reset": 0, "target": 0}
+    # Publish completed byte before replacement; CS low, SCLK at CPOL.
+13 068 2000000200000000 00 00 00 00 02 00 00 20 next_tx DATA
+    {"due": 0, "flow": 0, "immediate": 0, "operation": 1, "phase_reset": 0, "target": 0}
+    # Untimed real TX read/response consumes bounded portion of byte idle interval.
+14 070 8f0000000009c000 00 c0 09 00 00 00 00 8f next_bits SET
+    {"D": 0, "L0_value": 0, "L0_write": 0, "L1_value": 7, "L1_write": 1, "O": 0, "W": 0, "phase_reset": 0, "route_enable": 0, "route_open_drain": 0, "route_pin": 0, "route_write": 0, "target": 15, "wait_origin_reset": 0}
+    # Reset only bit counter, not phase origin at last trailing edge.
+15 078 001b925010001020 20 10 00 10 50 92 1b 00 next_change ACT
+    {"D": 0, "O": 1, "W": 1, "drive": 1, "due": 220, "flow": 1, "input_pin": 0, "lsb_first": 0, "phase_reset": 1, "serial_mode": 0, "target": 5}
+    # Next first leading change:10 normal half-cycle+210 additional idle ticks after last trailing edge.

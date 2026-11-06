@@ -1,0 +1,16 @@
+{
+  "scope": "self-authored adapter causal sanity, not independent checker or G1 acceptance",
+  "tests": "full-capacity patterned load and every byte read; simultaneous address-load/write uses old address; alternating ena does not gate; R=8 latency; cancel; sync clear only; initial invalid data unknown",
+  "variants": {
+    "128": {
+      "compile_exit": 0,
+      "simulation_exit": 0,
+      "output": "ADAPTER_PASS capacity=128 edges=595 checks=1062\n/home/dev/protocol-emulator-asic-g2-physical/record-fetch-20261030/ff128/test/adapter_sanity.sv:61: $finish called at 12835000 (1ps)\n"
+    },
+    "256": {
+      "compile_exit": 0,
+      "simulation_exit": 0,
+      "output": "ADAPTER_PASS capacity=256 edges=1171 checks=2086\n/home/dev/protocol-emulator-asic-g2-physical/record-fetch-20261030/ff256/test/adapter_sanity.sv:61: $finish called at 25251000 (1ps)\n"
+    }
+  }
+}

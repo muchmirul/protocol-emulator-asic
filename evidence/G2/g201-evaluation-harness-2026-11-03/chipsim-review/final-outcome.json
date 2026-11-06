@@ -1,0 +1,84 @@
+{
+  "format": "g201-private-native-debug-attempt",
+  "version": 1,
+  "scope": "unchanged existing B64 happy observation fixture; not architecture/G2 acceptance",
+  "capture_directory": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-completion-20261103T082820Z/b64-chipsim-native-20261103T085709788148Z",
+  "attempts": 1,
+  "native": {
+    "assembler_exit": 0,
+    "compile_exit": 0,
+    "simulation_exit": 0,
+    "simulation_message": "VCD info: dumpfile /home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-completion-20261103T082820Z/b64-chipsim-native-20261103T085709788148Z/trace.vcd opened for output.\nFIXTURE_RUN_ENTRY time_ns=1925.000 scenario=happy length=32\nFIXTURE_FINISH scenario=happy done=1 fault=0 reason=01 ticks=49 tx=1 rx=0 rx_valid=0 rx_data=00\n/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-completion-20261103T082820Z/b64-chipsim-native-20261103T085709788148Z/sources/b64_harness_tb.sv:116: $finish called at 6927000 (1ps)\n"
+  },
+  "collector": {
+    "exit": 1,
+    "outcome": "invalid native event recording, not valid PARTIAL",
+    "error": "HDL debug: process event lacks an elaborated process.",
+    "unmapped_process_id": "p:",
+    "unmapped_process_events": 12,
+    "events": 4220,
+    "observe_declarations": 501,
+    "raw_objects": 1251,
+    "raw_design_edges": 2435,
+    "validated_events": 0,
+    "debug_json_emitted": false,
+    "workarounds": "none; no dropped events, synthesized processes, removed signals, changed limits or source/tool patches"
+  },
+  "fallback": {
+    "session": "failed-source-only.session.json",
+    "snapshot": "failed-source-wave-120x40.txt",
+    "creation_exit": 0,
+    "snapshot_exit": 0,
+    "meaning": "source/diagnostic browsing only, zero events/zero RTL; no old-shift combined cursor; not successful source+RTL+wave review"
+  },
+  "comparison": {
+    "exit": 0,
+    "match": true,
+    "ports": 47,
+    "samples": 421,
+    "range_fs": {
+      "from": "0",
+      "to": "6927000000"
+    },
+    "input_differences": 0,
+    "output_differences": 0,
+    "unavailable": 0,
+    "meaning": "Only mapped dumped signals and held values in the compared interval. Delta-cycle history and unlisted signals are not compared; this is not whole-design equivalence."
+  },
+  "old_shift_witness": {
+    "edge": 69,
+    "time_ps_settled": 3425001,
+    "old_pc": 1,
+    "old_run_ticks": 29,
+    "post_run_ticks": 30,
+    "old_shift_hex": "A6",
+    "post_shift_hex": "4D",
+    "old_driven": 0,
+    "post_driven": 1,
+    "post_pin_value_hex": "01",
+    "post_pin_oe_hex": "01",
+    "basis": "trace.jsonl native SV observer record; not validated ChipSim event capture"
+  },
+  "identity": {
+    "source_identity": "source-identity.json",
+    "final_source_identity": "final-source-identity.json",
+    "image_identity": "image-identity.json",
+    "stock_identity": "stock-identity.json",
+    "tool_identity": "tool-identity.json"
+  },
+  "assumptions_and_constants": "Existing experimental happy fixture only: nominal20MHz/256-byte B64/32-byte image/due30/timeout80/TX1/RXcap1/1ps settled sample/10ns pulse/100tick observation. No constants or source changed by this child. No full protocol/safety/physical/formal claim.",
+  "limits": "capture-limits.json",
+  "raw_audit": "raw-stream-audit.json",
+  "waveform_snapshot_initial": {
+    "exit": 1,
+    "error": "Unknown view signals",
+    "artifacts": "vcd-snapshot-result.json and waveform-only-120x40.txt retained; display-only error, not HDL recapture"
+  },
+  "final_display_correction": "display-correction.json",
+  "final_readme": "README.md",
+  "valid_event_capture": false,
+  "combined_review_at_old_shift": "not available; collector rejected unmapped process",
+  "portable_session_type": "failed source-only diagnostic",
+  "repository_writes_by_child": false,
+  "original_capture_overwritten": false
+}

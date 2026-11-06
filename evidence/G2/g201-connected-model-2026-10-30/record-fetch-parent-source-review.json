@@ -1,0 +1,10 @@
+{
+  "source_sha256": "197b805d23d834724d05fde53a02679e79c5635fc63e7b20d31e87be57815150",
+  "no_array_clear": "byte_store has one nonblocking assignment under legal off-execution write; no initialization or clear loop",
+  "invalid_data": "record_data and response_data not reset/initialized, consumer validity required",
+  "widths": "9-bit endpoint and loaded count, explicit R-inclusive issued/assembly counters",
+  "latency": "one registered byte response then old-response assembly; no bypass",
+  "priority": "clear > cancel/reject > inactive/load > active fetch/consume/progress",
+  "same_edge_fault": "reject_now gates all local effects; global composition not yet tested",
+  "limits": "static source review only; wait independent simulation and physical measurements"
+}

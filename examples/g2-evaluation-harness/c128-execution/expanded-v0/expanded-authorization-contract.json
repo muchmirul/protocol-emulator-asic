@@ -1,0 +1,63 @@
+{
+  "schema": "g201-c128-expanded-authorization-contract-v1",
+  "status": "AUTHORINGONLY; currentrootHOLDdeniesexecution",
+  "workflow": [
+    "author passive inputs under HOLD; no attempt creation",
+    "root GO_PREPARE_ONLY binds exact case/readiness/current runner and prepare-only commands",
+    "prepare immutable copy-only attempt with full inventory and command plan; no subprocess",
+    "root GO_SCOPED_DUT_EXECUTION binds exact unique attempt path and full inventory SHA",
+    "execute existing frozen attempt; re-read stable authorization SHA before every command"
+  ],
+  "required_cli": [
+    "run-expanded.py --authorization ROOTFILE prepare --case CASE --checker CHECKER --schema SCHEMA --readiness READINESS --artifacts CDIR --authority AUTHDIR [--image-mode assembler|manual-raw]",
+    "run-expanded.py --authorization ROOTFILE execute --attempt FROZENATTEMPT"
+  ],
+  "root_schema": "g201-root-execution-authorization-v1",
+  "required_root_status": "GO_SCOPED_DUT_EXECUTION",
+  "grant_location": "C.allowed_cases[case_id]",
+  "grant_exact_keys": {
+    "case_sha256": "Exactfullcaseartifacthash",
+    "candidate_sha256": "Correctedcandidatehash",
+    "readiness_sha256": "Independentreadinessdocumenthash",
+    "inventory_sha256": "SHA256offrozenprebuildsource-inventory.json(allconsumedsources+generatedstimulus+case/program/schema/expectation+tools+commandplan)",
+    "commands": [
+      "tool-identity",
+      "assemble",
+      "compile",
+      "native",
+      "independent-check"
+    ],
+    "attempt_path": "Exact unique prepared absolute attempt path"
+  },
+  "readiness_content": "Only four explicit independent readiness schemas (initial/common/resident/raw) are supported. READY_FROZEN_CHECKER_ONLY/ready:true/C128/case_ids/sources required; no descriptive common-readiness coercion. Each selected case/checker/schema/program/expectations path AND SHA joins its own copied absolute hierarchy and explicit family metadata. Immutable source snapshots and referenced freeze/catalog/source-identity/original-readiness documents are copied and hashed. Nonconsumed ac-execution-independent/residual drafts are not copied for any short route; long remains hardrejected.",
+  "command_gate": "Root authorization SHA remains byte-for-byte unchanged from execution start, checked before every producer/checker command. Rehash frozen AND original live consumed source/authority closure, stage, command plan, readiness selected-role paths, actual launch/post-activate PATH resolution/executable/activation/wrapper/backend files, and completed producer outputs. Current root GO separately bound, not added as old-HOLD live closure. Completed producer manifest excludes checker command; separate checker receipt records consumed manifest SHA.",
+  "preparation": "prepare copies/serializes public inputs only. No DUT/model/project imports or subprocesses. execute consumes only an existing frozen manifest with exact case/readiness/fullinventory grant.",
+  "constants_changed": [],
+  "prepare_grant": {
+    "root_status": "GO_PREPARE_ONLY",
+    "location": "C.prepare_cases[case_id]",
+    "exact_keys": {
+      "case_sha256": "Selected case or initial unchanged config SHA",
+      "readiness_sha256": "Immutable independently frozen readiness SHA",
+      "runner_sha256": "Current run-expanded.py SHA",
+      "commands": [
+        "prepare-only"
+      ],
+      "artifacts_parent": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/C"
+    },
+    "denial": "HOLD denied before mkdir or file creation",
+    "artifact_parent_rule": "--artifacts.resolve must equal designated root integration private C directory; prepare grant binds that exact parent. No arbitrary artifact parent accepted."
+  },
+  "producer": "Ordinary source is assembled officially. Expected manual words are reference-only and compared separately before DUT. A postassembly finite public materializer consumes public-fixture.json and actual produced bin/hex, not expectations/manualimage, then TB loads actual produced hex through public image_we. Explicit raw source only under narrow ac-defect-regressions program.raw_record_words_hex; no assembler fallback. Annotated ordinary byte patches are separate declared before/after outputs/receipt.",
+  "designated_authorization_path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/root-current-execution-authorization.json",
+  "authorization_path_rule": "--authorization must resolve exactly to designated_authorization_path; only its parsed schema/content may grant. Preserve current SHA independently per invocation and before every command; no self-referential future GO hash in consumed closure.",
+  "single_use": "Exclusive execution-claim.json x-mode creation uses O_EXCL before first command, flush+fsync; refuse existing claim even if history empty. No retry/resume/clone; preserve failed attempt and request fresh preparation.",
+  "host_events": "Case author supplies explicit fixed-time assert+deassert host_events, including rx_read_address0 on narrow RUN-read assertion. General persistent event semantics unchanged; no automatic deassert, no PC/fire/terminal trigger, no mixing public_command_events for narrow host pulses.",
+  "readiness_schemas": {
+    "initial": "g201-independent-corrected-initial-adapter-readiness-v1",
+    "common": "g201-independent-fresh-common-readiness-v1",
+    "resident": "c128-resident-readiness-v1",
+    "raw": "g201-ac-defect-regressions-readiness-v1"
+  },
+  "initial_readiness": "The new metadata-only initial adapter readiness has exactly nine unchanged oracle files in one old-v2 hierarchy; distinct authorities/source-identity/readback/original-readiness remain separate copied hash bindings. --legacy-smoke is required; original tb.sv/237 clocks, official assembler and unchanged590ef checker with no --case remain exact."
+}

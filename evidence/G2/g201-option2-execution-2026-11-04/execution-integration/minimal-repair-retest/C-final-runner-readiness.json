@@ -1,0 +1,438 @@
+{
+  "schema": "g201-c128-repaired-final-authoring-readiness-v1",
+  "created_utc": "2026-11-04T09:00:42.448258+00:00",
+  "status": "FINAL_STABLE_RECEIPT_REPAIRED_AUTHORING_READY_FOR_READONLY_REVIEW_ONLY",
+  "ready": true,
+  "source_edits_paused": true,
+  "preparation_authorized": false,
+  "execution_authorized": false,
+  "root_authority": {
+    "designated_path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/root-current-execution-authorization.json",
+    "observed_sha256": "32cc2877bcbd122cf9fc32de8c1c25ac9c5b2e514539e3456aee523fb958ac3b",
+    "observed_status": "HOLD_AFTER_LIMITED_TEST_FAILURES",
+    "snapshot": {
+      "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/minimal-repair-retest-20261104T084138113376Z/C/runner-freeze-20261104T085602252096Z/root-authorization-at-authoring.json",
+      "sha256": "32cc2877bcbd122cf9fc32de8c1c25ac9c5b2e514539e3456aee523fb958ac3b",
+      "bytes": 10773
+    }
+  },
+  "runner": {
+    "path": "/home/dev/protocol-emulator-asic/examples/g2-evaluation-harness/c128-execution/run-expanded.py",
+    "sha256": "972be4a35b20678af8709774ca9a92ec75a68cb53334da0205eff7381b7e2189",
+    "bytes": 37976
+  },
+  "runner_sha256": "972be4a35b20678af8709774ca9a92ec75a68cb53334da0205eff7381b7e2189",
+  "candidate": {
+    "path": "/home/dev/protocol-emulator-asic/examples/g2-connected-model/candidate-c/runtime/g2_c128.sv",
+    "sha256": "1ff81bd578b7334f0573c4c83f8de8d17367d7932b4acc80924ac247ee89a253",
+    "bytes": 21371
+  },
+  "profile": {
+    "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/common-profile-before-implementation.json",
+    "sha256": "a142d8cfa1156906905f2350be173c19b4b233cbe710c9f6ff1e59ea448cb085",
+    "bytes": 6035
+  },
+  "changed_source_paths": [
+    "/home/dev/protocol-emulator-asic/examples/g2-evaluation-harness/c128-execution/run-expanded.py"
+  ],
+  "receipt_only_delta": [
+    "Optional byte-length binding reads exact bytes once; unchanged default path/SHA contract.",
+    "Completed producer manifest finalized before checker boundary; no later manifest write.",
+    "Exclusive checker-start receipt x-mode, flush+fsync, exact consumed path/SHA256/byte length before launch.",
+    "Exact completed producer manifest path/SHA/length rechecked immediately before and after checker.",
+    "Finished separate receipt retains original consumed path/SHA/length and post-check unchanged flag; mismatch raises and stops.",
+    "Historical missing-length receipts/manifests preserved, never retrofitted."
+  ],
+  "before_source": {
+    "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/minimal-repair-retest-20261104T084138113376Z/C/run-expanded.before.py",
+    "sha256": "703b6a3e8f1edd0c3d4ca36a2971c1f62555f8412a871b24b06e9de757b11aeb",
+    "bytes": 37339
+  },
+  "after_source": {
+    "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/minimal-repair-retest-20261104T084138113376Z/C/run-expanded.after.py",
+    "sha256": "972be4a35b20678af8709774ca9a92ec75a68cb53334da0205eff7381b7e2189",
+    "bytes": 37976
+  },
+  "targeted_diff": {
+    "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/minimal-repair-retest-20261104T084138113376Z/C/run-expanded-receipt-repair.diff",
+    "sha256": "27524ee66a2ad17312177588eec1d8cec674661c4438926d42e1707b0e187691",
+    "bytes": 3937
+  },
+  "source_repair_synthetic_report": {
+    "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/minimal-repair-retest-20261104T084138113376Z/C/receipt-repair-source-and-synthetic.json",
+    "sha256": "21726c5cda5d40e35e5f799a7027c98c6960c86d7aaa4d6541d868f8b1b4e67b",
+    "bytes": 10194
+  },
+  "synthetic_command": {
+    "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/minimal-repair-retest-20261104T084138113376Z/C/synthetic-receipts-command.json",
+    "sha256": "a6bfd3361f583b75b0d9ac39cfa8a96619668d73a87ab9214a112599bad03ebe",
+    "bytes": 2125
+  },
+  "synthetic_evidence": {
+    "tests": 7,
+    "exit_code": 0,
+    "only_fake_subprocess_and_temporary_fabricated_manifests": true,
+    "native_evidence": false,
+    "no_additional_test_after_single_freeze": true
+  },
+  "sources": [
+    {
+      "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/source-review/root-runner-C-findings-disposition.md",
+      "sha256": "95906331350deb4f1688e7adda454be28b079306f4795909864102cec3bb4865",
+      "bytes": 2631,
+      "snapshot": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/minimal-repair-retest-20261104T084138113376Z/C/runner-freeze-20261104T085602252096Z/sources/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/source-review/root-runner-C-findings-disposition.md",
+      "snapshot_sha256": "95906331350deb4f1688e7adda454be28b079306f4795909864102cec3bb4865",
+      "consumed_by": [
+        "scalar-smoke",
+        "c128-fault00",
+        "c128-fault01",
+        "c128-fault-unused11",
+        "c128-runread-gpio",
+        "c128-runread-tx-response"
+      ],
+      "authoring_only_direct_review_support": false
+    },
+    {
+      "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/source-review/runner-C-independent-review.md",
+      "sha256": "cf83a90eeeabf08e3dd527f760b99cd5ea6c14cdd99c67a68bda116cb7242c67",
+      "bytes": 22661,
+      "snapshot": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/minimal-repair-retest-20261104T084138113376Z/C/runner-freeze-20261104T085602252096Z/sources/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/source-review/runner-C-independent-review.md",
+      "snapshot_sha256": "cf83a90eeeabf08e3dd527f760b99cd5ea6c14cdd99c67a68bda116cb7242c67",
+      "consumed_by": [],
+      "authoring_only_direct_review_support": true
+    },
+    {
+      "path": "/home/dev/protocol-emulator-asic/.venv/bin/activate",
+      "sha256": "5e57558453e64596e77cde357b372171461743f4c9963229c28b8154804236c5",
+      "bytes": 4091,
+      "snapshot": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/minimal-repair-retest-20261104T084138113376Z/C/runner-freeze-20261104T085602252096Z/sources/home/dev/protocol-emulator-asic/.venv/bin/activate",
+      "snapshot_sha256": "5e57558453e64596e77cde357b372171461743f4c9963229c28b8154804236c5",
+      "consumed_by": [],
+      "authoring_only_direct_review_support": true
+    },
+    {
+      "path": "/home/dev/protocol-emulator-asic/examples/g2-connected-model/candidate-c/runtime/g2_c128.sv",
+      "sha256": "1ff81bd578b7334f0573c4c83f8de8d17367d7932b4acc80924ac247ee89a253",
+      "bytes": 21371,
+      "snapshot": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/minimal-repair-retest-20261104T084138113376Z/C/runner-freeze-20261104T085602252096Z/sources/home/dev/protocol-emulator-asic/examples/g2-connected-model/candidate-c/runtime/g2_c128.sv",
+      "snapshot_sha256": "1ff81bd578b7334f0573c4c83f8de8d17367d7932b4acc80924ac247ee89a253",
+      "consumed_by": [
+        "scalar-smoke",
+        "c128-fault00",
+        "c128-fault01",
+        "c128-fault-unused11",
+        "c128-runread-gpio",
+        "c128-runread-tx-response"
+      ],
+      "authoring_only_direct_review_support": false
+    },
+    {
+      "path": "/home/dev/protocol-emulator-asic/examples/g2-evaluation-harness/c128-execution/cost.json",
+      "sha256": "b23f5c5d8d9be3d343e1c5a94fd8db8de6a0b719c1df2dc9c458ebf3efb9cb75",
+      "bytes": 4238,
+      "snapshot": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/minimal-repair-retest-20261104T084138113376Z/C/runner-freeze-20261104T085602252096Z/sources/home/dev/protocol-emulator-asic/examples/g2-evaluation-harness/c128-execution/cost.json",
+      "snapshot_sha256": "b23f5c5d8d9be3d343e1c5a94fd8db8de6a0b719c1df2dc9c458ebf3efb9cb75",
+      "consumed_by": [
+        "scalar-smoke",
+        "c128-fault00",
+        "c128-fault01",
+        "c128-fault-unused11",
+        "c128-runread-gpio",
+        "c128-runread-tx-response"
+      ],
+      "authoring_only_direct_review_support": false
+    },
+    {
+      "path": "/home/dev/protocol-emulator-asic/examples/g2-evaluation-harness/c128-execution/emit_manual_image.py",
+      "sha256": "0e4aa4ea1215ddb34e1bba25ec1d186611535e2dce62589cbd57d4cbd70d7bc2",
+      "bytes": 2297,
+      "snapshot": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/minimal-repair-retest-20261104T084138113376Z/C/runner-freeze-20261104T085602252096Z/sources/home/dev/protocol-emulator-asic/examples/g2-evaluation-harness/c128-execution/emit_manual_image.py",
+      "snapshot_sha256": "0e4aa4ea1215ddb34e1bba25ec1d186611535e2dce62589cbd57d4cbd70d7bc2",
+      "consumed_by": [
+        "scalar-smoke",
+        "c128-fault00",
+        "c128-fault01",
+        "c128-fault-unused11",
+        "c128-runread-gpio",
+        "c128-runread-tx-response"
+      ],
+      "authoring_only_direct_review_support": false
+    },
+    {
+      "path": "/home/dev/protocol-emulator-asic/examples/g2-evaluation-harness/c128-execution/expanded-v0/README.md",
+      "sha256": "700dfd644936d66ade709d774c597f97fe18447b3edbb1863bfc3647a89ce235",
+      "bytes": 4424,
+      "snapshot": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/minimal-repair-retest-20261104T084138113376Z/C/runner-freeze-20261104T085602252096Z/sources/home/dev/protocol-emulator-asic/examples/g2-evaluation-harness/c128-execution/expanded-v0/README.md",
+      "snapshot_sha256": "700dfd644936d66ade709d774c597f97fe18447b3edbb1863bfc3647a89ce235",
+      "consumed_by": [
+        "scalar-smoke",
+        "c128-fault00",
+        "c128-fault01",
+        "c128-fault-unused11",
+        "c128-runread-gpio",
+        "c128-runread-tx-response"
+      ],
+      "authoring_only_direct_review_support": false
+    },
+    {
+      "path": "/home/dev/protocol-emulator-asic/examples/g2-evaluation-harness/c128-execution/expanded-v0/expanded-authorization-contract.json",
+      "sha256": "b25db352fcad8a3653172288cd823818093688db1d1707a06d2cf38882c76dd5",
+      "bytes": 6000,
+      "snapshot": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/minimal-repair-retest-20261104T084138113376Z/C/runner-freeze-20261104T085602252096Z/sources/home/dev/protocol-emulator-asic/examples/g2-evaluation-harness/c128-execution/expanded-v0/expanded-authorization-contract.json",
+      "snapshot_sha256": "b25db352fcad8a3653172288cd823818093688db1d1707a06d2cf38882c76dd5",
+      "consumed_by": [
+        "scalar-smoke",
+        "c128-fault00",
+        "c128-fault01",
+        "c128-fault-unused11",
+        "c128-runread-gpio",
+        "c128-runread-tx-response"
+      ],
+      "authoring_only_direct_review_support": false
+    },
+    {
+      "path": "/home/dev/protocol-emulator-asic/examples/g2-evaluation-harness/c128-execution/expanded_fixture.py",
+      "sha256": "db0f2e98a698b32bd75dc1634f085ec9dbbcba77ec761982f9e4406910d24987",
+      "bytes": 6831,
+      "snapshot": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/minimal-repair-retest-20261104T084138113376Z/C/runner-freeze-20261104T085602252096Z/sources/home/dev/protocol-emulator-asic/examples/g2-evaluation-harness/c128-execution/expanded_fixture.py",
+      "snapshot_sha256": "db0f2e98a698b32bd75dc1634f085ec9dbbcba77ec761982f9e4406910d24987",
+      "consumed_by": [
+        "scalar-smoke",
+        "c128-fault00",
+        "c128-fault01",
+        "c128-fault-unused11",
+        "c128-runread-gpio",
+        "c128-runread-tx-response"
+      ],
+      "authoring_only_direct_review_support": false
+    },
+    {
+      "path": "/home/dev/protocol-emulator-asic/examples/g2-evaluation-harness/c128-execution/patch_public_image.py",
+      "sha256": "75cfce2975e116e71fc4bd2ac5786076dff5c8fe04c1a1084c2c84f1c637608e",
+      "bytes": 4498,
+      "snapshot": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/minimal-repair-retest-20261104T084138113376Z/C/runner-freeze-20261104T085602252096Z/sources/home/dev/protocol-emulator-asic/examples/g2-evaluation-harness/c128-execution/patch_public_image.py",
+      "snapshot_sha256": "75cfce2975e116e71fc4bd2ac5786076dff5c8fe04c1a1084c2c84f1c637608e",
+      "consumed_by": [
+        "scalar-smoke",
+        "c128-fault00",
+        "c128-fault01",
+        "c128-fault-unused11",
+        "c128-runread-gpio",
+        "c128-runread-tx-response"
+      ],
+      "authoring_only_direct_review_support": false
+    },
+    {
+      "path": "/home/dev/protocol-emulator-asic/examples/g2-evaluation-harness/c128-execution/run-expanded.py",
+      "sha256": "972be4a35b20678af8709774ca9a92ec75a68cb53334da0205eff7381b7e2189",
+      "bytes": 37976,
+      "snapshot": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/minimal-repair-retest-20261104T084138113376Z/C/runner-freeze-20261104T085602252096Z/sources/home/dev/protocol-emulator-asic/examples/g2-evaluation-harness/c128-execution/run-expanded.py",
+      "snapshot_sha256": "972be4a35b20678af8709774ca9a92ec75a68cb53334da0205eff7381b7e2189",
+      "consumed_by": [
+        "scalar-smoke",
+        "c128-fault00",
+        "c128-fault01",
+        "c128-fault-unused11",
+        "c128-runread-gpio",
+        "c128-runread-tx-response"
+      ],
+      "authoring_only_direct_review_support": false
+    },
+    {
+      "path": "/home/dev/protocol-emulator-asic/examples/g2-evaluation-harness/c128-execution/run.py",
+      "sha256": "ed14e12b3802bd8e131a20ec1fb92e9cbcd245e9a1669c54eeb339986edd2517",
+      "bytes": 9781,
+      "snapshot": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/minimal-repair-retest-20261104T084138113376Z/C/runner-freeze-20261104T085602252096Z/sources/home/dev/protocol-emulator-asic/examples/g2-evaluation-harness/c128-execution/run.py",
+      "snapshot_sha256": "ed14e12b3802bd8e131a20ec1fb92e9cbcd245e9a1669c54eeb339986edd2517",
+      "consumed_by": [
+        "scalar-smoke",
+        "c128-fault00",
+        "c128-fault01",
+        "c128-fault-unused11",
+        "c128-runread-gpio",
+        "c128-runread-tx-response"
+      ],
+      "authoring_only_direct_review_support": false
+    },
+    {
+      "path": "/home/dev/protocol-emulator-asic/examples/g2-evaluation-harness/c128-execution/tb-expanded.sv",
+      "sha256": "52554d2ce3611e4871286c8afd99f6a2edfe1f11dbc22b09a8ce652a50f92644",
+      "bytes": 11890,
+      "snapshot": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/minimal-repair-retest-20261104T084138113376Z/C/runner-freeze-20261104T085602252096Z/sources/home/dev/protocol-emulator-asic/examples/g2-evaluation-harness/c128-execution/tb-expanded.sv",
+      "snapshot_sha256": "52554d2ce3611e4871286c8afd99f6a2edfe1f11dbc22b09a8ce652a50f92644",
+      "consumed_by": [
+        "scalar-smoke",
+        "c128-fault00",
+        "c128-fault01",
+        "c128-fault-unused11",
+        "c128-runread-gpio",
+        "c128-runread-tx-response"
+      ],
+      "authoring_only_direct_review_support": false
+    },
+    {
+      "path": "/home/dev/protocol-emulator-asic/examples/g2-evaluation-harness/c128-execution/tb.sv",
+      "sha256": "4be1bd492ae8467109ce8f4b0d1d4d4bdfda0b41b1b5128f33a1643adb7bcf6d",
+      "bytes": 8052,
+      "snapshot": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/minimal-repair-retest-20261104T084138113376Z/C/runner-freeze-20261104T085602252096Z/sources/home/dev/protocol-emulator-asic/examples/g2-evaluation-harness/c128-execution/tb.sv",
+      "snapshot_sha256": "4be1bd492ae8467109ce8f4b0d1d4d4bdfda0b41b1b5128f33a1643adb7bcf6d",
+      "consumed_by": [
+        "scalar-smoke",
+        "c128-fault00",
+        "c128-fault01",
+        "c128-fault-unused11",
+        "c128-runread-gpio",
+        "c128-runread-tx-response"
+      ],
+      "authoring_only_direct_review_support": false
+    },
+    {
+      "path": "/home/dev/protocol-emulator-asic/examples/g2-evaluation-harness/c128-execution/trace-field-map-expanded.json",
+      "sha256": "4e215bc3bed1da790afa2bde352bdc9002ee29d01407a71fe924014d4bf1950c",
+      "bytes": 8128,
+      "snapshot": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/minimal-repair-retest-20261104T084138113376Z/C/runner-freeze-20261104T085602252096Z/sources/home/dev/protocol-emulator-asic/examples/g2-evaluation-harness/c128-execution/trace-field-map-expanded.json",
+      "snapshot_sha256": "4e215bc3bed1da790afa2bde352bdc9002ee29d01407a71fe924014d4bf1950c",
+      "consumed_by": [
+        "scalar-smoke",
+        "c128-fault00",
+        "c128-fault01",
+        "c128-fault-unused11",
+        "c128-runread-gpio",
+        "c128-runread-tx-response"
+      ],
+      "authoring_only_direct_review_support": false
+    },
+    {
+      "path": "/home/dev/protocol-emulator-asic/examples/g2-evaluation-harness/c128-execution/trace-field-map.json",
+      "sha256": "966b9e800a914e5e377c981b1882db2b57ae317ccfa6ab2ed3e4c2ec475e98e9",
+      "bytes": 7937,
+      "snapshot": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/minimal-repair-retest-20261104T084138113376Z/C/runner-freeze-20261104T085602252096Z/sources/home/dev/protocol-emulator-asic/examples/g2-evaluation-harness/c128-execution/trace-field-map.json",
+      "snapshot_sha256": "966b9e800a914e5e377c981b1882db2b57ae317ccfa6ab2ed3e4c2ec475e98e9",
+      "consumed_by": [
+        "scalar-smoke",
+        "c128-fault00",
+        "c128-fault01",
+        "c128-fault-unused11",
+        "c128-runread-gpio",
+        "c128-runread-tx-response"
+      ],
+      "authoring_only_direct_review_support": false
+    },
+    {
+      "path": "/home/dev/protocol-emulator-asic/scripts/run-tool.sh",
+      "sha256": "ead345e548090d0d6df3460aabc2cc199b70cbbd6923fdcb941e112b1848c6db",
+      "bytes": 916,
+      "snapshot": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/minimal-repair-retest-20261104T084138113376Z/C/runner-freeze-20261104T085602252096Z/sources/home/dev/protocol-emulator-asic/scripts/run-tool.sh",
+      "snapshot_sha256": "ead345e548090d0d6df3460aabc2cc199b70cbbd6923fdcb941e112b1848c6db",
+      "consumed_by": [
+        "scalar-smoke",
+        "c128-fault00",
+        "c128-fault01",
+        "c128-fault-unused11",
+        "c128-runread-gpio",
+        "c128-runread-tx-response"
+      ],
+      "authoring_only_direct_review_support": false
+    }
+  ],
+  "source_index": {
+    "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/minimal-repair-retest-20261104T084138113376Z/C/runner-freeze-20261104T085602252096Z/authoring-source-index.json",
+    "sha256": "f62f9810dcab98b45c1c0329db18959f2c4bd18c00a935e4bf25ca0ef1bf4b92",
+    "bytes": 854906,
+    "files": 404,
+    "consumed_original_union_count": 402,
+    "direct_review_support_only": 2
+  },
+  "tools": {
+    "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/minimal-repair-retest-20261104T084138113376Z/C/runner-freeze-20261104T085602252096Z/authoring-tool-readback.json",
+    "sha256": "ec13987a2c64873f4c00af0b73907d085a3529685248c49f5ce2e39c6de26541",
+    "bytes": 40348,
+    "files": 57,
+    "scope": "known identity and resolution only; not a hermetic OS/packages/shared-libraries/kernel environment"
+  },
+  "independent_readiness_selected": [
+    {
+      "family": "initial",
+      "readiness": {
+        "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/independent/corrected-initial-adapter-readiness-20261104T070759156344Z/readiness.json",
+        "sha256": "2dd00f689df5b244d5873a5952fdac11d0b2d0704c295f518aa58c2e3ac8fdf3",
+        "bytes": 13973
+      },
+      "schema": "g201-independent-corrected-initial-adapter-readiness-v1",
+      "sources": 9,
+      "cases": [
+        "scalar-smoke"
+      ],
+      "unchanged": true
+    },
+    {
+      "family": "raw",
+      "readiness": {
+        "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/minimal-repair-retest-20261104T084138113376Z/narrow/checker-freeze-20261104T084949784112Z/readiness.json",
+        "sha256": "b2c47e10b27f99374836916eb00fe9bc1212e9935396244ccd10f8cf2a4b036d",
+        "bytes": 51649
+      },
+      "schema": "g201-ac-defect-regressions-readiness-v1",
+      "sources": 91,
+      "cases": [
+        "c128-fault00",
+        "c128-fault01",
+        "c128-fault-unused11",
+        "c128-runread-gpio",
+        "c128-runread-tx-response"
+      ],
+      "independent_synthetic_only": true,
+      "old_readiness_preserved": {
+        "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/independent-defect-regressions/checker-freeze-20261104T070329674560Z/readiness.json",
+        "sha256": "33889e5f99a5a03020b6a7e95ddce014cee68541e7b628a331c052caf86a4831"
+      }
+    }
+  ],
+  "role_join_count": 30,
+  "command_plans_authoring_only": {
+    "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/minimal-repair-retest-20261104T084138113376Z/C/runner-freeze-20261104T085602252096Z/command-plans-authoring-only.json",
+    "sha256": "06c61ba557bad02546ee96d5ee03f21253b4182493004ee389a4c3bfa5892117",
+    "bytes": 84268
+  },
+  "exact_unchanged_prepare_source": {
+    "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/minimal-repair-retest-20261104T084138113376Z/C/runner-freeze-20261104T085602252096Z/prepare-command-plan-source.txt",
+    "sha256": "7d24159c608fa1f91df21f009f24f6b880c2a641b33a988ced0dd0d643bfa31b",
+    "bytes": 17556
+  },
+  "terminal_passive_verification": {
+    "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/minimal-repair-retest-20261104T084138113376Z/C/runner-freeze-20261104T085602252096Z/terminal-passive-verification.json",
+    "sha256": "42c7d73a7b6e1365fb21db306367a3bf8533de36e1e27b8f767c06847cd17746",
+    "bytes": 623623
+  },
+  "passive_drift": [],
+  "historical_bindings_verified": {
+    "completed_rejected_roles": 12,
+    "unstarted_prepared_cases": 4,
+    "no_result_repair_or_retry": true
+  },
+  "constants_changed": [],
+  "HDL_changes": [],
+  "Q_change": 0,
+  "assumptions": [
+    "Known tool identities do not freeze the whole host.",
+    "Static planned numeric fixture/CLI content remains identical because selected case/program/schema/expectations, observer, testbench and prepare source segment are unchanged. Actual producer output must still feed public loading after future exact grants.",
+    "New narrow checker synthetic evidence is not corrected-source native acceptance."
+  ],
+  "not_performed": [
+    "Actual attempt preparation",
+    "prepare/execution claim creation",
+    "tool/version commands",
+    "assembler/public materializer/HDL compile/native commands",
+    "checker-on-DUT or historical checker rerun",
+    "RTL/testbench/observer/assembler/program/oracle/schema/timing/constants changes",
+    "authority edits",
+    "historical evidence retrofit"
+  ],
+  "remaining_blockers": [
+    "Bounded independent read/hash-only review of this one final bundle.",
+    "New exact designated-root GO_PREPARE_ONLY before six proposal CLIs can run.",
+    "Later independent inspection of actual six inventories/plans and new exact inventory-bound GO_SCOPED_DUT_EXECUTION before any DUT execution.",
+    "Whole-series stop on any mismatch/nonzero/rejection; preserve consumed claims and failures.",
+    "No broad/common/resident/residual/2M/protocol/physical/G2 acceptance expansion."
+  ]
+}

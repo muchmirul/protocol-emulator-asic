@@ -1,0 +1,297 @@
+{
+  "schema": "g201-c128-resident-case-v1",
+  "case_id": "gate-expiry-simultaneous-high",
+  "branch": "C128",
+  "status": "preregistered spec only; no native observations",
+  "authority": "exact packing + C executable audit section4 + owner ORIGIN0/timing clarifications",
+  "capacity_bytes": 128,
+  "entry_row": 0,
+  "program": "../programs/gate-expiry-high.json",
+  "manual_record_words_hex": [
+    "011b8000280000000000000000000000",
+    "122000040006ff0042f00002ffff2000",
+    "022a8000040000000000000000000000"
+  ],
+  "manual_image_hex": "00000000000000000000002800801b010020ffff0200f04200ff06000400201200000000000000000000000400802a02",
+  "fixture": {
+    "period_ps": 50000,
+    "settled_ps": 1,
+    "clear_edges": 2,
+    "initial_value": 0,
+    "initial_oe": 0,
+    "drive_allow": 255,
+    "open_drain": 0,
+    "tx_bytes": [],
+    "arm_tx_count": 0,
+    "arm_rx_capacity": 0,
+    "initial_peer_value": 0,
+    "initial_peer_oe": 4,
+    "run_edges": 48,
+    "terminal_tail_edges": 4,
+    "rx_drain_addresses": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "peer_events": [
+      {
+        "before_tick": 42,
+        "value": 4,
+        "oe": 4
+      }
+    ],
+    "public_command_events": []
+  },
+  "expected": {
+    "events": {
+      "fire": {
+        "fields": [
+          "fire"
+        ],
+        "ticks": [
+          19,
+          38,
+          39,
+          40,
+          41,
+          42
+        ]
+      },
+      "retire": {
+        "fields": [
+          "fire",
+          "retire_intent"
+        ],
+        "ticks": [
+          19
+        ]
+      },
+      "serial_drive": {
+        "fields": [
+          "fire",
+          "serial_drive"
+        ],
+        "ticks": []
+      },
+      "serial_shift": {
+        "fields": [
+          "fire",
+          "serial_shift"
+        ],
+        "ticks": []
+      },
+      "tx_request": {
+        "fields": [
+          "tx_request"
+        ],
+        "ticks": []
+      },
+      "tx_response": {
+        "fields": [
+          "tx_response_fire"
+        ],
+        "ticks": []
+      },
+      "tx_load": {
+        "fields": [
+          "fire",
+          "tx_load"
+        ],
+        "ticks": []
+      },
+      "rx_push": {
+        "fields": [
+          "fire",
+          "rx_push"
+        ],
+        "ticks": []
+      },
+      "rx_commit": {
+        "fields": [
+          "rx_commit_fire"
+        ],
+        "ticks": []
+      },
+      "reject": {
+        "fields": [
+          "reject_now"
+        ],
+        "ticks": [
+          43
+        ]
+      }
+    },
+    "tracks": {
+      "E": {
+        "first": 0,
+        "last": 42,
+        "changes": [
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      "flag": {
+        "first": 0,
+        "last": 42,
+        "changes": [
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      "nbit": {
+        "first": 0,
+        "last": 42,
+        "changes": [
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      "shift_valid": {
+        "first": 0,
+        "last": 42,
+        "changes": [
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      "driven": {
+        "first": 0,
+        "last": 42,
+        "changes": [
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      "pin_value": {
+        "first": 0,
+        "last": 43,
+        "changes": [
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      "pin_oe": {
+        "first": 0,
+        "last": 43,
+        "changes": [
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      "consumed_tx": {
+        "first": 0,
+        "last": 43,
+        "changes": [
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      "rx_count": {
+        "first": 0,
+        "last": 43,
+        "changes": [
+          [
+            0,
+            0
+          ]
+        ]
+      }
+    },
+    "assertions": [
+      {
+        "tick": 38,
+        "pre": {
+          "entering": 1,
+          "gate_recognize": 0
+        },
+        "post": {
+          "gate_seen": 0,
+          "B": 38,
+          "E": 0,
+          "flag": 0
+        }
+      },
+      {
+        "tick": 43,
+        "pre": {
+          "observed": 255,
+          "gate_predicate": 1,
+          "gate_expired": 1,
+          "reject_now": 1,
+          "reject_reason": 17,
+          "fire": 0
+        },
+        "post": {
+          "E": 0,
+          "flag": 0
+        }
+      }
+    ],
+    "rx_prefix": [],
+    "fetch_requests": [
+      {
+        "tick": 1,
+        "row": 0
+      },
+      {
+        "tick": 20,
+        "row": 1
+      }
+    ],
+    "resident_intervals": [
+      {
+        "first": 19,
+        "last": 19,
+        "row": 0
+      },
+      {
+        "first": 38,
+        "last": 43,
+        "row": 1
+      }
+    ],
+    "terminal": {
+      "tick": 43,
+      "running": 0,
+      "done": 0,
+      "fault": 1,
+      "reason": 17,
+      "run_ticks": 43,
+      "rx_count": 0,
+      "consumed_tx": 0,
+      "pin_value": 0,
+      "pin_oe": 0
+    }
+  },
+  "constants_changed": [],
+  "derivation": "WCFG19 loadswait5/reason11hex. GatedB38PINhold, firsttest39 neverentry38. PeerP2 before42 becomes oldhigh43 exactlyB+5. Gateexpiry11hex wins high, no recognition/capture/stamp, terminal43."
+}

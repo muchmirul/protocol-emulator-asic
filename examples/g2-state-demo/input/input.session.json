@@ -1,0 +1,1851 @@
+{
+  "format": "chipsim-hdl-debug-session",
+  "version": 1,
+  "recording": {
+    "format": "chipsim-hdl-debug",
+    "version": 1,
+    "run": {
+      "id": "9a7c199e-cf84-4df8-9192-3f264d2e6222",
+      "name": "G2 input lesson - a value moves one register per edge",
+      "language": "verilog",
+      "project": {
+        "format": "chipsim-hdl-project",
+        "version": 1,
+        "name": "G2 input lesson - a value moves one register per edge",
+        "language": "verilog",
+        "standard": "2012",
+        "sources": [
+          "input_demo.sv",
+          "input_tb.sv"
+        ],
+        "top": "input_tb",
+        "waveform": "trace.vcd",
+        "timeoutMs": 10000,
+        "includeDirs": [],
+        "assets": [],
+        "parameters": {}
+      },
+      "tools": [
+        {
+          "command": "/home/dev/.local/share/chipsim-debug-tools/iverilog/bin/iverilog",
+          "available": true,
+          "version": "Icarus Verilog version 12.0 (stable) ()",
+          "reason": null
+        },
+        {
+          "command": "/home/dev/.local/share/chipsim-debug-tools/iverilog/bin/vvp",
+          "available": true,
+          "version": "Icarus Verilog runtime version 12.0 (stable) ()",
+          "reason": null
+        },
+        {
+          "instrumentation": "chipsim-1",
+          "source": {
+            "iverilog": "v12_0",
+            "ghdl": "v4.1.0"
+          }
+        }
+      ],
+      "instrumentation": "chipsim-1"
+    },
+    "timescale": {
+      "magnitude": "1",
+      "unit": "ps"
+    },
+    "sources": [
+      {
+        "id": "source:input_demo.sv",
+        "path": "input_demo.sv",
+        "text": "`timescale 1ns/1ps\n// Illustrative digital pipeline, not selected ASIC hardware or CDC qualification.\nmodule input_demo (\n    input wire clk, reset,\n    input wire raw_pin, capture_enable,\n    output reg s1, s2, captured\n);\n    // Fixed path: raw_pin -> s1 -> s2 -> captured.\n    // Every <= reads the OLD value. All registers update at the clock edge.\n    always @(posedge clk) begin\n        if (reset) begin\n            s1 <= 0;\n            s2 <= 0;\n            captured <= 0;\n        end else begin\n            s1 <= raw_pin;                  // First sample of the external pin.\n            s2 <= s1;                       // Previously sampled value.\n            if (capture_enable)\n                captured <= s2;             // Capture the OLD observed value.\n        end\n    end\nendmodule\n",
+        "sha256": "8a497e121f0015f64e76e297bf35816cc86f307c912dd55cc149b0d57b33fa29"
+      },
+      {
+        "id": "source:input_tb.sv",
+        "path": "input_tb.sv",
+        "text": "`timescale 1ns/1ps\nmodule input_tb;\n    reg clk = 0, reset = 1;\n    reg raw_pin = 0, capture_enable = 1;\n    wire s1, s2, captured;\n    // Viewer marker only: changes AFTER each edge has settled. Not chip state.\n    reg [3:0] review_step = 0;\n    input_demo demo(clk, reset, raw_pin, capture_enable, s1, s2, captured);\n    always #25 clk = ~clk;                 // 20 MHz: 50 ns per cycle.\n\n    initial begin\n        $dumpfile(\"trace.vcd\");\n        $dumpvars(0, input_tb);\n        @(posedge clk); #1;\n        if ({s1,s2,captured} !== 3'b000) $fatal(1, \"reset failed\");\n        @(negedge clk); reset = 0; raw_pin = 1;\n\n        @(posedge clk); #1;\n        if ({s1,s2,captured} !== 3'b100) $fatal(1, \"edge 1: expected 100\");\n        review_step = 1;                   // Only first sample has the 1.\n        @(posedge clk); #1;\n        if ({s1,s2,captured} !== 3'b110) $fatal(1, \"edge 2: expected 110\");\n        review_step = 2;                   // s2 sees 1; captured still sees OLD 0.\n        @(posedge clk); #1;\n        if ({s1,s2,captured} !== 3'b111) $fatal(1, \"edge 3: expected 111\");\n        review_step = 3;                   // Now captured gets the 1.\n\n        @(negedge clk); raw_pin = 0;\n        @(posedge clk); #1;\n        if ({s1,s2,captured} !== 3'b011) $fatal(1, \"edge 4: expected 011\");\n        review_step = 4;                   // Watch the 0 travel the same path.\n        @(posedge clk); #1;\n        if ({s1,s2,captured} !== 3'b001) $fatal(1, \"edge 5: expected 001\");\n        review_step = 5;\n        @(posedge clk); #1;\n        if ({s1,s2,captured} !== 3'b000) $fatal(1, \"edge 6: expected 000\");\n        review_step = 6;\n        $display(\"PASS: reset and six hand-derived input pipeline states\");\n        #10; $finish;\n    end\nendmodule\n",
+        "sha256": "2f19b10a2c2cfb5806060d3925b039e5fbe6b418c34589b61b17a587790efa14"
+      }
+    ],
+    "design": {
+      "objects": [
+        {
+          "kind": "instance",
+          "id": "b:$unit",
+          "path": "$unit",
+          "scopeType": 6,
+          "source": null,
+          "label": "$unit"
+        },
+        {
+          "kind": "instance",
+          "id": "b:input_tb",
+          "path": "input_tb",
+          "scopeType": 0,
+          "source": {
+            "file": "source:input_tb.sv",
+            "line": 2
+          },
+          "label": "input_tb"
+        },
+        {
+          "kind": "signal",
+          "id": "s:input_tb.capture_enable",
+          "path": "input_tb.capture_enable",
+          "dataType": 4,
+          "width": 1,
+          "signed": false,
+          "mode": 0,
+          "local": false,
+          "variable": true,
+          "source": {
+            "file": "source:input_tb.sv",
+            "line": 4
+          },
+          "label": "input_tb.capture_enable",
+          "observed": true,
+          "parent": "b:input_tb"
+        },
+        {
+          "kind": "signal",
+          "id": "s:input_tb.captured",
+          "path": "input_tb.captured",
+          "dataType": 4,
+          "width": 1,
+          "signed": false,
+          "mode": 0,
+          "local": false,
+          "variable": false,
+          "source": {
+            "file": "source:input_tb.sv",
+            "line": 5
+          },
+          "label": "input_tb.captured",
+          "observed": true,
+          "parent": "b:input_tb"
+        },
+        {
+          "kind": "signal",
+          "id": "s:input_tb.clk",
+          "path": "input_tb.clk",
+          "dataType": 4,
+          "width": 1,
+          "signed": false,
+          "mode": 0,
+          "local": false,
+          "variable": true,
+          "source": {
+            "file": "source:input_tb.sv",
+            "line": 3
+          },
+          "label": "input_tb.clk",
+          "observed": true,
+          "parent": "b:input_tb"
+        },
+        {
+          "kind": "signal",
+          "id": "s:input_tb.raw_pin",
+          "path": "input_tb.raw_pin",
+          "dataType": 4,
+          "width": 1,
+          "signed": false,
+          "mode": 0,
+          "local": false,
+          "variable": true,
+          "source": {
+            "file": "source:input_tb.sv",
+            "line": 4
+          },
+          "label": "input_tb.raw_pin",
+          "observed": true,
+          "parent": "b:input_tb"
+        },
+        {
+          "kind": "signal",
+          "id": "s:input_tb.reset",
+          "path": "input_tb.reset",
+          "dataType": 4,
+          "width": 1,
+          "signed": false,
+          "mode": 0,
+          "local": false,
+          "variable": true,
+          "source": {
+            "file": "source:input_tb.sv",
+            "line": 3
+          },
+          "label": "input_tb.reset",
+          "observed": true,
+          "parent": "b:input_tb"
+        },
+        {
+          "kind": "signal",
+          "id": "s:input_tb.review_step",
+          "path": "input_tb.review_step",
+          "dataType": 4,
+          "width": 4,
+          "signed": false,
+          "mode": 0,
+          "local": false,
+          "variable": true,
+          "left": 3,
+          "right": 0,
+          "source": {
+            "file": "source:input_tb.sv",
+            "line": 7
+          },
+          "label": "input_tb.review_step",
+          "observed": true,
+          "parent": "b:input_tb"
+        },
+        {
+          "kind": "signal",
+          "id": "s:input_tb.s1",
+          "path": "input_tb.s1",
+          "dataType": 4,
+          "width": 1,
+          "signed": false,
+          "mode": 0,
+          "local": false,
+          "variable": false,
+          "source": {
+            "file": "source:input_tb.sv",
+            "line": 5
+          },
+          "label": "input_tb.s1",
+          "observed": true,
+          "parent": "b:input_tb"
+        },
+        {
+          "kind": "signal",
+          "id": "s:input_tb.s2",
+          "path": "input_tb.s2",
+          "dataType": 4,
+          "width": 1,
+          "signed": false,
+          "mode": 0,
+          "local": false,
+          "variable": false,
+          "source": {
+            "file": "source:input_tb.sv",
+            "line": 5
+          },
+          "label": "input_tb.s2",
+          "observed": true,
+          "parent": "b:input_tb"
+        },
+        {
+          "kind": "instance",
+          "id": "b:input_tb.demo",
+          "path": "input_tb.demo",
+          "scopeType": 0,
+          "source": {
+            "file": "source:input_demo.sv",
+            "line": 3
+          },
+          "label": "input_tb.demo",
+          "parent": "b:input_tb"
+        },
+        {
+          "kind": "signal",
+          "id": "s:input_tb.demo.capture_enable",
+          "path": "input_tb.demo.capture_enable",
+          "dataType": 4,
+          "width": 1,
+          "signed": false,
+          "mode": 1,
+          "local": false,
+          "variable": false,
+          "source": {
+            "file": "source:input_demo.sv",
+            "line": 5
+          },
+          "label": "input_tb.demo.capture_enable",
+          "observed": true,
+          "parent": "b:input_tb.demo"
+        },
+        {
+          "kind": "signal",
+          "id": "s:input_tb.demo.captured",
+          "path": "input_tb.demo.captured",
+          "dataType": 4,
+          "width": 1,
+          "signed": false,
+          "mode": 2,
+          "local": false,
+          "variable": true,
+          "source": {
+            "file": "source:input_demo.sv",
+            "line": 6
+          },
+          "label": "input_tb.demo.captured",
+          "observed": true,
+          "parent": "b:input_tb.demo"
+        },
+        {
+          "kind": "signal",
+          "id": "s:input_tb.demo.clk",
+          "path": "input_tb.demo.clk",
+          "dataType": 4,
+          "width": 1,
+          "signed": false,
+          "mode": 1,
+          "local": false,
+          "variable": false,
+          "source": {
+            "file": "source:input_demo.sv",
+            "line": 4
+          },
+          "label": "input_tb.demo.clk",
+          "observed": true,
+          "parent": "b:input_tb.demo"
+        },
+        {
+          "kind": "signal",
+          "id": "s:input_tb.demo.raw_pin",
+          "path": "input_tb.demo.raw_pin",
+          "dataType": 4,
+          "width": 1,
+          "signed": false,
+          "mode": 1,
+          "local": false,
+          "variable": false,
+          "source": {
+            "file": "source:input_demo.sv",
+            "line": 5
+          },
+          "label": "input_tb.demo.raw_pin",
+          "observed": true,
+          "parent": "b:input_tb.demo"
+        },
+        {
+          "kind": "signal",
+          "id": "s:input_tb.demo.reset",
+          "path": "input_tb.demo.reset",
+          "dataType": 4,
+          "width": 1,
+          "signed": false,
+          "mode": 1,
+          "local": false,
+          "variable": false,
+          "source": {
+            "file": "source:input_demo.sv",
+            "line": 4
+          },
+          "label": "input_tb.demo.reset",
+          "observed": true,
+          "parent": "b:input_tb.demo"
+        },
+        {
+          "kind": "signal",
+          "id": "s:input_tb.demo.s1",
+          "path": "input_tb.demo.s1",
+          "dataType": 4,
+          "width": 1,
+          "signed": false,
+          "mode": 2,
+          "local": false,
+          "variable": true,
+          "source": {
+            "file": "source:input_demo.sv",
+            "line": 6
+          },
+          "label": "input_tb.demo.s1",
+          "observed": true,
+          "parent": "b:input_tb.demo"
+        },
+        {
+          "kind": "signal",
+          "id": "s:input_tb.demo.s2",
+          "path": "input_tb.demo.s2",
+          "dataType": 4,
+          "width": 1,
+          "signed": false,
+          "mode": 2,
+          "local": false,
+          "variable": true,
+          "source": {
+            "file": "source:input_demo.sv",
+            "line": 6
+          },
+          "label": "input_tb.demo.s2",
+          "observed": true,
+          "parent": "b:input_tb.demo"
+        },
+        {
+          "kind": "process",
+          "id": "p:T_0",
+          "processType": 1,
+          "source": {
+            "file": "source:input_demo.sv",
+            "line": 10
+          },
+          "label": "input_tb.demo.always@10 (p:T_0)",
+          "parent": "b:input_tb.demo"
+        },
+        {
+          "kind": "process",
+          "id": "p:T_1",
+          "processType": 0,
+          "source": {
+            "file": "source:input_tb.sv",
+            "line": 2
+          },
+          "label": "input_tb.initial@2 (p:T_1)",
+          "parent": "b:input_tb"
+        },
+        {
+          "kind": "process",
+          "id": "p:T_2",
+          "processType": 1,
+          "source": {
+            "file": "source:input_tb.sv",
+            "line": 9
+          },
+          "label": "input_tb.always@9 (p:T_2)",
+          "parent": "b:input_tb"
+        },
+        {
+          "kind": "process",
+          "id": "p:T_3",
+          "processType": 0,
+          "source": {
+            "file": "source:input_tb.sv",
+            "line": 11
+          },
+          "label": "input_tb.initial@11 (p:T_3)",
+          "parent": "b:input_tb"
+        },
+        {
+          "kind": "port",
+          "id": "port:s:input_tb.demo.capture_enable",
+          "path": "input_tb.demo.capture_enable",
+          "dataType": 4,
+          "width": 1,
+          "signed": false,
+          "mode": 1,
+          "local": false,
+          "variable": false,
+          "source": {
+            "file": "source:input_demo.sv",
+            "line": 5
+          },
+          "label": "input_tb.demo.capture_enable",
+          "observed": false,
+          "parent": "b:input_tb.demo",
+          "direction": "input"
+        },
+        {
+          "kind": "port",
+          "id": "port:s:input_tb.demo.captured",
+          "path": "input_tb.demo.captured",
+          "dataType": 4,
+          "width": 1,
+          "signed": false,
+          "mode": 2,
+          "local": false,
+          "variable": true,
+          "source": {
+            "file": "source:input_demo.sv",
+            "line": 6
+          },
+          "label": "input_tb.demo.captured",
+          "observed": false,
+          "parent": "b:input_tb.demo",
+          "direction": "output"
+        },
+        {
+          "kind": "port",
+          "id": "port:s:input_tb.demo.clk",
+          "path": "input_tb.demo.clk",
+          "dataType": 4,
+          "width": 1,
+          "signed": false,
+          "mode": 1,
+          "local": false,
+          "variable": false,
+          "source": {
+            "file": "source:input_demo.sv",
+            "line": 4
+          },
+          "label": "input_tb.demo.clk",
+          "observed": false,
+          "parent": "b:input_tb.demo",
+          "direction": "input"
+        },
+        {
+          "kind": "port",
+          "id": "port:s:input_tb.demo.raw_pin",
+          "path": "input_tb.demo.raw_pin",
+          "dataType": 4,
+          "width": 1,
+          "signed": false,
+          "mode": 1,
+          "local": false,
+          "variable": false,
+          "source": {
+            "file": "source:input_demo.sv",
+            "line": 5
+          },
+          "label": "input_tb.demo.raw_pin",
+          "observed": false,
+          "parent": "b:input_tb.demo",
+          "direction": "input"
+        },
+        {
+          "kind": "port",
+          "id": "port:s:input_tb.demo.reset",
+          "path": "input_tb.demo.reset",
+          "dataType": 4,
+          "width": 1,
+          "signed": false,
+          "mode": 1,
+          "local": false,
+          "variable": false,
+          "source": {
+            "file": "source:input_demo.sv",
+            "line": 4
+          },
+          "label": "input_tb.demo.reset",
+          "observed": false,
+          "parent": "b:input_tb.demo",
+          "direction": "input"
+        },
+        {
+          "kind": "port",
+          "id": "port:s:input_tb.demo.s1",
+          "path": "input_tb.demo.s1",
+          "dataType": 4,
+          "width": 1,
+          "signed": false,
+          "mode": 2,
+          "local": false,
+          "variable": true,
+          "source": {
+            "file": "source:input_demo.sv",
+            "line": 6
+          },
+          "label": "input_tb.demo.s1",
+          "observed": false,
+          "parent": "b:input_tb.demo",
+          "direction": "output"
+        },
+        {
+          "kind": "port",
+          "id": "port:s:input_tb.demo.s2",
+          "path": "input_tb.demo.s2",
+          "dataType": 4,
+          "width": 1,
+          "signed": false,
+          "mode": 2,
+          "local": false,
+          "variable": true,
+          "source": {
+            "file": "source:input_demo.sv",
+            "line": 6
+          },
+          "label": "input_tb.demo.s2",
+          "observed": false,
+          "parent": "b:input_tb.demo",
+          "direction": "output"
+        }
+      ],
+      "connections": [
+        {
+          "id": "e:0",
+          "from": "port:s:input_tb.demo.capture_enable",
+          "to": "s:input_tb.demo.capture_enable",
+          "kind": "port"
+        },
+        {
+          "id": "e:1",
+          "from": "port:s:input_tb.demo.captured",
+          "to": "s:input_tb.demo.captured",
+          "kind": "port"
+        },
+        {
+          "id": "e:2",
+          "from": "port:s:input_tb.demo.clk",
+          "to": "s:input_tb.demo.clk",
+          "kind": "port"
+        },
+        {
+          "id": "e:3",
+          "from": "port:s:input_tb.demo.raw_pin",
+          "to": "s:input_tb.demo.raw_pin",
+          "kind": "port"
+        },
+        {
+          "id": "e:4",
+          "from": "port:s:input_tb.demo.reset",
+          "to": "s:input_tb.demo.reset",
+          "kind": "port"
+        },
+        {
+          "id": "e:5",
+          "from": "port:s:input_tb.demo.s1",
+          "to": "s:input_tb.demo.s1",
+          "kind": "port"
+        },
+        {
+          "id": "e:6",
+          "from": "port:s:input_tb.demo.s2",
+          "to": "s:input_tb.demo.s2",
+          "kind": "port"
+        },
+        {
+          "id": "e:7",
+          "from": "s:input_tb.capture_enable",
+          "to": "s:input_tb.demo.capture_enable",
+          "kind": "alias"
+        },
+        {
+          "id": "e:8",
+          "from": "s:input_tb.captured",
+          "to": "s:input_tb.demo.captured",
+          "kind": "alias"
+        },
+        {
+          "id": "e:9",
+          "from": "s:input_tb.clk",
+          "to": "s:input_tb.demo.clk",
+          "kind": "alias"
+        },
+        {
+          "id": "e:10",
+          "from": "s:input_tb.raw_pin",
+          "to": "s:input_tb.demo.raw_pin",
+          "kind": "alias"
+        },
+        {
+          "id": "e:11",
+          "from": "s:input_tb.reset",
+          "to": "s:input_tb.demo.reset",
+          "kind": "alias"
+        },
+        {
+          "id": "e:12",
+          "from": "s:input_tb.s1",
+          "to": "s:input_tb.demo.s1",
+          "kind": "alias"
+        },
+        {
+          "id": "e:13",
+          "from": "s:input_tb.s2",
+          "to": "s:input_tb.demo.s2",
+          "kind": "alias"
+        },
+        {
+          "id": "e:14",
+          "from": "s:input_tb.demo.capture_enable",
+          "to": "s:input_tb.capture_enable",
+          "kind": "alias"
+        },
+        {
+          "id": "e:15",
+          "from": "s:input_tb.demo.captured",
+          "to": "s:input_tb.captured",
+          "kind": "alias"
+        },
+        {
+          "id": "e:16",
+          "from": "s:input_tb.demo.clk",
+          "to": "s:input_tb.clk",
+          "kind": "alias"
+        },
+        {
+          "id": "e:17",
+          "from": "s:input_tb.demo.raw_pin",
+          "to": "s:input_tb.raw_pin",
+          "kind": "alias"
+        },
+        {
+          "id": "e:18",
+          "from": "s:input_tb.demo.reset",
+          "to": "s:input_tb.reset",
+          "kind": "alias"
+        },
+        {
+          "id": "e:19",
+          "from": "s:input_tb.demo.s1",
+          "to": "s:input_tb.s1",
+          "kind": "alias"
+        },
+        {
+          "id": "e:20",
+          "from": "s:input_tb.demo.s2",
+          "to": "s:input_tb.s2",
+          "kind": "alias"
+        },
+        {
+          "id": "e:21",
+          "from": "s:input_tb.demo.clk",
+          "to": "p:T_0",
+          "kind": "posedge"
+        },
+        {
+          "id": "e:22",
+          "from": "s:input_tb.clk",
+          "to": "p:T_0",
+          "kind": "posedge"
+        },
+        {
+          "id": "e:23",
+          "from": "s:input_tb.demo.reset",
+          "to": "p:T_0",
+          "kind": "reads"
+        },
+        {
+          "id": "e:24",
+          "from": "p:T_0",
+          "to": "s:input_tb.demo.s1",
+          "kind": "writes"
+        },
+        {
+          "id": "e:25",
+          "from": "p:T_0",
+          "to": "s:input_tb.demo.s2",
+          "kind": "writes"
+        },
+        {
+          "id": "e:26",
+          "from": "p:T_0",
+          "to": "s:input_tb.demo.captured",
+          "kind": "writes"
+        },
+        {
+          "id": "e:27",
+          "from": "s:input_tb.demo.raw_pin",
+          "to": "p:T_0",
+          "kind": "reads"
+        },
+        {
+          "id": "e:28",
+          "from": "s:input_tb.demo.s1",
+          "to": "p:T_0",
+          "kind": "reads"
+        },
+        {
+          "id": "e:29",
+          "from": "s:input_tb.demo.capture_enable",
+          "to": "p:T_0",
+          "kind": "reads"
+        },
+        {
+          "id": "e:30",
+          "from": "s:input_tb.demo.s2",
+          "to": "p:T_0",
+          "kind": "reads"
+        },
+        {
+          "id": "e:31",
+          "from": "p:T_1",
+          "to": "s:input_tb.clk",
+          "kind": "writes"
+        },
+        {
+          "id": "e:32",
+          "from": "p:T_1",
+          "to": "s:input_tb.reset",
+          "kind": "writes"
+        },
+        {
+          "id": "e:33",
+          "from": "p:T_1",
+          "to": "s:input_tb.raw_pin",
+          "kind": "writes"
+        },
+        {
+          "id": "e:34",
+          "from": "p:T_1",
+          "to": "s:input_tb.capture_enable",
+          "kind": "writes"
+        },
+        {
+          "id": "e:35",
+          "from": "p:T_1",
+          "to": "s:input_tb.review_step",
+          "kind": "writes"
+        },
+        {
+          "id": "e:36",
+          "from": "p:T_2",
+          "to": "s:input_tb.clk",
+          "kind": "writes"
+        },
+        {
+          "id": "e:37",
+          "from": "s:input_tb.clk",
+          "to": "p:T_2",
+          "kind": "reads"
+        },
+        {
+          "id": "e:38",
+          "from": "s:input_tb.demo.clk",
+          "to": "p:T_3",
+          "kind": "posedge"
+        },
+        {
+          "id": "e:39",
+          "from": "s:input_tb.clk",
+          "to": "p:T_3",
+          "kind": "posedge"
+        },
+        {
+          "id": "e:40",
+          "from": "s:input_tb.s1",
+          "to": "p:T_3",
+          "kind": "reads"
+        },
+        {
+          "id": "e:41",
+          "from": "s:input_tb.s2",
+          "to": "p:T_3",
+          "kind": "reads"
+        },
+        {
+          "id": "e:42",
+          "from": "s:input_tb.captured",
+          "to": "p:T_3",
+          "kind": "reads"
+        },
+        {
+          "id": "e:43",
+          "from": "s:input_tb.demo.clk",
+          "to": "p:T_3",
+          "kind": "negedge"
+        },
+        {
+          "id": "e:44",
+          "from": "s:input_tb.clk",
+          "to": "p:T_3",
+          "kind": "negedge"
+        },
+        {
+          "id": "e:45",
+          "from": "p:T_3",
+          "to": "s:input_tb.reset",
+          "kind": "writes"
+        },
+        {
+          "id": "e:46",
+          "from": "p:T_3",
+          "to": "s:input_tb.raw_pin",
+          "kind": "writes"
+        },
+        {
+          "id": "e:47",
+          "from": "p:T_3",
+          "to": "s:input_tb.review_step",
+          "kind": "writes"
+        }
+      ]
+    },
+    "events": [
+      {
+        "seq": 0,
+        "time": "0",
+        "phase": "initialization",
+        "kind": "initialize",
+        "changes": {
+          "s:input_tb.s2": "X",
+          "s:input_tb.s1": "X",
+          "s:input_tb.captured": "X",
+          "s:input_tb.capture_enable": "X",
+          "s:input_tb.clk": "X",
+          "s:input_tb.raw_pin": "X",
+          "s:input_tb.reset": "X",
+          "s:input_tb.review_step": "XXXX",
+          "s:input_tb.demo.capture_enable": "X",
+          "s:input_tb.demo.clk": "X",
+          "s:input_tb.demo.raw_pin": "X",
+          "s:input_tb.demo.reset": "X",
+          "s:input_tb.demo.captured": "X",
+          "s:input_tb.demo.s1": "X",
+          "s:input_tb.demo.s2": "X"
+        }
+      },
+      {
+        "seq": 1,
+        "time": "0",
+        "phase": "active",
+        "kind": "boundary"
+      },
+      {
+        "seq": 2,
+        "time": "0",
+        "phase": "active",
+        "kind": "process",
+        "process": "p:T_1"
+      },
+      {
+        "seq": 3,
+        "time": "0",
+        "phase": "active",
+        "kind": "signal",
+        "changes": {
+          "s:input_tb.clk": "0",
+          "s:input_tb.demo.clk": "0"
+        }
+      },
+      {
+        "seq": 4,
+        "time": "0",
+        "phase": "active",
+        "kind": "signal",
+        "changes": {
+          "s:input_tb.reset": "1",
+          "s:input_tb.demo.reset": "1"
+        }
+      },
+      {
+        "seq": 5,
+        "time": "0",
+        "phase": "active",
+        "kind": "signal",
+        "changes": {
+          "s:input_tb.raw_pin": "0",
+          "s:input_tb.demo.raw_pin": "0"
+        }
+      },
+      {
+        "seq": 6,
+        "time": "0",
+        "phase": "active",
+        "kind": "signal",
+        "changes": {
+          "s:input_tb.capture_enable": "1",
+          "s:input_tb.demo.capture_enable": "1"
+        }
+      },
+      {
+        "seq": 7,
+        "time": "0",
+        "phase": "active",
+        "kind": "signal",
+        "changes": {
+          "s:input_tb.review_step": "0000"
+        }
+      },
+      {
+        "seq": 8,
+        "time": "0",
+        "phase": "active",
+        "kind": "process",
+        "process": "p:T_0"
+      },
+      {
+        "seq": 9,
+        "time": "0",
+        "phase": "active",
+        "kind": "process",
+        "process": "p:T_2"
+      },
+      {
+        "seq": 10,
+        "time": "0",
+        "phase": "active",
+        "kind": "process",
+        "process": "p:T_3"
+      },
+      {
+        "seq": 11,
+        "time": "0",
+        "phase": "read-only",
+        "kind": "boundary"
+      },
+      {
+        "seq": 12,
+        "time": "25000",
+        "phase": "active",
+        "kind": "boundary"
+      },
+      {
+        "seq": 13,
+        "time": "25000",
+        "phase": "active",
+        "kind": "process",
+        "process": "p:T_2"
+      },
+      {
+        "seq": 14,
+        "time": "25000",
+        "phase": "active",
+        "kind": "signal",
+        "changes": {
+          "s:input_tb.clk": "1",
+          "s:input_tb.demo.clk": "1"
+        }
+      },
+      {
+        "seq": 15,
+        "time": "25000",
+        "phase": "active",
+        "kind": "process",
+        "process": "p:T_3"
+      },
+      {
+        "seq": 16,
+        "time": "25000",
+        "phase": "active",
+        "kind": "process",
+        "process": "p:T_0"
+      },
+      {
+        "seq": 17,
+        "time": "25000",
+        "phase": "nba",
+        "kind": "boundary"
+      },
+      {
+        "seq": 18,
+        "time": "25000",
+        "phase": "nba",
+        "kind": "signal",
+        "changes": {
+          "s:input_tb.s1": "0",
+          "s:input_tb.demo.s1": "0"
+        }
+      },
+      {
+        "seq": 19,
+        "time": "25000",
+        "phase": "nba",
+        "kind": "signal",
+        "changes": {
+          "s:input_tb.s2": "0",
+          "s:input_tb.demo.s2": "0"
+        }
+      },
+      {
+        "seq": 20,
+        "time": "25000",
+        "phase": "nba",
+        "kind": "signal",
+        "changes": {
+          "s:input_tb.captured": "0",
+          "s:input_tb.demo.captured": "0"
+        }
+      },
+      {
+        "seq": 21,
+        "time": "25000",
+        "phase": "read-only",
+        "kind": "boundary"
+      },
+      {
+        "seq": 22,
+        "time": "26000",
+        "phase": "active",
+        "kind": "boundary"
+      },
+      {
+        "seq": 23,
+        "time": "26000",
+        "phase": "active",
+        "kind": "process",
+        "process": "p:T_3"
+      },
+      {
+        "seq": 24,
+        "time": "50000",
+        "phase": "active",
+        "kind": "process",
+        "process": "p:T_2"
+      },
+      {
+        "seq": 25,
+        "time": "50000",
+        "phase": "active",
+        "kind": "signal",
+        "changes": {
+          "s:input_tb.clk": "0",
+          "s:input_tb.demo.clk": "0"
+        }
+      },
+      {
+        "seq": 26,
+        "time": "50000",
+        "phase": "active",
+        "kind": "process",
+        "process": "p:T_3"
+      },
+      {
+        "seq": 27,
+        "time": "50000",
+        "phase": "active",
+        "kind": "signal",
+        "changes": {
+          "s:input_tb.reset": "0",
+          "s:input_tb.demo.reset": "0"
+        }
+      },
+      {
+        "seq": 28,
+        "time": "50000",
+        "phase": "active",
+        "kind": "signal",
+        "changes": {
+          "s:input_tb.raw_pin": "1",
+          "s:input_tb.demo.raw_pin": "1"
+        }
+      },
+      {
+        "seq": 29,
+        "time": "50000",
+        "phase": "read-only",
+        "kind": "boundary"
+      },
+      {
+        "seq": 30,
+        "time": "75000",
+        "phase": "active",
+        "kind": "boundary"
+      },
+      {
+        "seq": 31,
+        "time": "75000",
+        "phase": "active",
+        "kind": "process",
+        "process": "p:T_2"
+      },
+      {
+        "seq": 32,
+        "time": "75000",
+        "phase": "active",
+        "kind": "signal",
+        "changes": {
+          "s:input_tb.clk": "1",
+          "s:input_tb.demo.clk": "1"
+        }
+      },
+      {
+        "seq": 33,
+        "time": "75000",
+        "phase": "active",
+        "kind": "process",
+        "process": "p:T_3"
+      },
+      {
+        "seq": 34,
+        "time": "75000",
+        "phase": "active",
+        "kind": "process",
+        "process": "p:T_0"
+      },
+      {
+        "seq": 35,
+        "time": "75000",
+        "phase": "nba",
+        "kind": "boundary"
+      },
+      {
+        "seq": 36,
+        "time": "75000",
+        "phase": "nba",
+        "kind": "signal",
+        "changes": {
+          "s:input_tb.s1": "1",
+          "s:input_tb.demo.s1": "1"
+        }
+      },
+      {
+        "seq": 37,
+        "time": "75000",
+        "phase": "read-only",
+        "kind": "boundary"
+      },
+      {
+        "seq": 38,
+        "time": "76000",
+        "phase": "active",
+        "kind": "boundary"
+      },
+      {
+        "seq": 39,
+        "time": "76000",
+        "phase": "active",
+        "kind": "process",
+        "process": "p:T_3"
+      },
+      {
+        "seq": 40,
+        "time": "76000",
+        "phase": "active",
+        "kind": "signal",
+        "changes": {
+          "s:input_tb.review_step": "0001"
+        }
+      },
+      {
+        "seq": 41,
+        "time": "76000",
+        "phase": "read-only",
+        "kind": "boundary"
+      },
+      {
+        "seq": 42,
+        "time": "100000",
+        "phase": "active",
+        "kind": "boundary"
+      },
+      {
+        "seq": 43,
+        "time": "100000",
+        "phase": "active",
+        "kind": "process",
+        "process": "p:T_2"
+      },
+      {
+        "seq": 44,
+        "time": "100000",
+        "phase": "active",
+        "kind": "signal",
+        "changes": {
+          "s:input_tb.clk": "0",
+          "s:input_tb.demo.clk": "0"
+        }
+      },
+      {
+        "seq": 45,
+        "time": "100000",
+        "phase": "read-only",
+        "kind": "boundary"
+      },
+      {
+        "seq": 46,
+        "time": "125000",
+        "phase": "active",
+        "kind": "boundary"
+      },
+      {
+        "seq": 47,
+        "time": "125000",
+        "phase": "active",
+        "kind": "process",
+        "process": "p:T_2"
+      },
+      {
+        "seq": 48,
+        "time": "125000",
+        "phase": "active",
+        "kind": "signal",
+        "changes": {
+          "s:input_tb.clk": "1",
+          "s:input_tb.demo.clk": "1"
+        }
+      },
+      {
+        "seq": 49,
+        "time": "125000",
+        "phase": "active",
+        "kind": "process",
+        "process": "p:T_3"
+      },
+      {
+        "seq": 50,
+        "time": "125000",
+        "phase": "active",
+        "kind": "process",
+        "process": "p:T_0"
+      },
+      {
+        "seq": 51,
+        "time": "125000",
+        "phase": "nba",
+        "kind": "boundary"
+      },
+      {
+        "seq": 52,
+        "time": "125000",
+        "phase": "nba",
+        "kind": "signal",
+        "changes": {
+          "s:input_tb.s2": "1",
+          "s:input_tb.demo.s2": "1"
+        }
+      },
+      {
+        "seq": 53,
+        "time": "125000",
+        "phase": "read-only",
+        "kind": "boundary"
+      },
+      {
+        "seq": 54,
+        "time": "126000",
+        "phase": "active",
+        "kind": "boundary"
+      },
+      {
+        "seq": 55,
+        "time": "126000",
+        "phase": "active",
+        "kind": "process",
+        "process": "p:T_3"
+      },
+      {
+        "seq": 56,
+        "time": "126000",
+        "phase": "active",
+        "kind": "signal",
+        "changes": {
+          "s:input_tb.review_step": "0010"
+        }
+      },
+      {
+        "seq": 57,
+        "time": "126000",
+        "phase": "read-only",
+        "kind": "boundary"
+      },
+      {
+        "seq": 58,
+        "time": "150000",
+        "phase": "active",
+        "kind": "boundary"
+      },
+      {
+        "seq": 59,
+        "time": "150000",
+        "phase": "active",
+        "kind": "process",
+        "process": "p:T_2"
+      },
+      {
+        "seq": 60,
+        "time": "150000",
+        "phase": "active",
+        "kind": "signal",
+        "changes": {
+          "s:input_tb.clk": "0",
+          "s:input_tb.demo.clk": "0"
+        }
+      },
+      {
+        "seq": 61,
+        "time": "150000",
+        "phase": "read-only",
+        "kind": "boundary"
+      },
+      {
+        "seq": 62,
+        "time": "175000",
+        "phase": "active",
+        "kind": "boundary"
+      },
+      {
+        "seq": 63,
+        "time": "175000",
+        "phase": "active",
+        "kind": "process",
+        "process": "p:T_2"
+      },
+      {
+        "seq": 64,
+        "time": "175000",
+        "phase": "active",
+        "kind": "signal",
+        "changes": {
+          "s:input_tb.clk": "1",
+          "s:input_tb.demo.clk": "1"
+        }
+      },
+      {
+        "seq": 65,
+        "time": "175000",
+        "phase": "active",
+        "kind": "process",
+        "process": "p:T_3"
+      },
+      {
+        "seq": 66,
+        "time": "175000",
+        "phase": "active",
+        "kind": "process",
+        "process": "p:T_0"
+      },
+      {
+        "seq": 67,
+        "time": "175000",
+        "phase": "nba",
+        "kind": "boundary"
+      },
+      {
+        "seq": 68,
+        "time": "175000",
+        "phase": "nba",
+        "kind": "signal",
+        "changes": {
+          "s:input_tb.captured": "1",
+          "s:input_tb.demo.captured": "1"
+        }
+      },
+      {
+        "seq": 69,
+        "time": "175000",
+        "phase": "read-only",
+        "kind": "boundary"
+      },
+      {
+        "seq": 70,
+        "time": "176000",
+        "phase": "active",
+        "kind": "boundary"
+      },
+      {
+        "seq": 71,
+        "time": "176000",
+        "phase": "active",
+        "kind": "process",
+        "process": "p:T_3"
+      },
+      {
+        "seq": 72,
+        "time": "176000",
+        "phase": "active",
+        "kind": "signal",
+        "changes": {
+          "s:input_tb.review_step": "0011"
+        }
+      },
+      {
+        "seq": 73,
+        "time": "176000",
+        "phase": "read-only",
+        "kind": "boundary"
+      },
+      {
+        "seq": 74,
+        "time": "200000",
+        "phase": "active",
+        "kind": "boundary"
+      },
+      {
+        "seq": 75,
+        "time": "200000",
+        "phase": "active",
+        "kind": "process",
+        "process": "p:T_2"
+      },
+      {
+        "seq": 76,
+        "time": "200000",
+        "phase": "active",
+        "kind": "signal",
+        "changes": {
+          "s:input_tb.clk": "0",
+          "s:input_tb.demo.clk": "0"
+        }
+      },
+      {
+        "seq": 77,
+        "time": "200000",
+        "phase": "active",
+        "kind": "process",
+        "process": "p:T_3"
+      },
+      {
+        "seq": 78,
+        "time": "200000",
+        "phase": "active",
+        "kind": "signal",
+        "changes": {
+          "s:input_tb.raw_pin": "0",
+          "s:input_tb.demo.raw_pin": "0"
+        }
+      },
+      {
+        "seq": 79,
+        "time": "200000",
+        "phase": "read-only",
+        "kind": "boundary"
+      },
+      {
+        "seq": 80,
+        "time": "225000",
+        "phase": "active",
+        "kind": "boundary"
+      },
+      {
+        "seq": 81,
+        "time": "225000",
+        "phase": "active",
+        "kind": "process",
+        "process": "p:T_2"
+      },
+      {
+        "seq": 82,
+        "time": "225000",
+        "phase": "active",
+        "kind": "signal",
+        "changes": {
+          "s:input_tb.clk": "1",
+          "s:input_tb.demo.clk": "1"
+        }
+      },
+      {
+        "seq": 83,
+        "time": "225000",
+        "phase": "active",
+        "kind": "process",
+        "process": "p:T_3"
+      },
+      {
+        "seq": 84,
+        "time": "225000",
+        "phase": "active",
+        "kind": "process",
+        "process": "p:T_0"
+      },
+      {
+        "seq": 85,
+        "time": "225000",
+        "phase": "nba",
+        "kind": "boundary"
+      },
+      {
+        "seq": 86,
+        "time": "225000",
+        "phase": "nba",
+        "kind": "signal",
+        "changes": {
+          "s:input_tb.s1": "0",
+          "s:input_tb.demo.s1": "0"
+        }
+      },
+      {
+        "seq": 87,
+        "time": "225000",
+        "phase": "read-only",
+        "kind": "boundary"
+      },
+      {
+        "seq": 88,
+        "time": "226000",
+        "phase": "active",
+        "kind": "boundary"
+      },
+      {
+        "seq": 89,
+        "time": "226000",
+        "phase": "active",
+        "kind": "process",
+        "process": "p:T_3"
+      },
+      {
+        "seq": 90,
+        "time": "226000",
+        "phase": "active",
+        "kind": "signal",
+        "changes": {
+          "s:input_tb.review_step": "0100"
+        }
+      },
+      {
+        "seq": 91,
+        "time": "226000",
+        "phase": "read-only",
+        "kind": "boundary"
+      },
+      {
+        "seq": 92,
+        "time": "250000",
+        "phase": "active",
+        "kind": "boundary"
+      },
+      {
+        "seq": 93,
+        "time": "250000",
+        "phase": "active",
+        "kind": "process",
+        "process": "p:T_2"
+      },
+      {
+        "seq": 94,
+        "time": "250000",
+        "phase": "active",
+        "kind": "signal",
+        "changes": {
+          "s:input_tb.clk": "0",
+          "s:input_tb.demo.clk": "0"
+        }
+      },
+      {
+        "seq": 95,
+        "time": "250000",
+        "phase": "read-only",
+        "kind": "boundary"
+      },
+      {
+        "seq": 96,
+        "time": "275000",
+        "phase": "active",
+        "kind": "boundary"
+      },
+      {
+        "seq": 97,
+        "time": "275000",
+        "phase": "active",
+        "kind": "process",
+        "process": "p:T_2"
+      },
+      {
+        "seq": 98,
+        "time": "275000",
+        "phase": "active",
+        "kind": "signal",
+        "changes": {
+          "s:input_tb.clk": "1",
+          "s:input_tb.demo.clk": "1"
+        }
+      },
+      {
+        "seq": 99,
+        "time": "275000",
+        "phase": "active",
+        "kind": "process",
+        "process": "p:T_3"
+      },
+      {
+        "seq": 100,
+        "time": "275000",
+        "phase": "active",
+        "kind": "process",
+        "process": "p:T_0"
+      },
+      {
+        "seq": 101,
+        "time": "275000",
+        "phase": "nba",
+        "kind": "boundary"
+      },
+      {
+        "seq": 102,
+        "time": "275000",
+        "phase": "nba",
+        "kind": "signal",
+        "changes": {
+          "s:input_tb.s2": "0",
+          "s:input_tb.demo.s2": "0"
+        }
+      },
+      {
+        "seq": 103,
+        "time": "275000",
+        "phase": "read-only",
+        "kind": "boundary"
+      },
+      {
+        "seq": 104,
+        "time": "276000",
+        "phase": "active",
+        "kind": "boundary"
+      },
+      {
+        "seq": 105,
+        "time": "276000",
+        "phase": "active",
+        "kind": "process",
+        "process": "p:T_3"
+      },
+      {
+        "seq": 106,
+        "time": "276000",
+        "phase": "active",
+        "kind": "signal",
+        "changes": {
+          "s:input_tb.review_step": "0101"
+        }
+      },
+      {
+        "seq": 107,
+        "time": "276000",
+        "phase": "read-only",
+        "kind": "boundary"
+      },
+      {
+        "seq": 108,
+        "time": "300000",
+        "phase": "active",
+        "kind": "boundary"
+      },
+      {
+        "seq": 109,
+        "time": "300000",
+        "phase": "active",
+        "kind": "process",
+        "process": "p:T_2"
+      },
+      {
+        "seq": 110,
+        "time": "300000",
+        "phase": "active",
+        "kind": "signal",
+        "changes": {
+          "s:input_tb.clk": "0",
+          "s:input_tb.demo.clk": "0"
+        }
+      },
+      {
+        "seq": 111,
+        "time": "300000",
+        "phase": "read-only",
+        "kind": "boundary"
+      },
+      {
+        "seq": 112,
+        "time": "325000",
+        "phase": "active",
+        "kind": "boundary"
+      },
+      {
+        "seq": 113,
+        "time": "325000",
+        "phase": "active",
+        "kind": "process",
+        "process": "p:T_2"
+      },
+      {
+        "seq": 114,
+        "time": "325000",
+        "phase": "active",
+        "kind": "signal",
+        "changes": {
+          "s:input_tb.clk": "1",
+          "s:input_tb.demo.clk": "1"
+        }
+      },
+      {
+        "seq": 115,
+        "time": "325000",
+        "phase": "active",
+        "kind": "process",
+        "process": "p:T_3"
+      },
+      {
+        "seq": 116,
+        "time": "325000",
+        "phase": "active",
+        "kind": "process",
+        "process": "p:T_0"
+      },
+      {
+        "seq": 117,
+        "time": "325000",
+        "phase": "nba",
+        "kind": "boundary"
+      },
+      {
+        "seq": 118,
+        "time": "325000",
+        "phase": "nba",
+        "kind": "signal",
+        "changes": {
+          "s:input_tb.captured": "0",
+          "s:input_tb.demo.captured": "0"
+        }
+      },
+      {
+        "seq": 119,
+        "time": "325000",
+        "phase": "read-only",
+        "kind": "boundary"
+      },
+      {
+        "seq": 120,
+        "time": "326000",
+        "phase": "active",
+        "kind": "boundary"
+      },
+      {
+        "seq": 121,
+        "time": "326000",
+        "phase": "active",
+        "kind": "process",
+        "process": "p:T_3"
+      },
+      {
+        "seq": 122,
+        "time": "326000",
+        "phase": "active",
+        "kind": "signal",
+        "changes": {
+          "s:input_tb.review_step": "0110"
+        }
+      },
+      {
+        "seq": 123,
+        "time": "326000",
+        "phase": "read-only",
+        "kind": "boundary"
+      },
+      {
+        "seq": 124,
+        "time": "336000",
+        "phase": "active",
+        "kind": "boundary"
+      },
+      {
+        "seq": 125,
+        "time": "336000",
+        "phase": "active",
+        "kind": "process",
+        "process": "p:T_3"
+      },
+      {
+        "seq": 126,
+        "time": "336000",
+        "phase": "finish",
+        "kind": "finish"
+      }
+    ],
+    "capabilities": {
+      "processActivations": true,
+      "signalUpdates": true,
+      "schedulerPhases": true,
+      "deltaCycles": false,
+      "sourceStatements": false,
+      "sourceLocations": "complete",
+      "connectivity": "elaborated RTL",
+      "observedWriters": false,
+      "liveControl": false,
+      "signalCoverage": "supported digital signals"
+    },
+    "status": {
+      "complete": true,
+      "reason": "finished",
+      "limits": []
+    },
+    "diagnostics": [
+      "Source outside the project snapshot: -"
+    ]
+  },
+  "ui": {
+    "focus": "signals",
+    "maximized": false,
+    "scope": "b:input_tb.demo",
+    "selection": null,
+    "signals": [
+      "s:input_tb.clk",
+      "s:input_tb.raw_pin",
+      "s:input_tb.s1",
+      "s:input_tb.s2",
+      "s:input_tb.captured",
+      "s:input_tb.review_step"
+    ],
+    "stops": [
+      {
+        "kind": "change",
+        "object": "s:input_tb.review_step"
+      }
+    ],
+    "follow": false,
+    "sourceFile": "source:input_demo.sv",
+    "sourceLine": 16,
+    "eventIndex": 29,
+    "format": "binary",
+    "selectedSignal": "s:input_tb.raw_pin",
+    "zoom": 1,
+    "offset": 0
+  }
+}

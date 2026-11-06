@@ -1,0 +1,88 @@
+{
+  "rows": [
+    {
+      "kind": "SCALAR",
+      "op": "WCFG",
+      "next": 1,
+      "alt": 1,
+      "stamp": 0,
+      "busy_reason": 0,
+      "gate_wait_limit": 50
+    },
+    {
+      "kind": "SCALAR",
+      "op": "LIMITABS",
+      "next": 2,
+      "alt": 2,
+      "stamp": 0,
+      "tick": 700
+    },
+    {
+      "kind": "SCALAR",
+      "op": "TABS",
+      "next": 3,
+      "alt": 3,
+      "stamp": 0,
+      "tick": 100
+    },
+    {
+      "kind": "SCALAR",
+      "op": "NOP",
+      "next": 4,
+      "alt": 4,
+      "stamp": 1
+    },
+    {
+      "kind": "SCALAR",
+      "op": "TEVT",
+      "next": 5,
+      "alt": 5,
+      "stamp": 0,
+      "offset": 60
+    },
+    {
+      "kind": "SCALAR",
+      "op": "GPIO",
+      "next": 6,
+      "alt": 6,
+      "stamp": 1,
+      "pin": 0,
+      "value": 1,
+      "oe": 1
+    },
+    {
+      "kind": "SCALAR",
+      "op": "TCLEAR",
+      "next": 7,
+      "alt": 7,
+      "stamp": 0,
+      "clear_due": 0,
+      "clear_limit": 1
+    },
+    {
+      "kind": "SCALAR",
+      "op": "LIMITEVT",
+      "next": 8,
+      "alt": 8,
+      "stamp": 0,
+      "offset": 300
+    },
+    {
+      "kind": "SCALAR",
+      "op": "TCLEAR",
+      "next": 9,
+      "alt": 9,
+      "stamp": 0,
+      "clear_due": 1,
+      "clear_limit": 1
+    },
+    {
+      "kind": "SCALAR",
+      "op": "END",
+      "next": 9,
+      "alt": 9,
+      "stamp": 1,
+      "reason": 1
+    }
+  ]
+}

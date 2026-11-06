@@ -1,0 +1,7 @@
+# Independent B class-supplement timing derivation (before native)
+
+Derived from approved B semantics and existing documented byte-port timing, not native outcomes or an executable RTL transition model.
+
+Clock50ns. Public START is host tick0 and initializes run_ticks0. B decision edge_time is old run_ticks+1. First byte requests at1..8; registered old lane responses at2..9; first active row is usable at10. A resident row's predicted successor byte requests begin on its first active edge. Eight old byte responses make successor available after that edge+8; earliest next resident action is+9 when retirement preceded final fill. A last-byte/retire tie requires old-valid promotion on a later edge; it cannot bypass. Once an old look-valid exists, retirement can select it, then action no earlier than following edge. A taken BRANCH differing from false-target prediction cancels stale delivery and begins matching fetch only after branch retirement, giving earliest target action branch+10. Correct false prediction gives usual+9. TX source starts request at first resident edge, pending response next edge, old-valid consumption at least two edges after request; successor fill proceeds concurrently. Source-ready delay does not add extra fictitious fetch latency if bytes are already arriving.
+
+Only explicit expected action/first-resident/terminal ticks will be frozen for proposed programs. No per-cycle replica of DUT state transitions is used to generate checker truth. Counter/old-state/equality endpoints are separately enumerated from source semantics.

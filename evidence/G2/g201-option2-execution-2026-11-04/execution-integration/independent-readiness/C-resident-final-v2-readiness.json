@@ -1,0 +1,454 @@
+{
+  "schema": "c128-resident-readiness-v1",
+  "status": "READY_FROZEN_CHECKER_ONLY",
+  "root_native_go_required": true,
+  "native_executed": false,
+  "freeze_path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/independent-C-resident/checker-freeze-v2-20261104T065537810091Z/freeze.json",
+  "freeze_sha256": "9da569f4eee02f4d70190700dbbe40723f448013f573e3ced47a68ea3c38c13c",
+  "checker_sha256": "398c0b18d16f3d906899b38e231ddcec630ef894d5e147a9c9362d78f55adfd6",
+  "tests_sha256": "0d99f0e7f40528821c891b72c5f7378528fb6ad51045e00ed0153906b803c114",
+  "schema_sha256": "81a22ba4f801185b726c91c8a11b975482f0e926910faf2adeb39b5d2193ba08",
+  "fields_sha256": "307e14d1d4ee067fe1a587c7d1fb7fc6648c37639237bd318a99f8891b590f94",
+  "case_catalog_path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/independent-C-resident/resident-case-catalog.json",
+  "case_catalog_sha256": "cda2d118f6b1943ecf5d409430bfac7a2228797a7c1cbc870dc6c3ea4c25498b",
+  "case_count": 20,
+  "program_count": 14,
+  "unit_receipt": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/independent-C-resident/unit-v3-20261104T065449413364Z/result.json",
+  "unit_receipt_sha256": "a162bfa09b668d45413322ff845a763f726e5091a0c9d61384aba1de4b746aca",
+  "unit_tests": 7,
+  "unit_exit_code": 0,
+  "common_api_sha256": "77a9dac339941230b960e940d69f6995b801ab03e39e28a715340652ffc7b2b6",
+  "common_tests_sha256": "b167ecc256d1bfccba772fec67ee06d2366236be8c9f1eb2050bed9f481e741a",
+  "common_frozen_test_receipt": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/independent/broad/checker-tests/freeze-copy-20261104T064301101786Z-273ceede",
+  "material_uncovered": [
+    "No HDL/native result yet; no cross-revision aggregation",
+    "No full UART/SPI/I2C workload mapping/human acceptance",
+    "No exhaustive gates/inversions/maxduration/multiRUN/reload/watchdogresidenttie crossproduct",
+    "Physical pads/conditioning/CDC/electrical/current/clock/reset/hostsupport unknown; wholecost unknowns null"
+  ],
+  "assumptions": [
+    "nominal20MHz/50000ps clock and1ps settledfixture",
+    "ideal all8pullups, real resolved public wires, one Observed register and old consumers",
+    "public fixed absolute peer/command schedule, no PC/fire-triggered injection",
+    "STOP beats simultaneous newfault; oldfirstterminal immutable",
+    "no behavioralDUT/model/source or expanded outcome reads; independent child ledger explicitly adopted and bound"
+  ],
+  "constants_changed": [],
+  "ready": true,
+  "branch": "C128",
+  "case_ids": [
+    "byte-nine-paths",
+    "c_byte_push_tx_fixed_stages_complete_prefix",
+    "c_byte_tx_only_fixed_stages",
+    "c_origin0_earlier_miss_vetoes_gate_equal_later_drive",
+    "c_origin0_end_equality_no_enabled_events",
+    "c_origin0_event_equality_no_earlier_miss",
+    "c_origin0_false_end_missed_at_end_plus1",
+    "c_origin0_offset0_false_fault_b_plus1",
+    "c_origin1_gate_recognition_and_offset0_same_g",
+    "c_phase_old_a6_repeat2_old_f_tail",
+    "gate-expiry-simultaneous-high",
+    "gate-origin1-already-high",
+    "phase-od-old-source",
+    "phase-repeat16-capture",
+    "phase-route-conflict",
+    "phase-tail-observed-early",
+    "phase-tail-observed-late",
+    "rx-prefix-run-read-commit",
+    "rx-prefix-run-read-stop-priority",
+    "rx-prefix-stop-commit"
+  ],
+  "sources": [
+    {
+      "path": "/home/dev/protocol-emulator-asic/examples/g2-evaluation-harness/c128-resident-independent/README.md",
+      "sha256": "f2ad50c0a48e173a7853706206cc14d8497ccbf03bca22a197a6a0ecb7624ecd",
+      "snapshot": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/independent-C-resident/checker-freeze-v2-20261104T065537810091Z/sources/absolute/home/dev/protocol-emulator-asic/examples/g2-evaluation-harness/c128-resident-independent/README.md"
+    },
+    {
+      "path": "/home/dev/protocol-emulator-asic/examples/g2-evaluation-harness/c128-resident-independent/cases/byte-nine-paths.json",
+      "sha256": "4ca87d1f44fbaf3ac8bc31b4fbe96eaba1875f56ac1b2d08e9ac5ec1c12075e1",
+      "snapshot": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/independent-C-resident/checker-freeze-v2-20261104T065537810091Z/sources/absolute/home/dev/protocol-emulator-asic/examples/g2-evaluation-harness/c128-resident-independent/cases/byte-nine-paths.json"
+    },
+    {
+      "path": "/home/dev/protocol-emulator-asic/examples/g2-evaluation-harness/c128-resident-independent/cases/c_byte_push_tx_fixed_stages_complete_prefix.json",
+      "sha256": "f8257cea57d4777af50593814fff1d9e175fa98d56acfbb1fe45008649c82a21",
+      "snapshot": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/independent-C-resident/checker-freeze-v2-20261104T065537810091Z/sources/absolute/home/dev/protocol-emulator-asic/examples/g2-evaluation-harness/c128-resident-independent/cases/c_byte_push_tx_fixed_stages_complete_prefix.json"
+    },
+    {
+      "path": "/home/dev/protocol-emulator-asic/examples/g2-evaluation-harness/c128-resident-independent/cases/c_byte_tx_only_fixed_stages.json",
+      "sha256": "66ba96d141b1291f4a08db08c78c702f8be131abf9c9fac37fc14ebd6acba839",
+      "snapshot": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/independent-C-resident/checker-freeze-v2-20261104T065537810091Z/sources/absolute/home/dev/protocol-emulator-asic/examples/g2-evaluation-harness/c128-resident-independent/cases/c_byte_tx_only_fixed_stages.json"
+    },
+    {
+      "path": "/home/dev/protocol-emulator-asic/examples/g2-evaluation-harness/c128-resident-independent/cases/c_origin0_earlier_miss_vetoes_gate_equal_later_drive.json",
+      "sha256": "f8cbfe880cd623191c86548b78e065a694453e452ff81b7856fd6fc7f422b48b",
+      "snapshot": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/independent-C-resident/checker-freeze-v2-20261104T065537810091Z/sources/absolute/home/dev/protocol-emulator-asic/examples/g2-evaluation-harness/c128-resident-independent/cases/c_origin0_earlier_miss_vetoes_gate_equal_later_drive.json"
+    },
+    {
+      "path": "/home/dev/protocol-emulator-asic/examples/g2-evaluation-harness/c128-resident-independent/cases/c_origin0_end_equality_no_enabled_events.json",
+      "sha256": "8c35ac4d9183c775f9b73431b3ed7d60caa6988772631d5c000e7b3f30c41bb1",
+      "snapshot": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/independent-C-resident/checker-freeze-v2-20261104T065537810091Z/sources/absolute/home/dev/protocol-emulator-asic/examples/g2-evaluation-harness/c128-resident-independent/cases/c_origin0_end_equality_no_enabled_events.json"
+    },
+    {
+      "path": "/home/dev/protocol-emulator-asic/examples/g2-evaluation-harness/c128-resident-independent/cases/c_origin0_event_equality_no_earlier_miss.json",
+      "sha256": "696f234248be20ec5f999d2d9be034e31beab5b4dcc79afa38ea23a1a887bdd6",
+      "snapshot": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/independent-C-resident/checker-freeze-v2-20261104T065537810091Z/sources/absolute/home/dev/protocol-emulator-asic/examples/g2-evaluation-harness/c128-resident-independent/cases/c_origin0_event_equality_no_earlier_miss.json"
+    },
+    {
+      "path": "/home/dev/protocol-emulator-asic/examples/g2-evaluation-harness/c128-resident-independent/cases/c_origin0_false_end_missed_at_end_plus1.json",
+      "sha256": "1b92d0b22d5f497c392a4b93a2c409c16757a927329b83a43d51aa6f5907f770",
+      "snapshot": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/independent-C-resident/checker-freeze-v2-20261104T065537810091Z/sources/absolute/home/dev/protocol-emulator-asic/examples/g2-evaluation-harness/c128-resident-independent/cases/c_origin0_false_end_missed_at_end_plus1.json"
+    },
+    {
+      "path": "/home/dev/protocol-emulator-asic/examples/g2-evaluation-harness/c128-resident-independent/cases/c_origin0_offset0_false_fault_b_plus1.json",
+      "sha256": "8637f8b243587d234e818781e3741b88b7c52a933fa429b352765fe2d4604596",
+      "snapshot": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/independent-C-resident/checker-freeze-v2-20261104T065537810091Z/sources/absolute/home/dev/protocol-emulator-asic/examples/g2-evaluation-harness/c128-resident-independent/cases/c_origin0_offset0_false_fault_b_plus1.json"
+    },
+    {
+      "path": "/home/dev/protocol-emulator-asic/examples/g2-evaluation-harness/c128-resident-independent/cases/c_origin1_gate_recognition_and_offset0_same_g.json",
+      "sha256": "316979382965764d79518ea682a41aa96feb0f3c9a9959639b32919972e5efd7",
+      "snapshot": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/independent-C-resident/checker-freeze-v2-20261104T065537810091Z/sources/absolute/home/dev/protocol-emulator-asic/examples/g2-evaluation-harness/c128-resident-independent/cases/c_origin1_gate_recognition_and_offset0_same_g.json"
+    },
+    {
+      "path": "/home/dev/protocol-emulator-asic/examples/g2-evaluation-harness/c128-resident-independent/cases/c_phase_old_a6_repeat2_old_f_tail.json",
+      "sha256": "dcc9d35467d2f6901b2293e27333694fdf6c97bb456cd4d487f42034740f4954",
+      "snapshot": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/independent-C-resident/checker-freeze-v2-20261104T065537810091Z/sources/absolute/home/dev/protocol-emulator-asic/examples/g2-evaluation-harness/c128-resident-independent/cases/c_phase_old_a6_repeat2_old_f_tail.json"
+    },
+    {
+      "path": "/home/dev/protocol-emulator-asic/examples/g2-evaluation-harness/c128-resident-independent/cases/gate-expiry-simultaneous-high.json",
+      "sha256": "feeca42d1ca8caa83e09e7c209d99acf94fea94b6aa2db3f2e3f6445c6ec8dff",
+      "snapshot": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/independent-C-resident/checker-freeze-v2-20261104T065537810091Z/sources/absolute/home/dev/protocol-emulator-asic/examples/g2-evaluation-harness/c128-resident-independent/cases/gate-expiry-simultaneous-high.json"
+    },
+    {
+      "path": "/home/dev/protocol-emulator-asic/examples/g2-evaluation-harness/c128-resident-independent/cases/gate-origin1-already-high.json",
+      "sha256": "69dec92d54d0a27a11a016ebe95ab079933fd163884a4064c6c44ec8ec0bcf69",
+      "snapshot": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/independent-C-resident/checker-freeze-v2-20261104T065537810091Z/sources/absolute/home/dev/protocol-emulator-asic/examples/g2-evaluation-harness/c128-resident-independent/cases/gate-origin1-already-high.json"
+    },
+    {
+      "path": "/home/dev/protocol-emulator-asic/examples/g2-evaluation-harness/c128-resident-independent/cases/phase-od-old-source.json",
+      "sha256": "c0185d6150e428c6261fc7a3ee0e2a11cab7946f294662f31ac66bd3d816ca55",
+      "snapshot": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/independent-C-resident/checker-freeze-v2-20261104T065537810091Z/sources/absolute/home/dev/protocol-emulator-asic/examples/g2-evaluation-harness/c128-resident-independent/cases/phase-od-old-source.json"
+    },
+    {
+      "path": "/home/dev/protocol-emulator-asic/examples/g2-evaluation-harness/c128-resident-independent/cases/phase-repeat16-capture.json",
+      "sha256": "f8e1c2d1e5e682977c317ccea170f51bfcd7c993c78310c11c12cdc7b7068a61",
+      "snapshot": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/independent-C-resident/checker-freeze-v2-20261104T065537810091Z/sources/absolute/home/dev/protocol-emulator-asic/examples/g2-evaluation-harness/c128-resident-independent/cases/phase-repeat16-capture.json"
+    },
+    {
+      "path": "/home/dev/protocol-emulator-asic/examples/g2-evaluation-harness/c128-resident-independent/cases/phase-route-conflict.json",
+      "sha256": "1184fd877e04a6daac852f4087fb42ac9d7b9a53623e7369dac24d3d781a973f",
+      "snapshot": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/independent-C-resident/checker-freeze-v2-20261104T065537810091Z/sources/absolute/home/dev/protocol-emulator-asic/examples/g2-evaluation-harness/c128-resident-independent/cases/phase-route-conflict.json"
+    },
+    {
+      "path": "/home/dev/protocol-emulator-asic/examples/g2-evaluation-harness/c128-resident-independent/cases/phase-tail-observed-early.json",
+      "sha256": "98b9055a7214e90f808214b06623c2a6f6d17e121be3aa235cfc38d5b6a9fc4d",
+      "snapshot": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/independent-C-resident/checker-freeze-v2-20261104T065537810091Z/sources/absolute/home/dev/protocol-emulator-asic/examples/g2-evaluation-harness/c128-resident-independent/cases/phase-tail-observed-early.json"
+    },
+    {
+      "path": "/home/dev/protocol-emulator-asic/examples/g2-evaluation-harness/c128-resident-independent/cases/phase-tail-observed-late.json",
+      "sha256": "d64b72dc0bc0b1b96090ed0e797179188a69d1ef65f670c914d2c2b830054912",
+      "snapshot": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/independent-C-resident/checker-freeze-v2-20261104T065537810091Z/sources/absolute/home/dev/protocol-emulator-asic/examples/g2-evaluation-harness/c128-resident-independent/cases/phase-tail-observed-late.json"
+    },
+    {
+      "path": "/home/dev/protocol-emulator-asic/examples/g2-evaluation-harness/c128-resident-independent/cases/rx-prefix-run-read-commit.json",
+      "sha256": "274437fbc1752c37ab9109a0901843061f8dfbbecf524fd79632149c02b5fe63",
+      "snapshot": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/independent-C-resident/checker-freeze-v2-20261104T065537810091Z/sources/absolute/home/dev/protocol-emulator-asic/examples/g2-evaluation-harness/c128-resident-independent/cases/rx-prefix-run-read-commit.json"
+    },
+    {
+      "path": "/home/dev/protocol-emulator-asic/examples/g2-evaluation-harness/c128-resident-independent/cases/rx-prefix-run-read-stop-priority.json",
+      "sha256": "61f84958bd76a86adf4b223fa6c1902ba30b0aa46d825843262beaa77147b656",
+      "snapshot": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/independent-C-resident/checker-freeze-v2-20261104T065537810091Z/sources/absolute/home/dev/protocol-emulator-asic/examples/g2-evaluation-harness/c128-resident-independent/cases/rx-prefix-run-read-stop-priority.json"
+    },
+    {
+      "path": "/home/dev/protocol-emulator-asic/examples/g2-evaluation-harness/c128-resident-independent/cases/rx-prefix-stop-commit.json",
+      "sha256": "973862d824bfdd7fc067cfe8e7d6e48a3e2c1621fbfed0422a3dff8ada261f8b",
+      "snapshot": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/independent-C-resident/checker-freeze-v2-20261104T065537810091Z/sources/absolute/home/dev/protocol-emulator-asic/examples/g2-evaluation-harness/c128-resident-independent/cases/rx-prefix-stop-commit.json"
+    },
+    {
+      "path": "/home/dev/protocol-emulator-asic/examples/g2-evaluation-harness/c128-resident-independent/check_resident.py",
+      "sha256": "398c0b18d16f3d906899b38e231ddcec630ef894d5e147a9c9362d78f55adfd6",
+      "snapshot": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/independent-C-resident/checker-freeze-v2-20261104T065537810091Z/sources/absolute/home/dev/protocol-emulator-asic/examples/g2-evaluation-harness/c128-resident-independent/check_resident.py"
+    },
+    {
+      "path": "/home/dev/protocol-emulator-asic/examples/g2-evaluation-harness/c128-resident-independent/fields.py",
+      "sha256": "307e14d1d4ee067fe1a587c7d1fb7fc6648c37639237bd318a99f8891b590f94",
+      "snapshot": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/independent-C-resident/checker-freeze-v2-20261104T065537810091Z/sources/absolute/home/dev/protocol-emulator-asic/examples/g2-evaluation-harness/c128-resident-independent/fields.py"
+    },
+    {
+      "path": "/home/dev/protocol-emulator-asic/examples/g2-evaluation-harness/c128-resident-independent/programs/byte-nine-paths.json",
+      "sha256": "68f1c43297a2cb4421da0273174daee9e3d72313420bba6be8d42923e0d3c50a",
+      "snapshot": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/independent-C-resident/checker-freeze-v2-20261104T065537810091Z/sources/absolute/home/dev/protocol-emulator-asic/examples/g2-evaluation-harness/c128-resident-independent/programs/byte-nine-paths.json"
+    },
+    {
+      "path": "/home/dev/protocol-emulator-asic/examples/g2-evaluation-harness/c128-resident-independent/programs/byte_push_tx.json",
+      "sha256": "bcb67020f07f9ce35626faa6018bc945ab689e3980bf2316da180b2aab7521b2",
+      "snapshot": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/independent-C-resident/checker-freeze-v2-20261104T065537810091Z/sources/absolute/home/dev/protocol-emulator-asic/examples/g2-evaluation-harness/c128-resident-independent/programs/byte_push_tx.json"
+    },
+    {
+      "path": "/home/dev/protocol-emulator-asic/examples/g2-evaluation-harness/c128-resident-independent/programs/byte_tx_only.json",
+      "sha256": "9d95eb4b1d0c78d6f3bac93cdc755837122c83ea0c9f43f66a226d18aac9bbe2",
+      "snapshot": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/independent-C-resident/checker-freeze-v2-20261104T065537810091Z/sources/absolute/home/dev/protocol-emulator-asic/examples/g2-evaluation-harness/c128-resident-independent/programs/byte_tx_only.json"
+    },
+    {
+      "path": "/home/dev/protocol-emulator-asic/examples/g2-evaluation-harness/c128-resident-independent/programs/gate-expiry-high.json",
+      "sha256": "c7ff07e01c982535072e93f3ec49f35a83417a04218134aece746fd392db7fc9",
+      "snapshot": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/independent-C-resident/checker-freeze-v2-20261104T065537810091Z/sources/absolute/home/dev/protocol-emulator-asic/examples/g2-evaluation-harness/c128-resident-independent/programs/gate-expiry-high.json"
+    },
+    {
+      "path": "/home/dev/protocol-emulator-asic/examples/g2-evaluation-harness/c128-resident-independent/programs/origin0_end_equality.json",
+      "sha256": "a973ec976059d2a7fc86e4ec8546106e5495449692ec15ebf4f9f982c1029e70",
+      "snapshot": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/independent-C-resident/checker-freeze-v2-20261104T065537810091Z/sources/absolute/home/dev/protocol-emulator-asic/examples/g2-evaluation-harness/c128-resident-independent/programs/origin0_end_equality.json"
+    },
+    {
+      "path": "/home/dev/protocol-emulator-asic/examples/g2-evaluation-harness/c128-resident-independent/programs/origin0_event_equality.json",
+      "sha256": "fc4272d8d69a432e836c208e3af6d859f24e982d2fc1225c802ffd24f32b9748",
+      "snapshot": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/independent-C-resident/checker-freeze-v2-20261104T065537810091Z/sources/absolute/home/dev/protocol-emulator-asic/examples/g2-evaluation-harness/c128-resident-independent/programs/origin0_event_equality.json"
+    },
+    {
+      "path": "/home/dev/protocol-emulator-asic/examples/g2-evaluation-harness/c128-resident-independent/programs/origin0_offset0.json",
+      "sha256": "55d9a7c717d6d5310305e571f0a4dfe4eda45776851311146e10c7cf4ab4417a",
+      "snapshot": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/independent-C-resident/checker-freeze-v2-20261104T065537810091Z/sources/absolute/home/dev/protocol-emulator-asic/examples/g2-evaluation-harness/c128-resident-independent/programs/origin0_offset0.json"
+    },
+    {
+      "path": "/home/dev/protocol-emulator-asic/examples/g2-evaluation-harness/c128-resident-independent/programs/origin1_recognize_offset0.json",
+      "sha256": "c9cc29ba099dadfbb69f79e65d7553649f759e21b49e998fc842bbc53824ec02",
+      "snapshot": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/independent-C-resident/checker-freeze-v2-20261104T065537810091Z/sources/absolute/home/dev/protocol-emulator-asic/examples/g2-evaluation-harness/c128-resident-independent/programs/origin1_recognize_offset0.json"
+    },
+    {
+      "path": "/home/dev/protocol-emulator-asic/examples/g2-evaluation-harness/c128-resident-independent/programs/phase-od-old-source.json",
+      "sha256": "a88df160fe7cebd517a1c6589aed3ece25cee271843d055c6a07f8cb7975bfda",
+      "snapshot": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/independent-C-resident/checker-freeze-v2-20261104T065537810091Z/sources/absolute/home/dev/protocol-emulator-asic/examples/g2-evaluation-harness/c128-resident-independent/programs/phase-od-old-source.json"
+    },
+    {
+      "path": "/home/dev/protocol-emulator-asic/examples/g2-evaluation-harness/c128-resident-independent/programs/phase-repeat16-capture.json",
+      "sha256": "90a46ee45f0afe7c27fda47e3434cf5a1b2f254b12eee88029480b1d2ab09b09",
+      "snapshot": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/independent-C-resident/checker-freeze-v2-20261104T065537810091Z/sources/absolute/home/dev/protocol-emulator-asic/examples/g2-evaluation-harness/c128-resident-independent/programs/phase-repeat16-capture.json"
+    },
+    {
+      "path": "/home/dev/protocol-emulator-asic/examples/g2-evaluation-harness/c128-resident-independent/programs/phase-route-conflict.json",
+      "sha256": "a39b628f14a6531d40f6a4d9269380e0f21d90befa2d873dbc16610d2b0d89be",
+      "snapshot": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/independent-C-resident/checker-freeze-v2-20261104T065537810091Z/sources/absolute/home/dev/protocol-emulator-asic/examples/g2-evaluation-harness/c128-resident-independent/programs/phase-route-conflict.json"
+    },
+    {
+      "path": "/home/dev/protocol-emulator-asic/examples/g2-evaluation-harness/c128-resident-independent/programs/phase-tail-observed.json",
+      "sha256": "1ab18bace1cc6452dd347f32e59095f91c0fcb464d9bd1f2e59fc9717bdc328f",
+      "snapshot": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/independent-C-resident/checker-freeze-v2-20261104T065537810091Z/sources/absolute/home/dev/protocol-emulator-asic/examples/g2-evaluation-harness/c128-resident-independent/programs/phase-tail-observed.json"
+    },
+    {
+      "path": "/home/dev/protocol-emulator-asic/examples/g2-evaluation-harness/c128-resident-independent/programs/phase_oldsim_repeat_tail.json",
+      "sha256": "c7bea8b4f0d79db88abe38d28cb21f92ec85b06b58557e3aabc5a5f87a08eb75",
+      "snapshot": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/independent-C-resident/checker-freeze-v2-20261104T065537810091Z/sources/absolute/home/dev/protocol-emulator-asic/examples/g2-evaluation-harness/c128-resident-independent/programs/phase_oldsim_repeat_tail.json"
+    },
+    {
+      "path": "/home/dev/protocol-emulator-asic/examples/g2-evaluation-harness/c128-resident-independent/programs/rx-prefix-stop-commit.json",
+      "sha256": "24a1301c7b62c6abbe310060cd9d097d16423c9eab965a60f073799cca779d48",
+      "snapshot": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/independent-C-resident/checker-freeze-v2-20261104T065537810091Z/sources/absolute/home/dev/protocol-emulator-asic/examples/g2-evaluation-harness/c128-resident-independent/programs/rx-prefix-stop-commit.json"
+    },
+    {
+      "path": "/home/dev/protocol-emulator-asic/examples/g2-evaluation-harness/c128-resident-independent/test_check_resident.py",
+      "sha256": "0d99f0e7f40528821c891b72c5f7378528fb6ad51045e00ed0153906b803c114",
+      "snapshot": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/independent-C-resident/checker-freeze-v2-20261104T065537810091Z/sources/absolute/home/dev/protocol-emulator-asic/examples/g2-evaluation-harness/c128-resident-independent/test_check_resident.py"
+    },
+    {
+      "path": "/home/dev/protocol-emulator-asic/examples/g2-evaluation-harness/c128-resident-independent/trace-schema.json",
+      "sha256": "81a22ba4f801185b726c91c8a11b975482f0e926910faf2adeb39b5d2193ba08",
+      "snapshot": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/independent-C-resident/checker-freeze-v2-20261104T065537810091Z/sources/absolute/home/dev/protocol-emulator-asic/examples/g2-evaluation-harness/c128-resident-independent/trace-schema.json"
+    },
+    {
+      "path": "/home/dev/protocol-emulator-asic/examples/g2-evaluation-harness/ac-execution-independent/check_trace.py",
+      "sha256": "590ef2675d6bd745d76d6f641c0c8ef70e2e31990f031af17287fefb7e81ff83",
+      "snapshot": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/independent-C-resident/checker-freeze-v2-20261104T065537810091Z/sources/absolute/home/dev/protocol-emulator-asic/examples/g2-evaluation-harness/ac-execution-independent/check_trace.py"
+    },
+    {
+      "path": "/home/dev/protocol-emulator-asic/examples/g2-evaluation-harness/ac-execution-independent/trace-schema.json",
+      "sha256": "b4aba16dfc1dad9d8bbca7b49c2faccf56c5c14b8cdfeac5cb0f343f4be4930f",
+      "snapshot": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/independent-C-resident/checker-freeze-v2-20261104T065537810091Z/sources/absolute/home/dev/protocol-emulator-asic/examples/g2-evaluation-harness/ac-execution-independent/trace-schema.json"
+    },
+    {
+      "path": "/home/dev/protocol-emulator-asic/examples/g2-evaluation-harness/ac-execution-independent/broad/check_common.py",
+      "sha256": "77a9dac339941230b960e940d69f6995b801ab03e39e28a715340652ffc7b2b6",
+      "snapshot": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/independent-C-resident/checker-freeze-v2-20261104T065537810091Z/sources/absolute/home/dev/protocol-emulator-asic/examples/g2-evaluation-harness/ac-execution-independent/broad/check_common.py"
+    },
+    {
+      "path": "/home/dev/protocol-emulator-asic/examples/g2-evaluation-harness/ac-execution-independent/broad/test_check_common.py",
+      "sha256": "b167ecc256d1bfccba772fec67ee06d2366236be8c9f1eb2050bed9f481e741a",
+      "snapshot": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/independent-C-resident/checker-freeze-v2-20261104T065537810091Z/sources/absolute/home/dev/protocol-emulator-asic/examples/g2-evaluation-harness/ac-execution-independent/broad/test_check_common.py"
+    },
+    {
+      "path": "/home/dev/protocol-emulator-asic/examples/g2-evaluation-harness/ac-execution-independent/broad/c-phase-byte/c128-phase-byte-cases.json",
+      "sha256": "e04804946fbeecf0e3c4835d326e2456c51739ee2218b522da0e5422e35712e5",
+      "snapshot": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/independent-C-resident/checker-freeze-v2-20261104T065537810091Z/sources/absolute/home/dev/protocol-emulator-asic/examples/g2-evaluation-harness/ac-execution-independent/broad/c-phase-byte/c128-phase-byte-cases.json"
+    },
+    {
+      "path": "/home/dev/protocol-emulator-asic/AGENTS.md",
+      "sha256": "1865fa53680697f15c0679f973d7c8ff8f738dcb74aa41e84f37cd27f3759bdc",
+      "snapshot": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/independent-C-resident/checker-freeze-v2-20261104T065537810091Z/sources/absolute/home/dev/protocol-emulator-asic/AGENTS.md"
+    },
+    {
+      "path": "/home/dev/protocol-emulator-asic/docs/g1-approval.md",
+      "sha256": "8054f70f7799a8867d8dd47b8aecf2e6d77e4dfc2f104a07335d0c91b572076e",
+      "snapshot": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/independent-C-resident/checker-freeze-v2-20261104T065537810091Z/sources/absolute/home/dev/protocol-emulator-asic/docs/g1-approval.md"
+    },
+    {
+      "path": "/home/dev/protocol-emulator-asic/docs/workflow-separation.md",
+      "sha256": "1812b4d29f2c9da37d5898284d1408c72c460b31034afe122fa66b5d922467bc",
+      "snapshot": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/independent-C-resident/checker-freeze-v2-20261104T065537810091Z/sources/absolute/home/dev/protocol-emulator-asic/docs/workflow-separation.md"
+    },
+    {
+      "path": "/home/dev/protocol-emulator-asic/evidence/G2/g201-connected-model-2026-10-30/search-report-support/candidate-ac-control-formats.md",
+      "sha256": "016d570e746d416ef801b7881506062e9d6162cda97da694508665a132e5497e",
+      "snapshot": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/independent-C-resident/checker-freeze-v2-20261104T065537810091Z/sources/absolute/home/dev/protocol-emulator-asic/evidence/G2/g201-connected-model-2026-10-30/search-report-support/candidate-ac-control-formats.md"
+    },
+    {
+      "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/C-executable-audit.md",
+      "sha256": "680caae5d16aa7d69e6755cce22de0e39199f35eb477e6c9c33e58ff17e5f89f",
+      "snapshot": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/independent-C-resident/checker-freeze-v2-20261104T065537810091Z/sources/absolute/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/C-executable-audit.md"
+    },
+    {
+      "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/all-three-execution-acceptance-audit.md",
+      "sha256": "e1e2d3475d1fe1bf5c482288b90af28c4ade5f8a3351b3fcfca5a6a26ccdabfc",
+      "snapshot": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/independent-C-resident/checker-freeze-v2-20261104T065537810091Z/sources/absolute/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/all-three-execution-acceptance-audit.md"
+    },
+    {
+      "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/owner-C-origin0-immediate-20261104T054104230362Z/decision-integration-review.md",
+      "sha256": "f5aa643095c3756d3d05a5b3b31e0a25a355e6158f24c45724742679c0245e06",
+      "snapshot": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/independent-C-resident/checker-freeze-v2-20261104T065537810091Z/sources/absolute/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/owner-C-origin0-immediate-20261104T054104230362Z/decision-integration-review.md"
+    },
+    {
+      "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/public-fixture-interface.md",
+      "sha256": "396695cf47cc9cd699b59babec82b0264cae4cda7ee5eaafca29fc08c6a8f050",
+      "snapshot": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/independent-C-resident/checker-freeze-v2-20261104T065537810091Z/sources/absolute/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/public-fixture-interface.md"
+    },
+    {
+      "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/superseding-fixture-clarifications.md",
+      "sha256": "8533b492814ddec620ed7205faea50168c5f4df93d8db84582f2a2c6c4722d91",
+      "snapshot": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/independent-C-resident/checker-freeze-v2-20261104T065537810091Z/sources/absolute/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/superseding-fixture-clarifications.md"
+    },
+    {
+      "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/elapsed-terminal-edge-clarification.md",
+      "sha256": "b91ad012e7574b93a885c7ca8eb8f4f304095d4a53d23077181044a89fb20945",
+      "snapshot": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/independent-C-resident/checker-freeze-v2-20261104T065537810091Z/sources/absolute/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/elapsed-terminal-edge-clarification.md"
+    },
+    {
+      "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/fixture-lifecycle-qualification.md",
+      "sha256": "cd13efc1f0ac165a3f761b3caeb7948c6de86f8f1e183cc9295859051bb73bcd",
+      "snapshot": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/independent-C-resident/checker-freeze-v2-20261104T065537810091Z/sources/absolute/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/fixture-lifecycle-qualification.md"
+    },
+    {
+      "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/fixture-TX-count-clarification.md",
+      "sha256": "5733981a61c456819a49c68e56d2dc4b5b46b6a1615dd67fcee92ac43443ec92",
+      "snapshot": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/independent-C-resident/checker-freeze-v2-20261104T065537810091Z/sources/absolute/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/fixture-TX-count-clarification.md"
+    },
+    {
+      "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/notion-task-before.json",
+      "sha256": "69f3187de9318d1d80abf7a7e8f949215e71dfedb282955cb5aa262540836137",
+      "snapshot": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/independent-C-resident/checker-freeze-v2-20261104T065537810091Z/sources/absolute/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/notion-task-before.json"
+    },
+    {
+      "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/notion-theses-before.json",
+      "sha256": "cacd5a871b89534d079073318a20877555e4a5a26ad19b5b421a006bb2d77bba",
+      "snapshot": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/independent-C-resident/checker-freeze-v2-20261104T065537810091Z/sources/absolute/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/notion-theses-before.json"
+    },
+    {
+      "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/common-profile-before-implementation.json",
+      "sha256": "a142d8cfa1156906905f2350be173c19b4b233cbe710c9f6ff1e59ea448cb085",
+      "snapshot": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/independent-C-resident/checker-freeze-v2-20261104T065537810091Z/sources/absolute/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/common-profile-before-implementation.json"
+    },
+    {
+      "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/source-review/root-material-defect-disposition.md",
+      "sha256": "2c3ab048d11d63395475ac685d08114a4884a2b25b218648df72e846e2c6799c",
+      "snapshot": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/independent-C-resident/checker-freeze-v2-20261104T065537810091Z/sources/absolute/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/source-review/root-material-defect-disposition.md"
+    },
+    {
+      "path": "/home/dev/protocol-emulator-asic/examples/g2-evaluation-harness/c128-execution/trace-field-map.json",
+      "sha256": "966b9e800a914e5e377c981b1882db2b57ae317ccfa6ab2ed3e4c2ec475e98e9",
+      "snapshot": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/independent-C-resident/checker-freeze-v2-20261104T065537810091Z/sources/absolute/home/dev/protocol-emulator-asic/examples/g2-evaluation-harness/c128-execution/trace-field-map.json"
+    },
+    {
+      "path": "/home/dev/protocol-emulator-asic/examples/g2-evaluation-harness/c128-execution/expanded-v0/passive-trace-api.json",
+      "sha256": "8a441f5be2a2cf9d31f534aa6c0be6b2cd7940996aed5ba8020a16cba793d6a1",
+      "snapshot": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/independent-C-resident/checker-freeze-v2-20261104T065537810091Z/sources/absolute/home/dev/protocol-emulator-asic/examples/g2-evaluation-harness/c128-execution/expanded-v0/passive-trace-api.json"
+    },
+    {
+      "path": "/home/dev/protocol-emulator-asic/examples/g2-evaluation-harness/c128-execution/expanded-v0/stimulus-contract.json",
+      "sha256": "95e7baa283de6a96798390776d9ad598f01ae01bb1809357a9e302f8ed9ea604",
+      "snapshot": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/independent-C-resident/checker-freeze-v2-20261104T065537810091Z/sources/absolute/home/dev/protocol-emulator-asic/examples/g2-evaluation-harness/c128-execution/expanded-v0/stimulus-contract.json"
+    },
+    {
+      "path": "/home/dev/protocol-emulator-asic/examples/g2-evaluation-harness/ac-execution-independent/broad/c-phase-byte/c128-manual-programs.json",
+      "sha256": "af7653acc55fcb85852edcd9a4b4ccb7eb9f31a7dbbfaaaa20db5c2da485556f",
+      "snapshot": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/independent-C-resident/checker-freeze-v2-20261104T065537810091Z/sources/absolute/home/dev/protocol-emulator-asic/examples/g2-evaluation-harness/ac-execution-independent/broad/c-phase-byte/c128-manual-programs.json"
+    },
+    {
+      "path": "/home/dev/protocol-emulator-asic/examples/g2-evaluation-harness/ac-execution-independent/broad/c-phase-byte/c128-phase-byte-derivation.md",
+      "sha256": "91421ae0e8df721ee4b4a97f089a29f8aa678da63fe3bd73cf17d74817e6be59",
+      "snapshot": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/independent-C-resident/checker-freeze-v2-20261104T065537810091Z/sources/absolute/home/dev/protocol-emulator-asic/examples/g2-evaluation-harness/ac-execution-independent/broad/c-phase-byte/c128-phase-byte-derivation.md"
+    },
+    {
+      "path": "/home/dev/protocol-emulator-asic/examples/g2-evaluation-harness/ac-execution-independent/broad/c-phase-byte/c128-phase-byte-manifest.json",
+      "sha256": "b445b89a33923f786d08dd28e587774ee73f14ebc006365b181a2ab19aa58883",
+      "snapshot": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/independent-C-resident/checker-freeze-v2-20261104T065537810091Z/sources/absolute/home/dev/protocol-emulator-asic/examples/g2-evaluation-harness/ac-execution-independent/broad/c-phase-byte/c128-phase-byte-manifest.json"
+    },
+    {
+      "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/independent-C-resident/resident-case-catalog.json",
+      "sha256": "cda2d118f6b1943ecf5d409430bfac7a2228797a7c1cbc870dc6c3ea4c25498b",
+      "snapshot": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/independent-C-resident/checker-freeze-v2-20261104T065537810091Z/sources/absolute/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/independent-C-resident/resident-case-catalog.json"
+    },
+    {
+      "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/independent-C-resident/unit-v2-20261104T064647792652Z/freeze.json",
+      "sha256": "d91a64eaa389b135b4e384eac50ecc9b966fbf134c943ffdecec5d12b87e1ca0",
+      "snapshot": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/independent-C-resident/checker-freeze-v2-20261104T065537810091Z/sources/absolute/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/independent-C-resident/unit-v2-20261104T064647792652Z/freeze.json"
+    },
+    {
+      "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/independent-C-resident/unit-v2-20261104T064647792652Z/result.json",
+      "sha256": "da292fec22fd9ee382c76b216cca47a6549fa02d9812beda925856d7213d0abf",
+      "snapshot": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/independent-C-resident/checker-freeze-v2-20261104T065537810091Z/sources/absolute/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/independent-C-resident/unit-v2-20261104T064647792652Z/result.json"
+    },
+    {
+      "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/independent-C-resident/unit-v2-20261104T064647792652Z/stdout.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "snapshot": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/independent-C-resident/checker-freeze-v2-20261104T065537810091Z/sources/absolute/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/independent-C-resident/unit-v2-20261104T064647792652Z/stdout.log"
+    },
+    {
+      "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/independent-C-resident/unit-v2-20261104T064647792652Z/stderr.log",
+      "sha256": "0c83bac729249060e31dee703015174ec17b95a68fa2f788dd22513fcefdeb81",
+      "snapshot": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/independent-C-resident/checker-freeze-v2-20261104T065537810091Z/sources/absolute/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/independent-C-resident/unit-v2-20261104T064647792652Z/stderr.log"
+    },
+    {
+      "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/independent-C-resident/unit-v2-20261104T064647792652Z/tool-identity.json",
+      "sha256": "f0bae4ab7071530b96eedc4f7ddcf1ddd9c1817141e8653a0727cd2df2a4a792",
+      "snapshot": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/independent-C-resident/checker-freeze-v2-20261104T065537810091Z/sources/absolute/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/independent-C-resident/unit-v2-20261104T064647792652Z/tool-identity.json"
+    },
+    {
+      "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/independent-C-resident/unit-v3-20261104T065449413364Z/freeze.json",
+      "sha256": "431d359e1fa11eb85ee4d3626b0fa1c7ec4c2f166cbc2da969ff0f6e932776d8",
+      "snapshot": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/independent-C-resident/checker-freeze-v2-20261104T065537810091Z/sources/absolute/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/independent-C-resident/unit-v3-20261104T065449413364Z/freeze.json"
+    },
+    {
+      "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/independent-C-resident/unit-v3-20261104T065449413364Z/result.json",
+      "sha256": "a162bfa09b668d45413322ff845a763f726e5091a0c9d61384aba1de4b746aca",
+      "snapshot": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/independent-C-resident/checker-freeze-v2-20261104T065537810091Z/sources/absolute/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/independent-C-resident/unit-v3-20261104T065449413364Z/result.json"
+    },
+    {
+      "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/independent-C-resident/unit-v3-20261104T065449413364Z/stdout.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "snapshot": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/independent-C-resident/checker-freeze-v2-20261104T065537810091Z/sources/absolute/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/independent-C-resident/unit-v3-20261104T065449413364Z/stdout.log"
+    },
+    {
+      "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/independent-C-resident/unit-v3-20261104T065449413364Z/stderr.log",
+      "sha256": "9b71ec5fa97060a6223a07256fd49e1e8bc886a9eb72afd829dfb106402507b3",
+      "snapshot": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/independent-C-resident/checker-freeze-v2-20261104T065537810091Z/sources/absolute/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/independent-C-resident/unit-v3-20261104T065449413364Z/stderr.log"
+    },
+    {
+      "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/independent-C-resident/unit-v3-20261104T065449413364Z/tool-identity.json",
+      "sha256": "f0bae4ab7071530b96eedc4f7ddcf1ddd9c1817141e8653a0727cd2df2a4a792",
+      "snapshot": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/independent-C-resident/checker-freeze-v2-20261104T065537810091Z/sources/absolute/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/independent-C-resident/unit-v3-20261104T065449413364Z/tool-identity.json"
+    }
+  ],
+  "hierarchy_root": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/independent-C-resident/checker-freeze-v2-20261104T065537810091Z/sources/absolute",
+  "source_path_semantics": "path is original absolute source authority; snapshot is immutable full absolute-preserving frozen copy under hierarchy_root; both SHA match. Runner may stage either while retaining project hierarchy. Native freeze must bind active staged checker/tests/helpers and case.",
+  "supersedes_readiness_path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/independent-C-resident/readiness.json",
+  "supersedes_readiness_sha256": "3cb1a008b4494a99cfe1f7fdccbf000f9a1267f48fb0ae1c6bbf333f837b1231",
+  "change_note": "Root finite review requested offRUN invalid drain data0 contract in addition to valid0; exactassert+synthetic nonzerodata mutation frozenCOPY7/7exit0. Twentycases/fourteenprograms unchanged; no native observed or executed.",
+  "immutable_readiness": "This file and parentfreeze are final immutable identities. Prior mutable alias not updated. Native authorization must name this exact path/SHA and preserve frozen hierarchy."
+}

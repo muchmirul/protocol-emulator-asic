@@ -1,0 +1,36 @@
+{
+  "format": "candidate-b64-experimental-v1",
+  "rows": [
+    {
+      "kind": "SET",
+      "target": 1,
+      "L0_write": 1,
+      "L0_value": 16,
+      "phase_reset": 1
+    },
+    {
+      "kind": "DATA",
+      "operation": "LOAD_IMMEDIATE",
+      "immediate": 61,
+      "due": 30,
+      "phase_reset": 1
+    },
+    {
+      "kind": "DATA",
+      "operation": "SHIFT_TO_RX",
+      "due": 20,
+      "phase_reset": 1,
+      "flow": "LOOP0",
+      "target": 2
+    },
+    {
+      "kind": "DATA",
+      "operation": "SHIFT_TO_RX",
+      "due": 20
+    },
+    {
+      "kind": "TERM",
+      "reason": "COMPLETE"
+    }
+  ]
+}

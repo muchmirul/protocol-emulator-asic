@@ -1,0 +1,96 @@
+{
+  "format": "chipsim-hdl-result",
+  "version": 1,
+  "ok": true,
+  "root": "/home/dev/protocol-emulator-asic/evidence/G2/g201-connected-model-2026-10-30/serial-import-02/connected/native",
+  "project": {
+    "format": "chipsim-hdl-project",
+    "version": 1,
+    "name": "Connected circuit",
+    "language": "verilog",
+    "standard": "2012",
+    "sources": [
+      "circuit.sv",
+      "testbench.sv"
+    ],
+    "top": "circuit_tb",
+    "waveform": "trace.vcd",
+    "timeoutMs": 30000,
+    "includeDirs": [],
+    "assets": [],
+    "parameters": {}
+  },
+  "sources": [
+    {
+      "file": "circuit.sv",
+      "bytes": 2533,
+      "sha256": "b9e4afb49dd95587395e05214eac13b8562cf2eda1dd04e46c971999ecd5bcd8"
+    },
+    {
+      "file": "testbench.sv",
+      "bytes": 1713658,
+      "sha256": "60cdd863becb6938938c09468c7ccbfcf4b89002687f7c3a7be53c057caf8985"
+    }
+  ],
+  "tools": [
+    {
+      "command": "iverilog",
+      "available": true,
+      "version": "Icarus Verilog version 12.0 (stable) ()",
+      "reason": null
+    },
+    {
+      "command": "vvp",
+      "available": true,
+      "version": "Icarus Verilog runtime version 12.0 (stable) ()",
+      "reason": null
+    }
+  ],
+  "stages": [
+    {
+      "stage": "compile",
+      "ok": true,
+      "command": "iverilog",
+      "args": [
+        "-g2012",
+        "-s",
+        "circuit_tb",
+        "-o",
+        "/home/dev/protocol-emulator-asic/evidence/G2/g201-connected-model-2026-10-30/serial-import-02/connected/native/simulation.vvp",
+        "./circuit.sv",
+        "./testbench.sv"
+      ],
+      "code": 0,
+      "signal": null,
+      "reason": null,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "stage": "simulate",
+      "ok": true,
+      "command": "vvp",
+      "args": [
+        "-n",
+        "/home/dev/protocol-emulator-asic/evidence/G2/g201-connected-model-2026-10-30/serial-import-02/connected/native/simulation.vvp"
+      ],
+      "code": 0,
+      "signal": null,
+      "reason": null,
+      "stdout": "VCD info: dumpfile trace.vcd opened for output.\n./testbench.sv:48676: $finish called at 7298000 (1ps)\n",
+      "stderr": ""
+    }
+  ],
+  "error": null,
+  "artifacts": {
+    "result": "/home/dev/protocol-emulator-asic/evidence/G2/g201-connected-model-2026-10-30/serial-import-02/connected/native/result.json",
+    "diagnostics": "/home/dev/protocol-emulator-asic/evidence/G2/g201-connected-model-2026-10-30/serial-import-02/connected/native/diagnostics.json",
+    "vcd": "/home/dev/protocol-emulator-asic/evidence/G2/g201-connected-model-2026-10-30/serial-import-02/connected/native/trace.vcd",
+    "waveform": "/home/dev/protocol-emulator-asic/evidence/G2/g201-connected-model-2026-10-30/serial-import-02/connected/native/waveform.json"
+  },
+  "tui": [
+    "chipsim",
+    "--vcd",
+    "/home/dev/protocol-emulator-asic/evidence/G2/g201-connected-model-2026-10-30/serial-import-02/connected/native/waveform.json"
+  ]
+}

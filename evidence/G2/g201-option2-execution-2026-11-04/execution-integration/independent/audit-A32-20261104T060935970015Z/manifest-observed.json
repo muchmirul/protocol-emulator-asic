@@ -1,0 +1,634 @@
+{
+  "schema": "g201-ac-execution-attempt-v1",
+  "branch": "A32",
+  "case": "scalar-smoke",
+  "frozen_utc": "2026-11-04T06:06:58.408066+00:00",
+  "native_exit_code": 0,
+  "commands": [
+    {
+      "label": "assembly",
+      "command": "/home/dev/protocol-emulator-asic/.venv/bin/python /home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/A/A-smoke-20261104T060657988500Z/sources/examples/g2-connected-model/candidate-a/assemble.py /home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/A/A-smoke-20261104T060657988500Z/sources/examples/g2-evaluation-harness/ac-execution-independent/programs/a-scalar-smoke.json --capacity 128 --output-prefix /home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/A/A-smoke-20261104T060657988500Z/images/smoke",
+      "argv": [
+        "/home/dev/protocol-emulator-asic/.venv/bin/python",
+        "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/A/A-smoke-20261104T060657988500Z/sources/examples/g2-connected-model/candidate-a/assemble.py",
+        "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/A/A-smoke-20261104T060657988500Z/sources/examples/g2-evaluation-harness/ac-execution-independent/programs/a-scalar-smoke.json",
+        "--capacity",
+        "128",
+        "--output-prefix",
+        "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/A/A-smoke-20261104T060657988500Z/images/smoke"
+      ],
+      "cwd": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/A/A-smoke-20261104T060657988500Z/sources",
+      "started_utc": "2026-11-04T06:06:58.591725+00:00",
+      "environment": {
+        "PATH": "/home/dev/.local/bin:/home/dev/.local/share/pi-node/node-v22.23.2-linux-x64/bin:/home/dev/.cargo/bin:/home/dev/.local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin:/snap/bin",
+        "HOME": "/home/dev",
+        "VIRTUAL_ENV": null,
+        "ASIC_PDK_ROOT": null
+      },
+      "stdout_log": {
+        "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/A/A-smoke-20261104T060657988500Z/assembly.stdout.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr_log": {
+        "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/A/A-smoke-20261104T060657988500Z/assembly.stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "exit_code": 0,
+      "finished_utc": "2026-11-04T06:06:58.719004+00:00"
+    },
+    {
+      "label": "compile",
+      "command": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/A/A-smoke-20261104T060657988500Z/sources/scripts/run-tool.sh iverilog -g2012 -Wall -s top -I/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/A/A-smoke-20261104T060657988500Z/sources/examples/g2-evaluation-harness/a32-execution -o /home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/A/A-smoke-20261104T060657988500Z/simulation.vvp /home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/A/A-smoke-20261104T060657988500Z/sources/examples/g2-connected-model/g2_record_fetch.sv /home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/A/A-smoke-20261104T060657988500Z/sources/examples/g2-connected-model/ac-scalar-decode/g2_ac_scalar_decode.sv /home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/A/A-smoke-20261104T060657988500Z/sources/examples/g2-connected-model/ac-shared/g2_ac_serial_payload.sv /home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/A/A-smoke-20261104T060657988500Z/sources/examples/g2-connected-model/ac-pins/g2_ac_pins.sv /home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/A/A-smoke-20261104T060657988500Z/sources/examples/g2-connected-model/candidate-a/runtime/g2_a32.sv /home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/A/A-smoke-20261104T060657988500Z/sources/examples/g2-evaluation-harness/a32-execution/tb_execution.sv",
+      "argv": [
+        "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/A/A-smoke-20261104T060657988500Z/sources/scripts/run-tool.sh",
+        "iverilog",
+        "-g2012",
+        "-Wall",
+        "-s",
+        "top",
+        "-I/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/A/A-smoke-20261104T060657988500Z/sources/examples/g2-evaluation-harness/a32-execution",
+        "-o",
+        "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/A/A-smoke-20261104T060657988500Z/simulation.vvp",
+        "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/A/A-smoke-20261104T060657988500Z/sources/examples/g2-connected-model/g2_record_fetch.sv",
+        "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/A/A-smoke-20261104T060657988500Z/sources/examples/g2-connected-model/ac-scalar-decode/g2_ac_scalar_decode.sv",
+        "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/A/A-smoke-20261104T060657988500Z/sources/examples/g2-connected-model/ac-shared/g2_ac_serial_payload.sv",
+        "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/A/A-smoke-20261104T060657988500Z/sources/examples/g2-connected-model/ac-pins/g2_ac_pins.sv",
+        "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/A/A-smoke-20261104T060657988500Z/sources/examples/g2-connected-model/candidate-a/runtime/g2_a32.sv",
+        "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/A/A-smoke-20261104T060657988500Z/sources/examples/g2-evaluation-harness/a32-execution/tb_execution.sv"
+      ],
+      "cwd": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/A/A-smoke-20261104T060657988500Z/sources",
+      "started_utc": "2026-11-04T06:06:58.866836+00:00",
+      "environment": {
+        "PATH": "/home/dev/.local/bin:/home/dev/.local/share/pi-node/node-v22.23.2-linux-x64/bin:/home/dev/.cargo/bin:/home/dev/.local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin:/snap/bin",
+        "HOME": "/home/dev",
+        "VIRTUAL_ENV": null,
+        "ASIC_PDK_ROOT": null
+      },
+      "stdout_log": {
+        "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/A/A-smoke-20261104T060657988500Z/compile.stdout.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr_log": {
+        "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/A/A-smoke-20261104T060657988500Z/compile.stderr.log",
+        "sha256": "23c045ecd3f92cc5ef49a3587eee4213225a454dfbc2a36bd55b594170d4ae70"
+      },
+      "exit_code": 0,
+      "finished_utc": "2026-11-04T06:06:58.963938+00:00"
+    },
+    {
+      "label": "simulation",
+      "command": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/A/A-smoke-20261104T060657988500Z/sources/scripts/run-tool.sh vvp /home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/A/A-smoke-20261104T060657988500Z/simulation.vvp +IMAGE=/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/A/A-smoke-20261104T060657988500Z/images/smoke.hex +TRACE=/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/A/A-smoke-20261104T060657988500Z/trace.jsonl +VCD=/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/A/A-smoke-20261104T060657988500Z/trace.vcd",
+      "argv": [
+        "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/A/A-smoke-20261104T060657988500Z/sources/scripts/run-tool.sh",
+        "vvp",
+        "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/A/A-smoke-20261104T060657988500Z/simulation.vvp",
+        "+IMAGE=/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/A/A-smoke-20261104T060657988500Z/images/smoke.hex",
+        "+TRACE=/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/A/A-smoke-20261104T060657988500Z/trace.jsonl",
+        "+VCD=/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/A/A-smoke-20261104T060657988500Z/trace.vcd"
+      ],
+      "cwd": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/A/A-smoke-20261104T060657988500Z/sources",
+      "started_utc": "2026-11-04T06:06:59.108178+00:00",
+      "environment": {
+        "PATH": "/home/dev/.local/bin:/home/dev/.local/share/pi-node/node-v22.23.2-linux-x64/bin:/home/dev/.cargo/bin:/home/dev/.local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin:/snap/bin",
+        "HOME": "/home/dev",
+        "VIRTUAL_ENV": null,
+        "ASIC_PDK_ROOT": null
+      },
+      "stdout_log": {
+        "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/A/A-smoke-20261104T060657988500Z/simulation.stdout.log",
+        "sha256": "47d33a33290f7cf86159602bdaa5c4fafe69b7c341f1d5122c13d9f1415b9135"
+      },
+      "stderr_log": {
+        "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/A/A-smoke-20261104T060657988500Z/simulation.stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "exit_code": 0,
+      "finished_utc": "2026-11-04T06:06:59.222571+00:00"
+    }
+  ],
+  "tool_identity": {
+    "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/A/A-smoke-20261104T060657988500Z/tool-identity.json",
+    "sha256": "63997eab02a8ecff37eda1bd2337b0dba161e6c0b9b209dbc1f4c36ac487d975"
+  },
+  "sources": [
+    {
+      "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/A/A-smoke-20261104T060657988500Z/sources/examples/g2-connected-model/g2_record_fetch.sv",
+      "source": "/home/dev/protocol-emulator-asic/examples/g2-connected-model/g2_record_fetch.sv",
+      "sha256": "197b805d23d834724d05fde53a02679e79c5635fc63e7b20d31e87be57815150",
+      "bytes": 7256,
+      "role": "fetch"
+    },
+    {
+      "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/A/A-smoke-20261104T060657988500Z/sources/examples/g2-connected-model/ac-scalar-decode/g2_ac_scalar_decode.sv",
+      "source": "/home/dev/protocol-emulator-asic/examples/g2-connected-model/ac-scalar-decode/g2_ac_scalar_decode.sv",
+      "sha256": "a7c3c95166c83d1dea9d067e2cadf1fdf7cc4369b8b5f895196ae9c62394b7e4",
+      "bytes": 6488,
+      "role": "frozen_input"
+    },
+    {
+      "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/A/A-smoke-20261104T060657988500Z/sources/examples/g2-connected-model/ac-shared/g2_ac_serial_payload.sv",
+      "source": "/home/dev/protocol-emulator-asic/examples/g2-connected-model/ac-shared/g2_ac_serial_payload.sv",
+      "sha256": "647f631c7a39e278e787f81fd95ab49093946767b72924be250293c6135acf84",
+      "bytes": 7231,
+      "role": "payload"
+    },
+    {
+      "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/A/A-smoke-20261104T060657988500Z/sources/examples/g2-connected-model/ac-pins/g2_ac_pins.sv",
+      "source": "/home/dev/protocol-emulator-asic/examples/g2-connected-model/ac-pins/g2_ac_pins.sv",
+      "sha256": "00c2aee19a1d8e23af1893825e36dc217cda977d7ff1d99c5d750587029d19f4",
+      "bytes": 5006,
+      "role": "pin_policy"
+    },
+    {
+      "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/A/A-smoke-20261104T060657988500Z/sources/examples/g2-connected-model/candidate-a/assemble.py",
+      "source": "/home/dev/protocol-emulator-asic/examples/g2-connected-model/candidate-a/assemble.py",
+      "sha256": "8eda83f2fa538a10907c2c7dbd8a76ab84eb5fce9e6d9d8c5a0172be8732a56e",
+      "bytes": 8898,
+      "role": "frozen_input"
+    },
+    {
+      "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/A/A-smoke-20261104T060657988500Z/sources/scripts/run-tool.sh",
+      "source": "/home/dev/protocol-emulator-asic/scripts/run-tool.sh",
+      "sha256": "ead345e548090d0d6df3460aabc2cc199b70cbbd6923fdcb941e112b1848c6db",
+      "bytes": 916,
+      "role": "frozen_input"
+    },
+    {
+      "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/A/A-smoke-20261104T060657988500Z/sources/AGENTS.md",
+      "source": "/home/dev/protocol-emulator-asic/AGENTS.md",
+      "sha256": "1865fa53680697f15c0679f973d7c8ff8f738dcb74aa41e84f37cd27f3759bdc",
+      "bytes": 1303,
+      "role": "frozen_input"
+    },
+    {
+      "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/A/A-smoke-20261104T060657988500Z/sources/examples/g2-connected-model/candidate-a/runtime/g2_a32.sv",
+      "source": "/home/dev/protocol-emulator-asic/examples/g2-connected-model/candidate-a/runtime/g2_a32.sv",
+      "sha256": "8cd22775c4406ce6b0bdfc98bb29b2e38d0b5c92a94a5fd637311adeaf5a64d7",
+      "bytes": 12648,
+      "role": "candidate"
+    },
+    {
+      "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/A/A-smoke-20261104T060657988500Z/sources/examples/g2-connected-model/candidate-a/runtime/README.md",
+      "source": "/home/dev/protocol-emulator-asic/examples/g2-connected-model/candidate-a/runtime/README.md",
+      "sha256": "6a1ae6311198f6e0c6cecac05b02ca8e62def4b340ec29cfe9d03ce4350760c8",
+      "bytes": 5581,
+      "role": "frozen_input"
+    },
+    {
+      "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/A/A-smoke-20261104T060657988500Z/sources/examples/g2-evaluation-harness/a32-execution/tb_execution.sv",
+      "source": "/home/dev/protocol-emulator-asic/examples/g2-evaluation-harness/a32-execution/tb_execution.sv",
+      "sha256": "3b08148cf15a685945881d159fb1e2a4fdd72db51944f846e82ac605afa84a14",
+      "bytes": 2190,
+      "role": "testbench"
+    },
+    {
+      "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/A/A-smoke-20261104T060657988500Z/sources/examples/g2-evaluation-harness/a32-execution/observer.svh",
+      "source": "/home/dev/protocol-emulator-asic/examples/g2-evaluation-harness/a32-execution/observer.svh",
+      "sha256": "f2006f5461c4b995722f135359178c3b257098b46c4f391abfd51ce864f2045b",
+      "bytes": 4381,
+      "role": "frozen_input"
+    },
+    {
+      "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/A/A-smoke-20261104T060657988500Z/sources/examples/g2-evaluation-harness/a32-execution/freeze.py",
+      "source": "/home/dev/protocol-emulator-asic/examples/g2-evaluation-harness/a32-execution/freeze.py",
+      "sha256": "65b02fb258b9e75e68cd29d8ccbc87e26cc30c1ab020c2ff7589100dd37bee14",
+      "bytes": 5706,
+      "role": "frozen_input"
+    },
+    {
+      "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/A/A-smoke-20261104T060657988500Z/sources/examples/g2-evaluation-harness/a32-execution/command.py",
+      "source": "/home/dev/protocol-emulator-asic/examples/g2-evaluation-harness/a32-execution/command.py",
+      "sha256": "d5b7d91cfe6e6222e657a035a7a5074bf03d13e253e99cd88b198b7763579ae2",
+      "bytes": 1674,
+      "role": "frozen_input"
+    },
+    {
+      "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/A/A-smoke-20261104T060657988500Z/sources/examples/g2-evaluation-harness/a32-execution/cost.json",
+      "source": "/home/dev/protocol-emulator-asic/examples/g2-evaluation-harness/a32-execution/cost.json",
+      "sha256": "f2d8d1e3a7dbb32f87e09e6d8bc9b79fb74146acad91ef6d439500f40a009002",
+      "bytes": 3225,
+      "role": "frozen_input"
+    },
+    {
+      "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/A/A-smoke-20261104T060657988500Z/sources/examples/g2-evaluation-harness/ac-execution-independent/check_trace.py",
+      "source": "/home/dev/protocol-emulator-asic/examples/g2-evaluation-harness/ac-execution-independent/check_trace.py",
+      "sha256": "590ef2675d6bd745d76d6f641c0c8ef70e2e31990f031af17287fefb7e81ff83",
+      "bytes": 29174,
+      "role": "checker"
+    },
+    {
+      "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/A/A-smoke-20261104T060657988500Z/sources/examples/g2-evaluation-harness/ac-execution-independent/coverage-plan.md",
+      "source": "/home/dev/protocol-emulator-asic/examples/g2-evaluation-harness/ac-execution-independent/coverage-plan.md",
+      "sha256": "ae2e23897cb48686a53d9b117353447241a36b120f43b2ed85efa84440cbdbfa",
+      "bytes": 5958,
+      "role": "frozen_input"
+    },
+    {
+      "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/A/A-smoke-20261104T060657988500Z/sources/examples/g2-evaluation-harness/ac-execution-independent/test_check_trace.py",
+      "source": "/home/dev/protocol-emulator-asic/examples/g2-evaluation-harness/ac-execution-independent/test_check_trace.py",
+      "sha256": "76a2557b3ea0a75872b76fe569220eb45914ca65553fdf9e0e735eac8a280a57",
+      "bytes": 9147,
+      "role": "frozen_input"
+    },
+    {
+      "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/A/A-smoke-20261104T060657988500Z/sources/examples/g2-evaluation-harness/ac-execution-independent/smoke-config.json",
+      "source": "/home/dev/protocol-emulator-asic/examples/g2-evaluation-harness/ac-execution-independent/smoke-config.json",
+      "sha256": "aed43e11dff6116f568dbdccc1ac804b955122267979633c8cb0c0971817374b",
+      "bytes": 535,
+      "role": "frozen_input"
+    },
+    {
+      "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/A/A-smoke-20261104T060657988500Z/sources/examples/g2-evaluation-harness/ac-execution-independent/smoke-expectations.json",
+      "source": "/home/dev/protocol-emulator-asic/examples/g2-evaluation-harness/ac-execution-independent/smoke-expectations.json",
+      "sha256": "f0b2f523f1f6a9c9472ff42d2ee6c7dbb64097821a1831cf64322af818fcb37e",
+      "bytes": 4994,
+      "role": "frozen_input"
+    },
+    {
+      "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/A/A-smoke-20261104T060657988500Z/sources/examples/g2-evaluation-harness/ac-execution-independent/README.md",
+      "source": "/home/dev/protocol-emulator-asic/examples/g2-evaluation-harness/ac-execution-independent/README.md",
+      "sha256": "367251d89a9a6118e65c4ce5aeab313e554d8e6da3709265bccf45f9fce547f4",
+      "bytes": 2665,
+      "role": "frozen_input"
+    },
+    {
+      "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/A/A-smoke-20261104T060657988500Z/sources/examples/g2-evaluation-harness/ac-execution-independent/trace-schema.json",
+      "source": "/home/dev/protocol-emulator-asic/examples/g2-evaluation-harness/ac-execution-independent/trace-schema.json",
+      "sha256": "b4aba16dfc1dad9d8bbca7b49c2faccf56c5c14b8cdfeac5cb0f343f4be4930f",
+      "bytes": 6883,
+      "role": "frozen_input"
+    },
+    {
+      "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/A/A-smoke-20261104T060657988500Z/sources/examples/g2-evaluation-harness/ac-execution-independent/programs/c-scalar-smoke.json",
+      "source": "/home/dev/protocol-emulator-asic/examples/g2-evaluation-harness/ac-execution-independent/programs/c-scalar-smoke.json",
+      "sha256": "b7361e6c8f049fa84c13e81d914c5564f5b2f156ecbaddca951a63cf11ff3126",
+      "bytes": 807,
+      "role": "frozen_input"
+    },
+    {
+      "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/A/A-smoke-20261104T060657988500Z/sources/examples/g2-evaluation-harness/ac-execution-independent/programs/a-scalar-smoke.json",
+      "source": "/home/dev/protocol-emulator-asic/examples/g2-evaluation-harness/ac-execution-independent/programs/a-scalar-smoke.json",
+      "sha256": "0834b031eee04657b6ed4275b7e41ebde08f63508e7f9dff9dc15d9086e523ba",
+      "bytes": 459,
+      "role": "frozen_input"
+    },
+    {
+      "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/A/A-smoke-20261104T060657988500Z/sources/docs/g1-approval.md",
+      "source": "/home/dev/protocol-emulator-asic/docs/g1-approval.md",
+      "sha256": "8054f70f7799a8867d8dd47b8aecf2e6d77e4dfc2f104a07335d0c91b572076e",
+      "bytes": 5272,
+      "role": "frozen_input"
+    },
+    {
+      "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/A/A-smoke-20261104T060657988500Z/sources/docs/workflow-separation.md",
+      "source": "/home/dev/protocol-emulator-asic/docs/workflow-separation.md",
+      "sha256": "1812b4d29f2c9da37d5898284d1408c72c460b31034afe122fa66b5d922467bc",
+      "bytes": 3428,
+      "role": "frozen_input"
+    },
+    {
+      "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/A/A-smoke-20261104T060657988500Z/sources/docs/workloads.md",
+      "source": "/home/dev/protocol-emulator-asic/docs/workloads.md",
+      "sha256": "45220bddf2d949ed1eaac000e1bfce1bf7d0593091138d0b400ae893fc6660fa",
+      "bytes": 31665,
+      "role": "frozen_input"
+    },
+    {
+      "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/A/A-smoke-20261104T060657988500Z/sources/docs/interfaces.md",
+      "source": "/home/dev/protocol-emulator-asic/docs/interfaces.md",
+      "sha256": "fce995ade0b95fd6f4be451c90ac5a6d2fa5d7d698165d4e3f5af46393976ad3",
+      "bytes": 25827,
+      "role": "frozen_input"
+    },
+    {
+      "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/A/A-smoke-20261104T060657988500Z/sources/docs/reset-recovery.md",
+      "source": "/home/dev/protocol-emulator-asic/docs/reset-recovery.md",
+      "sha256": "c7787d4eefb8b62fc6786a72f6babcd9143ccf8d18dd7c2d9f4ab41380f571ad",
+      "bytes": 25239,
+      "role": "frozen_input"
+    },
+    {
+      "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/A/A-smoke-20261104T060657988500Z/sources/docs/resource-budgets.md",
+      "source": "/home/dev/protocol-emulator-asic/docs/resource-budgets.md",
+      "sha256": "75a15cc8e125bddabddee423d338abd8f71210ce67dd0d5d6eddac192621a0bc",
+      "bytes": 9442,
+      "role": "frozen_input"
+    },
+    {
+      "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/A/A-smoke-20261104T060657988500Z/sources/authority/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/A-executable-audit.md",
+      "source": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/A-executable-audit.md",
+      "sha256": "261a49c91b3c893956e9c1b032bb2e6182aae54362a785ff12e596ce26ad8d67",
+      "bytes": 29505,
+      "role": "frozen_input"
+    },
+    {
+      "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/A/A-smoke-20261104T060657988500Z/sources/authority/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/C-executable-audit.md",
+      "source": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/C-executable-audit.md",
+      "sha256": "680caae5d16aa7d69e6755cce22de0e39199f35eb477e6c9c33e58ff17e5f89f",
+      "bytes": 31425,
+      "role": "frozen_input"
+    },
+    {
+      "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/A/A-smoke-20261104T060657988500Z/sources/authority/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/all-three-execution-acceptance-audit.md",
+      "source": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/all-three-execution-acceptance-audit.md",
+      "sha256": "e1e2d3475d1fe1bf5c482288b90af28c4ade5f8a3351b3fcfca5a6a26ccdabfc",
+      "bytes": 34990,
+      "role": "frozen_input"
+    },
+    {
+      "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/A/A-smoke-20261104T060657988500Z/sources/authority/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/AC-integration-wiring-draft.md",
+      "source": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/AC-integration-wiring-draft.md",
+      "sha256": "b2faf9a3bf5d4822f46296ff57ba5cb102a8aa5d52f2815f05cc9b0e9c297fb3",
+      "bytes": 5881,
+      "role": "frozen_input"
+    },
+    {
+      "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/A/A-smoke-20261104T060657988500Z/sources/evidence/G2/g201-connected-model-2026-10-30/search-report-support/candidate-ac-control-formats.md",
+      "source": "/home/dev/protocol-emulator-asic/evidence/G2/g201-connected-model-2026-10-30/search-report-support/candidate-ac-control-formats.md",
+      "sha256": "016d570e746d416ef801b7881506062e9d6162cda97da694508665a132e5497e",
+      "bytes": 32750,
+      "role": "frozen_input"
+    },
+    {
+      "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/A/A-smoke-20261104T060657988500Z/sources/evidence/G2/g201-option2-execution-2026-11-04/owner-C-origin0-decision.md",
+      "source": "/home/dev/protocol-emulator-asic/evidence/G2/g201-option2-execution-2026-11-04/owner-C-origin0-decision.md",
+      "sha256": "bc8374dc81729d15fb2730d51a17e3a109d20b06bbde926078430ffc2ca1b09c",
+      "bytes": 4052,
+      "role": "frozen_input"
+    },
+    {
+      "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/A/A-smoke-20261104T060657988500Z/sources/authority/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/independent/checker-freeze-v2-20261104T060423824439Z/source-identity.json",
+      "source": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/independent/checker-freeze-v2-20261104T060423824439Z/source-identity.json",
+      "sha256": "0dfe558bf04924613cee3d1bf6a7f6a9c9d868bf1b24e350a8fd5d20efbd8f15",
+      "bytes": 5013,
+      "role": "frozen_input"
+    },
+    {
+      "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/A/A-smoke-20261104T060657988500Z/sources/authority/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/notion-C-before.json",
+      "source": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/notion-C-before.json",
+      "sha256": "f95ad446079937fe525b1cbdc6498a562435df97d9cdbbdad6b04055bc0e34c4",
+      "bytes": 10513,
+      "role": "frozen_input"
+    },
+    {
+      "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/A/A-smoke-20261104T060657988500Z/sources/authority/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/notion-theses-before.json",
+      "source": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/notion-theses-before.json",
+      "sha256": "cacd5a871b89534d079073318a20877555e4a5a26ad19b5b421a006bb2d77bba",
+      "bytes": 43475,
+      "role": "frozen_input"
+    },
+    {
+      "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/A/A-smoke-20261104T060657988500Z/sources/authority/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/notion-task-before.json",
+      "source": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/notion-task-before.json",
+      "sha256": "69f3187de9318d1d80abf7a7e8f949215e71dfedb282955cb5aa262540836137",
+      "bytes": 80714,
+      "role": "frozen_input"
+    },
+    {
+      "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/A/A-smoke-20261104T060657988500Z/sources/authority/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/notion-A-before.json",
+      "source": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/notion-A-before.json",
+      "sha256": "21c0320d94d736ec4d3e16cd9ba04f57b930964883ebe21cbc075f7afa5361ef",
+      "bytes": 10247,
+      "role": "frozen_input"
+    },
+    {
+      "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/A/A-smoke-20261104T060657988500Z/sources/authority/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/notion-task-implementation-start-after.json",
+      "source": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/notion-task-implementation-start-after.json",
+      "sha256": "317af3547dd7a511c62e3d0f2eb8b391c686816c7a9a7079c2755ae09e6880b1",
+      "bytes": 81366,
+      "role": "frozen_input"
+    },
+    {
+      "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/A/A-smoke-20261104T060657988500Z/sources/authority/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/notion-implementation-start-readback.json",
+      "source": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/notion-implementation-start-readback.json",
+      "sha256": "7881186381e0296606d7907460cad5a9b08c0bba407ef9ebd33433a725cdbceb",
+      "bytes": 91,
+      "role": "frozen_input"
+    },
+    {
+      "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/A/A-smoke-20261104T060657988500Z/sources/authority/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/elapsed-terminal-edge-clarification.md",
+      "source": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/elapsed-terminal-edge-clarification.md",
+      "sha256": "b91ad012e7574b93a885c7ca8eb8f4f304095d4a53d23077181044a89fb20945",
+      "bytes": 853,
+      "role": "frozen_input"
+    },
+    {
+      "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/A/A-smoke-20261104T060657988500Z/sources/authority/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/superseding-fixture-clarifications.md",
+      "source": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/superseding-fixture-clarifications.md",
+      "sha256": "8533b492814ddec620ed7205faea50168c5f4df93d8db84582f2a2c6c4722d91",
+      "bytes": 1431,
+      "role": "frozen_input"
+    },
+    {
+      "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/A/A-smoke-20261104T060657988500Z/sources/authority/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/fixture-TX-count-clarification.md",
+      "source": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/fixture-TX-count-clarification.md",
+      "sha256": "5733981a61c456819a49c68e56d2dc4b5b46b6a1615dd67fcee92ac43443ec92",
+      "bytes": 700,
+      "role": "frozen_input"
+    },
+    {
+      "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/A/A-smoke-20261104T060657988500Z/sources/authority/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/fixture-lifecycle-qualification.md",
+      "source": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/fixture-lifecycle-qualification.md",
+      "sha256": "cd13efc1f0ac165a3f761b3caeb7948c6de86f8f1e183cc9295859051bb73bcd",
+      "bytes": 2042,
+      "role": "frozen_input"
+    },
+    {
+      "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/A/A-smoke-20261104T060657988500Z/sources/authority/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/public-fixture-interface.md",
+      "source": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/public-fixture-interface.md",
+      "sha256": "396695cf47cc9cd699b59babec82b0264cae4cda7ee5eaafca29fc08c6a8f050",
+      "bytes": 2627,
+      "role": "frozen_input"
+    },
+    {
+      "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/A/A-smoke-20261104T060657988500Z/sources/authority/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/common-profile-before-implementation.json",
+      "source": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/common-profile-before-implementation.json",
+      "sha256": "a142d8cfa1156906905f2350be173c19b4b233cbe710c9f6ff1e59ea448cb085",
+      "bytes": 6035,
+      "role": "frozen_input"
+    },
+    {
+      "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/A/A-smoke-20261104T060657988500Z/sources/authority/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/A-implementation-brief.md",
+      "source": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/A-implementation-brief.md",
+      "sha256": "6e19536c7452d33428bf91216fa49573970a32a73d7c703ad0befa3604b2a0d3",
+      "bytes": 6738,
+      "role": "frozen_input"
+    },
+    {
+      "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/A/A-smoke-20261104T060657988500Z/sources/authority/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/owner-C-origin0-immediate-20261104T054104230362Z/notion-C-before.json",
+      "source": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/owner-C-origin0-immediate-20261104T054104230362Z/notion-C-before.json",
+      "sha256": "dcaa41101facd36c2f88af00cb4ed79bc7ce29ea1581e671bac07de2e09d50f7",
+      "bytes": 8897,
+      "role": "frozen_input"
+    },
+    {
+      "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/A/A-smoke-20261104T060657988500Z/sources/authority/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/owner-C-origin0-immediate-20261104T054104230362Z/notion-theses-before.json",
+      "source": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/owner-C-origin0-immediate-20261104T054104230362Z/notion-theses-before.json",
+      "sha256": "0dece36f1294e176ab64b271a1300199c4cf1c70fa64682c97e1f1f7a8150766",
+      "bytes": 40942,
+      "role": "frozen_input"
+    },
+    {
+      "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/A/A-smoke-20261104T060657988500Z/sources/authority/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/owner-C-origin0-immediate-20261104T054104230362Z/notion-A-after.json",
+      "source": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/owner-C-origin0-immediate-20261104T054104230362Z/notion-A-after.json",
+      "sha256": "21c0320d94d736ec4d3e16cd9ba04f57b930964883ebe21cbc075f7afa5361ef",
+      "bytes": 10247,
+      "role": "frozen_input"
+    },
+    {
+      "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/A/A-smoke-20261104T060657988500Z/sources/authority/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/owner-C-origin0-immediate-20261104T054104230362Z/notion-theses-after.json",
+      "source": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/owner-C-origin0-immediate-20261104T054104230362Z/notion-theses-after.json",
+      "sha256": "cacd5a871b89534d079073318a20877555e4a5a26ad19b5b421a006bb2d77bba",
+      "bytes": 43475,
+      "role": "frozen_input"
+    },
+    {
+      "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/A/A-smoke-20261104T060657988500Z/sources/authority/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/owner-C-origin0-immediate-20261104T054104230362Z/owner-decision.json",
+      "source": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/owner-C-origin0-immediate-20261104T054104230362Z/owner-decision.json",
+      "sha256": "038b936c2f38a3c10cfd65a15d70e492e777716d28b6c8ace07c0890b9e3e24e",
+      "bytes": 4057,
+      "role": "frozen_input"
+    },
+    {
+      "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/A/A-smoke-20261104T060657988500Z/sources/authority/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/owner-C-origin0-immediate-20261104T054104230362Z/notion-task-before.json",
+      "source": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/owner-C-origin0-immediate-20261104T054104230362Z/notion-task-before.json",
+      "sha256": "3b00de4842c28574f80f65cb6ef472dc2aae20c4953f99a6bfc2c6926d192af4",
+      "bytes": 80042,
+      "role": "frozen_input"
+    },
+    {
+      "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/A/A-smoke-20261104T060657988500Z/sources/authority/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/owner-C-origin0-immediate-20261104T054104230362Z/notion-readback-checks.json",
+      "source": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/owner-C-origin0-immediate-20261104T054104230362Z/notion-readback-checks.json",
+      "sha256": "3834da4c41378e097acd02151af67c7292a5e5f890ed833fdc0eaec81b032e90",
+      "bytes": 724,
+      "role": "frozen_input"
+    },
+    {
+      "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/A/A-smoke-20261104T060657988500Z/sources/authority/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/owner-C-origin0-immediate-20261104T054104230362Z/runtime-edge-questions-current.json",
+      "source": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/owner-C-origin0-immediate-20261104T054104230362Z/runtime-edge-questions-current.json",
+      "sha256": "887cc25fa1f4315cb9b594ee9b313f988ae7a8c784418758de554a169cc8ad94",
+      "bytes": 3918,
+      "role": "frozen_input"
+    },
+    {
+      "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/A/A-smoke-20261104T060657988500Z/sources/authority/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/owner-C-origin0-immediate-20261104T054104230362Z/notion-A-before.json",
+      "source": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/owner-C-origin0-immediate-20261104T054104230362Z/notion-A-before.json",
+      "sha256": "586ab06c486bc57364177a8940d987686ce0c14f51e3862c5d524314b51a9106",
+      "bytes": 8902,
+      "role": "frozen_input"
+    },
+    {
+      "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/A/A-smoke-20261104T060657988500Z/sources/authority/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/owner-C-origin0-immediate-20261104T054104230362Z/notion-task-after.json",
+      "source": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/owner-C-origin0-immediate-20261104T054104230362Z/notion-task-after.json",
+      "sha256": "69f3187de9318d1d80abf7a7e8f949215e71dfedb282955cb5aa262540836137",
+      "bytes": 80714,
+      "role": "frozen_input"
+    },
+    {
+      "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/A/A-smoke-20261104T060657988500Z/sources/authority/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/owner-C-origin0-immediate-20261104T054104230362Z/notion-C-after.json",
+      "source": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/owner-C-origin0-immediate-20261104T054104230362Z/notion-C-after.json",
+      "sha256": "f95ad446079937fe525b1cbdc6498a562435df97d9cdbbdad6b04055bc0e34c4",
+      "bytes": 10513,
+      "role": "frozen_input"
+    },
+    {
+      "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/A/A-smoke-20261104T060657988500Z/sources/authority/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/owner-C-origin0-immediate-20261104T054104230362Z/validation.json",
+      "source": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/owner-C-origin0-immediate-20261104T054104230362Z/validation.json",
+      "sha256": "cae787154d45f2425ac2d9bcc2e079385517276dd76ded8d848802ca9e24cceb",
+      "bytes": 1851,
+      "role": "frozen_input"
+    },
+    {
+      "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/A/A-smoke-20261104T060657988500Z/sources/authority/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/owner-C-origin0-immediate-20261104T054104230362Z/notion-update-results.json",
+      "source": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/owner-C-origin0-immediate-20261104T054104230362Z/notion-update-results.json",
+      "sha256": "fea31a9ac8f81ecd0615e49dab8fb87d5409f623cf044cbfb8b26b13bb2952bc",
+      "bytes": 271,
+      "role": "frozen_input"
+    },
+    {
+      "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/A/A-smoke-20261104T060657988500Z/sources/authority/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/owner-C-origin0-immediate-20261104T054104230362Z/decision-integration-review.md",
+      "source": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/owner-C-origin0-immediate-20261104T054104230362Z/decision-integration-review.md",
+      "sha256": "f5aa643095c3756d3d05a5b3b31e0a25a355e6158f24c45724742679c0245e06",
+      "bytes": 6996,
+      "role": "frozen_input"
+    }
+  ],
+  "artifacts": {
+    "program": {
+      "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/A/A-smoke-20261104T060657988500Z/sources/examples/g2-evaluation-harness/ac-execution-independent/programs/a-scalar-smoke.json",
+      "sha256": "0834b031eee04657b6ed4275b7e41ebde08f63508e7f9dff9dc15d9086e523ba"
+    },
+    "config": {
+      "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/A/A-smoke-20261104T060657988500Z/sources/examples/g2-evaluation-harness/ac-execution-independent/smoke-config.json",
+      "sha256": "aed43e11dff6116f568dbdccc1ac804b955122267979633c8cb0c0971817374b"
+    },
+    "profile": {
+      "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/A/A-smoke-20261104T060657988500Z/sources/authority/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/common-profile-before-implementation.json",
+      "sha256": "a142d8cfa1156906905f2350be173c19b4b233cbe710c9f6ff1e59ea448cb085"
+    },
+    "expectations": {
+      "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/A/A-smoke-20261104T060657988500Z/sources/examples/g2-evaluation-harness/ac-execution-independent/smoke-expectations.json",
+      "sha256": "f0b2f523f1f6a9c9472ff42d2ee6c7dbb64097821a1831cf64322af818fcb37e"
+    },
+    "schema": {
+      "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/A/A-smoke-20261104T060657988500Z/sources/examples/g2-evaluation-harness/ac-execution-independent/trace-schema.json",
+      "sha256": "b4aba16dfc1dad9d8bbca7b49c2faccf56c5c14b8cdfeac5cb0f343f4be4930f"
+    },
+    "image_bin": {
+      "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/A/A-smoke-20261104T060657988500Z/images/smoke.bin",
+      "sha256": "75503687baedc4f596a5b29321c620189bd60d92f5a04c048673fc6d91e3d8b4"
+    },
+    "image_hex": {
+      "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/A/A-smoke-20261104T060657988500Z/images/smoke.hex",
+      "sha256": "3d49f3028900e13d03301e05b0c3c8617efbd59497cb424567a68ae4c315cc7f"
+    },
+    "image_rows": {
+      "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/A/A-smoke-20261104T060657988500Z/images/smoke.rows.hex",
+      "sha256": "ce906011552052fc5f52fde36f3ad67ce0ab5e5c2aff7490403a9e5a614c7d55"
+    },
+    "image_metadata": {
+      "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/A/A-smoke-20261104T060657988500Z/images/smoke.meta.json",
+      "sha256": "eca970f0067623502680bb42076ad5bda09c8391dcf292f6c9dc6e68498fe562"
+    },
+    "trace": {
+      "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/A/A-smoke-20261104T060657988500Z/trace.jsonl",
+      "sha256": "f63eef1a0cf92c31dd0913faaf9045dbaaaf2d1aea46cc6e0c3ab9f050ef3131"
+    },
+    "vcd": {
+      "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/A/A-smoke-20261104T060657988500Z/trace.vcd",
+      "sha256": "76f945ba956fe993d8dcefa968f2e9a12c56dd0648d2f21462c50d0c30b7ec11"
+    },
+    "native_log": {
+      "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/A/A-smoke-20261104T060657988500Z/simulation.stdout.log",
+      "sha256": "47d33a33290f7cf86159602bdaa5c4fafe69b7c341f1d5122c13d9f1415b9135"
+    },
+    "compile_log": {
+      "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/A/A-smoke-20261104T060657988500Z/compile.stdout.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "cost": {
+      "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/A/A-smoke-20261104T060657988500Z/sources/examples/g2-evaluation-harness/a32-execution/cost.json",
+      "sha256": "f2d8d1e3a7dbb32f87e09e6d8bc9b79fb74146acad91ef6d439500f40a009002"
+    },
+    "tool_identity": {
+      "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/A/A-smoke-20261104T060657988500Z/tool-identity.json",
+      "sha256": "63997eab02a8ecff37eda1bd2337b0dba161e6c0b9b209dbc1f4c36ac487d975"
+    }
+  },
+  "capture": {
+    "edge_count": 93,
+    "terminal_tail_edges": 4,
+    "first_time_ps": 25001,
+    "last_time_ps": 4625001
+  },
+  "vcd_signals": {
+    "clk": "top.clk",
+    "running": "top.running",
+    "pin_value": "top.pin_value",
+    "pin_oe": "top.pin_oe",
+    "peer_value": "top.peer_value",
+    "peer_oe": "top.peer_oe",
+    "raw": "top.raw_pins",
+    "observed": "top.observed_pins"
+  }
+}

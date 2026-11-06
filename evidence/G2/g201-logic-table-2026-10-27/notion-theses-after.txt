@@ -1,0 +1,195 @@
+Here is the result of "fetch" for the Page with URL https://app.notion.com/p/3fdc71b601838188b94dd4a0235247f6 as of 2026-10-27T07:09:59.486Z:
+<page url="https://app.notion.com/p/3fdc71b601838188b94dd4a0235247f6" icon="🧭">
+<ancestor-path>
+<parent-page url="https://app.notion.com/p/3e2c71b601838115a9b3d4a8e4f0e326" title="Jane Street ASIC Challenge — Protocol-Emulator Curriculum & Exercises"/>
+<ancestor-2-page url="https://app.notion.com/p/3adc71b6018381edb10ae32704e37393" title="self note"/>
+</ancestor-path>
+<properties>
+{"title":"All Theses — Core Convictions and Development Rules"}
+</properties>
+<iconMetadata>{"type":"emoji","emoji":"🧭"}</iconMetadata>
+<content>
+## Status, authority and use
+
+<b>Owner-adopted core convictions and development rules</b>, consolidated on <date start="2026-10-18" />. This is the current central record of the theses agreed in this discussion. Read it before the next engineering step, together with that step’s Notion goals and acceptance criteria.
+
+These are <b>our project rules</b>, not an invented Jane Street scoring rubric. Official organizer requirements and source-backed protocol limits remain authoritative. Approved G1 contracts remain in force; provisional numerical targets are not measured hardware capabilities. If a conflict or required change appears, record the evidence and ask the owner rather than silently overriding either document.
+
+<b>Approval is not proof:</b> the owner adopts the direction and development discipline below. The hypothesis that this direction offers a good flexibility/total-area trade-off still needs measurements. No model/compiler, architecture winner, physical capability or G2 acceptance pass is created by this page.
+
+Authority and tracking: <mention url="https://app.notion.com/p/3f8c71b601838111a1dec76eec64894c" />; <mention url="https://app.notion.com/p/3f8c71b601838184bd7ee889555e06d6" />; <mention url="https://app.notion.com/p/3f8c71b60183816898a8dad3876e1550" />; <mention url="https://app.notion.com/p/3f8c71b60183814089b5f88f87d82319" />.
+
+## Owner’s original ideas — verbatim
+
+### Hardware flexibility, small area and hardware-faithful programming
+
+Spelling and wording retained exactly:
+
+```txt
+i prefer hardware flexibility and smaller total hardware area. given this, we search 2 things, (can tweak waht behaviour we want and timing accuracy) and programming style should be we have some abstraction on hardware state, in granular level, like the text format that actually reflect on the hardware state (circuit/gate level). then programming actually control hardware state from that abstractions(no teally abstractions, its just like hardware reflections but in text, that if we change this we change the hardware state). i prefer sacrificing the programming simplicity over hardware accuracy and flexibility
+```
+
+### Representation first; judge programs before loading hardware
+
+Spelling and wording retained exactly; the repeated chat message is preserved once:
+
+```txt
+and i think of we do some representations of the chip state using logic array or something in text format that previously i told you that it reflect the chipstate, so on compilation, pf the program, it should give judgenment of the program is suitable or not without it pushed on the hardware (or changing the real circuit). we focus on buolding this chip representation first. give me several reference on this
+```
+
+## Our working thesis
+
+Build <b>fine-grained programmable control of fixed, generic hardware blocks</b>. A hardware-oriented textual representation should expose stored state, implemented connections, legal controls and clock-edge updates. Programs change that state/control through existing hardware; they do not add gates, ports or connections and do not require a new circuit to be synthesized for every protocol.
+
+This can provide new protocol behavior after fabrication without the configuration/routing overhead of a general reconfigurable fabric. That potential advantage is a hypothesis, not an established area result. Fixed datapaths also cost program storage, control and decode; all costs must be measured. Option 1 is adopted; a general custom eFPGA is not selected and remains outside the current G1 baseline.
+
+This is <b>not a commitment to a conventional CPU or candidate A</b>. Fresh A/B/C proposals remain to be defined and compared under the same contracts. The archived Qwen implementation and the withdrawn conversational Candidate A breakdown are excluded; no ISA, register count, latency or loader choice is inherited from them.
+
+## Development rules
+
+### 1. Prioritize hardware flexibility, accurate timing and total area
+
+Prefer configurable behavior, explicit timing and smaller total hardware area over easy programming. Do not assume maximum flexibility and minimum area coincide. Compare the trade-offs after satisfying G1 correctness and safety obligations. Count execution, image/configuration storage, buffering, loader, control/decode, safety, synchronization and physical support—not only the visible datapath.
+
+### 2. Build the representation before the full candidates
+
+Use <b>state → connections → controls → clock update</b> as the hardware explanation and modeling structure. Separate stored values from derived combinational wires. Specify finite widths/depths, reset/initial validity, available data paths, legal actions, old-state reads, next-state commit, priorities, resource conflicts and observations.
+
+A state-bit array or circuit drawing alone is insufficient. The representation must define how state evolves. Document input observation, fetch/decode, memory ports/request-response latency, stalls and output/OE behavior explicitly. No free zero-latency memory or invisible scheduler.
+
+### 3. Keep hardware, program and check requirements separate
+
+- <b>Hardware model:</b> designer-owned, fixed and versioned for each candidate; describes implemented state/structure, controls, limits and timing semantics.
+- <b>Program:</b> uses only those existing controls and resources, with an explicit intended schedule. Compilation cannot create missing hardware or silently change the model.
+- <b>Check requirements:</b> independent environment assumptions, required properties and timing tolerances. A program cannot relax the required limits to approve itself.
+
+A later hardware-model revision is a design change requiring impact review and rechecking affected evidence, not an ordinary program load. Required runtime safety cannot be bypassed by the program or replaced by successful compilation.
+
+### 4. Reject unsupported schedules; do not silently repair them
+
+Reject unsupported operations, conflicting resource requests or impossible requested timing/simultaneity with a clear reason. The programmer must explicitly change the program. No hidden reordering, splitting simultaneous actions, inserted waits or timing relaxation.
+
+Defined hardware latency and explicit waits/stalls still exist and must appear in the model and reports. This rule does not promise single-cycle execution or universal static verification.
+
+### 5. Express timing through clock Hz and cycles
+
+Hz declares the engine’s time base; cycles count its ticks. Nominal tick duration is <code>1 / f_clock</code>, and an interval of N ticks is <code>N / f_clock</code>. Desired periodic rates must expose the actual cycle schedule, phase/duty/sampling positions where relevant, and realized error.
+
+Changing the declared Hz does not change the physical clock. Do not silently round a nonintegral cycle count. Any explicit approximation/alternating-cycle schedule must be represented and checked against its requirements; no fractional-rate circuit or supported frequency range is selected by this rule.
+
+### 6. Publish hardware capabilities and check tolerances
+
+Give programmers the hardware specification before programming: clock assumptions and tolerance, timing resolution, resources, legal simultaneous controls, operation/memory/input/output delays and unsupported cases. Clearly label proposed/model-derived versus RTL-verified or physically qualified facts.
+
+Reject known violations of declared limits. Check individual pulses, sampling/setup/hold/reaction bounds and clock/environment corners, not just average frequency. Use workload-specific limits; no global tolerance percentage is invented. Missing or unqualified capability evidence is not a validated pass.
+
+### 7. Check offline and report evidence honestly
+
+The goal is to judge programs before loading hardware without changing the real circuit. Distinguish static syntax/type/encoding/resource checks, simulation and symbolic/formal behavior checks, model-to-RTL correspondence, and physical/electrical qualification.
+
+Report <b>passes the named checks under stated assumptions/bounds</b>, <b>reject with conflict/counterexample</b>, or <b>not established/not checked</b>. Never turn an inconclusive or unperformed check into a pass. A bounded search without a counterexample is not automatically a full proof. External behavior and timing require explicit environment assumptions and independently authored requirements/checkers.
+
+A representation of proposed hardware is not yet a verified representation of manufactured silicon. No text model or compilation result alone certifies area, routed timing, pad behavior or analog properties.
+
+### 8. Maintain the independent, Notion-tracked workflow
+
+Active repository: <code>/home/dev/protocol-emulator-asic</code>. Archived experiment: <code>/home/dev/protocol-emulator-asic-experiment-qwen</code>. Do not reuse the archive without explicit owner review. Preserve original G0/G1 evidence and failed results. Keep work local/private; no public push or release without authorization.
+
+Use Notion for current decisions, goals, acceptance and evidence scope. Consult this page before each step; record rule changes with owner disposition. Historical curriculum examples or older notes are not automatically selected implementations. No G1 numerical targets are changed by consolidation.
+
+## Representation example — illustrates the rule, not selected hardware
+
+```txt
+STATE
+    q: 1 bit; initially 0
+CONTROLS
+    write_enable: 1 bit
+    write_data: 1 bit
+CONNECTION
+    D = write_enable ? write_data : old(q)
+CLOCK UPDATE
+    on rising edge: q_next = D
+```
+
+A write-1, hold, write-0 sequence at three consecutive edges yields q values 1, 1, 0. Two conflicting requests to write both 1 and 0 to q at the same edge are rejected; do not choose an assignment-order winner or move an action.
+
+<b>Example limits:</b> one bit, initial zero and this single-write path are illustration parameters, not approved candidate resources. Controls are fixture-driven here. Real reset, program delivery/fetch, memory, safety, pin/OE and physical delay behavior are omitted and must be modeled before any full-program or hardware claim. The owner adopted the representation principle, not this example as the chip.
+
+## Owner decision — HDL-first executable models — <date start="2026-10-20" />
+
+Owner selects <b>HDL-first SystemVerilog executable hardware models</b> for G2.01, not Python cycle models as the primary hardware model. Original statement: “we go use hdl first model”. Preserve fixed hardware versus loaded control-table data, explicit clock/latency/stall semantics, independent stimulus/requirements/checkers and combined source/RTL/waveform review. Python may assist testing/analysis. Simulation is not formal/physical qualification.
+
+This resolves the earlier method/backend-choice question; exact model/control-table interface, checker implementation, resources, architecture and encoding remain open. No G1 numerical limit, active ASIC RTL/configuration, Qwen exclusion or G2 acceptance changes. The internal three-candidate plan remains under owner discussion; this choice neither reaffirms it nor authorizes removing it. Detailed decision and next review: <mention url="https://app.notion.com/p/3f8c71b60183814089b5f88f87d82319" />.
+
+## Owner agreement — control framework; hardware capabilities next — 2026-10-21
+
+Owner statement, verbatim:
+
+```txt
+yes, given that so the control framework atleast we are agree, then the next question is at what space of hardware we should given to this controls? (thinking of designing the chip) what s next step after this
+```
+
+<b>Agreement scope:</b> after the timing demonstration and explanation, the owner agrees on the control framework: loaded control-table data operates fixed implemented hardware; issue and effect are distinct; known path latency is accounted for explicitly once; unsupported schedules/paths must not be silently repaired. Continue the adopted HDL-first SystemVerilog method.<br /><b>Not selected by this agreement:</b> the demo's eight rows, 19-bit row format, 8-bit timer, two-cycle output path, four-byte ROM, memory technology/semantics, exact model interface, ISA, concurrency or actual chip capacities. It is not blanket approval of the prototype, complete memory review, protocol correctness, area/physical timing, formal coverage or G2 acceptance. Previous pending-review entries remain historical; this agreement closes the framework question only. Three-candidate scope remains unresolved; no acceptance/Output/REQ-023 change.<br /><b>Next proposed design deliverable:</b> a first hardware-capability specification and block/connection diagram. Derive the available pin/input/output/OE actions, data paths, conditional/loop controls, timing/events, memory ports/latencies, finite dispatch concurrency and mandatory host/safety from the approved G1 workloads. Show which state/control connects to which block and which actions may share an edge. Map worst-case SPI return/CPHA0 and Fast-I2C observation/reaction paths before choosing widths, counts and table bandwidth. Keep known cycle latency separate from unqualified physical delays. Count all table/fetch/decode, storage, buffers, synchronization, host and safety costs. Bring concrete capacity/concurrency trade-offs back for owner review before extending the model or freezing hardware. No held-out protocol selected now.<br /><b>Status:</b> decision/next-step documentation only. No new RTL edit, simulation, formal, synthesis, physical run or numerical-limit change by this record. Active ASIC/G1 preserved. G2.01 remains In progress; G2 unpassed.
+
+## Current sequence — logic table first — <date start="2026-10-27" />
+
+Owner correction: “we need to create a logic table first”, followed by “continue”. This precedes the earlier hardware-capability/block-diagram plan: first review <b>state/input condition → required actions → next state → timing/simultaneity</b>; then derive concrete implemented connections, capabilities and justified resources, before RTL extension. Continue fixed generic hardware/loaded controls and HDL-first SystemVerilog. Do not inherit the demonstration's capacities, paths or latencies.
+
+First draft: <code>docs/g2-logic-table-draft.md</code>. It separates elementary proposed state/control transitions from SPI/I2C/UART and mandatory host/safety sequences; row names are not hardwired protocol blocks, an instruction format or a one-cycle guarantee. Actual paths/latencies/concurrency/storage bandwidth remain to bind. Table review is pending; no new architecture/resource approval, G1-limit change, simulation/formal/physical result or G2 pass. Detailed draft, open questions and evidence: <mention url="https://app.notion.com/p/3f8c71b60183814089b5f88f87d82319" />. The internal three-candidate scope remains unresolved.
+
+## Apply immediately to G2.01
+
+Current work: <mention url="https://app.notion.com/p/3f8c71b60183814089b5f88f87d82319" />; local draft <code>docs/g2-state-representation-draft.md</code>.
+
+1. Use these rules to refine the minimal common hardware-model representation. The state/connections/controls/clock-update principle and separation of hardware/program/check requirements are now adopted development rules.
+2. Immediate next step is the owner's “logic table first” correction: review <code>docs/g2-logic-table-draft.md</code> (state/input condition, required actions, next state, timing and simultaneous-action obligations). It precedes block/connection diagrams, resource selection/sizing and RTL extension. Earlier input/memory/timing lessons remain scoped supporting evidence, not approved chip capacities/latencies; HDL-first SystemVerilog is selected, while actual paths, exact model/control interface and full memory/resource review remain open.
+3. Bring concrete resource/semantics choices back for review. Then bind fresh bounded A/B/C models and compare them with common G1 workloads and independent checks.
+4. Select implementation language/checker tools explicitly when needed. ChipSim can review exported traces and instrumented HDL captures; it does not automatically supply the model/compiler/proof backend. Unsupported/unverified tools must be disclosed before reliance.
+
+<b>Still open:</b> executable model/control-table interface, exact resources and operations, ISA/configuration encoding, checker implementation, protocol mappings, measured total area/timing, and architecture selection. HDL-first SystemVerilog is now the selected primary modeling method; it does not resolve these remaining choices. No held-out protocol is selected before hardware/interface freeze. G2.01 remains In progress and G2 is not passed.
+
+## References and decision history
+
+Detailed reference review and original decision entries remain in <mention url="https://app.notion.com/p/3f8c71b60183814089b5f88f87d82319" />. References inform the design; none is an automatically selected tool:
+
+- [Yosys RTLIL](https://yosyshq.readthedocs.io/projects/yosys/en/latest/yosys_internals/formats/rtlil_rep.html): circuit structure and synchronized next-state representation.
+- [nuXmv](https://nuxmv.fbk.eu/features.html): transition systems and property checking, with model/assumption/bound and licensing limits.
+- [Sail](https://github.com/rems-project/sail): executable architectural semantics; cycle timing is not automatic.
+- [Rosette](https://docs.racket-lang.org/rosette-guide/ch_essentials.html): custom symbolic checking, not an existing chip model.
+- [RP2040 datasheet, chapter 3](https://datasheets.raspberrypi.com/rp2040/rp2040-datasheet.pdf): fixed programmable-I/O state/control and timing example; assembly alone does not prove protocol correctness.
+
+Owner’s instruction establishing this central record:
+
+> ok, save it on notion as our core conviction alongsinde my previous idea, create a section all thesis, for this janestreet project, so it given as a rule of our developemtn, then we use it on next step of g2 that currently we work on
+
+Consolidation changes documentation and development rules only. No code/model/compiler/formal/simulation/synthesis/physical job was run, and no numerical target or hardware configuration was changed by creating this page.
+
+## Owner direction — control table and separate timing controller — <date start="2026-10-19" />
+
+### Owner statement — verbatim
+
+```txt
+ok, so basically our control, is compiled to the some logic table reference that i told earlier, then we compled that on the available chip so that those logic an be runned. we are have a separate timing things, controller, cause if we consider real hardware, there is always some offset, then we handle it with this controller on the time x. so its like calibrating sensors using this controlled value. use this approach
+```
+
+### Adopted approach
+
+Compile the program into a control/configuration table for the <b>implemented, fixed generic hardware</b>. Load that table; do not synthesize new gates or add paths for each protocol. A <b>separately defined timing-controller role</b> releases the available hardware actions at explicit times, accounting for known hardware timing offsets. The functional separation is adopted; a physically distinct controller/clock, exact table encoding/resources and A/B/C/backend remain undecided.
+
+The compiler and controller must have one explicit compensation contract, not both silently adjusting timing. Initial representation: compiler/checker reports target event, timing reference/endpoint, hardware/profile revision, offset, effective issue edges and predicted observation window; timing controller executes that schedule. If a later design stores target/offset fields for runtime adjustment, specify equivalent edge semantics and count the hardware/storage/lookup cost. No measured calibration or qualified chip timing profile is claimed yet.
+
+For a known supported L-cycle issue-to-effect path, target edge X may require issue at X−L, <b>only if controls/data and the causal trigger are available in time and all resource/fetch/safety constraints hold</b>. Example numbers are illustrative, not selected chip parameters. Input observation cannot be advanced: delay accounting can describe an old sample, not reveal unseen data. Unknown or variable delays, asynchronous phase, clock error, jitter and pad/board effects cannot all be removed by one offset. Use versioned profiles with sources, bounds, conditions and evidence; check the full resulting timing window against both minimum and maximum independent limits. No arbitrary sub-cycle precision, hidden schedule repair/rounding/waits or timing relaxation is authorized. Reject known impossible schedules; unqualified essential capability evidence remains <b>not established</b>, not a pass.
+
+Count table/config storage, fetch/decode, timing counter/compare/dispatch, profile storage/loading, buffers and mandatory safety in total cost. Calibration/configuration cannot disable STOP/watchdog/reset/safe outputs or weaken G1. No actual automatic calibration circuit, measurement source, latency, controller width or frequency is selected. This adopts the approach, not correctness/area/physical results or G2 acceptance.
+
+### Next review
+
+Visualize <b>target → compensated issue → actual observed effect</b>, including a case with remaining timing uncertainty. Then continue memory review and define the executable schema/method. Local working detail: <code>docs/g2-state-representation-draft.md</code>. G2.01 remains In progress; G2 remains unpassed. Active RTL/config, all G1 numerical limits and the independent Qwen exclusion are unchanged.
+
+### Timing semantics clarifications for the adopted approach
+
+Compensation is an explicit issue-time translation, not silent semantic reordering. It may change the issue order of independent actions with different path delays, but must preserve declared dependencies, binding program order and required effect order; otherwise reject. A delayed observable trigger does not replace the physical-event origin of an independent deadline. Require containment of the entire possible effect-time set inside its allowed window, not just overlap; retain shared-clock/path correlations when checking relative pulses/setup/hold. Bounded waits/branches must specify release and decision/fetch latency, absolute/relative targets, pending actions and safe missed-deadline/timeout behavior without hidden target shifting or catch-up bursts. Check outstanding resource occupancy and finite table/fetch/dispatch bandwidth, not only per-edge request conflicts. Bind timing profiles to compatible hardware/configuration, clock/operating envelope, path and endpoint. Proposed or stale profiles do not qualify physical timing.
+
+A read-only conceptual AI review identified these clarifications; it is not executable verification or independent human certification. Snapshot, review, disposition and protected-file/readback checks: <code>evidence/G2/g201-control-timing-direction-2026-10-19/</code>. No new implementation or timing qualification is claimed.
+</content>
+</page>

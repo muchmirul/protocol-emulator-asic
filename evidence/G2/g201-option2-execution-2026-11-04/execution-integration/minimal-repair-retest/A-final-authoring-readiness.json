@@ -1,0 +1,437 @@
+{
+  "schema": "g201-A-minimal-repair-authoring-readiness-v1",
+  "status": "READY_FOR_ONE_PASSIVE_REVIEW_NO_EXECUTION_AUTHORITY",
+  "published_utc": "2026-11-04T08:55:41.723352+00:00",
+  "scope": "Only A freeze.py tool-discovery repair. Existing manifest receipt contract verified unchanged. Same scalar and five frozen narrow cases proposed with fresh unique attempts/claim IDs. No DUT/preparation.",
+  "authority": {
+    "root": {
+      "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/root-current-execution-authorization.json",
+      "sha256": "32cc2877bcbd122cf9fc32de8c1c25ac9c5b2e514539e3456aee523fb958ac3b",
+      "bytes": 10773
+    },
+    "root_status": "HOLD_AFTER_LIMITED_TEST_FAILURES",
+    "A_allowed_cases": {},
+    "owner_approval": {
+      "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/minimal-repair-retest-20261104T084138113376Z/owner-approved-scope.json",
+      "sha256": "9eba23cbbc5b6356483db46b79d1ab17ae08ada3c679022c03228b0926028351",
+      "bytes": 1303
+    },
+    "current_Notion_snapshot": {
+      "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/minimal-repair-retest-20261104T084138113376Z/current-notion-authority.json",
+      "sha256": "1b63c4a41bda0a9940c79d026e28e9e2dd882803ed3b71d9a37e95c5a189df96",
+      "bytes": 260919
+    },
+    "G1": {
+      "path": "/home/dev/protocol-emulator-asic/docs/g1-approval.md",
+      "sha256": "8054f70f7799a8867d8dd47b8aecf2e6d77e4dfc2f104a07335d0c91b572076e",
+      "bytes": 5272
+    },
+    "workflow": {
+      "path": "/home/dev/protocol-emulator-asic/docs/workflow-separation.md",
+      "sha256": "1812b4d29f2c9da37d5898284d1408c72c460b31034afe122fa66b5d922467bc",
+      "bytes": 3428
+    },
+    "task_acceptance": "Candidates share approved workload and environment assumptions; pin events, stalls, memory latency and total-cost metrics are observable."
+  },
+  "changed_project_files": [
+    {
+      "path": "/home/dev/protocol-emulator-asic/examples/g2-evaluation-harness/a32-execution/freeze.py",
+      "before": {
+        "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/minimal-repair-retest-20261104T084138113376Z/A/freeze.before.py",
+        "sha256": "907a389312e277a62e0f415f1759c9030b5362b7af65b915f894ef86131245d9",
+        "bytes": 7837
+      },
+      "intermediate": {
+        "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/minimal-repair-retest-20261104T084138113376Z/A/freeze.after.py",
+        "sha256": "fb23f0512e924453b6dddb5bb935c884cf70b41162f5277ed7e951444efe0e94",
+        "bytes": 7864
+      },
+      "after": {
+        "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/minimal-repair-retest-20261104T084138113376Z/A/freeze.final.py",
+        "sha256": "1e4d4b5b89814a9e3cf8ed25331d15233e406fc6e3ff78a7bfe0ff71c1acaab8",
+        "bytes": 7969
+      },
+      "targeted_diff": {
+        "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/minimal-repair-retest-20261104T084138113376Z/A/freeze.final.diff",
+        "sha256": "0face39a0fec9e4c989a5a03309cb9a37437f34b019642899f05e91e437b5b5b",
+        "bytes": 1322
+      },
+      "repair": "Explicit required files checked before discovery of regular-file ivl extras; directories excluded only from extras. Four existing actual backend files explicitly required.",
+      "required_count_before": 8,
+      "required_count_after": 12,
+      "additional_existing_required_files": [
+        "ivl",
+        "ivlpp",
+        "vvp.conf",
+        "vvp.tgt"
+      ],
+      "tool_alias_count": 53
+    }
+  ],
+  "constants_changed": [],
+  "unchanged_project_files": "All other A harness sources, RTL, TB, observers, assembler, program/expected/schema/profile and shared components unchanged. Narrow checker/tests independent owner separately changed only within its approved task.",
+  "receipt_contract": {
+    "prebinding": "Both runners read final_bytes after final artifacts+manifest write. Exclusive checker-input-manifest.json includes path, sha(mp), len(final_bytes), then compares mp.read_bytes()==final_bytes before command. Though digest helper rereads file, any different bytes surviving that read are rejected by final byte equality; recorder hashes its own manifest_bytes and requires exact complete receipt tuple before subprocess.",
+    "completion_identity": "command.py observed_manifest path+sha256 is derived from manifest_bytes at recorder entry; bytes omitted there, but prebinding records exact length and recorder joins all three fields. After checker, observed_manifest_unchanged compares exact bytes. Completion therefore names same SHA/path and unchanged same complete byte string; producer manifest is not appended with checker record.",
+    "source_delta_needed": false,
+    "reason": "Existing exclusive prechecker receipt+recorded shared identity satisfies exact manifest SHA+length beforechecker without changing command.py or receipt shape. Missing completion-length is disclosed, not represented as a prebinding defect."
+  },
+  "receipt_implementation_unchanged": [
+    {
+      "path": "/home/dev/protocol-emulator-asic/examples/g2-evaluation-harness/a32-execution/run_initial_revision.py",
+      "sha256": "096db2b71d639f30c38eebbb162dae2903c7927df3fdcd5627d84c08b95e06ed",
+      "bytes": 7102
+    },
+    {
+      "path": "/home/dev/protocol-emulator-asic/examples/g2-evaluation-harness/a32-execution/run_independent.py",
+      "sha256": "e9a6dc02c15fa3354de87d0144e3a12e08b050853559d6722318304db11c13ec",
+      "bytes": 14013
+    },
+    {
+      "path": "/home/dev/protocol-emulator-asic/examples/g2-evaluation-harness/a32-execution/command.py",
+      "sha256": "d4f16d3001e5a7be3cae59b77123afd6e3cf4dddb7da51dde0fab106c99aa31c",
+      "bytes": 4297
+    }
+  ],
+  "receipt_limit_disclosed": "Final command record observed_manifest has path+SHA but no byte length. Exclusive prechecker receipt includes exact length; recorder fully joins it against its own same-byte-read digest+length and post-checker compares unchanged bytes. This is sufficient existing prebinding, not a missing-length historical A receipt to retrofit.",
+  "test_evidence": {
+    "classification": "BOUNDED_SYNTHETIC_AND_TOOL_DISCOVERY_ONLY_NOT_HDL_NATIVE",
+    "commands": [
+      {
+        "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/minimal-repair-retest-20261104T084138113376Z/A/synthetic-command-complete.json",
+        "sha256": "af16031ff0b2fea5dfe621314b91d6ed71033141a46f872635b283234af8e43c",
+        "bytes": 1722
+      },
+      {
+        "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/minimal-repair-retest-20261104T084138113376Z/A/synthetic-command-final-complete.json",
+        "sha256": "b50103bb9cbff3fe91384bfdbd83ad3ffd1f7731c326c324b776845780a7d8ff",
+        "bytes": 1896
+      },
+      {
+        "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/minimal-repair-retest-20261104T084138113376Z/A/inventory-plan-authoring-complete.json",
+        "sha256": "96483aed6b4bc7328b9943bafbef3c3c24f4820b07309d9211619e844c5cfdf1",
+        "bytes": 1540
+      }
+    ],
+    "first_methods": 5,
+    "final_same_methods": 5,
+    "final_missing_required_subtests": 12,
+    "native_tool_invocations": 0,
+    "assembler_invocations": 0,
+    "DUT_checker_invocations": 0,
+    "native_DUT_cases": 0,
+    "code_and_logs": [
+      {
+        "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/minimal-repair-retest-20261104T084138113376Z/A/test_a_minimal_repair.first.py",
+        "sha256": "a027498183a9ea1a5a8456170822aeb3aae95a2a51377c2b305b5999f05bc357",
+        "bytes": 5936
+      },
+      {
+        "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/minimal-repair-retest-20261104T084138113376Z/A/test_a_minimal_repair.py",
+        "sha256": "c8f0d72d3c26a91b7ffbe9997f52b0c1a1b75fc1c5298b1822e7b84507763c68",
+        "bytes": 6084
+      },
+      {
+        "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/minimal-repair-retest-20261104T084138113376Z/A/synthetic-discovery.stdout.log",
+        "sha256": "fb3bca226d4f32593f3ac355cd38d7f70a25e5566f82cd7f664874b108e878b6",
+        "bytes": 24
+      },
+      {
+        "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/minimal-repair-retest-20261104T084138113376Z/A/synthetic-discovery.stderr.log",
+        "sha256": "fcaee059d84da24f38df2c298d0d2e1d6ff8f22547196deae3991c7c6396b718",
+        "bytes": 889
+      },
+      {
+        "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/minimal-repair-retest-20261104T084138113376Z/A/synthetic-discovery-final.stdout.log",
+        "sha256": "fb3bca226d4f32593f3ac355cd38d7f70a25e5566f82cd7f664874b108e878b6",
+        "bytes": 24
+      },
+      {
+        "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/minimal-repair-retest-20261104T084138113376Z/A/synthetic-discovery-final.stderr.log",
+        "sha256": "0b7d2f64e42a42f663f55ea56c2eaef837d67e19df97e6884e4a917ded857b43",
+        "bytes": 889
+      },
+      {
+        "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/minimal-repair-retest-20261104T084138113376Z/A/author_inventory_plans.py",
+        "sha256": "48b197b0739bedd686965352cdac9154bdfc100fcc5263d71a2346c23d0b3c9e",
+        "bytes": 8952
+      },
+      {
+        "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/minimal-repair-retest-20261104T084138113376Z/A/inventory-plan-authoring.stdout.log",
+        "sha256": "8fea7029d167efa8e07fe8e944e15e9e6b0737ac02882a10b0e2dba4ace95d98",
+        "bytes": 934
+      },
+      {
+        "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/minimal-repair-retest-20261104T084138113376Z/A/inventory-plan-authoring.stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      }
+    ]
+  },
+  "independent_publications": {
+    "initial_unchanged": {
+      "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/independent/corrected-initial-adapter-readiness-20261104T070759156344Z/readiness.json",
+      "sha256": "2dd00f689df5b244d5873a5952fdac11d0b2d0704c295f518aa58c2e3ac8fdf3",
+      "bytes": 13973
+    },
+    "new_narrow": {
+      "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/minimal-repair-retest-20261104T084138113376Z/narrow/checker-freeze-20261104T084949784112Z/readiness.json",
+      "sha256": "b2c47e10b27f99374836916eb00fe9bc1212e9935396244ccd10f8cf2a4b036d",
+      "bytes": 51649
+    },
+    "new_narrow_bound_join_count": 91,
+    "new_narrow_join_drift": [],
+    "native_meaning": "Checker authoring synthetic-only; not corrected-native acceptance."
+  },
+  "final_inventory_plans_and_inactive_sixcase_proposal": {
+    "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/minimal-repair-retest-20261104T084138113376Z/A/final-inventory-plans-proposal.json",
+    "sha256": "83a6717543403b5de135f08fb0a3dc57f0dd8b73c0c50e523c03a71a7a285007",
+    "bytes": 2201877
+  },
+  "case_order": [
+    "scalar-smoke",
+    "a32-fault00",
+    "a32-fault01",
+    "a32-fault-unused11",
+    "a32-runread-gpio",
+    "a32-runread-tx-response"
+  ],
+  "counts": {
+    "scalar-smoke": {
+      "sources": 155,
+      "tool_aliases": 53,
+      "canonical_grant_files": 207
+    },
+    "a32-fault00": {
+      "sources": 230,
+      "tool_aliases": 53,
+      "canonical_grant_files": 282
+    },
+    "a32-fault01": {
+      "sources": 230,
+      "tool_aliases": 53,
+      "canonical_grant_files": 282
+    },
+    "a32-fault-unused11": {
+      "sources": 230,
+      "tool_aliases": 53,
+      "canonical_grant_files": 282
+    },
+    "a32-runread-gpio": {
+      "sources": 230,
+      "tool_aliases": 53,
+      "canonical_grant_files": 282
+    },
+    "a32-runread-tx-response": {
+      "sources": 230,
+      "tool_aliases": 53,
+      "canonical_grant_files": 282
+    }
+  },
+  "source_readback": {
+    "project_changed_files": [
+      "/home/dev/protocol-emulator-asic/examples/g2-evaluation-harness/a32-execution/freeze.py"
+    ],
+    "unexpected_harness_drift": [],
+    "protected_drift": [],
+    "proposal_file_drift": [],
+    "direct_source_snapshots": [
+      {
+        "source": "/home/dev/protocol-emulator-asic/examples/g2-evaluation-harness/a32-execution/authorization.py",
+        "snapshot": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/minimal-repair-retest-20261104T084138113376Z/A/direct-reviewed-sources/authorization.py",
+        "sha256": "7988a4840ad3c70a91e2132e496a5668d93c3cbe537fbd3e9ef2239dc4ca4ec4",
+        "bytes": 14187
+      },
+      {
+        "source": "/home/dev/protocol-emulator-asic/examples/g2-evaluation-harness/a32-execution/check_focused.py",
+        "snapshot": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/minimal-repair-retest-20261104T084138113376Z/A/direct-reviewed-sources/check_focused.py",
+        "sha256": "c5c8c2cf14d452541b80bfb46f486d965a858161f05281b18d2e7938ff938d37",
+        "bytes": 6601
+      },
+      {
+        "source": "/home/dev/protocol-emulator-asic/examples/g2-evaluation-harness/a32-execution/command.py",
+        "snapshot": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/minimal-repair-retest-20261104T084138113376Z/A/direct-reviewed-sources/command.py",
+        "sha256": "d4f16d3001e5a7be3cae59b77123afd6e3cf4dddb7da51dde0fab106c99aa31c",
+        "bytes": 4297
+      },
+      {
+        "source": "/home/dev/protocol-emulator-asic/examples/g2-evaluation-harness/a32-execution/emit_raw_defect_image.py",
+        "snapshot": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/minimal-repair-retest-20261104T084138113376Z/A/direct-reviewed-sources/emit_raw_defect_image.py",
+        "sha256": "6e82f11143541d42111ff1a8fdc1fd0a424ad18b26ae6321a33844390c7deff9",
+        "bytes": 2700
+      },
+      {
+        "source": "/home/dev/protocol-emulator-asic/examples/g2-evaluation-harness/a32-execution/freeze.py",
+        "snapshot": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/minimal-repair-retest-20261104T084138113376Z/A/direct-reviewed-sources/freeze.py",
+        "sha256": "1e4d4b5b89814a9e3cf8ed25331d15233e406fc6e3ff78a7bfe0ff71c1acaab8",
+        "bytes": 7969
+      },
+      {
+        "source": "/home/dev/protocol-emulator-asic/examples/g2-evaluation-harness/a32-execution/materialize_raw.py",
+        "snapshot": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/minimal-repair-retest-20261104T084138113376Z/A/direct-reviewed-sources/materialize_raw.py",
+        "sha256": "01b9973115ea9b4c43be7a245949b079e4b81b606b8a4511cacb9ca9df0b6536",
+        "bytes": 859
+      },
+      {
+        "source": "/home/dev/protocol-emulator-asic/examples/g2-evaluation-harness/a32-execution/observer.svh",
+        "snapshot": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/minimal-repair-retest-20261104T084138113376Z/A/direct-reviewed-sources/observer.svh",
+        "sha256": "58f607a8421b37d1d75b9d6da4863f740942c3fb4f0709cf6d4d08cd526e8388",
+        "bytes": 4480
+      },
+      {
+        "source": "/home/dev/protocol-emulator-asic/examples/g2-evaluation-harness/a32-execution/observer_initial79.svh",
+        "snapshot": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/minimal-repair-retest-20261104T084138113376Z/A/direct-reviewed-sources/observer_initial79.svh",
+        "sha256": "f2006f5461c4b995722f135359178c3b257098b46c4f391abfd51ce864f2045b",
+        "bytes": 4381
+      },
+      {
+        "source": "/home/dev/protocol-emulator-asic/examples/g2-evaluation-harness/a32-execution/observer_watchdog.svh",
+        "snapshot": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/minimal-repair-retest-20261104T084138113376Z/A/direct-reviewed-sources/observer_watchdog.svh",
+        "sha256": "ebfcfb6e2fac31cdf37d7a32fa26190deccb29bc29d779b76fcf6e433edd0152",
+        "bytes": 4529
+      },
+      {
+        "source": "/home/dev/protocol-emulator-asic/examples/g2-evaluation-harness/a32-execution/patch_public_image.py",
+        "snapshot": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/minimal-repair-retest-20261104T084138113376Z/A/direct-reviewed-sources/patch_public_image.py",
+        "sha256": "1da41076cae643ee82cef744154fb0f4ca21407773ab6dd85e790881812f9b1b",
+        "bytes": 4415
+      },
+      {
+        "source": "/home/dev/protocol-emulator-asic/examples/g2-evaluation-harness/a32-execution/run.py",
+        "snapshot": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/minimal-repair-retest-20261104T084138113376Z/A/direct-reviewed-sources/run.py",
+        "sha256": "c1a9acf560b7b96c8e4a079058993f3917706278e85fa87296eee44481388702",
+        "bytes": 5114
+      },
+      {
+        "source": "/home/dev/protocol-emulator-asic/examples/g2-evaluation-harness/a32-execution/run_independent.py",
+        "snapshot": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/minimal-repair-retest-20261104T084138113376Z/A/direct-reviewed-sources/run_independent.py",
+        "sha256": "e9a6dc02c15fa3354de87d0144e3a12e08b050853559d6722318304db11c13ec",
+        "bytes": 14013
+      },
+      {
+        "source": "/home/dev/protocol-emulator-asic/examples/g2-evaluation-harness/a32-execution/run_initial_revision.py",
+        "snapshot": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/minimal-repair-retest-20261104T084138113376Z/A/direct-reviewed-sources/run_initial_revision.py",
+        "sha256": "096db2b71d639f30c38eebbb162dae2903c7927df3fdcd5627d84c08b95e06ed",
+        "bytes": 7102
+      },
+      {
+        "source": "/home/dev/protocol-emulator-asic/examples/g2-evaluation-harness/a32-execution/tb_execution.sv",
+        "snapshot": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/minimal-repair-retest-20261104T084138113376Z/A/direct-reviewed-sources/tb_execution.sv",
+        "sha256": "078b937f5cd473c741d203c39c7b09764344fb7264ad93dc24820fea863cbd9a",
+        "bytes": 2200
+      },
+      {
+        "source": "/home/dev/protocol-emulator-asic/examples/g2-evaluation-harness/a32-execution/tb_focused.sv",
+        "snapshot": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/minimal-repair-retest-20261104T084138113376Z/A/direct-reviewed-sources/tb_focused.sv",
+        "sha256": "c313b62837a7cdff17492c83b7ed21ff601725dc0f19bdb09bc0b245fedabec5",
+        "bytes": 3261
+      },
+      {
+        "source": "/home/dev/protocol-emulator-asic/examples/g2-evaluation-harness/a32-execution/tb_independent.sv",
+        "snapshot": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/minimal-repair-retest-20261104T084138113376Z/A/direct-reviewed-sources/tb_independent.sv",
+        "sha256": "4f27da94a067ccfdf9243bb835c2e9df4fcf9463ff2b291485f77bc8502c2cef",
+        "bytes": 3303
+      },
+      {
+        "source": "/home/dev/protocol-emulator-asic/examples/g2-evaluation-harness/a32-execution/tb_watchdog.sv",
+        "snapshot": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/minimal-repair-retest-20261104T084138113376Z/A/direct-reviewed-sources/tb_watchdog.sv",
+        "sha256": "4e7514ea6ca872813d6e72fbe01430878ff9296280e9144e458d91683872856d",
+        "bytes": 4083
+      },
+      {
+        "source": "/home/dev/protocol-emulator-asic/examples/g2-connected-model/candidate-a/runtime/g2_a32.sv",
+        "snapshot": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/minimal-repair-retest-20261104T084138113376Z/A/direct-reviewed-sources/g2_a32.sv",
+        "sha256": "0e5a654427dc82fc7390c7a04f6fcd5dcf4f6cdc52e99a3184eff9fc870dea35",
+        "bytes": 12683
+      }
+    ]
+  },
+  "protected_historical_readback": [
+    {
+      "path": "/home/dev/protocol-emulator-asic/examples/g2-connected-model/candidate-a/runtime/g2_a32.sv",
+      "sha256": "0e5a654427dc82fc7390c7a04f6fcd5dcf4f6cdc52e99a3184eff9fc870dea35",
+      "matches_prior_proposal": true
+    },
+    {
+      "path": "/home/dev/protocol-emulator-asic/examples/g2-connected-model/candidate-a/assemble.py",
+      "sha256": "8eda83f2fa538a10907c2c7dbd8a76ab84eb5fce9e6d9d8c5a0172be8732a56e",
+      "matches_prior_proposal": true
+    },
+    {
+      "path": "/home/dev/protocol-emulator-asic/examples/g2-connected-model/g2_record_fetch.sv",
+      "sha256": "197b805d23d834724d05fde53a02679e79c5635fc63e7b20d31e87be57815150",
+      "matches_prior_proposal": true
+    },
+    {
+      "path": "/home/dev/protocol-emulator-asic/examples/g2-connected-model/ac-scalar-decode/g2_ac_scalar_decode.sv",
+      "sha256": "a7c3c95166c83d1dea9d067e2cadf1fdf7cc4369b8b5f895196ae9c62394b7e4",
+      "matches_prior_proposal": true
+    },
+    {
+      "path": "/home/dev/protocol-emulator-asic/examples/g2-connected-model/ac-shared/g2_ac_serial_payload.sv",
+      "sha256": "647f631c7a39e278e787f81fd95ab49093946767b72924be250293c6135acf84",
+      "matches_prior_proposal": true
+    },
+    {
+      "path": "/home/dev/protocol-emulator-asic/examples/g2-connected-model/ac-pins/g2_ac_pins.sv",
+      "sha256": "00c2aee19a1d8e23af1893825e36dc217cda977d7ff1d99c5d750587029d19f4",
+      "matches_prior_proposal": true
+    },
+    {
+      "path": "/home/dev/protocol-emulator-asic/examples/g2-evaluation-harness/a32-execution/tb_execution.sv",
+      "sha256": "078b937f5cd473c741d203c39c7b09764344fb7264ad93dc24820fea863cbd9a",
+      "matches_prior_proposal": true
+    },
+    {
+      "path": "/home/dev/protocol-emulator-asic/examples/g2-evaluation-harness/a32-execution/tb_independent.sv",
+      "sha256": "4f27da94a067ccfdf9243bb835c2e9df4fcf9463ff2b291485f77bc8502c2cef",
+      "matches_prior_proposal": true
+    },
+    {
+      "path": "/home/dev/protocol-emulator-asic/examples/g2-evaluation-harness/a32-execution/observer.svh",
+      "sha256": "58f607a8421b37d1d75b9d6da4863f740942c3fb4f0709cf6d4d08cd526e8388",
+      "matches_prior_proposal": true
+    },
+    {
+      "path": "/home/dev/protocol-emulator-asic/examples/g2-evaluation-harness/a32-execution/observer_initial79.svh",
+      "sha256": "f2006f5461c4b995722f135359178c3b257098b46c4f391abfd51ce864f2045b",
+      "matches_prior_proposal": true
+    },
+    {
+      "path": "/home/dev/protocol-emulator-asic/examples/g2-evaluation-harness/a32-execution/cost.json",
+      "sha256": "e892a66958c0674f94b6b48f4793611d4bf98042345c5cddfffee8fc8cad67fb",
+      "matches_prior_proposal": true
+    },
+    {
+      "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/common-profile-before-implementation.json",
+      "sha256": "a142d8cfa1156906905f2350be173c19b4b233cbe710c9f6ff1e59ea448cb085",
+      "matches_prior_proposal": true
+    }
+  ],
+  "historical_failures": {
+    "preserved_A_handoff": {
+      "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/A/A-limited-sixcase-results-20261104T082255668706Z/results-handoff.json",
+      "sha256": "30e7f7fd4abd0461b3fc9132cc255b0206378a782e6a712c28e26762e31287e0",
+      "bytes": 67493
+    },
+    "historical_907a_runner_failure": "scalar outer exit1 before freeze/claim/producer; zero native/checker, remaining five not invoked. New source does not repair/relabel old failure or frozen sources.",
+    "claims_or_attempts_reused": false
+  },
+  "not_performed": [
+    "No real freeze(), prepare, attempt directories, authorization-used or command-claim creation",
+    "No public fixture input/image materialization",
+    "No version/assembler/compiler/vvp/HDL/checker-on-DUT/native execution",
+    "No root edit, hardware/port/Q/architecture/profile/constants or expected-program/schema change",
+    "No new acceptance, broad/common/residual/2M/timing/protocol/physical result"
+  ],
+  "assumptions_and_limits": [
+    "Required12 are existing executable/venv/shell/backend files; no new dependency install. Other regular ivl artifacts remain bound as extras.",
+    "Exact proposal grants are INACTIVE data, not root authority. Parent independent passive review and fresh GO_SCOPED_DUT_EXECUTION exact allowed_cases are required.",
+    "Use six new unique paths/claim IDs even though previous A attempts were absent; preserve historical outer failure.",
+    "Stop whole A series at first failure/partial/drift/checker rejection; no retry/refreeze/repair without new disposition.",
+    "Mutable venv/shared libraries/environment limits remain explicitly disclosed; file hashes are not signed attestation.",
+    "No timing feasibility or whole-system physical/host/conditioning/reset cost established."
+  ],
+  "final_consistency_issues": [],
+  "next_action": "Parent and independent source reviewer review this stable immutable bundle. WAIT. No DUT grant."
+}

@@ -1,0 +1,238 @@
+{
+  "format": "candidate-b64-experimental-v1",
+  "status": "assembled-not-execution-or-timing-qualified",
+  "architecture_id": null,
+  "image_format_revision": null,
+  "identifier_status": "experimental encoding; no assigned G1 transport identifiers",
+  "capacity_bytes": 256,
+  "image_bytes": 64,
+  "row_count": 8,
+  "entry_row": 0,
+  "entry_byte_offset": 0,
+  "crc16_ccitt_false": "d946",
+  "sha256": "991220fb5ad93bbf557cbb984c3b5139f316b5cc8d868b5d9a052cb33bdfa253",
+  "byte_order": "little-endian eight-byte rows; hex is one physical-address byte per line",
+  "labels": {
+    "tx_load": {
+      "row": 0,
+      "byte_address": 0
+    },
+    "start": {
+      "row": 1,
+      "byte_address": 8
+    },
+    "data_bit": {
+      "row": 2,
+      "byte_address": 16
+    },
+    "shift": {
+      "row": 3,
+      "byte_address": 24
+    },
+    "prepare_stop": {
+      "row": 4,
+      "byte_address": 32
+    },
+    "stop": {
+      "row": 5,
+      "byte_address": 40
+    },
+    "stop_complete": {
+      "row": 6,
+      "byte_address": 48
+    },
+    "done": {
+      "row": 7,
+      "byte_address": 56
+    }
+  },
+  "experiment": {
+    "name": "UART TX one-byte 8N1 experimental loop",
+    "tx_count": 1,
+    "rx_capacity": 0,
+    "bit_order": "LSB first",
+    "output_route_pin": 0,
+    "initial_fetch": "starts at RUN; no READY prefetch",
+    "bit_ticks": 174,
+    "timing_status": "not qualified",
+    "assumptions": [
+      "20 MHz +/-100 ppm comparison clock; output path, baud/tolerance envelope and jitter not proved.",
+      "174 ticks is the requested fixed-bit experiment, not a changed G1 baud requirement.",
+      "One active row and one lookahead row; untimed shift consumes a real row and fetch latency.",
+      "TX request at k; response at k+1; DATA may consume old valid at k+2.",
+      "RUN clears Driven=0 and route disabled. Initial literal p0 output is high. SET enables route and anchors phase at low start event.",
+      "Drive rows read old Shift[0]; separate untimed shift-zero rows mutate Shift. No serializer protocol state or hidden rows.",
+      "Single frame only; adjacent frames,16-frame bound and full baud tolerance are not demonstrated.",
+      "The complete 174-tick stop interval elapses before TERM releases outputs."
+    ]
+  },
+  "pin_policy": {
+    "drive_allow_mask": 1,
+    "open_drain_mask": 0,
+    "initial_oe_mask": 1,
+    "initial_output_value": 1
+  },
+  "rows": [
+    {
+      "row": 0,
+      "byte_address": 0,
+      "label": "tx_load",
+      "kind": "DATA",
+      "word_hex": "2000000200000000",
+      "bytes_hex": "0000000002000020",
+      "fields": {
+        "due": 0,
+        "phase_reset": 0,
+        "flow": 0,
+        "target": 0,
+        "operation": 1,
+        "immediate": 0
+      },
+      "note": "Untimed cold startup and registered TX load; literal p0 stays initial idle high while route is disabled."
+    },
+    {
+      "row": 1,
+      "byte_address": 8,
+      "label": "start",
+      "kind": "SET",
+      "word_hex": "82000000c2802000",
+      "bytes_hex": "002080c200000082",
+      "fields": {
+        "target": 2,
+        "W": 0,
+        "D": 0,
+        "O": 0,
+        "route_write": 1,
+        "route_enable": 1,
+        "route_pin": 0,
+        "route_open_drain": 0,
+        "L0_write": 1,
+        "L0_value": 8,
+        "L1_write": 0,
+        "L1_value": 0,
+        "phase_reset": 1,
+        "wait_origin_reset": 0
+      },
+      "note": "Held reset Driven=0 becomes routed p0 start-low; one finite8-bit loop; anchor phase here."
+    },
+    {
+      "row": 2,
+      "byte_address": 16,
+      "label": "data_bit",
+      "kind": "ACT",
+      "word_hex": "0015d00000000120",
+      "bytes_hex": "2001000000d01500",
+      "fields": {
+        "due": 174,
+        "phase_reset": 1,
+        "flow": 0,
+        "target": 0,
+        "W": 0,
+        "D": 0,
+        "O": 0,
+        "input_pin": 0,
+        "lsb_first": 1,
+        "serial_mode": 0,
+        "drive": 1
+      },
+      "note": "Drive old Shift[0] into held Driven; eight visits produce payload bits0..7 at t174..1392 after start."
+    },
+    {
+      "row": 3,
+      "byte_address": 24,
+      "label": "shift",
+      "kind": "ACT",
+      "word_hex": "0000042000000180",
+      "bytes_hex": "8001000020040000",
+      "fields": {
+        "due": 0,
+        "phase_reset": 0,
+        "flow": 2,
+        "target": 2,
+        "W": 0,
+        "D": 0,
+        "O": 0,
+        "input_pin": 0,
+        "lsb_first": 1,
+        "serial_mode": 2,
+        "drive": 0
+      },
+      "note": "Separate untimed row shifts after output endpoint was held. Old L0 predicts bit-loop target or final stop preparation."
+    },
+    {
+      "row": 4,
+      "byte_address": 32,
+      "label": "prepare_stop",
+      "kind": "DATA",
+      "word_hex": "20000001fe000000",
+      "bytes_hex": "000000fe01000020",
+      "fields": {
+        "due": 0,
+        "phase_reset": 0,
+        "flow": 0,
+        "target": 0,
+        "operation": 0,
+        "immediate": 255
+      },
+      "note": "Prepare one-stop literal in Shift only after all eight TX bits consumed. Driven holds last data bit."
+    },
+    {
+      "row": 5,
+      "byte_address": 40,
+      "label": "stop",
+      "kind": "ACT",
+      "word_hex": "0015d00000000120",
+      "bytes_hex": "2001000000d01500",
+      "fields": {
+        "due": 174,
+        "phase_reset": 1,
+        "flow": 0,
+        "target": 0,
+        "W": 0,
+        "D": 0,
+        "O": 0,
+        "input_pin": 0,
+        "lsb_first": 1,
+        "serial_mode": 0,
+        "drive": 1
+      },
+      "note": "At start+1566 drive old Shift[0]=1. This row begins, but does not complete, final stop bit."
+    },
+    {
+      "row": 6,
+      "byte_address": 48,
+      "label": "stop_complete",
+      "kind": "ACT",
+      "word_hex": "0015c00000000000",
+      "bytes_hex": "0000000000c01500",
+      "fields": {
+        "due": 174,
+        "phase_reset": 0,
+        "flow": 0,
+        "target": 0,
+        "W": 0,
+        "D": 0,
+        "O": 0,
+        "input_pin": 0,
+        "lsb_first": 0,
+        "serial_mode": 0,
+        "drive": 0
+      },
+      "note": "No pin/data effect. Wait a full174ticks of stop before advancing to TERM; no early output release."
+    },
+    {
+      "row": 7,
+      "byte_address": 56,
+      "label": "done",
+      "kind": "TERM",
+      "word_hex": "a010000000000000",
+      "bytes_hex": "00000000000010a0",
+      "fields": {
+        "fault": 0,
+        "reason": 1
+      },
+      "note": "After complete8N1 frame; release OEs. External pull-up maintains idle. No baud/timing qualification implied."
+    }
+  ],
+  "source": "/home/dev/protocol-emulator-asic/examples/g2-connected-model/candidate-b/programs/uart-tx-byte.json"
+}

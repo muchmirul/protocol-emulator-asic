@@ -1,0 +1,583 @@
+{
+  "format": "chipsim-circuit-import",
+  "version": 1,
+  "ok": true,
+  "status": "built",
+  "source": {
+    "path": "/home/dev/protocol-emulator-asic/examples/g2-connected-model/g2_serial_slice.sv",
+    "sha256": "1d51a3d3ff154882e80fc77fd682ff99ae617122d9d66facdb94ef70aa5cc1f4",
+    "bytes": 1245
+  },
+  "top": "g2_serial_slice",
+  "clock": "clk",
+  "tool": {
+    "path": "/home/dev/chipsim-research/tools/oss-cad-suite/bin/yosys",
+    "sha256": "7c3e3396b38c129dd7485be5a0a0f0da8e495a94c8fd486059e3bea043a588d6",
+    "version": "Yosys 0.69+286 (git sha1 37f25dae9, Release, Clang /usr/bin/clang++ 21.1.8)"
+  },
+  "execution": {
+    "ok": true,
+    "command": "/home/dev/chipsim-research/tools/oss-cad-suite/bin/yosys",
+    "args": [
+      "-Q",
+      "-T",
+      "-s",
+      "lower.ys"
+    ],
+    "code": 0,
+    "signal": null,
+    "reason": null,
+    "stdout": "\n-- Executing script file `lower.ys' --\n\n1. Executing Verilog-2005 frontend: source.sv\nParsing SystemVerilog input from `source.sv' to AST representation.\nGenerating RTLIL representation for module `\\g2_serial_slice'.\nSuccessfully finished Verilog frontend.\n\n2. Executing HIERARCHY pass (managing design hierarchy).\n\n2.1. Analyzing design hierarchy..\nTop module:  \\g2_serial_slice\n\n2.2. Analyzing design hierarchy..\nTop module:  \\g2_serial_slice\nRemoved 0 unused modules.\n\n3. Executing PROC pass (convert processes to netlists).\n\n3.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).\nCleaned up 0 empty switches.\n\n3.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).\nMarked 2 switch rules as full_case in process $proc$source.sv:27$4 in module g2_serial_slice.\nRemoved a total of 0 dead cases.\n\n3.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).\nRemoved 0 redundant assignments.\nPromoted 2 assignments to connections.\n\n3.4. Executing PROC_INIT pass (extract init attributes).\nFound init rule in `\\g2_serial_slice.$proc$source.sv:17$7'.\n  Set init value: \\driven_state = 1'0\nFound init rule in `\\g2_serial_slice.$proc$source.sv:16$6'.\n  Set init value: \\shift_state = 8'00000000\n\n3.5. Executing PROC_ARST pass (detect async resets in processes).\n\n3.6. Executing PROC_ROM pass (convert switches to ROMs).\nConverted 0 switches.\n<suppressed ~5 debug messages>\n\n3.7. Executing PROC_MUX pass (convert decision trees to multiplexers).\nCreating decoders for process `\\g2_serial_slice.$proc$source.sv:17$7'.\nCreating decoders for process `\\g2_serial_slice.$proc$source.sv:16$6'.\nCreating decoders for process `\\g2_serial_slice.$proc$source.sv:27$4'.\n     1/2: $0\\driven_state[0:0]\n     2/2: $0\\shift_state[7:0]\n\n3.8. Executing PROC_DLATCH pass (convert process syncs to latches).\n\n3.9. Executing PROC_DFF pass (convert process syncs to FFs).\nCreating register for signal `\\g2_serial_slice.\\shift_state' using process `\\g2_serial_slice.$proc$source.sv:27$4'.\n  created $dff cell `$procdff$25' with positive edge clock.\nCreating register for signal `\\g2_serial_slice.\\driven_state' using process `\\g2_serial_slice.$proc$source.sv:27$4'.\n  created $dff cell `$procdff$26' with positive edge clock.\n\n3.10. Executing PROC_MEMWR pass (convert process memory writes to cells).\n\n3.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).\nRemoving empty process `g2_serial_slice.$proc$source.sv:17$7'.\nRemoving empty process `g2_serial_slice.$proc$source.sv:16$6'.\nFound and cleaned up 5 empty switches in `\\g2_serial_slice.$proc$source.sv:27$4'.\nRemoving empty process `g2_serial_slice.$proc$source.sv:27$4'.\nCleaned up 5 empty switches.\n\n3.12. Executing OPT_EXPR pass (perform const folding).\nOptimizing module g2_serial_slice.\n<suppressed ~2 debug messages>\n\n4. Executing FLATTEN pass (flatten design).\n\n5. Executing CHECK pass (checking for obvious problems).\nChecking module g2_serial_slice...\nFound and reported 0 problems.\n\n6. Executing TECHMAP pass (map to technology primitives).\n\n6.1. Executing Verilog-2005 frontend: /home/dev/chipsim-research/tools/oss-cad-suite/lib/../share/yosys/techmap.v\nParsing Verilog input from `/home/dev/chipsim-research/tools/oss-cad-suite/lib/../share/yosys/techmap.v' to AST representation.\nGenerating RTLIL representation for module `\\_90_simplemap_bool_ops'.\nGenerating RTLIL representation for module `\\_90_simplemap_reduce_ops'.\nGenerating RTLIL representation for module `\\_90_simplemap_logic_ops'.\nGenerating RTLIL representation for module `\\_90_simplemap_compare_ops'.\nGenerating RTLIL representation for module `\\_90_simplemap_various'.\nGenerating RTLIL representation for module `\\_90_simplemap_registers'.\nGenerating RTLIL representation for module `\\_90_shift_ops_shr_shl_sshl_sshr'.\nGenerating RTLIL representation for module `\\_90_shift_shiftx'.\nGenerating RTLIL representation for module `\\_90_fa'.\nGenerating RTLIL representation for module `\\_90_lcu_brent_kung'.\nGenerating RTLIL representation for module `\\_90_alu'.\nGenerating RTLIL representation for module `\\_90_macc'.\nGenerating RTLIL representation for module `\\_90_alumacc'.\nGenerating RTLIL representation for module `$__div_mod_u'.\nGenerating RTLIL representation for module `$__div_mod_trunc'.\nGenerating RTLIL representation for module `\\_90_div'.\nGenerating RTLIL representation for module `\\_90_mod'.\nGenerating RTLIL representation for module `$__div_mod_floor'.\nGenerating RTLIL representation for module `\\_90_divfloor'.\nGenerating RTLIL representation for module `\\_90_modfloor'.\nGenerating RTLIL representation for module `\\_90_pow'.\nGenerating RTLIL representation for module `\\_90_demux'.\nGenerating RTLIL representation for module `\\_90_lut'.\nGenerating RTLIL representation for module `$connect'.\nGenerating RTLIL representation for module `$input_port'.\nSuccessfully finished Verilog frontend.\n\n6.2. Continuing TECHMAP pass.\nUsing extmapper simplemap for cells of type $mux.\nUsing extmapper simplemap for cells of type $logic_and.\nUsing extmapper simplemap for cells of type $logic_not.\nUsing extmapper simplemap for cells of type $dff.\nNo more expansions possible.\n<suppressed ~90 debug messages>\n\n7. Executing SIMPLEMAP pass (map simple cells to gate primitives).\n\n8. Executing OPT_CLEAN pass (remove unused cells and wires).\nFinding unused cells or wires in module \\g2_serial_slice..\nRemoved 1 unused cells and 15 unused wires.\n<suppressed ~2 debug messages>\n\n9. Executing CHECK pass (checking for obvious problems).\nChecking module g2_serial_slice...\nFound and reported 0 problems.\n\n10. Executing JSON backend.\n",
+    "stderr": ""
+  },
+  "scope": "Actual Yosys lowering of one self-contained unsigned binary RTL unit; only reviewed gates and positive-edge DFFs with explicit initial state. No whole-chip/physical equivalence claim.",
+  "bundle": {
+    "format": "chipsim-circuit-bundle",
+    "version": 1,
+    "ok": true,
+    "status": "built",
+    "circuit": "imported_g2_serial_slice",
+    "source": {
+      "path": "/home/dev/protocol-emulator-asic/evidence/G2/g201-connected-model-2026-10-30/serial-import-01/model.json",
+      "sha256": "d9ccb6518f40d29aff0f9f6d59baae612b0b2015b3d65741491c2c5f523989de",
+      "bytes": 33281
+    },
+    "compiler": {
+      "id": "chipsim-connected-circuit",
+      "version": 1,
+      "sha256": "c52016510d8655c157afff491056918be332e8a745d5d42a999890d0e9ff0a30",
+      "files": {
+        "expression.js": "f49758a94921a36aaeea642a754f243ba80b75c0fdc63b59ac5fcc6400be2453",
+        "bdd.js": "c2f66fa8e38e817df898433705ecb657882623fa2bca2babffc09ee7130ee0e2",
+        "model.js": "395d9396c976adb5bfe59ab86ca08f102dfead0b7b733cd52e6f70ed0006b0b2",
+        "relation.js": "7b703b9b7b55bf6dfc5cacf9ec7aa976d33207e421e4301da2e8e86acb404e68",
+        "hdl.js": "803ca26aebc992f90eed5ae3c9401260a72b3d3939a001b7675585eadc79524f",
+        "files.js": "76ec86fddb46a6f0c451f2bf51647f9b191fb7e2d11a38d24afa7383c378ac8c",
+        "import.js": "740e94e0b48966ac4a1ba07970349b14c54feb89456b9bc6511ee0390047a79e"
+      }
+    },
+    "coverage": {
+      "format": "chipsim-circuit-coverage",
+      "version": 1,
+      "status": "complete-scoped-proof",
+      "ok": true,
+      "method": "reduced ordered binary decision diagram",
+      "scope": "Rule completeness and winning equal-priority agreement for every binary old-state/input assignment at one rising edge; not reachability or temporal/property/HDL-equivalence proof",
+      "domainBits": 23,
+      "assignments": "8388608",
+      "nodes": 25,
+      "operations": 18,
+      "limits": {
+        "nodes": 100000,
+        "operations": 2000000
+      },
+      "checks": [
+        {
+          "state": "R0",
+          "kind": "completeness",
+          "verdict": "pass"
+        },
+        {
+          "state": "R1",
+          "kind": "completeness",
+          "verdict": "pass"
+        },
+        {
+          "state": "R2",
+          "kind": "completeness",
+          "verdict": "pass"
+        },
+        {
+          "state": "R3",
+          "kind": "completeness",
+          "verdict": "pass"
+        },
+        {
+          "state": "R4",
+          "kind": "completeness",
+          "verdict": "pass"
+        },
+        {
+          "state": "R5",
+          "kind": "completeness",
+          "verdict": "pass"
+        },
+        {
+          "state": "R6",
+          "kind": "completeness",
+          "verdict": "pass"
+        },
+        {
+          "state": "R7",
+          "kind": "completeness",
+          "verdict": "pass"
+        },
+        {
+          "state": "R8",
+          "kind": "completeness",
+          "verdict": "pass"
+        }
+      ]
+    },
+    "artifacts": {
+      "source.json": {
+        "sha256": "d9ccb6518f40d29aff0f9f6d59baae612b0b2015b3d65741491c2c5f523989de",
+        "bytes": 33281
+      },
+      "relation.json": {
+        "sha256": "c30f9d7016d2ad22eb64a08a683d356a80e6e075f14711fdadc1cfdc662f919c",
+        "bytes": 56003
+      },
+      "coverage.json": {
+        "sha256": "27a730b1969d997c593004aa58936378847ab0766871ee73181c5fe487145513",
+        "bytes": 1317
+      },
+      "lowering.json": {
+        "sha256": "9ac2e6f3a32c1c6645ef26540d210235d54ec689c73a2009ca7ad97242fcbc33",
+        "bytes": 11488
+      },
+      "lowered.json": {
+        "sha256": "4a7f89b35ef1cb7aa9911b5cc8c003128ea397e8cb49202cebda1b4d438ed615",
+        "bytes": 33613
+      },
+      "relation.smt2": {
+        "sha256": "a32812a6c5659954ca14d305859170c6c1307f82184b8b30f12d49743a492ef8",
+        "bytes": 10658
+      },
+      "generated.sv": {
+        "sha256": "a8d796993628afbb61368ea68d2902fbd2c30fd176a9c898d31fec9bf1199da2",
+        "bytes": 4869
+      },
+      "circuit.sv": {
+        "sha256": "a8d796993628afbb61368ea68d2902fbd2c30fd176a9c898d31fec9bf1199da2",
+        "bytes": 4869
+      },
+      "testbench.sv": {
+        "sha256": "a79eceba5179b3b9fbc4320b5bc4e50174b56559b813a2671348da460eb11ff2",
+        "bytes": 1122
+      },
+      "sim.project.json": {
+        "sha256": "f14e307e6461d8da7c551e978383f84a880ea624316ecab45da7b0b205358bb8",
+        "bytes": 261
+      },
+      "chipsim.lock.json": {
+        "sha256": "668af22d77f186bcaecb764284feb200348b336c280cd8e3c0a91bfa40e69fe8",
+        "bytes": 69
+      },
+      "chipsim.design.json": {
+        "sha256": "055af171444f5b2b47ff7bdd4542b34604656a12ebed03420a074b2fbded5904",
+        "bytes": 539
+      },
+      "stimulus.json": {
+        "sha256": "cfd02fec5198e7fddd1acd0fced755823f8b04e3c32d07d0be922a97fd0db9e4",
+        "bytes": 93
+      },
+      "session.json": {
+        "sha256": "6f415eaddc8ddd6a19e1ea460621dc30e60bf20725bbde9f2d4fa440e67654c7",
+        "bytes": 60634
+      }
+    },
+    "native": null,
+    "correspondence": null,
+    "lowering": {
+      "source": {
+        "path": "/home/dev/protocol-emulator-asic/examples/g2-connected-model/g2_serial_slice.sv",
+        "sha256": "1d51a3d3ff154882e80fc77fd682ff99ae617122d9d66facdb94ef70aa5cc1f4",
+        "bytes": 1245
+      },
+      "sourceBytes": "Ly8gRXhwZXJpbWVudGFsIGNvbm5lY3RlZCBtb2RlbDsgaW5pdGlhbGl6ZWQgc3RhdGUgaXMgYW4gaXNvbGF0ZWQgc2NlbmFyaW8uCi8vIENvbnRyb2wgZGVsaXZlcnksIGlucHV0IGNvbmRpdGlvbmluZywgT0UgcG9saWN5IGFuZCBhc3luY2hyb25vdXMgc2FmZXR5IGFyZSBleHRlcm5hbC4KbW9kdWxlIGcyX3NlcmlhbF9zbGljZSAoCiAgICBpbnB1dCB3aXJlIGNsaywKICAgIGlucHV0IHdpcmUgY2xlYXJfZXhlY3V0aW9uLAogICAgaW5wdXQgd2lyZSBsb2FkLAogICAgaW5wdXQgd2lyZSBzaGlmdCwKICAgIGlucHV0IHdpcmUgZHJpdmUsCiAgICBpbnB1dCB3aXJlIGxzYl9maXJzdCwKICAgIGlucHV0IHdpcmUgWzc6MF0gcGF5bG9hZF9kYXRhLAogICAgaW5wdXQgd2lyZSBvYnNlcnZlZF9iaXQsCiAgICBvdXRwdXQgd2lyZSBbNzowXSBzaGlmdF9xLAogICAgb3V0cHV0IHdpcmUgZHJpdmVuX3EsCiAgICBvdXRwdXQgd2lyZSBjb25mbGljdAopOwogICAgcmVnIFs3OjBdIHNoaWZ0X3N0YXRlID0gOCdoMDA7CiAgICByZWcgZHJpdmVuX3N0YXRlID0gMSdiMDsKICAgIHdpcmUgZW5kcG9pbnQgPSBsc2JfZmlyc3QgPyBzaGlmdF9zdGF0ZVswXSA6IHNoaWZ0X3N0YXRlWzddOwogICAgd2lyZSBbNzowXSBzaGlmdGVkID0gbHNiX2ZpcnN0CiAgICAgICAgPyB7b2JzZXJ2ZWRfYml0LCBzaGlmdF9zdGF0ZVs3OjFdfQogICAgICAgIDoge3NoaWZ0X3N0YXRlWzY6MF0sIG9ic2VydmVkX2JpdH07CgogICAgYXNzaWduIHNoaWZ0X3EgPSBzaGlmdF9zdGF0ZTsKICAgIGFzc2lnbiBkcml2ZW5fcSA9IGRyaXZlbl9zdGF0ZTsKICAgIGFzc2lnbiBjb25mbGljdCA9IGxvYWQgJiYgc2hpZnQ7CgogICAgYWx3YXlzIEAocG9zZWRnZSBjbGspIGJlZ2luCiAgICAgICAgaWYgKGNsZWFyX2V4ZWN1dGlvbikgYmVnaW4KICAgICAgICAgICAgc2hpZnRfc3RhdGUgPD0gOCdoMDA7CiAgICAgICAgICAgIGRyaXZlbl9zdGF0ZSA8PSAxJ2IwOwogICAgICAgIGVuZCBlbHNlIGlmICghY29uZmxpY3QpIGJlZ2luCiAgICAgICAgICAgIGlmIChsb2FkKQogICAgICAgICAgICAgICAgc2hpZnRfc3RhdGUgPD0gcGF5bG9hZF9kYXRhOwogICAgICAgICAgICBlbHNlIGlmIChzaGlmdCkKICAgICAgICAgICAgICAgIHNoaWZ0X3N0YXRlIDw9IHNoaWZ0ZWQ7CiAgICAgICAgICAgIGlmIChkcml2ZSkKICAgICAgICAgICAgICAgIGRyaXZlbl9zdGF0ZSA8PSBlbmRwb2ludDsKICAgICAgICBlbmQKICAgIGVuZAplbmRtb2R1bGUK",
+      "tool": {
+        "path": "/home/dev/chipsim-research/tools/oss-cad-suite/bin/yosys",
+        "sha256": "7c3e3396b38c129dd7485be5a0a0f0da8e495a94c8fd486059e3bea043a588d6",
+        "version": "Yosys 0.69+286 (git sha1 37f25dae9, Release, Clang /usr/bin/clang++ 21.1.8)"
+      },
+      "netlistSha256": "4a7f89b35ef1cb7aa9911b5cc8c003128ea397e8cb49202cebda1b4d438ed615",
+      "mapping": {
+        "state": {
+          "R0": {
+            "cell": "$auto$ff.cc:337:slice$144",
+            "qBit": 17,
+            "nets": [
+              {
+                "name": "shift_q",
+                "width": 8,
+                "index": 0,
+                "visible": true,
+                "initialized": false
+              },
+              {
+                "name": "shift_state",
+                "width": 8,
+                "index": 0,
+                "visible": true,
+                "initialized": true
+              }
+            ]
+          },
+          "R1": {
+            "cell": "$auto$ff.cc:337:slice$145",
+            "qBit": 18,
+            "nets": [
+              {
+                "name": "shift_q",
+                "width": 8,
+                "index": 1,
+                "visible": true,
+                "initialized": false
+              },
+              {
+                "name": "shift_state",
+                "width": 8,
+                "index": 1,
+                "visible": true,
+                "initialized": true
+              }
+            ]
+          },
+          "R2": {
+            "cell": "$auto$ff.cc:337:slice$146",
+            "qBit": 19,
+            "nets": [
+              {
+                "name": "shift_q",
+                "width": 8,
+                "index": 2,
+                "visible": true,
+                "initialized": false
+              },
+              {
+                "name": "shift_state",
+                "width": 8,
+                "index": 2,
+                "visible": true,
+                "initialized": true
+              }
+            ]
+          },
+          "R3": {
+            "cell": "$auto$ff.cc:337:slice$147",
+            "qBit": 20,
+            "nets": [
+              {
+                "name": "shift_q",
+                "width": 8,
+                "index": 3,
+                "visible": true,
+                "initialized": false
+              },
+              {
+                "name": "shift_state",
+                "width": 8,
+                "index": 3,
+                "visible": true,
+                "initialized": true
+              }
+            ]
+          },
+          "R4": {
+            "cell": "$auto$ff.cc:337:slice$148",
+            "qBit": 21,
+            "nets": [
+              {
+                "name": "shift_q",
+                "width": 8,
+                "index": 4,
+                "visible": true,
+                "initialized": false
+              },
+              {
+                "name": "shift_state",
+                "width": 8,
+                "index": 4,
+                "visible": true,
+                "initialized": true
+              }
+            ]
+          },
+          "R5": {
+            "cell": "$auto$ff.cc:337:slice$149",
+            "qBit": 22,
+            "nets": [
+              {
+                "name": "shift_q",
+                "width": 8,
+                "index": 5,
+                "visible": true,
+                "initialized": false
+              },
+              {
+                "name": "shift_state",
+                "width": 8,
+                "index": 5,
+                "visible": true,
+                "initialized": true
+              }
+            ]
+          },
+          "R6": {
+            "cell": "$auto$ff.cc:337:slice$150",
+            "qBit": 23,
+            "nets": [
+              {
+                "name": "shift_q",
+                "width": 8,
+                "index": 6,
+                "visible": true,
+                "initialized": false
+              },
+              {
+                "name": "shift_state",
+                "width": 8,
+                "index": 6,
+                "visible": true,
+                "initialized": true
+              }
+            ]
+          },
+          "R7": {
+            "cell": "$auto$ff.cc:337:slice$151",
+            "qBit": 24,
+            "nets": [
+              {
+                "name": "shift_q",
+                "width": 8,
+                "index": 7,
+                "visible": true,
+                "initialized": false
+              },
+              {
+                "name": "shift_state",
+                "width": 8,
+                "index": 7,
+                "visible": true,
+                "initialized": true
+              }
+            ]
+          },
+          "R8": {
+            "cell": "$auto$ff.cc:337:slice$152",
+            "qBit": 25,
+            "nets": [
+              {
+                "name": "driven_q",
+                "width": 1,
+                "index": 0,
+                "visible": true,
+                "initialized": false
+              },
+              {
+                "name": "driven_state",
+                "width": 1,
+                "index": 0,
+                "visible": true,
+                "initialized": true
+              }
+            ]
+          }
+        },
+        "nodes": {
+          "G0": {
+            "cell": "$auto$simplemap.cc:256:simplemap_logbin$107",
+            "type": "$_AND_"
+          },
+          "G1": {
+            "cell": "$auto$simplemap.cc:298:simplemap_mux$100",
+            "type": "$_MUX_"
+          },
+          "G2": {
+            "cell": "$auto$simplemap.cc:298:simplemap_mux$101",
+            "type": "$_MUX_"
+          },
+          "G3": {
+            "cell": "$auto$simplemap.cc:298:simplemap_mux$102",
+            "type": "$_MUX_"
+          },
+          "G4": {
+            "cell": "$auto$simplemap.cc:298:simplemap_mux$103",
+            "type": "$_MUX_"
+          },
+          "G5": {
+            "cell": "$auto$simplemap.cc:298:simplemap_mux$104",
+            "type": "$_MUX_"
+          },
+          "G6": {
+            "cell": "$auto$simplemap.cc:298:simplemap_mux$105",
+            "type": "$_MUX_"
+          },
+          "G7": {
+            "cell": "$auto$simplemap.cc:298:simplemap_mux$106",
+            "type": "$_MUX_"
+          },
+          "G8": {
+            "cell": "$auto$simplemap.cc:298:simplemap_mux$109",
+            "type": "$_MUX_"
+          },
+          "G9": {
+            "cell": "$auto$simplemap.cc:298:simplemap_mux$110",
+            "type": "$_MUX_"
+          },
+          "G10": {
+            "cell": "$auto$simplemap.cc:298:simplemap_mux$111",
+            "type": "$_MUX_"
+          },
+          "G11": {
+            "cell": "$auto$simplemap.cc:298:simplemap_mux$112",
+            "type": "$_MUX_"
+          },
+          "G12": {
+            "cell": "$auto$simplemap.cc:298:simplemap_mux$113",
+            "type": "$_MUX_"
+          },
+          "G13": {
+            "cell": "$auto$simplemap.cc:298:simplemap_mux$114",
+            "type": "$_MUX_"
+          },
+          "G14": {
+            "cell": "$auto$simplemap.cc:298:simplemap_mux$115",
+            "type": "$_MUX_"
+          },
+          "G15": {
+            "cell": "$auto$simplemap.cc:298:simplemap_mux$116",
+            "type": "$_MUX_"
+          },
+          "G16": {
+            "cell": "$auto$simplemap.cc:298:simplemap_mux$117",
+            "type": "$_MUX_"
+          },
+          "G17": {
+            "cell": "$auto$simplemap.cc:298:simplemap_mux$118",
+            "type": "$_MUX_"
+          },
+          "G18": {
+            "cell": "$auto$simplemap.cc:298:simplemap_mux$119",
+            "type": "$_MUX_"
+          },
+          "G19": {
+            "cell": "$auto$simplemap.cc:298:simplemap_mux$120",
+            "type": "$_MUX_"
+          },
+          "G20": {
+            "cell": "$auto$simplemap.cc:298:simplemap_mux$121",
+            "type": "$_MUX_"
+          },
+          "G21": {
+            "cell": "$auto$simplemap.cc:298:simplemap_mux$122",
+            "type": "$_MUX_"
+          },
+          "G22": {
+            "cell": "$auto$simplemap.cc:298:simplemap_mux$123",
+            "type": "$_MUX_"
+          },
+          "G23": {
+            "cell": "$auto$simplemap.cc:298:simplemap_mux$124",
+            "type": "$_MUX_"
+          },
+          "G24": {
+            "cell": "$auto$simplemap.cc:298:simplemap_mux$125",
+            "type": "$_MUX_"
+          },
+          "G25": {
+            "cell": "$auto$simplemap.cc:298:simplemap_mux$126",
+            "type": "$_MUX_"
+          },
+          "G26": {
+            "cell": "$auto$simplemap.cc:298:simplemap_mux$127",
+            "type": "$_MUX_"
+          },
+          "G27": {
+            "cell": "$auto$simplemap.cc:298:simplemap_mux$128",
+            "type": "$_MUX_"
+          },
+          "G28": {
+            "cell": "$auto$simplemap.cc:298:simplemap_mux$129",
+            "type": "$_MUX_"
+          },
+          "G29": {
+            "cell": "$auto$simplemap.cc:298:simplemap_mux$130",
+            "type": "$_MUX_"
+          },
+          "G30": {
+            "cell": "$auto$simplemap.cc:298:simplemap_mux$131",
+            "type": "$_MUX_"
+          },
+          "G31": {
+            "cell": "$auto$simplemap.cc:298:simplemap_mux$132",
+            "type": "$_MUX_"
+          },
+          "G32": {
+            "cell": "$auto$simplemap.cc:298:simplemap_mux$133",
+            "type": "$_MUX_"
+          },
+          "G33": {
+            "cell": "$auto$simplemap.cc:298:simplemap_mux$134",
+            "type": "$_MUX_"
+          },
+          "G34": {
+            "cell": "$auto$simplemap.cc:298:simplemap_mux$135",
+            "type": "$_MUX_"
+          },
+          "G35": {
+            "cell": "$auto$simplemap.cc:298:simplemap_mux$136",
+            "type": "$_MUX_"
+          },
+          "G36": {
+            "cell": "$auto$simplemap.cc:298:simplemap_mux$137",
+            "type": "$_MUX_"
+          },
+          "G37": {
+            "cell": "$auto$simplemap.cc:298:simplemap_mux$138",
+            "type": "$_MUX_"
+          },
+          "G38": {
+            "cell": "$auto$simplemap.cc:298:simplemap_mux$139",
+            "type": "$_MUX_"
+          },
+          "G39": {
+            "cell": "$auto$simplemap.cc:298:simplemap_mux$140",
+            "type": "$_MUX_"
+          },
+          "G40": {
+            "cell": "$auto$simplemap.cc:298:simplemap_mux$141",
+            "type": "$_MUX_"
+          },
+          "G41": {
+            "cell": "$auto$simplemap.cc:298:simplemap_mux$142",
+            "type": "$_MUX_"
+          },
+          "G42": {
+            "cell": "$auto$simplemap.cc:298:simplemap_mux$143",
+            "type": "$_MUX_"
+          },
+          "G43": {
+            "cell": "$auto$simplemap.cc:298:simplemap_mux$98",
+            "type": "$_MUX_"
+          },
+          "G44": {
+            "cell": "$auto$simplemap.cc:298:simplemap_mux$99",
+            "type": "$_MUX_"
+          }
+        }
+      },
+      "script": "read_verilog -sv source.sv\nhierarchy -check -top g2_serial_slice\nproc\nflatten\ncheck -assert\ntechmap\nsimplemap\nopt_clean\ncheck -assert\nwrite_json netlist.json\n",
+      "top": "g2_serial_slice",
+      "clock": "clk"
+    },
+    "scope": "Declared connected binary circuit; source-free authored provenance. Native traces are observations; symbolic rule coverage is a separate result.",
+    "tui": [
+      "chipsim",
+      "--circuit",
+      "/home/dev/protocol-emulator-asic/evidence/G2/g201-connected-model-2026-10-30/serial-import-01/connected/circuit.json"
+    ],
+    "nativeTui": null,
+    "path": "/home/dev/protocol-emulator-asic/evidence/G2/g201-connected-model-2026-10-30/serial-import-01/connected/circuit.json"
+  },
+  "originalCorrespondence": {
+    "status": "inconclusive",
+    "message": "Derived model exceeds 12 domain bits; supply --cases to check original RTL on explicit snapshots"
+  },
+  "tui": [
+    "chipsim",
+    "--circuit",
+    "/home/dev/protocol-emulator-asic/evidence/G2/g201-connected-model-2026-10-30/serial-import-01/connected/circuit.json"
+  ]
+}

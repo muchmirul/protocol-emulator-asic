@@ -1,0 +1,503 @@
+{
+  "schema": "g201-ac-runtime-source-review-v1",
+  "recorded_utc": "2026-11-04T06:30:13.847549+00:00",
+  "review_type": "independent readonly static source composition; no DUT/project code execution",
+  "scope": {
+    "candidate_A": "all scalar composition/common boundary",
+    "candidate_C": "PHASE/BYTE and common scalar/static/dynamic/host priority",
+    "status": "two material source defects; no exhaustive proof"
+  },
+  "report": {
+    "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/source-review/runtime-source-review.md",
+    "sha256": "7036ed92b0352d1ce922823fb843e39909bfd01616613082f09b0543d2fb3d35",
+    "bytes": 14124
+  },
+  "constants_changed": [],
+  "assumptions": {
+    "nominal_clock_hz": 20000000,
+    "nominal_period_ns": 50,
+    "ideal_registered_actual_resolved_observation": true,
+    "physical_qualification": false,
+    "initialized_binary_correctness_not_four_state_proof": true
+  },
+  "not_performed": [
+    "shell/native/project commands",
+    "project imports",
+    "compile",
+    "simulation",
+    "DUT rerun",
+    "checker execution",
+    "Notion fetch/edit",
+    "dependency/tool install",
+    "source edits",
+    "old evidence edits",
+    "private DUT writes",
+    "architecture changes"
+  ],
+  "confirmed_material_findings": [
+    {
+      "id": "SR-1",
+      "title": "Reserved FAULT reason enters reason arbitration; C00 erases rejection",
+      "affected": [
+        "A g2_a32.sv:113-116",
+        "C g2_c128.sv:345-357"
+      ],
+      "expected": "illegal reserved FAULT encoding rejects13; no effects",
+      "actual_C_reason00": "static13 overwritten00; reject_now0/fire1/retirement",
+      "actual_A_C_reason01": "reserved01 wins over13 and is latched as fault reason",
+      "classification": "source-derived causal counterexample, not executed",
+      "minimum_fix": "qualify programmed reason candidate by static encoding legality; retain separate bounds/min-reason/STOP"
+    },
+    {
+      "id": "SR-2",
+      "title": "RUN rx_re not rejected and cannot veto ordinary/automatic effects",
+      "affected": [
+        "A g2_a32.sv:64-71",
+        "C g2_c128.sv:81-90",
+        "payload read gating87"
+      ],
+      "expected": "offRUN-only public read asserted in RUN triggers host13/global veto",
+      "actual": "rx_re omitted from command/host predicates; readvalid0 only; legal action and auto stage proceed",
+      "classification": "source-derived causal counterexample, not executed",
+      "minimum_fix": "include RUN rx_re in independent supervisor host legality; preserve offRUN prefix read gating"
+    }
+  ],
+  "source_derived_public_raw_rows_not_executed": {
+    "C_FAULT00_row0_next1_alt1": {
+      "hex128": "011b0000000000000000000000000000",
+      "little_endian_bytes": "00 00 00 00 00 00 00 00 00 00 00 00 00 00 1b 01"
+    },
+    "C_END01_row1_next1_alt1": {
+      "hex128": "011a8000040000000000000000000000",
+      "little_endian_bytes": "00 00 00 00 00 00 00 00 00 00 00 04 00 80 1a 01"
+    },
+    "A_FAULT01_row0_next1": {
+      "hex32": "b0200001",
+      "little_endian_bytes": "01 00 20 b0"
+    },
+    "A_END01_row1_next1": {
+      "hex32": "a8200001",
+      "little_endian_bytes": "01 00 20 a8"
+    },
+    "A_GPIO_P0_LOW_OE1_row0_next1": {
+      "hex32": "08200010",
+      "little_endian_bytes": "10 00 20 08"
+    },
+    "C_GPIO_P0_LOW_OE1_row0_next1_alt1": {
+      "hex128": "01108000400000000000000000000000",
+      "little_endian_bytes": "00 00 00 00 00 00 00 00 00 00 00 40 00 80 10 01"
+    }
+  },
+  "source_initial_hashes": {
+    "examples/g2-connected-model/candidate-a/runtime/g2_a32.sv": "8cd22775c4406ce6b0bdfc98bb29b2e38d0b5c92a94a5fd637311adeaf5a64d7",
+    "examples/g2-connected-model/candidate-c/runtime/g2_c128.sv": "a7ddf3e33c13b424a6343851bb2b9e07d1ff0c9cac1d8af24f2b20297cc9c688",
+    "examples/g2-connected-model/ac-scalar-decode/g2_ac_scalar_decode.sv": "a7c3c95166c83d1dea9d067e2cadf1fdf7cc4369b8b5f895196ae9c62394b7e4",
+    "examples/g2-connected-model/ac-shared/g2_ac_serial_payload.sv": "647f631c7a39e278e787f81fd95ab49093946767b72924be250293c6135acf84",
+    "examples/g2-connected-model/ac-pins/g2_ac_pins.sv": "00c2aee19a1d8e23af1893825e36dc217cda977d7ff1d99c5d750587029d19f4",
+    "examples/g2-connected-model/g2_record_fetch.sv": "197b805d23d834724d05fde53a02679e79c5635fc63e7b20d31e87be57815150"
+  },
+  "source_final_hashes": {
+    "examples/g2-connected-model/candidate-a/runtime/g2_a32.sv": "8cd22775c4406ce6b0bdfc98bb29b2e38d0b5c92a94a5fd637311adeaf5a64d7",
+    "examples/g2-connected-model/candidate-c/runtime/g2_c128.sv": "a7ddf3e33c13b424a6343851bb2b9e07d1ff0c9cac1d8af24f2b20297cc9c688",
+    "examples/g2-connected-model/ac-scalar-decode/g2_ac_scalar_decode.sv": "a7c3c95166c83d1dea9d067e2cadf1fdf7cc4369b8b5f895196ae9c62394b7e4",
+    "examples/g2-connected-model/ac-shared/g2_ac_serial_payload.sv": "647f631c7a39e278e787f81fd95ab49093946767b72924be250293c6135acf84",
+    "examples/g2-connected-model/ac-pins/g2_ac_pins.sv": "00c2aee19a1d8e23af1893825e36dc217cda977d7ff1d99c5d750587029d19f4",
+    "examples/g2-connected-model/g2_record_fetch.sv": "197b805d23d834724d05fde53a02679e79c5635fc63e7b20d31e87be57815150"
+  },
+  "all_reviewed_SV_unchanged": true,
+  "read_inputs": [
+    {
+      "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/A-executable-audit.md",
+      "sha256_read": "261a49c91b3c893956e9c1b032bb2e6182aae54362a785ff12e596ce26ad8d67",
+      "bytes_read": 29505,
+      "sha256_recheck": "261a49c91b3c893956e9c1b032bb2e6182aae54362a785ff12e596ce26ad8d67",
+      "unchanged_at_recheck": true
+    },
+    {
+      "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/AC-integration-wiring-draft.md",
+      "sha256_read": "b2faf9a3bf5d4822f46296ff57ba5cb102a8aa5d52f2815f05cc9b0e9c297fb3",
+      "bytes_read": 5881,
+      "sha256_recheck": "b2faf9a3bf5d4822f46296ff57ba5cb102a8aa5d52f2815f05cc9b0e9c297fb3",
+      "unchanged_at_recheck": true
+    },
+    {
+      "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/C-executable-audit.md",
+      "sha256_read": "680caae5d16aa7d69e6755cce22de0e39199f35eb477e6c9c33e58ff17e5f89f",
+      "bytes_read": 31425,
+      "sha256_recheck": "680caae5d16aa7d69e6755cce22de0e39199f35eb477e6c9c33e58ff17e5f89f",
+      "unchanged_at_recheck": true
+    },
+    {
+      "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/A-implementation-brief.md",
+      "sha256_read": "6e19536c7452d33428bf91216fa49573970a32a73d7c703ad0befa3604b2a0d3",
+      "bytes_read": 6738,
+      "sha256_recheck": "6e19536c7452d33428bf91216fa49573970a32a73d7c703ad0befa3604b2a0d3",
+      "unchanged_at_recheck": true
+    },
+    {
+      "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/C-implementation-brief.md",
+      "sha256_read": "a4404df1d40f617fdf6d784896391ebd009024e54e22e9ee685ccc63ae9f75b2",
+      "bytes_read": 6927,
+      "sha256_recheck": "a4404df1d40f617fdf6d784896391ebd009024e54e22e9ee685ccc63ae9f75b2",
+      "unchanged_at_recheck": true
+    },
+    {
+      "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/common-profile-before-implementation.json",
+      "sha256_read": "a142d8cfa1156906905f2350be173c19b4b233cbe710c9f6ff1e59ea448cb085",
+      "bytes_read": 6035,
+      "sha256_recheck": "a142d8cfa1156906905f2350be173c19b4b233cbe710c9f6ff1e59ea448cb085",
+      "unchanged_at_recheck": true
+    },
+    {
+      "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/elapsed-terminal-edge-clarification.md",
+      "sha256_read": "b91ad012e7574b93a885c7ca8eb8f4f304095d4a53d23077181044a89fb20945",
+      "bytes_read": 853,
+      "sha256_recheck": "b91ad012e7574b93a885c7ca8eb8f4f304095d4a53d23077181044a89fb20945",
+      "unchanged_at_recheck": true
+    },
+    {
+      "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/fixture-TX-count-clarification.md",
+      "sha256_read": "5733981a61c456819a49c68e56d2dc4b5b46b6a1615dd67fcee92ac43443ec92",
+      "bytes_read": 700,
+      "sha256_recheck": "5733981a61c456819a49c68e56d2dc4b5b46b6a1615dd67fcee92ac43443ec92",
+      "unchanged_at_recheck": true
+    },
+    {
+      "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/fixture-lifecycle-qualification.md",
+      "sha256_read": "cd13efc1f0ac165a3f761b3caeb7948c6de86f8f1e183cc9295859051bb73bcd",
+      "bytes_read": 2042,
+      "sha256_recheck": "cd13efc1f0ac165a3f761b3caeb7948c6de86f8f1e183cc9295859051bb73bcd",
+      "unchanged_at_recheck": true
+    },
+    {
+      "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/notion-task-before.json",
+      "sha256_read": "69f3187de9318d1d80abf7a7e8f949215e71dfedb282955cb5aa262540836137",
+      "bytes_read": 80714,
+      "sha256_recheck": "69f3187de9318d1d80abf7a7e8f949215e71dfedb282955cb5aa262540836137",
+      "unchanged_at_recheck": true
+    },
+    {
+      "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/notion-theses-before.json",
+      "sha256_read": "cacd5a871b89534d079073318a20877555e4a5a26ad19b5b421a006bb2d77bba",
+      "bytes_read": 43475,
+      "sha256_recheck": "cacd5a871b89534d079073318a20877555e4a5a26ad19b5b421a006bb2d77bba",
+      "unchanged_at_recheck": true
+    },
+    {
+      "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/public-fixture-interface.md",
+      "sha256_read": "396695cf47cc9cd699b59babec82b0264cae4cda7ee5eaafca29fc08c6a8f050",
+      "bytes_read": 2627,
+      "sha256_recheck": "396695cf47cc9cd699b59babec82b0264cae4cda7ee5eaafca29fc08c6a8f050",
+      "unchanged_at_recheck": true
+    },
+    {
+      "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/source-review/review-brief.md",
+      "sha256_read": "351dec1791d722e7f98c1cda6345f2cd9cfe5012936a1d1cd6eae735c2cf4459",
+      "bytes_read": 5861,
+      "sha256_recheck": "351dec1791d722e7f98c1cda6345f2cd9cfe5012936a1d1cd6eae735c2cf4459",
+      "unchanged_at_recheck": true
+    },
+    {
+      "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/superseding-fixture-clarifications.md",
+      "sha256_read": "8533b492814ddec620ed7205faea50168c5f4df93d8db84582f2a2c6c4722d91",
+      "bytes_read": 1431,
+      "sha256_recheck": "8533b492814ddec620ed7205faea50168c5f4df93d8db84582f2a2c6c4722d91",
+      "unchanged_at_recheck": true
+    },
+    {
+      "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/all-three-execution-acceptance-audit.md",
+      "sha256_read": "e1e2d3475d1fe1bf5c482288b90af28c4ade5f8a3351b3fcfca5a6a26ccdabfc",
+      "bytes_read": 34990,
+      "sha256_recheck": "e1e2d3475d1fe1bf5c482288b90af28c4ade5f8a3351b3fcfca5a6a26ccdabfc",
+      "unchanged_at_recheck": true
+    },
+    {
+      "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/owner-C-origin0-immediate-20261104T054104230362Z/decision-integration-review.md",
+      "sha256_read": "f5aa643095c3756d3d05a5b3b31e0a25a355e6158f24c45724742679c0245e06",
+      "bytes_read": 6996,
+      "sha256_recheck": "f5aa643095c3756d3d05a5b3b31e0a25a355e6158f24c45724742679c0245e06",
+      "unchanged_at_recheck": true
+    },
+    {
+      "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/owner-C-origin0-immediate-20261104T054104230362Z/owner-decision.json",
+      "sha256_read": "038b936c2f38a3c10cfd65a15d70e492e777716d28b6c8ace07c0890b9e3e24e",
+      "bytes_read": 4057,
+      "sha256_recheck": "038b936c2f38a3c10cfd65a15d70e492e777716d28b6c8ace07c0890b9e3e24e",
+      "unchanged_at_recheck": true
+    },
+    {
+      "path": "/home/dev/protocol-emulator-asic/AGENTS.md",
+      "sha256_read": "1865fa53680697f15c0679f973d7c8ff8f738dcb74aa41e84f37cd27f3759bdc",
+      "bytes_read": 1303,
+      "sha256_recheck": "1865fa53680697f15c0679f973d7c8ff8f738dcb74aa41e84f37cd27f3759bdc",
+      "unchanged_at_recheck": true
+    },
+    {
+      "path": "/home/dev/protocol-emulator-asic/docs/g1-approval.md",
+      "sha256_read": "8054f70f7799a8867d8dd47b8aecf2e6d77e4dfc2f104a07335d0c91b572076e",
+      "bytes_read": 5272,
+      "sha256_recheck": "8054f70f7799a8867d8dd47b8aecf2e6d77e4dfc2f104a07335d0c91b572076e",
+      "unchanged_at_recheck": true
+    },
+    {
+      "path": "/home/dev/protocol-emulator-asic/docs/interfaces.md",
+      "sha256_read": "fce995ade0b95fd6f4be451c90ac5a6d2fa5d7d698165d4e3f5af46393976ad3",
+      "bytes_read": 25827,
+      "sha256_recheck": "fce995ade0b95fd6f4be451c90ac5a6d2fa5d7d698165d4e3f5af46393976ad3",
+      "unchanged_at_recheck": true
+    },
+    {
+      "path": "/home/dev/protocol-emulator-asic/docs/reset-recovery.md",
+      "sha256_read": "c7787d4eefb8b62fc6786a72f6babcd9143ccf8d18dd7c2d9f4ab41380f571ad",
+      "bytes_read": 25239,
+      "sha256_recheck": "c7787d4eefb8b62fc6786a72f6babcd9143ccf8d18dd7c2d9f4ab41380f571ad",
+      "unchanged_at_recheck": true
+    },
+    {
+      "path": "/home/dev/protocol-emulator-asic/docs/resource-budgets.md",
+      "sha256_read": "75a15cc8e125bddabddee423d338abd8f71210ce67dd0d5d6eddac192621a0bc",
+      "bytes_read": 9442,
+      "sha256_recheck": "75a15cc8e125bddabddee423d338abd8f71210ce67dd0d5d6eddac192621a0bc",
+      "unchanged_at_recheck": true
+    },
+    {
+      "path": "/home/dev/protocol-emulator-asic/docs/workflow-separation.md",
+      "sha256_read": "1812b4d29f2c9da37d5898284d1408c72c460b31034afe122fa66b5d922467bc",
+      "bytes_read": 3428,
+      "sha256_recheck": "1812b4d29f2c9da37d5898284d1408c72c460b31034afe122fa66b5d922467bc",
+      "unchanged_at_recheck": true
+    },
+    {
+      "path": "/home/dev/protocol-emulator-asic/docs/workloads.md",
+      "sha256_read": "45220bddf2d949ed1eaac000e1bfce1bf7d0593091138d0b400ae893fc6660fa",
+      "bytes_read": 31665,
+      "sha256_recheck": "45220bddf2d949ed1eaac000e1bfce1bf7d0593091138d0b400ae893fc6660fa",
+      "unchanged_at_recheck": true
+    },
+    {
+      "path": "/home/dev/protocol-emulator-asic/evidence/G2/g201-connected-model-2026-10-30/search-report-support/candidate-ac-control-formats.md",
+      "sha256_read": "016d570e746d416ef801b7881506062e9d6162cda97da694508665a132e5497e",
+      "bytes_read": 32750,
+      "sha256_recheck": "016d570e746d416ef801b7881506062e9d6162cda97da694508665a132e5497e",
+      "unchanged_at_recheck": true
+    },
+    {
+      "path": "/home/dev/protocol-emulator-asic/examples/g2-connected-model/ac-pins/g2_ac_pins.sv",
+      "sha256_read": "00c2aee19a1d8e23af1893825e36dc217cda977d7ff1d99c5d750587029d19f4",
+      "bytes_read": 5006,
+      "sha256_recheck": "00c2aee19a1d8e23af1893825e36dc217cda977d7ff1d99c5d750587029d19f4",
+      "unchanged_at_recheck": true
+    },
+    {
+      "path": "/home/dev/protocol-emulator-asic/examples/g2-connected-model/ac-scalar-decode/g2_ac_scalar_decode.sv",
+      "sha256_read": "a7c3c95166c83d1dea9d067e2cadf1fdf7cc4369b8b5f895196ae9c62394b7e4",
+      "bytes_read": 6488,
+      "sha256_recheck": "a7c3c95166c83d1dea9d067e2cadf1fdf7cc4369b8b5f895196ae9c62394b7e4",
+      "unchanged_at_recheck": true
+    },
+    {
+      "path": "/home/dev/protocol-emulator-asic/examples/g2-connected-model/ac-shared/g2_ac_serial_payload.sv",
+      "sha256_read": "647f631c7a39e278e787f81fd95ab49093946767b72924be250293c6135acf84",
+      "bytes_read": 7231,
+      "sha256_recheck": "647f631c7a39e278e787f81fd95ab49093946767b72924be250293c6135acf84",
+      "unchanged_at_recheck": true
+    },
+    {
+      "path": "/home/dev/protocol-emulator-asic/examples/g2-connected-model/candidate-a/runtime/README.md",
+      "sha256_read": "0ebf209ef2bcc6dc5dae9284ddfd2bc805be5857aba2ef54330ba143fcd5ee2e",
+      "bytes_read": 5585,
+      "sha256_recheck": "b565f3fe04b05607bb3f089483b71434b3b426a7212ecc1c30fbfb8f0886c2ba",
+      "unchanged_at_recheck": false
+    },
+    {
+      "path": "/home/dev/protocol-emulator-asic/examples/g2-connected-model/candidate-a/runtime/g2_a32.sv",
+      "sha256_read": "8cd22775c4406ce6b0bdfc98bb29b2e38d0b5c92a94a5fd637311adeaf5a64d7",
+      "bytes_read": 12648,
+      "sha256_recheck": "8cd22775c4406ce6b0bdfc98bb29b2e38d0b5c92a94a5fd637311adeaf5a64d7",
+      "unchanged_at_recheck": true
+    },
+    {
+      "path": "/home/dev/protocol-emulator-asic/examples/g2-connected-model/candidate-c/runtime/README.md",
+      "sha256_read": "00ea19fbf03ec7433b3b4bb203e17fabe583afc0fd68ca84212875f44ca5055e",
+      "bytes_read": 5672,
+      "sha256_recheck": "00ea19fbf03ec7433b3b4bb203e17fabe583afc0fd68ca84212875f44ca5055e",
+      "unchanged_at_recheck": true
+    },
+    {
+      "path": "/home/dev/protocol-emulator-asic/examples/g2-connected-model/candidate-c/runtime/g2_c128.sv",
+      "sha256_read": "a7ddf3e33c13b424a6343851bb2b9e07d1ff0c9cac1d8af24f2b20297cc9c688",
+      "bytes_read": 21336,
+      "sha256_recheck": "a7ddf3e33c13b424a6343851bb2b9e07d1ff0c9cac1d8af24f2b20297cc9c688",
+      "unchanged_at_recheck": true
+    },
+    {
+      "path": "/home/dev/protocol-emulator-asic/examples/g2-connected-model/g2_record_fetch.sv",
+      "sha256_read": "197b805d23d834724d05fde53a02679e79c5635fc63e7b20d31e87be57815150",
+      "bytes_read": 7256,
+      "sha256_recheck": "197b805d23d834724d05fde53a02679e79c5635fc63e7b20d31e87be57815150",
+      "unchanged_at_recheck": true
+    },
+    {
+      "path": "/home/dev/protocol-emulator-asic/examples/g2-evaluation-harness/a32-execution/cost.json",
+      "sha256_read": "e892a66958c0674f94b6b48f4793611d4bf98042345c5cddfffee8fc8cad67fb",
+      "bytes_read": 6465,
+      "sha256_recheck": "e892a66958c0674f94b6b48f4793611d4bf98042345c5cddfffee8fc8cad67fb",
+      "unchanged_at_recheck": true
+    },
+    {
+      "path": "/home/dev/protocol-emulator-asic/examples/g2-evaluation-harness/c128-execution/cost.json",
+      "sha256_read": "b23f5c5d8d9be3d343e1c5a94fd8db8de6a0b719c1df2dc9c458ebf3efb9cb75",
+      "bytes_read": 4238,
+      "sha256_recheck": "b23f5c5d8d9be3d343e1c5a94fd8db8de6a0b719c1df2dc9c458ebf3efb9cb75",
+      "unchanged_at_recheck": true
+    }
+  ],
+  "mutable_readme_change": {
+    "path": "/home/dev/protocol-emulator-asic/examples/g2-connected-model/candidate-a/runtime/README.md",
+    "first_read_sha256": "0ebf209ef2bcc6dc5dae9284ddfd2bc805be5857aba2ef54330ba143fcd5ee2e",
+    "reread_sha256": "b565f3fe04b05607bb3f089483b71434b3b426a7212ecc1c30fbfb8f0886c2ba",
+    "change_summary": "Added disjoint cost category/port inventory explanation; read after detected change; no SV changed"
+  },
+  "brief_path_corrections": {
+    "missing_owner_runtime_decisions_json": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/owner-C-origin0-immediate-20261104T054104230362Z/owner-runtime-decisions.json",
+    "actual_both_answers_json": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/owner-C-origin0-immediate-20261104T054104230362Z/owner-decision.json",
+    "payload_actual_repo_path": "examples/g2-connected-model/ac-shared/g2_ac_serial_payload.sv"
+  },
+  "frozen_snapshot_source_joins": {
+    "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/A/A-smoke-20261104T060657988500Z/manifest.json": {
+      "examples/g2-connected-model/candidate-a/runtime/g2_a32.sv": {
+        "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/A/A-smoke-20261104T060657988500Z/sources/examples/g2-connected-model/candidate-a/runtime/g2_a32.sv",
+        "manifest_sha256": "8cd22775c4406ce6b0bdfc98bb29b2e38d0b5c92a94a5fd637311adeaf5a64d7",
+        "actual_sha256": "8cd22775c4406ce6b0bdfc98bb29b2e38d0b5c92a94a5fd637311adeaf5a64d7",
+        "matches_review_source": true
+      },
+      "examples/g2-connected-model/ac-scalar-decode/g2_ac_scalar_decode.sv": {
+        "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/A/A-smoke-20261104T060657988500Z/sources/examples/g2-connected-model/ac-scalar-decode/g2_ac_scalar_decode.sv",
+        "manifest_sha256": "a7c3c95166c83d1dea9d067e2cadf1fdf7cc4369b8b5f895196ae9c62394b7e4",
+        "actual_sha256": "a7c3c95166c83d1dea9d067e2cadf1fdf7cc4369b8b5f895196ae9c62394b7e4",
+        "matches_review_source": true
+      },
+      "examples/g2-connected-model/ac-shared/g2_ac_serial_payload.sv": {
+        "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/A/A-smoke-20261104T060657988500Z/sources/examples/g2-connected-model/ac-shared/g2_ac_serial_payload.sv",
+        "manifest_sha256": "647f631c7a39e278e787f81fd95ab49093946767b72924be250293c6135acf84",
+        "actual_sha256": "647f631c7a39e278e787f81fd95ab49093946767b72924be250293c6135acf84",
+        "matches_review_source": true
+      },
+      "examples/g2-connected-model/ac-pins/g2_ac_pins.sv": {
+        "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/A/A-smoke-20261104T060657988500Z/sources/examples/g2-connected-model/ac-pins/g2_ac_pins.sv",
+        "manifest_sha256": "00c2aee19a1d8e23af1893825e36dc217cda977d7ff1d99c5d750587029d19f4",
+        "actual_sha256": "00c2aee19a1d8e23af1893825e36dc217cda977d7ff1d99c5d750587029d19f4",
+        "matches_review_source": true
+      },
+      "examples/g2-connected-model/g2_record_fetch.sv": {
+        "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/A/A-smoke-20261104T060657988500Z/sources/examples/g2-connected-model/g2_record_fetch.sv",
+        "manifest_sha256": "197b805d23d834724d05fde53a02679e79c5635fc63e7b20d31e87be57815150",
+        "actual_sha256": "197b805d23d834724d05fde53a02679e79c5635fc63e7b20d31e87be57815150",
+        "matches_review_source": true
+      }
+    },
+    "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/C/smoke-20261104T060701199451Z/manifest.json": {
+      "examples/g2-connected-model/candidate-c/runtime/g2_c128.sv": {
+        "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/C/smoke-20261104T060701199451Z/sources/examples/g2-connected-model/candidate-c/runtime/g2_c128.sv",
+        "manifest_sha256": "a7ddf3e33c13b424a6343851bb2b9e07d1ff0c9cac1d8af24f2b20297cc9c688",
+        "actual_sha256": "a7ddf3e33c13b424a6343851bb2b9e07d1ff0c9cac1d8af24f2b20297cc9c688",
+        "matches_review_source": true
+      },
+      "examples/g2-connected-model/ac-scalar-decode/g2_ac_scalar_decode.sv": {
+        "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/C/smoke-20261104T060701199451Z/sources/examples/g2-connected-model/ac-scalar-decode/g2_ac_scalar_decode.sv",
+        "manifest_sha256": "a7c3c95166c83d1dea9d067e2cadf1fdf7cc4369b8b5f895196ae9c62394b7e4",
+        "actual_sha256": "a7c3c95166c83d1dea9d067e2cadf1fdf7cc4369b8b5f895196ae9c62394b7e4",
+        "matches_review_source": true
+      },
+      "examples/g2-connected-model/ac-shared/g2_ac_serial_payload.sv": {
+        "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/C/smoke-20261104T060701199451Z/sources/examples/g2-connected-model/ac-shared/g2_ac_serial_payload.sv",
+        "manifest_sha256": "647f631c7a39e278e787f81fd95ab49093946767b72924be250293c6135acf84",
+        "actual_sha256": "647f631c7a39e278e787f81fd95ab49093946767b72924be250293c6135acf84",
+        "matches_review_source": true
+      },
+      "examples/g2-connected-model/ac-pins/g2_ac_pins.sv": {
+        "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/C/smoke-20261104T060701199451Z/sources/examples/g2-connected-model/ac-pins/g2_ac_pins.sv",
+        "manifest_sha256": "00c2aee19a1d8e23af1893825e36dc217cda977d7ff1d99c5d750587029d19f4",
+        "actual_sha256": "00c2aee19a1d8e23af1893825e36dc217cda977d7ff1d99c5d750587029d19f4",
+        "matches_review_source": true
+      },
+      "examples/g2-connected-model/g2_record_fetch.sv": {
+        "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/C/smoke-20261104T060701199451Z/sources/examples/g2-connected-model/g2_record_fetch.sv",
+        "manifest_sha256": "197b805d23d834724d05fde53a02679e79c5635fc63e7b20d31e87be57815150",
+        "actual_sha256": "197b805d23d834724d05fde53a02679e79c5635fc63e7b20d31e87be57815150",
+        "matches_review_source": true
+      }
+    }
+  },
+  "frozen_manifest_read_identities": [
+    {
+      "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/A/A-smoke-20261104T060657988500Z/manifest.json",
+      "sha256": "f7daffc6d29521aba345051d29421b468b217daeb4a0411b90aebe02dd52adc5"
+    },
+    {
+      "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/C/smoke-20261104T060701199451Z/manifest.json",
+      "sha256": "6ee18e89ddcf5001f174745df3413cf2493f245c32df3563ae93e1879d5d570e"
+    }
+  ],
+  "declared_state_readback": {
+    "A": {
+      "supervisor": 173,
+      "fetch": 85,
+      "payload_nonarray": 62,
+      "pins": 38,
+      "nonarray_total": 358,
+      "arrays_128": 1280,
+      "arrays_256": 2304,
+      "stored_128": 1638,
+      "stored_256": 2662
+    },
+    "C": {
+      "controller": 226,
+      "fetch": 189,
+      "payload_nonarray": 62,
+      "pins": 38,
+      "nonarray_total": 515,
+      "arrays_128": 1280,
+      "arrays_256": 2304,
+      "stored_128": 1795,
+      "stored_256": 2819
+    },
+    "physical_or_synthesized_cost": false,
+    "common_execution_subtotal_classifications_differ": true
+  },
+  "parent_early_notifications": {
+    "SR-2": {
+      "id": "agentmsg_6469c23c-6d76-435d-9d86-2ede170db602",
+      "source": "agent_message",
+      "target": {
+        "activeSessionId": "6af90e981bf4",
+        "sessionId": "01a14fa4-df3d-76d3-a671-04fdb3acd10e",
+        "sessionName": "g2",
+        "runtimeKind": "top-level"
+      },
+      "message": "Confirmed common source bug (static only): rx_re is omitted from A host_count (64-71) and C command_count (81-90). Payload merely returns rx_read_valid=0 during RUN (87), so a lone RUN rx_re neither rejects nor vetoes legal GPIO/SHIFT or RX q+1 commit. Literal fixture lifecycle requires \u201cAll onRUN host controls reject\u201d and atomic ordinary/automatic veto; public RX read is offRUN-only. Loaded causal case: valid eligible GPIO edge + sole rx_re=1 => actual reject_now=0/fire=1/update; expected13/veto. Minimum fix: add RUN rx_re to independent host_illegal in each supervisor (offRUN conflict semantics separately clarify if needed), no shared component/architecture/constants change. A hash8cd22775c4406ce6b0bdfc98bb29b2e38d0b5c92a94a5fd637311adeaf5a64d7; C a7ddf3e33c13b424a6343851bb2b9e07d1ff0c9cac1d8af24f2b20297cc9c688. Prior immediate message rejected by parent pending queue20; progress note sent. No C PHASE/BYTE bug found so far.",
+      "deliveryStatus": "queued",
+      "deliveredAt": null,
+      "queuedAt": "2026-11-04T06:25:19.517Z",
+      "deliveryMode": "steer",
+      "receiverRole": "parent"
+    },
+    "SR-1": {
+      "id": "agentmsg_d4e650fe-f778-4e81-a9cc-41cf23b14848",
+      "source": "agent_message",
+      "target": {
+        "activeSessionId": "6af90e981bf4",
+        "sessionId": "01a14fa4-df3d-76d3-a671-04fdb3acd10e",
+        "sessionName": "g2",
+        "runtimeKind": "top-level"
+      },
+      "message": "Additional confirmed material static source defect: invalid SCALAR FAULT operand is used as a programmable fault reason despite scalar_illegal. C345-357 first assigns13 for static invalid, then op16 with ARG reason00 executes `if(...||arg<independent_reason) independent_reason=arg`, clearing reason to0. C valid header/NEXT/ALT/padding + OP16 ARG0 is static-invalid but actual reject_now=0, fire/retire=1 and runs successor instead of fault13. Reason01 similarly latches FAULT reason01, not13. A earlier() preserves zero but A113-116 still lets invalid reason01 win over static13, latching FAULT01. Source-derived causal case only, no run. Minimum fix: only admit programmed reason from a statically legal FAULT row (encoding legality qualification; keep independent bounds reason facts/min-priority as approved). Need separate care whether bounds-invalid valid FAULT is a reason candidate; central definite defect is reserved reason00/01. Shared decoder already flags them; no shared edit required. Will report full anchors and hashes.",
+      "deliveryStatus": "queued",
+      "deliveredAt": null,
+      "queuedAt": "2026-11-04T06:25:39.745Z",
+      "deliveryMode": "steer",
+      "receiverRole": "parent"
+    }
+  },
+  "qualification": "No PHASE/BYTE additional material defect found in finite source review; not native coverage/proof/G1/G2 acceptance or human certification."
+}

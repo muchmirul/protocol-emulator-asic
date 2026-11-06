@@ -1,0 +1,137 @@
+{
+  "format": "chipsim-environment-implementation-evidence",
+  "date": "2026-10-19",
+  "repository": "/home/dev/chipsim",
+  "private_uncommitted": true,
+  "original_head": "4ff9c04e256f17fad19e149548b9da44ba25f910",
+  "source_sha256": {
+    "src/hdl/environment.js": "35c812e47514d49b1c546c91266ba61868f106da585039bffe5cc2631fc98259",
+    "src/hdl/run.js": "5d10733f84d1be3024e5051c54f198baea5bbced63466163fb65ab29023e12a5",
+    "test/hdl-environment.test.js": "2b4736d701734992dedddaef7c84e1139c80afc1db6737b4ed797102e2ad2758",
+    "test/hdl-environment-backends.test.js": "552a852d92f61e8ca24ba94d529cd1b225d44506dfdce498f9bc511245767188",
+    "scripts/test-hdl.mjs": "3f8872f8c42897f9459de259e1e212c1c1a8a9413adef970e5ba3528ccd647a5",
+    "scripts/test-hdl-debug.mjs": "7988a10f9d0847eb7b179a8399ab057ae282bf05d5c5a763d206796d0d7c656f",
+    "scripts/test-install.mjs": "73c8354a0e9b5ed44a6d49ff43a80bfe8440cc98580ac2bd0c57960368ba8666",
+    "docs/HDL_ENVIRONMENT.md": "6c4d0c5e1b4d713c0fde556ed1758e35836a3274bb7a7a5a6b98eab7d498490d",
+    "docs/HDL.md": "80d9cfc40abfe32eec2d735db06310b068ba33d0c6eef127453df544c1744773",
+    "docs/HDL_DEBUG.md": "8f094129006db1f3ffcd0dc96cc065afc986b2145c9a13708489e04e30e549a3",
+    "docs/AGENT_WORKFLOW.md": "c233683d133d5f931aaa8c11200fee67a1e295faf54aab7beaf1becb3bfd226a",
+    "docs/CHANGELOG.md": "01adb23e938807c4b6bd8b9bc5e4085fed47096a182ff780823a4927545beba6",
+    "docs/DEVELOPMENT.md": "4f69e3f01d1f94d55f4c337cf3ade8b77a6a00e9152fff44894774d23ad4e568",
+    "README.md": "e8e1fe10cb73b6d421d915feda5f3e1bc5c8306c59942a0ffe273ccf0b0853f2"
+  },
+  "tests": {
+    "default": {
+      "exit_code": 0,
+      "duration_seconds": 91.02019905499992
+    },
+    "install": {
+      "exit_code": 0,
+      "duration_seconds": 49.80958816600014
+    },
+    "licenses": {
+      "exit_code": 0,
+      "duration_seconds": 1.6869312989997525
+    },
+    "hdl": {
+      "exit_code": 0,
+      "duration_seconds": 8.7381100839998
+    },
+    "hdl-debug": {
+      "exit_code": 0,
+      "duration_seconds": 31.60819402700008
+    },
+    "tui": {
+      "exit_code": 0,
+      "duration_seconds": 82.43979013199987
+    },
+    "verify": {
+      "exit_code": 0,
+      "duration_seconds": 143.19234296500008
+    },
+    "focused": {
+      "exit_code": 0,
+      "duration_seconds": 0.5781484640001509
+    },
+    "final-default": {
+      "exit_code": 0,
+      "pass": 278,
+      "skipped": 13
+    },
+    "final-install": {
+      "exit_code": 0
+    },
+    "final-stock-hdl": {
+      "exit_code": 0
+    },
+    "final-focused": {
+      "exit_code": 0,
+      "pass": 15,
+      "skipped": 0
+    }
+  },
+  "preservation": {
+    "g1_asic_hashes_unchanged": true,
+    "notion_status_acceptance_output_unchanged": true,
+    "notion_note_theses_present": true,
+    "notion_note_task_present": true,
+    "unrelated_dirty_files_unchanged": true
+  },
+  "runs": {
+    "baseline": {
+      "ok": true,
+      "root": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/chipsim-environment/runs-verified/baseline",
+      "edge_arrivals": [
+        150,
+        250
+      ]
+    },
+    "delay": {
+      "ok": true,
+      "root": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/chipsim-environment/runs-verified/delay",
+      "edge_arrivals": [
+        230,
+        330
+      ]
+    },
+    "jitter": {
+      "ok": true,
+      "root": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/chipsim-environment/runs-verified/jitter",
+      "edge_arrivals": [
+        160,
+        259
+      ]
+    },
+    "glitch": {
+      "ok": true,
+      "root": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/chipsim-environment/runs-verified/glitch",
+      "edge_arrivals": [
+        150,
+        250
+      ]
+    },
+    "compensated": {
+      "ok": true,
+      "root": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/chipsim-environment/runs-verified/compensated",
+      "edge_arrivals": [
+        150,
+        250
+      ]
+    },
+    "missed-target": {
+      "ok": false,
+      "root": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/chipsim-environment/runs-verified/missed-target",
+      "edge_arrivals": [
+        230,
+        330
+      ]
+    }
+  },
+  "limitations": [
+    "finite declared external binary events",
+    "no arbitrary live-net/internal-path wrapping",
+    "no automatic calibration/compensation compiler",
+    "not physical qualification or G2 acceptance"
+  ],
+  "test_correction": "See initial-additional-test-failure.log and validation-test-correction.md"
+}

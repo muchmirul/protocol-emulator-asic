@@ -1,0 +1,241 @@
+{
+  "method": "independent native debug timestamp-final pin decode; no waveform repair",
+  "uart": {
+    "tx": {
+      "run": "uart/runs/tx-02",
+      "byte_hex": "a6",
+      "start_ns": 10053.556,
+      "bit_ns": 8680.556,
+      "frame_ns": 86805.56,
+      "complete_ns": 96859.116
+    },
+    "rx": {
+      "run": "uart/runs/rx-03",
+      "wire_byte_hex": "5b",
+      "start_ns": 10053.556,
+      "data_sample_ns": [
+        23074.39,
+        31754.946,
+        40435.502,
+        49116.058,
+        57796.614,
+        66477.17,
+        75157.726,
+        83838.282
+      ],
+      "stop_sample_ns": 92518.838,
+      "valid": true,
+      "published_hex": "5b"
+    },
+    "rx_false_start": {
+      "run": "uart/runs/rx_false_start-03",
+      "wire_byte_hex": "5b",
+      "start_ns": 30523.779,
+      "data_sample_ns": [
+        43544.613,
+        52225.169,
+        60905.725,
+        69586.281,
+        78266.837,
+        86947.393,
+        95627.949,
+        104308.505
+      ],
+      "stop_sample_ns": 112989.061,
+      "valid": true,
+      "published_hex": "5b"
+    },
+    "rx_bad_stop": {
+      "run": "uart/runs/rx_bad_stop-03",
+      "wire_byte_hex": "5b",
+      "start_ns": 10053.556,
+      "data_sample_ns": [
+        23074.39,
+        31754.946,
+        40435.502,
+        49116.058,
+        57796.614,
+        66477.17,
+        75157.726,
+        83838.282
+      ],
+      "stop_sample_ns": 92518.838,
+      "valid": false,
+      "published_hex": "00"
+    }
+  },
+  "spi": {
+    "0": {
+      "run": "spi/runs/mode0-r2",
+      "mosi_hex": "a6",
+      "miso_hex": "3d",
+      "sclk_edges": 16,
+      "capture_count": 8,
+      "first_sample_ns": 750.0,
+      "last_sample_ns": 7750.0,
+      "half_ns": 500,
+      "cs_lead_lag_ns": 550,
+      "capture_offset_ns": 75,
+      "min_mosi_setup_ns": 500.0,
+      "min_mosi_hold_ns": 500.0
+    },
+    "1": {
+      "run": "spi/runs/mode1-r2",
+      "mosi_hex": "a6",
+      "miso_hex": "3d",
+      "sclk_edges": 16,
+      "capture_count": 8,
+      "first_sample_ns": 1250.0,
+      "last_sample_ns": 8250.0,
+      "half_ns": 500,
+      "cs_lead_lag_ns": 550,
+      "capture_offset_ns": 75,
+      "min_mosi_setup_ns": 500.0,
+      "min_mosi_hold_ns": 500.0
+    },
+    "2": {
+      "run": "spi/runs/mode2-r2",
+      "mosi_hex": "a6",
+      "miso_hex": "3d",
+      "sclk_edges": 16,
+      "capture_count": 8,
+      "first_sample_ns": 750.0,
+      "last_sample_ns": 7750.0,
+      "half_ns": 500,
+      "cs_lead_lag_ns": 550,
+      "capture_offset_ns": 75,
+      "min_mosi_setup_ns": 500.0,
+      "min_mosi_hold_ns": 500.0
+    },
+    "3": {
+      "run": "spi/runs/mode3-r2",
+      "mosi_hex": "a6",
+      "miso_hex": "3d",
+      "sclk_edges": 16,
+      "capture_count": 8,
+      "first_sample_ns": 1250.0,
+      "last_sample_ns": 8250.0,
+      "half_ns": 500,
+      "cs_lead_lag_ns": 550,
+      "capture_offset_ns": 75,
+      "min_mosi_setup_ns": 500.0,
+      "min_mosi_hold_ns": 500.0
+    }
+  },
+  "i2c": {
+    "fast": {
+      "run": "i2c/runs/fast-04",
+      "wire_hex": [
+        "a4",
+        "a6",
+        "a5",
+        "3c"
+      ],
+      "ninth_bits": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "starts": 2,
+      "stops": 1,
+      "data_clock_count": 36,
+      "low_min_ns": 1600.0,
+      "high_min_ns": 1000.0,
+      "ordinary_period_ns": 2600,
+      "frequency_khz": 384.61538461538464,
+      "stretched_wait_ns": [],
+      "max_sda_change_after_fall_ns": 200.0,
+      "min_sda_setup_ns": 1400.0,
+      "terminal_free_ns": 1501.0
+    },
+    "standard": {
+      "run": "i2c/runs/standard-02",
+      "wire_hex": [
+        "a4",
+        "a6",
+        "a5",
+        "3c"
+      ],
+      "ninth_bits": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "starts": 2,
+      "stops": 1,
+      "data_clock_count": 36,
+      "low_min_ns": 5400.0,
+      "high_min_ns": 4900.0,
+      "ordinary_period_ns": 10300,
+      "frequency_khz": 97.0873786407767,
+      "stretched_wait_ns": [],
+      "max_sda_change_after_fall_ns": 200.0,
+      "min_sda_setup_ns": 5200.0,
+      "terminal_free_ns": 4901.0
+    },
+    "fast_stretch": {
+      "run": "i2c/runs/fast-stretch-02",
+      "wire_hex": [
+        "a4",
+        "a6",
+        "a5",
+        "3c"
+      ],
+      "ninth_bits": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "starts": 2,
+      "stops": 1,
+      "data_clock_count": 36,
+      "low_min_ns": 1600.0,
+      "high_min_ns": 1000.0,
+      "ordinary_period_ns": 2600,
+      "frequency_khz": 384.61538461538464,
+      "stretched_wait_ns": [
+        1000.0
+      ],
+      "max_sda_change_after_fall_ns": 200.0,
+      "min_sda_setup_ns": 1400.0,
+      "terminal_free_ns": 1501.0
+    },
+    "standard_stretch": {
+      "run": "i2c/runs/standard-stretch-02",
+      "wire_hex": [
+        "a4",
+        "a6",
+        "a5",
+        "3c"
+      ],
+      "ninth_bits": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "starts": 2,
+      "stops": 1,
+      "data_clock_count": 36,
+      "low_min_ns": 5400.0,
+      "high_min_ns": 4900.0,
+      "ordinary_period_ns": 10300,
+      "frequency_khz": 97.0873786407767,
+      "stretched_wait_ns": [
+        1000.0
+      ],
+      "max_sda_change_after_fall_ns": 200.0,
+      "min_sda_setup_ns": 5200.0,
+      "terminal_free_ns": 4901.0
+    },
+    "stuck": {
+      "run": "i2c/runs/fast-stuck-02",
+      "timeout_ns": 1100000.0,
+      "controller_released": true,
+      "actual_scl": 0
+    }
+  }
+}

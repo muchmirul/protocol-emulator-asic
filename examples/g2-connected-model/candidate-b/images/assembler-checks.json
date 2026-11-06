@@ -1,0 +1,23 @@
+{
+  "scope": "assembler only; no RTL, pin-timing, protocol, host/reset qualification",
+  "status": "passed",
+  "checks": [
+    "spi-mode0-byte: byte/row/binary agreement; fits 128B",
+    "spi-mode1-byte: byte/row/binary agreement; fits 128B",
+    "spi-mode2-byte: byte/row/binary agreement; fits 128B",
+    "spi-mode3-byte: byte/row/binary agreement; fits 128B",
+    "all six kinds: hand-set exact bit vectors",
+    "16 reserved/range/conflict/invalid-reason cases rejected",
+    "128B and 256B capacity overruns rejected",
+    "G1 CRC check vector = 29b1",
+    "spi-mode0-byte: 88B exact output/hash/CRC/labels/field roundtrip",
+    "spi-mode0-multibyte: 136B exact output/hash/CRC/labels/field roundtrip",
+    "spi-mode1-byte: 72B exact output/hash/CRC/labels/field roundtrip",
+    "spi-mode1-multibyte: 128B exact output/hash/CRC/labels/field roundtrip",
+    "spi-mode2-byte: 88B exact output/hash/CRC/labels/field roundtrip",
+    "spi-mode2-multibyte: 136B exact output/hash/CRC/labels/field roundtrip",
+    "spi-mode3-byte: 72B exact output/hash/CRC/labels/field roundtrip",
+    "spi-mode3-multibyte: 128B exact output/hash/CRC/labels/field roundtrip",
+    "uart-tx-byte: 64B exact output/hash/CRC/labels/field roundtrip"
+  ]
+}

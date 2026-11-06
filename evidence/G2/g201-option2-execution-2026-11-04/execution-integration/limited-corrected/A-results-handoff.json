@@ -1,0 +1,778 @@
+{
+  "schema": "g201-A-limited-sixcase-execution-results-v1",
+  "status": "WHOLE_SERIES_STOPPED_ON_FIRST_OUTER_FAILURE",
+  "finished_observed_utc": "2026-11-04T08:24:34.581540+00:00",
+  "root_authorization": {
+    "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/root-current-execution-authorization.json",
+    "sha256": "9663fc3a67f326a4bf20401818d255191006ade051de8ba30a6b36130e55c794",
+    "status": "GO_SCOPED_DUT_EXECUTION"
+  },
+  "proposal": {
+    "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/A/A-owner-limited-sixcase-proposal-20261104T081210266748Z.json",
+    "present": true,
+    "sha256": "03a7be31dc4c141851ba589b69a0a73b197c6f143823f145a7101df0c5225bcb",
+    "bytes": 1895051
+  },
+  "scope_order": [
+    "scalar-smoke",
+    "a32-fault00",
+    "a32-fault01",
+    "a32-fault-unused11",
+    "a32-runread-gpio",
+    "a32-runread-tx-response"
+  ],
+  "outer_command_receipts": [
+    {
+      "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/A/A-limited-sixcase-results-20261104T082255668706Z/scalar-smoke.outer-complete.json",
+      "present": true,
+      "sha256": "4de934d0dbf2b299697b7ba2744a913c5685d521256cce91f419a6857ac10fe2",
+      "bytes": 3061
+    }
+  ],
+  "outer_commands": [
+    {
+      "case_id": "scalar-smoke",
+      "argv": [
+        "/home/dev/protocol-emulator-asic/.venv/bin/python",
+        "/home/dev/protocol-emulator-asic/examples/g2-evaluation-harness/a32-execution/run_initial_revision.py",
+        "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/A",
+        "--attempt",
+        "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/A/A-corrected-initial-rootgrant-01",
+        "--independent-root",
+        "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/independent/checker-freeze-v2-20261104T060423824439Z/sources",
+        "--authorization",
+        "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/root-current-execution-authorization.json"
+      ],
+      "cwd": "/home/dev/protocol-emulator-asic",
+      "started_utc": "2026-11-04T08:22:56.205478+00:00",
+      "precommand_check": {
+        "root_sha256": "9663fc3a67f326a4bf20401818d255191006ade051de8ba30a6b36130e55c794",
+        "proposal_sha256": "03a7be31dc4c141851ba589b69a0a73b197c6f143823f145a7101df0c5225bcb",
+        "grant_sha256": "4c1a35965fa3879c238d56d986bc690b88f17605bb44b106508e44baa3ec2472",
+        "required_files_checked": 207,
+        "tool_aliases_checked": 53,
+        "attempt_absent": true,
+        "claim_absent": true,
+        "checked_utc": "2026-11-04T08:22:56.205410+00:00"
+      },
+      "stdout_log": {
+        "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/A/A-limited-sixcase-results-20261104T082255668706Z/scalar-smoke.outer.stdout.log",
+        "present": true,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      },
+      "stderr_log": {
+        "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/A/A-limited-sixcase-results-20261104T082255668706Z/scalar-smoke.outer.stderr.log",
+        "present": true,
+        "sha256": "c1b38dbfbc2bec7047ecc88f081a25d33fcfe6356f4b9b0be73989980da65205",
+        "bytes": 905
+      },
+      "attempt_path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/A/A-corrected-initial-rootgrant-01",
+      "authorization_claim_path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/A/authorization-used-owner-limited-A-scalar-smoke-20261104T081210266748Z.json",
+      "pid": 161222,
+      "exit_code": 1,
+      "finished_notification": "[bash-done pid:161222 exit:1]",
+      "finished_observed_utc": "2026-11-04T08:24:34.581540+00:00",
+      "status": "FAILED_BEFORE_ATTEMPT_FREEZE"
+    }
+  ],
+  "case_results": [
+    {
+      "case_id": "scalar-smoke",
+      "status": "FAILED_OUTER_PREFREEZE_EXIT1",
+      "outer_invoked": true,
+      "outer_exit_code": 1,
+      "attempt_path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/A/A-corrected-initial-rootgrant-01",
+      "attempt_exists": false,
+      "authorization_claim_path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/A/authorization-used-owner-limited-A-scalar-smoke-20261104T081210266748Z.json",
+      "authorization_claim_exists": false,
+      "command_plan": [
+        {
+          "label": "assembly",
+          "argv": [
+            "/home/dev/protocol-emulator-asic/.venv/bin/python",
+            "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/A/A-corrected-initial-rootgrant-01/sources/examples/g2-connected-model/candidate-a/assemble.py",
+            "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/A/A-corrected-initial-rootgrant-01/sources/authority/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/independent/checker-freeze-v2-20261104T060423824439Z/sources/programs/a-scalar-smoke.json",
+            "--capacity",
+            "128",
+            "--output-prefix",
+            "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/A/A-corrected-initial-rootgrant-01/images/smoke"
+          ],
+          "cwd": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/A/A-corrected-initial-rootgrant-01/sources"
+        },
+        {
+          "label": "compile",
+          "argv": [
+            "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/A/A-corrected-initial-rootgrant-01/sources/scripts/run-tool.sh",
+            "/home/dev/.local/bin/iverilog",
+            "-g2012",
+            "-Wall",
+            "-s",
+            "top",
+            "-I/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/A/A-corrected-initial-rootgrant-01/sources/examples/g2-evaluation-harness/a32-execution",
+            "-o",
+            "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/A/A-corrected-initial-rootgrant-01/simulation.vvp",
+            "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/A/A-corrected-initial-rootgrant-01/sources/examples/g2-connected-model/g2_record_fetch.sv",
+            "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/A/A-corrected-initial-rootgrant-01/sources/examples/g2-connected-model/ac-scalar-decode/g2_ac_scalar_decode.sv",
+            "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/A/A-corrected-initial-rootgrant-01/sources/examples/g2-connected-model/ac-shared/g2_ac_serial_payload.sv",
+            "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/A/A-corrected-initial-rootgrant-01/sources/examples/g2-connected-model/ac-pins/g2_ac_pins.sv",
+            "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/A/A-corrected-initial-rootgrant-01/sources/examples/g2-connected-model/candidate-a/runtime/g2_a32.sv",
+            "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/A/A-corrected-initial-rootgrant-01/sources/examples/g2-evaluation-harness/a32-execution/tb_execution.sv"
+          ],
+          "cwd": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/A/A-corrected-initial-rootgrant-01/sources"
+        },
+        {
+          "label": "simulation",
+          "argv": [
+            "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/A/A-corrected-initial-rootgrant-01/sources/scripts/run-tool.sh",
+            "/home/dev/.local/bin/vvp",
+            "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/A/A-corrected-initial-rootgrant-01/simulation.vvp",
+            "+IMAGE=/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/A/A-corrected-initial-rootgrant-01/images/smoke.hex",
+            "+TRACE=/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/A/A-corrected-initial-rootgrant-01/trace.jsonl",
+            "+VCD=/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/A/A-corrected-initial-rootgrant-01/trace.vcd"
+          ],
+          "cwd": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/A/A-corrected-initial-rootgrant-01/sources"
+        },
+        {
+          "label": "independent-check",
+          "argv": [
+            "/home/dev/protocol-emulator-asic/.venv/bin/python",
+            "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/A/A-corrected-initial-rootgrant-01/sources/authority/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/independent/checker-freeze-v2-20261104T060423824439Z/sources/check_trace.py",
+            "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/A/A-corrected-initial-rootgrant-01/manifest.json",
+            "--output",
+            "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/A/A-corrected-initial-rootgrant-01/independent-check.json"
+          ],
+          "cwd": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/A/A-corrected-initial-rootgrant-01/sources"
+        }
+      ],
+      "internal_commands_observed": [],
+      "receipts": {
+        "manifest": {
+          "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/A/A-corrected-initial-rootgrant-01/manifest.json",
+          "present": false,
+          "sha256": null,
+          "bytes": null
+        },
+        "checker_input_manifest": {
+          "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/A/A-corrected-initial-rootgrant-01/checker-input-manifest.json",
+          "present": false,
+          "sha256": null,
+          "bytes": null
+        },
+        "checker_command": {
+          "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/A/A-corrected-initial-rootgrant-01/independent-check-command.json",
+          "present": false,
+          "sha256": null,
+          "bytes": null
+        },
+        "checker_result": {
+          "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/A/A-corrected-initial-rootgrant-01/independent-check.json",
+          "present": false,
+          "sha256": null,
+          "bytes": null
+        }
+      },
+      "completed_manifest": false,
+      "native_exit_code": null,
+      "checker_exit_code": null
+    },
+    {
+      "case_id": "a32-fault00",
+      "status": "NOT_INVOKED_SERIES_STOPPED",
+      "outer_invoked": false,
+      "outer_exit_code": null,
+      "attempt_path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/A/a32-fault00-rootgrant-01",
+      "attempt_exists": false,
+      "authorization_claim_path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/A/authorization-used-owner-limited-A-a32-fault00-20261104T081210266748Z.json",
+      "authorization_claim_exists": false,
+      "command_plan": [
+        {
+          "label": "raw-materialize",
+          "argv": [
+            "/home/dev/protocol-emulator-asic/.venv/bin/python",
+            "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/A/a32-fault00-rootgrant-01/sources/examples/g2-evaluation-harness/a32-execution/emit_raw_defect_image.py",
+            "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/A/a32-fault00-rootgrant-01/sources/authority/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/independent-defect-regressions/checker-freeze-20261104T070329674560Z/sources/repo/examples/g2-evaluation-harness/ac-defect-regressions/programs/a32-fault00.json",
+            "--capacity",
+            "128",
+            "--output-prefix",
+            "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/A/a32-fault00-rootgrant-01/images/a32-fault00"
+          ],
+          "cwd": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/A/a32-fault00-rootgrant-01/sources"
+        },
+        {
+          "label": "compile",
+          "argv": [
+            "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/A/a32-fault00-rootgrant-01/sources/scripts/run-tool.sh",
+            "/home/dev/.local/bin/iverilog",
+            "-g2012",
+            "-Wall",
+            "-s",
+            "top",
+            "-Ptop.IMAGE_BYTES=128",
+            "-I/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/A/a32-fault00-rootgrant-01/sources/examples/g2-evaluation-harness/a32-execution",
+            "-o",
+            "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/A/a32-fault00-rootgrant-01/simulation.vvp",
+            "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/A/a32-fault00-rootgrant-01/sources/examples/g2-connected-model/g2_record_fetch.sv",
+            "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/A/a32-fault00-rootgrant-01/sources/examples/g2-connected-model/ac-scalar-decode/g2_ac_scalar_decode.sv",
+            "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/A/a32-fault00-rootgrant-01/sources/examples/g2-connected-model/ac-shared/g2_ac_serial_payload.sv",
+            "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/A/a32-fault00-rootgrant-01/sources/examples/g2-connected-model/ac-pins/g2_ac_pins.sv",
+            "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/A/a32-fault00-rootgrant-01/sources/examples/g2-connected-model/candidate-a/runtime/g2_a32.sv",
+            "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/A/a32-fault00-rootgrant-01/sources/examples/g2-evaluation-harness/a32-execution/tb_independent.sv"
+          ],
+          "cwd": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/A/a32-fault00-rootgrant-01/sources"
+        },
+        {
+          "label": "simulation",
+          "argv": [
+            "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/A/a32-fault00-rootgrant-01/sources/scripts/run-tool.sh",
+            "/home/dev/.local/bin/vvp",
+            "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/A/a32-fault00-rootgrant-01/simulation.vvp",
+            "+IMAGE=/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/A/a32-fault00-rootgrant-01/images/a32-fault00.hex",
+            "+TRACE=/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/A/a32-fault00-rootgrant-01/trace.jsonl",
+            "+VCD=/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/A/a32-fault00-rootgrant-01/trace.vcd",
+            "+STIM=/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/A/a32-fault00-rootgrant-01/public-stimulus.hex",
+            "+NIMAGE=8",
+            "+NTX=0",
+            "+NRUN=7",
+            "+ENTRY=0",
+            "+IV=0",
+            "+IO=1",
+            "+ALLOW=1",
+            "+OD=0",
+            "+RXCAP=0"
+          ],
+          "cwd": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/A/a32-fault00-rootgrant-01/sources"
+        },
+        {
+          "label": "independent-check",
+          "argv": [
+            "/home/dev/protocol-emulator-asic/.venv/bin/python",
+            "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/A/a32-fault00-rootgrant-01/sources/authority/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/independent-defect-regressions/checker-freeze-20261104T070329674560Z/sources/repo/examples/g2-evaluation-harness/ac-defect-regressions/check_defects.py",
+            "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/A/a32-fault00-rootgrant-01/manifest.json",
+            "--case",
+            "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/A/a32-fault00-rootgrant-01/sources/authority/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/independent-defect-regressions/checker-freeze-20261104T070329674560Z/sources/repo/examples/g2-evaluation-harness/ac-defect-regressions/cases/a32-fault00.json",
+            "--output",
+            "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/A/a32-fault00-rootgrant-01/independent-check.json"
+          ],
+          "cwd": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/A/a32-fault00-rootgrant-01/sources"
+        }
+      ],
+      "internal_commands_observed": [],
+      "receipts": {
+        "manifest": {
+          "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/A/a32-fault00-rootgrant-01/manifest.json",
+          "present": false,
+          "sha256": null,
+          "bytes": null
+        },
+        "checker_input_manifest": {
+          "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/A/a32-fault00-rootgrant-01/checker-input-manifest.json",
+          "present": false,
+          "sha256": null,
+          "bytes": null
+        },
+        "checker_command": {
+          "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/A/a32-fault00-rootgrant-01/independent-check-command.json",
+          "present": false,
+          "sha256": null,
+          "bytes": null
+        },
+        "checker_result": {
+          "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/A/a32-fault00-rootgrant-01/independent-check.json",
+          "present": false,
+          "sha256": null,
+          "bytes": null
+        }
+      },
+      "completed_manifest": false,
+      "native_exit_code": null,
+      "checker_exit_code": null
+    },
+    {
+      "case_id": "a32-fault01",
+      "status": "NOT_INVOKED_SERIES_STOPPED",
+      "outer_invoked": false,
+      "outer_exit_code": null,
+      "attempt_path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/A/a32-fault01-rootgrant-01",
+      "attempt_exists": false,
+      "authorization_claim_path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/A/authorization-used-owner-limited-A-a32-fault01-20261104T081210266748Z.json",
+      "authorization_claim_exists": false,
+      "command_plan": [
+        {
+          "label": "raw-materialize",
+          "argv": [
+            "/home/dev/protocol-emulator-asic/.venv/bin/python",
+            "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/A/a32-fault01-rootgrant-01/sources/examples/g2-evaluation-harness/a32-execution/emit_raw_defect_image.py",
+            "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/A/a32-fault01-rootgrant-01/sources/authority/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/independent-defect-regressions/checker-freeze-20261104T070329674560Z/sources/repo/examples/g2-evaluation-harness/ac-defect-regressions/programs/a32-fault01.json",
+            "--capacity",
+            "128",
+            "--output-prefix",
+            "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/A/a32-fault01-rootgrant-01/images/a32-fault01"
+          ],
+          "cwd": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/A/a32-fault01-rootgrant-01/sources"
+        },
+        {
+          "label": "compile",
+          "argv": [
+            "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/A/a32-fault01-rootgrant-01/sources/scripts/run-tool.sh",
+            "/home/dev/.local/bin/iverilog",
+            "-g2012",
+            "-Wall",
+            "-s",
+            "top",
+            "-Ptop.IMAGE_BYTES=128",
+            "-I/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/A/a32-fault01-rootgrant-01/sources/examples/g2-evaluation-harness/a32-execution",
+            "-o",
+            "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/A/a32-fault01-rootgrant-01/simulation.vvp",
+            "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/A/a32-fault01-rootgrant-01/sources/examples/g2-connected-model/g2_record_fetch.sv",
+            "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/A/a32-fault01-rootgrant-01/sources/examples/g2-connected-model/ac-scalar-decode/g2_ac_scalar_decode.sv",
+            "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/A/a32-fault01-rootgrant-01/sources/examples/g2-connected-model/ac-shared/g2_ac_serial_payload.sv",
+            "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/A/a32-fault01-rootgrant-01/sources/examples/g2-connected-model/ac-pins/g2_ac_pins.sv",
+            "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/A/a32-fault01-rootgrant-01/sources/examples/g2-connected-model/candidate-a/runtime/g2_a32.sv",
+            "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/A/a32-fault01-rootgrant-01/sources/examples/g2-evaluation-harness/a32-execution/tb_independent.sv"
+          ],
+          "cwd": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/A/a32-fault01-rootgrant-01/sources"
+        },
+        {
+          "label": "simulation",
+          "argv": [
+            "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/A/a32-fault01-rootgrant-01/sources/scripts/run-tool.sh",
+            "/home/dev/.local/bin/vvp",
+            "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/A/a32-fault01-rootgrant-01/simulation.vvp",
+            "+IMAGE=/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/A/a32-fault01-rootgrant-01/images/a32-fault01.hex",
+            "+TRACE=/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/A/a32-fault01-rootgrant-01/trace.jsonl",
+            "+VCD=/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/A/a32-fault01-rootgrant-01/trace.vcd",
+            "+STIM=/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/A/a32-fault01-rootgrant-01/public-stimulus.hex",
+            "+NIMAGE=8",
+            "+NTX=0",
+            "+NRUN=7",
+            "+ENTRY=0",
+            "+IV=0",
+            "+IO=1",
+            "+ALLOW=1",
+            "+OD=0",
+            "+RXCAP=0"
+          ],
+          "cwd": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/A/a32-fault01-rootgrant-01/sources"
+        },
+        {
+          "label": "independent-check",
+          "argv": [
+            "/home/dev/protocol-emulator-asic/.venv/bin/python",
+            "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/A/a32-fault01-rootgrant-01/sources/authority/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/independent-defect-regressions/checker-freeze-20261104T070329674560Z/sources/repo/examples/g2-evaluation-harness/ac-defect-regressions/check_defects.py",
+            "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/A/a32-fault01-rootgrant-01/manifest.json",
+            "--case",
+            "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/A/a32-fault01-rootgrant-01/sources/authority/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/independent-defect-regressions/checker-freeze-20261104T070329674560Z/sources/repo/examples/g2-evaluation-harness/ac-defect-regressions/cases/a32-fault01.json",
+            "--output",
+            "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/A/a32-fault01-rootgrant-01/independent-check.json"
+          ],
+          "cwd": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/A/a32-fault01-rootgrant-01/sources"
+        }
+      ],
+      "internal_commands_observed": [],
+      "receipts": {
+        "manifest": {
+          "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/A/a32-fault01-rootgrant-01/manifest.json",
+          "present": false,
+          "sha256": null,
+          "bytes": null
+        },
+        "checker_input_manifest": {
+          "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/A/a32-fault01-rootgrant-01/checker-input-manifest.json",
+          "present": false,
+          "sha256": null,
+          "bytes": null
+        },
+        "checker_command": {
+          "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/A/a32-fault01-rootgrant-01/independent-check-command.json",
+          "present": false,
+          "sha256": null,
+          "bytes": null
+        },
+        "checker_result": {
+          "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/A/a32-fault01-rootgrant-01/independent-check.json",
+          "present": false,
+          "sha256": null,
+          "bytes": null
+        }
+      },
+      "completed_manifest": false,
+      "native_exit_code": null,
+      "checker_exit_code": null
+    },
+    {
+      "case_id": "a32-fault-unused11",
+      "status": "NOT_INVOKED_SERIES_STOPPED",
+      "outer_invoked": false,
+      "outer_exit_code": null,
+      "attempt_path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/A/a32-fault-unused11-rootgrant-01",
+      "attempt_exists": false,
+      "authorization_claim_path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/A/authorization-used-owner-limited-A-a32-fault-unused11-20261104T081210266748Z.json",
+      "authorization_claim_exists": false,
+      "command_plan": [
+        {
+          "label": "raw-materialize",
+          "argv": [
+            "/home/dev/protocol-emulator-asic/.venv/bin/python",
+            "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/A/a32-fault-unused11-rootgrant-01/sources/examples/g2-evaluation-harness/a32-execution/emit_raw_defect_image.py",
+            "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/A/a32-fault-unused11-rootgrant-01/sources/authority/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/independent-defect-regressions/checker-freeze-20261104T070329674560Z/sources/repo/examples/g2-evaluation-harness/ac-defect-regressions/programs/a32-fault-unused11.json",
+            "--capacity",
+            "128",
+            "--output-prefix",
+            "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/A/a32-fault-unused11-rootgrant-01/images/a32-fault-unused11"
+          ],
+          "cwd": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/A/a32-fault-unused11-rootgrant-01/sources"
+        },
+        {
+          "label": "compile",
+          "argv": [
+            "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/A/a32-fault-unused11-rootgrant-01/sources/scripts/run-tool.sh",
+            "/home/dev/.local/bin/iverilog",
+            "-g2012",
+            "-Wall",
+            "-s",
+            "top",
+            "-Ptop.IMAGE_BYTES=128",
+            "-I/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/A/a32-fault-unused11-rootgrant-01/sources/examples/g2-evaluation-harness/a32-execution",
+            "-o",
+            "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/A/a32-fault-unused11-rootgrant-01/simulation.vvp",
+            "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/A/a32-fault-unused11-rootgrant-01/sources/examples/g2-connected-model/g2_record_fetch.sv",
+            "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/A/a32-fault-unused11-rootgrant-01/sources/examples/g2-connected-model/ac-scalar-decode/g2_ac_scalar_decode.sv",
+            "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/A/a32-fault-unused11-rootgrant-01/sources/examples/g2-connected-model/ac-shared/g2_ac_serial_payload.sv",
+            "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/A/a32-fault-unused11-rootgrant-01/sources/examples/g2-connected-model/ac-pins/g2_ac_pins.sv",
+            "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/A/a32-fault-unused11-rootgrant-01/sources/examples/g2-connected-model/candidate-a/runtime/g2_a32.sv",
+            "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/A/a32-fault-unused11-rootgrant-01/sources/examples/g2-evaluation-harness/a32-execution/tb_independent.sv"
+          ],
+          "cwd": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/A/a32-fault-unused11-rootgrant-01/sources"
+        },
+        {
+          "label": "simulation",
+          "argv": [
+            "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/A/a32-fault-unused11-rootgrant-01/sources/scripts/run-tool.sh",
+            "/home/dev/.local/bin/vvp",
+            "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/A/a32-fault-unused11-rootgrant-01/simulation.vvp",
+            "+IMAGE=/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/A/a32-fault-unused11-rootgrant-01/images/a32-fault-unused11.hex",
+            "+TRACE=/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/A/a32-fault-unused11-rootgrant-01/trace.jsonl",
+            "+VCD=/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/A/a32-fault-unused11-rootgrant-01/trace.vcd",
+            "+STIM=/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/A/a32-fault-unused11-rootgrant-01/public-stimulus.hex",
+            "+NIMAGE=8",
+            "+NTX=0",
+            "+NRUN=7",
+            "+ENTRY=0",
+            "+IV=0",
+            "+IO=1",
+            "+ALLOW=1",
+            "+OD=0",
+            "+RXCAP=0"
+          ],
+          "cwd": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/A/a32-fault-unused11-rootgrant-01/sources"
+        },
+        {
+          "label": "independent-check",
+          "argv": [
+            "/home/dev/protocol-emulator-asic/.venv/bin/python",
+            "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/A/a32-fault-unused11-rootgrant-01/sources/authority/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/independent-defect-regressions/checker-freeze-20261104T070329674560Z/sources/repo/examples/g2-evaluation-harness/ac-defect-regressions/check_defects.py",
+            "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/A/a32-fault-unused11-rootgrant-01/manifest.json",
+            "--case",
+            "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/A/a32-fault-unused11-rootgrant-01/sources/authority/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/independent-defect-regressions/checker-freeze-20261104T070329674560Z/sources/repo/examples/g2-evaluation-harness/ac-defect-regressions/cases/a32-fault-unused11.json",
+            "--output",
+            "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/A/a32-fault-unused11-rootgrant-01/independent-check.json"
+          ],
+          "cwd": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/A/a32-fault-unused11-rootgrant-01/sources"
+        }
+      ],
+      "internal_commands_observed": [],
+      "receipts": {
+        "manifest": {
+          "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/A/a32-fault-unused11-rootgrant-01/manifest.json",
+          "present": false,
+          "sha256": null,
+          "bytes": null
+        },
+        "checker_input_manifest": {
+          "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/A/a32-fault-unused11-rootgrant-01/checker-input-manifest.json",
+          "present": false,
+          "sha256": null,
+          "bytes": null
+        },
+        "checker_command": {
+          "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/A/a32-fault-unused11-rootgrant-01/independent-check-command.json",
+          "present": false,
+          "sha256": null,
+          "bytes": null
+        },
+        "checker_result": {
+          "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/A/a32-fault-unused11-rootgrant-01/independent-check.json",
+          "present": false,
+          "sha256": null,
+          "bytes": null
+        }
+      },
+      "completed_manifest": false,
+      "native_exit_code": null,
+      "checker_exit_code": null
+    },
+    {
+      "case_id": "a32-runread-gpio",
+      "status": "NOT_INVOKED_SERIES_STOPPED",
+      "outer_invoked": false,
+      "outer_exit_code": null,
+      "attempt_path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/A/a32-runread-gpio-rootgrant-01",
+      "attempt_exists": false,
+      "authorization_claim_path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/A/authorization-used-owner-limited-A-a32-runread-gpio-20261104T081210266748Z.json",
+      "authorization_claim_exists": false,
+      "command_plan": [
+        {
+          "label": "raw-materialize",
+          "argv": [
+            "/home/dev/protocol-emulator-asic/.venv/bin/python",
+            "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/A/a32-runread-gpio-rootgrant-01/sources/examples/g2-evaluation-harness/a32-execution/emit_raw_defect_image.py",
+            "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/A/a32-runread-gpio-rootgrant-01/sources/authority/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/independent-defect-regressions/checker-freeze-20261104T070329674560Z/sources/repo/examples/g2-evaluation-harness/ac-defect-regressions/programs/a32-runread-gpio.json",
+            "--capacity",
+            "128",
+            "--output-prefix",
+            "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/A/a32-runread-gpio-rootgrant-01/images/a32-runread-gpio"
+          ],
+          "cwd": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/A/a32-runread-gpio-rootgrant-01/sources"
+        },
+        {
+          "label": "compile",
+          "argv": [
+            "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/A/a32-runread-gpio-rootgrant-01/sources/scripts/run-tool.sh",
+            "/home/dev/.local/bin/iverilog",
+            "-g2012",
+            "-Wall",
+            "-s",
+            "top",
+            "-Ptop.IMAGE_BYTES=128",
+            "-I/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/A/a32-runread-gpio-rootgrant-01/sources/examples/g2-evaluation-harness/a32-execution",
+            "-o",
+            "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/A/a32-runread-gpio-rootgrant-01/simulation.vvp",
+            "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/A/a32-runread-gpio-rootgrant-01/sources/examples/g2-connected-model/g2_record_fetch.sv",
+            "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/A/a32-runread-gpio-rootgrant-01/sources/examples/g2-connected-model/ac-scalar-decode/g2_ac_scalar_decode.sv",
+            "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/A/a32-runread-gpio-rootgrant-01/sources/examples/g2-connected-model/ac-shared/g2_ac_serial_payload.sv",
+            "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/A/a32-runread-gpio-rootgrant-01/sources/examples/g2-connected-model/ac-pins/g2_ac_pins.sv",
+            "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/A/a32-runread-gpio-rootgrant-01/sources/examples/g2-connected-model/candidate-a/runtime/g2_a32.sv",
+            "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/A/a32-runread-gpio-rootgrant-01/sources/examples/g2-evaluation-harness/a32-execution/tb_independent.sv"
+          ],
+          "cwd": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/A/a32-runread-gpio-rootgrant-01/sources"
+        },
+        {
+          "label": "simulation",
+          "argv": [
+            "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/A/a32-runread-gpio-rootgrant-01/sources/scripts/run-tool.sh",
+            "/home/dev/.local/bin/vvp",
+            "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/A/a32-runread-gpio-rootgrant-01/simulation.vvp",
+            "+IMAGE=/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/A/a32-runread-gpio-rootgrant-01/images/a32-runread-gpio.hex",
+            "+TRACE=/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/A/a32-runread-gpio-rootgrant-01/trace.jsonl",
+            "+VCD=/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/A/a32-runread-gpio-rootgrant-01/trace.vcd",
+            "+STIM=/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/A/a32-runread-gpio-rootgrant-01/public-stimulus.hex",
+            "+NIMAGE=8",
+            "+NTX=0",
+            "+NRUN=7",
+            "+ENTRY=0",
+            "+IV=0",
+            "+IO=1",
+            "+ALLOW=1",
+            "+OD=0",
+            "+RXCAP=0"
+          ],
+          "cwd": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/A/a32-runread-gpio-rootgrant-01/sources"
+        },
+        {
+          "label": "independent-check",
+          "argv": [
+            "/home/dev/protocol-emulator-asic/.venv/bin/python",
+            "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/A/a32-runread-gpio-rootgrant-01/sources/authority/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/independent-defect-regressions/checker-freeze-20261104T070329674560Z/sources/repo/examples/g2-evaluation-harness/ac-defect-regressions/check_defects.py",
+            "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/A/a32-runread-gpio-rootgrant-01/manifest.json",
+            "--case",
+            "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/A/a32-runread-gpio-rootgrant-01/sources/authority/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/independent-defect-regressions/checker-freeze-20261104T070329674560Z/sources/repo/examples/g2-evaluation-harness/ac-defect-regressions/cases/a32-runread-gpio.json",
+            "--output",
+            "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/A/a32-runread-gpio-rootgrant-01/independent-check.json"
+          ],
+          "cwd": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/A/a32-runread-gpio-rootgrant-01/sources"
+        }
+      ],
+      "internal_commands_observed": [],
+      "receipts": {
+        "manifest": {
+          "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/A/a32-runread-gpio-rootgrant-01/manifest.json",
+          "present": false,
+          "sha256": null,
+          "bytes": null
+        },
+        "checker_input_manifest": {
+          "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/A/a32-runread-gpio-rootgrant-01/checker-input-manifest.json",
+          "present": false,
+          "sha256": null,
+          "bytes": null
+        },
+        "checker_command": {
+          "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/A/a32-runread-gpio-rootgrant-01/independent-check-command.json",
+          "present": false,
+          "sha256": null,
+          "bytes": null
+        },
+        "checker_result": {
+          "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/A/a32-runread-gpio-rootgrant-01/independent-check.json",
+          "present": false,
+          "sha256": null,
+          "bytes": null
+        }
+      },
+      "completed_manifest": false,
+      "native_exit_code": null,
+      "checker_exit_code": null
+    },
+    {
+      "case_id": "a32-runread-tx-response",
+      "status": "NOT_INVOKED_SERIES_STOPPED",
+      "outer_invoked": false,
+      "outer_exit_code": null,
+      "attempt_path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/A/a32-runread-tx-response-rootgrant-01",
+      "attempt_exists": false,
+      "authorization_claim_path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/A/authorization-used-owner-limited-A-a32-runread-tx-response-20261104T081210266748Z.json",
+      "authorization_claim_exists": false,
+      "command_plan": [
+        {
+          "label": "raw-materialize",
+          "argv": [
+            "/home/dev/protocol-emulator-asic/.venv/bin/python",
+            "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/A/a32-runread-tx-response-rootgrant-01/sources/examples/g2-evaluation-harness/a32-execution/emit_raw_defect_image.py",
+            "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/A/a32-runread-tx-response-rootgrant-01/sources/authority/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/independent-defect-regressions/checker-freeze-20261104T070329674560Z/sources/repo/examples/g2-evaluation-harness/ac-defect-regressions/programs/a32-runread-tx-response.json",
+            "--capacity",
+            "128",
+            "--output-prefix",
+            "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/A/a32-runread-tx-response-rootgrant-01/images/a32-runread-tx-response"
+          ],
+          "cwd": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/A/a32-runread-tx-response-rootgrant-01/sources"
+        },
+        {
+          "label": "compile",
+          "argv": [
+            "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/A/a32-runread-tx-response-rootgrant-01/sources/scripts/run-tool.sh",
+            "/home/dev/.local/bin/iverilog",
+            "-g2012",
+            "-Wall",
+            "-s",
+            "top",
+            "-Ptop.IMAGE_BYTES=128",
+            "-I/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/A/a32-runread-tx-response-rootgrant-01/sources/examples/g2-evaluation-harness/a32-execution",
+            "-o",
+            "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/A/a32-runread-tx-response-rootgrant-01/simulation.vvp",
+            "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/A/a32-runread-tx-response-rootgrant-01/sources/examples/g2-connected-model/g2_record_fetch.sv",
+            "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/A/a32-runread-tx-response-rootgrant-01/sources/examples/g2-connected-model/ac-scalar-decode/g2_ac_scalar_decode.sv",
+            "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/A/a32-runread-tx-response-rootgrant-01/sources/examples/g2-connected-model/ac-shared/g2_ac_serial_payload.sv",
+            "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/A/a32-runread-tx-response-rootgrant-01/sources/examples/g2-connected-model/ac-pins/g2_ac_pins.sv",
+            "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/A/a32-runread-tx-response-rootgrant-01/sources/examples/g2-connected-model/candidate-a/runtime/g2_a32.sv",
+            "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/A/a32-runread-tx-response-rootgrant-01/sources/examples/g2-evaluation-harness/a32-execution/tb_independent.sv"
+          ],
+          "cwd": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/A/a32-runread-tx-response-rootgrant-01/sources"
+        },
+        {
+          "label": "simulation",
+          "argv": [
+            "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/A/a32-runread-tx-response-rootgrant-01/sources/scripts/run-tool.sh",
+            "/home/dev/.local/bin/vvp",
+            "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/A/a32-runread-tx-response-rootgrant-01/simulation.vvp",
+            "+IMAGE=/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/A/a32-runread-tx-response-rootgrant-01/images/a32-runread-tx-response.hex",
+            "+TRACE=/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/A/a32-runread-tx-response-rootgrant-01/trace.jsonl",
+            "+VCD=/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/A/a32-runread-tx-response-rootgrant-01/trace.vcd",
+            "+STIM=/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/A/a32-runread-tx-response-rootgrant-01/public-stimulus.hex",
+            "+NIMAGE=8",
+            "+NTX=1",
+            "+NRUN=8",
+            "+ENTRY=0",
+            "+IV=0",
+            "+IO=1",
+            "+ALLOW=1",
+            "+OD=0",
+            "+RXCAP=0",
+            "+TX=/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/A/a32-runread-tx-response-rootgrant-01/public-tx.hex"
+          ],
+          "cwd": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/A/a32-runread-tx-response-rootgrant-01/sources"
+        },
+        {
+          "label": "independent-check",
+          "argv": [
+            "/home/dev/protocol-emulator-asic/.venv/bin/python",
+            "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/A/a32-runread-tx-response-rootgrant-01/sources/authority/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/independent-defect-regressions/checker-freeze-20261104T070329674560Z/sources/repo/examples/g2-evaluation-harness/ac-defect-regressions/check_defects.py",
+            "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/A/a32-runread-tx-response-rootgrant-01/manifest.json",
+            "--case",
+            "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/A/a32-runread-tx-response-rootgrant-01/sources/authority/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/independent-defect-regressions/checker-freeze-20261104T070329674560Z/sources/repo/examples/g2-evaluation-harness/ac-defect-regressions/cases/a32-runread-tx-response.json",
+            "--output",
+            "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/A/a32-runread-tx-response-rootgrant-01/independent-check.json"
+          ],
+          "cwd": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/A/a32-runread-tx-response-rootgrant-01/sources"
+        }
+      ],
+      "internal_commands_observed": [],
+      "receipts": {
+        "manifest": {
+          "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/A/a32-runread-tx-response-rootgrant-01/manifest.json",
+          "present": false,
+          "sha256": null,
+          "bytes": null
+        },
+        "checker_input_manifest": {
+          "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/A/a32-runread-tx-response-rootgrant-01/checker-input-manifest.json",
+          "present": false,
+          "sha256": null,
+          "bytes": null
+        },
+        "checker_command": {
+          "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/A/a32-runread-tx-response-rootgrant-01/independent-check-command.json",
+          "present": false,
+          "sha256": null,
+          "bytes": null
+        },
+        "checker_result": {
+          "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/A/a32-runread-tx-response-rootgrant-01/independent-check.json",
+          "present": false,
+          "sha256": null,
+          "bytes": null
+        }
+      },
+      "completed_manifest": false,
+      "native_exit_code": null,
+      "checker_exit_code": null
+    }
+  ],
+  "completed_manifests": [],
+  "checker_results": [],
+  "native_cases": 0,
+  "independent_native_accepted_cases": 0,
+  "failure": {
+    "exception": "RuntimeError: required native/project tool is absent",
+    "location": "freeze.py::tool_files, called at run_initial_revision.py:32 before permit validation/attempt freeze",
+    "nonfile_glob_entries": [
+      {
+        "path": "/home/dev/.local/share/chipsim-hdl-tools/usr/lib/x86_64-linux-gnu/ivl/include",
+        "exists": true,
+        "is_file": false,
+        "is_dir": true,
+        "is_symlink": false,
+        "resolved": "/home/dev/.local/share/chipsim-hdl-tools/usr/lib/x86_64-linux-gnu/ivl/include"
+      }
+    ],
+    "read_only_diagnosis": "The native tool inventory glob includes the ivl/include directory, then requires all entries to be files before its later file-only filtering. All root-bound actual source/tool files still match. No binary missing is established.",
+    "source_fix_applied": false,
+    "retry_performed": false,
+    "new_permission_needed": "Any repair/new source identity and new exact attempt/authorization requires root disposition. No retry, continuation or refreeze permitted under current series."
+  },
+  "precommand_checks": {
+    "root_sha256": "9663fc3a67f326a4bf20401818d255191006ade051de8ba30a6b36130e55c794",
+    "proposal_sha256": "03a7be31dc4c141851ba589b69a0a73b197c6f143823f145a7101df0c5225bcb",
+    "grant_sha256": "4c1a35965fa3879c238d56d986bc690b88f17605bb44b106508e44baa3ec2472",
+    "required_files_checked": 207,
+    "tool_aliases_checked": 53,
+    "attempt_absent": true,
+    "claim_absent": true,
+    "checked_utc": "2026-11-04T08:22:56.205410+00:00"
+  },
+  "postfailure_root_bound_file_drift": [],
+  "hardware_sha256": "0e5a654427dc82fc7390c7a04f6fcd5dcf4f6cdc52e99a3184eff9fc870dea35",
+  "constants_changed": [],
+  "preservation": "Outer start/stdout/stderr/finish receipts retained; no attempt/claim was created to mutate. Five remaining cases were not invoked. No source/tool/root authority edits.",
+  "execution_limits": "This is an authorized runner guard failure, not a DUT result or corrected-native acceptance. No producer, assembler, compiler, simulation or checker process started. WAIT for root."
+}

@@ -1,0 +1,699 @@
+{
+  "profile": "b64-class-supplement-proposal-v1",
+  "scope": "authoring only, compile/native not authorized yet",
+  "clock_period_ps": 50000,
+  "settled_sample_ps": 1,
+  "image_bytes_parameter": 256,
+  "scenarios": {
+    "status": {
+      "entry_row": 0,
+      "tx_bytes": [
+        166,
+        91
+      ],
+      "arm_tx_count": 2,
+      "arm_rx_capacity": 2,
+      "drive_allow": 1,
+      "open_drain": 0,
+      "initial_value": 0,
+      "initial_oe": 1,
+      "peer_initial_oe": 68,
+      "peer_initial_value": "0x000000",
+      "window_ticks": 320,
+      "drain_start_tick": 299,
+      "drain_address_ticks": 1,
+      "drain_addresses": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "peer_events": [],
+      "patches": [],
+      "program": "status"
+    },
+    "origin-success": {
+      "entry_row": 0,
+      "tx_bytes": [],
+      "arm_tx_count": 0,
+      "arm_rx_capacity": 2,
+      "drive_allow": 1,
+      "open_drain": 0,
+      "initial_value": 0,
+      "initial_oe": 1,
+      "peer_initial_oe": 68,
+      "peer_initial_value": "0x000000",
+      "window_ticks": 140,
+      "drain_start_tick": 119,
+      "drain_address_ticks": 1,
+      "drain_addresses": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "peer_events": [
+        {
+          "after_start_ns": 3957,
+          "peer_value_bit": 2,
+          "value": "1"
+        }
+      ],
+      "patches": [],
+      "program": "time-origin"
+    },
+    "origin-expiry": {
+      "entry_row": 0,
+      "tx_bytes": [],
+      "arm_tx_count": 0,
+      "arm_rx_capacity": 2,
+      "drive_allow": 1,
+      "open_drain": 0,
+      "initial_value": 0,
+      "initial_oe": 1,
+      "peer_initial_oe": 68,
+      "peer_initial_value": "0x000000",
+      "window_ticks": 140,
+      "drain_start_tick": 119,
+      "drain_address_ticks": 1,
+      "drain_addresses": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "peer_events": [
+        {
+          "after_start_ns": 4243,
+          "peer_value_bit": 2,
+          "value": "1"
+        }
+      ],
+      "patches": [],
+      "program": "time-origin"
+    },
+    "loop-conflict-3": {
+      "entry_row": 0,
+      "tx_bytes": [],
+      "arm_tx_count": 0,
+      "arm_rx_capacity": 2,
+      "drive_allow": 1,
+      "open_drain": 0,
+      "initial_value": 0,
+      "initial_oe": 1,
+      "peer_initial_oe": 68,
+      "peer_initial_value": "0x000000",
+      "window_ticks": 90,
+      "drain_start_tick": 69,
+      "drain_address_ticks": 1,
+      "drain_addresses": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "peer_events": [],
+      "patches": [
+        {
+          "row": 1,
+          "field": "operation",
+          "lsb": 33,
+          "width": 3,
+          "value": 3
+        },
+        {
+          "row": 1,
+          "field": "immediate",
+          "lsb": 25,
+          "width": 8,
+          "value": 16
+        },
+        {
+          "row": 1,
+          "field": "flow",
+          "lsb": 41,
+          "width": 3,
+          "value": 2
+        },
+        {
+          "row": 1,
+          "field": "target",
+          "lsb": 36,
+          "width": 5,
+          "value": 1
+        }
+      ],
+      "program": "loop-conflict-base"
+    },
+    "loop-conflict-4": {
+      "entry_row": 0,
+      "tx_bytes": [],
+      "arm_tx_count": 0,
+      "arm_rx_capacity": 2,
+      "drive_allow": 1,
+      "open_drain": 0,
+      "initial_value": 0,
+      "initial_oe": 1,
+      "peer_initial_oe": 68,
+      "peer_initial_value": "0x000000",
+      "window_ticks": 90,
+      "drain_start_tick": 69,
+      "drain_address_ticks": 1,
+      "drain_addresses": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "peer_events": [],
+      "patches": [
+        {
+          "row": 1,
+          "field": "operation",
+          "lsb": 33,
+          "width": 3,
+          "value": 4
+        },
+        {
+          "row": 1,
+          "field": "immediate",
+          "lsb": 25,
+          "width": 8,
+          "value": 16
+        },
+        {
+          "row": 1,
+          "field": "flow",
+          "lsb": 41,
+          "width": 3,
+          "value": 3
+        },
+        {
+          "row": 1,
+          "field": "target",
+          "lsb": 36,
+          "width": 5,
+          "value": 1
+        }
+      ],
+      "program": "loop-conflict-base"
+    },
+    "loop-conflict-5": {
+      "entry_row": 0,
+      "tx_bytes": [],
+      "arm_tx_count": 0,
+      "arm_rx_capacity": 2,
+      "drive_allow": 1,
+      "open_drain": 0,
+      "initial_value": 0,
+      "initial_oe": 1,
+      "peer_initial_oe": 68,
+      "peer_initial_value": "0x000000",
+      "window_ticks": 90,
+      "drain_start_tick": 69,
+      "drain_address_ticks": 1,
+      "drain_addresses": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "peer_events": [],
+      "patches": [
+        {
+          "row": 1,
+          "field": "operation",
+          "lsb": 33,
+          "width": 3,
+          "value": 5
+        },
+        {
+          "row": 1,
+          "field": "immediate",
+          "lsb": 25,
+          "width": 8,
+          "value": 0
+        },
+        {
+          "row": 1,
+          "field": "flow",
+          "lsb": 41,
+          "width": 3,
+          "value": 2
+        },
+        {
+          "row": 1,
+          "field": "target",
+          "lsb": 36,
+          "width": 5,
+          "value": 1
+        }
+      ],
+      "program": "loop-conflict-base"
+    },
+    "loop-conflict-6": {
+      "entry_row": 0,
+      "tx_bytes": [],
+      "arm_tx_count": 0,
+      "arm_rx_capacity": 2,
+      "drive_allow": 1,
+      "open_drain": 0,
+      "initial_value": 0,
+      "initial_oe": 1,
+      "peer_initial_oe": 68,
+      "peer_initial_value": "0x000000",
+      "window_ticks": 90,
+      "drain_start_tick": 69,
+      "drain_address_ticks": 1,
+      "drain_addresses": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "peer_events": [],
+      "patches": [
+        {
+          "row": 1,
+          "field": "operation",
+          "lsb": 33,
+          "width": 3,
+          "value": 6
+        },
+        {
+          "row": 1,
+          "field": "immediate",
+          "lsb": 25,
+          "width": 8,
+          "value": 0
+        },
+        {
+          "row": 1,
+          "field": "flow",
+          "lsb": 41,
+          "width": 3,
+          "value": 3
+        },
+        {
+          "row": 1,
+          "field": "target",
+          "lsb": 36,
+          "width": 5,
+          "value": 1
+        }
+      ],
+      "program": "loop-conflict-base"
+    },
+    "raw-kind": {
+      "entry_row": 0,
+      "tx_bytes": [],
+      "arm_tx_count": 0,
+      "arm_rx_capacity": 2,
+      "drive_allow": 1,
+      "open_drain": 0,
+      "initial_value": 0,
+      "initial_oe": 1,
+      "peer_initial_oe": 68,
+      "peer_initial_value": "0x000000",
+      "window_ticks": 90,
+      "drain_start_tick": 69,
+      "drain_address_ticks": 1,
+      "drain_addresses": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "peer_events": [],
+      "patches": [
+        {
+          "row": 1,
+          "field": "reserved_KIND6",
+          "lsb": 61,
+          "width": 3,
+          "value": 6
+        }
+      ],
+      "program": "raw-act-base"
+    },
+    "raw-act-reserved": {
+      "entry_row": 0,
+      "tx_bytes": [],
+      "arm_tx_count": 0,
+      "arm_rx_capacity": 2,
+      "drive_allow": 1,
+      "open_drain": 0,
+      "initial_value": 0,
+      "initial_oe": 1,
+      "peer_initial_oe": 68,
+      "peer_initial_value": "0x000000",
+      "window_ticks": 90,
+      "drain_start_tick": 69,
+      "drain_address_ticks": 1,
+      "drain_addresses": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "peer_events": [],
+      "patches": [
+        {
+          "row": 1,
+          "field": "reserved_ACT_bit0",
+          "lsb": 0,
+          "width": 1,
+          "value": 1
+        },
+        {
+          "row": 1,
+          "field": "due-immediate-eligible",
+          "lsb": 45,
+          "width": 16,
+          "value": 0
+        },
+        {
+          "row": 1,
+          "field": "W-forbidden-P1",
+          "lsb": 28,
+          "width": 8,
+          "value": 2
+        },
+        {
+          "row": 1,
+          "field": "D-forbidden-P1",
+          "lsb": 20,
+          "width": 8,
+          "value": 2
+        },
+        {
+          "row": 1,
+          "field": "O-forbidden-P1",
+          "lsb": 12,
+          "width": 8,
+          "value": 2
+        }
+      ],
+      "program": "raw-act-base"
+    },
+    "raw-data-op7": {
+      "entry_row": 0,
+      "tx_bytes": [],
+      "arm_tx_count": 0,
+      "arm_rx_capacity": 2,
+      "drive_allow": 1,
+      "open_drain": 0,
+      "initial_value": 0,
+      "initial_oe": 1,
+      "peer_initial_oe": 68,
+      "peer_initial_value": "0x000000",
+      "window_ticks": 90,
+      "drain_start_tick": 69,
+      "drain_address_ticks": 1,
+      "drain_addresses": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "peer_events": [],
+      "patches": [
+        {
+          "row": 1,
+          "field": "reserved_DATA_operation7",
+          "lsb": 33,
+          "width": 3,
+          "value": 7
+        },
+        {
+          "row": 1,
+          "field": "unused_immediate",
+          "lsb": 25,
+          "width": 8,
+          "value": 0
+        }
+      ],
+      "program": "raw-source-base"
+    },
+    "raw-untaken-target": {
+      "entry_row": 0,
+      "tx_bytes": [],
+      "arm_tx_count": 0,
+      "arm_rx_capacity": 2,
+      "drive_allow": 1,
+      "open_drain": 0,
+      "initial_value": 0,
+      "initial_oe": 1,
+      "peer_initial_oe": 68,
+      "peer_initial_value": "0x000000",
+      "window_ticks": 90,
+      "drain_start_tick": 69,
+      "drain_address_ticks": 1,
+      "drain_addresses": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "peer_events": [],
+      "patches": [
+        {
+          "row": 1,
+          "field": "untaken_false_target",
+          "lsb": 43,
+          "width": 5,
+          "value": 31
+        }
+      ],
+      "program": "raw-untaken-base"
+    },
+    "raw-term-reason": {
+      "entry_row": 0,
+      "tx_bytes": [],
+      "arm_tx_count": 0,
+      "arm_rx_capacity": 2,
+      "drive_allow": 1,
+      "open_drain": 0,
+      "initial_value": 0,
+      "initial_oe": 1,
+      "peer_initial_oe": 68,
+      "peer_initial_value": "0x000000",
+      "window_ticks": 90,
+      "drain_start_tick": 69,
+      "drain_address_ticks": 1,
+      "drain_addresses": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "peer_events": [],
+      "patches": [
+        {
+          "row": 1,
+          "field": "invalid_DONE_reason3",
+          "lsb": 52,
+          "width": 8,
+          "value": 3
+        }
+      ],
+      "program": "raw-term-base"
+    },
+    "origin-stop": {
+      "entry_row": 0,
+      "tx_bytes": [],
+      "arm_tx_count": 0,
+      "arm_rx_capacity": 2,
+      "drive_allow": 1,
+      "open_drain": 0,
+      "initial_value": 0,
+      "initial_oe": 1,
+      "peer_initial_oe": 68,
+      "peer_initial_value": "0x000000",
+      "window_ticks": 140,
+      "drain_start_tick": 119,
+      "drain_address_ticks": 1,
+      "drain_addresses": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "peer_events": [
+        {
+          "after_start_ns": 3957,
+          "peer_value_bit": 2,
+          "value": "1"
+        }
+      ],
+      "patches": [],
+      "program": "time-origin",
+      "stop_events": [
+        {
+          "after_start_ns": 4249,
+          "value": 1
+        },
+        {
+          "after_start_ns": 4251,
+          "value": 0
+        }
+      ]
+    }
+  }
+}

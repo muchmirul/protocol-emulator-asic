@@ -1,0 +1,338 @@
+{
+  "schema": "g201-check-v1",
+  "ok": false,
+  "checks": 11920,
+  "errors": [
+    "hand pulse/raw/ownership/X/Z expectation",
+    "hand pulse/raw/ownership/X/Z expectation",
+    "hand pulse/raw/ownership/X/Z expectation",
+    "required real X/Z observations missing/coerced"
+  ],
+  "metrics": {
+    "operations": [
+      {
+        "edge_id": 51,
+        "tick": 12,
+        "pc": 0,
+        "label": "DATA",
+        "row": "0010000000000000000000000000001000000000000000000000000000000000"
+      },
+      {
+        "edge_id": 69,
+        "tick": 30,
+        "pc": 1,
+        "label": "ACT",
+        "row": "0000000000000011110000000000000000010000000100000001000011100000"
+      },
+      {
+        "edge_id": 87,
+        "tick": 48,
+        "pc": 2,
+        "label": "WAIT",
+        "row": "0101000000000000000101000000000000000000100000010000000100000110"
+      },
+      {
+        "edge_id": 88,
+        "tick": 49,
+        "pc": 3,
+        "label": "TERM",
+        "row": "1010000000010000000000000000000000000000000000000000000000000000"
+      }
+    ],
+    "stall_edge_counts": {
+      "active_record_unavailable": 15,
+      "lookahead_unavailable": 35,
+      "image_fetch": 35,
+      "tx_response": 2,
+      "scheduled_hold": 11,
+      "input_wait": 17
+    },
+    "stall_counts_overlap": true,
+    "stall_semantics": "observed readiness/occupancy causes on nonfiring RUN edges; overlapping, not attributed lost cycles",
+    "memory_phase_convention": "B64 fixed pipeline only: accepted byte at pre(edge N), registered response at post(edge N), old response assembly at pre(edge N+1); not a standalone g2_record_fetch latency result",
+    "tx_phase_convention": "request at pre(edge N), pending post(N), response-valid post(N+1), consume pre(N+2)",
+    "memory": [
+      {
+        "request_edge": 40,
+        "response_edge": 40,
+        "pc": 0,
+        "lane": 0,
+        "assembly_edge": 41,
+        "request_tick": 1
+      },
+      {
+        "request_edge": 41,
+        "response_edge": 41,
+        "pc": 0,
+        "lane": 1,
+        "assembly_edge": 42,
+        "request_tick": 2
+      },
+      {
+        "request_edge": 42,
+        "response_edge": 42,
+        "pc": 0,
+        "lane": 2,
+        "assembly_edge": 43,
+        "request_tick": 3
+      },
+      {
+        "request_edge": 43,
+        "response_edge": 43,
+        "pc": 0,
+        "lane": 3,
+        "assembly_edge": 44,
+        "request_tick": 4
+      },
+      {
+        "request_edge": 44,
+        "response_edge": 44,
+        "pc": 0,
+        "lane": 4,
+        "assembly_edge": 45,
+        "request_tick": 5
+      },
+      {
+        "request_edge": 45,
+        "response_edge": 45,
+        "pc": 0,
+        "lane": 5,
+        "assembly_edge": 46,
+        "request_tick": 6
+      },
+      {
+        "request_edge": 46,
+        "response_edge": 46,
+        "pc": 0,
+        "lane": 6,
+        "assembly_edge": 47,
+        "request_tick": 7
+      },
+      {
+        "request_edge": 47,
+        "response_edge": 47,
+        "pc": 0,
+        "lane": 7,
+        "assembly_edge": 48,
+        "request_tick": 8
+      },
+      {
+        "request_edge": 49,
+        "response_edge": 49,
+        "pc": 1,
+        "lane": 0,
+        "assembly_edge": 50,
+        "request_tick": 10
+      },
+      {
+        "request_edge": 50,
+        "response_edge": 50,
+        "pc": 1,
+        "lane": 1,
+        "assembly_edge": 51,
+        "request_tick": 11
+      },
+      {
+        "request_edge": 51,
+        "response_edge": 51,
+        "pc": 1,
+        "lane": 2,
+        "assembly_edge": 52,
+        "request_tick": 12
+      },
+      {
+        "request_edge": 52,
+        "response_edge": 52,
+        "pc": 1,
+        "lane": 3,
+        "assembly_edge": 53,
+        "request_tick": 13
+      },
+      {
+        "request_edge": 53,
+        "response_edge": 53,
+        "pc": 1,
+        "lane": 4,
+        "assembly_edge": 54,
+        "request_tick": 14
+      },
+      {
+        "request_edge": 54,
+        "response_edge": 54,
+        "pc": 1,
+        "lane": 5,
+        "assembly_edge": 55,
+        "request_tick": 15
+      },
+      {
+        "request_edge": 55,
+        "response_edge": 55,
+        "pc": 1,
+        "lane": 6,
+        "assembly_edge": 56,
+        "request_tick": 16
+      },
+      {
+        "request_edge": 56,
+        "response_edge": 56,
+        "pc": 1,
+        "lane": 7,
+        "assembly_edge": 57,
+        "request_tick": 17
+      },
+      {
+        "request_edge": 58,
+        "response_edge": 58,
+        "pc": 2,
+        "lane": 0,
+        "assembly_edge": 59,
+        "request_tick": 19
+      },
+      {
+        "request_edge": 59,
+        "response_edge": 59,
+        "pc": 2,
+        "lane": 1,
+        "assembly_edge": 60,
+        "request_tick": 20
+      },
+      {
+        "request_edge": 60,
+        "response_edge": 60,
+        "pc": 2,
+        "lane": 2,
+        "assembly_edge": 61,
+        "request_tick": 21
+      },
+      {
+        "request_edge": 61,
+        "response_edge": 61,
+        "pc": 2,
+        "lane": 3,
+        "assembly_edge": 62,
+        "request_tick": 22
+      },
+      {
+        "request_edge": 62,
+        "response_edge": 62,
+        "pc": 2,
+        "lane": 4,
+        "assembly_edge": 63,
+        "request_tick": 23
+      },
+      {
+        "request_edge": 63,
+        "response_edge": 63,
+        "pc": 2,
+        "lane": 5,
+        "assembly_edge": 64,
+        "request_tick": 24
+      },
+      {
+        "request_edge": 64,
+        "response_edge": 64,
+        "pc": 2,
+        "lane": 6,
+        "assembly_edge": 65,
+        "request_tick": 25
+      },
+      {
+        "request_edge": 65,
+        "response_edge": 65,
+        "pc": 2,
+        "lane": 7,
+        "assembly_edge": 66,
+        "request_tick": 26
+      },
+      {
+        "request_edge": 70,
+        "response_edge": 70,
+        "pc": 3,
+        "lane": 0,
+        "assembly_edge": 71,
+        "request_tick": 31
+      },
+      {
+        "request_edge": 71,
+        "response_edge": 71,
+        "pc": 3,
+        "lane": 1,
+        "assembly_edge": 72,
+        "request_tick": 32
+      },
+      {
+        "request_edge": 72,
+        "response_edge": 72,
+        "pc": 3,
+        "lane": 2,
+        "assembly_edge": 73,
+        "request_tick": 33
+      },
+      {
+        "request_edge": 73,
+        "response_edge": 73,
+        "pc": 3,
+        "lane": 3,
+        "assembly_edge": 74,
+        "request_tick": 34
+      },
+      {
+        "request_edge": 74,
+        "response_edge": 74,
+        "pc": 3,
+        "lane": 4,
+        "assembly_edge": 75,
+        "request_tick": 35
+      },
+      {
+        "request_edge": 75,
+        "response_edge": 75,
+        "pc": 3,
+        "lane": 5,
+        "assembly_edge": 76,
+        "request_tick": 36
+      },
+      {
+        "request_edge": 76,
+        "response_edge": 76,
+        "pc": 3,
+        "lane": 6,
+        "assembly_edge": 77,
+        "request_tick": 37
+      },
+      {
+        "request_edge": 77,
+        "response_edge": 77,
+        "pc": 3,
+        "lane": 7,
+        "assembly_edge": 78,
+        "request_tick": 38
+      }
+    ],
+    "tx": [
+      {
+        "request_edge": 49,
+        "request_tick": 10,
+        "response_edge": 50,
+        "consume_edge": 51
+      }
+    ],
+    "encoded_image_bytes": 32,
+    "pin_events": 11,
+    "edge_observations": 139
+  },
+  "scope": "native trace plumbing and limited B64 composition only; not full protocol/G1/physical qualification",
+  "not_established": [
+    "RX write/complete-prefix lifetime",
+    "taken branch/call/loop and cancellation paths",
+    "arbitrary B64 programs or other candidates",
+    "standalone record-fetch variants",
+    "successful WAIT/expiry tie (fixture high is not stability-ready)",
+    "full G1 protocol and safety",
+    "asynchronous reset/isolation",
+    "host framing",
+    "input conditioning",
+    "physical timing/area",
+    "candidate-family decision"
+  ]
+}

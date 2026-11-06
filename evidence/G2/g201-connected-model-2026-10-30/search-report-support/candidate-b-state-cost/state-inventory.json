@@ -1,0 +1,216 @@
+{
+  "source_identity": [
+    {
+      "original": "/home/dev/protocol-emulator-asic/examples/g2-connected-model/candidate-b/g2_b64.sv",
+      "snapshot": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g2-execution-2026-10-30/candidate-b-state-cost/source-snapshots/g2_b64.sv",
+      "sha256": "fc9e90d4717e9437d1753fec85fd23cc405ac95f131355300d7a0ebff5b5a6af",
+      "bytes": 16048
+    },
+    {
+      "original": "/home/dev/protocol-emulator-asic/examples/g2-connected-model/g2_serial_slice.sv",
+      "snapshot": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g2-execution-2026-10-30/candidate-b-state-cost/source-snapshots/g2_serial_slice.sv",
+      "sha256": "1d51a3d3ff154882e80fc77fd682ff99ae617122d9d66facdb94ef70aa5cc1f4",
+      "bytes": 1245
+    },
+    {
+      "original": "/home/dev/protocol-emulator-asic/docs/resource-budgets.md",
+      "snapshot": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g2-execution-2026-10-30/candidate-b-state-cost/source-snapshots/resource-budgets.md",
+      "sha256": "75a15cc8e125bddabddee423d338abd8f71210ce67dd0d5d6eddac192621a0bc",
+      "bytes": 9442
+    },
+    {
+      "original": "/home/dev/protocol-emulator-asic/docs/g1-approval.md",
+      "snapshot": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g2-execution-2026-10-30/candidate-b-state-cost/source-snapshots/g1-approval.md",
+      "sha256": "8054f70f7799a8867d8dd47b8aecf2e6d77e4dfc2f104a07335d0c91b572076e",
+      "bytes": 5272
+    }
+  ],
+  "classification": "favorable lower bound, see report",
+  "register_groups": [
+    {
+      "category": "Execution: active/lookahead records",
+      "source_bits": 140,
+      "optimized_unique_bits": 140,
+      "registers": {
+        "active_row": 64,
+        "look_row": 64,
+        "active_valid": 1,
+        "look_valid": 1,
+        "active_pc": 5,
+        "look_pc": 5
+      }
+    },
+    {
+      "category": "Execution: image fetch/response/control",
+      "source_bits": 32,
+      "optimized_unique_bits": 27,
+      "registers": {
+        "fill_busy": 1,
+        "fill_pc": 5,
+        "fill_issued": 4,
+        "image_response_data": 8,
+        "image_response_pc": 5,
+        "image_response_lane": 3,
+        "image_response_valid": 1,
+        "wanted_pc": 5
+      }
+    },
+    {
+      "category": "Execution: loop and return control",
+      "source_bits": 16,
+      "optimized_unique_bits": 16,
+      "registers": {
+        "l0": 5,
+        "l1": 5,
+        "return_pc": 5,
+        "return_valid": 1
+      }
+    },
+    {
+      "category": "Execution: phase/wait scheduling",
+      "source_bits": 60,
+      "optimized_unique_bits": 60,
+      "registers": {
+        "phase_origin": 21,
+        "wait_origin": 21,
+        "wait_started": 1,
+        "condition_run": 1,
+        "stable_span": 16
+      }
+    },
+    {
+      "category": "Execution: TX runtime delivery",
+      "source_bits": 11,
+      "optimized_unique_bits": 11,
+      "registers": {
+        "tx_requested": 1,
+        "tx_pending": 1,
+        "tx_response_valid": 1,
+        "tx_response_data": 8
+      }
+    },
+    {
+      "category": "Execution: serial shift datapath",
+      "source_bits": 8,
+      "optimized_unique_bits": 8,
+      "registers": {
+        "serial.shift_state": 8
+      }
+    },
+    {
+      "category": "Separate loader/lifecycle/status/length",
+      "source_bits": 48,
+      "optimized_unique_bits": 48,
+      "registers": {
+        "loading": 1,
+        "sealed": 1,
+        "armed": 1,
+        "image_count": 9,
+        "tx_loaded": 5,
+        "tx_limit": 5,
+        "rx_limit": 5,
+        "consumed_tx": 5,
+        "rx_count": 5,
+        "done": 1,
+        "fault": 1,
+        "reason": 8,
+        "running": 1
+      }
+    },
+    {
+      "category": "Separate GPIO/policy/route/drive",
+      "source_bits": 38,
+      "optimized_unique_bits": 38,
+      "registers": {
+        "allow_q": 8,
+        "od_q": 8,
+        "v_q": 8,
+        "e_q": 8,
+        "route_enable": 1,
+        "route_od": 1,
+        "route_pin": 3,
+        "serial.driven_state": 1
+      }
+    },
+    {
+      "category": "Separate watchdog/shared time base",
+      "source_bits": 21,
+      "optimized_unique_bits": 21,
+      "registers": {
+        "run_ticks": 21
+      }
+    }
+  ],
+  "variants": [
+    {
+      "image_bytes": 128,
+      "raw_store_bits": 1280,
+      "source_nonarray_bits": 374,
+      "execution_source_lower_bound_bits": 267,
+      "execution_opt_lower_bound_bits": 262,
+      "support_bits": 107,
+      "pipeline": {
+        "proc": {
+          "modules": {
+            "g2_b64": {
+              "sequential_cell_count": 57,
+              "sequential_Q_bits": 429
+            },
+            "g2_serial_slice": {
+              "sequential_cell_count": 2,
+              "sequential_Q_bits": 9
+            }
+          }
+        },
+        "opt": {
+          "modules": {
+            "g2_b64": {
+              "sequential_cell_count": 47,
+              "sequential_Q_bits": 360
+            },
+            "g2_serial_slice": {
+              "sequential_cell_count": 2,
+              "sequential_Q_bits": 9
+            }
+          }
+        }
+      },
+      "optimized_total_stored_bits": 1649
+    },
+    {
+      "image_bytes": 256,
+      "raw_store_bits": 2304,
+      "source_nonarray_bits": 374,
+      "execution_source_lower_bound_bits": 267,
+      "execution_opt_lower_bound_bits": 262,
+      "support_bits": 107,
+      "pipeline": {
+        "proc": {
+          "modules": {
+            "g2_b64": {
+              "sequential_cell_count": 57,
+              "sequential_Q_bits": 429
+            },
+            "g2_serial_slice": {
+              "sequential_cell_count": 2,
+              "sequential_Q_bits": 9
+            }
+          }
+        },
+        "opt": {
+          "modules": {
+            "g2_b64": {
+              "sequential_cell_count": 47,
+              "sequential_Q_bits": 360
+            },
+            "g2_serial_slice": {
+              "sequential_cell_count": 2,
+              "sequential_Q_bits": 9
+            }
+          }
+        }
+      },
+      "optimized_total_stored_bits": 2673
+    }
+  ]
+}

@@ -1,0 +1,126 @@
+{
+  "rows": [
+    {
+      "kind": "SCALAR",
+      "op": "NOP",
+      "next": 1,
+      "alt": 1,
+      "stamp": 1
+    },
+    {
+      "kind": "SCALAR",
+      "op": "CMASK",
+      "next": 2,
+      "alt": 2,
+      "stamp": 0,
+      "mask": 4,
+      "value": 4
+    },
+    {
+      "kind": "SCALAR",
+      "op": "CMP",
+      "next": 3,
+      "alt": 3,
+      "stamp": 0,
+      "cond": 15,
+      "invert": 0
+    },
+    {
+      "kind": "SCALAR",
+      "op": "LSET",
+      "next": 4,
+      "alt": 4,
+      "stamp": 0,
+      "which": 0,
+      "value": 2
+    },
+    {
+      "kind": "SCALAR",
+      "op": "LOOP",
+      "next": 5,
+      "alt": 4,
+      "stamp": 0,
+      "which": 0
+    },
+    {
+      "kind": "SCALAR",
+      "op": "LSET",
+      "next": 6,
+      "alt": 6,
+      "stamp": 0,
+      "which": 1,
+      "value": 1
+    },
+    {
+      "kind": "SCALAR",
+      "op": "BRANCH",
+      "next": 8,
+      "alt": 7,
+      "stamp": 0,
+      "cond": 17,
+      "invert": 0
+    },
+    {
+      "kind": "SCALAR",
+      "op": "LOOP",
+      "next": 9,
+      "alt": 7,
+      "stamp": 0,
+      "which": 1
+    },
+    {
+      "kind": "SCALAR",
+      "op": "FAULT",
+      "next": 9,
+      "alt": 9,
+      "stamp": 0,
+      "reason": 24
+    },
+    {
+      "kind": "SCALAR",
+      "op": "CMP",
+      "next": 10,
+      "alt": 10,
+      "stamp": 0,
+      "cond": 10,
+      "invert": 1
+    },
+    {
+      "kind": "SCALAR",
+      "op": "BRANCH",
+      "next": 11,
+      "alt": 8,
+      "stamp": 0,
+      "cond": 10,
+      "invert": 0
+    },
+    {
+      "kind": "SCALAR",
+      "op": "GPIO",
+      "next": 12,
+      "alt": 12,
+      "stamp": 0,
+      "pin": 0,
+      "value": 1,
+      "oe": 1
+    },
+    {
+      "kind": "SCALAR",
+      "op": "ROUTE",
+      "next": 13,
+      "alt": 13,
+      "stamp": 0,
+      "pin": 1,
+      "mode": 1,
+      "active": 0
+    },
+    {
+      "kind": "SCALAR",
+      "op": "END",
+      "next": 13,
+      "alt": 13,
+      "stamp": 1,
+      "reason": 2
+    }
+  ]
+}

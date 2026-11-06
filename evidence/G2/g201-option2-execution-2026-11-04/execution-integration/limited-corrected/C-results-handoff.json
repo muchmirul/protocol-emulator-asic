@@ -1,0 +1,1310 @@
+{
+  "schema": "g201-c128-limited-corrected-results-handoff-v1",
+  "created_utc": "2026-11-04T08:26:32.577747+00:00",
+  "status": "WHOLE_C_SERIES_STOPPED_ON_FIRST_NARROW_CHECKER_REJECTION",
+  "execution_authority": {
+    "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/root-current-execution-authorization.json",
+    "execution_sha256": "9663fc3a67f326a4bf20401818d255191006ade051de8ba30a6b36130e55c794",
+    "terminal_observed_sha256": "9663fc3a67f326a4bf20401818d255191006ade051de8ba30a6b36130e55c794",
+    "terminal_observed_status": "GO_SCOPED_DUT_EXECUTION",
+    "unchanged_through_terminal_readback": true
+  },
+  "prepared_handoff": {
+    "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/C/limited-corrected-prepared-handoff-20261104T081724837289Z.json",
+    "sha256": "e0bd94ef78e266759677fd552b76d61e0557d31f0387d685d88ca6aeb8213564"
+  },
+  "unchanged_authoring_freeze": {
+    "readiness": {
+      "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/C/runner-authoring-minimal-delta-20261104T072243618129Z/readiness.json",
+      "sha256": "997b1009c3d7bd95efd6e2779a0ae8e092e468938b8cbc017e5bfa0557df8f54"
+    },
+    "runner": {
+      "path": "/home/dev/protocol-emulator-asic/examples/g2-evaluation-harness/c128-execution/run-expanded.py",
+      "sha256": "703b6a3e8f1edd0c3d4ca36a2971c1f62555f8412a871b24b06e9de757b11aeb"
+    },
+    "bounded_delta_review": {
+      "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/source-review/runner-C-final-minimal-delta-20261104T072709158252Z.md",
+      "sha256": "6d3fd27853e918c881402fa71884f55eedaf7b004c355c3069d6e441354a2ce2"
+    },
+    "candidate": {
+      "path": "/home/dev/protocol-emulator-asic/examples/g2-connected-model/candidate-c/runtime/g2_c128.sv",
+      "sha256": "1ff81bd578b7334f0573c4c83f8de8d17367d7932b4acc80924ac247ee89a253"
+    },
+    "profile": {
+      "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/common-profile-before-implementation.json",
+      "sha256": "a142d8cfa1156906905f2350be173c19b4b233cbe710c9f6ff1e59ea448cb085"
+    },
+    "raw_source_authoring_disposition": {
+      "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/independent-defect-regressions/root-raw-source-disposition.md",
+      "sha256": "3bbb8bc3be7a28d89f4346a45fa9ff842635c6ee0af041c86964c70a041a6e09"
+    }
+  },
+  "scope": "Corrected C128 initial six-row scalar-smoke and first narrow c128-fault00 attempted only; remaining four cases not executed after mandatory series STOP. No broad/common/resident/residual/timing/2M/protocol/physical work.",
+  "series": {
+    "authorized_case_order": [
+      "scalar-smoke",
+      "c128-fault00",
+      "c128-fault01",
+      "c128-fault-unused11",
+      "c128-runread-gpio",
+      "c128-runread-tx-response"
+    ],
+    "outer_commands_started": 2,
+    "outer_commands_completed": 2,
+    "outer_exit_codes": [
+      0,
+      1
+    ],
+    "exact_outer_clis_used_once_in_order": true,
+    "stop_reason": "c128-fault00 independent checker rejected (outer exit1) after all seven producer commands exited0; whole C series STOPPED",
+    "failure_case": "c128-fault00",
+    "failure_class": "FROZEN_INDEPENDENT_CHECKER_REJECTION",
+    "remaining_cases_not_executed": 4,
+    "no_retry_refreeze_reprepare_or_extra_checker_run": true,
+    "no_further_execution_authority_inferred": true
+  },
+  "completed_or_rejected_cases": [
+    {
+      "case_id": "scalar-smoke",
+      "order": 1,
+      "attempt_path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/C/limited-corrected-scalar-smoke-20261104T080953156152Z",
+      "status": "COMPLETED_CHECKER_ACCEPTED",
+      "completed_producer_manifest": {
+        "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/C/limited-corrected-scalar-smoke-20261104T080953156152Z/manifest.json",
+        "sha256": "1bbd5c6c428a387c641c16143040966cb655005e07ce46ad6b3ff2db9bcfa9a4",
+        "bytes": 238719
+      },
+      "stage": {
+        "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/C/limited-corrected-scalar-smoke-20261104T080953156152Z/stage.json",
+        "sha256": "9c7ffe7ac519a95feb4f211767c60e1c34885b4abf19100b33a1739fbb2db0da",
+        "bytes": 5650
+      },
+      "source_inventory": {
+        "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/C/limited-corrected-scalar-smoke-20261104T080953156152Z/source-inventory.json",
+        "sha256": "a8ad173c6665e7586e8709f7b1031063407058b84be44c795c27df472d863bbb",
+        "bytes": 232741
+      },
+      "command_plan": {
+        "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/C/limited-corrected-scalar-smoke-20261104T080953156152Z/command-plan.json",
+        "sha256": "7d92892b540fe73821a814f684a6e95aab3a692d8cef192c6997824c350b1891",
+        "bytes": 7627
+      },
+      "execution_claim": {
+        "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/C/limited-corrected-scalar-smoke-20261104T080953156152Z/execution-claim.json",
+        "sha256": "2b4f49f27c0dcf26c6e3a4144d3316470e0fae7ed2cb8473a886575b1be64c9e",
+        "bytes": 731
+      },
+      "root_go_snapshot": {
+        "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/C/limited-corrected-scalar-smoke-20261104T080953156152Z/root-go-at-execution.json",
+        "sha256": "9663fc3a67f326a4bf20401818d255191006ade051de8ba30a6b36130e55c794",
+        "bytes": 553829
+      },
+      "checker_start": {
+        "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/C/limited-corrected-scalar-smoke-20261104T080953156152Z/independent-check-start.json",
+        "sha256": "cb9379a21c077bc3f6877c129e69244fae6fa2eaef24f4f80914ae6c309d1c5a",
+        "bytes": 2374
+      },
+      "checker_receipt": {
+        "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/C/limited-corrected-scalar-smoke-20261104T080953156152Z/independent-check-command.json",
+        "sha256": "20b8189faac8e482f2cb4284d9ec4be71650fe17ec2a711298f8ff0d8fd580ca",
+        "bytes": 3871
+      },
+      "checker_result": {
+        "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/C/limited-corrected-scalar-smoke-20261104T080953156152Z/independent-check.json",
+        "sha256": "aeb8bdd20d00327ab15ace1acfc87c1e85c9c3c6abeeaa2b80001ca7b88dd2e5",
+        "bytes": 602
+      },
+      "checker_receipt_document": {
+        "command": "/home/dev/protocol-emulator-asic/.venv/bin/python /home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/C/limited-corrected-scalar-smoke-20261104T080953156152Z/frozen/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/independent/checker-freeze-v2-20261104T060423824439Z/sources/check_trace.py /home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/C/limited-corrected-scalar-smoke-20261104T080953156152Z/manifest.json --output /home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/C/limited-corrected-scalar-smoke-20261104T080953156152Z/independent-check.json",
+        "argv": [
+          "/home/dev/protocol-emulator-asic/.venv/bin/python",
+          "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/C/limited-corrected-scalar-smoke-20261104T080953156152Z/frozen/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/independent/checker-freeze-v2-20261104T060423824439Z/sources/check_trace.py",
+          "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/C/limited-corrected-scalar-smoke-20261104T080953156152Z/manifest.json",
+          "--output",
+          "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/C/limited-corrected-scalar-smoke-20261104T080953156152Z/independent-check.json"
+        ],
+        "cwd": "/home/dev/protocol-emulator-asic",
+        "started_utc": "2026-11-04T08:23:24.009151+00:00",
+        "authorization": {
+          "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/root-current-execution-authorization.json",
+          "sha256": "9663fc3a67f326a4bf20401818d255191006ade051de8ba30a6b36130e55c794"
+        },
+        "exit_code": 0,
+        "finished_utc": "2026-11-04T08:23:24.347054+00:00",
+        "stdout_log": {
+          "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/C/limited-corrected-scalar-smoke-20261104T080953156152Z/independent-check.stdout.log",
+          "sha256": "01b66b53265f4fd7f7f25f2e51ee3563c6a645772ca3f1280078f0b75afce80e"
+        },
+        "stderr_log": {
+          "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/C/limited-corrected-scalar-smoke-20261104T080953156152Z/independent-check.stderr.log",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "consumed_completed_producer_manifest": {
+          "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/C/limited-corrected-scalar-smoke-20261104T080953156152Z/manifest.json",
+          "sha256": "1bbd5c6c428a387c641c16143040966cb655005e07ce46ad6b3ff2db9bcfa9a4"
+        },
+        "checker_result": {
+          "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/C/limited-corrected-scalar-smoke-20261104T080953156152Z/independent-check.json",
+          "sha256": "aeb8bdd20d00327ab15ace1acfc87c1e85c9c3c6abeeaa2b80001ca7b88dd2e5"
+        }
+      },
+      "checker_result_document": {
+        "schema": "g201-ac-independent-check-result-v1",
+        "branch": "C128",
+        "case": "scalar-smoke",
+        "accepted": true,
+        "checks": 54767,
+        "errors": [],
+        "metrics": {
+          "action_ticks": [
+            19,
+            38,
+            57,
+            76,
+            95,
+            114
+          ],
+          "request_ticks": [
+            1,
+            20,
+            39,
+            58,
+            77,
+            96
+          ],
+          "stall_edges": 108,
+          "stall_scope": "nonfiring RUN edges; this scalar smoke has only actual image/TX occupancy, no WAIT/due attribution"
+        },
+        "scope": "six-row scalar loaded smoke only; no PHASE/BYTE, timing/fault/RX-prefix/physical acceptance"
+      },
+      "producer_commands": [
+        {
+          "command": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/C/limited-corrected-scalar-smoke-20261104T080953156152Z/frozen/home/dev/protocol-emulator-asic/scripts/run-tool.sh iverilog -V",
+          "argv": [
+            "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/C/limited-corrected-scalar-smoke-20261104T080953156152Z/frozen/home/dev/protocol-emulator-asic/scripts/run-tool.sh",
+            "iverilog",
+            "-V"
+          ],
+          "cwd": "/home/dev/protocol-emulator-asic",
+          "started_utc": "2026-11-04T08:23:14.716053+00:00",
+          "authorization": {
+            "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/root-current-execution-authorization.json",
+            "sha256": "9663fc3a67f326a4bf20401818d255191006ade051de8ba30a6b36130e55c794"
+          },
+          "exit_code": 0,
+          "finished_utc": "2026-11-04T08:23:14.754471+00:00",
+          "stdout_log": {
+            "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/C/limited-corrected-scalar-smoke-20261104T080953156152Z/iverilog-version.stdout.log",
+            "sha256": "f9199cc8658f4afcec3edeb93f29f23bb2aebf66d3eeb217cdc728aaa692f946"
+          },
+          "stderr_log": {
+            "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/C/limited-corrected-scalar-smoke-20261104T080953156152Z/iverilog-version.stderr.log",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          }
+        },
+        {
+          "command": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/C/limited-corrected-scalar-smoke-20261104T080953156152Z/frozen/home/dev/protocol-emulator-asic/scripts/run-tool.sh vvp -V",
+          "argv": [
+            "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/C/limited-corrected-scalar-smoke-20261104T080953156152Z/frozen/home/dev/protocol-emulator-asic/scripts/run-tool.sh",
+            "vvp",
+            "-V"
+          ],
+          "cwd": "/home/dev/protocol-emulator-asic",
+          "started_utc": "2026-11-04T08:23:16.488383+00:00",
+          "authorization": {
+            "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/root-current-execution-authorization.json",
+            "sha256": "9663fc3a67f326a4bf20401818d255191006ade051de8ba30a6b36130e55c794"
+          },
+          "exit_code": 0,
+          "finished_utc": "2026-11-04T08:23:16.523200+00:00",
+          "stdout_log": {
+            "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/C/limited-corrected-scalar-smoke-20261104T080953156152Z/vvp-version.stdout.log",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "stderr_log": {
+            "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/C/limited-corrected-scalar-smoke-20261104T080953156152Z/vvp-version.stderr.log",
+            "sha256": "c9010a85df9399c2adb11b59115cdc285ea6f0a399802944367c3813c6772a42"
+          }
+        },
+        {
+          "command": "/home/dev/protocol-emulator-asic/.venv/bin/python --version",
+          "argv": [
+            "/home/dev/protocol-emulator-asic/.venv/bin/python",
+            "--version"
+          ],
+          "cwd": "/home/dev/protocol-emulator-asic",
+          "started_utc": "2026-11-04T08:23:17.993372+00:00",
+          "authorization": {
+            "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/root-current-execution-authorization.json",
+            "sha256": "9663fc3a67f326a4bf20401818d255191006ade051de8ba30a6b36130e55c794"
+          },
+          "exit_code": 0,
+          "finished_utc": "2026-11-04T08:23:18.006925+00:00",
+          "stdout_log": {
+            "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/C/limited-corrected-scalar-smoke-20261104T080953156152Z/python-version.stdout.log",
+            "sha256": "a653f483c16545a1c15153c784d7cf4e2d13dcda5a0668977e56d27b98c41eb3"
+          },
+          "stderr_log": {
+            "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/C/limited-corrected-scalar-smoke-20261104T080953156152Z/python-version.stderr.log",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          }
+        },
+        {
+          "command": "/home/dev/protocol-emulator-asic/.venv/bin/python /home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/C/limited-corrected-scalar-smoke-20261104T080953156152Z/frozen/home/dev/protocol-emulator-asic/examples/g2-connected-model/candidate-c/assemble.py /home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/C/limited-corrected-scalar-smoke-20261104T080953156152Z/frozen/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/independent/checker-freeze-v2-20261104T060423824439Z/sources/programs/c-scalar-smoke.json --capacity 128 --output-prefix /home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/C/limited-corrected-scalar-smoke-20261104T080953156152Z/assembled-image",
+          "argv": [
+            "/home/dev/protocol-emulator-asic/.venv/bin/python",
+            "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/C/limited-corrected-scalar-smoke-20261104T080953156152Z/frozen/home/dev/protocol-emulator-asic/examples/g2-connected-model/candidate-c/assemble.py",
+            "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/C/limited-corrected-scalar-smoke-20261104T080953156152Z/frozen/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/independent/checker-freeze-v2-20261104T060423824439Z/sources/programs/c-scalar-smoke.json",
+            "--capacity",
+            "128",
+            "--output-prefix",
+            "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/C/limited-corrected-scalar-smoke-20261104T080953156152Z/assembled-image"
+          ],
+          "cwd": "/home/dev/protocol-emulator-asic",
+          "started_utc": "2026-11-04T08:23:19.379795+00:00",
+          "authorization": {
+            "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/root-current-execution-authorization.json",
+            "sha256": "9663fc3a67f326a4bf20401818d255191006ade051de8ba30a6b36130e55c794"
+          },
+          "exit_code": 0,
+          "finished_utc": "2026-11-04T08:23:19.472417+00:00",
+          "stdout_log": {
+            "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/C/limited-corrected-scalar-smoke-20261104T080953156152Z/assemble.stdout.log",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "stderr_log": {
+            "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/C/limited-corrected-scalar-smoke-20261104T080953156152Z/assemble.stderr.log",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          }
+        },
+        {
+          "command": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/C/limited-corrected-scalar-smoke-20261104T080953156152Z/frozen/home/dev/protocol-emulator-asic/scripts/run-tool.sh iverilog -g2012 -Wall -s top -Ptop.IMAGE_BYTES=128 -o /home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/C/limited-corrected-scalar-smoke-20261104T080953156152Z/simulation.vvp /home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/C/limited-corrected-scalar-smoke-20261104T080953156152Z/frozen/home/dev/protocol-emulator-asic/examples/g2-connected-model/g2_record_fetch.sv /home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/C/limited-corrected-scalar-smoke-20261104T080953156152Z/frozen/home/dev/protocol-emulator-asic/examples/g2-connected-model/ac-shared/g2_ac_serial_payload.sv /home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/C/limited-corrected-scalar-smoke-20261104T080953156152Z/frozen/home/dev/protocol-emulator-asic/examples/g2-connected-model/ac-pins/g2_ac_pins.sv /home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/C/limited-corrected-scalar-smoke-20261104T080953156152Z/frozen/home/dev/protocol-emulator-asic/examples/g2-connected-model/ac-scalar-decode/g2_ac_scalar_decode.sv /home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/C/limited-corrected-scalar-smoke-20261104T080953156152Z/frozen/home/dev/protocol-emulator-asic/examples/g2-connected-model/candidate-c/runtime/g2_c128.sv /home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/C/limited-corrected-scalar-smoke-20261104T080953156152Z/frozen/home/dev/protocol-emulator-asic/examples/g2-evaluation-harness/c128-execution/tb.sv",
+          "argv": [
+            "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/C/limited-corrected-scalar-smoke-20261104T080953156152Z/frozen/home/dev/protocol-emulator-asic/scripts/run-tool.sh",
+            "iverilog",
+            "-g2012",
+            "-Wall",
+            "-s",
+            "top",
+            "-Ptop.IMAGE_BYTES=128",
+            "-o",
+            "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/C/limited-corrected-scalar-smoke-20261104T080953156152Z/simulation.vvp",
+            "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/C/limited-corrected-scalar-smoke-20261104T080953156152Z/frozen/home/dev/protocol-emulator-asic/examples/g2-connected-model/g2_record_fetch.sv",
+            "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/C/limited-corrected-scalar-smoke-20261104T080953156152Z/frozen/home/dev/protocol-emulator-asic/examples/g2-connected-model/ac-shared/g2_ac_serial_payload.sv",
+            "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/C/limited-corrected-scalar-smoke-20261104T080953156152Z/frozen/home/dev/protocol-emulator-asic/examples/g2-connected-model/ac-pins/g2_ac_pins.sv",
+            "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/C/limited-corrected-scalar-smoke-20261104T080953156152Z/frozen/home/dev/protocol-emulator-asic/examples/g2-connected-model/ac-scalar-decode/g2_ac_scalar_decode.sv",
+            "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/C/limited-corrected-scalar-smoke-20261104T080953156152Z/frozen/home/dev/protocol-emulator-asic/examples/g2-connected-model/candidate-c/runtime/g2_c128.sv",
+            "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/C/limited-corrected-scalar-smoke-20261104T080953156152Z/frozen/home/dev/protocol-emulator-asic/examples/g2-evaluation-harness/c128-execution/tb.sv"
+          ],
+          "cwd": "/home/dev/protocol-emulator-asic",
+          "started_utc": "2026-11-04T08:23:20.845394+00:00",
+          "authorization": {
+            "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/root-current-execution-authorization.json",
+            "sha256": "9663fc3a67f326a4bf20401818d255191006ade051de8ba30a6b36130e55c794"
+          },
+          "exit_code": 0,
+          "finished_utc": "2026-11-04T08:23:20.919038+00:00",
+          "stdout_log": {
+            "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/C/limited-corrected-scalar-smoke-20261104T080953156152Z/compile.stdout.log",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "stderr_log": {
+            "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/C/limited-corrected-scalar-smoke-20261104T080953156152Z/compile.stderr.log",
+            "sha256": "c361ff9fee1abde501af698ab7007a1efbf927b62ecc96d01b1aae9c09512b1d"
+          }
+        },
+        {
+          "command": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/C/limited-corrected-scalar-smoke-20261104T080953156152Z/frozen/home/dev/protocol-emulator-asic/scripts/run-tool.sh vvp /home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/C/limited-corrected-scalar-smoke-20261104T080953156152Z/simulation.vvp +image=/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/C/limited-corrected-scalar-smoke-20261104T080953156152Z/assembled-image.hex +trace=/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/C/limited-corrected-scalar-smoke-20261104T080953156152Z/trace.jsonl +vcd=/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/C/limited-corrected-scalar-smoke-20261104T080953156152Z/trace.vcd +image_bytes=96 +run_edges=114",
+          "argv": [
+            "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/C/limited-corrected-scalar-smoke-20261104T080953156152Z/frozen/home/dev/protocol-emulator-asic/scripts/run-tool.sh",
+            "vvp",
+            "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/C/limited-corrected-scalar-smoke-20261104T080953156152Z/simulation.vvp",
+            "+image=/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/C/limited-corrected-scalar-smoke-20261104T080953156152Z/assembled-image.hex",
+            "+trace=/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/C/limited-corrected-scalar-smoke-20261104T080953156152Z/trace.jsonl",
+            "+vcd=/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/C/limited-corrected-scalar-smoke-20261104T080953156152Z/trace.vcd",
+            "+image_bytes=96",
+            "+run_edges=114"
+          ],
+          "cwd": "/home/dev/protocol-emulator-asic",
+          "started_utc": "2026-11-04T08:23:22.344547+00:00",
+          "authorization": {
+            "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/root-current-execution-authorization.json",
+            "sha256": "9663fc3a67f326a4bf20401818d255191006ade051de8ba30a6b36130e55c794"
+          },
+          "exit_code": 0,
+          "finished_utc": "2026-11-04T08:23:22.521661+00:00",
+          "stdout_log": {
+            "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/C/limited-corrected-scalar-smoke-20261104T080953156152Z/native.stdout.log",
+            "sha256": "be587f6a347890a238a3a41814a53fa10db3250fa863f3fe708cd8d4086cd664"
+          },
+          "stderr_log": {
+            "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/C/limited-corrected-scalar-smoke-20261104T080953156152Z/native.stderr.log",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          }
+        }
+      ],
+      "producer_exit_codes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "native_exit_code": 0,
+      "checker_exit_code": 0,
+      "capture": {
+        "edge_count": 237,
+        "physical_edge_count": 237,
+        "terminal_tail_edges": 4,
+        "first_time_ps": 25001,
+        "last_time_ps": 11825001,
+        "mode": "full-paired"
+      },
+      "artifacts": {
+        "program": {
+          "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/C/limited-corrected-scalar-smoke-20261104T080953156152Z/frozen/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/independent/checker-freeze-v2-20261104T060423824439Z/sources/programs/c-scalar-smoke.json",
+          "sha256": "b7361e6c8f049fa84c13e81d914c5564f5b2f156ecbaddca951a63cf11ff3126"
+        },
+        "config": {
+          "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/C/limited-corrected-scalar-smoke-20261104T080953156152Z/frozen/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/independent/checker-freeze-v2-20261104T060423824439Z/sources/smoke-config.json",
+          "sha256": "aed43e11dff6116f568dbdccc1ac804b955122267979633c8cb0c0971817374b"
+        },
+        "expectations": {
+          "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/C/limited-corrected-scalar-smoke-20261104T080953156152Z/frozen/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/independent/checker-freeze-v2-20261104T060423824439Z/sources/smoke-expectations.json",
+          "sha256": "f0b2f523f1f6a9c9472ff42d2ee6c7dbb64097821a1831cf64322af818fcb37e"
+        },
+        "case": {
+          "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/C/limited-corrected-scalar-smoke-20261104T080953156152Z/frozen/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/independent/checker-freeze-v2-20261104T060423824439Z/sources/smoke-config.json",
+          "sha256": "aed43e11dff6116f568dbdccc1ac804b955122267979633c8cb0c0971817374b"
+        },
+        "profile": {
+          "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/C/limited-corrected-scalar-smoke-20261104T080953156152Z/frozen/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/common-profile-before-implementation.json",
+          "sha256": "a142d8cfa1156906905f2350be173c19b4b233cbe710c9f6ff1e59ea448cb085"
+        },
+        "schema": {
+          "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/C/limited-corrected-scalar-smoke-20261104T080953156152Z/frozen/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/independent/checker-freeze-v2-20261104T060423824439Z/sources/trace-schema.json",
+          "sha256": "b4aba16dfc1dad9d8bbca7b49c2faccf56c5c14b8cdfeac5cb0f343f4be4930f"
+        },
+        "reference_image_bin": {
+          "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/C/limited-corrected-scalar-smoke-20261104T080953156152Z/inputs/image.bin",
+          "sha256": "127143bd5c00cf2aa20b214874561bed00f873d4151966045a98669c0b1835fd"
+        },
+        "reference_image_hex": {
+          "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/C/limited-corrected-scalar-smoke-20261104T080953156152Z/inputs/image.hex",
+          "sha256": "95bcc8bb31a0be6a6665ae13a36bd6a1815259468bb97be797b175ccbd29d69c"
+        },
+        "reference_image_rows": {
+          "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/C/limited-corrected-scalar-smoke-20261104T080953156152Z/inputs/image.rows.hex",
+          "sha256": "14708531fa7ae08ba6b78d0a111fdf894c4a68177c3ca9cd974ad6ff873a836a"
+        },
+        "reference_image_metadata": {
+          "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/C/limited-corrected-scalar-smoke-20261104T080953156152Z/inputs/image.meta.json",
+          "sha256": "a9d25ff749a368596ff437623796d286f23ca8ce8cc30d8e3a875160d32b6863"
+        },
+        "cost": {
+          "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/C/limited-corrected-scalar-smoke-20261104T080953156152Z/frozen/home/dev/protocol-emulator-asic/examples/g2-evaluation-harness/c128-execution/cost.json",
+          "sha256": "b23f5c5d8d9be3d343e1c5a94fd8db8de6a0b719c1df2dc9c458ebf3efb9cb75"
+        },
+        "tool_identity": {
+          "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/C/limited-corrected-scalar-smoke-20261104T080953156152Z/tool-identity.json",
+          "sha256": "ec7ddc73d36c56fbf47680863ec8b927864fb2a571714ae9847ea9f2a627a9c5"
+        },
+        "source_inventory": {
+          "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/C/limited-corrected-scalar-smoke-20261104T080953156152Z/source-inventory.json",
+          "sha256": "a8ad173c6665e7586e8709f7b1031063407058b84be44c795c27df472d863bbb"
+        },
+        "image_bin": {
+          "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/C/limited-corrected-scalar-smoke-20261104T080953156152Z/assembled-image.bin",
+          "sha256": "127143bd5c00cf2aa20b214874561bed00f873d4151966045a98669c0b1835fd"
+        },
+        "image_hex": {
+          "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/C/limited-corrected-scalar-smoke-20261104T080953156152Z/assembled-image.hex",
+          "sha256": "95bcc8bb31a0be6a6665ae13a36bd6a1815259468bb97be797b175ccbd29d69c"
+        },
+        "image_rows": {
+          "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/C/limited-corrected-scalar-smoke-20261104T080953156152Z/assembled-image.rows.hex",
+          "sha256": "14708531fa7ae08ba6b78d0a111fdf894c4a68177c3ca9cd974ad6ff873a836a"
+        },
+        "image_metadata": {
+          "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/C/limited-corrected-scalar-smoke-20261104T080953156152Z/assembled-image.meta.json",
+          "sha256": "2cd2b27e48eee78031a7552a8a8a902db4b2828f7e0c9b1fb9969d333c370c3c"
+        },
+        "trace": {
+          "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/C/limited-corrected-scalar-smoke-20261104T080953156152Z/trace.jsonl",
+          "sha256": "8d9be3805a5fe423d133eb04dedf4a56300ecf7e8690f22d0ff8396b02eecfe1"
+        },
+        "vcd": {
+          "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/C/limited-corrected-scalar-smoke-20261104T080953156152Z/trace.vcd",
+          "sha256": "1916523608a5df637c232c0c59ef55a6a10f962f53dd9a4df7baa1ee4f5b3de4"
+        },
+        "native_log": {
+          "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/C/limited-corrected-scalar-smoke-20261104T080953156152Z/native.stdout.log",
+          "sha256": "be587f6a347890a238a3a41814a53fa10db3250fa863f3fe708cd8d4086cd664"
+        },
+        "compile_log": {
+          "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/C/limited-corrected-scalar-smoke-20261104T080953156152Z/compile.stdout.log",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "assembler_metadata": {
+          "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/C/limited-corrected-scalar-smoke-20261104T080953156152Z/assembled-image.meta.json",
+          "sha256": "2cd2b27e48eee78031a7552a8a8a902db4b2828f7e0c9b1fb9969d333c370c3c"
+        }
+      },
+      "produced_files": [
+        {
+          "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/C/limited-corrected-scalar-smoke-20261104T080953156152Z/iverilog-version.stdout.log",
+          "sha256": "f9199cc8658f4afcec3edeb93f29f23bb2aebf66d3eeb217cdc728aaa692f946"
+        },
+        {
+          "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/C/limited-corrected-scalar-smoke-20261104T080953156152Z/iverilog-version.stderr.log",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/C/limited-corrected-scalar-smoke-20261104T080953156152Z/vvp-version.stdout.log",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/C/limited-corrected-scalar-smoke-20261104T080953156152Z/vvp-version.stderr.log",
+          "sha256": "c9010a85df9399c2adb11b59115cdc285ea6f0a399802944367c3813c6772a42"
+        },
+        {
+          "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/C/limited-corrected-scalar-smoke-20261104T080953156152Z/python-version.stdout.log",
+          "sha256": "a653f483c16545a1c15153c784d7cf4e2d13dcda5a0668977e56d27b98c41eb3"
+        },
+        {
+          "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/C/limited-corrected-scalar-smoke-20261104T080953156152Z/python-version.stderr.log",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/C/limited-corrected-scalar-smoke-20261104T080953156152Z/assembled-image.bin",
+          "sha256": "127143bd5c00cf2aa20b214874561bed00f873d4151966045a98669c0b1835fd"
+        },
+        {
+          "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/C/limited-corrected-scalar-smoke-20261104T080953156152Z/assembled-image.hex",
+          "sha256": "95bcc8bb31a0be6a6665ae13a36bd6a1815259468bb97be797b175ccbd29d69c"
+        },
+        {
+          "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/C/limited-corrected-scalar-smoke-20261104T080953156152Z/assembled-image.rows.hex",
+          "sha256": "14708531fa7ae08ba6b78d0a111fdf894c4a68177c3ca9cd974ad6ff873a836a"
+        },
+        {
+          "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/C/limited-corrected-scalar-smoke-20261104T080953156152Z/assembled-image.meta.json",
+          "sha256": "2cd2b27e48eee78031a7552a8a8a902db4b2828f7e0c9b1fb9969d333c370c3c"
+        },
+        {
+          "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/C/limited-corrected-scalar-smoke-20261104T080953156152Z/assemble.stdout.log",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/C/limited-corrected-scalar-smoke-20261104T080953156152Z/assemble.stderr.log",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/C/limited-corrected-scalar-smoke-20261104T080953156152Z/simulation.vvp",
+          "sha256": "e4618cd975d21ce62156cfe13270875bb49440b22c814474f7cda6b8f963aa3c"
+        },
+        {
+          "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/C/limited-corrected-scalar-smoke-20261104T080953156152Z/compile.stdout.log",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/C/limited-corrected-scalar-smoke-20261104T080953156152Z/compile.stderr.log",
+          "sha256": "c361ff9fee1abde501af698ab7007a1efbf927b62ecc96d01b1aae9c09512b1d"
+        },
+        {
+          "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/C/limited-corrected-scalar-smoke-20261104T080953156152Z/trace.jsonl",
+          "sha256": "8d9be3805a5fe423d133eb04dedf4a56300ecf7e8690f22d0ff8396b02eecfe1"
+        },
+        {
+          "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/C/limited-corrected-scalar-smoke-20261104T080953156152Z/trace.vcd",
+          "sha256": "1916523608a5df637c232c0c59ef55a6a10f962f53dd9a4df7baa1ee4f5b3de4"
+        },
+        {
+          "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/C/limited-corrected-scalar-smoke-20261104T080953156152Z/native.stdout.log",
+          "sha256": "be587f6a347890a238a3a41814a53fa10db3250fa863f3fe708cd8d4086cd664"
+        },
+        {
+          "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/C/limited-corrected-scalar-smoke-20261104T080953156152Z/native.stderr.log",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "all_live_frozen_produced_hashes_match": true,
+      "inventory_files": 375,
+      "image_mode": "assembler",
+      "legacy_smoke": true,
+      "candidate_sha256": "1ff81bd578b7334f0573c4c83f8de8d17367d7932b4acc80924ac247ee89a253",
+      "profile_sha256": "a142d8cfa1156906905f2350be173c19b4b233cbe710c9f6ff1e59ea448cb085",
+      "readiness_sha256": "2dd00f689df5b244d5873a5952fdac11d0b2d0704c295f518aa58c2e3ac8fdf3",
+      "outer_execution_receipt": {
+        "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/C/limited-corrected-execute-outer-20261104T082247164544Z-01-scalar-smoke.json",
+        "sha256": "5f7a0de5189a6330b570e755ceb283959fa525163329e240ef72b20dc6afa171",
+        "bytes": 5866
+      },
+      "outer_execution_command": {
+        "argv": [
+          "/home/dev/protocol-emulator-asic/scripts/run-tool.sh",
+          "/home/dev/protocol-emulator-asic/.venv/bin/python",
+          "/home/dev/protocol-emulator-asic/examples/g2-evaluation-harness/c128-execution/run-expanded.py",
+          "--authorization",
+          "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/root-current-execution-authorization.json",
+          "execute",
+          "--attempt",
+          "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/C/limited-corrected-scalar-smoke-20261104T080953156152Z"
+        ],
+        "cwd": "/home/dev/protocol-emulator-asic",
+        "command": "/home/dev/protocol-emulator-asic/scripts/run-tool.sh /home/dev/protocol-emulator-asic/.venv/bin/python /home/dev/protocol-emulator-asic/examples/g2-evaluation-harness/c128-execution/run-expanded.py --authorization /home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/root-current-execution-authorization.json execute --attempt /home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/C/limited-corrected-scalar-smoke-20261104T080953156152Z",
+        "started_utc": "2026-11-04T08:23:11.426482+00:00",
+        "finished_utc": "2026-11-04T08:24:05.842117+00:00",
+        "exit_code": 0,
+        "duration_seconds": 12.94422260200372,
+        "stdout_log": {
+          "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/C/limited-corrected-execute-outer-20261104T082247164544Z-01-scalar-smoke.stdout.log",
+          "sha256": "d1c698cb0563040f043410177969414d2f4edf36db7bfdc0d8e6474471f31667",
+          "bytes": 362
+        },
+        "stderr_log": {
+          "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/C/limited-corrected-execute-outer-20261104T082247164544Z-01-scalar-smoke.stderr.log",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        }
+      }
+    },
+    {
+      "case_id": "c128-fault00",
+      "order": 2,
+      "attempt_path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/C/limited-corrected-c128-fault00-20261104T080953156152Z",
+      "status": "COMPLETED_PRODUCERS_CHECKER_REJECTED_SERIES_STOPPED",
+      "completed_producer_manifest": {
+        "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/C/limited-corrected-c128-fault00-20261104T080953156152Z/manifest.json",
+        "sha256": "67d2d7957eeb616535473c5edd1a604cb940931f5297a1586a143dfd9564f6be",
+        "bytes": 320311
+      },
+      "stage": {
+        "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/C/limited-corrected-c128-fault00-20261104T080953156152Z/stage.json",
+        "sha256": "e2c98b37e7828127bda27db767f74682d354ede367034ba0ab36ad52167aebd4",
+        "bytes": 17647
+      },
+      "source_inventory": {
+        "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/C/limited-corrected-c128-fault00-20261104T080953156152Z/source-inventory.json",
+        "sha256": "2041d34238e67639f672eef1a12b070625085f49a1d405399cf6aadf5653cd01",
+        "bytes": 303265
+      },
+      "command_plan": {
+        "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/C/limited-corrected-c128-fault00-20261104T080953156152Z/command-plan.json",
+        "sha256": "0b5435daa214fc0a81e76f3a1616a35f024f668dc6d53320268f2726545508c0",
+        "bytes": 11226
+      },
+      "execution_claim": {
+        "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/C/limited-corrected-c128-fault00-20261104T080953156152Z/execution-claim.json",
+        "sha256": "303b0d69611938d72f537d56729c241b554b96e60ba03acea79c3ce058579459",
+        "bytes": 731
+      },
+      "root_go_snapshot": {
+        "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/C/limited-corrected-c128-fault00-20261104T080953156152Z/root-go-at-execution.json",
+        "sha256": "9663fc3a67f326a4bf20401818d255191006ade051de8ba30a6b36130e55c794",
+        "bytes": 553829
+      },
+      "checker_start": {
+        "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/C/limited-corrected-c128-fault00-20261104T080953156152Z/independent-check-start.json",
+        "sha256": "0d6cc5f05e5871627a0471c43d618dfd58bea5aceeda37985ddabedfdda581b4",
+        "bytes": 3596
+      },
+      "checker_receipt": {
+        "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/C/limited-corrected-c128-fault00-20261104T080953156152Z/independent-check-command.json",
+        "sha256": "31546bc78e0a22b5545b4b5602e6d89bf271f094810c2523f43572ed3b014dc6",
+        "bytes": 5093
+      },
+      "checker_result": {
+        "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/C/limited-corrected-c128-fault00-20261104T080953156152Z/independent-check.json",
+        "sha256": "1808d7d28de9e57660e1a1efd3659a13f099f69e5720922576410a18fc6773cd",
+        "bytes": 729
+      },
+      "checker_receipt_document": {
+        "command": "/home/dev/protocol-emulator-asic/.venv/bin/python /home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/C/limited-corrected-c128-fault00-20261104T080953156152Z/frozen/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/independent-defect-regressions/checker-freeze-20261104T070329674560Z/sources/repo/examples/g2-evaluation-harness/ac-defect-regressions/check_defects.py /home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/C/limited-corrected-c128-fault00-20261104T080953156152Z/manifest.json --case /home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/C/limited-corrected-c128-fault00-20261104T080953156152Z/frozen/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/independent-defect-regressions/checker-freeze-20261104T070329674560Z/sources/repo/examples/g2-evaluation-harness/ac-defect-regressions/cases/c128-fault00.json --output /home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/C/limited-corrected-c128-fault00-20261104T080953156152Z/independent-check.json",
+        "argv": [
+          "/home/dev/protocol-emulator-asic/.venv/bin/python",
+          "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/C/limited-corrected-c128-fault00-20261104T080953156152Z/frozen/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/independent-defect-regressions/checker-freeze-20261104T070329674560Z/sources/repo/examples/g2-evaluation-harness/ac-defect-regressions/check_defects.py",
+          "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/C/limited-corrected-c128-fault00-20261104T080953156152Z/manifest.json",
+          "--case",
+          "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/C/limited-corrected-c128-fault00-20261104T080953156152Z/frozen/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/independent-defect-regressions/checker-freeze-20261104T070329674560Z/sources/repo/examples/g2-evaluation-harness/ac-defect-regressions/cases/c128-fault00.json",
+          "--output",
+          "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/C/limited-corrected-c128-fault00-20261104T080953156152Z/independent-check.json"
+        ],
+        "cwd": "/home/dev/protocol-emulator-asic",
+        "started_utc": "2026-11-04T08:24:25.640640+00:00",
+        "authorization": {
+          "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/root-current-execution-authorization.json",
+          "sha256": "9663fc3a67f326a4bf20401818d255191006ade051de8ba30a6b36130e55c794"
+        },
+        "exit_code": 1,
+        "finished_utc": "2026-11-04T08:24:26.957875+00:00",
+        "stdout_log": {
+          "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/C/limited-corrected-c128-fault00-20261104T080953156152Z/independent-check.stdout.log",
+          "sha256": "419d22688dedea110aeea8673e7896ff0598471b5d56ab3b09aa2a93c17afced"
+        },
+        "stderr_log": {
+          "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/C/limited-corrected-c128-fault00-20261104T080953156152Z/independent-check.stderr.log",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "consumed_completed_producer_manifest": {
+          "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/C/limited-corrected-c128-fault00-20261104T080953156152Z/manifest.json",
+          "sha256": "67d2d7957eeb616535473c5edd1a604cb940931f5297a1586a143dfd9564f6be"
+        },
+        "checker_result": {
+          "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/C/limited-corrected-c128-fault00-20261104T080953156152Z/independent-check.json",
+          "sha256": "1808d7d28de9e57660e1a1efd3659a13f099f69e5720922576410a18fc6773cd"
+        }
+      },
+      "checker_result_document": {
+        "schema": "g201-ac-defect-independent-check-result-v1",
+        "case": "c128-fault00",
+        "branch": "C128",
+        "accepted": false,
+        "checks": 21902,
+        "errors": [
+          "RUN cannot extend beyond fixed window running",
+          "immediate callback actual resolved wire",
+          "immediate callback actual resolved wire",
+          "immediate callback actual resolved wire"
+        ],
+        "scope": "Ten finite scalar defect cases only; synthetic checker sensitivity is not HDL/native coverage",
+        "manifest_sha256": "67d2d7957eeb616535473c5edd1a604cb940931f5297a1586a143dfd9564f6be",
+        "case_sha256": "d79e9765c436d92c1ccc0972a50fc50f841f95c86d58128b798ce551d45bb0d2",
+        "checker_sha256": "cdf45ac1629c32bdfb973c67607f3411ec1bce776793e46f1de21223cfede3dd"
+      },
+      "producer_commands": [
+        {
+          "command": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/C/limited-corrected-c128-fault00-20261104T080953156152Z/frozen/home/dev/protocol-emulator-asic/scripts/run-tool.sh iverilog -V",
+          "argv": [
+            "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/C/limited-corrected-c128-fault00-20261104T080953156152Z/frozen/home/dev/protocol-emulator-asic/scripts/run-tool.sh",
+            "iverilog",
+            "-V"
+          ],
+          "cwd": "/home/dev/protocol-emulator-asic",
+          "started_utc": "2026-11-04T08:24:12.173908+00:00",
+          "authorization": {
+            "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/root-current-execution-authorization.json",
+            "sha256": "9663fc3a67f326a4bf20401818d255191006ade051de8ba30a6b36130e55c794"
+          },
+          "exit_code": 0,
+          "finished_utc": "2026-11-04T08:24:12.218369+00:00",
+          "stdout_log": {
+            "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/C/limited-corrected-c128-fault00-20261104T080953156152Z/iverilog-version.stdout.log",
+            "sha256": "f9199cc8658f4afcec3edeb93f29f23bb2aebf66d3eeb217cdc728aaa692f946"
+          },
+          "stderr_log": {
+            "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/C/limited-corrected-c128-fault00-20261104T080953156152Z/iverilog-version.stderr.log",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          }
+        },
+        {
+          "command": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/C/limited-corrected-c128-fault00-20261104T080953156152Z/frozen/home/dev/protocol-emulator-asic/scripts/run-tool.sh vvp -V",
+          "argv": [
+            "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/C/limited-corrected-c128-fault00-20261104T080953156152Z/frozen/home/dev/protocol-emulator-asic/scripts/run-tool.sh",
+            "vvp",
+            "-V"
+          ],
+          "cwd": "/home/dev/protocol-emulator-asic",
+          "started_utc": "2026-11-04T08:24:14.080887+00:00",
+          "authorization": {
+            "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/root-current-execution-authorization.json",
+            "sha256": "9663fc3a67f326a4bf20401818d255191006ade051de8ba30a6b36130e55c794"
+          },
+          "exit_code": 0,
+          "finished_utc": "2026-11-04T08:24:14.117253+00:00",
+          "stdout_log": {
+            "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/C/limited-corrected-c128-fault00-20261104T080953156152Z/vvp-version.stdout.log",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "stderr_log": {
+            "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/C/limited-corrected-c128-fault00-20261104T080953156152Z/vvp-version.stderr.log",
+            "sha256": "c9010a85df9399c2adb11b59115cdc285ea6f0a399802944367c3813c6772a42"
+          }
+        },
+        {
+          "command": "/home/dev/protocol-emulator-asic/.venv/bin/python --version",
+          "argv": [
+            "/home/dev/protocol-emulator-asic/.venv/bin/python",
+            "--version"
+          ],
+          "cwd": "/home/dev/protocol-emulator-asic",
+          "started_utc": "2026-11-04T08:24:15.890473+00:00",
+          "authorization": {
+            "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/root-current-execution-authorization.json",
+            "sha256": "9663fc3a67f326a4bf20401818d255191006ade051de8ba30a6b36130e55c794"
+          },
+          "exit_code": 0,
+          "finished_utc": "2026-11-04T08:24:15.907837+00:00",
+          "stdout_log": {
+            "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/C/limited-corrected-c128-fault00-20261104T080953156152Z/python-version.stdout.log",
+            "sha256": "a653f483c16545a1c15153c784d7cf4e2d13dcda5a0668977e56d27b98c41eb3"
+          },
+          "stderr_log": {
+            "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/C/limited-corrected-c128-fault00-20261104T080953156152Z/python-version.stderr.log",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          }
+        },
+        {
+          "command": "/home/dev/protocol-emulator-asic/.venv/bin/python /home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/C/limited-corrected-c128-fault00-20261104T080953156152Z/frozen/home/dev/protocol-emulator-asic/examples/g2-evaluation-harness/c128-execution/emit_manual_image.py /home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/C/limited-corrected-c128-fault00-20261104T080953156152Z/frozen/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/independent-defect-regressions/checker-freeze-20261104T070329674560Z/sources/repo/examples/g2-evaluation-harness/ac-defect-regressions/cases/c128-fault00.json /home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/C/limited-corrected-c128-fault00-20261104T080953156152Z/frozen/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/independent-defect-regressions/checker-freeze-20261104T070329674560Z/sources/repo/examples/g2-evaluation-harness/ac-defect-regressions/programs/c128-fault00.json /home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/C/limited-corrected-c128-fault00-20261104T080953156152Z/assembled-image",
+          "argv": [
+            "/home/dev/protocol-emulator-asic/.venv/bin/python",
+            "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/C/limited-corrected-c128-fault00-20261104T080953156152Z/frozen/home/dev/protocol-emulator-asic/examples/g2-evaluation-harness/c128-execution/emit_manual_image.py",
+            "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/C/limited-corrected-c128-fault00-20261104T080953156152Z/frozen/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/independent-defect-regressions/checker-freeze-20261104T070329674560Z/sources/repo/examples/g2-evaluation-harness/ac-defect-regressions/cases/c128-fault00.json",
+            "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/C/limited-corrected-c128-fault00-20261104T080953156152Z/frozen/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/independent-defect-regressions/checker-freeze-20261104T070329674560Z/sources/repo/examples/g2-evaluation-harness/ac-defect-regressions/programs/c128-fault00.json",
+            "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/C/limited-corrected-c128-fault00-20261104T080953156152Z/assembled-image"
+          ],
+          "cwd": "/home/dev/protocol-emulator-asic",
+          "started_utc": "2026-11-04T08:24:17.624781+00:00",
+          "authorization": {
+            "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/root-current-execution-authorization.json",
+            "sha256": "9663fc3a67f326a4bf20401818d255191006ade051de8ba30a6b36130e55c794"
+          },
+          "exit_code": 0,
+          "finished_utc": "2026-11-04T08:24:17.748453+00:00",
+          "stdout_log": {
+            "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/C/limited-corrected-c128-fault00-20261104T080953156152Z/assemble.stdout.log",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "stderr_log": {
+            "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/C/limited-corrected-c128-fault00-20261104T080953156152Z/assemble.stderr.log",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          }
+        },
+        {
+          "command": "/home/dev/protocol-emulator-asic/.venv/bin/python /home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/C/limited-corrected-c128-fault00-20261104T080953156152Z/frozen/home/dev/protocol-emulator-asic/examples/g2-evaluation-harness/c128-execution/expanded_fixture.py --fixture /home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/C/limited-corrected-c128-fault00-20261104T080953156152Z/inputs/public-fixture.json --image-bin /home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/C/limited-corrected-c128-fault00-20261104T080953156152Z/assembled-image.bin --image-hex /home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/C/limited-corrected-c128-fault00-20261104T080953156152Z/assembled-image.hex --stimulus /home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/C/limited-corrected-c128-fault00-20261104T080953156152Z/stimulus.mem --ledger /home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/C/limited-corrected-c128-fault00-20261104T080953156152Z/stimulus-ledger.json --receipt /home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/C/limited-corrected-c128-fault00-20261104T080953156152Z/public-materializer.json",
+          "argv": [
+            "/home/dev/protocol-emulator-asic/.venv/bin/python",
+            "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/C/limited-corrected-c128-fault00-20261104T080953156152Z/frozen/home/dev/protocol-emulator-asic/examples/g2-evaluation-harness/c128-execution/expanded_fixture.py",
+            "--fixture",
+            "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/C/limited-corrected-c128-fault00-20261104T080953156152Z/inputs/public-fixture.json",
+            "--image-bin",
+            "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/C/limited-corrected-c128-fault00-20261104T080953156152Z/assembled-image.bin",
+            "--image-hex",
+            "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/C/limited-corrected-c128-fault00-20261104T080953156152Z/assembled-image.hex",
+            "--stimulus",
+            "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/C/limited-corrected-c128-fault00-20261104T080953156152Z/stimulus.mem",
+            "--ledger",
+            "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/C/limited-corrected-c128-fault00-20261104T080953156152Z/stimulus-ledger.json",
+            "--receipt",
+            "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/C/limited-corrected-c128-fault00-20261104T080953156152Z/public-materializer.json"
+          ],
+          "cwd": "/home/dev/protocol-emulator-asic",
+          "started_utc": "2026-11-04T08:24:19.540125+00:00",
+          "authorization": {
+            "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/root-current-execution-authorization.json",
+            "sha256": "9663fc3a67f326a4bf20401818d255191006ade051de8ba30a6b36130e55c794"
+          },
+          "exit_code": 0,
+          "finished_utc": "2026-11-04T08:24:19.661038+00:00",
+          "stdout_log": {
+            "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/C/limited-corrected-c128-fault00-20261104T080953156152Z/public-materialize.stdout.log",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "stderr_log": {
+            "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/C/limited-corrected-c128-fault00-20261104T080953156152Z/public-materialize.stderr.log",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          }
+        },
+        {
+          "command": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/C/limited-corrected-c128-fault00-20261104T080953156152Z/frozen/home/dev/protocol-emulator-asic/scripts/run-tool.sh iverilog -g2012 -Wall -s top -Ptop.IMAGE_BYTES=128 -o /home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/C/limited-corrected-c128-fault00-20261104T080953156152Z/simulation.vvp /home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/C/limited-corrected-c128-fault00-20261104T080953156152Z/frozen/home/dev/protocol-emulator-asic/examples/g2-connected-model/g2_record_fetch.sv /home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/C/limited-corrected-c128-fault00-20261104T080953156152Z/frozen/home/dev/protocol-emulator-asic/examples/g2-connected-model/ac-shared/g2_ac_serial_payload.sv /home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/C/limited-corrected-c128-fault00-20261104T080953156152Z/frozen/home/dev/protocol-emulator-asic/examples/g2-connected-model/ac-pins/g2_ac_pins.sv /home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/C/limited-corrected-c128-fault00-20261104T080953156152Z/frozen/home/dev/protocol-emulator-asic/examples/g2-connected-model/ac-scalar-decode/g2_ac_scalar_decode.sv /home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/C/limited-corrected-c128-fault00-20261104T080953156152Z/frozen/home/dev/protocol-emulator-asic/examples/g2-connected-model/candidate-c/runtime/g2_c128.sv /home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/C/limited-corrected-c128-fault00-20261104T080953156152Z/frozen/home/dev/protocol-emulator-asic/examples/g2-evaluation-harness/c128-execution/tb-expanded.sv",
+          "argv": [
+            "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/C/limited-corrected-c128-fault00-20261104T080953156152Z/frozen/home/dev/protocol-emulator-asic/scripts/run-tool.sh",
+            "iverilog",
+            "-g2012",
+            "-Wall",
+            "-s",
+            "top",
+            "-Ptop.IMAGE_BYTES=128",
+            "-o",
+            "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/C/limited-corrected-c128-fault00-20261104T080953156152Z/simulation.vvp",
+            "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/C/limited-corrected-c128-fault00-20261104T080953156152Z/frozen/home/dev/protocol-emulator-asic/examples/g2-connected-model/g2_record_fetch.sv",
+            "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/C/limited-corrected-c128-fault00-20261104T080953156152Z/frozen/home/dev/protocol-emulator-asic/examples/g2-connected-model/ac-shared/g2_ac_serial_payload.sv",
+            "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/C/limited-corrected-c128-fault00-20261104T080953156152Z/frozen/home/dev/protocol-emulator-asic/examples/g2-connected-model/ac-pins/g2_ac_pins.sv",
+            "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/C/limited-corrected-c128-fault00-20261104T080953156152Z/frozen/home/dev/protocol-emulator-asic/examples/g2-connected-model/ac-scalar-decode/g2_ac_scalar_decode.sv",
+            "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/C/limited-corrected-c128-fault00-20261104T080953156152Z/frozen/home/dev/protocol-emulator-asic/examples/g2-connected-model/candidate-c/runtime/g2_c128.sv",
+            "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/C/limited-corrected-c128-fault00-20261104T080953156152Z/frozen/home/dev/protocol-emulator-asic/examples/g2-evaluation-harness/c128-execution/tb-expanded.sv"
+          ],
+          "cwd": "/home/dev/protocol-emulator-asic",
+          "started_utc": "2026-11-04T08:24:21.514639+00:00",
+          "authorization": {
+            "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/root-current-execution-authorization.json",
+            "sha256": "9663fc3a67f326a4bf20401818d255191006ade051de8ba30a6b36130e55c794"
+          },
+          "exit_code": 0,
+          "finished_utc": "2026-11-04T08:24:21.615734+00:00",
+          "stdout_log": {
+            "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/C/limited-corrected-c128-fault00-20261104T080953156152Z/compile.stdout.log",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "stderr_log": {
+            "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/C/limited-corrected-c128-fault00-20261104T080953156152Z/compile.stderr.log",
+            "sha256": "172f25407b6ff7aef2106e681dbc997cf7ebd05e5356b9bc8d3e3766b4397d39"
+          }
+        },
+        {
+          "command": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/C/limited-corrected-c128-fault00-20261104T080953156152Z/frozen/home/dev/protocol-emulator-asic/scripts/run-tool.sh vvp /home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/C/limited-corrected-c128-fault00-20261104T080953156152Z/simulation.vvp +image=/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/C/limited-corrected-c128-fault00-20261104T080953156152Z/assembled-image.hex +image_bytes=32 +stimulus=/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/C/limited-corrected-c128-fault00-20261104T080953156152Z/stimulus.mem +stimulus_rows=55 +finish_ps=3850000 +start_edge=38 +long_mode=0 +trace=/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/C/limited-corrected-c128-fault00-20261104T080953156152Z/trace.jsonl +vcd=/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/C/limited-corrected-c128-fault00-20261104T080953156152Z/trace.vcd",
+          "argv": [
+            "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/C/limited-corrected-c128-fault00-20261104T080953156152Z/frozen/home/dev/protocol-emulator-asic/scripts/run-tool.sh",
+            "vvp",
+            "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/C/limited-corrected-c128-fault00-20261104T080953156152Z/simulation.vvp",
+            "+image=/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/C/limited-corrected-c128-fault00-20261104T080953156152Z/assembled-image.hex",
+            "+image_bytes=32",
+            "+stimulus=/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/C/limited-corrected-c128-fault00-20261104T080953156152Z/stimulus.mem",
+            "+stimulus_rows=55",
+            "+finish_ps=3850000",
+            "+start_edge=38",
+            "+long_mode=0",
+            "+trace=/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/C/limited-corrected-c128-fault00-20261104T080953156152Z/trace.jsonl",
+            "+vcd=/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/C/limited-corrected-c128-fault00-20261104T080953156152Z/trace.vcd"
+          ],
+          "cwd": "/home/dev/protocol-emulator-asic",
+          "started_utc": "2026-11-04T08:24:23.624695+00:00",
+          "authorization": {
+            "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/root-current-execution-authorization.json",
+            "sha256": "9663fc3a67f326a4bf20401818d255191006ade051de8ba30a6b36130e55c794"
+          },
+          "exit_code": 0,
+          "finished_utc": "2026-11-04T08:24:23.758608+00:00",
+          "stdout_log": {
+            "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/C/limited-corrected-c128-fault00-20261104T080953156152Z/native.stdout.log",
+            "sha256": "4230415a6cd4d7f274338603e15abe6ca5dc396edae2b30aa851ec4ee96e79b9"
+          },
+          "stderr_log": {
+            "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/C/limited-corrected-c128-fault00-20261104T080953156152Z/native.stderr.log",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          }
+        }
+      ],
+      "producer_exit_codes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "native_exit_code": 0,
+      "checker_exit_code": 1,
+      "capture": {
+        "edge_count": 77,
+        "physical_edge_count": 77,
+        "terminal_tail_edges": 4,
+        "first_time_ps": 25001,
+        "last_time_ps": 3825001,
+        "mode": "full-paired"
+      },
+      "artifacts": {
+        "program": {
+          "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/C/limited-corrected-c128-fault00-20261104T080953156152Z/frozen/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/independent-defect-regressions/checker-freeze-20261104T070329674560Z/sources/repo/examples/g2-evaluation-harness/ac-defect-regressions/programs/c128-fault00.json",
+          "sha256": "424cb555fcd1128df3ed3e023383eecb94cb6c4e58f0be6d9990559264d40b79"
+        },
+        "config": {
+          "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/C/limited-corrected-c128-fault00-20261104T080953156152Z/frozen/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/independent-defect-regressions/checker-freeze-20261104T070329674560Z/sources/repo/examples/g2-evaluation-harness/ac-defect-regressions/cases/c128-fault00.json",
+          "sha256": "d79e9765c436d92c1ccc0972a50fc50f841f95c86d58128b798ce551d45bb0d2"
+        },
+        "expectations": {
+          "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/C/limited-corrected-c128-fault00-20261104T080953156152Z/frozen/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/independent-defect-regressions/checker-freeze-20261104T070329674560Z/sources/repo/examples/g2-evaluation-harness/ac-defect-regressions/cases/c128-fault00.json",
+          "sha256": "d79e9765c436d92c1ccc0972a50fc50f841f95c86d58128b798ce551d45bb0d2"
+        },
+        "case": {
+          "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/C/limited-corrected-c128-fault00-20261104T080953156152Z/frozen/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/independent-defect-regressions/checker-freeze-20261104T070329674560Z/sources/repo/examples/g2-evaluation-harness/ac-defect-regressions/cases/c128-fault00.json",
+          "sha256": "d79e9765c436d92c1ccc0972a50fc50f841f95c86d58128b798ce551d45bb0d2"
+        },
+        "profile": {
+          "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/C/limited-corrected-c128-fault00-20261104T080953156152Z/frozen/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/common-profile-before-implementation.json",
+          "sha256": "a142d8cfa1156906905f2350be173c19b4b233cbe710c9f6ff1e59ea448cb085"
+        },
+        "schema": {
+          "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/C/limited-corrected-c128-fault00-20261104T080953156152Z/frozen/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/independent-defect-regressions/checker-freeze-20261104T070329674560Z/sources/repo/examples/g2-evaluation-harness/ac-defect-regressions/trace-schema.json",
+          "sha256": "b4aba16dfc1dad9d8bbca7b49c2faccf56c5c14b8cdfeac5cb0f343f4be4930f"
+        },
+        "reference_image_bin": {
+          "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/C/limited-corrected-c128-fault00-20261104T080953156152Z/inputs/image.bin",
+          "sha256": "270fd447d2d6cf6fadb1dfdff00e6022eb7d62d4b414a66f342ed28fa86f3e5e"
+        },
+        "reference_image_hex": {
+          "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/C/limited-corrected-c128-fault00-20261104T080953156152Z/inputs/image.hex",
+          "sha256": "dc9af0576de8bb1327494ccc17a6f7f56a92b4ff1a84d79865f3a1b96ece82bf"
+        },
+        "reference_image_rows": {
+          "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/C/limited-corrected-c128-fault00-20261104T080953156152Z/inputs/image.rows.hex",
+          "sha256": "b806ce3e41178299dd51456b967112e6c2d86d38cd72f099bf9bb657384912b5"
+        },
+        "reference_image_metadata": {
+          "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/C/limited-corrected-c128-fault00-20261104T080953156152Z/inputs/image.meta.json",
+          "sha256": "69b90757493faa10e447cd5dbcf69ab2e8587043b927e9009bcf9985ae528a28"
+        },
+        "cost": {
+          "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/C/limited-corrected-c128-fault00-20261104T080953156152Z/frozen/home/dev/protocol-emulator-asic/examples/g2-evaluation-harness/c128-execution/cost.json",
+          "sha256": "b23f5c5d8d9be3d343e1c5a94fd8db8de6a0b719c1df2dc9c458ebf3efb9cb75"
+        },
+        "tool_identity": {
+          "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/C/limited-corrected-c128-fault00-20261104T080953156152Z/tool-identity.json",
+          "sha256": "dfa50cf0c5e4f80b3800f5638c4aa2fcb45bc57e4bb149288106fcb030183502"
+        },
+        "source_inventory": {
+          "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/C/limited-corrected-c128-fault00-20261104T080953156152Z/source-inventory.json",
+          "sha256": "2041d34238e67639f672eef1a12b070625085f49a1d405399cf6aadf5653cd01"
+        },
+        "public_fixture": {
+          "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/C/limited-corrected-c128-fault00-20261104T080953156152Z/inputs/public-fixture.json",
+          "sha256": "8166399c4b3adf8ede6b4d45b6b7d58b8ac0d0f47a17bc27099a56d676ba428b"
+        },
+        "planned_stimulus": {
+          "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/C/limited-corrected-c128-fault00-20261104T080953156152Z/inputs/planned-stimulus.mem",
+          "sha256": "bd3d84ed22f4fb415e4927085615c1e7f9307baff87c5f485bde06ae71ee66ba"
+        },
+        "planned_stimulus_ledger": {
+          "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/C/limited-corrected-c128-fault00-20261104T080953156152Z/inputs/planned-stimulus-ledger.json",
+          "sha256": "efd4164ff7c8dde047059582ff7613a5f144e22f390af5d72ed97e5c790ee76a"
+        },
+        "image_bin": {
+          "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/C/limited-corrected-c128-fault00-20261104T080953156152Z/assembled-image.bin",
+          "sha256": "270fd447d2d6cf6fadb1dfdff00e6022eb7d62d4b414a66f342ed28fa86f3e5e"
+        },
+        "image_hex": {
+          "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/C/limited-corrected-c128-fault00-20261104T080953156152Z/assembled-image.hex",
+          "sha256": "dc9af0576de8bb1327494ccc17a6f7f56a92b4ff1a84d79865f3a1b96ece82bf"
+        },
+        "image_rows": {
+          "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/C/limited-corrected-c128-fault00-20261104T080953156152Z/assembled-image.rows.hex",
+          "sha256": "b806ce3e41178299dd51456b967112e6c2d86d38cd72f099bf9bb657384912b5"
+        },
+        "image_metadata": {
+          "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/C/limited-corrected-c128-fault00-20261104T080953156152Z/assembled-image.meta.json",
+          "sha256": "ca27e69954ecf0b75fa828685d33ef9317d0a53d7c3238b63b50a23e100c62a0"
+        },
+        "stimulus": {
+          "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/C/limited-corrected-c128-fault00-20261104T080953156152Z/stimulus.mem",
+          "sha256": "bd3d84ed22f4fb415e4927085615c1e7f9307baff87c5f485bde06ae71ee66ba"
+        },
+        "stimulus_ledger": {
+          "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/C/limited-corrected-c128-fault00-20261104T080953156152Z/stimulus-ledger.json",
+          "sha256": "efd4164ff7c8dde047059582ff7613a5f144e22f390af5d72ed97e5c790ee76a"
+        },
+        "public_materializer": {
+          "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/C/limited-corrected-c128-fault00-20261104T080953156152Z/public-materializer.json",
+          "sha256": "e42af8d0d407321c77a77b98bc5b62c881b2ff95f2bd3ad2ccccc4fdffa3bd54"
+        },
+        "trace": {
+          "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/C/limited-corrected-c128-fault00-20261104T080953156152Z/trace.jsonl",
+          "sha256": "d813d575d1b8de7f32f76ba56feea379e7af9d95afd089fd2d3464f59f395e03"
+        },
+        "vcd": {
+          "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/C/limited-corrected-c128-fault00-20261104T080953156152Z/trace.vcd",
+          "sha256": "69a21880c375948961685a78a6c8ba39be1b18adaf11e8bca8f3ba3554399b13"
+        },
+        "native_log": {
+          "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/C/limited-corrected-c128-fault00-20261104T080953156152Z/native.stdout.log",
+          "sha256": "4230415a6cd4d7f274338603e15abe6ca5dc396edae2b30aa851ec4ee96e79b9"
+        },
+        "compile_log": {
+          "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/C/limited-corrected-c128-fault00-20261104T080953156152Z/compile.stdout.log",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "assembler_metadata": {
+          "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/C/limited-corrected-c128-fault00-20261104T080953156152Z/assembled-image.meta.json",
+          "sha256": "ca27e69954ecf0b75fa828685d33ef9317d0a53d7c3238b63b50a23e100c62a0"
+        }
+      },
+      "produced_files": [
+        {
+          "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/C/limited-corrected-c128-fault00-20261104T080953156152Z/iverilog-version.stdout.log",
+          "sha256": "f9199cc8658f4afcec3edeb93f29f23bb2aebf66d3eeb217cdc728aaa692f946"
+        },
+        {
+          "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/C/limited-corrected-c128-fault00-20261104T080953156152Z/iverilog-version.stderr.log",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/C/limited-corrected-c128-fault00-20261104T080953156152Z/vvp-version.stdout.log",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/C/limited-corrected-c128-fault00-20261104T080953156152Z/vvp-version.stderr.log",
+          "sha256": "c9010a85df9399c2adb11b59115cdc285ea6f0a399802944367c3813c6772a42"
+        },
+        {
+          "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/C/limited-corrected-c128-fault00-20261104T080953156152Z/python-version.stdout.log",
+          "sha256": "a653f483c16545a1c15153c784d7cf4e2d13dcda5a0668977e56d27b98c41eb3"
+        },
+        {
+          "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/C/limited-corrected-c128-fault00-20261104T080953156152Z/python-version.stderr.log",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/C/limited-corrected-c128-fault00-20261104T080953156152Z/assembled-image.bin",
+          "sha256": "270fd447d2d6cf6fadb1dfdff00e6022eb7d62d4b414a66f342ed28fa86f3e5e"
+        },
+        {
+          "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/C/limited-corrected-c128-fault00-20261104T080953156152Z/assembled-image.hex",
+          "sha256": "dc9af0576de8bb1327494ccc17a6f7f56a92b4ff1a84d79865f3a1b96ece82bf"
+        },
+        {
+          "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/C/limited-corrected-c128-fault00-20261104T080953156152Z/assembled-image.rows.hex",
+          "sha256": "b806ce3e41178299dd51456b967112e6c2d86d38cd72f099bf9bb657384912b5"
+        },
+        {
+          "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/C/limited-corrected-c128-fault00-20261104T080953156152Z/assembled-image.meta.json",
+          "sha256": "ca27e69954ecf0b75fa828685d33ef9317d0a53d7c3238b63b50a23e100c62a0"
+        },
+        {
+          "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/C/limited-corrected-c128-fault00-20261104T080953156152Z/assemble.stdout.log",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/C/limited-corrected-c128-fault00-20261104T080953156152Z/assemble.stderr.log",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/C/limited-corrected-c128-fault00-20261104T080953156152Z/stimulus.mem",
+          "sha256": "bd3d84ed22f4fb415e4927085615c1e7f9307baff87c5f485bde06ae71ee66ba"
+        },
+        {
+          "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/C/limited-corrected-c128-fault00-20261104T080953156152Z/stimulus-ledger.json",
+          "sha256": "efd4164ff7c8dde047059582ff7613a5f144e22f390af5d72ed97e5c790ee76a"
+        },
+        {
+          "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/C/limited-corrected-c128-fault00-20261104T080953156152Z/public-materializer.json",
+          "sha256": "e42af8d0d407321c77a77b98bc5b62c881b2ff95f2bd3ad2ccccc4fdffa3bd54"
+        },
+        {
+          "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/C/limited-corrected-c128-fault00-20261104T080953156152Z/public-materialize.stdout.log",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/C/limited-corrected-c128-fault00-20261104T080953156152Z/public-materialize.stderr.log",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/C/limited-corrected-c128-fault00-20261104T080953156152Z/simulation.vvp",
+          "sha256": "a4dc901653fb4f0a7c7b36dd02784fcb9faaffd00c8b935ffae9982c350dbdfa"
+        },
+        {
+          "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/C/limited-corrected-c128-fault00-20261104T080953156152Z/compile.stdout.log",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/C/limited-corrected-c128-fault00-20261104T080953156152Z/compile.stderr.log",
+          "sha256": "172f25407b6ff7aef2106e681dbc997cf7ebd05e5356b9bc8d3e3766b4397d39"
+        },
+        {
+          "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/C/limited-corrected-c128-fault00-20261104T080953156152Z/trace.jsonl",
+          "sha256": "d813d575d1b8de7f32f76ba56feea379e7af9d95afd089fd2d3464f59f395e03"
+        },
+        {
+          "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/C/limited-corrected-c128-fault00-20261104T080953156152Z/trace.vcd",
+          "sha256": "69a21880c375948961685a78a6c8ba39be1b18adaf11e8bca8f3ba3554399b13"
+        },
+        {
+          "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/C/limited-corrected-c128-fault00-20261104T080953156152Z/native.stdout.log",
+          "sha256": "4230415a6cd4d7f274338603e15abe6ca5dc396edae2b30aa851ec4ee96e79b9"
+        },
+        {
+          "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/C/limited-corrected-c128-fault00-20261104T080953156152Z/native.stderr.log",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "all_live_frozen_produced_hashes_match": true,
+      "inventory_files": 440,
+      "image_mode": "manual-raw",
+      "legacy_smoke": false,
+      "candidate_sha256": "1ff81bd578b7334f0573c4c83f8de8d17367d7932b4acc80924ac247ee89a253",
+      "profile_sha256": "a142d8cfa1156906905f2350be173c19b4b233cbe710c9f6ff1e59ea448cb085",
+      "readiness_sha256": "33889e5f99a5a03020b6a7e95ddce014cee68541e7b628a331c052caf86a4831",
+      "outer_execution_receipt": {
+        "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/C/limited-corrected-execute-outer-20261104T082247164544Z-02-c128-fault00.json",
+        "sha256": "e7a300f8f91a911298de2645318250555f107364969213dbde134010e92e1450",
+        "bytes": 4638
+      },
+      "outer_execution_command": {
+        "argv": [
+          "/home/dev/protocol-emulator-asic/scripts/run-tool.sh",
+          "/home/dev/protocol-emulator-asic/.venv/bin/python",
+          "/home/dev/protocol-emulator-asic/examples/g2-evaluation-harness/c128-execution/run-expanded.py",
+          "--authorization",
+          "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/root-current-execution-authorization.json",
+          "execute",
+          "--attempt",
+          "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/C/limited-corrected-c128-fault00-20261104T080953156152Z"
+        ],
+        "cwd": "/home/dev/protocol-emulator-asic",
+        "command": "/home/dev/protocol-emulator-asic/scripts/run-tool.sh /home/dev/protocol-emulator-asic/.venv/bin/python /home/dev/protocol-emulator-asic/examples/g2-evaluation-harness/c128-execution/run-expanded.py --authorization /home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/root-current-execution-authorization.json execute --attempt /home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/C/limited-corrected-c128-fault00-20261104T080953156152Z",
+        "started_utc": "2026-11-04T08:24:08.371704+00:00",
+        "finished_utc": "2026-11-04T08:24:46.593813+00:00",
+        "exit_code": 1,
+        "duration_seconds": 18.615327623992926,
+        "stdout_log": {
+          "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/C/limited-corrected-execute-outer-20261104T082247164544Z-02-c128-fault00.stdout.log",
+          "sha256": "b28af1bf27a7ddab62b95b0c2e93cd7c8ba566ee00f50246eafd6796501bc938",
+          "bytes": 388
+        },
+        "stderr_log": {
+          "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/C/limited-corrected-execute-outer-20261104T082247164544Z-02-c128-fault00.stderr.log",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        }
+      }
+    }
+  ],
+  "unstarted_prepared_cases": [
+    {
+      "case_id": "c128-fault01",
+      "order": 3,
+      "attempt_path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/C/limited-corrected-c128-fault01-20261104T080953156152Z",
+      "status": "NOT_EXECUTED_WHOLE_SERIES_STOP",
+      "original_prepared_manifest": {
+        "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/C/limited-corrected-c128-fault01-20261104T080953156152Z/manifest.json",
+        "sha256": "3be2d8d32497d2b2a66df4ea311818aaae9bcce521b3859daf17374f0b1969ce",
+        "bytes": 281428
+      },
+      "source_inventory": {
+        "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/C/limited-corrected-c128-fault01-20261104T080953156152Z/source-inventory.json",
+        "sha256": "c6050dc9e541f2fe76692b358059654055cc8110bb78568b4543f092b463c899",
+        "bytes": 303265
+      },
+      "command_plan": {
+        "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/C/limited-corrected-c128-fault01-20261104T080953156152Z/command-plan.json",
+        "sha256": "d229cf0eb0aa356ea878558a040a1a6458fe2666d62ce1ef017d3018deadf78d",
+        "bytes": 11226
+      },
+      "commands": [],
+      "native_exit_code": null,
+      "execution_claim_absent": true,
+      "checker_start_absent": true,
+      "all_original_prepared_bindings_and_live_frozen_hashes_match": true
+    },
+    {
+      "case_id": "c128-fault-unused11",
+      "order": 4,
+      "attempt_path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/C/limited-corrected-c128-fault-unused11-20261104T080953156152Z",
+      "status": "NOT_EXECUTED_WHOLE_SERIES_STOP",
+      "original_prepared_manifest": {
+        "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/C/limited-corrected-c128-fault-unused11-20261104T080953156152Z/manifest.json",
+        "sha256": "25f74dd3d304d0a103d1bd76901120dcf133e769b066c41f7a7d9be6e9501a74",
+        "bytes": 284228
+      },
+      "source_inventory": {
+        "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/C/limited-corrected-c128-fault-unused11-20261104T080953156152Z/source-inventory.json",
+        "sha256": "ea00193e49dc487a0469e1c71d86d8195fdb58e02d7dc11cdcc9494f846179c2",
+        "bytes": 306345
+      },
+      "command_plan": {
+        "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/C/limited-corrected-c128-fault-unused11-20261104T080953156152Z/command-plan.json",
+        "sha256": "7c37feafcc1459779905113a1197214787b7c2b0251700a41e61eb8a5f462f35",
+        "bytes": 11464
+      },
+      "commands": [],
+      "native_exit_code": null,
+      "execution_claim_absent": true,
+      "checker_start_absent": true,
+      "all_original_prepared_bindings_and_live_frozen_hashes_match": true
+    },
+    {
+      "case_id": "c128-runread-gpio",
+      "order": 5,
+      "attempt_path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/C/limited-corrected-c128-runread-gpio-20261104T080953156152Z",
+      "status": "NOT_EXECUTED_WHOLE_SERIES_STOP",
+      "original_prepared_manifest": {
+        "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/C/limited-corrected-c128-runread-gpio-20261104T080953156152Z/manifest.json",
+        "sha256": "56a3492684c5dfbbc5e5b721d5bbf0fcfd6e0f92cd19eb966f21cf813a4074e0",
+        "bytes": 283428
+      },
+      "source_inventory": {
+        "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/C/limited-corrected-c128-runread-gpio-20261104T080953156152Z/source-inventory.json",
+        "sha256": "32cf1d4e2908bf0138b5ffd5d782c3244b676e5964719375d2caef2253c02257",
+        "bytes": 305465
+      },
+      "command_plan": {
+        "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/C/limited-corrected-c128-runread-gpio-20261104T080953156152Z/command-plan.json",
+        "sha256": "845371d4224e1b9244d7053ef7b8e9a2fbb31c3dfb6a8ce638d021c3a5b0981e",
+        "bytes": 11396
+      },
+      "commands": [],
+      "native_exit_code": null,
+      "execution_claim_absent": true,
+      "checker_start_absent": true,
+      "all_original_prepared_bindings_and_live_frozen_hashes_match": true
+    },
+    {
+      "case_id": "c128-runread-tx-response",
+      "order": 6,
+      "attempt_path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/C/limited-corrected-c128-runread-tx-response-20261104T080953156152Z",
+      "status": "NOT_EXECUTED_WHOLE_SERIES_STOP",
+      "original_prepared_manifest": {
+        "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/C/limited-corrected-c128-runread-tx-response-20261104T080953156152Z/manifest.json",
+        "sha256": "d47b4671752b0ed42a748851cdf2eb47fe6871751a999b0f95621854dcc97b2b",
+        "bytes": 286228
+      },
+      "source_inventory": {
+        "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/C/limited-corrected-c128-runread-tx-response-20261104T080953156152Z/source-inventory.json",
+        "sha256": "08f8692b4c6163f6e56149cc793ef5d66090e0d0e1594119329499319a5917b9",
+        "bytes": 308545
+      },
+      "command_plan": {
+        "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/C/limited-corrected-c128-runread-tx-response-20261104T080953156152Z/command-plan.json",
+        "sha256": "84a5cc0dc1f99875306251871edd425891a83037977ed646f883ecca1a3b49c0",
+        "bytes": 11634
+      },
+      "commands": [],
+      "native_exit_code": null,
+      "execution_claim_absent": true,
+      "checker_start_absent": true,
+      "all_original_prepared_bindings_and_live_frozen_hashes_match": true
+    }
+  ],
+  "failure_readback": {
+    "case": "c128-fault00",
+    "producer_exit_codes": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "native_exit_code": 0,
+    "independent_checker_exit_code": 1,
+    "accepted": false,
+    "checks": 21902,
+    "errors": [
+      "RUN cannot extend beyond fixed window running",
+      "immediate callback actual resolved wire",
+      "immediate callback actual resolved wire",
+      "immediate callback actual resolved wire"
+    ],
+    "interpretation": "Recorded exact frozen checker rejection only. No root-cause attribution or source/checker/stimulus repair attempted. Independent read/hash-only review required."
+  },
+  "outcome_boundaries": [
+    "Corrected initial scalar smoke accepted=true by unchanged590ef checker,54767checks; root independent post-execution hash/evidence review still required.",
+    "First narrow fault00 completed all producer steps/native exit0 but independent checker rejected. This is not a passing regression or corrected-source suite acceptance.",
+    "Remaining four narrow cases retain untouched prepared manifests with empty commands/native null and no execution/checker-start claim.",
+    "Do not aggregate historical a7ddf3 smoke across corrected1ff81 image. No G2/all-three/protocol/physical acceptance claimed."
+  ],
+  "final_passive_checks": {
+    "both_completed_producer_manifest_bytes_and_shas_bound_by_separate_checker_receipts": true,
+    "both_manifest_sources_artifacts_produced_logs_and_inventory_live_frozen_hashes_match": true,
+    "all_unstarted_prepared_hashes_match": true,
+    "root_unchanged_at_terminal": true,
+    "no_project_code_import_or_functional_check_outside_exact_authorized_runners": true
+  },
+  "changes": {
+    "source_edits": [],
+    "constants_changed": [],
+    "Q_change": 0,
+    "root_authority_edits": []
+  },
+  "assumptions": [
+    "Exact unchanged profile a142 and corrected candidate1ff81 remain authoritative.",
+    "Literal path+SHA readiness roles are required; equal-hash aliases or flattened trees are not substitutes.",
+    "Known tools were passively rehashed; whole OS/packages/shared libraries/kernel hermeticity is not claimed."
+  ],
+  "remaining_blockers": [
+    "Root independent read/hash-only audit of exact initial result and failed narrow attempt.",
+    "No further C execution, source edits, retries, refreeze or preparation without new explicit root disposition/grants."
+  ],
+  "next_action": "WAIT. No further tools/project commands/checker/DUT reruns."
+}

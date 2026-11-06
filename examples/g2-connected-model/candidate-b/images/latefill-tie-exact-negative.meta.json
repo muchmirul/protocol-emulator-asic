@@ -1,0 +1,122 @@
+{
+  "format": "candidate-b64-experimental-v1",
+  "status": "assembled-not-execution-or-timing-qualified",
+  "architecture_id": null,
+  "image_format_revision": null,
+  "identifier_status": "experimental encoding; no assigned G1 transport identifiers",
+  "capacity_bytes": 256,
+  "image_bytes": 32,
+  "row_count": 4,
+  "entry_row": 0,
+  "entry_byte_offset": 0,
+  "crc16_ccitt_false": "8f66",
+  "sha256": "63ecd2a3c91a6717a3321243b14bea65327ec925dc062391e7910e0d7bc1cf81",
+  "byte_order": "little-endian eight-byte rows; hex is one physical-address byte per line",
+  "labels": {
+    "anchor": {
+      "row": 0,
+      "byte_address": 0
+    },
+    "tie": {
+      "row": 1,
+      "byte_address": 8
+    },
+    "after": {
+      "row": 2,
+      "byte_address": 16
+    },
+    "done": {
+      "row": 3,
+      "byte_address": 24
+    }
+  },
+  "experiment": {
+    "purpose": "lastfill-retirement tie must require old-valid promotion; next due1 cannot fire"
+  },
+  "pin_policy": {},
+  "rows": [
+    {
+      "row": 0,
+      "byte_address": 0,
+      "label": "anchor",
+      "kind": "SET",
+      "word_hex": "8100000000002000",
+      "bytes_hex": "0020000000000081",
+      "fields": {
+        "target": 1,
+        "W": 0,
+        "D": 0,
+        "O": 0,
+        "route_write": 0,
+        "route_enable": 0,
+        "route_pin": 0,
+        "route_open_drain": 0,
+        "L0_write": 0,
+        "L0_value": 0,
+        "L1_write": 0,
+        "L1_value": 0,
+        "phase_reset": 1,
+        "wait_origin_reset": 0
+      },
+      "note": ""
+    },
+    {
+      "row": 1,
+      "byte_address": 8,
+      "label": "tie",
+      "kind": "ACT",
+      "word_hex": "0002300000000000",
+      "bytes_hex": "0000000000300200",
+      "fields": {
+        "due": 17,
+        "phase_reset": 1,
+        "flow": 0,
+        "target": 0,
+        "W": 0,
+        "D": 0,
+        "O": 0,
+        "input_pin": 0,
+        "lsb_first": 0,
+        "serial_mode": 0,
+        "drive": 0
+      },
+      "note": ""
+    },
+    {
+      "row": 2,
+      "byte_address": 16,
+      "label": "after",
+      "kind": "ACT",
+      "word_hex": "0000200010101000",
+      "bytes_hex": "0010101000200000",
+      "fields": {
+        "due": 1,
+        "phase_reset": 0,
+        "flow": 0,
+        "target": 0,
+        "W": 1,
+        "D": 1,
+        "O": 1,
+        "input_pin": 0,
+        "lsb_first": 0,
+        "serial_mode": 0,
+        "drive": 0
+      },
+      "note": ""
+    },
+    {
+      "row": 3,
+      "byte_address": 24,
+      "label": "done",
+      "kind": "TERM",
+      "word_hex": "a010000000000000",
+      "bytes_hex": "00000000000010a0",
+      "fields": {
+        "fault": 0,
+        "reason": 1
+      },
+      "note": ""
+    }
+  ],
+  "source": "/home/dev/protocol-emulator-asic/examples/g2-connected-model/candidate-b/programs/latefill-tie-exact-negative.json"
+}

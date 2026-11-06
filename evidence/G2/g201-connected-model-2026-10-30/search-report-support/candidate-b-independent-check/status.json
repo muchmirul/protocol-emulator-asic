@@ -1,0 +1,17 @@
+{
+  "status": "first_scope_complete",
+  "tested_core_sha256": "fc9e90d4717e9437d1753fec85fd23cc405ac95f131355300d7a0ebff5b5a6af",
+  "positive_cases": 20,
+  "positive_assertions": 28892,
+  "expected_negative_failures": 3,
+  "authoritative_report": "results-final-pin-checks.json",
+  "next_scope": "Multibyte SPI followup proposed; no result yet",
+  "limitations": [
+    "Single byte/frame only; interbyte/CS-high gaps and16byte limit not yet checked",
+    "No UART RX or baud/start-phase/jitter corner sweep",
+    "No input synchronizer/filter, pad/board/electrical or physical timing qualification",
+    "No full host CRC/COMMIT/START epoch, reset release, watchdog/STOP matrix",
+    "Parent directed model semantic negative tests are separate from these pin tests",
+    "Not full G1/G2 acceptance or independent human certification"
+  ]
+}

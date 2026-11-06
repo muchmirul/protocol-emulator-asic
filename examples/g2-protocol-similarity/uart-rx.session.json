@@ -1,0 +1,4036 @@
+{
+  "format": "chipsim-hdl-debug-session",
+  "version": 1,
+  "recording": {
+    "format": "chipsim-hdl-debug",
+    "version": 1,
+    "run": {
+      "id": "2d61b968-b75e-44fa-8282-0fdc818a4f7b",
+      "name": "UART reference rx",
+      "language": "verilog",
+      "project": {
+        "format": "chipsim-hdl-project",
+        "version": 1,
+        "name": "UART reference rx",
+        "language": "verilog",
+        "standard": "2012",
+        "sources": [
+          "uart_reference.sv",
+          "uart_rx_tb.sv"
+        ],
+        "top": "uart_rx_tb",
+        "parameters": {
+          "CASE": 0
+        },
+        "waveform": "trace.vcd",
+        "timeoutMs": 10000,
+        "includeDirs": [],
+        "assets": []
+      },
+      "tools": [
+        {
+          "command": "/home/dev/.local/share/chipsim-debug-tools/iverilog/bin/iverilog",
+          "available": true,
+          "version": "Icarus Verilog version 12.0 (stable) ()",
+          "reason": null
+        },
+        {
+          "command": "/home/dev/.local/share/chipsim-debug-tools/iverilog/bin/vvp",
+          "available": true,
+          "version": "Icarus Verilog runtime version 12.0 (stable) ()",
+          "reason": null
+        },
+        {
+          "instrumentation": "chipsim-1",
+          "source": {
+            "iverilog": "v12_0",
+            "ghdl": "v4.1.0"
+          }
+        }
+      ],
+      "instrumentation": "chipsim-1"
+    },
+    "timescale": {
+      "magnitude": "1",
+      "unit": "ps"
+    },
+    "sources": [
+      {
+        "id": "source:uart_reference.sv",
+        "path": "uart_reference.sv",
+        "text": "`timescale 1ns/1ps\n// Event-driven study only: all # delays are non-synthesizable fixture scheduling.\nmodule uart_reference_tx #(parameter realtime BIT_NS=8680.556)(\n    input wire request, input wire [7:0] source_byte,\n    output reg drive_level=1, output reg drive_oe=1,\n    output reg busy=0, output reg complete=0, output reg [3:0] bit_index=0);\n    integer k;\n    always @(posedge request) begin\n        busy=1; complete=0; drive_level=0; bit_index=0;\n        #(BIT_NS);\n        for(k=0;k<8;k=k+1) begin\n            bit_index=k+1; drive_level=source_byte[k]; #(BIT_NS);\n        end\n        bit_index=9; drive_level=1; #(BIT_NS);\n        busy=0; complete=1;\n    end\nendmodule\n\nmodule uart_reference_rx #(parameter realtime SAMPLE_BIT_NS=8680.556)(\n    input wire observed_input,\n    output reg sample_strobe=0, output reg [3:0] sample_index=0,\n    output reg [7:0] partial_byte=0, output reg [7:0] received_byte=0,\n    output reg byte_valid=0, output reg framing_fault=0,\n    output reg [3:0] false_start_count=0, output reg start_seen=0);\n    integer k;\n    initial begin\n        forever begin\n            @(negedge observed_input);\n            if (!framing_fault) begin\n                start_seen=1; sample_index=0; partial_byte=0;\n                #(SAMPLE_BIT_NS/2.0);\n                sample_strobe=1;\n                if (observed_input != 0) begin\n                    false_start_count=false_start_count+1;\n                    $display(\"RX_FALSE_START t_ns=%0.3f\", $realtime);\n                    #0.001; sample_strobe=0;\n                end else begin\n                    #0.001; sample_strobe=0;\n                    for(k=0;k<8;k=k+1) begin\n                        #(SAMPLE_BIT_NS-0.001);\n                        sample_index=k+1; sample_strobe=1;\n                        partial_byte[k]=observed_input;\n                        $display(\"RX_SAMPLE index=%0d pin=%0d partial=%02x t_ns=%0.3f\", k, observed_input,partial_byte,$realtime);\n                        #0.001; sample_strobe=0;\n                    end\n                    #(SAMPLE_BIT_NS-0.001);\n                    sample_index=9; sample_strobe=1;\n                    if (observed_input == 1) begin\n                        received_byte=partial_byte; byte_valid=1;\n                        $display(\"RX_VALID data=%02x t_ns=%0.3f\", received_byte,$realtime);\n                    end else begin\n                        framing_fault=1;\n                        $display(\"RX_FRAMING_FAULT discarded=%02x t_ns=%0.3f\",partial_byte,$realtime);\n                    end\n                    #0.001; sample_strobe=0;\n                end\n            end\n        end\n    end\nendmodule\n\n// Independent finite peer decodes actual observed TX wire; never reads producer state.\nmodule uart_tx_peer_checker #(parameter realtime BIT_NS=8680.556,\n    parameter [7:0] EXPECTED=8'ha6)(input wire pin,\n    output reg checked=0, output reg [7:0] peer_received=0,\n    output reg peer_sample=0, output reg [3:0] peer_index=0);\n    // Digital timestamp state keeps default ChipSim capture binary.\n    localparam integer BIT_PS=8680556;\n    reg [63:0] start_ps=0;\n    reg [63:0] edge_delta_ps=0;\n    reg [63:0] nearest_grid_ps=0;\n    reg in_frame=0;\n    integer k;\n    initial begin\n        @(negedge pin); start_ps=$rtoi($realtime*1000.0); in_frame=1;\n        $display(\"TX_PEER_START t_ns=%0.3f\",start_ps/1000.0);\n        #(BIT_NS/2.0); if(pin !== 0) $fatal(1,\"TX start center\");\n        for(k=0;k<8;k=k+1) begin\n            if(k==0) #(BIT_NS); else #(BIT_NS-0.001);\n            peer_index=k; peer_sample=1;\n            peer_received[k]=pin;\n            if(pin !== EXPECTED[k]) $fatal(1,\"TX data center index=%0d\",k);\n            $display(\"TX_PEER_SAMPLE index=%0d pin=%0d t_ns=%0.3f\",k,pin,$realtime);\n            #0.001; peer_sample=0;\n        end\n        #(BIT_NS-0.001);\n        if(pin !== 1) $fatal(1,\"TX stop center\");\n        #(BIT_NS/2.0);\n        if(pin !== 1) $fatal(1,\"TX full stop end\");\n        in_frame=0; checked=1;\n        $display(\"TX_PEER_CHECKED data=%02x frame_ns=%0.3f bit_ns=%0.3f\",peer_received,($realtime*1000.0-start_ps)/1000.0,BIT_NS);\n    end\n    always @(pin) if(in_frame) begin\n        edge_delta_ps=$rtoi($realtime*1000.0)-start_ps;\n        nearest_grid_ps=((edge_delta_ps+BIT_PS/2)/BIT_PS)*BIT_PS;\n        if ((edge_delta_ps>nearest_grid_ps+2) || (nearest_grid_ps>edge_delta_ps+2))\n            $fatal(1,\"TX off-grid pin edge t=%0.3f\",$realtime);\n        $display(\"TX_PEER_EDGE level=%0d offset_ns=%0.3f\",pin,edge_delta_ps/1000.0);\n    end\nendmodule\n",
+        "sha256": "26dd206887304b9d0754adebce5802811b04923587750f29d0a8fb46df446f18"
+      },
+      {
+        "id": "source:uart_rx_tb.sv",
+        "path": "uart_rx_tb.sv",
+        "text": "`timescale 1ns/1ps\n// The external peer emits one finite frame. It does not read receiver internals.\nmodule uart_rx_tb;\n    parameter integer CASE=0; // 0 clean; 1 short false start then clean; 2 bad stop\n    localparam realtime LOCAL_BIT_NS=8680.556;\n    localparam realtime PEER_BIT_NS=8594.609; // +1% baud, rounded to 1ps\n    reg [7:0] peer_source_byte=8'h5b;\n    reg peer_drive_level=1;\n    reg peer_drive_oe=1;\n    wire rx_pin=peer_drive_oe ? peer_drive_level : 1'b1;\n    wire rx_observed_input=rx_pin;\n    wire sample_strobe, byte_valid, framing_fault, start_seen;\n    wire [3:0] sample_index, false_start_count;\n    wire [7:0] partial_byte, received_byte;\n    reg peer_frame_done=0;\n    reg peer_real_start=0;\n    integer k;\n    uart_reference_rx receiver(rx_observed_input,sample_strobe,sample_index,partial_byte,received_byte,byte_valid,framing_fault,false_start_count,start_seen);\n    initial begin\n        $dumpfile(\"trace.vcd\"); $dumpvars(0,uart_rx_tb);\n        #(LOCAL_BIT_NS+1373.0);\n        if(CASE==1) begin\n            peer_drive_level=0; #1736.111; peer_drive_level=1;\n            #(2.0*LOCAL_BIT_NS+1373.0);\n        end\n        peer_real_start=1; peer_drive_level=0;\n        $display(\"RX_PEER_START case=%0d data=%02x t_ns=%0.3f bit_ns=%0.3f\",CASE,peer_source_byte,$realtime,PEER_BIT_NS);\n        #(PEER_BIT_NS);\n        for(k=0;k<8;k=k+1) begin\n            peer_drive_level=peer_source_byte[k]; #(PEER_BIT_NS);\n        end\n        peer_drive_level=(CASE==2)?0:1;\n        #(PEER_BIT_NS); peer_drive_level=1; peer_frame_done=1;\n    end\n    // Independent checks wait actual wire events; no expected schedule from producer.\n    reg [63:0] real_start_ps=0;\n    reg [63:0] publish_ps=0;\n    reg [63:0] check_sample_ps=0;\n    reg [63:0] edge_offset_ps=0;\n    reg [63:0] nearest_edge_ps=0;\n    reg check_frame_active=0;\n    localparam integer LOCAL_BIT_PS=8680556;\n    localparam integer CHECK_PEER_BIT_PS=8594609;\n    integer sample_count=0;\n    always @(posedge sample_strobe) begin\n        sample_count=sample_count+1;\n        if(peer_real_start) begin\n            check_sample_ps=$rtoi($realtime*1000.0)-real_start_ps;\n            if(check_sample_ps != LOCAL_BIT_PS/2+sample_index*LOCAL_BIT_PS)\n                $fatal(1,\"RX sample off center index=%0d\",sample_index);\n            if(sample_index>=1 && sample_index<=8 && rx_observed_input !== ((8'h5b >> (sample_index-1)) & 1'b1))\n                $fatal(1,\"RX actual pin data mismatch\");\n            if(sample_index==9 && rx_observed_input !== ((CASE==2)?1'b0:1'b1))\n                $fatal(1,\"RX actual stop mismatch\");\n        end\n        $display(\"RX_CHECK_SAMPLE index=%0d observed=%0d t_ns=%0.3f\",sample_index,rx_observed_input,$realtime);\n    end\n    always @(posedge byte_valid) begin\n        publish_ps=$rtoi($realtime*1000.0);\n        if(CASE==2) $fatal(1,\"invalid stop published a byte\");\n        if(received_byte !== 8'h5b) $fatal(1,\"RX byte mismatch\");\n        if(!peer_real_start) $fatal(1,\"false start published byte\");\n        if((publish_ps-real_start_ps < 9.49*LOCAL_BIT_PS) || (publish_ps-real_start_ps > 9.51*LOCAL_BIT_PS))\n            $fatal(1,\"RX stop sample timing\");\n    end\n    // Separate line-timing requirements: actual wire edges must fit +1% peer grid.\n    always @(rx_pin) if(check_frame_active) begin\n        edge_offset_ps=$rtoi($realtime*1000.0)-real_start_ps;\n        nearest_edge_ps=((edge_offset_ps+CHECK_PEER_BIT_PS/2)/CHECK_PEER_BIT_PS)*CHECK_PEER_BIT_PS;\n        if(edge_offset_ps>nearest_edge_ps+2 || nearest_edge_ps>edge_offset_ps+2)\n            $fatal(1,\"RX peer off-grid actual edge\");\n        $display(\"RX_PIN_EDGE level=%0d offset_ns=%0.3f\",rx_pin,edge_offset_ps/1000.0);\n    end\n    initial begin\n        // Observe start(s) only, not transmitter delay control.\n        @(negedge rx_pin);\n        if(CASE==1) begin\n            @(posedge rx_pin);\n            #(LOCAL_BIT_NS); // after half-bit validation, before next genuine start\n            if(byte_valid || false_start_count!=1 || framing_fault) $fatal(1,\"short start handling\");\n            @(negedge rx_pin);\n        end\n        real_start_ps=$rtoi($realtime*1000.0); check_frame_active=1;\n        #(10.0*CHECK_PEER_BIT_PS/1000.0+10.0);\n        check_frame_active=0;\n        if(!peer_frame_done || rx_pin!==1) $fatal(1,\"RX finite peer full frame\");\n        if(sample_count != ((CASE==1)?11:10)) $fatal(1,\"RX sample count\");\n        if(CASE==2) begin\n            if(byte_valid || !framing_fault || received_byte!==0) $fatal(1,\"bad stop must discard\");\n        end else begin\n            if(!byte_valid || framing_fault || received_byte!==8'h5b) $fatal(1,\"clean RX result\");\n        end\n        if(false_start_count != ((CASE==1)?1:0)) $fatal(1,\"false start count\");\n        $display(\"PASS UART_RX case=%0d valid=%0d byte=%02x fault=%0d false_starts=%0d samples=%0d\",CASE,byte_valid,received_byte,framing_fault,false_start_count,sample_count);\n        #100; $finish;\n    end\n    initial begin #150000; $fatal(1,\"RX bounded timeout\"); end\nendmodule\n",
+        "sha256": "a18e0952996a68a084f8995b565fc06c2a05e92c50104ebd0889e9cfec9fb0ad"
+      }
+    ],
+    "design": {
+      "objects": [
+        {
+          "kind": "instance",
+          "id": "b:$unit",
+          "path": "$unit",
+          "scopeType": 6,
+          "source": null,
+          "label": "$unit"
+        },
+        {
+          "kind": "instance",
+          "id": "b:uart_rx_tb",
+          "path": "uart_rx_tb",
+          "scopeType": 0,
+          "source": {
+            "file": "source:uart_rx_tb.sv",
+            "line": 3
+          },
+          "label": "uart_rx_tb"
+        },
+        {
+          "kind": "signal",
+          "id": "s:uart_rx_tb._ivl_0",
+          "path": "uart_rx_tb._ivl_0",
+          "dataType": 3,
+          "width": 1,
+          "signed": false,
+          "mode": 0,
+          "local": true,
+          "variable": false,
+          "left": 0,
+          "right": 0,
+          "source": {
+            "file": "source:uart_rx_tb.sv",
+            "line": 10
+          },
+          "label": "uart_rx_tb._ivl_0",
+          "observed": false,
+          "parent": "b:uart_rx_tb"
+        },
+        {
+          "kind": "signal",
+          "id": "s:uart_rx_tb.byte_valid",
+          "path": "uart_rx_tb.byte_valid",
+          "dataType": 4,
+          "width": 1,
+          "signed": false,
+          "mode": 0,
+          "local": false,
+          "variable": false,
+          "source": {
+            "file": "source:uart_rx_tb.sv",
+            "line": 12
+          },
+          "label": "uart_rx_tb.byte_valid",
+          "observed": true,
+          "parent": "b:uart_rx_tb"
+        },
+        {
+          "kind": "signal",
+          "id": "s:uart_rx_tb.check_frame_active",
+          "path": "uart_rx_tb.check_frame_active",
+          "dataType": 4,
+          "width": 1,
+          "signed": false,
+          "mode": 0,
+          "local": false,
+          "variable": true,
+          "source": {
+            "file": "source:uart_rx_tb.sv",
+            "line": 41
+          },
+          "label": "uart_rx_tb.check_frame_active",
+          "observed": true,
+          "parent": "b:uart_rx_tb"
+        },
+        {
+          "kind": "signal",
+          "id": "s:uart_rx_tb.check_sample_ps",
+          "path": "uart_rx_tb.check_sample_ps",
+          "dataType": 4,
+          "width": 64,
+          "signed": false,
+          "mode": 0,
+          "local": false,
+          "variable": true,
+          "left": 63,
+          "right": 0,
+          "source": {
+            "file": "source:uart_rx_tb.sv",
+            "line": 38
+          },
+          "label": "uart_rx_tb.check_sample_ps",
+          "observed": true,
+          "parent": "b:uart_rx_tb"
+        },
+        {
+          "kind": "signal",
+          "id": "s:uart_rx_tb.edge_offset_ps",
+          "path": "uart_rx_tb.edge_offset_ps",
+          "dataType": 4,
+          "width": 64,
+          "signed": false,
+          "mode": 0,
+          "local": false,
+          "variable": true,
+          "left": 63,
+          "right": 0,
+          "source": {
+            "file": "source:uart_rx_tb.sv",
+            "line": 39
+          },
+          "label": "uart_rx_tb.edge_offset_ps",
+          "observed": true,
+          "parent": "b:uart_rx_tb"
+        },
+        {
+          "kind": "signal",
+          "id": "s:uart_rx_tb.false_start_count",
+          "path": "uart_rx_tb.false_start_count",
+          "dataType": 4,
+          "width": 4,
+          "signed": false,
+          "mode": 0,
+          "local": false,
+          "variable": false,
+          "left": 3,
+          "right": 0,
+          "source": {
+            "file": "source:uart_rx_tb.sv",
+            "line": 13
+          },
+          "label": "uart_rx_tb.false_start_count",
+          "observed": true,
+          "parent": "b:uart_rx_tb"
+        },
+        {
+          "kind": "signal",
+          "id": "s:uart_rx_tb.framing_fault",
+          "path": "uart_rx_tb.framing_fault",
+          "dataType": 4,
+          "width": 1,
+          "signed": false,
+          "mode": 0,
+          "local": false,
+          "variable": false,
+          "source": {
+            "file": "source:uart_rx_tb.sv",
+            "line": 12
+          },
+          "label": "uart_rx_tb.framing_fault",
+          "observed": true,
+          "parent": "b:uart_rx_tb"
+        },
+        {
+          "kind": "signal",
+          "id": "s:uart_rx_tb.k",
+          "path": "uart_rx_tb.k",
+          "dataType": 4,
+          "width": 32,
+          "signed": true,
+          "mode": 0,
+          "local": false,
+          "variable": true,
+          "left": 31,
+          "right": 0,
+          "source": {
+            "file": "source:uart_rx_tb.sv",
+            "line": 17
+          },
+          "label": "uart_rx_tb.k",
+          "observed": true,
+          "parent": "b:uart_rx_tb"
+        },
+        {
+          "kind": "signal",
+          "id": "s:uart_rx_tb.nearest_edge_ps",
+          "path": "uart_rx_tb.nearest_edge_ps",
+          "dataType": 4,
+          "width": 64,
+          "signed": false,
+          "mode": 0,
+          "local": false,
+          "variable": true,
+          "left": 63,
+          "right": 0,
+          "source": {
+            "file": "source:uart_rx_tb.sv",
+            "line": 40
+          },
+          "label": "uart_rx_tb.nearest_edge_ps",
+          "observed": true,
+          "parent": "b:uart_rx_tb"
+        },
+        {
+          "kind": "signal",
+          "id": "s:uart_rx_tb.partial_byte",
+          "path": "uart_rx_tb.partial_byte",
+          "dataType": 4,
+          "width": 8,
+          "signed": false,
+          "mode": 0,
+          "local": false,
+          "variable": false,
+          "left": 7,
+          "right": 0,
+          "source": {
+            "file": "source:uart_rx_tb.sv",
+            "line": 14
+          },
+          "label": "uart_rx_tb.partial_byte",
+          "observed": true,
+          "parent": "b:uart_rx_tb"
+        },
+        {
+          "kind": "signal",
+          "id": "s:uart_rx_tb.peer_drive_level",
+          "path": "uart_rx_tb.peer_drive_level",
+          "dataType": 4,
+          "width": 1,
+          "signed": false,
+          "mode": 0,
+          "local": false,
+          "variable": true,
+          "source": {
+            "file": "source:uart_rx_tb.sv",
+            "line": 8
+          },
+          "label": "uart_rx_tb.peer_drive_level",
+          "observed": true,
+          "parent": "b:uart_rx_tb"
+        },
+        {
+          "kind": "signal",
+          "id": "s:uart_rx_tb.peer_drive_oe",
+          "path": "uart_rx_tb.peer_drive_oe",
+          "dataType": 4,
+          "width": 1,
+          "signed": false,
+          "mode": 0,
+          "local": false,
+          "variable": true,
+          "source": {
+            "file": "source:uart_rx_tb.sv",
+            "line": 9
+          },
+          "label": "uart_rx_tb.peer_drive_oe",
+          "observed": true,
+          "parent": "b:uart_rx_tb"
+        },
+        {
+          "kind": "signal",
+          "id": "s:uart_rx_tb.peer_frame_done",
+          "path": "uart_rx_tb.peer_frame_done",
+          "dataType": 4,
+          "width": 1,
+          "signed": false,
+          "mode": 0,
+          "local": false,
+          "variable": true,
+          "source": {
+            "file": "source:uart_rx_tb.sv",
+            "line": 15
+          },
+          "label": "uart_rx_tb.peer_frame_done",
+          "observed": true,
+          "parent": "b:uart_rx_tb"
+        },
+        {
+          "kind": "signal",
+          "id": "s:uart_rx_tb.peer_real_start",
+          "path": "uart_rx_tb.peer_real_start",
+          "dataType": 4,
+          "width": 1,
+          "signed": false,
+          "mode": 0,
+          "local": false,
+          "variable": true,
+          "source": {
+            "file": "source:uart_rx_tb.sv",
+            "line": 16
+          },
+          "label": "uart_rx_tb.peer_real_start",
+          "observed": true,
+          "parent": "b:uart_rx_tb"
+        },
+        {
+          "kind": "signal",
+          "id": "s:uart_rx_tb.peer_source_byte",
+          "path": "uart_rx_tb.peer_source_byte",
+          "dataType": 4,
+          "width": 8,
+          "signed": false,
+          "mode": 0,
+          "local": false,
+          "variable": true,
+          "left": 7,
+          "right": 0,
+          "source": {
+            "file": "source:uart_rx_tb.sv",
+            "line": 7
+          },
+          "label": "uart_rx_tb.peer_source_byte",
+          "observed": true,
+          "parent": "b:uart_rx_tb"
+        },
+        {
+          "kind": "signal",
+          "id": "s:uart_rx_tb.publish_ps",
+          "path": "uart_rx_tb.publish_ps",
+          "dataType": 4,
+          "width": 64,
+          "signed": false,
+          "mode": 0,
+          "local": false,
+          "variable": true,
+          "left": 63,
+          "right": 0,
+          "source": {
+            "file": "source:uart_rx_tb.sv",
+            "line": 37
+          },
+          "label": "uart_rx_tb.publish_ps",
+          "observed": true,
+          "parent": "b:uart_rx_tb"
+        },
+        {
+          "kind": "signal",
+          "id": "s:uart_rx_tb.real_start_ps",
+          "path": "uart_rx_tb.real_start_ps",
+          "dataType": 4,
+          "width": 64,
+          "signed": false,
+          "mode": 0,
+          "local": false,
+          "variable": true,
+          "left": 63,
+          "right": 0,
+          "source": {
+            "file": "source:uart_rx_tb.sv",
+            "line": 36
+          },
+          "label": "uart_rx_tb.real_start_ps",
+          "observed": true,
+          "parent": "b:uart_rx_tb"
+        },
+        {
+          "kind": "signal",
+          "id": "s:uart_rx_tb.received_byte",
+          "path": "uart_rx_tb.received_byte",
+          "dataType": 4,
+          "width": 8,
+          "signed": false,
+          "mode": 0,
+          "local": false,
+          "variable": false,
+          "left": 7,
+          "right": 0,
+          "source": {
+            "file": "source:uart_rx_tb.sv",
+            "line": 14
+          },
+          "label": "uart_rx_tb.received_byte",
+          "observed": true,
+          "parent": "b:uart_rx_tb"
+        },
+        {
+          "kind": "signal",
+          "id": "s:uart_rx_tb.rx_observed_input",
+          "path": "uart_rx_tb.rx_observed_input",
+          "dataType": 4,
+          "width": 1,
+          "signed": false,
+          "mode": 0,
+          "local": false,
+          "variable": false,
+          "source": {
+            "file": "source:uart_rx_tb.sv",
+            "line": 11
+          },
+          "label": "uart_rx_tb.rx_observed_input",
+          "observed": true,
+          "parent": "b:uart_rx_tb"
+        },
+        {
+          "kind": "signal",
+          "id": "s:uart_rx_tb.rx_pin",
+          "path": "uart_rx_tb.rx_pin",
+          "dataType": 4,
+          "width": 1,
+          "signed": false,
+          "mode": 0,
+          "local": false,
+          "variable": false,
+          "source": {
+            "file": "source:uart_rx_tb.sv",
+            "line": 10
+          },
+          "label": "uart_rx_tb.rx_pin",
+          "observed": true,
+          "parent": "b:uart_rx_tb"
+        },
+        {
+          "kind": "signal",
+          "id": "s:uart_rx_tb.sample_count",
+          "path": "uart_rx_tb.sample_count",
+          "dataType": 4,
+          "width": 32,
+          "signed": true,
+          "mode": 0,
+          "local": false,
+          "variable": true,
+          "left": 31,
+          "right": 0,
+          "source": {
+            "file": "source:uart_rx_tb.sv",
+            "line": 44
+          },
+          "label": "uart_rx_tb.sample_count",
+          "observed": true,
+          "parent": "b:uart_rx_tb"
+        },
+        {
+          "kind": "signal",
+          "id": "s:uart_rx_tb.sample_index",
+          "path": "uart_rx_tb.sample_index",
+          "dataType": 4,
+          "width": 4,
+          "signed": false,
+          "mode": 0,
+          "local": false,
+          "variable": false,
+          "left": 3,
+          "right": 0,
+          "source": {
+            "file": "source:uart_rx_tb.sv",
+            "line": 13
+          },
+          "label": "uart_rx_tb.sample_index",
+          "observed": true,
+          "parent": "b:uart_rx_tb"
+        },
+        {
+          "kind": "signal",
+          "id": "s:uart_rx_tb.sample_strobe",
+          "path": "uart_rx_tb.sample_strobe",
+          "dataType": 4,
+          "width": 1,
+          "signed": false,
+          "mode": 0,
+          "local": false,
+          "variable": false,
+          "source": {
+            "file": "source:uart_rx_tb.sv",
+            "line": 12
+          },
+          "label": "uart_rx_tb.sample_strobe",
+          "observed": true,
+          "parent": "b:uart_rx_tb"
+        },
+        {
+          "kind": "signal",
+          "id": "s:uart_rx_tb.start_seen",
+          "path": "uart_rx_tb.start_seen",
+          "dataType": 4,
+          "width": 1,
+          "signed": false,
+          "mode": 0,
+          "local": false,
+          "variable": false,
+          "source": {
+            "file": "source:uart_rx_tb.sv",
+            "line": 12
+          },
+          "label": "uart_rx_tb.start_seen",
+          "observed": true,
+          "parent": "b:uart_rx_tb"
+        },
+        {
+          "kind": "signal",
+          "id": "s:uart_rx_tb.CASE",
+          "path": "uart_rx_tb.CASE",
+          "constant": true,
+          "width": 32,
+          "signed": true,
+          "source": {
+            "file": "source:uart_rx_tb.sv",
+            "line": 4
+          },
+          "label": "uart_rx_tb.CASE",
+          "observed": true,
+          "parent": "b:uart_rx_tb"
+        },
+        {
+          "kind": "signal",
+          "id": "s:uart_rx_tb.CHECK_PEER_BIT_PS",
+          "path": "uart_rx_tb.CHECK_PEER_BIT_PS",
+          "constant": true,
+          "width": 32,
+          "signed": true,
+          "source": {
+            "file": "source:uart_rx_tb.sv",
+            "line": 43
+          },
+          "label": "uart_rx_tb.CHECK_PEER_BIT_PS",
+          "observed": true,
+          "parent": "b:uart_rx_tb"
+        },
+        {
+          "kind": "signal",
+          "id": "s:uart_rx_tb.LOCAL_BIT_PS",
+          "path": "uart_rx_tb.LOCAL_BIT_PS",
+          "constant": true,
+          "width": 32,
+          "signed": true,
+          "source": {
+            "file": "source:uart_rx_tb.sv",
+            "line": 42
+          },
+          "label": "uart_rx_tb.LOCAL_BIT_PS",
+          "observed": true,
+          "parent": "b:uart_rx_tb"
+        },
+        {
+          "kind": "operation",
+          "id": "o:logic:0x5b4f4efee7a0",
+          "operation": "logic:5",
+          "width": 1,
+          "source": null,
+          "label": "buffer Z",
+          "parent": "b:uart_rx_tb"
+        },
+        {
+          "kind": "operation",
+          "id": "o:lpm:0x5b4f4efee6a0",
+          "operation": "lpm:5",
+          "width": 1,
+          "source": null,
+          "label": "mux",
+          "parent": "b:uart_rx_tb"
+        },
+        {
+          "kind": "instance",
+          "id": "b:uart_rx_tb.receiver",
+          "path": "uart_rx_tb.receiver",
+          "scopeType": 0,
+          "source": {
+            "file": "source:uart_reference.sv",
+            "line": 19
+          },
+          "label": "uart_rx_tb.receiver",
+          "parent": "b:uart_rx_tb"
+        },
+        {
+          "kind": "signal",
+          "id": "s:uart_rx_tb.receiver.byte_valid",
+          "path": "uart_rx_tb.receiver.byte_valid",
+          "dataType": 4,
+          "width": 1,
+          "signed": false,
+          "mode": 2,
+          "local": false,
+          "variable": true,
+          "source": {
+            "file": "source:uart_reference.sv",
+            "line": 23
+          },
+          "label": "uart_rx_tb.receiver.byte_valid",
+          "observed": true,
+          "parent": "b:uart_rx_tb.receiver"
+        },
+        {
+          "kind": "signal",
+          "id": "s:uart_rx_tb.receiver.false_start_count",
+          "path": "uart_rx_tb.receiver.false_start_count",
+          "dataType": 4,
+          "width": 4,
+          "signed": false,
+          "mode": 2,
+          "local": false,
+          "variable": true,
+          "left": 3,
+          "right": 0,
+          "source": {
+            "file": "source:uart_reference.sv",
+            "line": 24
+          },
+          "label": "uart_rx_tb.receiver.false_start_count",
+          "observed": true,
+          "parent": "b:uart_rx_tb.receiver"
+        },
+        {
+          "kind": "signal",
+          "id": "s:uart_rx_tb.receiver.framing_fault",
+          "path": "uart_rx_tb.receiver.framing_fault",
+          "dataType": 4,
+          "width": 1,
+          "signed": false,
+          "mode": 2,
+          "local": false,
+          "variable": true,
+          "source": {
+            "file": "source:uart_reference.sv",
+            "line": 23
+          },
+          "label": "uart_rx_tb.receiver.framing_fault",
+          "observed": true,
+          "parent": "b:uart_rx_tb.receiver"
+        },
+        {
+          "kind": "signal",
+          "id": "s:uart_rx_tb.receiver.k",
+          "path": "uart_rx_tb.receiver.k",
+          "dataType": 4,
+          "width": 32,
+          "signed": true,
+          "mode": 0,
+          "local": false,
+          "variable": true,
+          "left": 31,
+          "right": 0,
+          "source": {
+            "file": "source:uart_reference.sv",
+            "line": 25
+          },
+          "label": "uart_rx_tb.receiver.k",
+          "observed": true,
+          "parent": "b:uart_rx_tb.receiver"
+        },
+        {
+          "kind": "signal",
+          "id": "s:uart_rx_tb.receiver.observed_input",
+          "path": "uart_rx_tb.receiver.observed_input",
+          "dataType": 4,
+          "width": 1,
+          "signed": false,
+          "mode": 1,
+          "local": false,
+          "variable": false,
+          "source": {
+            "file": "source:uart_reference.sv",
+            "line": 20
+          },
+          "label": "uart_rx_tb.receiver.observed_input",
+          "observed": true,
+          "parent": "b:uart_rx_tb.receiver"
+        },
+        {
+          "kind": "signal",
+          "id": "s:uart_rx_tb.receiver.partial_byte",
+          "path": "uart_rx_tb.receiver.partial_byte",
+          "dataType": 4,
+          "width": 8,
+          "signed": false,
+          "mode": 2,
+          "local": false,
+          "variable": true,
+          "left": 7,
+          "right": 0,
+          "source": {
+            "file": "source:uart_reference.sv",
+            "line": 22
+          },
+          "label": "uart_rx_tb.receiver.partial_byte",
+          "observed": true,
+          "parent": "b:uart_rx_tb.receiver"
+        },
+        {
+          "kind": "signal",
+          "id": "s:uart_rx_tb.receiver.received_byte",
+          "path": "uart_rx_tb.receiver.received_byte",
+          "dataType": 4,
+          "width": 8,
+          "signed": false,
+          "mode": 2,
+          "local": false,
+          "variable": true,
+          "left": 7,
+          "right": 0,
+          "source": {
+            "file": "source:uart_reference.sv",
+            "line": 22
+          },
+          "label": "uart_rx_tb.receiver.received_byte",
+          "observed": true,
+          "parent": "b:uart_rx_tb.receiver"
+        },
+        {
+          "kind": "signal",
+          "id": "s:uart_rx_tb.receiver.sample_index",
+          "path": "uart_rx_tb.receiver.sample_index",
+          "dataType": 4,
+          "width": 4,
+          "signed": false,
+          "mode": 2,
+          "local": false,
+          "variable": true,
+          "left": 3,
+          "right": 0,
+          "source": {
+            "file": "source:uart_reference.sv",
+            "line": 21
+          },
+          "label": "uart_rx_tb.receiver.sample_index",
+          "observed": true,
+          "parent": "b:uart_rx_tb.receiver"
+        },
+        {
+          "kind": "signal",
+          "id": "s:uart_rx_tb.receiver.sample_strobe",
+          "path": "uart_rx_tb.receiver.sample_strobe",
+          "dataType": 4,
+          "width": 1,
+          "signed": false,
+          "mode": 2,
+          "local": false,
+          "variable": true,
+          "source": {
+            "file": "source:uart_reference.sv",
+            "line": 21
+          },
+          "label": "uart_rx_tb.receiver.sample_strobe",
+          "observed": true,
+          "parent": "b:uart_rx_tb.receiver"
+        },
+        {
+          "kind": "signal",
+          "id": "s:uart_rx_tb.receiver.start_seen",
+          "path": "uart_rx_tb.receiver.start_seen",
+          "dataType": 4,
+          "width": 1,
+          "signed": false,
+          "mode": 2,
+          "local": false,
+          "variable": true,
+          "source": {
+            "file": "source:uart_reference.sv",
+            "line": 24
+          },
+          "label": "uart_rx_tb.receiver.start_seen",
+          "observed": true,
+          "parent": "b:uart_rx_tb.receiver"
+        },
+        {
+          "kind": "process",
+          "id": "p:T_0",
+          "processType": 0,
+          "source": {
+            "file": "source:uart_reference.sv",
+            "line": 19
+          },
+          "label": "uart_rx_tb.receiver.initial@19 (p:T_0)",
+          "parent": "b:uart_rx_tb.receiver"
+        },
+        {
+          "kind": "process",
+          "id": "p:T_1",
+          "processType": 0,
+          "source": {
+            "file": "source:uart_reference.sv",
+            "line": 26
+          },
+          "label": "uart_rx_tb.receiver.initial@26 (p:T_1)",
+          "parent": "b:uart_rx_tb.receiver"
+        },
+        {
+          "kind": "process",
+          "id": "p:T_2",
+          "processType": 0,
+          "source": {
+            "file": "source:uart_rx_tb.sv",
+            "line": 3
+          },
+          "label": "uart_rx_tb.initial@3 (p:T_2)",
+          "parent": "b:uart_rx_tb"
+        },
+        {
+          "kind": "process",
+          "id": "p:T_3",
+          "processType": 0,
+          "source": {
+            "file": "source:uart_rx_tb.sv",
+            "line": 19
+          },
+          "label": "uart_rx_tb.initial@19 (p:T_3)",
+          "parent": "b:uart_rx_tb"
+        },
+        {
+          "kind": "process",
+          "id": "p:T_4",
+          "processType": 1,
+          "source": {
+            "file": "source:uart_rx_tb.sv",
+            "line": 45
+          },
+          "label": "uart_rx_tb.always@45 (p:T_4)",
+          "parent": "b:uart_rx_tb"
+        },
+        {
+          "kind": "process",
+          "id": "p:T_5",
+          "processType": 1,
+          "source": {
+            "file": "source:uart_rx_tb.sv",
+            "line": 58
+          },
+          "label": "uart_rx_tb.always@58 (p:T_5)",
+          "parent": "b:uart_rx_tb"
+        },
+        {
+          "kind": "process",
+          "id": "p:T_6",
+          "processType": 1,
+          "source": {
+            "file": "source:uart_rx_tb.sv",
+            "line": 67
+          },
+          "label": "uart_rx_tb.always@67 (p:T_6)",
+          "parent": "b:uart_rx_tb"
+        },
+        {
+          "kind": "process",
+          "id": "p:T_7",
+          "processType": 0,
+          "source": {
+            "file": "source:uart_rx_tb.sv",
+            "line": 74
+          },
+          "label": "uart_rx_tb.initial@74 (p:T_7)",
+          "parent": "b:uart_rx_tb"
+        },
+        {
+          "kind": "process",
+          "id": "p:T_8",
+          "processType": 0,
+          "source": {
+            "file": "source:uart_rx_tb.sv",
+            "line": 97
+          },
+          "label": "uart_rx_tb.initial@97 (p:T_8)",
+          "parent": "b:uart_rx_tb"
+        },
+        {
+          "kind": "port",
+          "id": "port:s:uart_rx_tb.receiver.byte_valid",
+          "path": "uart_rx_tb.receiver.byte_valid",
+          "dataType": 4,
+          "width": 1,
+          "signed": false,
+          "mode": 2,
+          "local": false,
+          "variable": true,
+          "source": {
+            "file": "source:uart_reference.sv",
+            "line": 23
+          },
+          "label": "uart_rx_tb.receiver.byte_valid",
+          "observed": false,
+          "parent": "b:uart_rx_tb.receiver",
+          "direction": "output"
+        },
+        {
+          "kind": "port",
+          "id": "port:s:uart_rx_tb.receiver.false_start_count",
+          "path": "uart_rx_tb.receiver.false_start_count",
+          "dataType": 4,
+          "width": 4,
+          "signed": false,
+          "mode": 2,
+          "local": false,
+          "variable": true,
+          "left": 3,
+          "right": 0,
+          "source": {
+            "file": "source:uart_reference.sv",
+            "line": 24
+          },
+          "label": "uart_rx_tb.receiver.false_start_count",
+          "observed": false,
+          "parent": "b:uart_rx_tb.receiver",
+          "direction": "output"
+        },
+        {
+          "kind": "port",
+          "id": "port:s:uart_rx_tb.receiver.framing_fault",
+          "path": "uart_rx_tb.receiver.framing_fault",
+          "dataType": 4,
+          "width": 1,
+          "signed": false,
+          "mode": 2,
+          "local": false,
+          "variable": true,
+          "source": {
+            "file": "source:uart_reference.sv",
+            "line": 23
+          },
+          "label": "uart_rx_tb.receiver.framing_fault",
+          "observed": false,
+          "parent": "b:uart_rx_tb.receiver",
+          "direction": "output"
+        },
+        {
+          "kind": "port",
+          "id": "port:s:uart_rx_tb.receiver.observed_input",
+          "path": "uart_rx_tb.receiver.observed_input",
+          "dataType": 4,
+          "width": 1,
+          "signed": false,
+          "mode": 1,
+          "local": false,
+          "variable": false,
+          "source": {
+            "file": "source:uart_reference.sv",
+            "line": 20
+          },
+          "label": "uart_rx_tb.receiver.observed_input",
+          "observed": false,
+          "parent": "b:uart_rx_tb.receiver",
+          "direction": "input"
+        },
+        {
+          "kind": "port",
+          "id": "port:s:uart_rx_tb.receiver.partial_byte",
+          "path": "uart_rx_tb.receiver.partial_byte",
+          "dataType": 4,
+          "width": 8,
+          "signed": false,
+          "mode": 2,
+          "local": false,
+          "variable": true,
+          "left": 7,
+          "right": 0,
+          "source": {
+            "file": "source:uart_reference.sv",
+            "line": 22
+          },
+          "label": "uart_rx_tb.receiver.partial_byte",
+          "observed": false,
+          "parent": "b:uart_rx_tb.receiver",
+          "direction": "output"
+        },
+        {
+          "kind": "port",
+          "id": "port:s:uart_rx_tb.receiver.received_byte",
+          "path": "uart_rx_tb.receiver.received_byte",
+          "dataType": 4,
+          "width": 8,
+          "signed": false,
+          "mode": 2,
+          "local": false,
+          "variable": true,
+          "left": 7,
+          "right": 0,
+          "source": {
+            "file": "source:uart_reference.sv",
+            "line": 22
+          },
+          "label": "uart_rx_tb.receiver.received_byte",
+          "observed": false,
+          "parent": "b:uart_rx_tb.receiver",
+          "direction": "output"
+        },
+        {
+          "kind": "port",
+          "id": "port:s:uart_rx_tb.receiver.sample_index",
+          "path": "uart_rx_tb.receiver.sample_index",
+          "dataType": 4,
+          "width": 4,
+          "signed": false,
+          "mode": 2,
+          "local": false,
+          "variable": true,
+          "left": 3,
+          "right": 0,
+          "source": {
+            "file": "source:uart_reference.sv",
+            "line": 21
+          },
+          "label": "uart_rx_tb.receiver.sample_index",
+          "observed": false,
+          "parent": "b:uart_rx_tb.receiver",
+          "direction": "output"
+        },
+        {
+          "kind": "port",
+          "id": "port:s:uart_rx_tb.receiver.sample_strobe",
+          "path": "uart_rx_tb.receiver.sample_strobe",
+          "dataType": 4,
+          "width": 1,
+          "signed": false,
+          "mode": 2,
+          "local": false,
+          "variable": true,
+          "source": {
+            "file": "source:uart_reference.sv",
+            "line": 21
+          },
+          "label": "uart_rx_tb.receiver.sample_strobe",
+          "observed": false,
+          "parent": "b:uart_rx_tb.receiver",
+          "direction": "output"
+        },
+        {
+          "kind": "port",
+          "id": "port:s:uart_rx_tb.receiver.start_seen",
+          "path": "uart_rx_tb.receiver.start_seen",
+          "dataType": 4,
+          "width": 1,
+          "signed": false,
+          "mode": 2,
+          "local": false,
+          "variable": true,
+          "source": {
+            "file": "source:uart_reference.sv",
+            "line": 24
+          },
+          "label": "uart_rx_tb.receiver.start_seen",
+          "observed": false,
+          "parent": "b:uart_rx_tb.receiver",
+          "direction": "output"
+        }
+      ],
+      "connections": [
+        {
+          "id": "e:0",
+          "from": "port:s:uart_rx_tb.receiver.byte_valid",
+          "to": "s:uart_rx_tb.receiver.byte_valid",
+          "kind": "port"
+        },
+        {
+          "id": "e:1",
+          "from": "port:s:uart_rx_tb.receiver.false_start_count",
+          "to": "s:uart_rx_tb.receiver.false_start_count",
+          "kind": "port"
+        },
+        {
+          "id": "e:2",
+          "from": "port:s:uart_rx_tb.receiver.framing_fault",
+          "to": "s:uart_rx_tb.receiver.framing_fault",
+          "kind": "port"
+        },
+        {
+          "id": "e:3",
+          "from": "port:s:uart_rx_tb.receiver.observed_input",
+          "to": "s:uart_rx_tb.receiver.observed_input",
+          "kind": "port"
+        },
+        {
+          "id": "e:4",
+          "from": "port:s:uart_rx_tb.receiver.partial_byte",
+          "to": "s:uart_rx_tb.receiver.partial_byte",
+          "kind": "port"
+        },
+        {
+          "id": "e:5",
+          "from": "port:s:uart_rx_tb.receiver.received_byte",
+          "to": "s:uart_rx_tb.receiver.received_byte",
+          "kind": "port"
+        },
+        {
+          "id": "e:6",
+          "from": "port:s:uart_rx_tb.receiver.sample_index",
+          "to": "s:uart_rx_tb.receiver.sample_index",
+          "kind": "port"
+        },
+        {
+          "id": "e:7",
+          "from": "port:s:uart_rx_tb.receiver.sample_strobe",
+          "to": "s:uart_rx_tb.receiver.sample_strobe",
+          "kind": "port"
+        },
+        {
+          "id": "e:8",
+          "from": "port:s:uart_rx_tb.receiver.start_seen",
+          "to": "s:uart_rx_tb.receiver.start_seen",
+          "kind": "port"
+        },
+        {
+          "id": "e:9",
+          "from": "o:logic:0x5b4f4efee7a0",
+          "to": "s:uart_rx_tb.receiver.observed_input",
+          "kind": "writes"
+        },
+        {
+          "id": "e:10",
+          "from": "o:logic:0x5b4f4efee7a0",
+          "to": "s:uart_rx_tb.rx_observed_input",
+          "kind": "writes"
+        },
+        {
+          "id": "e:11",
+          "from": "s:uart_rx_tb.rx_pin",
+          "to": "o:logic:0x5b4f4efee7a0",
+          "kind": "reads"
+        },
+        {
+          "id": "e:12",
+          "from": "s:uart_rx_tb._ivl_0",
+          "to": "o:lpm:0x5b4f4efee6a0",
+          "kind": "reads"
+        },
+        {
+          "id": "e:13",
+          "from": "s:uart_rx_tb.byte_valid",
+          "to": "s:uart_rx_tb.receiver.byte_valid",
+          "kind": "alias"
+        },
+        {
+          "id": "e:14",
+          "from": "s:uart_rx_tb.false_start_count",
+          "to": "s:uart_rx_tb.receiver.false_start_count",
+          "kind": "alias"
+        },
+        {
+          "id": "e:15",
+          "from": "s:uart_rx_tb.framing_fault",
+          "to": "s:uart_rx_tb.receiver.framing_fault",
+          "kind": "alias"
+        },
+        {
+          "id": "e:16",
+          "from": "s:uart_rx_tb.partial_byte",
+          "to": "s:uart_rx_tb.receiver.partial_byte",
+          "kind": "alias"
+        },
+        {
+          "id": "e:17",
+          "from": "s:uart_rx_tb.peer_drive_level",
+          "to": "o:lpm:0x5b4f4efee6a0",
+          "kind": "reads"
+        },
+        {
+          "id": "e:18",
+          "from": "s:uart_rx_tb.peer_drive_oe",
+          "to": "o:lpm:0x5b4f4efee6a0",
+          "kind": "reads"
+        },
+        {
+          "id": "e:19",
+          "from": "s:uart_rx_tb.received_byte",
+          "to": "s:uart_rx_tb.receiver.received_byte",
+          "kind": "alias"
+        },
+        {
+          "id": "e:20",
+          "from": "s:uart_rx_tb.rx_observed_input",
+          "to": "s:uart_rx_tb.receiver.observed_input",
+          "kind": "alias"
+        },
+        {
+          "id": "e:21",
+          "from": "o:lpm:0x5b4f4efee6a0",
+          "to": "s:uart_rx_tb.rx_pin",
+          "kind": "writes"
+        },
+        {
+          "id": "e:22",
+          "from": "s:uart_rx_tb.sample_index",
+          "to": "s:uart_rx_tb.receiver.sample_index",
+          "kind": "alias"
+        },
+        {
+          "id": "e:23",
+          "from": "s:uart_rx_tb.sample_strobe",
+          "to": "s:uart_rx_tb.receiver.sample_strobe",
+          "kind": "alias"
+        },
+        {
+          "id": "e:24",
+          "from": "s:uart_rx_tb.start_seen",
+          "to": "s:uart_rx_tb.receiver.start_seen",
+          "kind": "alias"
+        },
+        {
+          "id": "e:25",
+          "from": "s:uart_rx_tb.receiver.byte_valid",
+          "to": "s:uart_rx_tb.byte_valid",
+          "kind": "alias"
+        },
+        {
+          "id": "e:26",
+          "from": "s:uart_rx_tb.receiver.false_start_count",
+          "to": "s:uart_rx_tb.false_start_count",
+          "kind": "alias"
+        },
+        {
+          "id": "e:27",
+          "from": "s:uart_rx_tb.receiver.framing_fault",
+          "to": "s:uart_rx_tb.framing_fault",
+          "kind": "alias"
+        },
+        {
+          "id": "e:28",
+          "from": "s:uart_rx_tb.receiver.observed_input",
+          "to": "s:uart_rx_tb.rx_observed_input",
+          "kind": "alias"
+        },
+        {
+          "id": "e:29",
+          "from": "s:uart_rx_tb.receiver.partial_byte",
+          "to": "s:uart_rx_tb.partial_byte",
+          "kind": "alias"
+        },
+        {
+          "id": "e:30",
+          "from": "s:uart_rx_tb.receiver.received_byte",
+          "to": "s:uart_rx_tb.received_byte",
+          "kind": "alias"
+        },
+        {
+          "id": "e:31",
+          "from": "s:uart_rx_tb.receiver.sample_index",
+          "to": "s:uart_rx_tb.sample_index",
+          "kind": "alias"
+        },
+        {
+          "id": "e:32",
+          "from": "s:uart_rx_tb.receiver.sample_strobe",
+          "to": "s:uart_rx_tb.sample_strobe",
+          "kind": "alias"
+        },
+        {
+          "id": "e:33",
+          "from": "s:uart_rx_tb.receiver.start_seen",
+          "to": "s:uart_rx_tb.start_seen",
+          "kind": "alias"
+        },
+        {
+          "id": "e:34",
+          "from": "p:T_0",
+          "to": "s:uart_rx_tb.receiver.sample_strobe",
+          "kind": "writes"
+        },
+        {
+          "id": "e:35",
+          "from": "p:T_0",
+          "to": "s:uart_rx_tb.receiver.sample_index",
+          "kind": "writes"
+        },
+        {
+          "id": "e:36",
+          "from": "p:T_0",
+          "to": "s:uart_rx_tb.receiver.partial_byte",
+          "kind": "writes"
+        },
+        {
+          "id": "e:37",
+          "from": "p:T_0",
+          "to": "s:uart_rx_tb.receiver.received_byte",
+          "kind": "writes"
+        },
+        {
+          "id": "e:38",
+          "from": "p:T_0",
+          "to": "s:uart_rx_tb.receiver.byte_valid",
+          "kind": "writes"
+        },
+        {
+          "id": "e:39",
+          "from": "p:T_0",
+          "to": "s:uart_rx_tb.receiver.framing_fault",
+          "kind": "writes"
+        },
+        {
+          "id": "e:40",
+          "from": "p:T_0",
+          "to": "s:uart_rx_tb.receiver.false_start_count",
+          "kind": "writes"
+        },
+        {
+          "id": "e:41",
+          "from": "p:T_0",
+          "to": "s:uart_rx_tb.receiver.start_seen",
+          "kind": "writes"
+        },
+        {
+          "id": "e:42",
+          "from": "s:uart_rx_tb.receiver.observed_input",
+          "to": "p:T_1",
+          "kind": "negedge"
+        },
+        {
+          "id": "e:43",
+          "from": "s:uart_rx_tb.rx_observed_input",
+          "to": "p:T_1",
+          "kind": "negedge"
+        },
+        {
+          "id": "e:44",
+          "from": "s:uart_rx_tb.receiver.framing_fault",
+          "to": "p:T_1",
+          "kind": "reads"
+        },
+        {
+          "id": "e:45",
+          "from": "p:T_1",
+          "to": "s:uart_rx_tb.receiver.start_seen",
+          "kind": "writes"
+        },
+        {
+          "id": "e:46",
+          "from": "p:T_1",
+          "to": "s:uart_rx_tb.receiver.sample_index",
+          "kind": "writes"
+        },
+        {
+          "id": "e:47",
+          "from": "p:T_1",
+          "to": "s:uart_rx_tb.receiver.partial_byte",
+          "kind": "writes"
+        },
+        {
+          "id": "e:48",
+          "from": "p:T_1",
+          "to": "s:uart_rx_tb.receiver.sample_strobe",
+          "kind": "writes"
+        },
+        {
+          "id": "e:49",
+          "from": "s:uart_rx_tb.receiver.observed_input",
+          "to": "p:T_1",
+          "kind": "reads"
+        },
+        {
+          "id": "e:50",
+          "from": "p:T_1",
+          "to": "s:uart_rx_tb.receiver.false_start_count",
+          "kind": "writes"
+        },
+        {
+          "id": "e:51",
+          "from": "s:uart_rx_tb.receiver.false_start_count",
+          "to": "p:T_1",
+          "kind": "reads"
+        },
+        {
+          "id": "e:52",
+          "from": "p:T_1",
+          "to": "s:uart_rx_tb.receiver.k",
+          "kind": "writes"
+        },
+        {
+          "id": "e:53",
+          "from": "s:uart_rx_tb.receiver.k",
+          "to": "p:T_1",
+          "kind": "reads"
+        },
+        {
+          "id": "e:54",
+          "from": "s:uart_rx_tb.receiver.partial_byte",
+          "to": "p:T_1",
+          "kind": "reads"
+        },
+        {
+          "id": "e:55",
+          "from": "p:T_1",
+          "to": "s:uart_rx_tb.receiver.received_byte",
+          "kind": "writes"
+        },
+        {
+          "id": "e:56",
+          "from": "p:T_1",
+          "to": "s:uart_rx_tb.receiver.byte_valid",
+          "kind": "writes"
+        },
+        {
+          "id": "e:57",
+          "from": "s:uart_rx_tb.receiver.received_byte",
+          "to": "p:T_1",
+          "kind": "reads"
+        },
+        {
+          "id": "e:58",
+          "from": "p:T_1",
+          "to": "s:uart_rx_tb.receiver.framing_fault",
+          "kind": "writes"
+        },
+        {
+          "id": "e:59",
+          "from": "p:T_2",
+          "to": "s:uart_rx_tb.peer_source_byte",
+          "kind": "writes"
+        },
+        {
+          "id": "e:60",
+          "from": "p:T_2",
+          "to": "s:uart_rx_tb.peer_drive_level",
+          "kind": "writes"
+        },
+        {
+          "id": "e:61",
+          "from": "p:T_2",
+          "to": "s:uart_rx_tb.peer_drive_oe",
+          "kind": "writes"
+        },
+        {
+          "id": "e:62",
+          "from": "p:T_2",
+          "to": "s:uart_rx_tb.peer_frame_done",
+          "kind": "writes"
+        },
+        {
+          "id": "e:63",
+          "from": "p:T_2",
+          "to": "s:uart_rx_tb.peer_real_start",
+          "kind": "writes"
+        },
+        {
+          "id": "e:64",
+          "from": "p:T_2",
+          "to": "s:uart_rx_tb.real_start_ps",
+          "kind": "writes"
+        },
+        {
+          "id": "e:65",
+          "from": "p:T_2",
+          "to": "s:uart_rx_tb.publish_ps",
+          "kind": "writes"
+        },
+        {
+          "id": "e:66",
+          "from": "p:T_2",
+          "to": "s:uart_rx_tb.check_sample_ps",
+          "kind": "writes"
+        },
+        {
+          "id": "e:67",
+          "from": "p:T_2",
+          "to": "s:uart_rx_tb.edge_offset_ps",
+          "kind": "writes"
+        },
+        {
+          "id": "e:68",
+          "from": "p:T_2",
+          "to": "s:uart_rx_tb.nearest_edge_ps",
+          "kind": "writes"
+        },
+        {
+          "id": "e:69",
+          "from": "p:T_2",
+          "to": "s:uart_rx_tb.check_frame_active",
+          "kind": "writes"
+        },
+        {
+          "id": "e:70",
+          "from": "p:T_2",
+          "to": "s:uart_rx_tb.sample_count",
+          "kind": "writes"
+        },
+        {
+          "id": "e:71",
+          "from": "p:T_3",
+          "to": "s:uart_rx_tb.peer_real_start",
+          "kind": "writes"
+        },
+        {
+          "id": "e:72",
+          "from": "p:T_3",
+          "to": "s:uart_rx_tb.peer_drive_level",
+          "kind": "writes"
+        },
+        {
+          "id": "e:73",
+          "from": "s:uart_rx_tb.peer_source_byte",
+          "to": "p:T_3",
+          "kind": "reads"
+        },
+        {
+          "id": "e:74",
+          "from": "p:T_3",
+          "to": "s:uart_rx_tb.k",
+          "kind": "writes"
+        },
+        {
+          "id": "e:75",
+          "from": "s:uart_rx_tb.k",
+          "to": "p:T_3",
+          "kind": "reads"
+        },
+        {
+          "id": "e:76",
+          "from": "p:T_3",
+          "to": "s:uart_rx_tb.peer_frame_done",
+          "kind": "writes"
+        },
+        {
+          "id": "e:77",
+          "from": "s:uart_rx_tb.receiver.sample_strobe",
+          "to": "p:T_4",
+          "kind": "posedge"
+        },
+        {
+          "id": "e:78",
+          "from": "s:uart_rx_tb.sample_strobe",
+          "to": "p:T_4",
+          "kind": "posedge"
+        },
+        {
+          "id": "e:79",
+          "from": "p:T_4",
+          "to": "s:uart_rx_tb.sample_count",
+          "kind": "writes"
+        },
+        {
+          "id": "e:80",
+          "from": "s:uart_rx_tb.sample_count",
+          "to": "p:T_4",
+          "kind": "reads"
+        },
+        {
+          "id": "e:81",
+          "from": "s:uart_rx_tb.peer_real_start",
+          "to": "p:T_4",
+          "kind": "reads"
+        },
+        {
+          "id": "e:82",
+          "from": "p:T_4",
+          "to": "s:uart_rx_tb.check_sample_ps",
+          "kind": "writes"
+        },
+        {
+          "id": "e:83",
+          "from": "s:uart_rx_tb.real_start_ps",
+          "to": "p:T_4",
+          "kind": "reads"
+        },
+        {
+          "id": "e:84",
+          "from": "s:uart_rx_tb.check_sample_ps",
+          "to": "p:T_4",
+          "kind": "reads"
+        },
+        {
+          "id": "e:85",
+          "from": "s:uart_rx_tb.sample_index",
+          "to": "p:T_4",
+          "kind": "reads"
+        },
+        {
+          "id": "e:86",
+          "from": "s:uart_rx_tb.rx_observed_input",
+          "to": "p:T_4",
+          "kind": "reads"
+        },
+        {
+          "id": "e:87",
+          "from": "s:uart_rx_tb.receiver.byte_valid",
+          "to": "p:T_5",
+          "kind": "posedge"
+        },
+        {
+          "id": "e:88",
+          "from": "s:uart_rx_tb.byte_valid",
+          "to": "p:T_5",
+          "kind": "posedge"
+        },
+        {
+          "id": "e:89",
+          "from": "p:T_5",
+          "to": "s:uart_rx_tb.publish_ps",
+          "kind": "writes"
+        },
+        {
+          "id": "e:90",
+          "from": "s:uart_rx_tb.received_byte",
+          "to": "p:T_5",
+          "kind": "reads"
+        },
+        {
+          "id": "e:91",
+          "from": "s:uart_rx_tb.peer_real_start",
+          "to": "p:T_5",
+          "kind": "reads"
+        },
+        {
+          "id": "e:92",
+          "from": "s:uart_rx_tb.publish_ps",
+          "to": "p:T_5",
+          "kind": "reads"
+        },
+        {
+          "id": "e:93",
+          "from": "s:uart_rx_tb.real_start_ps",
+          "to": "p:T_5",
+          "kind": "reads"
+        },
+        {
+          "id": "e:94",
+          "from": "s:uart_rx_tb.rx_pin",
+          "to": "p:T_6",
+          "kind": "sensitivity"
+        },
+        {
+          "id": "e:95",
+          "from": "s:uart_rx_tb.check_frame_active",
+          "to": "p:T_6",
+          "kind": "reads"
+        },
+        {
+          "id": "e:96",
+          "from": "p:T_6",
+          "to": "s:uart_rx_tb.edge_offset_ps",
+          "kind": "writes"
+        },
+        {
+          "id": "e:97",
+          "from": "s:uart_rx_tb.real_start_ps",
+          "to": "p:T_6",
+          "kind": "reads"
+        },
+        {
+          "id": "e:98",
+          "from": "p:T_6",
+          "to": "s:uart_rx_tb.nearest_edge_ps",
+          "kind": "writes"
+        },
+        {
+          "id": "e:99",
+          "from": "s:uart_rx_tb.edge_offset_ps",
+          "to": "p:T_6",
+          "kind": "reads"
+        },
+        {
+          "id": "e:100",
+          "from": "s:uart_rx_tb.nearest_edge_ps",
+          "to": "p:T_6",
+          "kind": "reads"
+        },
+        {
+          "id": "e:101",
+          "from": "s:uart_rx_tb.rx_pin",
+          "to": "p:T_6",
+          "kind": "reads"
+        },
+        {
+          "id": "e:102",
+          "from": "s:uart_rx_tb.rx_pin",
+          "to": "p:T_7",
+          "kind": "negedge"
+        },
+        {
+          "id": "e:103",
+          "from": "p:T_7",
+          "to": "s:uart_rx_tb.real_start_ps",
+          "kind": "writes"
+        },
+        {
+          "id": "e:104",
+          "from": "p:T_7",
+          "to": "s:uart_rx_tb.check_frame_active",
+          "kind": "writes"
+        },
+        {
+          "id": "e:105",
+          "from": "s:uart_rx_tb.peer_frame_done",
+          "to": "p:T_7",
+          "kind": "reads"
+        },
+        {
+          "id": "e:106",
+          "from": "s:uart_rx_tb.rx_pin",
+          "to": "p:T_7",
+          "kind": "reads"
+        },
+        {
+          "id": "e:107",
+          "from": "s:uart_rx_tb.sample_count",
+          "to": "p:T_7",
+          "kind": "reads"
+        },
+        {
+          "id": "e:108",
+          "from": "s:uart_rx_tb.byte_valid",
+          "to": "p:T_7",
+          "kind": "reads"
+        },
+        {
+          "id": "e:109",
+          "from": "s:uart_rx_tb.framing_fault",
+          "to": "p:T_7",
+          "kind": "reads"
+        },
+        {
+          "id": "e:110",
+          "from": "s:uart_rx_tb.received_byte",
+          "to": "p:T_7",
+          "kind": "reads"
+        },
+        {
+          "id": "e:111",
+          "from": "s:uart_rx_tb.false_start_count",
+          "to": "p:T_7",
+          "kind": "reads"
+        }
+      ]
+    },
+    "events": [
+      {
+        "seq": 0,
+        "time": "0",
+        "phase": "initialization",
+        "kind": "initialize",
+        "changes": {
+          "s:uart_rx_tb.rx_observed_input": "Z",
+          "s:uart_rx_tb.start_seen": "X",
+          "s:uart_rx_tb.sample_strobe": "X",
+          "s:uart_rx_tb.sample_index": "XXXX",
+          "s:uart_rx_tb.rx_pin": "Z",
+          "s:uart_rx_tb.received_byte": "XXXXXXXX",
+          "s:uart_rx_tb.partial_byte": "XXXXXXXX",
+          "s:uart_rx_tb.framing_fault": "X",
+          "s:uart_rx_tb.false_start_count": "XXXX",
+          "s:uart_rx_tb.byte_valid": "X",
+          "s:uart_rx_tb.check_frame_active": "X",
+          "s:uart_rx_tb.check_sample_ps": "XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX",
+          "s:uart_rx_tb.edge_offset_ps": "XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX",
+          "s:uart_rx_tb.nearest_edge_ps": "XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX",
+          "s:uart_rx_tb.peer_drive_level": "X",
+          "s:uart_rx_tb.peer_drive_oe": "X",
+          "s:uart_rx_tb.peer_frame_done": "X",
+          "s:uart_rx_tb.peer_real_start": "X",
+          "s:uart_rx_tb.peer_source_byte": "XXXXXXXX",
+          "s:uart_rx_tb.publish_ps": "XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX",
+          "s:uart_rx_tb.real_start_ps": "XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX",
+          "s:uart_rx_tb.k": "XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX",
+          "s:uart_rx_tb.sample_count": "XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX",
+          "s:uart_rx_tb.CASE": "00000000000000000000000000000000",
+          "s:uart_rx_tb.CHECK_PEER_BIT_PS": "00000000100000110010010010110001",
+          "s:uart_rx_tb.LOCAL_BIT_PS": "00000000100001000111010001101100",
+          "s:uart_rx_tb.receiver.observed_input": "Z",
+          "s:uart_rx_tb.receiver.byte_valid": "X",
+          "s:uart_rx_tb.receiver.false_start_count": "XXXX",
+          "s:uart_rx_tb.receiver.framing_fault": "X",
+          "s:uart_rx_tb.receiver.partial_byte": "XXXXXXXX",
+          "s:uart_rx_tb.receiver.received_byte": "XXXXXXXX",
+          "s:uart_rx_tb.receiver.sample_index": "XXXX",
+          "s:uart_rx_tb.receiver.sample_strobe": "X",
+          "s:uart_rx_tb.receiver.start_seen": "X",
+          "s:uart_rx_tb.receiver.k": "XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX"
+        }
+      },
+      {
+        "seq": 1,
+        "time": "0",
+        "phase": "active",
+        "kind": "boundary"
+      },
+      {
+        "seq": 2,
+        "time": "0",
+        "phase": "active",
+        "kind": "process",
+        "process": "p:T_0"
+      },
+      {
+        "seq": 3,
+        "time": "0",
+        "phase": "active",
+        "kind": "signal",
+        "changes": {
+          "s:uart_rx_tb.sample_strobe": "0",
+          "s:uart_rx_tb.receiver.sample_strobe": "0"
+        }
+      },
+      {
+        "seq": 4,
+        "time": "0",
+        "phase": "active",
+        "kind": "signal",
+        "changes": {
+          "s:uart_rx_tb.sample_index": "0000",
+          "s:uart_rx_tb.receiver.sample_index": "0000"
+        }
+      },
+      {
+        "seq": 5,
+        "time": "0",
+        "phase": "active",
+        "kind": "signal",
+        "changes": {
+          "s:uart_rx_tb.partial_byte": "00000000",
+          "s:uart_rx_tb.receiver.partial_byte": "00000000"
+        }
+      },
+      {
+        "seq": 6,
+        "time": "0",
+        "phase": "active",
+        "kind": "signal",
+        "changes": {
+          "s:uart_rx_tb.received_byte": "00000000",
+          "s:uart_rx_tb.receiver.received_byte": "00000000"
+        }
+      },
+      {
+        "seq": 7,
+        "time": "0",
+        "phase": "active",
+        "kind": "signal",
+        "changes": {
+          "s:uart_rx_tb.byte_valid": "0",
+          "s:uart_rx_tb.receiver.byte_valid": "0"
+        }
+      },
+      {
+        "seq": 8,
+        "time": "0",
+        "phase": "active",
+        "kind": "signal",
+        "changes": {
+          "s:uart_rx_tb.framing_fault": "0",
+          "s:uart_rx_tb.receiver.framing_fault": "0"
+        }
+      },
+      {
+        "seq": 9,
+        "time": "0",
+        "phase": "active",
+        "kind": "signal",
+        "changes": {
+          "s:uart_rx_tb.false_start_count": "0000",
+          "s:uart_rx_tb.receiver.false_start_count": "0000"
+        }
+      },
+      {
+        "seq": 10,
+        "time": "0",
+        "phase": "active",
+        "kind": "signal",
+        "changes": {
+          "s:uart_rx_tb.start_seen": "0",
+          "s:uart_rx_tb.receiver.start_seen": "0"
+        }
+      },
+      {
+        "seq": 11,
+        "time": "0",
+        "phase": "active",
+        "kind": "process",
+        "process": "p:T_2"
+      },
+      {
+        "seq": 12,
+        "time": "0",
+        "phase": "active",
+        "kind": "signal",
+        "changes": {
+          "s:uart_rx_tb.peer_source_byte": "01011011"
+        }
+      },
+      {
+        "seq": 13,
+        "time": "0",
+        "phase": "active",
+        "kind": "signal",
+        "changes": {
+          "s:uart_rx_tb.peer_drive_level": "1"
+        }
+      },
+      {
+        "seq": 14,
+        "time": "0",
+        "phase": "active",
+        "kind": "signal",
+        "changes": {
+          "s:uart_rx_tb.peer_drive_oe": "1"
+        }
+      },
+      {
+        "seq": 15,
+        "time": "0",
+        "phase": "active",
+        "kind": "signal",
+        "changes": {
+          "s:uart_rx_tb.peer_frame_done": "0"
+        }
+      },
+      {
+        "seq": 16,
+        "time": "0",
+        "phase": "active",
+        "kind": "signal",
+        "changes": {
+          "s:uart_rx_tb.peer_real_start": "0"
+        }
+      },
+      {
+        "seq": 17,
+        "time": "0",
+        "phase": "active",
+        "kind": "signal",
+        "changes": {
+          "s:uart_rx_tb.real_start_ps": "0000000000000000000000000000000000000000000000000000000000000000"
+        }
+      },
+      {
+        "seq": 18,
+        "time": "0",
+        "phase": "active",
+        "kind": "signal",
+        "changes": {
+          "s:uart_rx_tb.publish_ps": "0000000000000000000000000000000000000000000000000000000000000000"
+        }
+      },
+      {
+        "seq": 19,
+        "time": "0",
+        "phase": "active",
+        "kind": "signal",
+        "changes": {
+          "s:uart_rx_tb.check_sample_ps": "0000000000000000000000000000000000000000000000000000000000000000"
+        }
+      },
+      {
+        "seq": 20,
+        "time": "0",
+        "phase": "active",
+        "kind": "signal",
+        "changes": {
+          "s:uart_rx_tb.edge_offset_ps": "0000000000000000000000000000000000000000000000000000000000000000"
+        }
+      },
+      {
+        "seq": 21,
+        "time": "0",
+        "phase": "active",
+        "kind": "signal",
+        "changes": {
+          "s:uart_rx_tb.nearest_edge_ps": "0000000000000000000000000000000000000000000000000000000000000000"
+        }
+      },
+      {
+        "seq": 22,
+        "time": "0",
+        "phase": "active",
+        "kind": "signal",
+        "changes": {
+          "s:uart_rx_tb.check_frame_active": "0"
+        }
+      },
+      {
+        "seq": 23,
+        "time": "0",
+        "phase": "active",
+        "kind": "signal",
+        "changes": {
+          "s:uart_rx_tb.sample_count": "00000000000000000000000000000000"
+        }
+      },
+      {
+        "seq": 24,
+        "time": "0",
+        "phase": "active",
+        "kind": "signal",
+        "changes": {
+          "s:uart_rx_tb.rx_pin": "1"
+        }
+      },
+      {
+        "seq": 25,
+        "time": "0",
+        "phase": "active",
+        "kind": "signal",
+        "changes": {
+          "s:uart_rx_tb.rx_observed_input": "1",
+          "s:uart_rx_tb.receiver.observed_input": "1"
+        }
+      },
+      {
+        "seq": 26,
+        "time": "0",
+        "phase": "active",
+        "kind": "process",
+        "process": "p:T_6"
+      },
+      {
+        "seq": 27,
+        "time": "0",
+        "phase": "active",
+        "kind": "process",
+        "process": "p:T_1"
+      },
+      {
+        "seq": 28,
+        "time": "0",
+        "phase": "active",
+        "kind": "process",
+        "process": "p:T_3"
+      },
+      {
+        "seq": 29,
+        "time": "0",
+        "phase": "active",
+        "kind": "process",
+        "process": "p:T_4"
+      },
+      {
+        "seq": 30,
+        "time": "0",
+        "phase": "active",
+        "kind": "process",
+        "process": "p:T_5"
+      },
+      {
+        "seq": 31,
+        "time": "0",
+        "phase": "active",
+        "kind": "process",
+        "process": "p:T_7"
+      },
+      {
+        "seq": 32,
+        "time": "0",
+        "phase": "active",
+        "kind": "process",
+        "process": "p:T_8"
+      },
+      {
+        "seq": 33,
+        "time": "0",
+        "phase": "read-only",
+        "kind": "boundary"
+      },
+      {
+        "seq": 34,
+        "time": "10053556",
+        "phase": "active",
+        "kind": "boundary"
+      },
+      {
+        "seq": 35,
+        "time": "10053556",
+        "phase": "active",
+        "kind": "process",
+        "process": "p:T_3"
+      },
+      {
+        "seq": 36,
+        "time": "10053556",
+        "phase": "active",
+        "kind": "signal",
+        "changes": {
+          "s:uart_rx_tb.peer_real_start": "1"
+        }
+      },
+      {
+        "seq": 37,
+        "time": "10053556",
+        "phase": "active",
+        "kind": "signal",
+        "changes": {
+          "s:uart_rx_tb.peer_drive_level": "0"
+        }
+      },
+      {
+        "seq": 38,
+        "time": "10053556",
+        "phase": "active",
+        "kind": "signal",
+        "changes": {
+          "s:uart_rx_tb.rx_pin": "0"
+        }
+      },
+      {
+        "seq": 39,
+        "time": "10053556",
+        "phase": "active",
+        "kind": "signal",
+        "changes": {
+          "s:uart_rx_tb.rx_observed_input": "0",
+          "s:uart_rx_tb.receiver.observed_input": "0"
+        }
+      },
+      {
+        "seq": 40,
+        "time": "10053556",
+        "phase": "active",
+        "kind": "process",
+        "process": "p:T_6"
+      },
+      {
+        "seq": 41,
+        "time": "10053556",
+        "phase": "active",
+        "kind": "process",
+        "process": "p:T_7"
+      },
+      {
+        "seq": 42,
+        "time": "10053556",
+        "phase": "active",
+        "kind": "signal",
+        "changes": {
+          "s:uart_rx_tb.real_start_ps": "0000000000000000000000000000000000000000100110010110011110110100"
+        }
+      },
+      {
+        "seq": 43,
+        "time": "10053556",
+        "phase": "active",
+        "kind": "signal",
+        "changes": {
+          "s:uart_rx_tb.check_frame_active": "1"
+        }
+      },
+      {
+        "seq": 44,
+        "time": "10053556",
+        "phase": "active",
+        "kind": "process",
+        "process": "p:T_1"
+      },
+      {
+        "seq": 45,
+        "time": "10053556",
+        "phase": "active",
+        "kind": "signal",
+        "changes": {
+          "s:uart_rx_tb.start_seen": "1",
+          "s:uart_rx_tb.receiver.start_seen": "1"
+        }
+      },
+      {
+        "seq": 46,
+        "time": "10053556",
+        "phase": "read-only",
+        "kind": "boundary"
+      },
+      {
+        "seq": 47,
+        "time": "14393834",
+        "phase": "active",
+        "kind": "boundary"
+      },
+      {
+        "seq": 48,
+        "time": "14393834",
+        "phase": "active",
+        "kind": "process",
+        "process": "p:T_1"
+      },
+      {
+        "seq": 49,
+        "time": "14393834",
+        "phase": "active",
+        "kind": "signal",
+        "changes": {
+          "s:uart_rx_tb.sample_strobe": "1",
+          "s:uart_rx_tb.receiver.sample_strobe": "1"
+        }
+      },
+      {
+        "seq": 50,
+        "time": "14393834",
+        "phase": "active",
+        "kind": "process",
+        "process": "p:T_4"
+      },
+      {
+        "seq": 51,
+        "time": "14393834",
+        "phase": "active",
+        "kind": "signal",
+        "changes": {
+          "s:uart_rx_tb.sample_count": "00000000000000000000000000000001"
+        }
+      },
+      {
+        "seq": 52,
+        "time": "14393834",
+        "phase": "active",
+        "kind": "signal",
+        "changes": {
+          "s:uart_rx_tb.check_sample_ps": "0000000000000000000000000000000000000000010000100011101000110110"
+        }
+      },
+      {
+        "seq": 53,
+        "time": "14393834",
+        "phase": "read-only",
+        "kind": "boundary"
+      },
+      {
+        "seq": 54,
+        "time": "14393835",
+        "phase": "active",
+        "kind": "boundary"
+      },
+      {
+        "seq": 55,
+        "time": "14393835",
+        "phase": "active",
+        "kind": "process",
+        "process": "p:T_1"
+      },
+      {
+        "seq": 56,
+        "time": "14393835",
+        "phase": "active",
+        "kind": "signal",
+        "changes": {
+          "s:uart_rx_tb.sample_strobe": "0",
+          "s:uart_rx_tb.receiver.sample_strobe": "0"
+        }
+      },
+      {
+        "seq": 57,
+        "time": "14393835",
+        "phase": "active",
+        "kind": "signal",
+        "changes": {
+          "s:uart_rx_tb.receiver.k": "00000000000000000000000000000000"
+        }
+      },
+      {
+        "seq": 58,
+        "time": "14393835",
+        "phase": "read-only",
+        "kind": "boundary"
+      },
+      {
+        "seq": 59,
+        "time": "18648165",
+        "phase": "active",
+        "kind": "boundary"
+      },
+      {
+        "seq": 60,
+        "time": "18648165",
+        "phase": "active",
+        "kind": "process",
+        "process": "p:T_3"
+      },
+      {
+        "seq": 61,
+        "time": "18648165",
+        "phase": "active",
+        "kind": "signal",
+        "changes": {
+          "s:uart_rx_tb.k": "00000000000000000000000000000000"
+        }
+      },
+      {
+        "seq": 62,
+        "time": "18648165",
+        "phase": "active",
+        "kind": "signal",
+        "changes": {
+          "s:uart_rx_tb.peer_drive_level": "1"
+        }
+      },
+      {
+        "seq": 63,
+        "time": "18648165",
+        "phase": "active",
+        "kind": "signal",
+        "changes": {
+          "s:uart_rx_tb.rx_pin": "1"
+        }
+      },
+      {
+        "seq": 64,
+        "time": "18648165",
+        "phase": "active",
+        "kind": "signal",
+        "changes": {
+          "s:uart_rx_tb.rx_observed_input": "1",
+          "s:uart_rx_tb.receiver.observed_input": "1"
+        }
+      },
+      {
+        "seq": 65,
+        "time": "18648165",
+        "phase": "active",
+        "kind": "process",
+        "process": "p:T_6"
+      },
+      {
+        "seq": 66,
+        "time": "18648165",
+        "phase": "active",
+        "kind": "signal",
+        "changes": {
+          "s:uart_rx_tb.edge_offset_ps": "0000000000000000000000000000000000000000100000110010010010110001"
+        }
+      },
+      {
+        "seq": 67,
+        "time": "18648165",
+        "phase": "active",
+        "kind": "signal",
+        "changes": {
+          "s:uart_rx_tb.nearest_edge_ps": "0000000000000000000000000000000000000000100000110010010010110001"
+        }
+      },
+      {
+        "seq": 68,
+        "time": "18648165",
+        "phase": "read-only",
+        "kind": "boundary"
+      },
+      {
+        "seq": 69,
+        "time": "23074390",
+        "phase": "active",
+        "kind": "boundary"
+      },
+      {
+        "seq": 70,
+        "time": "23074390",
+        "phase": "active",
+        "kind": "process",
+        "process": "p:T_1"
+      },
+      {
+        "seq": 71,
+        "time": "23074390",
+        "phase": "active",
+        "kind": "signal",
+        "changes": {
+          "s:uart_rx_tb.sample_index": "0001",
+          "s:uart_rx_tb.receiver.sample_index": "0001"
+        }
+      },
+      {
+        "seq": 72,
+        "time": "23074390",
+        "phase": "active",
+        "kind": "signal",
+        "changes": {
+          "s:uart_rx_tb.sample_strobe": "1",
+          "s:uart_rx_tb.receiver.sample_strobe": "1"
+        }
+      },
+      {
+        "seq": 73,
+        "time": "23074390",
+        "phase": "active",
+        "kind": "signal",
+        "changes": {
+          "s:uart_rx_tb.partial_byte": "00000001",
+          "s:uart_rx_tb.receiver.partial_byte": "00000001"
+        }
+      },
+      {
+        "seq": 74,
+        "time": "23074390",
+        "phase": "active",
+        "kind": "process",
+        "process": "p:T_4"
+      },
+      {
+        "seq": 75,
+        "time": "23074390",
+        "phase": "active",
+        "kind": "signal",
+        "changes": {
+          "s:uart_rx_tb.sample_count": "00000000000000000000000000000010"
+        }
+      },
+      {
+        "seq": 76,
+        "time": "23074390",
+        "phase": "active",
+        "kind": "signal",
+        "changes": {
+          "s:uart_rx_tb.check_sample_ps": "0000000000000000000000000000000000000000110001101010111010100010"
+        }
+      },
+      {
+        "seq": 77,
+        "time": "23074390",
+        "phase": "read-only",
+        "kind": "boundary"
+      },
+      {
+        "seq": 78,
+        "time": "23074391",
+        "phase": "active",
+        "kind": "boundary"
+      },
+      {
+        "seq": 79,
+        "time": "23074391",
+        "phase": "active",
+        "kind": "process",
+        "process": "p:T_1"
+      },
+      {
+        "seq": 80,
+        "time": "23074391",
+        "phase": "active",
+        "kind": "signal",
+        "changes": {
+          "s:uart_rx_tb.sample_strobe": "0",
+          "s:uart_rx_tb.receiver.sample_strobe": "0"
+        }
+      },
+      {
+        "seq": 81,
+        "time": "23074391",
+        "phase": "active",
+        "kind": "signal",
+        "changes": {
+          "s:uart_rx_tb.receiver.k": "00000000000000000000000000000001"
+        }
+      },
+      {
+        "seq": 82,
+        "time": "23074391",
+        "phase": "read-only",
+        "kind": "boundary"
+      },
+      {
+        "seq": 83,
+        "time": "27242774",
+        "phase": "active",
+        "kind": "boundary"
+      },
+      {
+        "seq": 84,
+        "time": "27242774",
+        "phase": "active",
+        "kind": "process",
+        "process": "p:T_3"
+      },
+      {
+        "seq": 85,
+        "time": "27242774",
+        "phase": "active",
+        "kind": "signal",
+        "changes": {
+          "s:uart_rx_tb.k": "00000000000000000000000000000001"
+        }
+      },
+      {
+        "seq": 86,
+        "time": "27242774",
+        "phase": "read-only",
+        "kind": "boundary"
+      },
+      {
+        "seq": 87,
+        "time": "31754946",
+        "phase": "active",
+        "kind": "boundary"
+      },
+      {
+        "seq": 88,
+        "time": "31754946",
+        "phase": "active",
+        "kind": "process",
+        "process": "p:T_1"
+      },
+      {
+        "seq": 89,
+        "time": "31754946",
+        "phase": "active",
+        "kind": "signal",
+        "changes": {
+          "s:uart_rx_tb.sample_index": "0010",
+          "s:uart_rx_tb.receiver.sample_index": "0010"
+        }
+      },
+      {
+        "seq": 90,
+        "time": "31754946",
+        "phase": "active",
+        "kind": "signal",
+        "changes": {
+          "s:uart_rx_tb.sample_strobe": "1",
+          "s:uart_rx_tb.receiver.sample_strobe": "1"
+        }
+      },
+      {
+        "seq": 91,
+        "time": "31754946",
+        "phase": "active",
+        "kind": "signal",
+        "changes": {
+          "s:uart_rx_tb.partial_byte": "00000011",
+          "s:uart_rx_tb.receiver.partial_byte": "00000011"
+        }
+      },
+      {
+        "seq": 92,
+        "time": "31754946",
+        "phase": "active",
+        "kind": "process",
+        "process": "p:T_4"
+      },
+      {
+        "seq": 93,
+        "time": "31754946",
+        "phase": "active",
+        "kind": "signal",
+        "changes": {
+          "s:uart_rx_tb.sample_count": "00000000000000000000000000000011"
+        }
+      },
+      {
+        "seq": 94,
+        "time": "31754946",
+        "phase": "active",
+        "kind": "signal",
+        "changes": {
+          "s:uart_rx_tb.check_sample_ps": "0000000000000000000000000000000000000001010010110010001100001110"
+        }
+      },
+      {
+        "seq": 95,
+        "time": "31754946",
+        "phase": "read-only",
+        "kind": "boundary"
+      },
+      {
+        "seq": 96,
+        "time": "31754947",
+        "phase": "active",
+        "kind": "boundary"
+      },
+      {
+        "seq": 97,
+        "time": "31754947",
+        "phase": "active",
+        "kind": "process",
+        "process": "p:T_1"
+      },
+      {
+        "seq": 98,
+        "time": "31754947",
+        "phase": "active",
+        "kind": "signal",
+        "changes": {
+          "s:uart_rx_tb.sample_strobe": "0",
+          "s:uart_rx_tb.receiver.sample_strobe": "0"
+        }
+      },
+      {
+        "seq": 99,
+        "time": "31754947",
+        "phase": "active",
+        "kind": "signal",
+        "changes": {
+          "s:uart_rx_tb.receiver.k": "00000000000000000000000000000010"
+        }
+      },
+      {
+        "seq": 100,
+        "time": "31754947",
+        "phase": "read-only",
+        "kind": "boundary"
+      },
+      {
+        "seq": 101,
+        "time": "35837383",
+        "phase": "active",
+        "kind": "boundary"
+      },
+      {
+        "seq": 102,
+        "time": "35837383",
+        "phase": "active",
+        "kind": "process",
+        "process": "p:T_3"
+      },
+      {
+        "seq": 103,
+        "time": "35837383",
+        "phase": "active",
+        "kind": "signal",
+        "changes": {
+          "s:uart_rx_tb.k": "00000000000000000000000000000010"
+        }
+      },
+      {
+        "seq": 104,
+        "time": "35837383",
+        "phase": "active",
+        "kind": "signal",
+        "changes": {
+          "s:uart_rx_tb.peer_drive_level": "0"
+        }
+      },
+      {
+        "seq": 105,
+        "time": "35837383",
+        "phase": "active",
+        "kind": "signal",
+        "changes": {
+          "s:uart_rx_tb.rx_pin": "0"
+        }
+      },
+      {
+        "seq": 106,
+        "time": "35837383",
+        "phase": "active",
+        "kind": "signal",
+        "changes": {
+          "s:uart_rx_tb.rx_observed_input": "0",
+          "s:uart_rx_tb.receiver.observed_input": "0"
+        }
+      },
+      {
+        "seq": 107,
+        "time": "35837383",
+        "phase": "active",
+        "kind": "process",
+        "process": "p:T_6"
+      },
+      {
+        "seq": 108,
+        "time": "35837383",
+        "phase": "active",
+        "kind": "signal",
+        "changes": {
+          "s:uart_rx_tb.edge_offset_ps": "0000000000000000000000000000000000000001100010010110111000010011"
+        }
+      },
+      {
+        "seq": 109,
+        "time": "35837383",
+        "phase": "active",
+        "kind": "signal",
+        "changes": {
+          "s:uart_rx_tb.nearest_edge_ps": "0000000000000000000000000000000000000001100010010110111000010011"
+        }
+      },
+      {
+        "seq": 110,
+        "time": "35837383",
+        "phase": "read-only",
+        "kind": "boundary"
+      },
+      {
+        "seq": 111,
+        "time": "40435502",
+        "phase": "active",
+        "kind": "boundary"
+      },
+      {
+        "seq": 112,
+        "time": "40435502",
+        "phase": "active",
+        "kind": "process",
+        "process": "p:T_1"
+      },
+      {
+        "seq": 113,
+        "time": "40435502",
+        "phase": "active",
+        "kind": "signal",
+        "changes": {
+          "s:uart_rx_tb.sample_index": "0011",
+          "s:uart_rx_tb.receiver.sample_index": "0011"
+        }
+      },
+      {
+        "seq": 114,
+        "time": "40435502",
+        "phase": "active",
+        "kind": "signal",
+        "changes": {
+          "s:uart_rx_tb.sample_strobe": "1",
+          "s:uart_rx_tb.receiver.sample_strobe": "1"
+        }
+      },
+      {
+        "seq": 115,
+        "time": "40435502",
+        "phase": "active",
+        "kind": "process",
+        "process": "p:T_4"
+      },
+      {
+        "seq": 116,
+        "time": "40435502",
+        "phase": "active",
+        "kind": "signal",
+        "changes": {
+          "s:uart_rx_tb.sample_count": "00000000000000000000000000000100"
+        }
+      },
+      {
+        "seq": 117,
+        "time": "40435502",
+        "phase": "active",
+        "kind": "signal",
+        "changes": {
+          "s:uart_rx_tb.check_sample_ps": "0000000000000000000000000000000000000001110011111001011101111010"
+        }
+      },
+      {
+        "seq": 118,
+        "time": "40435502",
+        "phase": "read-only",
+        "kind": "boundary"
+      },
+      {
+        "seq": 119,
+        "time": "40435503",
+        "phase": "active",
+        "kind": "boundary"
+      },
+      {
+        "seq": 120,
+        "time": "40435503",
+        "phase": "active",
+        "kind": "process",
+        "process": "p:T_1"
+      },
+      {
+        "seq": 121,
+        "time": "40435503",
+        "phase": "active",
+        "kind": "signal",
+        "changes": {
+          "s:uart_rx_tb.sample_strobe": "0",
+          "s:uart_rx_tb.receiver.sample_strobe": "0"
+        }
+      },
+      {
+        "seq": 122,
+        "time": "40435503",
+        "phase": "active",
+        "kind": "signal",
+        "changes": {
+          "s:uart_rx_tb.receiver.k": "00000000000000000000000000000011"
+        }
+      },
+      {
+        "seq": 123,
+        "time": "40435503",
+        "phase": "read-only",
+        "kind": "boundary"
+      },
+      {
+        "seq": 124,
+        "time": "44431992",
+        "phase": "active",
+        "kind": "boundary"
+      },
+      {
+        "seq": 125,
+        "time": "44431992",
+        "phase": "active",
+        "kind": "process",
+        "process": "p:T_3"
+      },
+      {
+        "seq": 126,
+        "time": "44431992",
+        "phase": "active",
+        "kind": "signal",
+        "changes": {
+          "s:uart_rx_tb.k": "00000000000000000000000000000011"
+        }
+      },
+      {
+        "seq": 127,
+        "time": "44431992",
+        "phase": "active",
+        "kind": "signal",
+        "changes": {
+          "s:uart_rx_tb.peer_drive_level": "1"
+        }
+      },
+      {
+        "seq": 128,
+        "time": "44431992",
+        "phase": "active",
+        "kind": "signal",
+        "changes": {
+          "s:uart_rx_tb.rx_pin": "1"
+        }
+      },
+      {
+        "seq": 129,
+        "time": "44431992",
+        "phase": "active",
+        "kind": "signal",
+        "changes": {
+          "s:uart_rx_tb.rx_observed_input": "1",
+          "s:uart_rx_tb.receiver.observed_input": "1"
+        }
+      },
+      {
+        "seq": 130,
+        "time": "44431992",
+        "phase": "active",
+        "kind": "process",
+        "process": "p:T_6"
+      },
+      {
+        "seq": 131,
+        "time": "44431992",
+        "phase": "active",
+        "kind": "signal",
+        "changes": {
+          "s:uart_rx_tb.edge_offset_ps": "0000000000000000000000000000000000000010000011001001001011000100"
+        }
+      },
+      {
+        "seq": 132,
+        "time": "44431992",
+        "phase": "active",
+        "kind": "signal",
+        "changes": {
+          "s:uart_rx_tb.nearest_edge_ps": "0000000000000000000000000000000000000010000011001001001011000100"
+        }
+      },
+      {
+        "seq": 133,
+        "time": "44431992",
+        "phase": "read-only",
+        "kind": "boundary"
+      },
+      {
+        "seq": 134,
+        "time": "49116058",
+        "phase": "active",
+        "kind": "boundary"
+      },
+      {
+        "seq": 135,
+        "time": "49116058",
+        "phase": "active",
+        "kind": "process",
+        "process": "p:T_1"
+      },
+      {
+        "seq": 136,
+        "time": "49116058",
+        "phase": "active",
+        "kind": "signal",
+        "changes": {
+          "s:uart_rx_tb.sample_index": "0100",
+          "s:uart_rx_tb.receiver.sample_index": "0100"
+        }
+      },
+      {
+        "seq": 137,
+        "time": "49116058",
+        "phase": "active",
+        "kind": "signal",
+        "changes": {
+          "s:uart_rx_tb.sample_strobe": "1",
+          "s:uart_rx_tb.receiver.sample_strobe": "1"
+        }
+      },
+      {
+        "seq": 138,
+        "time": "49116058",
+        "phase": "active",
+        "kind": "signal",
+        "changes": {
+          "s:uart_rx_tb.partial_byte": "00001011",
+          "s:uart_rx_tb.receiver.partial_byte": "00001011"
+        }
+      },
+      {
+        "seq": 139,
+        "time": "49116058",
+        "phase": "active",
+        "kind": "process",
+        "process": "p:T_4"
+      },
+      {
+        "seq": 140,
+        "time": "49116058",
+        "phase": "active",
+        "kind": "signal",
+        "changes": {
+          "s:uart_rx_tb.sample_count": "00000000000000000000000000000101"
+        }
+      },
+      {
+        "seq": 141,
+        "time": "49116058",
+        "phase": "active",
+        "kind": "signal",
+        "changes": {
+          "s:uart_rx_tb.check_sample_ps": "0000000000000000000000000000000000000010010101000000101111100110"
+        }
+      },
+      {
+        "seq": 142,
+        "time": "49116058",
+        "phase": "read-only",
+        "kind": "boundary"
+      },
+      {
+        "seq": 143,
+        "time": "49116059",
+        "phase": "active",
+        "kind": "boundary"
+      },
+      {
+        "seq": 144,
+        "time": "49116059",
+        "phase": "active",
+        "kind": "process",
+        "process": "p:T_1"
+      },
+      {
+        "seq": 145,
+        "time": "49116059",
+        "phase": "active",
+        "kind": "signal",
+        "changes": {
+          "s:uart_rx_tb.sample_strobe": "0",
+          "s:uart_rx_tb.receiver.sample_strobe": "0"
+        }
+      },
+      {
+        "seq": 146,
+        "time": "49116059",
+        "phase": "active",
+        "kind": "signal",
+        "changes": {
+          "s:uart_rx_tb.receiver.k": "00000000000000000000000000000100"
+        }
+      },
+      {
+        "seq": 147,
+        "time": "49116059",
+        "phase": "read-only",
+        "kind": "boundary"
+      },
+      {
+        "seq": 148,
+        "time": "53026601",
+        "phase": "active",
+        "kind": "boundary"
+      },
+      {
+        "seq": 149,
+        "time": "53026601",
+        "phase": "active",
+        "kind": "process",
+        "process": "p:T_3"
+      },
+      {
+        "seq": 150,
+        "time": "53026601",
+        "phase": "active",
+        "kind": "signal",
+        "changes": {
+          "s:uart_rx_tb.k": "00000000000000000000000000000100"
+        }
+      },
+      {
+        "seq": 151,
+        "time": "53026601",
+        "phase": "read-only",
+        "kind": "boundary"
+      },
+      {
+        "seq": 152,
+        "time": "57796614",
+        "phase": "active",
+        "kind": "boundary"
+      },
+      {
+        "seq": 153,
+        "time": "57796614",
+        "phase": "active",
+        "kind": "process",
+        "process": "p:T_1"
+      },
+      {
+        "seq": 154,
+        "time": "57796614",
+        "phase": "active",
+        "kind": "signal",
+        "changes": {
+          "s:uart_rx_tb.sample_index": "0101",
+          "s:uart_rx_tb.receiver.sample_index": "0101"
+        }
+      },
+      {
+        "seq": 155,
+        "time": "57796614",
+        "phase": "active",
+        "kind": "signal",
+        "changes": {
+          "s:uart_rx_tb.sample_strobe": "1",
+          "s:uart_rx_tb.receiver.sample_strobe": "1"
+        }
+      },
+      {
+        "seq": 156,
+        "time": "57796614",
+        "phase": "active",
+        "kind": "signal",
+        "changes": {
+          "s:uart_rx_tb.partial_byte": "00011011",
+          "s:uart_rx_tb.receiver.partial_byte": "00011011"
+        }
+      },
+      {
+        "seq": 157,
+        "time": "57796614",
+        "phase": "active",
+        "kind": "process",
+        "process": "p:T_4"
+      },
+      {
+        "seq": 158,
+        "time": "57796614",
+        "phase": "active",
+        "kind": "signal",
+        "changes": {
+          "s:uart_rx_tb.sample_count": "00000000000000000000000000000110"
+        }
+      },
+      {
+        "seq": 159,
+        "time": "57796614",
+        "phase": "active",
+        "kind": "signal",
+        "changes": {
+          "s:uart_rx_tb.check_sample_ps": "0000000000000000000000000000000000000010110110001000000001010010"
+        }
+      },
+      {
+        "seq": 160,
+        "time": "57796614",
+        "phase": "read-only",
+        "kind": "boundary"
+      },
+      {
+        "seq": 161,
+        "time": "57796615",
+        "phase": "active",
+        "kind": "boundary"
+      },
+      {
+        "seq": 162,
+        "time": "57796615",
+        "phase": "active",
+        "kind": "process",
+        "process": "p:T_1"
+      },
+      {
+        "seq": 163,
+        "time": "57796615",
+        "phase": "active",
+        "kind": "signal",
+        "changes": {
+          "s:uart_rx_tb.sample_strobe": "0",
+          "s:uart_rx_tb.receiver.sample_strobe": "0"
+        }
+      },
+      {
+        "seq": 164,
+        "time": "57796615",
+        "phase": "active",
+        "kind": "signal",
+        "changes": {
+          "s:uart_rx_tb.receiver.k": "00000000000000000000000000000101"
+        }
+      },
+      {
+        "seq": 165,
+        "time": "57796615",
+        "phase": "read-only",
+        "kind": "boundary"
+      },
+      {
+        "seq": 166,
+        "time": "61621210",
+        "phase": "active",
+        "kind": "boundary"
+      },
+      {
+        "seq": 167,
+        "time": "61621210",
+        "phase": "active",
+        "kind": "process",
+        "process": "p:T_3"
+      },
+      {
+        "seq": 168,
+        "time": "61621210",
+        "phase": "active",
+        "kind": "signal",
+        "changes": {
+          "s:uart_rx_tb.k": "00000000000000000000000000000101"
+        }
+      },
+      {
+        "seq": 169,
+        "time": "61621210",
+        "phase": "active",
+        "kind": "signal",
+        "changes": {
+          "s:uart_rx_tb.peer_drive_level": "0"
+        }
+      },
+      {
+        "seq": 170,
+        "time": "61621210",
+        "phase": "active",
+        "kind": "signal",
+        "changes": {
+          "s:uart_rx_tb.rx_pin": "0"
+        }
+      },
+      {
+        "seq": 171,
+        "time": "61621210",
+        "phase": "active",
+        "kind": "signal",
+        "changes": {
+          "s:uart_rx_tb.rx_observed_input": "0",
+          "s:uart_rx_tb.receiver.observed_input": "0"
+        }
+      },
+      {
+        "seq": 172,
+        "time": "61621210",
+        "phase": "active",
+        "kind": "process",
+        "process": "p:T_6"
+      },
+      {
+        "seq": 173,
+        "time": "61621210",
+        "phase": "active",
+        "kind": "signal",
+        "changes": {
+          "s:uart_rx_tb.edge_offset_ps": "0000000000000000000000000000000000000011000100101101110000100110"
+        }
+      },
+      {
+        "seq": 174,
+        "time": "61621210",
+        "phase": "active",
+        "kind": "signal",
+        "changes": {
+          "s:uart_rx_tb.nearest_edge_ps": "0000000000000000000000000000000000000011000100101101110000100110"
+        }
+      },
+      {
+        "seq": 175,
+        "time": "61621210",
+        "phase": "read-only",
+        "kind": "boundary"
+      },
+      {
+        "seq": 176,
+        "time": "66477170",
+        "phase": "active",
+        "kind": "boundary"
+      },
+      {
+        "seq": 177,
+        "time": "66477170",
+        "phase": "active",
+        "kind": "process",
+        "process": "p:T_1"
+      },
+      {
+        "seq": 178,
+        "time": "66477170",
+        "phase": "active",
+        "kind": "signal",
+        "changes": {
+          "s:uart_rx_tb.sample_index": "0110",
+          "s:uart_rx_tb.receiver.sample_index": "0110"
+        }
+      },
+      {
+        "seq": 179,
+        "time": "66477170",
+        "phase": "active",
+        "kind": "signal",
+        "changes": {
+          "s:uart_rx_tb.sample_strobe": "1",
+          "s:uart_rx_tb.receiver.sample_strobe": "1"
+        }
+      },
+      {
+        "seq": 180,
+        "time": "66477170",
+        "phase": "active",
+        "kind": "process",
+        "process": "p:T_4"
+      },
+      {
+        "seq": 181,
+        "time": "66477170",
+        "phase": "active",
+        "kind": "signal",
+        "changes": {
+          "s:uart_rx_tb.sample_count": "00000000000000000000000000000111"
+        }
+      },
+      {
+        "seq": 182,
+        "time": "66477170",
+        "phase": "active",
+        "kind": "signal",
+        "changes": {
+          "s:uart_rx_tb.check_sample_ps": "0000000000000000000000000000000000000011010111001111010010111110"
+        }
+      },
+      {
+        "seq": 183,
+        "time": "66477170",
+        "phase": "read-only",
+        "kind": "boundary"
+      },
+      {
+        "seq": 184,
+        "time": "66477171",
+        "phase": "active",
+        "kind": "boundary"
+      },
+      {
+        "seq": 185,
+        "time": "66477171",
+        "phase": "active",
+        "kind": "process",
+        "process": "p:T_1"
+      },
+      {
+        "seq": 186,
+        "time": "66477171",
+        "phase": "active",
+        "kind": "signal",
+        "changes": {
+          "s:uart_rx_tb.sample_strobe": "0",
+          "s:uart_rx_tb.receiver.sample_strobe": "0"
+        }
+      },
+      {
+        "seq": 187,
+        "time": "66477171",
+        "phase": "active",
+        "kind": "signal",
+        "changes": {
+          "s:uart_rx_tb.receiver.k": "00000000000000000000000000000110"
+        }
+      },
+      {
+        "seq": 188,
+        "time": "66477171",
+        "phase": "read-only",
+        "kind": "boundary"
+      },
+      {
+        "seq": 189,
+        "time": "70215819",
+        "phase": "active",
+        "kind": "boundary"
+      },
+      {
+        "seq": 190,
+        "time": "70215819",
+        "phase": "active",
+        "kind": "process",
+        "process": "p:T_3"
+      },
+      {
+        "seq": 191,
+        "time": "70215819",
+        "phase": "active",
+        "kind": "signal",
+        "changes": {
+          "s:uart_rx_tb.k": "00000000000000000000000000000110"
+        }
+      },
+      {
+        "seq": 192,
+        "time": "70215819",
+        "phase": "active",
+        "kind": "signal",
+        "changes": {
+          "s:uart_rx_tb.peer_drive_level": "1"
+        }
+      },
+      {
+        "seq": 193,
+        "time": "70215819",
+        "phase": "active",
+        "kind": "signal",
+        "changes": {
+          "s:uart_rx_tb.rx_pin": "1"
+        }
+      },
+      {
+        "seq": 194,
+        "time": "70215819",
+        "phase": "active",
+        "kind": "signal",
+        "changes": {
+          "s:uart_rx_tb.rx_observed_input": "1",
+          "s:uart_rx_tb.receiver.observed_input": "1"
+        }
+      },
+      {
+        "seq": 195,
+        "time": "70215819",
+        "phase": "active",
+        "kind": "process",
+        "process": "p:T_6"
+      },
+      {
+        "seq": 196,
+        "time": "70215819",
+        "phase": "active",
+        "kind": "signal",
+        "changes": {
+          "s:uart_rx_tb.edge_offset_ps": "0000000000000000000000000000000000000011100101100000000011010111"
+        }
+      },
+      {
+        "seq": 197,
+        "time": "70215819",
+        "phase": "active",
+        "kind": "signal",
+        "changes": {
+          "s:uart_rx_tb.nearest_edge_ps": "0000000000000000000000000000000000000011100101100000000011010111"
+        }
+      },
+      {
+        "seq": 198,
+        "time": "70215819",
+        "phase": "read-only",
+        "kind": "boundary"
+      },
+      {
+        "seq": 199,
+        "time": "75157726",
+        "phase": "active",
+        "kind": "boundary"
+      },
+      {
+        "seq": 200,
+        "time": "75157726",
+        "phase": "active",
+        "kind": "process",
+        "process": "p:T_1"
+      },
+      {
+        "seq": 201,
+        "time": "75157726",
+        "phase": "active",
+        "kind": "signal",
+        "changes": {
+          "s:uart_rx_tb.sample_index": "0111",
+          "s:uart_rx_tb.receiver.sample_index": "0111"
+        }
+      },
+      {
+        "seq": 202,
+        "time": "75157726",
+        "phase": "active",
+        "kind": "signal",
+        "changes": {
+          "s:uart_rx_tb.sample_strobe": "1",
+          "s:uart_rx_tb.receiver.sample_strobe": "1"
+        }
+      },
+      {
+        "seq": 203,
+        "time": "75157726",
+        "phase": "active",
+        "kind": "signal",
+        "changes": {
+          "s:uart_rx_tb.partial_byte": "01011011",
+          "s:uart_rx_tb.receiver.partial_byte": "01011011"
+        }
+      },
+      {
+        "seq": 204,
+        "time": "75157726",
+        "phase": "active",
+        "kind": "process",
+        "process": "p:T_4"
+      },
+      {
+        "seq": 205,
+        "time": "75157726",
+        "phase": "active",
+        "kind": "signal",
+        "changes": {
+          "s:uart_rx_tb.sample_count": "00000000000000000000000000001000"
+        }
+      },
+      {
+        "seq": 206,
+        "time": "75157726",
+        "phase": "active",
+        "kind": "signal",
+        "changes": {
+          "s:uart_rx_tb.check_sample_ps": "0000000000000000000000000000000000000011111000010110100100101010"
+        }
+      },
+      {
+        "seq": 207,
+        "time": "75157726",
+        "phase": "read-only",
+        "kind": "boundary"
+      },
+      {
+        "seq": 208,
+        "time": "75157727",
+        "phase": "active",
+        "kind": "boundary"
+      },
+      {
+        "seq": 209,
+        "time": "75157727",
+        "phase": "active",
+        "kind": "process",
+        "process": "p:T_1"
+      },
+      {
+        "seq": 210,
+        "time": "75157727",
+        "phase": "active",
+        "kind": "signal",
+        "changes": {
+          "s:uart_rx_tb.sample_strobe": "0",
+          "s:uart_rx_tb.receiver.sample_strobe": "0"
+        }
+      },
+      {
+        "seq": 211,
+        "time": "75157727",
+        "phase": "active",
+        "kind": "signal",
+        "changes": {
+          "s:uart_rx_tb.receiver.k": "00000000000000000000000000000111"
+        }
+      },
+      {
+        "seq": 212,
+        "time": "75157727",
+        "phase": "read-only",
+        "kind": "boundary"
+      },
+      {
+        "seq": 213,
+        "time": "78810428",
+        "phase": "active",
+        "kind": "boundary"
+      },
+      {
+        "seq": 214,
+        "time": "78810428",
+        "phase": "active",
+        "kind": "process",
+        "process": "p:T_3"
+      },
+      {
+        "seq": 215,
+        "time": "78810428",
+        "phase": "active",
+        "kind": "signal",
+        "changes": {
+          "s:uart_rx_tb.k": "00000000000000000000000000000111"
+        }
+      },
+      {
+        "seq": 216,
+        "time": "78810428",
+        "phase": "active",
+        "kind": "signal",
+        "changes": {
+          "s:uart_rx_tb.peer_drive_level": "0"
+        }
+      },
+      {
+        "seq": 217,
+        "time": "78810428",
+        "phase": "active",
+        "kind": "signal",
+        "changes": {
+          "s:uart_rx_tb.rx_pin": "0"
+        }
+      },
+      {
+        "seq": 218,
+        "time": "78810428",
+        "phase": "active",
+        "kind": "signal",
+        "changes": {
+          "s:uart_rx_tb.rx_observed_input": "0",
+          "s:uart_rx_tb.receiver.observed_input": "0"
+        }
+      },
+      {
+        "seq": 219,
+        "time": "78810428",
+        "phase": "active",
+        "kind": "process",
+        "process": "p:T_6"
+      },
+      {
+        "seq": 220,
+        "time": "78810428",
+        "phase": "active",
+        "kind": "signal",
+        "changes": {
+          "s:uart_rx_tb.edge_offset_ps": "0000000000000000000000000000000000000100000110010010010110001000"
+        }
+      },
+      {
+        "seq": 221,
+        "time": "78810428",
+        "phase": "active",
+        "kind": "signal",
+        "changes": {
+          "s:uart_rx_tb.nearest_edge_ps": "0000000000000000000000000000000000000100000110010010010110001000"
+        }
+      },
+      {
+        "seq": 222,
+        "time": "78810428",
+        "phase": "read-only",
+        "kind": "boundary"
+      },
+      {
+        "seq": 223,
+        "time": "83838282",
+        "phase": "active",
+        "kind": "boundary"
+      },
+      {
+        "seq": 224,
+        "time": "83838282",
+        "phase": "active",
+        "kind": "process",
+        "process": "p:T_1"
+      },
+      {
+        "seq": 225,
+        "time": "83838282",
+        "phase": "active",
+        "kind": "signal",
+        "changes": {
+          "s:uart_rx_tb.sample_index": "1000",
+          "s:uart_rx_tb.receiver.sample_index": "1000"
+        }
+      },
+      {
+        "seq": 226,
+        "time": "83838282",
+        "phase": "active",
+        "kind": "signal",
+        "changes": {
+          "s:uart_rx_tb.sample_strobe": "1",
+          "s:uart_rx_tb.receiver.sample_strobe": "1"
+        }
+      },
+      {
+        "seq": 227,
+        "time": "83838282",
+        "phase": "active",
+        "kind": "process",
+        "process": "p:T_4"
+      },
+      {
+        "seq": 228,
+        "time": "83838282",
+        "phase": "active",
+        "kind": "signal",
+        "changes": {
+          "s:uart_rx_tb.sample_count": "00000000000000000000000000001001"
+        }
+      },
+      {
+        "seq": 229,
+        "time": "83838282",
+        "phase": "active",
+        "kind": "signal",
+        "changes": {
+          "s:uart_rx_tb.check_sample_ps": "0000000000000000000000000000000000000100011001011101110110010110"
+        }
+      },
+      {
+        "seq": 230,
+        "time": "83838282",
+        "phase": "read-only",
+        "kind": "boundary"
+      },
+      {
+        "seq": 231,
+        "time": "83838283",
+        "phase": "active",
+        "kind": "boundary"
+      },
+      {
+        "seq": 232,
+        "time": "83838283",
+        "phase": "active",
+        "kind": "process",
+        "process": "p:T_1"
+      },
+      {
+        "seq": 233,
+        "time": "83838283",
+        "phase": "active",
+        "kind": "signal",
+        "changes": {
+          "s:uart_rx_tb.sample_strobe": "0",
+          "s:uart_rx_tb.receiver.sample_strobe": "0"
+        }
+      },
+      {
+        "seq": 234,
+        "time": "83838283",
+        "phase": "active",
+        "kind": "signal",
+        "changes": {
+          "s:uart_rx_tb.receiver.k": "00000000000000000000000000001000"
+        }
+      },
+      {
+        "seq": 235,
+        "time": "83838283",
+        "phase": "read-only",
+        "kind": "boundary"
+      },
+      {
+        "seq": 236,
+        "time": "87405037",
+        "phase": "active",
+        "kind": "boundary"
+      },
+      {
+        "seq": 237,
+        "time": "87405037",
+        "phase": "active",
+        "kind": "process",
+        "process": "p:T_3"
+      },
+      {
+        "seq": 238,
+        "time": "87405037",
+        "phase": "active",
+        "kind": "signal",
+        "changes": {
+          "s:uart_rx_tb.k": "00000000000000000000000000001000"
+        }
+      },
+      {
+        "seq": 239,
+        "time": "87405037",
+        "phase": "active",
+        "kind": "signal",
+        "changes": {
+          "s:uart_rx_tb.peer_drive_level": "1"
+        }
+      },
+      {
+        "seq": 240,
+        "time": "87405037",
+        "phase": "active",
+        "kind": "signal",
+        "changes": {
+          "s:uart_rx_tb.rx_pin": "1"
+        }
+      },
+      {
+        "seq": 241,
+        "time": "87405037",
+        "phase": "active",
+        "kind": "signal",
+        "changes": {
+          "s:uart_rx_tb.rx_observed_input": "1",
+          "s:uart_rx_tb.receiver.observed_input": "1"
+        }
+      },
+      {
+        "seq": 242,
+        "time": "87405037",
+        "phase": "active",
+        "kind": "process",
+        "process": "p:T_6"
+      },
+      {
+        "seq": 243,
+        "time": "87405037",
+        "phase": "active",
+        "kind": "signal",
+        "changes": {
+          "s:uart_rx_tb.edge_offset_ps": "0000000000000000000000000000000000000100100111000100101000111001"
+        }
+      },
+      {
+        "seq": 244,
+        "time": "87405037",
+        "phase": "active",
+        "kind": "signal",
+        "changes": {
+          "s:uart_rx_tb.nearest_edge_ps": "0000000000000000000000000000000000000100100111000100101000111001"
+        }
+      },
+      {
+        "seq": 245,
+        "time": "87405037",
+        "phase": "read-only",
+        "kind": "boundary"
+      },
+      {
+        "seq": 246,
+        "time": "92518838",
+        "phase": "active",
+        "kind": "boundary"
+      },
+      {
+        "seq": 247,
+        "time": "92518838",
+        "phase": "active",
+        "kind": "process",
+        "process": "p:T_1"
+      },
+      {
+        "seq": 248,
+        "time": "92518838",
+        "phase": "active",
+        "kind": "signal",
+        "changes": {
+          "s:uart_rx_tb.sample_index": "1001",
+          "s:uart_rx_tb.receiver.sample_index": "1001"
+        }
+      },
+      {
+        "seq": 249,
+        "time": "92518838",
+        "phase": "active",
+        "kind": "signal",
+        "changes": {
+          "s:uart_rx_tb.sample_strobe": "1",
+          "s:uart_rx_tb.receiver.sample_strobe": "1"
+        }
+      },
+      {
+        "seq": 250,
+        "time": "92518838",
+        "phase": "active",
+        "kind": "signal",
+        "changes": {
+          "s:uart_rx_tb.received_byte": "01011011",
+          "s:uart_rx_tb.receiver.received_byte": "01011011"
+        }
+      },
+      {
+        "seq": 251,
+        "time": "92518838",
+        "phase": "active",
+        "kind": "signal",
+        "changes": {
+          "s:uart_rx_tb.byte_valid": "1",
+          "s:uart_rx_tb.receiver.byte_valid": "1"
+        }
+      },
+      {
+        "seq": 252,
+        "time": "92518838",
+        "phase": "active",
+        "kind": "process",
+        "process": "p:T_4"
+      },
+      {
+        "seq": 253,
+        "time": "92518838",
+        "phase": "active",
+        "kind": "signal",
+        "changes": {
+          "s:uart_rx_tb.sample_count": "00000000000000000000000000001010"
+        }
+      },
+      {
+        "seq": 254,
+        "time": "92518838",
+        "phase": "active",
+        "kind": "signal",
+        "changes": {
+          "s:uart_rx_tb.check_sample_ps": "0000000000000000000000000000000000000100111010100101001000000010"
+        }
+      },
+      {
+        "seq": 255,
+        "time": "92518838",
+        "phase": "active",
+        "kind": "process",
+        "process": "p:T_5"
+      },
+      {
+        "seq": 256,
+        "time": "92518838",
+        "phase": "active",
+        "kind": "signal",
+        "changes": {
+          "s:uart_rx_tb.publish_ps": "0000000000000000000000000000000000000101100000111011100110110110"
+        }
+      },
+      {
+        "seq": 257,
+        "time": "92518838",
+        "phase": "read-only",
+        "kind": "boundary"
+      },
+      {
+        "seq": 258,
+        "time": "92518839",
+        "phase": "active",
+        "kind": "boundary"
+      },
+      {
+        "seq": 259,
+        "time": "92518839",
+        "phase": "active",
+        "kind": "process",
+        "process": "p:T_1"
+      },
+      {
+        "seq": 260,
+        "time": "92518839",
+        "phase": "active",
+        "kind": "signal",
+        "changes": {
+          "s:uart_rx_tb.sample_strobe": "0",
+          "s:uart_rx_tb.receiver.sample_strobe": "0"
+        }
+      },
+      {
+        "seq": 261,
+        "time": "92518839",
+        "phase": "read-only",
+        "kind": "boundary"
+      },
+      {
+        "seq": 262,
+        "time": "95999646",
+        "phase": "active",
+        "kind": "boundary"
+      },
+      {
+        "seq": 263,
+        "time": "95999646",
+        "phase": "active",
+        "kind": "process",
+        "process": "p:T_3"
+      },
+      {
+        "seq": 264,
+        "time": "95999646",
+        "phase": "active",
+        "kind": "signal",
+        "changes": {
+          "s:uart_rx_tb.peer_frame_done": "1"
+        }
+      },
+      {
+        "seq": 265,
+        "time": "95999646",
+        "phase": "read-only",
+        "kind": "boundary"
+      },
+      {
+        "seq": 266,
+        "time": "95999646",
+        "phase": "active",
+        "kind": "boundary"
+      },
+      {
+        "seq": 267,
+        "time": "96009646",
+        "phase": "active",
+        "kind": "process",
+        "process": "p:T_7"
+      },
+      {
+        "seq": 268,
+        "time": "96009646",
+        "phase": "active",
+        "kind": "signal",
+        "changes": {
+          "s:uart_rx_tb.check_frame_active": "0"
+        }
+      },
+      {
+        "seq": 269,
+        "time": "96009646",
+        "phase": "read-only",
+        "kind": "boundary"
+      },
+      {
+        "seq": 270,
+        "time": "96109646",
+        "phase": "active",
+        "kind": "boundary"
+      },
+      {
+        "seq": 271,
+        "time": "96109646",
+        "phase": "active",
+        "kind": "process",
+        "process": "p:T_7"
+      },
+      {
+        "seq": 272,
+        "time": "96109646",
+        "phase": "finish",
+        "kind": "finish"
+      }
+    ],
+    "capabilities": {
+      "processActivations": true,
+      "signalUpdates": true,
+      "schedulerPhases": true,
+      "deltaCycles": false,
+      "sourceStatements": false,
+      "sourceLocations": "complete",
+      "connectivity": "elaborated RTL",
+      "observedWriters": false,
+      "liveControl": false,
+      "signalCoverage": "supported digital signals"
+    },
+    "status": {
+      "complete": true,
+      "reason": "finished",
+      "limits": []
+    },
+    "diagnostics": [
+      "Source outside the project snapshot: -"
+    ]
+  },
+  "ui": {
+    "focus": "signals",
+    "maximized": false,
+    "scope": "b:uart_rx_tb",
+    "selection": null,
+    "signals": [
+      "s:uart_rx_tb.rx_pin",
+      "s:uart_rx_tb.sample_strobe",
+      "s:uart_rx_tb.sample_index",
+      "s:uart_rx_tb.partial_byte",
+      "s:uart_rx_tb.received_byte",
+      "s:uart_rx_tb.byte_valid"
+    ],
+    "stops": [
+      {
+        "kind": "change",
+        "object": "s:uart_rx_tb.rx_pin"
+      }
+    ],
+    "follow": false,
+    "sourceFile": "source:uart_reference.sv",
+    "sourceLine": 44,
+    "eventIndex": 118,
+    "format": "hex",
+    "selectedSignal": "s:uart_rx_tb.rx_pin",
+    "zoom": 1,
+    "offset": 56
+  }
+}

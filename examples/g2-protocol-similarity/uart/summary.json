@@ -1,0 +1,356 @@
+{
+  "scope": "Reference UART115200 8N1 TX and separate RX studies; not selected hardware, shared network, full G1 pass or architecture evidence",
+  "authorization": "Owner requested isolated ChipSim simulations via parent; no root/Notion/archive changes; private/local only",
+  "source_files": {
+    "uart_reference.sv": {
+      "sha256": "26dd206887304b9d0754adebce5802811b04923587750f29d0a8fb46df446f18",
+      "bytes": 4519
+    },
+    "uart_tx_tb.sv": {
+      "sha256": "3db6d00fbe62523aac39bebff138dd5bd232987215f46a6886fb3b8d1ea10c7e",
+      "bytes": 1099
+    },
+    "uart_rx_tb.sv": {
+      "sha256": "a18e0952996a68a084f8995b565fc06c2a05e92c50104ebd0889e9cfec9fb0ad",
+      "bytes": 5014
+    }
+  },
+  "constants": {
+    "timescale": "1ns/1ps",
+    "nominal_baud": 115200,
+    "local_bit_ps": 8680556,
+    "local_realized_baud": 115199.9941017603,
+    "local_baud_error_percent": -5.1199997463946545e-06,
+    "rx_peer_bit_ps": 8594609,
+    "rx_peer_realized_baud": 116352.00624019079,
+    "rx_peer_baud_error_percent": 1.0000054168322947,
+    "independent_start_phase_offset_ps": 1373000,
+    "initial_idle_ps": 10053556,
+    "false_start_low_ps": 1736111,
+    "false_start_to_real_start_ps": 20470223,
+    "false_start_recovery_idle_ps": 18734112,
+    "sample_strobe_width_ps": 1,
+    "tx_timeout_ns": 120000,
+    "rx_timeout_ns": 150000,
+    "manifest_timeout_ms": 10000,
+    "pin_grid_assertion_tolerance_ps": 2,
+    "rx_publish_window_bit_units": [
+      9.49,
+      9.51
+    ],
+    "tx_source_hex": "a6",
+    "rx_peer_source_hex": "5b",
+    "frames_per_case": 1,
+    "edge_jitter_ps": 0,
+    "input_output_propagation_ps": 0,
+    "external_bit_clock_wire": false,
+    "freerunning_clock": false,
+    "all_output_enables": 1,
+    "released_wire_binary_model": "1 if OE=0, no analog pullup model"
+  },
+  "top_level_signal_maps": {
+    "tx": {
+      "top": "uart_tx_tb",
+      "source_byte": "tx_source_byte",
+      "request": "request",
+      "drive_level": "tx_drive_level",
+      "drive_oe": "tx_drive_oe",
+      "pin": "tx_pin",
+      "observed_pin": "peer_observed_input",
+      "sample_strobe": "peer_sample",
+      "sample_index": "peer_index",
+      "received_byte": "peer_received",
+      "valid": "peer_checked",
+      "complete": "tx_complete",
+      "busy": "tx_busy",
+      "producer_bit_index": "tx_bit_index"
+    },
+    "rx": {
+      "top": "uart_rx_tb",
+      "source_byte": "peer_source_byte",
+      "drive_level": "peer_drive_level",
+      "drive_oe": "peer_drive_oe",
+      "pin": "rx_pin",
+      "observed_pin": "rx_observed_input",
+      "sample_strobe": "sample_strobe",
+      "sample_index": "sample_index",
+      "partial_byte": "partial_byte",
+      "received_byte": "received_byte",
+      "valid": "byte_valid",
+      "fault": "framing_fault",
+      "false_starts": "false_start_count",
+      "start_seen": "start_seen"
+    }
+  },
+  "cases": {
+    "tx": {
+      "manifest": "tx.project.json",
+      "run_directory": "runs/tx-02",
+      "overall_ok": true,
+      "native_stages": [
+        {
+          "stage": "compile",
+          "ok": true,
+          "exit_code": 0
+        },
+        {
+          "stage": "simulate",
+          "ok": true,
+          "exit_code": 0
+        }
+      ],
+      "debug_status": {
+        "complete": true,
+        "reason": "finished",
+        "limits": []
+      },
+      "capture_capabilities": {
+        "processActivations": true,
+        "signalUpdates": true,
+        "schedulerPhases": true,
+        "deltaCycles": false,
+        "sourceStatements": false,
+        "sourceLocations": "complete",
+        "connectivity": "elaborated RTL",
+        "observedWriters": false,
+        "liveControl": false,
+        "signalCoverage": "supported digital signals"
+      },
+      "result": "runs/tx-02/result.json",
+      "native_log": "runs/tx-02/diagnostics.json",
+      "cli_log": "runs/tx-02/cli-output.json",
+      "vcd": "runs/tx-02/sources/trace.vcd",
+      "debug": "runs/tx-02/debug.json",
+      "source_identities": [
+        {
+          "file": "uart_reference.sv",
+          "bytes": 4519,
+          "sha256": "26dd206887304b9d0754adebce5802811b04923587750f29d0a8fb46df446f18"
+        },
+        {
+          "file": "uart_tx_tb.sv",
+          "bytes": 1099,
+          "sha256": "3db6d00fbe62523aac39bebff138dd5bd232987215f46a6886fb3b8d1ea10c7e"
+        }
+      ],
+      "expected": {
+        "received_hex": "a6",
+        "valid": true,
+        "fault": false,
+        "false_starts": 0
+      },
+      "observed_counts": {
+        "vcd_declared_paths": 36,
+        "vcd_unique_signal_ids": 28,
+        "vcd_timestamps": 29,
+        "instrumented_events_jsonl_records": 252
+      }
+    },
+    "rx": {
+      "manifest": "rx.project.json",
+      "run_directory": "runs/rx-03",
+      "overall_ok": true,
+      "native_stages": [
+        {
+          "stage": "compile",
+          "ok": true,
+          "exit_code": 0
+        },
+        {
+          "stage": "simulate",
+          "ok": true,
+          "exit_code": 0
+        }
+      ],
+      "debug_status": {
+        "complete": true,
+        "reason": "finished",
+        "limits": []
+      },
+      "capture_capabilities": {
+        "processActivations": true,
+        "signalUpdates": true,
+        "schedulerPhases": true,
+        "deltaCycles": false,
+        "sourceStatements": false,
+        "sourceLocations": "complete",
+        "connectivity": "elaborated RTL",
+        "observedWriters": false,
+        "liveControl": false,
+        "signalCoverage": "supported digital signals"
+      },
+      "result": "runs/rx-03/result.json",
+      "native_log": "runs/rx-03/diagnostics.json",
+      "cli_log": "runs/rx-03/cli-output.json",
+      "vcd": "runs/rx-03/sources/trace.vcd",
+      "debug": "runs/rx-03/debug.json",
+      "source_identities": [
+        {
+          "file": "uart_reference.sv",
+          "bytes": 4519,
+          "sha256": "26dd206887304b9d0754adebce5802811b04923587750f29d0a8fb46df446f18"
+        },
+        {
+          "file": "uart_rx_tb.sv",
+          "bytes": 5014,
+          "sha256": "a18e0952996a68a084f8995b565fc06c2a05e92c50104ebd0889e9cfec9fb0ad"
+        }
+      ],
+      "expected": {
+        "received_hex": "5b",
+        "valid": true,
+        "fault": false,
+        "false_starts": 0
+      },
+      "observed_counts": {
+        "vcd_declared_paths": 39,
+        "vcd_unique_signal_ids": 34,
+        "vcd_timestamps": 33,
+        "instrumented_events_jsonl_records": 311
+      }
+    },
+    "rx_false_start": {
+      "manifest": "rx_false_start.project.json",
+      "run_directory": "runs/rx_false_start-03",
+      "overall_ok": true,
+      "native_stages": [
+        {
+          "stage": "compile",
+          "ok": true,
+          "exit_code": 0
+        },
+        {
+          "stage": "simulate",
+          "ok": true,
+          "exit_code": 0
+        }
+      ],
+      "debug_status": {
+        "complete": true,
+        "reason": "finished",
+        "limits": []
+      },
+      "capture_capabilities": {
+        "processActivations": true,
+        "signalUpdates": true,
+        "schedulerPhases": true,
+        "deltaCycles": false,
+        "sourceStatements": false,
+        "sourceLocations": "complete",
+        "connectivity": "elaborated RTL",
+        "observedWriters": false,
+        "liveControl": false,
+        "signalCoverage": "supported digital signals"
+      },
+      "result": "runs/rx_false_start-03/result.json",
+      "native_log": "runs/rx_false_start-03/diagnostics.json",
+      "cli_log": "runs/rx_false_start-03/cli-output.json",
+      "vcd": "runs/rx_false_start-03/sources/trace.vcd",
+      "debug": "runs/rx_false_start-03/debug.json",
+      "source_identities": [
+        {
+          "file": "uart_reference.sv",
+          "bytes": 4519,
+          "sha256": "26dd206887304b9d0754adebce5802811b04923587750f29d0a8fb46df446f18"
+        },
+        {
+          "file": "uart_rx_tb.sv",
+          "bytes": 5014,
+          "sha256": "a18e0952996a68a084f8995b565fc06c2a05e92c50104ebd0889e9cfec9fb0ad"
+        }
+      ],
+      "expected": {
+        "received_hex": "5b",
+        "valid": true,
+        "fault": false,
+        "false_starts": 1
+      },
+      "observed_counts": {
+        "vcd_declared_paths": 39,
+        "vcd_unique_signal_ids": 34,
+        "vcd_timestamps": 37,
+        "instrumented_events_jsonl_records": 340
+      }
+    },
+    "rx_bad_stop": {
+      "manifest": "rx_bad_stop.project.json",
+      "run_directory": "runs/rx_bad_stop-03",
+      "overall_ok": true,
+      "native_stages": [
+        {
+          "stage": "compile",
+          "ok": true,
+          "exit_code": 0
+        },
+        {
+          "stage": "simulate",
+          "ok": true,
+          "exit_code": 0
+        }
+      ],
+      "debug_status": {
+        "complete": true,
+        "reason": "finished",
+        "limits": []
+      },
+      "capture_capabilities": {
+        "processActivations": true,
+        "signalUpdates": true,
+        "schedulerPhases": true,
+        "deltaCycles": false,
+        "sourceStatements": false,
+        "sourceLocations": "complete",
+        "connectivity": "elaborated RTL",
+        "observedWriters": false,
+        "liveControl": false,
+        "signalCoverage": "supported digital signals"
+      },
+      "result": "runs/rx_bad_stop-03/result.json",
+      "native_log": "runs/rx_bad_stop-03/diagnostics.json",
+      "cli_log": "runs/rx_bad_stop-03/cli-output.json",
+      "vcd": "runs/rx_bad_stop-03/sources/trace.vcd",
+      "debug": "runs/rx_bad_stop-03/debug.json",
+      "source_identities": [
+        {
+          "file": "uart_reference.sv",
+          "bytes": 4519,
+          "sha256": "26dd206887304b9d0754adebce5802811b04923587750f29d0a8fb46df446f18"
+        },
+        {
+          "file": "uart_rx_tb.sv",
+          "bytes": 5014,
+          "sha256": "a18e0952996a68a084f8995b565fc06c2a05e92c50104ebd0889e9cfec9fb0ad"
+        }
+      ],
+      "expected": {
+        "received_hex": "00",
+        "valid": false,
+        "fault": true,
+        "false_starts": 0
+      },
+      "observed_counts": {
+        "vcd_declared_paths": 39,
+        "vcd_unique_signal_ids": 34,
+        "vcd_timestamps": 33,
+        "instrumented_events_jsonl_records": 308
+      }
+    }
+  },
+  "preserved_failures": {
+    "runs/*-01": "all compile and native simulation pass, overall capture failed unsupported non-digital realtime signal; fixed monitor state to integer picoseconds, never disabled capture",
+    "runs/*-02": "all overall pass; RX replaced by -03 for stronger independent actual-pin grid checks; TX -02 remains final"
+  },
+  "limitations": [
+    "No tolerance/jitter/start-phase/pattern sweep",
+    "No adjacent or 16-byte case; no streaming",
+    "No break, missing-data/start, timeout recovery or complete-prefix-after-prior-byte tests",
+    "No host/load/program/fetch/memory-latency/control-delivery model",
+    "No reset/STOP/watchdog/image invalidation/reload/G1 lifecycle implementation",
+    "TX and peer OEs remain 1, including completion; not G1 DONE output release",
+    "Event-driven # delays, one-picosecond strobes, byte accesses and loop indexes are fixture mechanics not synthesizable timer/storage/control hardware",
+    "No asynchronous sampling front-end/CDC/metastability, analog/pads/board/threshold/electrical evidence",
+    "No resource-count, candidate, total-area, minimal/common-architecture, G1 pass, G2 acceptance, physical or human certification claim"
+  ],
+  "measurements_file": "measurements.json",
+  "debug_review": "Parent independent native trace and linked source/waveform review pending; no worker human/TUI review claimed"
+}

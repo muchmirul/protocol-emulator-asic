@@ -1,0 +1,36 @@
+{
+  "format": "candidate-b64-experimental-v1",
+  "rows": [
+    {
+      "kind": "SET",
+      "target": 1,
+      "L0_write": 1,
+      "L0_value": 2,
+      "L1_write": 1,
+      "L1_value": 2
+    },
+    {
+      "kind": "ACT",
+      "flow": "LOOP0",
+      "target": 1
+    },
+    {
+      "kind": "ACT",
+      "flow": "CALL",
+      "target": 5
+    },
+    {
+      "kind": "ACT",
+      "flow": "LOOP1",
+      "target": 2
+    },
+    {
+      "kind": "TERM",
+      "reason": "COMPLETE"
+    },
+    {
+      "kind": "ACT",
+      "flow": "RETURN"
+    }
+  ]
+}

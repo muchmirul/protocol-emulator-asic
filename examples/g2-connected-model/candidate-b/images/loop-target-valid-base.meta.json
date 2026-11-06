@@ -1,0 +1,81 @@
+{
+  "format": "candidate-b64-experimental-v1",
+  "status": "assembled-not-execution-or-timing-qualified",
+  "architecture_id": null,
+  "image_format_revision": null,
+  "identifier_status": "experimental encoding; no assigned G1 transport identifiers",
+  "capacity_bytes": 256,
+  "image_bytes": 24,
+  "row_count": 3,
+  "entry_row": 0,
+  "entry_byte_offset": 0,
+  "crc16_ccitt_false": "47ac",
+  "sha256": "aa8d97129ede2b5c529cf67a3342569d1591e250ad40f3791d22cffa0ecf5f24",
+  "byte_order": "little-endian eight-byte rows; hex is one physical-address byte per line",
+  "labels": {},
+  "experiment": {},
+  "pin_policy": {},
+  "rows": [
+    {
+      "row": 0,
+      "byte_address": 0,
+      "label": null,
+      "kind": "SET",
+      "word_hex": "8100000002100000",
+      "bytes_hex": "0000100200000081",
+      "fields": {
+        "target": 1,
+        "W": 0,
+        "D": 0,
+        "O": 0,
+        "route_write": 0,
+        "route_enable": 0,
+        "route_pin": 0,
+        "route_open_drain": 0,
+        "L0_write": 1,
+        "L0_value": 1,
+        "L1_write": 0,
+        "L1_value": 0,
+        "phase_reset": 0,
+        "wait_origin_reset": 0
+      },
+      "note": ""
+    },
+    {
+      "row": 1,
+      "byte_address": 8,
+      "label": null,
+      "kind": "ACT",
+      "word_hex": "0000041010101000",
+      "bytes_hex": "0010101010040000",
+      "fields": {
+        "due": 0,
+        "phase_reset": 0,
+        "flow": 2,
+        "target": 1,
+        "W": 1,
+        "D": 1,
+        "O": 1,
+        "input_pin": 0,
+        "lsb_first": 0,
+        "serial_mode": 0,
+        "drive": 0
+      },
+      "note": ""
+    },
+    {
+      "row": 2,
+      "byte_address": 16,
+      "label": null,
+      "kind": "TERM",
+      "word_hex": "a010000000000000",
+      "bytes_hex": "00000000000010a0",
+      "fields": {
+        "fault": 0,
+        "reason": 1
+      },
+      "note": ""
+    }
+  ],
+  "source": "/home/dev/protocol-emulator-asic/examples/g2-connected-model/candidate-b/programs/loop-target-valid-base.json"
+}

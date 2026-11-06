@@ -1,0 +1,59 @@
+{
+  "source_worktree": "/home/dev/chipsim-sync-20261027",
+  "head": "35ba254382ed9fa579efc2ee11fe087fcfe8a8c9",
+  "compiler_sha256": "c52016510d8655c157afff491056918be332e8a745d5d42a999890d0e9ff0a30",
+  "focused_tests": {
+    "command": "CHIPSIM_TEST_CIRCUIT=1 CHIPSIM_YOSYS=/home/dev/chipsim-research/tools/oss-cad-suite/bin/yosys CHIPSIM_Z3=/home/dev/chipsim-research/tools/oss-cad-suite/bin/z3 node --test test/circuit*.test.js",
+    "exit_code": 0,
+    "passed": 20,
+    "failed": 0,
+    "skipped": 0,
+    "log": "feature-tests-attempt2.log"
+  },
+  "initial_failed_attempt": {
+    "command": "CHIPSIM_TEST_CIRCUIT=1 node --test /home/dev/chipsim-sync-20261027/test/circuit*.test.js",
+    "exit_code": 1,
+    "cause": "Invoked tests outside checkout; relative fixture paths resolved from /home/dev. Corrected cwd; no source/test changes.",
+    "log": "feature-tests-attempt1-wrong-cwd.log"
+  },
+  "swap_probe": {
+    "expected": {
+      "A": 1,
+      "B": 0
+    },
+    "actual": {
+      "A": "0b1",
+      "B": "0b0"
+    }
+  },
+  "native_swap": {
+    "status": "simulation-only",
+    "correspondence": {
+      "ok": true,
+      "status": "simulation-only",
+      "checked": 4,
+      "total": 4,
+      "checks": [
+        {
+          "case": 0,
+          "verdict": "pass"
+        },
+        {
+          "case": 1,
+          "verdict": "pass"
+        },
+        {
+          "case": 2,
+          "verdict": "pass"
+        },
+        {
+          "case": 3,
+          "verdict": "pass"
+        }
+      ],
+      "scope": "Native settled Q/output samples for declared cases; not a formal equivalence/property proof"
+    }
+  },
+  "full_protocol_model_supported": false,
+  "limits": "Use native HDL for memories/asynchronous reset/open-drain bus resolution; supported blocks only in connected view. No physical/temporal proof."
+}

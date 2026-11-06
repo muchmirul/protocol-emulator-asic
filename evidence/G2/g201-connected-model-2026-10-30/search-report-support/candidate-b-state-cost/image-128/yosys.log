@@ -1,0 +1,1073 @@
+
+ /----------------------------------------------------------------------------\
+ |  yosys -- Yosys Open SYnthesis Suite                                       |
+ |  Copyright (C) 2012 - 2026  Claire Xenia Wolf <claire@yosyshq.com>         |
+ |  Distributed under an ISC-like license, type "license" to see terms        |
+ \----------------------------------------------------------------------------/
+ Yosys 0.69+286 (git sha1 37f25dae9, Release, Clang /usr/bin/clang++ 21.1.8)
+
+-- Executing script file `/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g2-execution-2026-10-30/candidate-b-state-cost/image-128/state-count.ys' --
+
+1. Executing Verilog-2005 frontend: /home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g2-execution-2026-10-30/candidate-b-state-cost/source-snapshots/g2_serial_slice.sv
+Parsing SystemVerilog input from `/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g2-execution-2026-10-30/candidate-b-state-cost/source-snapshots/g2_serial_slice.sv' to AST representation.
+Generating RTLIL representation for module `\g2_serial_slice'.
+Successfully finished Verilog frontend.
+
+2. Executing Verilog-2005 frontend: /home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g2-execution-2026-10-30/candidate-b-state-cost/source-snapshots/g2_b64.sv
+Parsing SystemVerilog input from `/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g2-execution-2026-10-30/candidate-b-state-cost/source-snapshots/g2_b64.sv' to AST representation.
+Generating RTLIL representation for module `\g2_b64'.
+Successfully finished Verilog frontend.
+
+3. Executing HIERARCHY pass (managing design hierarchy).
+Parameter \IMAGE_BYTES = 128
+
+4. Executing AST frontend in derive mode using pre-parsed AST for module `\g2_b64'.
+Parameter \IMAGE_BYTES = 128
+Generating RTLIL representation for module `$paramod\g2_b64\IMAGE_BYTES=s32'00000000000000000000000010000000'.
+
+4.1. Analyzing design hierarchy..
+Top module:  \g2_b64
+Used module:     \g2_serial_slice
+
+4.2. Analyzing design hierarchy..
+Top module:  \g2_b64
+Used module:     \g2_serial_slice
+Removing unused module `$paramod\g2_b64\IMAGE_BYTES=s32'00000000000000000000000010000000'.
+Removed 1 unused modules.
+
+5. Executing PROC pass (convert processes to netlists).
+
+5.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Found and cleaned up 1 empty switch in `\g2_b64.$proc$/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g2-execution-2026-10-30/candidate-b-state-cost/source-snapshots/g2_b64.sv:327$1191'.
+Removing empty process `g2_b64.$proc$/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g2-execution-2026-10-30/candidate-b-state-cost/source-snapshots/g2_b64.sv:327$1191'.
+Cleaned up 1 empty switch.
+
+5.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Marked 1 switch rules as full_case in process $proc$/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g2-execution-2026-10-30/candidate-b-state-cost/source-snapshots/g2_b64.sv:215$1030 in module g2_b64.
+Marked 12 switch rules as full_case in process $proc$/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g2-execution-2026-10-30/candidate-b-state-cost/source-snapshots/g2_b64.sv:226$1062 in module g2_b64.
+Marked 2 switch rules as full_case in process $proc$/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g2-execution-2026-10-30/candidate-b-state-cost/source-snapshots/g2_b64.sv:85$1173 in module g2_b64.
+Marked 28 switch rules as full_case in process $proc$/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g2-execution-2026-10-30/candidate-b-state-cost/source-snapshots/g2_b64.sv:106$711 in module g2_b64.
+Marked 2 switch rules as full_case in process $proc$/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g2-execution-2026-10-30/candidate-b-state-cost/source-snapshots/g2_serial_slice.sv:27$4 in module g2_serial_slice.
+Removed a total of 0 dead cases.
+
+5.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 0 redundant assignments.
+Promoted 43 assignments to connections.
+
+5.4. Executing PROC_INIT pass (extract init attributes).
+Found init rule in `\g2_serial_slice.$proc$/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g2-execution-2026-10-30/candidate-b-state-cost/source-snapshots/g2_serial_slice.sv:17$7'.
+  Set init value: \driven_state = 1'0
+Found init rule in `\g2_serial_slice.$proc$/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g2-execution-2026-10-30/candidate-b-state-cost/source-snapshots/g2_serial_slice.sv:16$6'.
+  Set init value: \shift_state = 8'00000000
+
+5.5. Executing PROC_ARST pass (detect async resets in processes).
+
+5.6. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 0 switches.
+<suppressed ~76 debug messages>
+
+5.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
+Creating decoders for process `\g2_b64.$proc$/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g2-execution-2026-10-30/candidate-b-state-cost/source-snapshots/g2_b64.sv:215$1030'.
+     1/4: $1\raw_oe[7:0]
+     2/4: $1$bitselwrite$pos$/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g2-execution-2026-10-30/candidate-b-state-cost/source-snapshots/g2_b64.sv:219$604[2:0]$1034
+     3/4: $1\raw_value[7:0]
+     4/4: $1$bitselwrite$pos$/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g2-execution-2026-10-30/candidate-b-state-cost/source-snapshots/g2_b64.sv:218$603[2:0]$1033
+Creating decoders for process `\g2_b64.$proc$/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g2-execution-2026-10-30/candidate-b-state-cost/source-snapshots/g2_b64.sv:226$1062'.
+     1/90: $6$memwr$\rx$/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g2-execution-2026-10-30/candidate-b-state-cost/source-snapshots/g2_b64.sv:297$608_EN[7:0]$1152
+     2/90: $6$memwr$\rx$/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g2-execution-2026-10-30/candidate-b-state-cost/source-snapshots/g2_b64.sv:297$608_DATA[7:0]$1151
+     3/90: $6$memwr$\rx$/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g2-execution-2026-10-30/candidate-b-state-cost/source-snapshots/g2_b64.sv:297$608_ADDR[3:0]$1150
+     4/90: $5$memwr$\rx$/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g2-execution-2026-10-30/candidate-b-state-cost/source-snapshots/g2_b64.sv:297$608_EN[7:0]$1149
+     5/90: $5$memwr$\rx$/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g2-execution-2026-10-30/candidate-b-state-cost/source-snapshots/g2_b64.sv:297$608_DATA[7:0]$1148
+     6/90: $5$memwr$\rx$/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g2-execution-2026-10-30/candidate-b-state-cost/source-snapshots/g2_b64.sv:297$608_ADDR[3:0]$1147
+     7/90: $4$memwr$\rx$/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g2-execution-2026-10-30/candidate-b-state-cost/source-snapshots/g2_b64.sv:297$608_EN[7:0]$1132
+     8/90: $4$memwr$\rx$/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g2-execution-2026-10-30/candidate-b-state-cost/source-snapshots/g2_b64.sv:297$608_DATA[7:0]$1131
+     9/90: $4$memwr$\rx$/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g2-execution-2026-10-30/candidate-b-state-cost/source-snapshots/g2_b64.sv:297$608_ADDR[3:0]$1130
+    10/90: $4$memwr$\tx$/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g2-execution-2026-10-30/candidate-b-state-cost/source-snapshots/g2_b64.sv:244$607_EN[7:0]$1109
+    11/90: $4$memwr$\tx$/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g2-execution-2026-10-30/candidate-b-state-cost/source-snapshots/g2_b64.sv:244$607_DATA[7:0]$1108
+    12/90: $4$memwr$\tx$/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g2-execution-2026-10-30/candidate-b-state-cost/source-snapshots/g2_b64.sv:244$607_ADDR[3:0]$1107
+    13/90: $4$memwr$\image$/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g2-execution-2026-10-30/candidate-b-state-cost/source-snapshots/g2_b64.sv:242$606_EN[7:0]$1105
+    14/90: $4$memwr$\image$/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g2-execution-2026-10-30/candidate-b-state-cost/source-snapshots/g2_b64.sv:242$606_DATA[7:0]$1104
+    15/90: $4$memwr$\image$/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g2-execution-2026-10-30/candidate-b-state-cost/source-snapshots/g2_b64.sv:242$606_ADDR[7:0]$1103
+    16/90: $3$memwr$\tx$/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g2-execution-2026-10-30/candidate-b-state-cost/source-snapshots/g2_b64.sv:244$607_EN[7:0]$1099
+    17/90: $3$memwr$\tx$/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g2-execution-2026-10-30/candidate-b-state-cost/source-snapshots/g2_b64.sv:244$607_DATA[7:0]$1098
+    18/90: $3$memwr$\tx$/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g2-execution-2026-10-30/candidate-b-state-cost/source-snapshots/g2_b64.sv:244$607_ADDR[3:0]$1097
+    19/90: $3$memwr$\image$/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g2-execution-2026-10-30/candidate-b-state-cost/source-snapshots/g2_b64.sv:242$606_EN[7:0]$1096
+    20/90: $3$memwr$\image$/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g2-execution-2026-10-30/candidate-b-state-cost/source-snapshots/g2_b64.sv:242$606_DATA[7:0]$1095
+    21/90: $3$memwr$\image$/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g2-execution-2026-10-30/candidate-b-state-cost/source-snapshots/g2_b64.sv:242$606_ADDR[7:0]$1094
+    22/90: $3$memwr$\rx$/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g2-execution-2026-10-30/candidate-b-state-cost/source-snapshots/g2_b64.sv:297$608_EN[7:0]$1102
+    23/90: $3$memwr$\rx$/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g2-execution-2026-10-30/candidate-b-state-cost/source-snapshots/g2_b64.sv:297$608_DATA[7:0]$1101
+    24/90: $3$memwr$\rx$/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g2-execution-2026-10-30/candidate-b-state-cost/source-snapshots/g2_b64.sv:297$608_ADDR[3:0]$1100
+    25/90: $2$memwr$\rx$/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g2-execution-2026-10-30/candidate-b-state-cost/source-snapshots/g2_b64.sv:297$608_EN[7:0]$1090
+    26/90: $2$memwr$\rx$/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g2-execution-2026-10-30/candidate-b-state-cost/source-snapshots/g2_b64.sv:297$608_DATA[7:0]$1089
+    27/90: $2$memwr$\rx$/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g2-execution-2026-10-30/candidate-b-state-cost/source-snapshots/g2_b64.sv:297$608_ADDR[3:0]$1088
+    28/90: $2$memwr$\tx$/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g2-execution-2026-10-30/candidate-b-state-cost/source-snapshots/g2_b64.sv:244$607_EN[7:0]$1087
+    29/90: $2$memwr$\tx$/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g2-execution-2026-10-30/candidate-b-state-cost/source-snapshots/g2_b64.sv:244$607_DATA[7:0]$1086
+    30/90: $2$memwr$\tx$/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g2-execution-2026-10-30/candidate-b-state-cost/source-snapshots/g2_b64.sv:244$607_ADDR[3:0]$1085
+    31/90: $2$memwr$\image$/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g2-execution-2026-10-30/candidate-b-state-cost/source-snapshots/g2_b64.sv:242$606_EN[7:0]$1084
+    32/90: $2$memwr$\image$/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g2-execution-2026-10-30/candidate-b-state-cost/source-snapshots/g2_b64.sv:242$606_DATA[7:0]$1083
+    33/90: $2$memwr$\image$/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g2-execution-2026-10-30/candidate-b-state-cost/source-snapshots/g2_b64.sv:242$606_ADDR[7:0]$1082
+    34/90: $1$memwr$\rx$/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g2-execution-2026-10-30/candidate-b-state-cost/source-snapshots/g2_b64.sv:297$608_EN[7:0]$1080
+    35/90: $1$memwr$\rx$/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g2-execution-2026-10-30/candidate-b-state-cost/source-snapshots/g2_b64.sv:297$608_DATA[7:0]$1079
+    36/90: $1$memwr$\rx$/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g2-execution-2026-10-30/candidate-b-state-cost/source-snapshots/g2_b64.sv:297$608_ADDR[3:0]$1078
+    37/90: $1$memwr$\tx$/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g2-execution-2026-10-30/candidate-b-state-cost/source-snapshots/g2_b64.sv:244$607_EN[7:0]$1077
+    38/90: $1$memwr$\tx$/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g2-execution-2026-10-30/candidate-b-state-cost/source-snapshots/g2_b64.sv:244$607_DATA[7:0]$1076
+    39/90: $1$memwr$\tx$/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g2-execution-2026-10-30/candidate-b-state-cost/source-snapshots/g2_b64.sv:244$607_ADDR[3:0]$1075
+    40/90: $1$memwr$\image$/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g2-execution-2026-10-30/candidate-b-state-cost/source-snapshots/g2_b64.sv:242$606_EN[7:0]$1074
+    41/90: $1$memwr$\image$/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g2-execution-2026-10-30/candidate-b-state-cost/source-snapshots/g2_b64.sv:242$606_DATA[7:0]$1073
+    42/90: $1$memwr$\image$/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g2-execution-2026-10-30/candidate-b-state-cost/source-snapshots/g2_b64.sv:242$606_ADDR[7:0]$1072
+    43/90: $0\wanted_pc[4:0]
+    44/90: $0\image_response_pc[4:0]
+    45/90: $0\image_response_data[7:0]
+    46/90: $0\fill_issued[3:0]
+    47/90: $0\fill_pc[4:0]
+    48/90: $0\fill_busy[0:0]
+    49/90: $0\tx_response_data[7:0]
+    50/90: $0\tx_response_valid[0:0]
+    51/90: $0\tx_pending[0:0]
+    52/90: $0\tx_requested[0:0]
+    53/90: $0\stable_span[15:0]
+    54/90: $0\condition_run[0:0]
+    55/90: $0\wait_started[0:0]
+    56/90: $0\wait_origin[20:0]
+    57/90: $0\phase_origin[20:0]
+    58/90: $0\return_valid[0:0]
+    59/90: $0\return_pc[4:0]
+    60/90: $0\l1[4:0]
+    61/90: $0\l0[4:0]
+    62/90: $0\route_pin[2:0]
+    63/90: $0\route_od[0:0]
+    64/90: $0\route_enable[0:0]
+    65/90: $0\e_q[7:0]
+    66/90: $0\v_q[7:0]
+    67/90: $0\od_q[7:0]
+    68/90: $0\allow_q[7:0]
+    69/90: $0\rx_limit[4:0]
+    70/90: $0\tx_limit[4:0]
+    71/90: $0\tx_loaded[4:0]
+    72/90: $0\image_count[8:0]
+    73/90: $0\armed[0:0]
+    74/90: $0\sealed[0:0]
+    75/90: $0\loading[0:0]
+    76/90: $0\image_response_lane[2:0]
+    77/90: $0\image_response_valid[0:0]
+    78/90: $0\look_row[63:0]
+    79/90: $0\active_row[63:0]
+    80/90: $0\look_pc[4:0]
+    81/90: $0\active_pc[4:0]
+    82/90: $0\look_valid[0:0]
+    83/90: $0\active_valid[0:0]
+    84/90: $0\run_ticks[20:0]
+    85/90: $0\rx_count[4:0]
+    86/90: $0\consumed_tx[4:0]
+    87/90: $0\reason[7:0]
+    88/90: $0\fault[0:0]
+    89/90: $0\done[0:0]
+    90/90: $0\running[0:0]
+Creating decoders for process `\g2_b64.$proc$/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g2-execution-2026-10-30/candidate-b-state-cost/source-snapshots/g2_b64.sv:85$1173'.
+     1/2: $2\successor$func$/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g2-execution-2026-10-30/candidate-b-state-cost/source-snapshots/g2_b64.sv:85$605.$result[5:0]$1183
+     2/2: $1\successor$func$/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g2-execution-2026-10-30/candidate-b-state-cost/source-snapshots/g2_b64.sv:85$605.$result[5:0]$1182
+Creating decoders for process `\g2_b64.$proc$/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g2-execution-2026-10-30/candidate-b-state-cost/source-snapshots/g2_b64.sv:106$711'.
+     1/46: $9\reject_reason[7:0]
+     2/46: $8\reject_reason[7:0]
+     3/46: $7\reject_reason[7:0]
+     4/46: $6\reject_reason[7:0]
+     5/46: $5\reject_reason[7:0]
+     6/46: $4\reject_reason[7:0]
+     7/46: $3\reject_reason[7:0]
+     8/46: $2\reject_reason[7:0]
+     9/46: $1\reject_reason[7:0]
+    10/46: $1\raw_next_oe[7:0]
+    11/46: $1$bitselwrite$pos$/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g2-execution-2026-10-30/candidate-b-state-cost/source-snapshots/g2_b64.sv:182$602[2:0]$895
+    12/46: $1\raw_next_value[7:0]
+    13/46: $1$bitselwrite$pos$/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g2-execution-2026-10-30/candidate-b-state-cost/source-snapshots/g2_b64.sv:181$601[2:0]$894
+    14/46: $13\encoded_bad[0:0]
+    15/46: $2\route_next_od[0:0]
+    16/46: $2\route_next_pin[2:0]
+    17/46: $2\route_next_enable[0:0]
+    18/46: $12\encoded_bad[0:0]
+    19/46: $2\branch_value[0:0]
+    20/46: $11\encoded_bad[0:0]
+    21/46: $10\encoded_bad[0:0]
+    22/46: $9\encoded_bad[0:0]
+    23/46: $8\encoded_bad[0:0]
+    24/46: $7\encoded_bad[0:0]
+    25/46: $6\encoded_bad[0:0]
+    26/46: $5\encoded_bad[0:0]
+    27/46: $3\driven_next[0:0]
+    28/46: $4\encoded_bad[0:0]
+    29/46: $2\driven_next[0:0]
+    30/46: $2\e_next[7:0]
+    31/46: $2\v_next[7:0]
+    32/46: $2\action_ready[0:0]
+    33/46: $3\encoded_bad[0:0]
+    34/46: $2\encoded_bad[0:0]
+    35/46: $1\driven_next[0:0]
+    36/46: $1\e_next[7:0]
+    37/46: $1\v_next[7:0]
+    38/46: $1\action_ready[0:0]
+    39/46: $1\encoded_bad[0:0]
+    40/46: $1\route_next_pin[2:0]
+    41/46: $1\route_next_od[0:0]
+    42/46: $1\route_next_enable[0:0]
+    43/46: $1\next_pc[5:0]
+    44/46: $1\branch_value[0:0]
+    45/46: $2\wait_base[21:0]
+    46/46: $1\wait_base[21:0]
+Creating decoders for process `\g2_serial_slice.$proc$/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g2-execution-2026-10-30/candidate-b-state-cost/source-snapshots/g2_serial_slice.sv:17$7'.
+Creating decoders for process `\g2_serial_slice.$proc$/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g2-execution-2026-10-30/candidate-b-state-cost/source-snapshots/g2_serial_slice.sv:16$6'.
+Creating decoders for process `\g2_serial_slice.$proc$/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g2-execution-2026-10-30/candidate-b-state-cost/source-snapshots/g2_serial_slice.sv:27$4'.
+     1/2: $0\driven_state[0:0]
+     2/2: $0\shift_state[7:0]
+
+5.8. Executing PROC_DLATCH pass (convert process syncs to latches).
+No latch inferred for signal `\g2_b64.\raw_value' from process `\g2_b64.$proc$/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g2-execution-2026-10-30/candidate-b-state-cost/source-snapshots/g2_b64.sv:215$1030'.
+No latch inferred for signal `\g2_b64.\raw_oe' from process `\g2_b64.$proc$/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g2-execution-2026-10-30/candidate-b-state-cost/source-snapshots/g2_b64.sv:215$1030'.
+No latch inferred for signal `\g2_b64.\successor$func$/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g2-execution-2026-10-30/candidate-b-state-cost/source-snapshots/g2_b64.sv:85$600.$result' from process `\g2_b64.$proc$/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g2-execution-2026-10-30/candidate-b-state-cost/source-snapshots/g2_b64.sv:85$1173'.
+No latch inferred for signal `\g2_b64.\encoded_bad' from process `\g2_b64.$proc$/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g2-execution-2026-10-30/candidate-b-state-cost/source-snapshots/g2_b64.sv:106$711'.
+No latch inferred for signal `\g2_b64.\action_ready' from process `\g2_b64.$proc$/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g2-execution-2026-10-30/candidate-b-state-cost/source-snapshots/g2_b64.sv:106$711'.
+No latch inferred for signal `\g2_b64.\branch_value' from process `\g2_b64.$proc$/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g2-execution-2026-10-30/candidate-b-state-cost/source-snapshots/g2_b64.sv:106$711'.
+No latch inferred for signal `\g2_b64.\next_pc' from process `\g2_b64.$proc$/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g2-execution-2026-10-30/candidate-b-state-cost/source-snapshots/g2_b64.sv:106$711'.
+No latch inferred for signal `\g2_b64.\reject_reason' from process `\g2_b64.$proc$/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g2-execution-2026-10-30/candidate-b-state-cost/source-snapshots/g2_b64.sv:106$711'.
+No latch inferred for signal `\g2_b64.\v_next' from process `\g2_b64.$proc$/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g2-execution-2026-10-30/candidate-b-state-cost/source-snapshots/g2_b64.sv:106$711'.
+No latch inferred for signal `\g2_b64.\e_next' from process `\g2_b64.$proc$/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g2-execution-2026-10-30/candidate-b-state-cost/source-snapshots/g2_b64.sv:106$711'.
+No latch inferred for signal `\g2_b64.\raw_next_value' from process `\g2_b64.$proc$/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g2-execution-2026-10-30/candidate-b-state-cost/source-snapshots/g2_b64.sv:106$711'.
+No latch inferred for signal `\g2_b64.\raw_next_oe' from process `\g2_b64.$proc$/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g2-execution-2026-10-30/candidate-b-state-cost/source-snapshots/g2_b64.sv:106$711'.
+No latch inferred for signal `\g2_b64.\route_next_enable' from process `\g2_b64.$proc$/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g2-execution-2026-10-30/candidate-b-state-cost/source-snapshots/g2_b64.sv:106$711'.
+No latch inferred for signal `\g2_b64.\route_next_od' from process `\g2_b64.$proc$/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g2-execution-2026-10-30/candidate-b-state-cost/source-snapshots/g2_b64.sv:106$711'.
+No latch inferred for signal `\g2_b64.\route_next_pin' from process `\g2_b64.$proc$/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g2-execution-2026-10-30/candidate-b-state-cost/source-snapshots/g2_b64.sv:106$711'.
+No latch inferred for signal `\g2_b64.\driven_next' from process `\g2_b64.$proc$/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g2-execution-2026-10-30/candidate-b-state-cost/source-snapshots/g2_b64.sv:106$711'.
+No latch inferred for signal `\g2_b64.\wait_base' from process `\g2_b64.$proc$/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g2-execution-2026-10-30/candidate-b-state-cost/source-snapshots/g2_b64.sv:106$711'.
+No latch inferred for signal `\g2_b64.\wait_age' from process `\g2_b64.$proc$/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g2-execution-2026-10-30/candidate-b-state-cost/source-snapshots/g2_b64.sv:106$711'.
+No latch inferred for signal `\g2_b64.\wait_predicate' from process `\g2_b64.$proc$/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g2-execution-2026-10-30/candidate-b-state-cost/source-snapshots/g2_b64.sv:106$711'.
+No latch inferred for signal `\g2_b64.\wait_expired' from process `\g2_b64.$proc$/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g2-execution-2026-10-30/candidate-b-state-cost/source-snapshots/g2_b64.sv:106$711'.
+No latch inferred for signal `\g2_b64.\wait_success' from process `\g2_b64.$proc$/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g2-execution-2026-10-30/candidate-b-state-cost/source-snapshots/g2_b64.sv:106$711'.
+No latch inferred for signal `\g2_b64.\span_next' from process `\g2_b64.$proc$/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g2-execution-2026-10-30/candidate-b-state-cost/source-snapshots/g2_b64.sv:106$711'.
+
+5.9. Executing PROC_DFF pass (convert process syncs to FFs).
+Creating register for signal `\g2_b64.\running' using process `\g2_b64.$proc$/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g2-execution-2026-10-30/candidate-b-state-cost/source-snapshots/g2_b64.sv:226$1062'.
+  created $dff cell `$procdff$2851' with positive edge clock.
+Creating register for signal `\g2_b64.\done' using process `\g2_b64.$proc$/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g2-execution-2026-10-30/candidate-b-state-cost/source-snapshots/g2_b64.sv:226$1062'.
+  created $dff cell `$procdff$2852' with positive edge clock.
+Creating register for signal `\g2_b64.\fault' using process `\g2_b64.$proc$/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g2-execution-2026-10-30/candidate-b-state-cost/source-snapshots/g2_b64.sv:226$1062'.
+  created $dff cell `$procdff$2853' with positive edge clock.
+Creating register for signal `\g2_b64.\reason' using process `\g2_b64.$proc$/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g2-execution-2026-10-30/candidate-b-state-cost/source-snapshots/g2_b64.sv:226$1062'.
+  created $dff cell `$procdff$2854' with positive edge clock.
+Creating register for signal `\g2_b64.\consumed_tx' using process `\g2_b64.$proc$/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g2-execution-2026-10-30/candidate-b-state-cost/source-snapshots/g2_b64.sv:226$1062'.
+  created $dff cell `$procdff$2855' with positive edge clock.
+Creating register for signal `\g2_b64.\rx_count' using process `\g2_b64.$proc$/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g2-execution-2026-10-30/candidate-b-state-cost/source-snapshots/g2_b64.sv:226$1062'.
+  created $dff cell `$procdff$2856' with positive edge clock.
+Creating register for signal `\g2_b64.\run_ticks' using process `\g2_b64.$proc$/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g2-execution-2026-10-30/candidate-b-state-cost/source-snapshots/g2_b64.sv:226$1062'.
+  created $dff cell `$procdff$2857' with positive edge clock.
+Creating register for signal `\g2_b64.\active_valid' using process `\g2_b64.$proc$/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g2-execution-2026-10-30/candidate-b-state-cost/source-snapshots/g2_b64.sv:226$1062'.
+  created $dff cell `$procdff$2858' with positive edge clock.
+Creating register for signal `\g2_b64.\look_valid' using process `\g2_b64.$proc$/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g2-execution-2026-10-30/candidate-b-state-cost/source-snapshots/g2_b64.sv:226$1062'.
+  created $dff cell `$procdff$2859' with positive edge clock.
+Creating register for signal `\g2_b64.\active_pc' using process `\g2_b64.$proc$/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g2-execution-2026-10-30/candidate-b-state-cost/source-snapshots/g2_b64.sv:226$1062'.
+  created $dff cell `$procdff$2860' with positive edge clock.
+Creating register for signal `\g2_b64.\look_pc' using process `\g2_b64.$proc$/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g2-execution-2026-10-30/candidate-b-state-cost/source-snapshots/g2_b64.sv:226$1062'.
+  created $dff cell `$procdff$2861' with positive edge clock.
+Creating register for signal `\g2_b64.\active_row' using process `\g2_b64.$proc$/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g2-execution-2026-10-30/candidate-b-state-cost/source-snapshots/g2_b64.sv:226$1062'.
+  created $dff cell `$procdff$2862' with positive edge clock.
+Creating register for signal `\g2_b64.\look_row' using process `\g2_b64.$proc$/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g2-execution-2026-10-30/candidate-b-state-cost/source-snapshots/g2_b64.sv:226$1062'.
+  created $dff cell `$procdff$2863' with positive edge clock.
+Creating register for signal `\g2_b64.\image_response_valid' using process `\g2_b64.$proc$/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g2-execution-2026-10-30/candidate-b-state-cost/source-snapshots/g2_b64.sv:226$1062'.
+  created $dff cell `$procdff$2864' with positive edge clock.
+Creating register for signal `\g2_b64.\image_response_lane' using process `\g2_b64.$proc$/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g2-execution-2026-10-30/candidate-b-state-cost/source-snapshots/g2_b64.sv:226$1062'.
+  created $dff cell `$procdff$2865' with positive edge clock.
+Creating register for signal `\g2_b64.\loading' using process `\g2_b64.$proc$/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g2-execution-2026-10-30/candidate-b-state-cost/source-snapshots/g2_b64.sv:226$1062'.
+  created $dff cell `$procdff$2866' with positive edge clock.
+Creating register for signal `\g2_b64.\sealed' using process `\g2_b64.$proc$/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g2-execution-2026-10-30/candidate-b-state-cost/source-snapshots/g2_b64.sv:226$1062'.
+  created $dff cell `$procdff$2867' with positive edge clock.
+Creating register for signal `\g2_b64.\armed' using process `\g2_b64.$proc$/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g2-execution-2026-10-30/candidate-b-state-cost/source-snapshots/g2_b64.sv:226$1062'.
+  created $dff cell `$procdff$2868' with positive edge clock.
+Creating register for signal `\g2_b64.\image_count' using process `\g2_b64.$proc$/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g2-execution-2026-10-30/candidate-b-state-cost/source-snapshots/g2_b64.sv:226$1062'.
+  created $dff cell `$procdff$2869' with positive edge clock.
+Creating register for signal `\g2_b64.\tx_loaded' using process `\g2_b64.$proc$/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g2-execution-2026-10-30/candidate-b-state-cost/source-snapshots/g2_b64.sv:226$1062'.
+  created $dff cell `$procdff$2870' with positive edge clock.
+Creating register for signal `\g2_b64.\tx_limit' using process `\g2_b64.$proc$/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g2-execution-2026-10-30/candidate-b-state-cost/source-snapshots/g2_b64.sv:226$1062'.
+  created $dff cell `$procdff$2871' with positive edge clock.
+Creating register for signal `\g2_b64.\rx_limit' using process `\g2_b64.$proc$/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g2-execution-2026-10-30/candidate-b-state-cost/source-snapshots/g2_b64.sv:226$1062'.
+  created $dff cell `$procdff$2872' with positive edge clock.
+Creating register for signal `\g2_b64.\allow_q' using process `\g2_b64.$proc$/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g2-execution-2026-10-30/candidate-b-state-cost/source-snapshots/g2_b64.sv:226$1062'.
+  created $dff cell `$procdff$2873' with positive edge clock.
+Creating register for signal `\g2_b64.\od_q' using process `\g2_b64.$proc$/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g2-execution-2026-10-30/candidate-b-state-cost/source-snapshots/g2_b64.sv:226$1062'.
+  created $dff cell `$procdff$2874' with positive edge clock.
+Creating register for signal `\g2_b64.\v_q' using process `\g2_b64.$proc$/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g2-execution-2026-10-30/candidate-b-state-cost/source-snapshots/g2_b64.sv:226$1062'.
+  created $dff cell `$procdff$2875' with positive edge clock.
+Creating register for signal `\g2_b64.\e_q' using process `\g2_b64.$proc$/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g2-execution-2026-10-30/candidate-b-state-cost/source-snapshots/g2_b64.sv:226$1062'.
+  created $dff cell `$procdff$2876' with positive edge clock.
+Creating register for signal `\g2_b64.\route_enable' using process `\g2_b64.$proc$/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g2-execution-2026-10-30/candidate-b-state-cost/source-snapshots/g2_b64.sv:226$1062'.
+  created $dff cell `$procdff$2877' with positive edge clock.
+Creating register for signal `\g2_b64.\route_od' using process `\g2_b64.$proc$/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g2-execution-2026-10-30/candidate-b-state-cost/source-snapshots/g2_b64.sv:226$1062'.
+  created $dff cell `$procdff$2878' with positive edge clock.
+Creating register for signal `\g2_b64.\route_pin' using process `\g2_b64.$proc$/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g2-execution-2026-10-30/candidate-b-state-cost/source-snapshots/g2_b64.sv:226$1062'.
+  created $dff cell `$procdff$2879' with positive edge clock.
+Creating register for signal `\g2_b64.\l0' using process `\g2_b64.$proc$/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g2-execution-2026-10-30/candidate-b-state-cost/source-snapshots/g2_b64.sv:226$1062'.
+  created $dff cell `$procdff$2880' with positive edge clock.
+Creating register for signal `\g2_b64.\l1' using process `\g2_b64.$proc$/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g2-execution-2026-10-30/candidate-b-state-cost/source-snapshots/g2_b64.sv:226$1062'.
+  created $dff cell `$procdff$2881' with positive edge clock.
+Creating register for signal `\g2_b64.\return_pc' using process `\g2_b64.$proc$/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g2-execution-2026-10-30/candidate-b-state-cost/source-snapshots/g2_b64.sv:226$1062'.
+  created $dff cell `$procdff$2882' with positive edge clock.
+Creating register for signal `\g2_b64.\return_valid' using process `\g2_b64.$proc$/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g2-execution-2026-10-30/candidate-b-state-cost/source-snapshots/g2_b64.sv:226$1062'.
+  created $dff cell `$procdff$2883' with positive edge clock.
+Creating register for signal `\g2_b64.\phase_origin' using process `\g2_b64.$proc$/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g2-execution-2026-10-30/candidate-b-state-cost/source-snapshots/g2_b64.sv:226$1062'.
+  created $dff cell `$procdff$2884' with positive edge clock.
+Creating register for signal `\g2_b64.\wait_origin' using process `\g2_b64.$proc$/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g2-execution-2026-10-30/candidate-b-state-cost/source-snapshots/g2_b64.sv:226$1062'.
+  created $dff cell `$procdff$2885' with positive edge clock.
+Creating register for signal `\g2_b64.\wait_started' using process `\g2_b64.$proc$/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g2-execution-2026-10-30/candidate-b-state-cost/source-snapshots/g2_b64.sv:226$1062'.
+  created $dff cell `$procdff$2886' with positive edge clock.
+Creating register for signal `\g2_b64.\condition_run' using process `\g2_b64.$proc$/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g2-execution-2026-10-30/candidate-b-state-cost/source-snapshots/g2_b64.sv:226$1062'.
+  created $dff cell `$procdff$2887' with positive edge clock.
+Creating register for signal `\g2_b64.\stable_span' using process `\g2_b64.$proc$/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g2-execution-2026-10-30/candidate-b-state-cost/source-snapshots/g2_b64.sv:226$1062'.
+  created $dff cell `$procdff$2888' with positive edge clock.
+Creating register for signal `\g2_b64.\tx_requested' using process `\g2_b64.$proc$/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g2-execution-2026-10-30/candidate-b-state-cost/source-snapshots/g2_b64.sv:226$1062'.
+  created $dff cell `$procdff$2889' with positive edge clock.
+Creating register for signal `\g2_b64.\tx_pending' using process `\g2_b64.$proc$/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g2-execution-2026-10-30/candidate-b-state-cost/source-snapshots/g2_b64.sv:226$1062'.
+  created $dff cell `$procdff$2890' with positive edge clock.
+Creating register for signal `\g2_b64.\tx_response_valid' using process `\g2_b64.$proc$/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g2-execution-2026-10-30/candidate-b-state-cost/source-snapshots/g2_b64.sv:226$1062'.
+  created $dff cell `$procdff$2891' with positive edge clock.
+Creating register for signal `\g2_b64.\tx_response_data' using process `\g2_b64.$proc$/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g2-execution-2026-10-30/candidate-b-state-cost/source-snapshots/g2_b64.sv:226$1062'.
+  created $dff cell `$procdff$2892' with positive edge clock.
+Creating register for signal `\g2_b64.\fill_busy' using process `\g2_b64.$proc$/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g2-execution-2026-10-30/candidate-b-state-cost/source-snapshots/g2_b64.sv:226$1062'.
+  created $dff cell `$procdff$2893' with positive edge clock.
+Creating register for signal `\g2_b64.\fill_pc' using process `\g2_b64.$proc$/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g2-execution-2026-10-30/candidate-b-state-cost/source-snapshots/g2_b64.sv:226$1062'.
+  created $dff cell `$procdff$2894' with positive edge clock.
+Creating register for signal `\g2_b64.\fill_issued' using process `\g2_b64.$proc$/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g2-execution-2026-10-30/candidate-b-state-cost/source-snapshots/g2_b64.sv:226$1062'.
+  created $dff cell `$procdff$2895' with positive edge clock.
+Creating register for signal `\g2_b64.\image_response_data' using process `\g2_b64.$proc$/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g2-execution-2026-10-30/candidate-b-state-cost/source-snapshots/g2_b64.sv:226$1062'.
+  created $dff cell `$procdff$2896' with positive edge clock.
+Creating register for signal `\g2_b64.\image_response_pc' using process `\g2_b64.$proc$/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g2-execution-2026-10-30/candidate-b-state-cost/source-snapshots/g2_b64.sv:226$1062'.
+  created $dff cell `$procdff$2897' with positive edge clock.
+Creating register for signal `\g2_b64.\wanted_pc' using process `\g2_b64.$proc$/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g2-execution-2026-10-30/candidate-b-state-cost/source-snapshots/g2_b64.sv:226$1062'.
+  created $dff cell `$procdff$2898' with positive edge clock.
+Creating register for signal `\g2_b64.$memwr$\image$/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g2-execution-2026-10-30/candidate-b-state-cost/source-snapshots/g2_b64.sv:242$606_ADDR' using process `\g2_b64.$proc$/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g2-execution-2026-10-30/candidate-b-state-cost/source-snapshots/g2_b64.sv:226$1062'.
+  created $dff cell `$procdff$2899' with positive edge clock.
+Creating register for signal `\g2_b64.$memwr$\image$/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g2-execution-2026-10-30/candidate-b-state-cost/source-snapshots/g2_b64.sv:242$606_DATA' using process `\g2_b64.$proc$/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g2-execution-2026-10-30/candidate-b-state-cost/source-snapshots/g2_b64.sv:226$1062'.
+  created $dff cell `$procdff$2900' with positive edge clock.
+Creating register for signal `\g2_b64.$memwr$\image$/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g2-execution-2026-10-30/candidate-b-state-cost/source-snapshots/g2_b64.sv:242$606_EN' using process `\g2_b64.$proc$/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g2-execution-2026-10-30/candidate-b-state-cost/source-snapshots/g2_b64.sv:226$1062'.
+  created $dff cell `$procdff$2901' with positive edge clock.
+Creating register for signal `\g2_b64.$memwr$\tx$/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g2-execution-2026-10-30/candidate-b-state-cost/source-snapshots/g2_b64.sv:244$607_ADDR' using process `\g2_b64.$proc$/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g2-execution-2026-10-30/candidate-b-state-cost/source-snapshots/g2_b64.sv:226$1062'.
+  created $dff cell `$procdff$2902' with positive edge clock.
+Creating register for signal `\g2_b64.$memwr$\tx$/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g2-execution-2026-10-30/candidate-b-state-cost/source-snapshots/g2_b64.sv:244$607_DATA' using process `\g2_b64.$proc$/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g2-execution-2026-10-30/candidate-b-state-cost/source-snapshots/g2_b64.sv:226$1062'.
+  created $dff cell `$procdff$2903' with positive edge clock.
+Creating register for signal `\g2_b64.$memwr$\tx$/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g2-execution-2026-10-30/candidate-b-state-cost/source-snapshots/g2_b64.sv:244$607_EN' using process `\g2_b64.$proc$/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g2-execution-2026-10-30/candidate-b-state-cost/source-snapshots/g2_b64.sv:226$1062'.
+  created $dff cell `$procdff$2904' with positive edge clock.
+Creating register for signal `\g2_b64.$memwr$\rx$/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g2-execution-2026-10-30/candidate-b-state-cost/source-snapshots/g2_b64.sv:297$608_ADDR' using process `\g2_b64.$proc$/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g2-execution-2026-10-30/candidate-b-state-cost/source-snapshots/g2_b64.sv:226$1062'.
+  created $dff cell `$procdff$2905' with positive edge clock.
+Creating register for signal `\g2_b64.$memwr$\rx$/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g2-execution-2026-10-30/candidate-b-state-cost/source-snapshots/g2_b64.sv:297$608_DATA' using process `\g2_b64.$proc$/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g2-execution-2026-10-30/candidate-b-state-cost/source-snapshots/g2_b64.sv:226$1062'.
+  created $dff cell `$procdff$2906' with positive edge clock.
+Creating register for signal `\g2_b64.$memwr$\rx$/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g2-execution-2026-10-30/candidate-b-state-cost/source-snapshots/g2_b64.sv:297$608_EN' using process `\g2_b64.$proc$/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g2-execution-2026-10-30/candidate-b-state-cost/source-snapshots/g2_b64.sv:226$1062'.
+  created $dff cell `$procdff$2907' with positive edge clock.
+Creating register for signal `\g2_serial_slice.\shift_state' using process `\g2_serial_slice.$proc$/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g2-execution-2026-10-30/candidate-b-state-cost/source-snapshots/g2_serial_slice.sv:27$4'.
+  created $dff cell `$procdff$2908' with positive edge clock.
+Creating register for signal `\g2_serial_slice.\driven_state' using process `\g2_serial_slice.$proc$/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g2-execution-2026-10-30/candidate-b-state-cost/source-snapshots/g2_serial_slice.sv:27$4'.
+  created $dff cell `$procdff$2909' with positive edge clock.
+
+5.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
+
+5.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Found and cleaned up 1 empty switch in `\g2_b64.$proc$/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g2-execution-2026-10-30/candidate-b-state-cost/source-snapshots/g2_b64.sv:215$1030'.
+Removing empty process `g2_b64.$proc$/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g2-execution-2026-10-30/candidate-b-state-cost/source-snapshots/g2_b64.sv:215$1030'.
+Found and cleaned up 40 empty switches in `\g2_b64.$proc$/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g2-execution-2026-10-30/candidate-b-state-cost/source-snapshots/g2_b64.sv:226$1062'.
+Removing empty process `g2_b64.$proc$/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g2-execution-2026-10-30/candidate-b-state-cost/source-snapshots/g2_b64.sv:226$1062'.
+Found and cleaned up 2 empty switches in `\g2_b64.$proc$/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g2-execution-2026-10-30/candidate-b-state-cost/source-snapshots/g2_b64.sv:85$1173'.
+Removing empty process `g2_b64.$proc$/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g2-execution-2026-10-30/candidate-b-state-cost/source-snapshots/g2_b64.sv:85$1173'.
+Found and cleaned up 28 empty switches in `\g2_b64.$proc$/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g2-execution-2026-10-30/candidate-b-state-cost/source-snapshots/g2_b64.sv:106$711'.
+Removing empty process `g2_b64.$proc$/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g2-execution-2026-10-30/candidate-b-state-cost/source-snapshots/g2_b64.sv:106$711'.
+Removing empty process `g2_serial_slice.$proc$/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g2-execution-2026-10-30/candidate-b-state-cost/source-snapshots/g2_serial_slice.sv:17$7'.
+Removing empty process `g2_serial_slice.$proc$/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g2-execution-2026-10-30/candidate-b-state-cost/source-snapshots/g2_serial_slice.sv:16$6'.
+Found and cleaned up 5 empty switches in `\g2_serial_slice.$proc$/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g2-execution-2026-10-30/candidate-b-state-cost/source-snapshots/g2_serial_slice.sv:27$4'.
+Removing empty process `g2_serial_slice.$proc$/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g2-execution-2026-10-30/candidate-b-state-cost/source-snapshots/g2_serial_slice.sv:27$4'.
+Cleaned up 76 empty switches.
+
+5.12. Executing OPT_EXPR pass (perform const folding).
+Optimizing module g2_b64.
+<suppressed ~159 debug messages>
+Optimizing module g2_serial_slice.
+<suppressed ~2 debug messages>
+
+6. Executing MEMORY_COLLECT pass (generating $mem cells).
+{
+   "creator": "Yosys 0.69+286 (git sha1 37f25dae9, Release, Clang /usr/bin/clang++ 21.1.8)",
+   "invocation": "stat -json ",
+   "modules": {
+      "\\g2_b64": {
+         "num_wires":         1974,
+         "num_wire_bits":     9384,
+         "num_pub_wires":     134,
+         "num_pub_wire_bits": 939,
+         "num_ports":         47,
+         "num_port_bits":     327,
+         "num_memories":      0,
+         "num_memory_bits":   0,
+         "num_processes":     0,
+         "num_cells":         1220,
+         "num_submodules":       1,
+         "num_cells_by_type": {
+            "$add": 18,
+            "$and": 26,
+            "$dff": 57,
+            "$eq": 127,
+            "$ge": 19,
+            "$gt": 11,
+            "$le": 1,
+            "$logic_and": 93,
+            "$logic_not": 85,
+            "$logic_or": 74,
+            "$lt": 7,
+            "$mem_v2": 3,
+            "$mul": 2,
+            "$mux": 558,
+            "$ne": 10,
+            "$neg": 8,
+            "$not": 18,
+            "$or": 9,
+            "$pmux": 9,
+            "$pos": 9,
+            "$reduce_bool": 32,
+            "$reduce_or": 21,
+            "$shift": 8,
+            "$shiftx": 5,
+            "$shl": 2,
+            "$sub": 7,
+            "$xor": 1,
+            "g2_serial_slice": 1
+         }
+      },
+      "\\g2_serial_slice": {
+         "num_wires":         37,
+         "num_wire_bits":     114,
+         "num_pub_wires":     15,
+         "num_pub_wire_bits": 43,
+         "num_ports":         11,
+         "num_port_bits":     25,
+         "num_memories":      0,
+         "num_memory_bits":   0,
+         "num_processes":     0,
+         "num_cells":         13,
+         "num_submodules":       0,
+         "num_cells_by_type": {
+            "$dff": 2,
+            "$logic_and": 1,
+            "$logic_not": 1,
+            "$mux": 9
+         }
+      }
+   },
+      "design": {
+         "num_wires":         2011,
+         "num_wire_bits":     9498,
+         "num_pub_wires":     149,
+         "num_pub_wire_bits": 982,
+         "num_ports":         58,
+         "num_port_bits":     352,
+         "num_memories":      0,
+         "num_memory_bits":   0,
+         "num_processes":     0,
+         "num_cells":         1233,
+         "num_submodules":       1,
+         "num_cells_by_type": {
+            "$add": 18,
+            "$and": 26,
+            "$dff": 59,
+            "$eq": 127,
+            "$ge": 19,
+            "$gt": 11,
+            "$le": 1,
+            "$logic_and": 94,
+            "$logic_not": 86,
+            "$logic_or": 74,
+            "$lt": 7,
+            "$mem_v2": 3,
+            "$mul": 2,
+            "$mux": 567,
+            "$ne": 10,
+            "$neg": 8,
+            "$not": 18,
+            "$or": 9,
+            "$pmux": 9,
+            "$pos": 9,
+            "$reduce_bool": 32,
+            "$reduce_or": 21,
+            "$shift": 8,
+            "$shiftx": 5,
+            "$shl": 2,
+            "$sub": 7,
+            "$xor": 1,
+            "g2_serial_slice": 1
+         }
+      }
+}
+
+7. Executing JSON backend.
+
+8. Executing OPT pass (performing simple optimizations).
+
+8.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module g2_b64.
+<suppressed ~4 debug messages>
+Optimizing module g2_serial_slice.
+
+8.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\g2_b64'.
+Computing hashes of 1219 cells of `\g2_b64'.
+Finding duplicate cells in `\g2_b64'.
+Computing hashes of 1061 cells of `\g2_b64'.
+Finding duplicate cells in `\g2_b64'.
+Computing hashes of 1027 cells of `\g2_b64'.
+Finding duplicate cells in `\g2_b64'.
+Computing hashes of 1021 cells of `\g2_b64'.
+Finding duplicate cells in `\g2_b64'.
+Computing hashes of 1019 cells of `\g2_b64'.
+Finding duplicate cells in `\g2_b64'.
+<suppressed ~600 debug messages>
+Finding identical cells in module `\g2_serial_slice'.
+Computing hashes of 13 cells of `\g2_serial_slice'.
+Finding duplicate cells in `\g2_serial_slice'.
+Removed a total of 200 cells.
+
+8.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \g2_b64..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+      Replacing known input bits on port A of cell $procmux$1723: \tx_pending -> 1'0
+      Replacing known input bits on port B of cell $procmux$1795: \wait_started -> 1'1
+      Replacing known input bits on port A of cell $procmux$2468: \running -> 1'1
+      Replacing known input bits on port A of cell $procmux$2466: \running -> 1'1
+      Replacing known input bits on port A of cell $procmux$2471: \running -> 1'0
+  Analyzing evaluation results.
+    dead port 1/2 on $mux $procmux$1196.
+    dead port 2/2 on $mux $procmux$1196.
+    dead port 1/2 on $mux $procmux$1202.
+    dead port 2/2 on $mux $procmux$1202.
+    dead port 2/2 on $mux $procmux$1213.
+    dead port 2/2 on $mux $procmux$1215.
+    dead port 2/2 on $mux $procmux$1218.
+    dead port 1/2 on $mux $procmux$1221.
+    dead port 1/2 on $mux $procmux$1224.
+    dead port 2/2 on $mux $procmux$1235.
+    dead port 2/2 on $mux $procmux$1237.
+    dead port 2/2 on $mux $procmux$1240.
+    dead port 1/2 on $mux $procmux$1243.
+    dead port 1/2 on $mux $procmux$1246.
+    dead port 2/2 on $mux $procmux$1257.
+    dead port 2/2 on $mux $procmux$1259.
+    dead port 2/2 on $mux $procmux$1262.
+    dead port 1/2 on $mux $procmux$1265.
+    dead port 1/2 on $mux $procmux$1268.
+    dead port 2/2 on $mux $procmux$1274.
+    dead port 2/2 on $mux $procmux$1277.
+    dead port 1/2 on $mux $procmux$1280.
+    dead port 1/2 on $mux $procmux$1283.
+    dead port 2/2 on $mux $procmux$1289.
+    dead port 2/2 on $mux $procmux$1292.
+    dead port 1/2 on $mux $procmux$1295.
+    dead port 1/2 on $mux $procmux$1298.
+    dead port 2/2 on $mux $procmux$1304.
+    dead port 2/2 on $mux $procmux$1307.
+    dead port 1/2 on $mux $procmux$1310.
+    dead port 1/2 on $mux $procmux$1313.
+    dead port 2/2 on $mux $procmux$1319.
+    dead port 1/2 on $mux $procmux$1322.
+    dead port 1/2 on $mux $procmux$1325.
+    dead port 2/2 on $mux $procmux$1331.
+    dead port 1/2 on $mux $procmux$1334.
+    dead port 1/2 on $mux $procmux$1337.
+    dead port 2/2 on $mux $procmux$1343.
+    dead port 1/2 on $mux $procmux$1346.
+    dead port 1/2 on $mux $procmux$1349.
+    dead port 1/2 on $mux $procmux$1355.
+    dead port 1/2 on $mux $procmux$1358.
+    dead port 1/2 on $mux $procmux$1361.
+    dead port 1/2 on $mux $procmux$1367.
+    dead port 1/2 on $mux $procmux$1370.
+    dead port 1/2 on $mux $procmux$1373.
+    dead port 1/2 on $mux $procmux$1379.
+    dead port 1/2 on $mux $procmux$1382.
+    dead port 1/2 on $mux $procmux$1385.
+    dead port 1/2 on $mux $procmux$1391.
+    dead port 1/2 on $mux $procmux$1394.
+    dead port 1/2 on $mux $procmux$1397.
+    dead port 1/2 on $mux $procmux$1403.
+    dead port 1/2 on $mux $procmux$1406.
+    dead port 1/2 on $mux $procmux$1409.
+    dead port 1/2 on $mux $procmux$1415.
+    dead port 1/2 on $mux $procmux$1418.
+    dead port 1/2 on $mux $procmux$1421.
+    dead port 1/2 on $mux $procmux$1427.
+    dead port 1/2 on $mux $procmux$1430.
+    dead port 1/2 on $mux $procmux$1436.
+    dead port 1/2 on $mux $procmux$1439.
+    dead port 1/2 on $mux $procmux$1445.
+    dead port 1/2 on $mux $procmux$1448.
+    dead port 1/2 on $mux $procmux$1454.
+    dead port 1/2 on $mux $procmux$1457.
+    dead port 1/2 on $mux $procmux$1463.
+    dead port 1/2 on $mux $procmux$1466.
+    dead port 1/2 on $mux $procmux$1472.
+    dead port 1/2 on $mux $procmux$1475.
+    dead port 1/2 on $mux $procmux$1481.
+    dead port 1/2 on $mux $procmux$1484.
+    dead port 1/2 on $mux $procmux$1490.
+    dead port 1/2 on $mux $procmux$1493.
+    dead port 1/2 on $mux $procmux$1499.
+    dead port 1/2 on $mux $procmux$1502.
+    dead port 1/2 on $mux $procmux$1508.
+    dead port 1/2 on $mux $procmux$1514.
+    dead port 1/2 on $mux $procmux$1520.
+    dead port 1/2 on $mux $procmux$1526.
+    dead port 1/2 on $mux $procmux$1532.
+    dead port 1/2 on $mux $procmux$1538.
+    dead port 1/2 on $mux $procmux$1544.
+    dead port 1/2 on $mux $procmux$1550.
+    dead port 1/2 on $mux $procmux$1556.
+    dead port 2/2 on $mux $procmux$2492.
+    dead port 2/2 on $mux $procmux$2510.
+    dead port 2/2 on $mux $procmux$2516.
+    dead port 2/2 on $mux $procmux$2522.
+    dead port 2/2 on $mux $procmux$2528.
+    dead port 2/2 on $mux $procmux$2534.
+    dead port 2/2 on $mux $procmux$2540.
+    dead port 1/2 on $mux $procmux$2549.
+    dead port 2/2 on $mux $procmux$2549.
+    dead port 1/2 on $mux $procmux$2555.
+    dead port 2/2 on $mux $procmux$2555.
+    dead port 2/2 on $mux $procmux$2561.
+    dead port 2/2 on $mux $procmux$2568.
+    dead port 2/2 on $mux $procmux$2575.
+    dead port 2/2 on $mux $procmux$2582.
+    dead port 2/2 on $mux $procmux$2589.
+    dead port 2/2 on $mux $procmux$2613.
+    dead port 2/2 on $mux $procmux$2622.
+    dead port 1/2 on $mux $procmux$2633.
+    dead port 2/2 on $mux $procmux$2635.
+    dead port 1/2 on $mux $procmux$2646.
+    dead port 2/2 on $mux $procmux$2648.
+    dead port 1/2 on $mux $procmux$2659.
+    dead port 2/2 on $mux $procmux$2661.
+    dead port 1/2 on $mux $procmux$2672.
+    dead port 2/2 on $mux $procmux$2674.
+    dead port 1/2 on $mux $procmux$2685.
+    dead port 2/2 on $mux $procmux$2687.
+    dead port 2/2 on $mux $procmux$2698.
+    dead port 2/2 on $mux $procmux$2700.
+    dead port 2/2 on $mux $procmux$2711.
+    dead port 2/2 on $mux $procmux$2713.
+    dead port 2/2 on $mux $procmux$2723.
+    dead port 2/2 on $mux $procmux$2733.
+    dead port 2/2 on $mux $procmux$2743.
+    dead port 2/2 on $mux $procmux$2753.
+    dead port 2/2 on $mux $procmux$2763.
+    dead port 2/2 on $mux $procmux$2773.
+    dead port 1/2 on $mux $procmux$2826.
+    dead port 2/2 on $mux $procmux$2826.
+Running muxtree optimizer on module \g2_serial_slice..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 125 multiplexer ports.
+<suppressed ~815 debug messages>
+
+8.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \g2_b64.
+    Consolidated identical input bits for $mux cell $procmux$1211:
+      Old ports: A=8'00000000, B=8'11111111, Y=$procmux$1211_Y
+      New ports: A=1'0, B=1'1, Y=$procmux$1211_Y [0]
+      New connections: $procmux$1211_Y [7:1] = { $procmux$1211_Y [0] $procmux$1211_Y [0] $procmux$1211_Y [0] $procmux$1211_Y [0] $procmux$1211_Y [0] $procmux$1211_Y [0] $procmux$1211_Y [0] }
+    Consolidated identical input bits for $mux cell $procmux$1353:
+      Old ports: A=8'00000000, B=8'11111111, Y=$procmux$1353_Y
+      New ports: A=1'0, B=1'1, Y=$procmux$1353_Y [0]
+      New connections: $procmux$1353_Y [7:1] = { $procmux$1353_Y [0] $procmux$1353_Y [0] $procmux$1353_Y [0] $procmux$1353_Y [0] $procmux$1353_Y [0] $procmux$1353_Y [0] $procmux$1353_Y [0] }
+    Consolidated identical input bits for $mux cell $procmux$1389:
+      Old ports: A=8'00000000, B=8'11111111, Y=$procmux$1389_Y
+      New ports: A=1'0, B=1'1, Y=$procmux$1389_Y [0]
+      New connections: $procmux$1389_Y [7:1] = { $procmux$1389_Y [0] $procmux$1389_Y [0] $procmux$1389_Y [0] $procmux$1389_Y [0] $procmux$1389_Y [0] $procmux$1389_Y [0] $procmux$1389_Y [0] }
+    New ctrl vector for $pmux cell $procmux$2793: { $auto$opt_reduce.cc:137:opt_pmux$2914 $eq$/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g2-execution-2026-10-30/candidate-b-state-cost/source-snapshots/g2_b64.sv:198$985_Y $procmux$2493_CTRL }
+  Optimizing cells in module \g2_b64.
+    Consolidated identical input bits for $mux cell $procmux$1272:
+      Old ports: A=8'00000000, B=$6$memwr$\rx$/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g2-execution-2026-10-30/candidate-b-state-cost/source-snapshots/g2_b64.sv:297$608_EN[7:0]$1152, Y=$procmux$1272_Y
+      New ports: A=1'0, B=$procmux$1211_Y [0], Y=$procmux$1272_Y [0]
+      New connections: $procmux$1272_Y [7:1] = { $procmux$1272_Y [0] $procmux$1272_Y [0] $procmux$1272_Y [0] $procmux$1272_Y [0] $procmux$1272_Y [0] $procmux$1272_Y [0] $procmux$1272_Y [0] }
+    Consolidated identical input bits for $mux cell $procmux$1424:
+      Old ports: A=$4$memwr$\tx$/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g2-execution-2026-10-30/candidate-b-state-cost/source-snapshots/g2_b64.sv:244$607_EN[7:0]$1109, B=8'00000000, Y=$procmux$1424_Y
+      New ports: A=$procmux$1353_Y [0], B=1'0, Y=$procmux$1424_Y [0]
+      New connections: $procmux$1424_Y [7:1] = { $procmux$1424_Y [0] $procmux$1424_Y [0] $procmux$1424_Y [0] $procmux$1424_Y [0] $procmux$1424_Y [0] $procmux$1424_Y [0] $procmux$1424_Y [0] }
+    Consolidated identical input bits for $mux cell $procmux$1451:
+      Old ports: A=$4$memwr$\image$/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g2-execution-2026-10-30/candidate-b-state-cost/source-snapshots/g2_b64.sv:242$606_EN[7:0]$1105, B=8'00000000, Y=$procmux$1451_Y
+      New ports: A=$procmux$1389_Y [0], B=1'0, Y=$procmux$1451_Y [0]
+      New connections: $procmux$1451_Y [7:1] = { $procmux$1451_Y [0] $procmux$1451_Y [0] $procmux$1451_Y [0] $procmux$1451_Y [0] $procmux$1451_Y [0] $procmux$1451_Y [0] $procmux$1451_Y [0] }
+  Optimizing cells in module \g2_b64.
+    Consolidated identical input bits for $mux cell $procmux$1316:
+      Old ports: A=8'00000000, B=$5$memwr$\rx$/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g2-execution-2026-10-30/candidate-b-state-cost/source-snapshots/g2_b64.sv:297$608_EN[7:0]$1149, Y=$procmux$1316_Y
+      New ports: A=1'0, B=$procmux$1272_Y [0], Y=$procmux$1316_Y [0]
+      New connections: $procmux$1316_Y [7:1] = { $procmux$1316_Y [0] $procmux$1316_Y [0] $procmux$1316_Y [0] $procmux$1316_Y [0] $procmux$1316_Y [0] $procmux$1316_Y [0] $procmux$1316_Y [0] }
+    Consolidated identical input bits for $mux cell $procmux$1523:
+      Old ports: A=$3$memwr$\tx$/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g2-execution-2026-10-30/candidate-b-state-cost/source-snapshots/g2_b64.sv:244$607_EN[7:0]$1099, B=8'00000000, Y=$procmux$1523_Y
+      New ports: A=$procmux$1424_Y [0], B=1'0, Y=$procmux$1523_Y [0]
+      New connections: $procmux$1523_Y [7:1] = { $procmux$1523_Y [0] $procmux$1523_Y [0] $procmux$1523_Y [0] $procmux$1523_Y [0] $procmux$1523_Y [0] $procmux$1523_Y [0] $procmux$1523_Y [0] }
+    Consolidated identical input bits for $mux cell $procmux$1541:
+      Old ports: A=$3$memwr$\image$/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g2-execution-2026-10-30/candidate-b-state-cost/source-snapshots/g2_b64.sv:242$606_EN[7:0]$1096, B=8'00000000, Y=$procmux$1541_Y
+      New ports: A=$procmux$1451_Y [0], B=1'0, Y=$procmux$1541_Y [0]
+      New connections: $procmux$1541_Y [7:1] = { $procmux$1541_Y [0] $procmux$1541_Y [0] $procmux$1541_Y [0] $procmux$1541_Y [0] $procmux$1541_Y [0] $procmux$1541_Y [0] $procmux$1541_Y [0] }
+  Optimizing cells in module \g2_b64.
+    Consolidated identical input bits for $mux cell $procmux$1478:
+      Old ports: A=8'00000000, B=$4$memwr$\rx$/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g2-execution-2026-10-30/candidate-b-state-cost/source-snapshots/g2_b64.sv:297$608_EN[7:0]$1132, Y=$procmux$1478_Y
+      New ports: A=1'0, B=$procmux$1316_Y [0], Y=$procmux$1478_Y [0]
+      New connections: $procmux$1478_Y [7:1] = { $procmux$1478_Y [0] $procmux$1478_Y [0] $procmux$1478_Y [0] $procmux$1478_Y [0] $procmux$1478_Y [0] $procmux$1478_Y [0] $procmux$1478_Y [0] }
+    Consolidated identical input bits for $mux cell $procmux$1568:
+      Old ports: A=$2$memwr$\tx$/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g2-execution-2026-10-30/candidate-b-state-cost/source-snapshots/g2_b64.sv:244$607_EN[7:0]$1087, B=8'00000000, Y=$procmux$1568_Y
+      New ports: A=$procmux$1523_Y [0], B=1'0, Y=$procmux$1568_Y [0]
+      New connections: $procmux$1568_Y [7:1] = { $procmux$1568_Y [0] $procmux$1568_Y [0] $procmux$1568_Y [0] $procmux$1568_Y [0] $procmux$1568_Y [0] $procmux$1568_Y [0] $procmux$1568_Y [0] }
+    Consolidated identical input bits for $mux cell $procmux$1577:
+      Old ports: A=$2$memwr$\image$/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g2-execution-2026-10-30/candidate-b-state-cost/source-snapshots/g2_b64.sv:242$606_EN[7:0]$1084, B=8'00000000, Y=$procmux$1577_Y
+      New ports: A=$procmux$1541_Y [0], B=1'0, Y=$procmux$1577_Y [0]
+      New connections: $procmux$1577_Y [7:1] = { $procmux$1577_Y [0] $procmux$1577_Y [0] $procmux$1577_Y [0] $procmux$1577_Y [0] $procmux$1577_Y [0] $procmux$1577_Y [0] $procmux$1577_Y [0] }
+  Optimizing cells in module \g2_b64.
+    Consolidated identical input bits for $mux cell $procmux$1505:
+      Old ports: A=$3$memwr$\rx$/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g2-execution-2026-10-30/candidate-b-state-cost/source-snapshots/g2_b64.sv:297$608_EN[7:0]$1102, B=8'00000000, Y=$procmux$1505_Y
+      New ports: A=$procmux$1478_Y [0], B=1'0, Y=$procmux$1505_Y [0]
+      New connections: $procmux$1505_Y [7:1] = { $procmux$1505_Y [0] $procmux$1505_Y [0] $procmux$1505_Y [0] $procmux$1505_Y [0] $procmux$1505_Y [0] $procmux$1505_Y [0] $procmux$1505_Y [0] }
+  Optimizing cells in module \g2_b64.
+    Consolidated identical input bits for $mux cell $procmux$1559:
+      Old ports: A=$2$memwr$\rx$/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g2-execution-2026-10-30/candidate-b-state-cost/source-snapshots/g2_b64.sv:297$608_EN[7:0]$1090, B=8'00000000, Y=$procmux$1559_Y
+      New ports: A=$procmux$1505_Y [0], B=1'0, Y=$procmux$1559_Y [0]
+      New connections: $procmux$1559_Y [7:1] = { $procmux$1559_Y [0] $procmux$1559_Y [0] $procmux$1559_Y [0] $procmux$1559_Y [0] $procmux$1559_Y [0] $procmux$1559_Y [0] $procmux$1559_Y [0] }
+  Optimizing cells in module \g2_b64.
+  Optimizing cells in module \g2_serial_slice.
+Performed a total of 17 changes.
+
+8.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\g2_b64'.
+Computing hashes of 898 cells of `\g2_b64'.
+Finding duplicate cells in `\g2_b64'.
+Finding identical cells in module `\g2_serial_slice'.
+Computing hashes of 13 cells of `\g2_serial_slice'.
+Finding duplicate cells in `\g2_serial_slice'.
+Removed a total of 0 cells.
+
+8.6. Executing OPT_DFF pass (perform DFF optimizations).
+Adding SRST signal on $procdff$2898 ($dff) from module g2_b64 (D = $procmux$1600_Y, Q = \wanted_pc, rval = 5'00000).
+Adding EN signal on $auto$ff.cc:337:slice$2915 ($sdff) from module g2_b64 (D = $procmux$1597_Y, Q = \wanted_pc).
+Adding SRST signal on $procdff$2897 ($dff) from module g2_b64 (D = $procmux$1611_Y, Q = \image_response_pc, rval = 5'00000).
+Adding EN signal on $auto$ff.cc:337:slice$2929 ($sdff) from module g2_b64 (D = $ternary$/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g2-execution-2026-10-30/candidate-b-state-cost/source-snapshots/g2_b64.sv:89$696_Y, Q = \image_response_pc).
+Adding EN signal on $procdff$2896 ($dff) from module g2_b64 (D = $memrd$\image$/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g2-execution-2026-10-30/candidate-b-state-cost/source-snapshots/g2_b64.sv:259$1111_DATA, Q = \image_response_data).
+Adding SRST signal on $procdff$2895 ($dff) from module g2_b64 (D = $procmux$1650_Y, Q = \fill_issued, rval = 4'0000).
+Adding EN signal on $auto$ff.cc:337:slice$2942 ($sdff) from module g2_b64 (D = $procmux$1647_Y, Q = \fill_issued).
+Adding SRST signal on $procdff$2894 ($dff) from module g2_b64 (D = $procmux$1661_Y, Q = \fill_pc, rval = 5'00000).
+Adding EN signal on $auto$ff.cc:337:slice$2950 ($sdff) from module g2_b64 (D = $ternary$/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g2-execution-2026-10-30/candidate-b-state-cost/source-snapshots/g2_b64.sv:89$696_Y, Q = \fill_pc).
+Adding SRST signal on $procdff$2893 ($dff) from module g2_b64 (D = $procmux$1688_Y, Q = \fill_busy, rval = 1'0).
+Adding EN signal on $auto$ff.cc:337:slice$2956 ($sdff) from module g2_b64 (D = $procmux$1688_Y, Q = \fill_busy).
+Adding EN signal on $procdff$2892 ($dff) from module g2_b64 (D = $memrd$\tx$/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g2-execution-2026-10-30/candidate-b-state-cost/source-snapshots/g2_b64.sv:275$1125_DATA, Q = \tx_response_data).
+Adding SRST signal on $procdff$2891 ($dff) from module g2_b64 (D = $procmux$1715_Y, Q = \tx_response_valid, rval = 1'0).
+Adding EN signal on $auto$ff.cc:337:slice$2969 ($sdff) from module g2_b64 (D = $procmux$1715_Y, Q = \tx_response_valid).
+Adding SRST signal on $procdff$2890 ($dff) from module g2_b64 (D = $procmux$1733_Y, Q = \tx_pending, rval = 1'0).
+Adding EN signal on $auto$ff.cc:337:slice$2979 ($sdff) from module g2_b64 (D = $procmux$1733_Y, Q = \tx_pending).
+Adding SRST signal on $procdff$2889 ($dff) from module g2_b64 (D = $procmux$1752_Y, Q = \tx_requested, rval = 1'0).
+Adding EN signal on $auto$ff.cc:337:slice$2985 ($sdff) from module g2_b64 (D = $procmux$1749_Y, Q = \tx_requested).
+Adding SRST signal on $procdff$2888 ($dff) from module g2_b64 (D = $procmux$1771_Y, Q = \stable_span, rval = 16'0000000000000000).
+Adding EN signal on $auto$ff.cc:337:slice$2995 ($sdff) from module g2_b64 (D = $procmux$1768_Y, Q = \stable_span).
+Adding SRST signal on $procdff$2887 ($dff) from module g2_b64 (D = $procmux$1789_Y, Q = \condition_run, rval = 1'0).
+Adding EN signal on $auto$ff.cc:337:slice$3005 ($sdff) from module g2_b64 (D = $procmux$1786_Y, Q = \condition_run).
+Adding SRST signal on $procdff$2886 ($dff) from module g2_b64 (D = $procmux$1808_Y, Q = \wait_started, rval = 1'0).
+Adding EN signal on $auto$ff.cc:337:slice$3015 ($sdff) from module g2_b64 (D = $procmux$1805_Y, Q = \wait_started).
+Adding SRST signal on $procdff$2885 ($dff) from module g2_b64 (D = $procmux$1833_Y, Q = \wait_origin, rval = 21'000000000000000000000).
+Adding EN signal on $auto$ff.cc:337:slice$3025 ($sdff) from module g2_b64 (D = $procmux$1830_Y, Q = \wait_origin).
+Adding SRST signal on $procdff$2884 ($dff) from module g2_b64 (D = $procmux$1857_Y, Q = \phase_origin, rval = 21'000000000000000000000).
+Adding EN signal on $auto$ff.cc:337:slice$3033 ($sdff) from module g2_b64 (D = $procmux$1854_Y, Q = \phase_origin).
+Adding SRST signal on $procdff$2883 ($dff) from module g2_b64 (D = $procmux$1877_Y, Q = \return_valid, rval = 1'0).
+Adding EN signal on $auto$ff.cc:337:slice$3043 ($sdff) from module g2_b64 (D = $procmux$1874_Y, Q = \return_valid).
+Adding SRST signal on $procdff$2882 ($dff) from module g2_b64 (D = $procmux$1895_Y, Q = \return_pc, rval = 5'00000).
+Adding EN signal on $auto$ff.cc:337:slice$3057 ($sdff) from module g2_b64 (D = $procmux$1892_Y, Q = \return_pc).
+Adding SRST signal on $procdff$2881 ($dff) from module g2_b64 (D = $procmux$1924_Y, Q = \l1, rval = 5'00000).
+Adding EN signal on $auto$ff.cc:337:slice$3071 ($sdff) from module g2_b64 (D = $procmux$1921_Y, Q = \l1).
+Adding SRST signal on $procdff$2880 ($dff) from module g2_b64 (D = $procmux$1954_Y, Q = \l0, rval = 5'00000).
+Adding EN signal on $auto$ff.cc:337:slice$3081 ($sdff) from module g2_b64 (D = $procmux$1951_Y, Q = \l0).
+Adding SRST signal on $procdff$2879 ($dff) from module g2_b64 (D = $procmux$1970_Y, Q = \route_pin, rval = 3'000).
+Adding EN signal on $auto$ff.cc:337:slice$3091 ($sdff) from module g2_b64 (D = $procmux$1967_Y, Q = \route_pin).
+Adding SRST signal on $procdff$2878 ($dff) from module g2_b64 (D = $procmux$1986_Y, Q = \route_od, rval = 1'0).
+Adding EN signal on $auto$ff.cc:337:slice$3103 ($sdff) from module g2_b64 (D = $procmux$1983_Y, Q = \route_od).
+Adding SRST signal on $procdff$2877 ($dff) from module g2_b64 (D = $procmux$2002_Y, Q = \route_enable, rval = 1'0).
+Adding EN signal on $auto$ff.cc:337:slice$3115 ($sdff) from module g2_b64 (D = $procmux$1999_Y, Q = \route_enable).
+Adding SRST signal on $procdff$2876 ($dff) from module g2_b64 (D = $procmux$2018_Y, Q = \e_q, rval = 8'00000000).
+Adding EN signal on $auto$ff.cc:337:slice$3127 ($sdff) from module g2_b64 (D = $procmux$2018_Y, Q = \e_q).
+Adding SRST signal on $procdff$2875 ($dff) from module g2_b64 (D = $procmux$2037_Y, Q = \v_q, rval = 8'00000000).
+Adding EN signal on $auto$ff.cc:337:slice$3139 ($sdff) from module g2_b64 (D = $procmux$2037_Y, Q = \v_q).
+Adding SRST signal on $procdff$2874 ($dff) from module g2_b64 (D = $procmux$2051_Y, Q = \od_q, rval = 8'00000000).
+Adding EN signal on $auto$ff.cc:337:slice$3151 ($sdff) from module g2_b64 (D = \open_drain, Q = \od_q).
+Adding SRST signal on $procdff$2873 ($dff) from module g2_b64 (D = $procmux$2062_Y, Q = \allow_q, rval = 8'00000000).
+Adding EN signal on $auto$ff.cc:337:slice$3159 ($sdff) from module g2_b64 (D = \drive_allow, Q = \allow_q).
+Adding SRST signal on $procdff$2872 ($dff) from module g2_b64 (D = $procmux$2073_Y, Q = \rx_limit, rval = 5'00000).
+Adding EN signal on $auto$ff.cc:337:slice$3167 ($sdff) from module g2_b64 (D = \arm_rx_capacity, Q = \rx_limit).
+Adding SRST signal on $procdff$2871 ($dff) from module g2_b64 (D = $procmux$2084_Y, Q = \tx_limit, rval = 5'00000).
+Adding EN signal on $auto$ff.cc:337:slice$3175 ($sdff) from module g2_b64 (D = \arm_tx_count, Q = \tx_limit).
+Adding SRST signal on $procdff$2870 ($dff) from module g2_b64 (D = $procmux$2098_Y, Q = \tx_loaded, rval = 5'00000).
+Adding EN signal on $auto$ff.cc:337:slice$3183 ($sdff) from module g2_b64 (D = $procmux$2093_Y, Q = \tx_loaded).
+Adding SRST signal on $procdff$2869 ($dff) from module g2_b64 (D = $procmux$2112_Y, Q = \image_count, rval = 9'000000000).
+Adding EN signal on $auto$ff.cc:337:slice$3193 ($sdff) from module g2_b64 (D = $procmux$2107_Y, Q = \image_count).
+Adding SRST signal on $procdff$2868 ($dff) from module g2_b64 (D = $procmux$2124_Y, Q = \armed, rval = 1'0).
+Adding EN signal on $auto$ff.cc:337:slice$3203 ($sdff) from module g2_b64 (D = $procmux$2122_Y, Q = \armed).
+Adding SRST signal on $procdff$2867 ($dff) from module g2_b64 (D = $procmux$2145_Y, Q = \sealed, rval = 1'0).
+Adding EN signal on $auto$ff.cc:337:slice$3213 ($sdff) from module g2_b64 (D = $procmux$2145_Y, Q = \sealed).
+Adding SRST signal on $procdff$2866 ($dff) from module g2_b64 (D = $procmux$2161_Y, Q = \loading, rval = 1'0).
+Adding EN signal on $auto$ff.cc:337:slice$3227 ($sdff) from module g2_b64 (D = $procmux$2156_Y, Q = \loading).
+Adding SRST signal on $procdff$2865 ($dff) from module g2_b64 (D = $procmux$2172_Y, Q = \image_response_lane, rval = 3'000).
+Adding EN signal on $auto$ff.cc:337:slice$3237 ($sdff) from module g2_b64 (D = $ternary$/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g2-execution-2026-10-30/candidate-b-state-cost/source-snapshots/g2_b64.sv:90$697_Y, Q = \image_response_lane).
+Adding SRST signal on $procdff$2864 ($dff) from module g2_b64 (D = $procmux$2191_Y, Q = \image_response_valid, rval = 1'0).
+Adding EN signal on $auto$ff.cc:337:slice$3243 ($sdff) from module g2_b64 (D = $procmux$2191_Y, Q = \image_response_valid).
+Adding EN signal on $procdff$2863 ($dff) from module g2_b64 (D = $or$/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g2-execution-2026-10-30/candidate-b-state-cost/source-snapshots/g2_b64.sv:92$704_Y, Q = \look_row).
+Adding EN signal on $procdff$2862 ($dff) from module g2_b64 (D = $procmux$2226_Y, Q = \active_row).
+Adding SRST signal on $procdff$2861 ($dff) from module g2_b64 (D = $procmux$2243_Y, Q = \look_pc, rval = 5'00000).
+Adding EN signal on $auto$ff.cc:337:slice$3263 ($sdff) from module g2_b64 (D = \image_response_pc, Q = \look_pc).
+Adding SRST signal on $procdff$2860 ($dff) from module g2_b64 (D = $procmux$2270_Y, Q = \active_pc, rval = 5'00000).
+Adding EN signal on $auto$ff.cc:337:slice$3269 ($sdff) from module g2_b64 (D = $procmux$2264_Y, Q = \active_pc).
+Adding SRST signal on $procdff$2859 ($dff) from module g2_b64 (D = $procmux$2298_Y, Q = \look_valid, rval = 1'0).
+Adding EN signal on $auto$ff.cc:337:slice$3275 ($sdff) from module g2_b64 (D = $procmux$2298_Y, Q = \look_valid).
+Adding SRST signal on $procdff$2858 ($dff) from module g2_b64 (D = $procmux$2327_Y, Q = \active_valid, rval = 1'0).
+Adding EN signal on $auto$ff.cc:337:slice$3281 ($sdff) from module g2_b64 (D = $procmux$2327_Y, Q = \active_valid).
+Adding SRST signal on $procdff$2857 ($dff) from module g2_b64 (D = $procmux$2341_Y, Q = \run_ticks, rval = 21'000000000000000000000).
+Adding EN signal on $auto$ff.cc:337:slice$3287 ($sdff) from module g2_b64 (D = $procmux$2338_Y, Q = \run_ticks).
+Adding SRST signal on $procdff$2856 ($dff) from module g2_b64 (D = $procmux$2369_Y, Q = \rx_count, rval = 5'00000).
+Adding EN signal on $auto$ff.cc:337:slice$3295 ($sdff) from module g2_b64 (D = $procmux$2366_Y, Q = \rx_count).
+Adding SRST signal on $procdff$2855 ($dff) from module g2_b64 (D = $procmux$2396_Y, Q = \consumed_tx, rval = 5'00000).
+Adding EN signal on $auto$ff.cc:337:slice$3309 ($sdff) from module g2_b64 (D = $procmux$2393_Y, Q = \consumed_tx).
+Adding SRST signal on $procdff$2854 ($dff) from module g2_b64 (D = $procmux$2417_Y, Q = \reason, rval = 8'00000000).
+Adding EN signal on $auto$ff.cc:337:slice$3323 ($sdff) from module g2_b64 (D = $procmux$2417_Y, Q = \reason).
+Adding SRST signal on $procdff$2853 ($dff) from module g2_b64 (D = $procmux$2438_Y, Q = \fault, rval = 1'0).
+Adding EN signal on $auto$ff.cc:337:slice$3333 ($sdff) from module g2_b64 (D = $procmux$2438_Y, Q = \fault).
+Adding SRST signal on $procdff$2852 ($dff) from module g2_b64 (D = $procmux$2456_Y, Q = \done, rval = 1'0).
+Adding EN signal on $auto$ff.cc:337:slice$3343 ($sdff) from module g2_b64 (D = $procmux$2456_Y, Q = \done).
+Adding SRST signal on $procdff$2851 ($dff) from module g2_b64 (D = $procmux$2473_Y, Q = \running, rval = 1'0).
+Adding SRST signal on $procdff$2909 ($dff) from module g2_serial_slice (D = $procmux$2836_Y, Q = \driven_state, rval = 1'0).
+Adding EN signal on $auto$ff.cc:337:slice$3358 ($sdff) from module g2_serial_slice (D = $ternary$/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g2-execution-2026-10-30/candidate-b-state-cost/source-snapshots/g2_serial_slice.sv:18$1_Y, Q = \driven_state).
+Adding SRST signal on $procdff$2908 ($dff) from module g2_serial_slice (D = $procmux$2846_Y, Q = \shift_state, rval = 8'00000000).
+Adding EN signal on $auto$ff.cc:337:slice$3364 ($sdff) from module g2_serial_slice (D = $procmux$2844_Y, Q = \shift_state).
+
+8.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \g2_b64..
+Finding unused cells or wires in module \g2_serial_slice..
+Removed 138 unused cells and 1196 unused wires.
+<suppressed ~145 debug messages>
+
+8.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module g2_b64.
+<suppressed ~34 debug messages>
+Optimizing module g2_serial_slice.
+<suppressed ~1 debug messages>
+
+8.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+8.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \g2_b64..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \g2_serial_slice..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~558 debug messages>
+
+8.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \g2_b64.
+  Optimizing cells in module \g2_serial_slice.
+Performed a total of 0 changes.
+
+8.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\g2_b64'.
+Computing hashes of 938 cells of `\g2_b64'.
+Finding duplicate cells in `\g2_b64'.
+Computing hashes of 816 cells of `\g2_b64'.
+Finding duplicate cells in `\g2_b64'.
+Computing hashes of 801 cells of `\g2_b64'.
+Finding duplicate cells in `\g2_b64'.
+Computing hashes of 799 cells of `\g2_b64'.
+Finding duplicate cells in `\g2_b64'.
+Computing hashes of 798 cells of `\g2_b64'.
+Finding duplicate cells in `\g2_b64'.
+<suppressed ~420 debug messages>
+Finding identical cells in module `\g2_serial_slice'.
+Computing hashes of 12 cells of `\g2_serial_slice'.
+Finding duplicate cells in `\g2_serial_slice'.
+Computing hashes of 11 cells of `\g2_serial_slice'.
+Finding duplicate cells in `\g2_serial_slice'.
+<suppressed ~3 debug messages>
+Removed a total of 141 cells.
+
+8.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+8.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \g2_b64..
+Finding unused cells or wires in module \g2_serial_slice..
+Removed 0 unused cells and 140 unused wires.
+<suppressed ~2 debug messages>
+
+8.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module g2_b64.
+Optimizing module g2_serial_slice.
+
+8.16. Rerunning OPT passes. (Maybe there is more to do..)
+
+8.17. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \g2_b64..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \g2_serial_slice..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~572 debug messages>
+
+8.18. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \g2_b64.
+  Optimizing cells in module \g2_serial_slice.
+Performed a total of 0 changes.
+
+8.19. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\g2_b64'.
+Computing hashes of 798 cells of `\g2_b64'.
+Finding duplicate cells in `\g2_b64'.
+Finding identical cells in module `\g2_serial_slice'.
+Computing hashes of 11 cells of `\g2_serial_slice'.
+Finding duplicate cells in `\g2_serial_slice'.
+Removed a total of 0 cells.
+
+8.20. Executing OPT_DFF pass (perform DFF optimizations).
+
+8.21. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \g2_b64..
+Finding unused cells or wires in module \g2_serial_slice..
+
+8.22. Executing OPT_EXPR pass (perform const folding).
+Optimizing module g2_b64.
+Optimizing module g2_serial_slice.
+
+8.23. Finished fast OPT passes. (There is nothing left to do.)
+
+9. Executing CHECK pass (checking for obvious problems).
+Checking module g2_b64...
+Checking module g2_serial_slice...
+Found and reported 0 problems.
+{
+   "creator": "Yosys 0.69+286 (git sha1 37f25dae9, Release, Clang /usr/bin/clang++ 21.1.8)",
+   "invocation": "stat -json ",
+   "modules": {
+      "\\g2_b64": {
+         "num_wires":         836,
+         "num_wire_bits":     4552,
+         "num_pub_wires":     131,
+         "num_pub_wire_bits": 926,
+         "num_ports":         47,
+         "num_port_bits":     327,
+         "num_memories":      0,
+         "num_memory_bits":   0,
+         "num_processes":     0,
+         "num_cells":         797,
+         "num_submodules":       1,
+         "num_cells_by_type": {
+            "$add": 15,
+            "$and": 20,
+            "$dffe": 4,
+            "$eq": 37,
+            "$ge": 19,
+            "$gt": 11,
+            "$le": 1,
+            "$logic_and": 91,
+            "$logic_not": 37,
+            "$logic_or": 70,
+            "$lt": 7,
+            "$mem_v2": 3,
+            "$mux": 293,
+            "$ne": 27,
+            "$neg": 2,
+            "$not": 11,
+            "$or": 7,
+            "$pmux": 9,
+            "$reduce_and": 28,
+            "$reduce_bool": 37,
+            "$reduce_or": 4,
+            "$sdff": 1,
+            "$sdffe": 42,
+            "$shift": 6,
+            "$shiftx": 5,
+            "$shl": 2,
+            "$sub": 7,
+            "$xor": 1,
+            "g2_serial_slice": 1
+         }
+      },
+      "\\g2_serial_slice": {
+         "num_wires":         21,
+         "num_wire_bits":     63,
+         "num_pub_wires":     15,
+         "num_pub_wire_bits": 43,
+         "num_ports":         11,
+         "num_port_bits":     25,
+         "num_memories":      0,
+         "num_memory_bits":   0,
+         "num_processes":     0,
+         "num_cells":         11,
+         "num_submodules":       0,
+         "num_cells_by_type": {
+            "$logic_and": 1,
+            "$mux": 4,
+            "$not": 1,
+            "$reduce_and": 2,
+            "$reduce_bool": 1,
+            "$sdffe": 2
+         }
+      }
+   },
+      "design": {
+         "num_wires":         857,
+         "num_wire_bits":     4615,
+         "num_pub_wires":     146,
+         "num_pub_wire_bits": 969,
+         "num_ports":         58,
+         "num_port_bits":     352,
+         "num_memories":      0,
+         "num_memory_bits":   0,
+         "num_processes":     0,
+         "num_cells":         808,
+         "num_submodules":       1,
+         "num_cells_by_type": {
+            "$add": 15,
+            "$and": 20,
+            "$dffe": 4,
+            "$eq": 37,
+            "$ge": 19,
+            "$gt": 11,
+            "$le": 1,
+            "$logic_and": 92,
+            "$logic_not": 37,
+            "$logic_or": 70,
+            "$lt": 7,
+            "$mem_v2": 3,
+            "$mux": 297,
+            "$ne": 27,
+            "$neg": 2,
+            "$not": 12,
+            "$or": 7,
+            "$pmux": 9,
+            "$reduce_and": 30,
+            "$reduce_bool": 38,
+            "$reduce_or": 4,
+            "$sdff": 1,
+            "$sdffe": 44,
+            "$shift": 6,
+            "$shiftx": 5,
+            "$shl": 2,
+            "$sub": 7,
+            "$xor": 1,
+            "g2_serial_slice": 1
+         }
+      }
+}
+
+10. Executing JSON backend.
+
+End of script. Logfile hash: 6d5ebb128b, time: 0.45s, user: 0.42s, system: 0.03s, MEM: 25.62 MB peak
+Yosys 0.69+286 (git sha1 37f25dae9, Release, Clang /usr/bin/clang++ 21.1.8)
+Time spent: 18% 1x hierarchy (0 sec), 17% 3x read_verilog (0 sec), ...

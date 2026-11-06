@@ -1,0 +1,83 @@
+{
+  "case_id": "a32-wait-with-due",
+  "branch": "A32",
+  "status": "authoring-only; rawnegativeimage whenannotated; rootGO freshnative required",
+  "program": "../programs/a32-wait-with-due.json",
+  "capacity_bytes": 128,
+  "entry_row": 0,
+  "manual_record_words_hex": [
+    "8820008c",
+    "78400046",
+    "a0400001"
+  ],
+  "manual_image_hex": "8c00208846004078010040a0",
+  "fixture": {
+    "period_ps": 50000,
+    "settled_ps": 1,
+    "clear_edges": 2,
+    "initial_value": 0,
+    "initial_oe": 1,
+    "drive_allow": 1,
+    "open_drain": 0,
+    "tx_bytes": [],
+    "arm_rx_capacity": 0,
+    "initial_peer_value": 0,
+    "initial_peer_oe": 0,
+    "peer_events": [],
+    "run_edges": 21,
+    "terminal_tail_edges": 4,
+    "rx_drain_addresses": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+    ]
+  },
+  "expected": {
+    "actions": [
+      {
+        "tick": 7,
+        "row": 0,
+        "pc": 0
+      },
+      {
+        "tick": 14,
+        "row": 1,
+        "pc": 4
+      }
+    ],
+    "fault_landmark": {
+      "tick": 21,
+      "rawstatic13": true,
+      "due_valid_pre": 1,
+      "D": 70,
+      "ordinary_writes": false,
+      "note": "WAIT+duecurrentcompleteheldillegalityoutofeligibility; faultbeforeD"
+    },
+    "terminal": {
+      "tick": 21,
+      "running": 0,
+      "done": 0,
+      "fault": 1,
+      "reason": 19,
+      "run_ticks": 21,
+      "rx_count": 0,
+      "consumed_tx": 0,
+      "pin_value": 0,
+      "pin_oe": 0
+    }
+  },
+  "derivation": "Manual opcode/ARG/headerpack from ACformat+currentstaticeligibilityclarification; no DUTresults/workerexpectedreads. Raw13/bounds14priority requires pre-veto candidates exposed read-only, not new statusstate."
+}

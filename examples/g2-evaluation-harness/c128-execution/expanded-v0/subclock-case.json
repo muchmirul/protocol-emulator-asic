@@ -1,0 +1,33 @@
+{
+  "schema": "g201-c128-subclock-case-proposal-v0",
+  "program": "programs/pin-od-route.json",
+  "clock_period_ps": 50000,
+  "relative_to": "STARTposedgeabsoluteE0",
+  "events": [
+    {
+      "time_offset_ps": 2860000,
+      "peer_value": "00000000",
+      "peer_oe": "00000001",
+      "note": "DuringRUNafterDRIVEreleasesODP0;peerlowassertfixed10nsaftertick57, actualrawlow immediately."
+    },
+    {
+      "time_offset_ps": 2866000,
+      "peer_value": "00000000",
+      "peer_oe": "00000000",
+      "note": "6ns subclockpeerpulseends;bothchangesbetweenposedge57/58;immediatecallbacks+VCDretainpulse, oldObservednotseeentirepulse."
+    },
+    {
+      "time_offset_ps": 3260000,
+      "peer_value": "0000000x",
+      "peer_oe": "00000001",
+      "note": "Actualresolvedunknownfor6nswhileDUTreleased, preserve x callback; no consumeractsatpulse."
+    },
+    {
+      "time_offset_ps": 3266000,
+      "peer_value": "00000000",
+      "peer_oe": "00000000",
+      "note": "xdriveends, pullupraw1; publicinputs xnotnormalized."
+    }
+  ],
+  "notes": "Replacement/variantofpin-od-routepeerconfig; notextraDUTcontrol. No rawZpossiblewithpullupunlessdisablefixturepullup (notproposed). PeerOEz/x allowedexact4states ifneeded, noDUTmetadatax."
+}

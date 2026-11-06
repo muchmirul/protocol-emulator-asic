@@ -1,0 +1,24 @@
+{
+  "schema": "g201-check-v1",
+  "ok": false,
+  "checks": 137,
+  "errors": [
+    "build snapshot SHA256 mismatch: /home/dev/protocol-emulator-asic/evidence/G2/g201-evaluation-harness-2026-11-03/negative-checks/source-snapshot-edit/sources/examples/g2-evaluation-harness/b64_observer.sv",
+    "build source snapshot/hash/role does not match manifest artifact: /home/dev/protocol-emulator-asic/evidence/G2/g201-evaluation-harness-2026-11-03/negative-checks/source-snapshot-edit/sources/examples/g2-evaluation-harness/b64_observer.sv"
+  ],
+  "metrics": {},
+  "scope": "native trace plumbing and limited B64 composition only; not full protocol/G1/physical qualification",
+  "not_established": [
+    "RX write/complete-prefix lifetime",
+    "taken branch/call/loop and cancellation paths",
+    "arbitrary B64 programs or other candidates",
+    "standalone record-fetch variants",
+    "successful WAIT/expiry tie (fixture high is not stability-ready)",
+    "full G1 protocol and safety",
+    "asynchronous reset/isolation",
+    "host framing",
+    "input conditioning",
+    "physical timing/area",
+    "candidate-family decision"
+  ]
+}

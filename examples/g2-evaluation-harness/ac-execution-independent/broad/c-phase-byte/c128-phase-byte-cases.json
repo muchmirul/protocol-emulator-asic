@@ -1,0 +1,4413 @@
+{
+  "schema": "c128-phase-byte-manual-landmark-ledger-v1",
+  "status": "AUTHORING_ONLY_NOT_EXECUTED",
+  "created_utc": "2026-11-04T06:30:15.955211+00:00",
+  "scope": "Nine finite expectation cases using seven compact C128 images. Only ordinary happy/lifetime and specified gate equality/miss semantics; no coverage, DUT, simulation, native-pass or acceptance claim.",
+  "program_catalog_file": "c128-manual-programs.json",
+  "program_catalog_sha256": "af7653acc55fcb85852edcd9a4b4ccb7eb9f31a7dbbfaaaa20db5c2da485556f",
+  "case_schema": {
+    "rawwords": "array of exact128bit words, most-significant hex first; catalog supplies little-endian bytes; rawwords are duplicated here for hand adaptation, not independently synchronized sources",
+    "publicconfig": "public preload/ARM/START/pin policy and peerinitialconditions only; no privatewrites",
+    "peer_events": "whole peerOE/value assignment on falling edge after_run_tick p; first_old_observed_tick=p+2 under idealregisteredfrontend; absolute RunNow, no reaction basedon DUTinternals",
+    "expected_event_landmarks": "pre/post finite facts required at named RunNow; omitted fields are unspecified, not zero; event labels are semantic names, not guaranteed internal RTLsignalnames",
+    "expected_pin_intervals": "postedge DUT public pin_value/OE for entire RUN anddrain; resolved actual-wire truth checked separately",
+    "expected_terminal": "oldRUN terminaledge records run_ticks=decisionNow and freeze thereafter",
+    "window": "complete pairededge/callback/VCD requirement through terminaland32offRUNedges; no observed evidence exists yet",
+    "fixed_map_views": "fetch_requests exact list; resident_intervals first eligible action..retire/fault/END inclusive, not fetch-held-valid assertion; events=tick+semanticname; assertions tick/pre/post duplicate landmark facts for manual checkeradapter; tracks poststate changes inclusive; _hex field names retain hex semantic naming but track values are decimal integers. These are authoring views of samefinite facts."
+  },
+  "shared_public_setup": [
+    {
+      "step": "clear_execution",
+      "rising_edges": 1
+    },
+    {
+      "step": "begin_load",
+      "rising_edges": 1
+    },
+    {
+      "step": "ordered_image_writes",
+      "source": "program.image_hex, bytes at addresses0..committed_length-1, one accepted write per rising edge"
+    },
+    {
+      "step": "ordered_tx_writes",
+      "source": "tx_preload_hex, bytes at addresses0..arm_tx_count-1; before seal"
+    },
+    {
+      "step": "seal",
+      "rising_edges": 1
+    },
+    {
+      "step": "arm",
+      "rising_edges": 1,
+      "operands": "arm_tx_count, arm_rx_capacity"
+    },
+    {
+      "step": "set_initial_peer",
+      "source": "peer_initial_value_hex and peer_initial_oe_hex; stable for at least2 offRUN rising edges before start"
+    },
+    {
+      "step": "start",
+      "rising_edges": 1,
+      "run_tick": 0
+    }
+  ],
+  "assumptions": [
+    "RUN entry at accepted START is0; first subsequentclock edge is1. First cold C requesttick1 gives action19.",
+    "No STOP, newfault, armedexactdue, independentL or watchdogexpiry in happycases; runtime registers beginzero as formatrequires. WCFGgatewait16 is explicit program literal, notreviewed G1constant.",
+    "Ideal all8lanepullups and a single registeredfront-end are the parent-provided public fixture assumptions, not qualified pads/conditioning/physicalthreshold behavior. Peercontrols P1/P2 only andstarts stable offRUN foratleast2edges.",
+    "All128B hardwareimages commit only listed2..5 descriptors (32..80bytes); no padding includedasexecutable storage, no imagined implicitfallthrough. AllNEXT/ALT areinrange.",
+    "Publicfield widths and reasonhex values follow authoritativeformat+supersedingownerdecision; no productionassembler, sourceRTL, outcome trace, or runtimehelper wasread.",
+    "Paired everyedge logs plus immediateall8resolvedfourstate callbacks andfulltail/drain are futureevidencerequirements, not alreadyauthored trace results.",
+    "No approved numericconstant changed. Case durations1..4 andgatewait16 are explicit loadedstimulusvalues only."
+  ],
+  "uncovered": [
+    "BYTE PUSH-only, no-DRIVE, LOAD_NONE, literal-load, DIR1, andremaining legalBYTE combinations",
+    "PHASE repeat countsotherthan2/8, nonzeroDRIVE/sampleoffsetsexceptlisted0/1/2, maxdurations, ODroute/policyconflicts",
+    "STOP/expiry/watchdog ties, staticillegal/bounds, RXcapacity/TXexhaustion, RXpending cancellation andnewRUN/reload",
+    "Complete UART/SPI/I2C mappings, physicaltiming/electrical/reset/hostCRC/lifecyclequalification, totalcost/area/resourcefit",
+    "No runtime coverage or native behavior is established by this ledger."
+  ],
+  "source_bindings": [
+    {
+      "path": "/home/dev/protocol-emulator-asic/evidence/G2/g201-connected-model-2026-10-30/search-report-support/candidate-ac-control-formats.md",
+      "sha256": "016d570e746d416ef801b7881506062e9d6162cda97da694508665a132e5497e"
+    },
+    {
+      "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/owner-C-origin0-immediate-20261104T054104230362Z/owner-decision.json",
+      "sha256": "038b936c2f38a3c10cfd65a15d70e492e777716d28b6c8ace07c0890b9e3e24e"
+    },
+    {
+      "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/owner-C-origin0-immediate-20261104T054104230362Z/decision-integration-review.md",
+      "sha256": "f5aa643095c3756d3d05a5b3b31e0a25a355e6158f24c45724742679c0245e06"
+    },
+    {
+      "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/public-fixture-interface.md",
+      "sha256": "396695cf47cc9cd699b59babec82b0264cae4cda7ee5eaafca29fc08c6a8f050"
+    },
+    {
+      "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/superseding-fixture-clarifications.md",
+      "sha256": "8533b492814ddec620ed7205faea50168c5f4df93d8db84582f2a2c6c4722d91"
+    },
+    {
+      "path": "/home/dev/protocol-emulator-asic/AGENTS.md",
+      "sha256": "1865fa53680697f15c0679f973d7c8ff8f738dcb74aa41e84f37cd27f3759bdc"
+    },
+    {
+      "path": "/home/dev/protocol-emulator-asic/docs/g1-approval.md",
+      "sha256": "8054f70f7799a8867d8dd47b8aecf2e6d77e4dfc2f104a07335d0c91b572076e"
+    },
+    {
+      "path": "/home/dev/protocol-emulator-asic/docs/workflow-separation.md",
+      "sha256": "1812b4d29f2c9da37d5898284d1408c72c460b31034afe122fa66b5d922467bc"
+    },
+    {
+      "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/notion-theses-before.json",
+      "sha256": "cacd5a871b89534d079073318a20877555e4a5a26ad19b5b421a006bb2d77bba"
+    },
+    {
+      "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/notion-task-before.json",
+      "sha256": "69f3187de9318d1d80abf7a7e8f949215e71dfedb282955cb5aa262540836137"
+    },
+    {
+      "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/notion-C-before.json",
+      "sha256": "f95ad446079937fe525b1cbdc6498a562435df97d9cdbbdad6b04055bc0e34c4"
+    },
+    {
+      "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/notion-task-implementation-start-after.json",
+      "sha256": "317af3547dd7a511c62e3d0f2eb8b391c686816c7a9a7079c2755ae09e6880b1"
+    },
+    {
+      "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/common-profile-before-implementation.json",
+      "sha256": "a142d8cfa1156906905f2350be173c19b4b233cbe710c9f6ff1e59ea448cb085"
+    }
+  ],
+  "cases": [
+    {
+      "case_id": "C_PHASE_OLD_A6_REPEAT2_OLD_F_TAIL",
+      "program_id": "phase_oldsim_repeat_tail",
+      "rawwords": [
+        "01118002980000000000000000000000",
+        "02210000a00000000000000000000000",
+        "13411a820003000000040004ff010060",
+        "033a8000040000000000000000000000",
+        "044a8000080000000000000000000000"
+      ],
+      "publicconfig": {
+        "image_bytes_parameter": 128,
+        "entry_row": 0,
+        "initial_value_hex": "00",
+        "initial_oe_hex": "01",
+        "drive_allow_hex": "01",
+        "open_drain_hex": "00",
+        "peer_initial_value_hex": "02",
+        "peer_initial_oe_hex": "06",
+        "tx_preload_hex": "",
+        "arm_tx_count": 0,
+        "arm_rx_capacity": 0,
+        "stop": 0,
+        "ideal_pullups_on_all_lanes": true,
+        "front_end": "resolved tri wires -> one clocked Observed register; consumer uses OLD register",
+        "peer_static_after_last_event": true,
+        "preload_and_start": "shared public setup; leave clear/begin_load/image_we/tx_we/seal/arm/start low after their accepted pulses"
+      },
+      "peer_events": [
+        {
+          "after_run_tick": 69,
+          "peer_value_hex": "00",
+          "peer_oe_hex": "06",
+          "first_old_observed_tick": 71,
+          "observed_mask_hex": "06",
+          "observed_value_hex": "00"
+        }
+      ],
+      "expected_observed_mask_hex": "06",
+      "expected_event_landmarks": [
+        {
+          "run_tick": 1,
+          "event": "cold_image_request",
+          "post": {
+            "requested_row": 0
+          }
+        },
+        {
+          "run_tick": 19,
+          "event": "SCALAR LIT_LOAD",
+          "pre": {
+            "shift_valid": 0
+          },
+          "post": {
+            "row": 0,
+            "Shift_hex": "a6",
+            "ShiftValid": 1,
+            "nbit": 0,
+            "collect": 0,
+            "retired": 1
+          }
+        },
+        {
+          "run_tick": 20,
+          "event": "next_image_request",
+          "post": {
+            "requested_row": 1
+          }
+        },
+        {
+          "run_tick": 38,
+          "event": "SCALAR ROUTE P0 mode1 active",
+          "post": {
+            "row": 1,
+            "RouteActive": 1,
+            "RoutePin": 0,
+            "RouteMode": 1,
+            "Driven": 0,
+            "retired": 1
+          }
+        },
+        {
+          "run_tick": 39,
+          "event": "next_image_request",
+          "post": {
+            "requested_row": 2
+          }
+        },
+        {
+          "run_tick": 57,
+          "event": "PHASE B=57 phase0 entry, simultaneous DRIVE+SHIFT",
+          "pre": {
+            "Shift_hex": "a6",
+            "nbit": 0,
+            "Observed_mask_hex": "02",
+            "Observed_value_hex": "02"
+          },
+          "post": {
+            "phase": 0,
+            "repeat_remaining": 2,
+            "Driven": 1,
+            "Shift_hex": "4d",
+            "nbit": 1,
+            "origin": 57,
+            "pin_value_hex": "01",
+            "pin_oe_hex": "01"
+          }
+        },
+        {
+          "run_tick": 60,
+          "event": "phase0 end, phase1 entry",
+          "post": {
+            "phase": 1,
+            "origin": 60,
+            "repeat_remaining": 2,
+            "Shift_hex": "4d",
+            "Driven": 1
+          }
+        },
+        {
+          "run_tick": 61,
+          "event": "phase1 capture INPUT_SRC(P1) to F only",
+          "pre": {
+            "Observed_mask_hex": "02",
+            "Observed_value_hex": "02"
+          },
+          "post": {
+            "F": 1,
+            "Shift_hex": "4d",
+            "nbit": 1
+          }
+        },
+        {
+          "run_tick": 64,
+          "event": "phase1 end, repeat phase0 SAME EDGE, DRIVE+SHIFT",
+          "pre": {
+            "Shift_hex": "4d",
+            "nbit": 1,
+            "repeat_remaining": 2
+          },
+          "post": {
+            "phase": 0,
+            "repeat_remaining": 1,
+            "origin": 64,
+            "Driven": 0,
+            "Shift_hex": "9b",
+            "nbit": 2,
+            "pin_value_hex": "00",
+            "pin_oe_hex": "01"
+          }
+        },
+        {
+          "run_tick": 67,
+          "event": "phase0 end, phase1 entry",
+          "post": {
+            "phase": 1,
+            "origin": 67,
+            "repeat_remaining": 1
+          }
+        },
+        {
+          "run_tick": 68,
+          "event": "phase1 capture P1 to F only",
+          "post": {
+            "F": 1,
+            "Shift_hex": "9b",
+            "nbit": 2
+          }
+        },
+        {
+          "run_tick": 71,
+          "event": "final phase1 end: old F tail and EXIT_CMD",
+          "pre": {
+            "F": 1,
+            "Observed_mask_hex": "02",
+            "Observed_value_hex": "00",
+            "repeat_remaining": 1,
+            "Shift_hex": "9b"
+          },
+          "post": {
+            "retired": 1,
+            "next_row": 4,
+            "RouteActive": 0,
+            "GValue_hex": "01",
+            "GOE_hex": "01",
+            "pin_value_hex": "01",
+            "pin_oe_hex": "01",
+            "Shift_hex": "9b",
+            "Driven": 0
+          }
+        },
+        {
+          "run_tick": 72,
+          "event": "taken ALT image request",
+          "post": {
+            "requested_row": 4
+          }
+        },
+        {
+          "run_tick": 90,
+          "event": "END PEER_NACK",
+          "post": {
+            "reason_hex": "02",
+            "run_ticks": 90
+          }
+        }
+      ],
+      "expected_pin_intervals": [
+        {
+          "from_tick": 0,
+          "through_tick": 56,
+          "pin_value_hex": "00",
+          "pin_oe_hex": "01"
+        },
+        {
+          "from_tick": 57,
+          "through_tick": 63,
+          "pin_value_hex": "01",
+          "pin_oe_hex": "01"
+        },
+        {
+          "from_tick": 64,
+          "through_tick": 70,
+          "pin_value_hex": "00",
+          "pin_oe_hex": "01"
+        },
+        {
+          "from_tick": 71,
+          "through_tick": 89,
+          "pin_value_hex": "01",
+          "pin_oe_hex": "01"
+        },
+        {
+          "from_tick": 90,
+          "through_tick": "drain_end",
+          "pin_value_hex": "00",
+          "pin_oe_hex": "00"
+        }
+      ],
+      "expected_terminal": {
+        "run_tick": 90,
+        "running": 0,
+        "done": 1,
+        "fault": 0,
+        "reason_hex": "02",
+        "run_ticks": 90,
+        "pin_value_hex": "00",
+        "pin_oe_hex": "00",
+        "first_terminal_stable_through_offrun_drain": true
+      },
+      "expected_rx_hex": "",
+      "window": {
+        "first_run_edge": 0,
+        "last_old_RUN_edge": 90,
+        "paired_records_required": "all rising edges0..terminal inclusive; pre and settled post at everyedge",
+        "offrun_drain_edges": 32,
+        "public_rx_read_schedule": "if expected RX nonempty: assert rx_re at offRUN edge+2 for addresses0..rx_count-1 in increasing order; compare only rx_read_valid; do not read during RUN",
+        "post_drain_conditions": "no new begin_load/arm/start; terminal reason/status/counts/prefix/run_ticks frozen; no extra serial or memory events; no OE reassertion"
+      },
+      "purpose": "Old endpoint, no Shift bypass; continuous stored Driven route; immediate resident repeat without fetch/bubble; F captured before end and selected instead of current P1; causal ALT fetch19ticks after retirement.",
+      "expected_full_wire_rule": "Resolve all8 lanes each callback: no enabled driver -> ideal pullup1; DUTonly or peeronly -> driven bit; disagreeing enabled drivers -> X; this suite deliberately has no enableddriver overlap. Derive oldObserved[t] from stable initialwire for0..1, then resolvedrawjustbeforeedge[t-1]. For a fallingpeer event afterp, firstoldObserved changed atp+2. For a DUT pinchange settledafteredgep, firstoldObserved changed atp+2. Required maskedinput landmarks do not waive whole8-lane callback truth.",
+      "expected_count_schedule": {
+        "consumed_tx_events": [],
+        "rx_count_events": [],
+        "default_before_first_event": 0
+      },
+      "fetch_expectations": {
+        "cold": {
+          "request_tick": 1,
+          "read_ticks_inclusive": [
+            2,
+            17
+          ],
+          "assembly_ticks_inclusive": [
+            3,
+            18
+          ],
+          "held_valid_post_tick": 18,
+          "earliest_consume_tick": 19
+        },
+        "ordinary_transition": "retirep -> requestp+1 -> reads p+2..p+17 -> assemblyp+3..p+18 -> heldvalidpostp+18 -> earliest consume p+19; no sameedgefinalfill/consume",
+        "resident_phase": "held record retained for all autonomous phase edges; no interphase or repeat record request",
+        "byte": "held record retained through fixed stages and retire; no source read overwritten Shift; automatic response/commitq+1 independentofnewactionaccept"
+      },
+      "fetch_requests": [
+        {
+          "tick": 1,
+          "row": 0
+        },
+        {
+          "tick": 20,
+          "row": 1
+        },
+        {
+          "tick": 39,
+          "row": 2
+        },
+        {
+          "tick": 72,
+          "row": 4
+        }
+      ],
+      "resident_intervals": [
+        {
+          "first": 19,
+          "last": 19,
+          "row": 0
+        },
+        {
+          "first": 38,
+          "last": 38,
+          "row": 1
+        },
+        {
+          "first": 57,
+          "last": 71,
+          "row": 2
+        },
+        {
+          "first": 90,
+          "last": 90,
+          "row": 4
+        }
+      ],
+      "events": [
+        {
+          "tick": 1,
+          "event": "cold_image_request"
+        },
+        {
+          "tick": 19,
+          "event": "SCALAR LIT_LOAD"
+        },
+        {
+          "tick": 20,
+          "event": "next_image_request"
+        },
+        {
+          "tick": 38,
+          "event": "SCALAR ROUTE P0 mode1 active"
+        },
+        {
+          "tick": 39,
+          "event": "next_image_request"
+        },
+        {
+          "tick": 57,
+          "event": "PHASE B=57 phase0 entry, simultaneous DRIVE+SHIFT"
+        },
+        {
+          "tick": 60,
+          "event": "phase0 end, phase1 entry"
+        },
+        {
+          "tick": 61,
+          "event": "phase1 capture INPUT_SRC(P1) to F only"
+        },
+        {
+          "tick": 64,
+          "event": "phase1 end, repeat phase0 SAME EDGE, DRIVE+SHIFT"
+        },
+        {
+          "tick": 67,
+          "event": "phase0 end, phase1 entry"
+        },
+        {
+          "tick": 68,
+          "event": "phase1 capture P1 to F only"
+        },
+        {
+          "tick": 71,
+          "event": "final phase1 end: old F tail and EXIT_CMD"
+        },
+        {
+          "tick": 72,
+          "event": "taken ALT image request"
+        },
+        {
+          "tick": 90,
+          "event": "END PEER_NACK"
+        }
+      ],
+      "assertions": [
+        {
+          "tick": 1,
+          "post": {
+            "requested_row": 0
+          }
+        },
+        {
+          "tick": 19,
+          "pre": {
+            "shift_valid": 0
+          },
+          "post": {
+            "row": 0,
+            "Shift_hex": "a6",
+            "ShiftValid": 1,
+            "nbit": 0,
+            "collect": 0,
+            "retired": 1
+          }
+        },
+        {
+          "tick": 20,
+          "post": {
+            "requested_row": 1
+          }
+        },
+        {
+          "tick": 38,
+          "post": {
+            "row": 1,
+            "RouteActive": 1,
+            "RoutePin": 0,
+            "RouteMode": 1,
+            "Driven": 0,
+            "retired": 1
+          }
+        },
+        {
+          "tick": 39,
+          "post": {
+            "requested_row": 2
+          }
+        },
+        {
+          "tick": 57,
+          "pre": {
+            "Shift_hex": "a6",
+            "nbit": 0,
+            "Observed_mask_hex": "02",
+            "Observed_value_hex": "02"
+          },
+          "post": {
+            "phase": 0,
+            "repeat_remaining": 2,
+            "Driven": 1,
+            "Shift_hex": "4d",
+            "nbit": 1,
+            "origin": 57,
+            "pin_value_hex": "01",
+            "pin_oe_hex": "01"
+          }
+        },
+        {
+          "tick": 60,
+          "post": {
+            "phase": 1,
+            "origin": 60,
+            "repeat_remaining": 2,
+            "Shift_hex": "4d",
+            "Driven": 1
+          }
+        },
+        {
+          "tick": 61,
+          "pre": {
+            "Observed_mask_hex": "02",
+            "Observed_value_hex": "02"
+          },
+          "post": {
+            "F": 1,
+            "Shift_hex": "4d",
+            "nbit": 1
+          }
+        },
+        {
+          "tick": 64,
+          "pre": {
+            "Shift_hex": "4d",
+            "nbit": 1,
+            "repeat_remaining": 2
+          },
+          "post": {
+            "phase": 0,
+            "repeat_remaining": 1,
+            "origin": 64,
+            "Driven": 0,
+            "Shift_hex": "9b",
+            "nbit": 2,
+            "pin_value_hex": "00",
+            "pin_oe_hex": "01"
+          }
+        },
+        {
+          "tick": 67,
+          "post": {
+            "phase": 1,
+            "origin": 67,
+            "repeat_remaining": 1
+          }
+        },
+        {
+          "tick": 68,
+          "post": {
+            "F": 1,
+            "Shift_hex": "9b",
+            "nbit": 2
+          }
+        },
+        {
+          "tick": 71,
+          "pre": {
+            "F": 1,
+            "Observed_mask_hex": "02",
+            "Observed_value_hex": "00",
+            "repeat_remaining": 1,
+            "Shift_hex": "9b"
+          },
+          "post": {
+            "retired": 1,
+            "next_row": 4,
+            "RouteActive": 0,
+            "GValue_hex": "01",
+            "GOE_hex": "01",
+            "pin_value_hex": "01",
+            "pin_oe_hex": "01",
+            "Shift_hex": "9b",
+            "Driven": 0
+          }
+        },
+        {
+          "tick": 72,
+          "post": {
+            "requested_row": 4
+          }
+        },
+        {
+          "tick": 90,
+          "post": {
+            "reason_hex": "02",
+            "run_ticks": 90
+          }
+        }
+      ],
+      "tracks": [
+        {
+          "field": "pin_value_hex",
+          "first": 0,
+          "last": 122,
+          "changes": [
+            {
+              "tick": 0,
+              "value": 0
+            },
+            {
+              "tick": 57,
+              "value": 1
+            },
+            {
+              "tick": 64,
+              "value": 0
+            },
+            {
+              "tick": 71,
+              "value": 1
+            },
+            {
+              "tick": 90,
+              "value": 0
+            }
+          ]
+        },
+        {
+          "field": "pin_oe_hex",
+          "first": 0,
+          "last": 122,
+          "changes": [
+            {
+              "tick": 0,
+              "value": 1
+            },
+            {
+              "tick": 57,
+              "value": 1
+            },
+            {
+              "tick": 64,
+              "value": 1
+            },
+            {
+              "tick": 71,
+              "value": 1
+            },
+            {
+              "tick": 90,
+              "value": 0
+            }
+          ]
+        },
+        {
+          "field": "consumed_tx",
+          "first": 0,
+          "last": 122,
+          "changes": [
+            {
+              "tick": 0,
+              "value": 0
+            }
+          ]
+        },
+        {
+          "field": "rx_count",
+          "first": 0,
+          "last": 122,
+          "changes": [
+            {
+              "tick": 0,
+              "value": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "case_id": "C_ORIGIN0_OFFSET0_FALSE_FAULT_B_PLUS1",
+      "program_id": "origin0_offset0",
+      "rawwords": [
+        "01118002980000000000000000000000",
+        "022b8000800000000000000000000000",
+        "133020c00004010013600002ffff0000",
+        "033a8000040000000000000000000000"
+      ],
+      "publicconfig": {
+        "image_bytes_parameter": 128,
+        "entry_row": 0,
+        "initial_value_hex": "00",
+        "initial_oe_hex": "01",
+        "drive_allow_hex": "01",
+        "open_drain_hex": "00",
+        "peer_initial_value_hex": "00",
+        "peer_initial_oe_hex": "06",
+        "tx_preload_hex": "",
+        "arm_tx_count": 0,
+        "arm_rx_capacity": 0,
+        "stop": 0,
+        "ideal_pullups_on_all_lanes": true,
+        "front_end": "resolved tri wires -> one clocked Observed register; consumer uses OLD register",
+        "peer_static_after_last_event": true,
+        "preload_and_start": "shared public setup; leave clear/begin_load/image_we/tx_we/seal/arm/start low after their accepted pulses"
+      },
+      "peer_events": [],
+      "expected_observed_mask_hex": "06",
+      "expected_event_landmarks": [
+        {
+          "run_tick": 19,
+          "event": "SCALAR LIT_LOAD A6",
+          "post": {
+            "retired": 1,
+            "Shift_hex": "a6",
+            "nbit": 0,
+            "Driven": 0,
+            "collect": 0
+          }
+        },
+        {
+          "run_tick": 38,
+          "event": "SCALAR WCFG waitlimit16, reason11",
+          "post": {
+            "retired": 1,
+            "gate_wait_limit": 16,
+            "wait_reason_hex": "11"
+          }
+        },
+        {
+          "run_tick": 57,
+          "event": "PHASE B=57: entry P0 high, NO gate test or sample",
+          "pre": {
+            "Shift_hex": "a6"
+          },
+          "post": {
+            "phase": 0,
+            "B": 57,
+            "origin": 57,
+            "gate_seen": 0,
+            "pin_value_hex": "01",
+            "pin_oe_hex": "01",
+            "Shift_hex": "a6",
+            "Driven": 0,
+            "F": 0,
+            "nbit": 0
+          },
+          "notes": "SAMPLE_AT0 deadline57. Gated testing starts58, so do not early-static-reject or perform offset0 at entry."
+        },
+        {
+          "run_tick": 58,
+          "event": "earlier sample deadline57 missed: fault at B+1",
+          "pre": {
+            "Observed_mask_hex": "02",
+            "Observed_value_hex": "00",
+            "gate_seen": 0,
+            "Driven": 0,
+            "Shift_hex": "a6",
+            "F": 0
+          },
+          "post": {
+            "global_veto": 1,
+            "reason_hex": "13",
+            "run_ticks": 58,
+            "pin_value_hex": "00",
+            "pin_oe_hex": "00",
+            "consumed_tx": 0,
+            "rx_count": 0
+          },
+          "notes": "DRIVE_AT1 deadline58 is equal to gate recognition in equality case, but earlier sample0 was missed. No DRIVE, sample, gate STAMP, transition, retire, TX response or RX commit may be accepted."
+        }
+      ],
+      "expected_pin_intervals": [
+        {
+          "from_tick": 0,
+          "through_tick": 56,
+          "pin_value_hex": "00",
+          "pin_oe_hex": "01"
+        },
+        {
+          "from_tick": 57,
+          "through_tick": 57,
+          "pin_value_hex": "01",
+          "pin_oe_hex": "01"
+        },
+        {
+          "from_tick": 58,
+          "through_tick": "drain_end",
+          "pin_value_hex": "00",
+          "pin_oe_hex": "00"
+        }
+      ],
+      "expected_terminal": {
+        "run_tick": 58,
+        "running": 0,
+        "done": 0,
+        "fault": 1,
+        "reason_hex": "13",
+        "run_ticks": 58,
+        "pin_value_hex": "00",
+        "pin_oe_hex": "00",
+        "first_terminal_stable_through_offrun_drain": true
+      },
+      "expected_rx_hex": "",
+      "window": {
+        "first_run_edge": 0,
+        "last_old_RUN_edge": 58,
+        "paired_records_required": "all rising edges0..terminal inclusive; pre and settled post at everyedge",
+        "offrun_drain_edges": 32,
+        "public_rx_read_schedule": "if expected RX nonempty: assert rx_re at offRUN edge+2 for addresses0..rx_count-1 in increasing order; compare only rx_read_valid; do not read during RUN",
+        "post_drain_conditions": "no new begin_load/arm/start; terminal reason/status/counts/prefix/run_ticks frozen; no extra serial or memory events; no OE reassertion"
+      },
+      "purpose": "Gated ORIGIN0 offset0 deadline must fault first strictly later edge even if false; equality at a later enabled deadline cannot rescue earlier missed sample. Gate expiry73 is later and not reason.",
+      "expected_full_wire_rule": "Resolve all8 lanes each callback: no enabled driver -> ideal pullup1; DUTonly or peeronly -> driven bit; disagreeing enabled drivers -> X; this suite deliberately has no enableddriver overlap. Derive oldObserved[t] from stable initialwire for0..1, then resolvedrawjustbeforeedge[t-1]. For a fallingpeer event afterp, firstoldObserved changed atp+2. For a DUT pinchange settledafteredgep, firstoldObserved changed atp+2. Required maskedinput landmarks do not waive whole8-lane callback truth.",
+      "expected_count_schedule": {
+        "consumed_tx_events": [],
+        "rx_count_events": [],
+        "default_before_first_event": 0
+      },
+      "fetch_expectations": {
+        "cold": {
+          "request_tick": 1,
+          "read_ticks_inclusive": [
+            2,
+            17
+          ],
+          "assembly_ticks_inclusive": [
+            3,
+            18
+          ],
+          "held_valid_post_tick": 18,
+          "earliest_consume_tick": 19
+        },
+        "ordinary_transition": "retirep -> requestp+1 -> reads p+2..p+17 -> assemblyp+3..p+18 -> heldvalidpostp+18 -> earliest consume p+19; no sameedgefinalfill/consume",
+        "resident_phase": "held record retained for all autonomous phase edges; no interphase or repeat record request",
+        "byte": "held record retained through fixed stages and retire; no source read overwritten Shift; automatic response/commitq+1 independentofnewactionaccept"
+      },
+      "fetch_requests": [
+        {
+          "tick": 1,
+          "row": 0
+        },
+        {
+          "tick": 20,
+          "row": 1
+        },
+        {
+          "tick": 39,
+          "row": 2
+        }
+      ],
+      "resident_intervals": [
+        {
+          "first": 19,
+          "last": 19,
+          "row": 0
+        },
+        {
+          "first": 38,
+          "last": 38,
+          "row": 1
+        },
+        {
+          "first": 57,
+          "last": 58,
+          "row": 2
+        }
+      ],
+      "events": [
+        {
+          "tick": 19,
+          "event": "SCALAR LIT_LOAD A6"
+        },
+        {
+          "tick": 38,
+          "event": "SCALAR WCFG waitlimit16, reason11"
+        },
+        {
+          "tick": 57,
+          "event": "PHASE B=57: entry P0 high, NO gate test or sample"
+        },
+        {
+          "tick": 58,
+          "event": "earlier sample deadline57 missed: fault at B+1"
+        }
+      ],
+      "assertions": [
+        {
+          "tick": 19,
+          "post": {
+            "retired": 1,
+            "Shift_hex": "a6",
+            "nbit": 0,
+            "Driven": 0,
+            "collect": 0
+          }
+        },
+        {
+          "tick": 38,
+          "post": {
+            "retired": 1,
+            "gate_wait_limit": 16,
+            "wait_reason_hex": "11"
+          }
+        },
+        {
+          "tick": 57,
+          "pre": {
+            "Shift_hex": "a6"
+          },
+          "post": {
+            "phase": 0,
+            "B": 57,
+            "origin": 57,
+            "gate_seen": 0,
+            "pin_value_hex": "01",
+            "pin_oe_hex": "01",
+            "Shift_hex": "a6",
+            "Driven": 0,
+            "F": 0,
+            "nbit": 0
+          }
+        },
+        {
+          "tick": 58,
+          "pre": {
+            "Observed_mask_hex": "02",
+            "Observed_value_hex": "00",
+            "gate_seen": 0,
+            "Driven": 0,
+            "Shift_hex": "a6",
+            "F": 0
+          },
+          "post": {
+            "global_veto": 1,
+            "reason_hex": "13",
+            "run_ticks": 58,
+            "pin_value_hex": "00",
+            "pin_oe_hex": "00",
+            "consumed_tx": 0,
+            "rx_count": 0
+          }
+        }
+      ],
+      "tracks": [
+        {
+          "field": "pin_value_hex",
+          "first": 0,
+          "last": 90,
+          "changes": [
+            {
+              "tick": 0,
+              "value": 0
+            },
+            {
+              "tick": 57,
+              "value": 1
+            },
+            {
+              "tick": 58,
+              "value": 0
+            }
+          ]
+        },
+        {
+          "field": "pin_oe_hex",
+          "first": 0,
+          "last": 90,
+          "changes": [
+            {
+              "tick": 0,
+              "value": 1
+            },
+            {
+              "tick": 57,
+              "value": 1
+            },
+            {
+              "tick": 58,
+              "value": 0
+            }
+          ]
+        },
+        {
+          "field": "consumed_tx",
+          "first": 0,
+          "last": 90,
+          "changes": [
+            {
+              "tick": 0,
+              "value": 0
+            }
+          ]
+        },
+        {
+          "field": "rx_count",
+          "first": 0,
+          "last": 90,
+          "changes": [
+            {
+              "tick": 0,
+              "value": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "case_id": "C_ORIGIN0_EARLIER_MISS_VETOES_GATE_EQUAL_LATER_DRIVE",
+      "program_id": "origin0_offset0",
+      "rawwords": [
+        "01118002980000000000000000000000",
+        "022b8000800000000000000000000000",
+        "133020c00004010013600002ffff0000",
+        "033a8000040000000000000000000000"
+      ],
+      "publicconfig": {
+        "image_bytes_parameter": 128,
+        "entry_row": 0,
+        "initial_value_hex": "00",
+        "initial_oe_hex": "01",
+        "drive_allow_hex": "01",
+        "open_drain_hex": "00",
+        "peer_initial_value_hex": "00",
+        "peer_initial_oe_hex": "06",
+        "tx_preload_hex": "",
+        "arm_tx_count": 0,
+        "arm_rx_capacity": 0,
+        "stop": 0,
+        "ideal_pullups_on_all_lanes": true,
+        "front_end": "resolved tri wires -> one clocked Observed register; consumer uses OLD register",
+        "peer_static_after_last_event": true,
+        "preload_and_start": "shared public setup; leave clear/begin_load/image_we/tx_we/seal/arm/start low after their accepted pulses"
+      },
+      "peer_events": [
+        {
+          "after_run_tick": 56,
+          "peer_value_hex": "02",
+          "peer_oe_hex": "06",
+          "first_old_observed_tick": 58,
+          "observed_mask_hex": "06",
+          "observed_value_hex": "02"
+        }
+      ],
+      "expected_observed_mask_hex": "06",
+      "expected_event_landmarks": [
+        {
+          "run_tick": 19,
+          "event": "SCALAR LIT_LOAD A6",
+          "post": {
+            "retired": 1,
+            "Shift_hex": "a6",
+            "nbit": 0,
+            "Driven": 0,
+            "collect": 0
+          }
+        },
+        {
+          "run_tick": 38,
+          "event": "SCALAR WCFG waitlimit16, reason11",
+          "post": {
+            "retired": 1,
+            "gate_wait_limit": 16,
+            "wait_reason_hex": "11"
+          }
+        },
+        {
+          "run_tick": 57,
+          "event": "PHASE B=57: entry P0 high, NO gate test or sample",
+          "pre": {
+            "Shift_hex": "a6"
+          },
+          "post": {
+            "phase": 0,
+            "B": 57,
+            "origin": 57,
+            "gate_seen": 0,
+            "pin_value_hex": "01",
+            "pin_oe_hex": "01",
+            "Shift_hex": "a6",
+            "Driven": 0,
+            "F": 0,
+            "nbit": 0
+          },
+          "notes": "SAMPLE_AT0 deadline57. Gated testing starts58, so do not early-static-reject or perform offset0 at entry."
+        },
+        {
+          "run_tick": 58,
+          "event": "earlier sample deadline57 missed: fault at B+1",
+          "pre": {
+            "Observed_mask_hex": "02",
+            "Observed_value_hex": "02",
+            "gate_seen": 0,
+            "Driven": 0,
+            "Shift_hex": "a6",
+            "F": 0
+          },
+          "post": {
+            "global_veto": 1,
+            "reason_hex": "13",
+            "run_ticks": 58,
+            "pin_value_hex": "00",
+            "pin_oe_hex": "00",
+            "consumed_tx": 0,
+            "rx_count": 0
+          },
+          "notes": "DRIVE_AT1 deadline58 is equal to gate recognition in equality case, but earlier sample0 was missed. No DRIVE, sample, gate STAMP, transition, retire, TX response or RX commit may be accepted."
+        }
+      ],
+      "expected_pin_intervals": [
+        {
+          "from_tick": 0,
+          "through_tick": 56,
+          "pin_value_hex": "00",
+          "pin_oe_hex": "01"
+        },
+        {
+          "from_tick": 57,
+          "through_tick": 57,
+          "pin_value_hex": "01",
+          "pin_oe_hex": "01"
+        },
+        {
+          "from_tick": 58,
+          "through_tick": "drain_end",
+          "pin_value_hex": "00",
+          "pin_oe_hex": "00"
+        }
+      ],
+      "expected_terminal": {
+        "run_tick": 58,
+        "running": 0,
+        "done": 0,
+        "fault": 1,
+        "reason_hex": "13",
+        "run_ticks": 58,
+        "pin_value_hex": "00",
+        "pin_oe_hex": "00",
+        "first_terminal_stable_through_offrun_drain": true
+      },
+      "expected_rx_hex": "",
+      "window": {
+        "first_run_edge": 0,
+        "last_old_RUN_edge": 58,
+        "paired_records_required": "all rising edges0..terminal inclusive; pre and settled post at everyedge",
+        "offrun_drain_edges": 32,
+        "public_rx_read_schedule": "if expected RX nonempty: assert rx_re at offRUN edge+2 for addresses0..rx_count-1 in increasing order; compare only rx_read_valid; do not read during RUN",
+        "post_drain_conditions": "no new begin_load/arm/start; terminal reason/status/counts/prefix/run_ticks frozen; no extra serial or memory events; no OE reassertion"
+      },
+      "purpose": "Gated ORIGIN0 offset0 deadline must fault first strictly later edge even if false; equality at a later enabled deadline cannot rescue earlier missed sample. Gate expiry73 is later and not reason.",
+      "expected_full_wire_rule": "Resolve all8 lanes each callback: no enabled driver -> ideal pullup1; DUTonly or peeronly -> driven bit; disagreeing enabled drivers -> X; this suite deliberately has no enableddriver overlap. Derive oldObserved[t] from stable initialwire for0..1, then resolvedrawjustbeforeedge[t-1]. For a fallingpeer event afterp, firstoldObserved changed atp+2. For a DUT pinchange settledafteredgep, firstoldObserved changed atp+2. Required maskedinput landmarks do not waive whole8-lane callback truth.",
+      "expected_count_schedule": {
+        "consumed_tx_events": [],
+        "rx_count_events": [],
+        "default_before_first_event": 0
+      },
+      "fetch_expectations": {
+        "cold": {
+          "request_tick": 1,
+          "read_ticks_inclusive": [
+            2,
+            17
+          ],
+          "assembly_ticks_inclusive": [
+            3,
+            18
+          ],
+          "held_valid_post_tick": 18,
+          "earliest_consume_tick": 19
+        },
+        "ordinary_transition": "retirep -> requestp+1 -> reads p+2..p+17 -> assemblyp+3..p+18 -> heldvalidpostp+18 -> earliest consume p+19; no sameedgefinalfill/consume",
+        "resident_phase": "held record retained for all autonomous phase edges; no interphase or repeat record request",
+        "byte": "held record retained through fixed stages and retire; no source read overwritten Shift; automatic response/commitq+1 independentofnewactionaccept"
+      },
+      "fetch_requests": [
+        {
+          "tick": 1,
+          "row": 0
+        },
+        {
+          "tick": 20,
+          "row": 1
+        },
+        {
+          "tick": 39,
+          "row": 2
+        }
+      ],
+      "resident_intervals": [
+        {
+          "first": 19,
+          "last": 19,
+          "row": 0
+        },
+        {
+          "first": 38,
+          "last": 38,
+          "row": 1
+        },
+        {
+          "first": 57,
+          "last": 58,
+          "row": 2
+        }
+      ],
+      "events": [
+        {
+          "tick": 19,
+          "event": "SCALAR LIT_LOAD A6"
+        },
+        {
+          "tick": 38,
+          "event": "SCALAR WCFG waitlimit16, reason11"
+        },
+        {
+          "tick": 57,
+          "event": "PHASE B=57: entry P0 high, NO gate test or sample"
+        },
+        {
+          "tick": 58,
+          "event": "earlier sample deadline57 missed: fault at B+1"
+        }
+      ],
+      "assertions": [
+        {
+          "tick": 19,
+          "post": {
+            "retired": 1,
+            "Shift_hex": "a6",
+            "nbit": 0,
+            "Driven": 0,
+            "collect": 0
+          }
+        },
+        {
+          "tick": 38,
+          "post": {
+            "retired": 1,
+            "gate_wait_limit": 16,
+            "wait_reason_hex": "11"
+          }
+        },
+        {
+          "tick": 57,
+          "pre": {
+            "Shift_hex": "a6"
+          },
+          "post": {
+            "phase": 0,
+            "B": 57,
+            "origin": 57,
+            "gate_seen": 0,
+            "pin_value_hex": "01",
+            "pin_oe_hex": "01",
+            "Shift_hex": "a6",
+            "Driven": 0,
+            "F": 0,
+            "nbit": 0
+          }
+        },
+        {
+          "tick": 58,
+          "pre": {
+            "Observed_mask_hex": "02",
+            "Observed_value_hex": "02",
+            "gate_seen": 0,
+            "Driven": 0,
+            "Shift_hex": "a6",
+            "F": 0
+          },
+          "post": {
+            "global_veto": 1,
+            "reason_hex": "13",
+            "run_ticks": 58,
+            "pin_value_hex": "00",
+            "pin_oe_hex": "00",
+            "consumed_tx": 0,
+            "rx_count": 0
+          }
+        }
+      ],
+      "tracks": [
+        {
+          "field": "pin_value_hex",
+          "first": 0,
+          "last": 90,
+          "changes": [
+            {
+              "tick": 0,
+              "value": 0
+            },
+            {
+              "tick": 57,
+              "value": 1
+            },
+            {
+              "tick": 58,
+              "value": 0
+            }
+          ]
+        },
+        {
+          "field": "pin_oe_hex",
+          "first": 0,
+          "last": 90,
+          "changes": [
+            {
+              "tick": 0,
+              "value": 1
+            },
+            {
+              "tick": 57,
+              "value": 1
+            },
+            {
+              "tick": 58,
+              "value": 0
+            }
+          ]
+        },
+        {
+          "field": "consumed_tx",
+          "first": 0,
+          "last": 90,
+          "changes": [
+            {
+              "tick": 0,
+              "value": 0
+            }
+          ]
+        },
+        {
+          "field": "rx_count",
+          "first": 0,
+          "last": 90,
+          "changes": [
+            {
+              "tick": 0,
+              "value": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "case_id": "C_ORIGIN0_EVENT_EQUALITY_NO_EARLIER_MISS",
+      "program_id": "origin0_event_equality",
+      "rawwords": [
+        "01118002980000000000000000000000",
+        "022b8000800000000000000000000000",
+        "133020c00004020213600002ffff0000",
+        "033a8000040000000000000000000000"
+      ],
+      "publicconfig": {
+        "image_bytes_parameter": 128,
+        "entry_row": 0,
+        "initial_value_hex": "00",
+        "initial_oe_hex": "01",
+        "drive_allow_hex": "01",
+        "open_drain_hex": "00",
+        "peer_initial_value_hex": "00",
+        "peer_initial_oe_hex": "06",
+        "tx_preload_hex": "",
+        "arm_tx_count": 0,
+        "arm_rx_capacity": 0,
+        "stop": 0,
+        "ideal_pullups_on_all_lanes": true,
+        "front_end": "resolved tri wires -> one clocked Observed register; consumer uses OLD register",
+        "peer_static_after_last_event": true,
+        "preload_and_start": "shared public setup; leave clear/begin_load/image_we/tx_we/seal/arm/start low after their accepted pulses"
+      },
+      "peer_events": [
+        {
+          "after_run_tick": 57,
+          "peer_value_hex": "06",
+          "peer_oe_hex": "06",
+          "first_old_observed_tick": 59,
+          "observed_mask_hex": "06",
+          "observed_value_hex": "06"
+        },
+        {
+          "after_run_tick": 59,
+          "peer_value_hex": "04",
+          "peer_oe_hex": "06",
+          "first_old_observed_tick": 61,
+          "observed_mask_hex": "06",
+          "observed_value_hex": "04"
+        }
+      ],
+      "expected_observed_mask_hex": "06",
+      "expected_event_landmarks": [
+        {
+          "run_tick": 19,
+          "event": "LIT_LOAD A6",
+          "post": {
+            "Shift_hex": "a6",
+            "nbit": 0,
+            "collect": 0,
+            "retired": 1
+          }
+        },
+        {
+          "run_tick": 38,
+          "event": "WCFG16",
+          "post": {
+            "gate_wait_limit": 16,
+            "retired": 1
+          }
+        },
+        {
+          "run_tick": 57,
+          "event": "PHASE B=57 entry PIN P0 high",
+          "post": {
+            "phase": 0,
+            "B": 57,
+            "origin": 57,
+            "gate_seen": 0,
+            "pin_value_hex": "01",
+            "pin_oe_hex": "01"
+          }
+        },
+        {
+          "run_tick": 58,
+          "event": "first gate test false, no earlier event deadline",
+          "pre": {
+            "Observed_mask_hex": "02",
+            "Observed_value_hex": "00"
+          },
+          "post": {
+            "gate_seen": 0,
+            "Driven": 0,
+            "F": 0
+          }
+        },
+        {
+          "run_tick": 59,
+          "event": "G=59 equals DRIVE/SAMPLE deadline B+2",
+          "pre": {
+            "Observed_mask_hex": "06",
+            "Observed_value_hex": "06",
+            "Shift_hex": "a6"
+          },
+          "post": {
+            "gate_seen": 1,
+            "origin": 57,
+            "Driven": 1,
+            "F": 1,
+            "Shift_hex": "a6",
+            "nbit": 0
+          },
+          "notes": "SAMPLE_MODE3 captures P2 to F only; no earlier enabled event exists, so on-time equality is allowed."
+        },
+        {
+          "run_tick": 61,
+          "event": "phase0 end, enter ungated phase1 despite gate input nowfalse",
+          "pre": {
+            "Observed_mask_hex": "02",
+            "Observed_value_hex": "00"
+          },
+          "post": {
+            "phase": 1,
+            "origin": 61,
+            "Shift_hex": "a6",
+            "nbit": 0
+          }
+        },
+        {
+          "run_tick": 63,
+          "event": "final phase1 end/retirement",
+          "post": {
+            "retired": 1,
+            "next_row": 3,
+            "Shift_hex": "a6",
+            "Driven": 1,
+            "F": 1
+          }
+        },
+        {
+          "run_tick": 64,
+          "event": "next request",
+          "post": {
+            "requested_row": 3
+          }
+        },
+        {
+          "run_tick": 82,
+          "event": "END COMPLETE",
+          "post": {
+            "reason_hex": "01",
+            "run_ticks": 82
+          }
+        }
+      ],
+      "expected_pin_intervals": [
+        {
+          "from_tick": 0,
+          "through_tick": 56,
+          "pin_value_hex": "00",
+          "pin_oe_hex": "01"
+        },
+        {
+          "from_tick": 57,
+          "through_tick": 81,
+          "pin_value_hex": "01",
+          "pin_oe_hex": "01"
+        },
+        {
+          "from_tick": 82,
+          "through_tick": "drain_end",
+          "pin_value_hex": "00",
+          "pin_oe_hex": "00"
+        }
+      ],
+      "expected_terminal": {
+        "run_tick": 82,
+        "running": 0,
+        "done": 1,
+        "fault": 0,
+        "reason_hex": "01",
+        "run_ticks": 82,
+        "pin_value_hex": "00",
+        "pin_oe_hex": "00",
+        "first_terminal_stable_through_offrun_drain": true
+      },
+      "expected_rx_hex": "",
+      "window": {
+        "first_run_edge": 0,
+        "last_old_RUN_edge": 82,
+        "paired_records_required": "all rising edges0..terminal inclusive; pre and settled post at everyedge",
+        "offrun_drain_edges": 32,
+        "public_rx_read_schedule": "if expected RX nonempty: assert rx_re at offRUN edge+2 for addresses0..rx_count-1 in increasing order; compare only rx_read_valid; do not read during RUN",
+        "post_drain_conditions": "no new begin_load/arm/start; terminal reason/status/counts/prefix/run_ticks frozen; no extra serial or memory events; no OE reassertion"
+      },
+      "purpose": "ORIGIN0 on-time gate/event equality with no earlier miss; retained gate_seen after input falls; no destructive ninth shift.",
+      "expected_full_wire_rule": "Resolve all8 lanes each callback: no enabled driver -> ideal pullup1; DUTonly or peeronly -> driven bit; disagreeing enabled drivers -> X; this suite deliberately has no enableddriver overlap. Derive oldObserved[t] from stable initialwire for0..1, then resolvedrawjustbeforeedge[t-1]. For a fallingpeer event afterp, firstoldObserved changed atp+2. For a DUT pinchange settledafteredgep, firstoldObserved changed atp+2. Required maskedinput landmarks do not waive whole8-lane callback truth.",
+      "expected_count_schedule": {
+        "consumed_tx_events": [],
+        "rx_count_events": [],
+        "default_before_first_event": 0
+      },
+      "fetch_expectations": {
+        "cold": {
+          "request_tick": 1,
+          "read_ticks_inclusive": [
+            2,
+            17
+          ],
+          "assembly_ticks_inclusive": [
+            3,
+            18
+          ],
+          "held_valid_post_tick": 18,
+          "earliest_consume_tick": 19
+        },
+        "ordinary_transition": "retirep -> requestp+1 -> reads p+2..p+17 -> assemblyp+3..p+18 -> heldvalidpostp+18 -> earliest consume p+19; no sameedgefinalfill/consume",
+        "resident_phase": "held record retained for all autonomous phase edges; no interphase or repeat record request",
+        "byte": "held record retained through fixed stages and retire; no source read overwritten Shift; automatic response/commitq+1 independentofnewactionaccept"
+      },
+      "fetch_requests": [
+        {
+          "tick": 1,
+          "row": 0
+        },
+        {
+          "tick": 20,
+          "row": 1
+        },
+        {
+          "tick": 39,
+          "row": 2
+        },
+        {
+          "tick": 64,
+          "row": 3
+        }
+      ],
+      "resident_intervals": [
+        {
+          "first": 19,
+          "last": 19,
+          "row": 0
+        },
+        {
+          "first": 38,
+          "last": 38,
+          "row": 1
+        },
+        {
+          "first": 57,
+          "last": 63,
+          "row": 2
+        },
+        {
+          "first": 82,
+          "last": 82,
+          "row": 3
+        }
+      ],
+      "events": [
+        {
+          "tick": 19,
+          "event": "LIT_LOAD A6"
+        },
+        {
+          "tick": 38,
+          "event": "WCFG16"
+        },
+        {
+          "tick": 57,
+          "event": "PHASE B=57 entry PIN P0 high"
+        },
+        {
+          "tick": 58,
+          "event": "first gate test false, no earlier event deadline"
+        },
+        {
+          "tick": 59,
+          "event": "G=59 equals DRIVE/SAMPLE deadline B+2"
+        },
+        {
+          "tick": 61,
+          "event": "phase0 end, enter ungated phase1 despite gate input nowfalse"
+        },
+        {
+          "tick": 63,
+          "event": "final phase1 end/retirement"
+        },
+        {
+          "tick": 64,
+          "event": "next request"
+        },
+        {
+          "tick": 82,
+          "event": "END COMPLETE"
+        }
+      ],
+      "assertions": [
+        {
+          "tick": 19,
+          "post": {
+            "Shift_hex": "a6",
+            "nbit": 0,
+            "collect": 0,
+            "retired": 1
+          }
+        },
+        {
+          "tick": 38,
+          "post": {
+            "gate_wait_limit": 16,
+            "retired": 1
+          }
+        },
+        {
+          "tick": 57,
+          "post": {
+            "phase": 0,
+            "B": 57,
+            "origin": 57,
+            "gate_seen": 0,
+            "pin_value_hex": "01",
+            "pin_oe_hex": "01"
+          }
+        },
+        {
+          "tick": 58,
+          "pre": {
+            "Observed_mask_hex": "02",
+            "Observed_value_hex": "00"
+          },
+          "post": {
+            "gate_seen": 0,
+            "Driven": 0,
+            "F": 0
+          }
+        },
+        {
+          "tick": 59,
+          "pre": {
+            "Observed_mask_hex": "06",
+            "Observed_value_hex": "06",
+            "Shift_hex": "a6"
+          },
+          "post": {
+            "gate_seen": 1,
+            "origin": 57,
+            "Driven": 1,
+            "F": 1,
+            "Shift_hex": "a6",
+            "nbit": 0
+          }
+        },
+        {
+          "tick": 61,
+          "pre": {
+            "Observed_mask_hex": "02",
+            "Observed_value_hex": "00"
+          },
+          "post": {
+            "phase": 1,
+            "origin": 61,
+            "Shift_hex": "a6",
+            "nbit": 0
+          }
+        },
+        {
+          "tick": 63,
+          "post": {
+            "retired": 1,
+            "next_row": 3,
+            "Shift_hex": "a6",
+            "Driven": 1,
+            "F": 1
+          }
+        },
+        {
+          "tick": 64,
+          "post": {
+            "requested_row": 3
+          }
+        },
+        {
+          "tick": 82,
+          "post": {
+            "reason_hex": "01",
+            "run_ticks": 82
+          }
+        }
+      ],
+      "tracks": [
+        {
+          "field": "pin_value_hex",
+          "first": 0,
+          "last": 114,
+          "changes": [
+            {
+              "tick": 0,
+              "value": 0
+            },
+            {
+              "tick": 57,
+              "value": 1
+            },
+            {
+              "tick": 82,
+              "value": 0
+            }
+          ]
+        },
+        {
+          "field": "pin_oe_hex",
+          "first": 0,
+          "last": 114,
+          "changes": [
+            {
+              "tick": 0,
+              "value": 1
+            },
+            {
+              "tick": 57,
+              "value": 1
+            },
+            {
+              "tick": 82,
+              "value": 0
+            }
+          ]
+        },
+        {
+          "field": "consumed_tx",
+          "first": 0,
+          "last": 114,
+          "changes": [
+            {
+              "tick": 0,
+              "value": 0
+            }
+          ]
+        },
+        {
+          "field": "rx_count",
+          "first": 0,
+          "last": 114,
+          "changes": [
+            {
+              "tick": 0,
+              "value": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "case_id": "C_ORIGIN0_END_EQUALITY_NO_ENABLED_EVENTS",
+      "program_id": "origin0_end_equality",
+      "rawwords": [
+        "011b8000800000000000000000000000",
+        "122000c00003ffff13000002ffff0000",
+        "022a8000040000000000000000000000"
+      ],
+      "publicconfig": {
+        "image_bytes_parameter": 128,
+        "entry_row": 0,
+        "initial_value_hex": "00",
+        "initial_oe_hex": "01",
+        "drive_allow_hex": "01",
+        "open_drain_hex": "00",
+        "peer_initial_value_hex": "00",
+        "peer_initial_oe_hex": "06",
+        "tx_preload_hex": "",
+        "arm_tx_count": 0,
+        "arm_rx_capacity": 0,
+        "stop": 0,
+        "ideal_pullups_on_all_lanes": true,
+        "front_end": "resolved tri wires -> one clocked Observed register; consumer uses OLD register",
+        "peer_static_after_last_event": true,
+        "preload_and_start": "shared public setup; leave clear/begin_load/image_we/tx_we/seal/arm/start low after their accepted pulses"
+      },
+      "peer_events": [
+        {
+          "after_run_tick": 39,
+          "peer_value_hex": "02",
+          "peer_oe_hex": "06",
+          "first_old_observed_tick": 41,
+          "observed_mask_hex": "06",
+          "observed_value_hex": "02"
+        },
+        {
+          "after_run_tick": 41,
+          "peer_value_hex": "00",
+          "peer_oe_hex": "06",
+          "first_old_observed_tick": 43,
+          "observed_mask_hex": "06",
+          "observed_value_hex": "00"
+        }
+      ],
+      "expected_observed_mask_hex": "06",
+      "expected_event_landmarks": [
+        {
+          "run_tick": 19,
+          "event": "WCFG16",
+          "post": {
+            "gate_wait_limit": 16,
+            "wait_reason_hex": "11",
+            "retired": 1
+          }
+        },
+        {
+          "run_tick": 38,
+          "event": "PHASE B=38 entry P0 high",
+          "post": {
+            "phase": 0,
+            "B": 38,
+            "origin": 38,
+            "gate_seen": 0,
+            "pin_value_hex": "01",
+            "pin_oe_hex": "01"
+          }
+        },
+        {
+          "run_tick": 39,
+          "event": "first gate test false",
+          "pre": {
+            "Observed_mask_hex": "02",
+            "Observed_value_hex": "00"
+          },
+          "post": {
+            "gate_seen": 0
+          }
+        },
+        {
+          "run_tick": 40,
+          "event": "gate false, no enabled event deadlines",
+          "post": {
+            "gate_seen": 0
+          }
+        },
+        {
+          "run_tick": 41,
+          "event": "G=end equality B+3, transition permitted",
+          "pre": {
+            "Observed_mask_hex": "02",
+            "Observed_value_hex": "02"
+          },
+          "post": {
+            "phase": 1,
+            "origin": 41
+          },
+          "notes": "Both phase0 data events disabled; no earlier enabled miss."
+        },
+        {
+          "run_tick": 43,
+          "event": "phase1 end/retire",
+          "pre": {
+            "Observed_mask_hex": "02",
+            "Observed_value_hex": "00"
+          },
+          "post": {
+            "retired": 1,
+            "next_row": 2
+          }
+        },
+        {
+          "run_tick": 44,
+          "event": "next request",
+          "post": {
+            "requested_row": 2
+          }
+        },
+        {
+          "run_tick": 62,
+          "event": "END COMPLETE",
+          "post": {
+            "reason_hex": "01",
+            "run_ticks": 62
+          }
+        }
+      ],
+      "expected_pin_intervals": [
+        {
+          "from_tick": 0,
+          "through_tick": 37,
+          "pin_value_hex": "00",
+          "pin_oe_hex": "01"
+        },
+        {
+          "from_tick": 38,
+          "through_tick": 61,
+          "pin_value_hex": "01",
+          "pin_oe_hex": "01"
+        },
+        {
+          "from_tick": 62,
+          "through_tick": "drain_end",
+          "pin_value_hex": "00",
+          "pin_oe_hex": "00"
+        }
+      ],
+      "expected_terminal": {
+        "run_tick": 62,
+        "running": 0,
+        "done": 1,
+        "fault": 0,
+        "reason_hex": "01",
+        "run_ticks": 62,
+        "pin_value_hex": "00",
+        "pin_oe_hex": "00",
+        "first_terminal_stable_through_offrun_drain": true
+      },
+      "expected_rx_hex": "",
+      "window": {
+        "first_run_edge": 0,
+        "last_old_RUN_edge": 62,
+        "paired_records_required": "all rising edges0..terminal inclusive; pre and settled post at everyedge",
+        "offrun_drain_edges": 32,
+        "public_rx_read_schedule": "if expected RX nonempty: assert rx_re at offRUN edge+2 for addresses0..rx_count-1 in increasing order; compare only rx_read_valid; do not read during RUN",
+        "post_drain_conditions": "no new begin_load/arm/start; terminal reason/status/counts/prefix/run_ticks frozen; no extra serial or memory events; no OE reassertion"
+      },
+      "purpose": "ORIGIN0 end itself remains a deadline even with both events disabled; equality can transition, false at end cannot; fault next edge.",
+      "expected_full_wire_rule": "Resolve all8 lanes each callback: no enabled driver -> ideal pullup1; DUTonly or peeronly -> driven bit; disagreeing enabled drivers -> X; this suite deliberately has no enableddriver overlap. Derive oldObserved[t] from stable initialwire for0..1, then resolvedrawjustbeforeedge[t-1]. For a fallingpeer event afterp, firstoldObserved changed atp+2. For a DUT pinchange settledafteredgep, firstoldObserved changed atp+2. Required maskedinput landmarks do not waive whole8-lane callback truth.",
+      "expected_count_schedule": {
+        "consumed_tx_events": [],
+        "rx_count_events": [],
+        "default_before_first_event": 0
+      },
+      "fetch_expectations": {
+        "cold": {
+          "request_tick": 1,
+          "read_ticks_inclusive": [
+            2,
+            17
+          ],
+          "assembly_ticks_inclusive": [
+            3,
+            18
+          ],
+          "held_valid_post_tick": 18,
+          "earliest_consume_tick": 19
+        },
+        "ordinary_transition": "retirep -> requestp+1 -> reads p+2..p+17 -> assemblyp+3..p+18 -> heldvalidpostp+18 -> earliest consume p+19; no sameedgefinalfill/consume",
+        "resident_phase": "held record retained for all autonomous phase edges; no interphase or repeat record request",
+        "byte": "held record retained through fixed stages and retire; no source read overwritten Shift; automatic response/commitq+1 independentofnewactionaccept"
+      },
+      "fetch_requests": [
+        {
+          "tick": 1,
+          "row": 0
+        },
+        {
+          "tick": 20,
+          "row": 1
+        },
+        {
+          "tick": 44,
+          "row": 2
+        }
+      ],
+      "resident_intervals": [
+        {
+          "first": 19,
+          "last": 19,
+          "row": 0
+        },
+        {
+          "first": 38,
+          "last": 43,
+          "row": 1
+        },
+        {
+          "first": 62,
+          "last": 62,
+          "row": 2
+        }
+      ],
+      "events": [
+        {
+          "tick": 19,
+          "event": "WCFG16"
+        },
+        {
+          "tick": 38,
+          "event": "PHASE B=38 entry P0 high"
+        },
+        {
+          "tick": 39,
+          "event": "first gate test false"
+        },
+        {
+          "tick": 40,
+          "event": "gate false, no enabled event deadlines"
+        },
+        {
+          "tick": 41,
+          "event": "G=end equality B+3, transition permitted"
+        },
+        {
+          "tick": 43,
+          "event": "phase1 end/retire"
+        },
+        {
+          "tick": 44,
+          "event": "next request"
+        },
+        {
+          "tick": 62,
+          "event": "END COMPLETE"
+        }
+      ],
+      "assertions": [
+        {
+          "tick": 19,
+          "post": {
+            "gate_wait_limit": 16,
+            "wait_reason_hex": "11",
+            "retired": 1
+          }
+        },
+        {
+          "tick": 38,
+          "post": {
+            "phase": 0,
+            "B": 38,
+            "origin": 38,
+            "gate_seen": 0,
+            "pin_value_hex": "01",
+            "pin_oe_hex": "01"
+          }
+        },
+        {
+          "tick": 39,
+          "pre": {
+            "Observed_mask_hex": "02",
+            "Observed_value_hex": "00"
+          },
+          "post": {
+            "gate_seen": 0
+          }
+        },
+        {
+          "tick": 40,
+          "post": {
+            "gate_seen": 0
+          }
+        },
+        {
+          "tick": 41,
+          "pre": {
+            "Observed_mask_hex": "02",
+            "Observed_value_hex": "02"
+          },
+          "post": {
+            "phase": 1,
+            "origin": 41
+          }
+        },
+        {
+          "tick": 43,
+          "pre": {
+            "Observed_mask_hex": "02",
+            "Observed_value_hex": "00"
+          },
+          "post": {
+            "retired": 1,
+            "next_row": 2
+          }
+        },
+        {
+          "tick": 44,
+          "post": {
+            "requested_row": 2
+          }
+        },
+        {
+          "tick": 62,
+          "post": {
+            "reason_hex": "01",
+            "run_ticks": 62
+          }
+        }
+      ],
+      "tracks": [
+        {
+          "field": "pin_value_hex",
+          "first": 0,
+          "last": 94,
+          "changes": [
+            {
+              "tick": 0,
+              "value": 0
+            },
+            {
+              "tick": 38,
+              "value": 1
+            },
+            {
+              "tick": 62,
+              "value": 0
+            }
+          ]
+        },
+        {
+          "field": "pin_oe_hex",
+          "first": 0,
+          "last": 94,
+          "changes": [
+            {
+              "tick": 0,
+              "value": 1
+            },
+            {
+              "tick": 38,
+              "value": 1
+            },
+            {
+              "tick": 62,
+              "value": 0
+            }
+          ]
+        },
+        {
+          "field": "consumed_tx",
+          "first": 0,
+          "last": 94,
+          "changes": [
+            {
+              "tick": 0,
+              "value": 0
+            }
+          ]
+        },
+        {
+          "field": "rx_count",
+          "first": 0,
+          "last": 94,
+          "changes": [
+            {
+              "tick": 0,
+              "value": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "case_id": "C_ORIGIN0_FALSE_END_MISSED_AT_END_PLUS1",
+      "program_id": "origin0_end_equality",
+      "rawwords": [
+        "011b8000800000000000000000000000",
+        "122000c00003ffff13000002ffff0000",
+        "022a8000040000000000000000000000"
+      ],
+      "publicconfig": {
+        "image_bytes_parameter": 128,
+        "entry_row": 0,
+        "initial_value_hex": "00",
+        "initial_oe_hex": "01",
+        "drive_allow_hex": "01",
+        "open_drain_hex": "00",
+        "peer_initial_value_hex": "00",
+        "peer_initial_oe_hex": "06",
+        "tx_preload_hex": "",
+        "arm_tx_count": 0,
+        "arm_rx_capacity": 0,
+        "stop": 0,
+        "ideal_pullups_on_all_lanes": true,
+        "front_end": "resolved tri wires -> one clocked Observed register; consumer uses OLD register",
+        "peer_static_after_last_event": true,
+        "preload_and_start": "shared public setup; leave clear/begin_load/image_we/tx_we/seal/arm/start low after their accepted pulses"
+      },
+      "peer_events": [],
+      "expected_observed_mask_hex": "06",
+      "expected_event_landmarks": [
+        {
+          "run_tick": 19,
+          "event": "WCFG16",
+          "post": {
+            "gate_wait_limit": 16,
+            "wait_reason_hex": "11",
+            "retired": 1
+          }
+        },
+        {
+          "run_tick": 38,
+          "event": "PHASE B=38 entry P0 high",
+          "post": {
+            "phase": 0,
+            "B": 38,
+            "origin": 38,
+            "gate_seen": 0,
+            "pin_value_hex": "01",
+            "pin_oe_hex": "01"
+          }
+        },
+        {
+          "run_tick": 39,
+          "event": "first gate test false",
+          "pre": {
+            "Observed_mask_hex": "02",
+            "Observed_value_hex": "00"
+          },
+          "post": {
+            "gate_seen": 0
+          }
+        },
+        {
+          "run_tick": 40,
+          "event": "gate false, no enabled event deadlines",
+          "post": {
+            "gate_seen": 0
+          }
+        },
+        {
+          "run_tick": 41,
+          "event": "end deadline but false gate: no transition, no fault yet",
+          "pre": {
+            "Observed_mask_hex": "02",
+            "Observed_value_hex": "00"
+          },
+          "post": {
+            "phase": 0,
+            "gate_seen": 0
+          },
+          "notes": "Detection is strictly after deadline, not at equality."
+        },
+        {
+          "run_tick": 42,
+          "event": "missed end fault",
+          "post": {
+            "global_veto": 1,
+            "reason_hex": "13",
+            "run_ticks": 42,
+            "pin_value_hex": "00",
+            "pin_oe_hex": "00"
+          }
+        }
+      ],
+      "expected_pin_intervals": [
+        {
+          "from_tick": 0,
+          "through_tick": 37,
+          "pin_value_hex": "00",
+          "pin_oe_hex": "01"
+        },
+        {
+          "from_tick": 38,
+          "through_tick": 41,
+          "pin_value_hex": "01",
+          "pin_oe_hex": "01"
+        },
+        {
+          "from_tick": 42,
+          "through_tick": "drain_end",
+          "pin_value_hex": "00",
+          "pin_oe_hex": "00"
+        }
+      ],
+      "expected_terminal": {
+        "run_tick": 42,
+        "running": 0,
+        "done": 0,
+        "fault": 1,
+        "reason_hex": "13",
+        "run_ticks": 42,
+        "pin_value_hex": "00",
+        "pin_oe_hex": "00",
+        "first_terminal_stable_through_offrun_drain": true
+      },
+      "expected_rx_hex": "",
+      "window": {
+        "first_run_edge": 0,
+        "last_old_RUN_edge": 42,
+        "paired_records_required": "all rising edges0..terminal inclusive; pre and settled post at everyedge",
+        "offrun_drain_edges": 32,
+        "public_rx_read_schedule": "if expected RX nonempty: assert rx_re at offRUN edge+2 for addresses0..rx_count-1 in increasing order; compare only rx_read_valid; do not read during RUN",
+        "post_drain_conditions": "no new begin_load/arm/start; terminal reason/status/counts/prefix/run_ticks frozen; no extra serial or memory events; no OE reassertion"
+      },
+      "purpose": "ORIGIN0 end itself remains a deadline even with both events disabled; equality can transition, false at end cannot; fault next edge.",
+      "expected_full_wire_rule": "Resolve all8 lanes each callback: no enabled driver -> ideal pullup1; DUTonly or peeronly -> driven bit; disagreeing enabled drivers -> X; this suite deliberately has no enableddriver overlap. Derive oldObserved[t] from stable initialwire for0..1, then resolvedrawjustbeforeedge[t-1]. For a fallingpeer event afterp, firstoldObserved changed atp+2. For a DUT pinchange settledafteredgep, firstoldObserved changed atp+2. Required maskedinput landmarks do not waive whole8-lane callback truth.",
+      "expected_count_schedule": {
+        "consumed_tx_events": [],
+        "rx_count_events": [],
+        "default_before_first_event": 0
+      },
+      "fetch_expectations": {
+        "cold": {
+          "request_tick": 1,
+          "read_ticks_inclusive": [
+            2,
+            17
+          ],
+          "assembly_ticks_inclusive": [
+            3,
+            18
+          ],
+          "held_valid_post_tick": 18,
+          "earliest_consume_tick": 19
+        },
+        "ordinary_transition": "retirep -> requestp+1 -> reads p+2..p+17 -> assemblyp+3..p+18 -> heldvalidpostp+18 -> earliest consume p+19; no sameedgefinalfill/consume",
+        "resident_phase": "held record retained for all autonomous phase edges; no interphase or repeat record request",
+        "byte": "held record retained through fixed stages and retire; no source read overwritten Shift; automatic response/commitq+1 independentofnewactionaccept"
+      },
+      "fetch_requests": [
+        {
+          "tick": 1,
+          "row": 0
+        },
+        {
+          "tick": 20,
+          "row": 1
+        }
+      ],
+      "resident_intervals": [
+        {
+          "first": 19,
+          "last": 19,
+          "row": 0
+        },
+        {
+          "first": 38,
+          "last": 42,
+          "row": 1
+        }
+      ],
+      "events": [
+        {
+          "tick": 19,
+          "event": "WCFG16"
+        },
+        {
+          "tick": 38,
+          "event": "PHASE B=38 entry P0 high"
+        },
+        {
+          "tick": 39,
+          "event": "first gate test false"
+        },
+        {
+          "tick": 40,
+          "event": "gate false, no enabled event deadlines"
+        },
+        {
+          "tick": 41,
+          "event": "end deadline but false gate: no transition, no fault yet"
+        },
+        {
+          "tick": 42,
+          "event": "missed end fault"
+        }
+      ],
+      "assertions": [
+        {
+          "tick": 19,
+          "post": {
+            "gate_wait_limit": 16,
+            "wait_reason_hex": "11",
+            "retired": 1
+          }
+        },
+        {
+          "tick": 38,
+          "post": {
+            "phase": 0,
+            "B": 38,
+            "origin": 38,
+            "gate_seen": 0,
+            "pin_value_hex": "01",
+            "pin_oe_hex": "01"
+          }
+        },
+        {
+          "tick": 39,
+          "pre": {
+            "Observed_mask_hex": "02",
+            "Observed_value_hex": "00"
+          },
+          "post": {
+            "gate_seen": 0
+          }
+        },
+        {
+          "tick": 40,
+          "post": {
+            "gate_seen": 0
+          }
+        },
+        {
+          "tick": 41,
+          "pre": {
+            "Observed_mask_hex": "02",
+            "Observed_value_hex": "00"
+          },
+          "post": {
+            "phase": 0,
+            "gate_seen": 0
+          }
+        },
+        {
+          "tick": 42,
+          "post": {
+            "global_veto": 1,
+            "reason_hex": "13",
+            "run_ticks": 42,
+            "pin_value_hex": "00",
+            "pin_oe_hex": "00"
+          }
+        }
+      ],
+      "tracks": [
+        {
+          "field": "pin_value_hex",
+          "first": 0,
+          "last": 74,
+          "changes": [
+            {
+              "tick": 0,
+              "value": 0
+            },
+            {
+              "tick": 38,
+              "value": 1
+            },
+            {
+              "tick": 42,
+              "value": 0
+            }
+          ]
+        },
+        {
+          "field": "pin_oe_hex",
+          "first": 0,
+          "last": 74,
+          "changes": [
+            {
+              "tick": 0,
+              "value": 1
+            },
+            {
+              "tick": 38,
+              "value": 1
+            },
+            {
+              "tick": 42,
+              "value": 0
+            }
+          ]
+        },
+        {
+          "field": "consumed_tx",
+          "first": 0,
+          "last": 74,
+          "changes": [
+            {
+              "tick": 0,
+              "value": 0
+            }
+          ]
+        },
+        {
+          "field": "rx_count",
+          "first": 0,
+          "last": 74,
+          "changes": [
+            {
+              "tick": 0,
+              "value": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "case_id": "C_ORIGIN1_GATE_RECOGNITION_AND_OFFSET0_SAME_G",
+      "program_id": "origin1_recognize_offset0",
+      "rawwords": [
+        "01118002980000000000000000000000",
+        "022b8000800000000000000000000000",
+        "134020c00004000013900002ffff0800",
+        "033a8000040000000000000000000000",
+        "044a8000080000000000000000000000"
+      ],
+      "publicconfig": {
+        "image_bytes_parameter": 128,
+        "entry_row": 0,
+        "initial_value_hex": "00",
+        "initial_oe_hex": "01",
+        "drive_allow_hex": "01",
+        "open_drain_hex": "00",
+        "peer_initial_value_hex": "00",
+        "peer_initial_oe_hex": "06",
+        "tx_preload_hex": "",
+        "arm_tx_count": 0,
+        "arm_rx_capacity": 0,
+        "stop": 0,
+        "ideal_pullups_on_all_lanes": true,
+        "front_end": "resolved tri wires -> one clocked Observed register; consumer uses OLD register",
+        "peer_static_after_last_event": true,
+        "preload_and_start": "shared public setup; leave clear/begin_load/image_we/tx_we/seal/arm/start low after their accepted pulses"
+      },
+      "peer_events": [
+        {
+          "after_run_tick": 58,
+          "peer_value_hex": "06",
+          "peer_oe_hex": "06",
+          "first_old_observed_tick": 60,
+          "observed_mask_hex": "06",
+          "observed_value_hex": "06"
+        },
+        {
+          "after_run_tick": 59,
+          "peer_value_hex": "00",
+          "peer_oe_hex": "06",
+          "first_old_observed_tick": 61,
+          "observed_mask_hex": "06",
+          "observed_value_hex": "00"
+        }
+      ],
+      "expected_observed_mask_hex": "06",
+      "expected_event_landmarks": [
+        {
+          "run_tick": 19,
+          "event": "LIT_LOAD A6",
+          "post": {
+            "Shift_hex": "a6",
+            "nbit": 0,
+            "collect": 0,
+            "retired": 1
+          }
+        },
+        {
+          "run_tick": 38,
+          "event": "WCFG16",
+          "post": {
+            "gate_wait_limit": 16,
+            "retired": 1
+          }
+        },
+        {
+          "run_tick": 57,
+          "event": "gated PHASE B=57 entry P0 high, no timed events",
+          "post": {
+            "phase": 0,
+            "B": 57,
+            "gate_seen": 0,
+            "E": 0,
+            "Shift_hex": "a6",
+            "nbit": 0,
+            "Driven": 0,
+            "pin_value_hex": "01",
+            "pin_oe_hex": "01"
+          }
+        },
+        {
+          "run_tick": 58,
+          "event": "first old-observation gate test false",
+          "pre": {
+            "Observed_mask_hex": "02",
+            "Observed_value_hex": "00"
+          },
+          "post": {
+            "gate_seen": 0,
+            "E": 0,
+            "Shift_hex": "a6",
+            "Driven": 0
+          }
+        },
+        {
+          "run_tick": 59,
+          "event": "gate still false; ORIGIN1 neither misses offset0 nor acts early",
+          "post": {
+            "gate_seen": 0,
+            "E": 0,
+            "Shift_hex": "a6",
+            "Driven": 0
+          }
+        },
+        {
+          "run_tick": 60,
+          "event": "recognize G=60, STAMP_GATE and offset0 DRIVE+SHIFT SAME EDGE",
+          "pre": {
+            "Observed_mask_hex": "06",
+            "Observed_value_hex": "06",
+            "Shift_hex": "a6",
+            "nbit": 0
+          },
+          "post": {
+            "gate_seen": 1,
+            "origin": 60,
+            "E": 60,
+            "Driven": 1,
+            "Shift_hex": "4d",
+            "nbit": 1
+          }
+        },
+        {
+          "run_tick": 61,
+          "event": "gate oldinput false but seen remains latched",
+          "pre": {
+            "Observed_mask_hex": "06",
+            "Observed_value_hex": "00"
+          },
+          "post": {
+            "gate_seen": 1,
+            "origin": 60,
+            "E": 60,
+            "Shift_hex": "4d",
+            "nbit": 1,
+            "Driven": 1
+          }
+        },
+        {
+          "run_tick": 64,
+          "event": "G+duration4 phase1 entry P0 low",
+          "post": {
+            "phase": 1,
+            "origin": 64,
+            "pin_value_hex": "00",
+            "pin_oe_hex": "01"
+          }
+        },
+        {
+          "run_tick": 66,
+          "event": "phase1 end tail reads current old P1=0 -> NEXT3",
+          "pre": {
+            "Observed_mask_hex": "02",
+            "Observed_value_hex": "00"
+          },
+          "post": {
+            "retired": 1,
+            "next_row": 3,
+            "Shift_hex": "4d",
+            "nbit": 1,
+            "E": 60
+          }
+        },
+        {
+          "run_tick": 67,
+          "event": "next request",
+          "post": {
+            "requested_row": 3
+          }
+        },
+        {
+          "run_tick": 85,
+          "event": "END COMPLETE",
+          "post": {
+            "reason_hex": "01",
+            "run_ticks": 85
+          }
+        }
+      ],
+      "expected_pin_intervals": [
+        {
+          "from_tick": 0,
+          "through_tick": 56,
+          "pin_value_hex": "00",
+          "pin_oe_hex": "01"
+        },
+        {
+          "from_tick": 57,
+          "through_tick": 63,
+          "pin_value_hex": "01",
+          "pin_oe_hex": "01"
+        },
+        {
+          "from_tick": 64,
+          "through_tick": 84,
+          "pin_value_hex": "00",
+          "pin_oe_hex": "01"
+        },
+        {
+          "from_tick": 85,
+          "through_tick": "drain_end",
+          "pin_value_hex": "00",
+          "pin_oe_hex": "00"
+        }
+      ],
+      "expected_terminal": {
+        "run_tick": 85,
+        "running": 0,
+        "done": 1,
+        "fault": 0,
+        "reason_hex": "01",
+        "run_ticks": 85,
+        "pin_value_hex": "00",
+        "pin_oe_hex": "00",
+        "first_terminal_stable_through_offrun_drain": true
+      },
+      "expected_rx_hex": "",
+      "window": {
+        "first_run_edge": 0,
+        "last_old_RUN_edge": 85,
+        "paired_records_required": "all rising edges0..terminal inclusive; pre and settled post at everyedge",
+        "offrun_drain_edges": 32,
+        "public_rx_read_schedule": "if expected RX nonempty: assert rx_re at offRUN edge+2 for addresses0..rx_count-1 in increasing order; compare only rx_read_valid; do not read during RUN",
+        "post_drain_conditions": "no new begin_load/arm/start; terminal reason/status/counts/prefix/run_ticks frozen; no extra serial or memory events; no OE reassertion"
+      },
+      "purpose": "GATE false until G; ORIGIN1 offsets0 and E use G60, not B57 or gate_seen-delayed61; single-edge old-observed pulse sufficient; no retrigger/retime on laterfalse.",
+      "expected_full_wire_rule": "Resolve all8 lanes each callback: no enabled driver -> ideal pullup1; DUTonly or peeronly -> driven bit; disagreeing enabled drivers -> X; this suite deliberately has no enableddriver overlap. Derive oldObserved[t] from stable initialwire for0..1, then resolvedrawjustbeforeedge[t-1]. For a fallingpeer event afterp, firstoldObserved changed atp+2. For a DUT pinchange settledafteredgep, firstoldObserved changed atp+2. Required maskedinput landmarks do not waive whole8-lane callback truth.",
+      "expected_count_schedule": {
+        "consumed_tx_events": [],
+        "rx_count_events": [],
+        "default_before_first_event": 0
+      },
+      "fetch_expectations": {
+        "cold": {
+          "request_tick": 1,
+          "read_ticks_inclusive": [
+            2,
+            17
+          ],
+          "assembly_ticks_inclusive": [
+            3,
+            18
+          ],
+          "held_valid_post_tick": 18,
+          "earliest_consume_tick": 19
+        },
+        "ordinary_transition": "retirep -> requestp+1 -> reads p+2..p+17 -> assemblyp+3..p+18 -> heldvalidpostp+18 -> earliest consume p+19; no sameedgefinalfill/consume",
+        "resident_phase": "held record retained for all autonomous phase edges; no interphase or repeat record request",
+        "byte": "held record retained through fixed stages and retire; no source read overwritten Shift; automatic response/commitq+1 independentofnewactionaccept"
+      },
+      "fetch_requests": [
+        {
+          "tick": 1,
+          "row": 0
+        },
+        {
+          "tick": 20,
+          "row": 1
+        },
+        {
+          "tick": 39,
+          "row": 2
+        },
+        {
+          "tick": 67,
+          "row": 3
+        }
+      ],
+      "resident_intervals": [
+        {
+          "first": 19,
+          "last": 19,
+          "row": 0
+        },
+        {
+          "first": 38,
+          "last": 38,
+          "row": 1
+        },
+        {
+          "first": 57,
+          "last": 66,
+          "row": 2
+        },
+        {
+          "first": 85,
+          "last": 85,
+          "row": 3
+        }
+      ],
+      "events": [
+        {
+          "tick": 19,
+          "event": "LIT_LOAD A6"
+        },
+        {
+          "tick": 38,
+          "event": "WCFG16"
+        },
+        {
+          "tick": 57,
+          "event": "gated PHASE B=57 entry P0 high, no timed events"
+        },
+        {
+          "tick": 58,
+          "event": "first old-observation gate test false"
+        },
+        {
+          "tick": 59,
+          "event": "gate still false; ORIGIN1 neither misses offset0 nor acts early"
+        },
+        {
+          "tick": 60,
+          "event": "recognize G=60, STAMP_GATE and offset0 DRIVE+SHIFT SAME EDGE"
+        },
+        {
+          "tick": 61,
+          "event": "gate oldinput false but seen remains latched"
+        },
+        {
+          "tick": 64,
+          "event": "G+duration4 phase1 entry P0 low"
+        },
+        {
+          "tick": 66,
+          "event": "phase1 end tail reads current old P1=0 -> NEXT3"
+        },
+        {
+          "tick": 67,
+          "event": "next request"
+        },
+        {
+          "tick": 85,
+          "event": "END COMPLETE"
+        }
+      ],
+      "assertions": [
+        {
+          "tick": 19,
+          "post": {
+            "Shift_hex": "a6",
+            "nbit": 0,
+            "collect": 0,
+            "retired": 1
+          }
+        },
+        {
+          "tick": 38,
+          "post": {
+            "gate_wait_limit": 16,
+            "retired": 1
+          }
+        },
+        {
+          "tick": 57,
+          "post": {
+            "phase": 0,
+            "B": 57,
+            "gate_seen": 0,
+            "E": 0,
+            "Shift_hex": "a6",
+            "nbit": 0,
+            "Driven": 0,
+            "pin_value_hex": "01",
+            "pin_oe_hex": "01"
+          }
+        },
+        {
+          "tick": 58,
+          "pre": {
+            "Observed_mask_hex": "02",
+            "Observed_value_hex": "00"
+          },
+          "post": {
+            "gate_seen": 0,
+            "E": 0,
+            "Shift_hex": "a6",
+            "Driven": 0
+          }
+        },
+        {
+          "tick": 59,
+          "post": {
+            "gate_seen": 0,
+            "E": 0,
+            "Shift_hex": "a6",
+            "Driven": 0
+          }
+        },
+        {
+          "tick": 60,
+          "pre": {
+            "Observed_mask_hex": "06",
+            "Observed_value_hex": "06",
+            "Shift_hex": "a6",
+            "nbit": 0
+          },
+          "post": {
+            "gate_seen": 1,
+            "origin": 60,
+            "E": 60,
+            "Driven": 1,
+            "Shift_hex": "4d",
+            "nbit": 1
+          }
+        },
+        {
+          "tick": 61,
+          "pre": {
+            "Observed_mask_hex": "06",
+            "Observed_value_hex": "00"
+          },
+          "post": {
+            "gate_seen": 1,
+            "origin": 60,
+            "E": 60,
+            "Shift_hex": "4d",
+            "nbit": 1,
+            "Driven": 1
+          }
+        },
+        {
+          "tick": 64,
+          "post": {
+            "phase": 1,
+            "origin": 64,
+            "pin_value_hex": "00",
+            "pin_oe_hex": "01"
+          }
+        },
+        {
+          "tick": 66,
+          "pre": {
+            "Observed_mask_hex": "02",
+            "Observed_value_hex": "00"
+          },
+          "post": {
+            "retired": 1,
+            "next_row": 3,
+            "Shift_hex": "4d",
+            "nbit": 1,
+            "E": 60
+          }
+        },
+        {
+          "tick": 67,
+          "post": {
+            "requested_row": 3
+          }
+        },
+        {
+          "tick": 85,
+          "post": {
+            "reason_hex": "01",
+            "run_ticks": 85
+          }
+        }
+      ],
+      "tracks": [
+        {
+          "field": "pin_value_hex",
+          "first": 0,
+          "last": 117,
+          "changes": [
+            {
+              "tick": 0,
+              "value": 0
+            },
+            {
+              "tick": 57,
+              "value": 1
+            },
+            {
+              "tick": 64,
+              "value": 0
+            },
+            {
+              "tick": 85,
+              "value": 0
+            }
+          ]
+        },
+        {
+          "field": "pin_oe_hex",
+          "first": 0,
+          "last": 117,
+          "changes": [
+            {
+              "tick": 0,
+              "value": 1
+            },
+            {
+              "tick": 57,
+              "value": 1
+            },
+            {
+              "tick": 64,
+              "value": 1
+            },
+            {
+              "tick": 85,
+              "value": 0
+            }
+          ]
+        },
+        {
+          "field": "consumed_tx",
+          "first": 0,
+          "last": 117,
+          "changes": [
+            {
+              "tick": 0,
+              "value": 0
+            }
+          ]
+        },
+        {
+          "field": "rx_count",
+          "first": 0,
+          "last": 117,
+          "changes": [
+            {
+              "tick": 0,
+              "value": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "case_id": "C_BYTE_TX_ONLY_FIXED_STAGES",
+      "program_id": "byte_tx_only",
+      "rawwords": [
+        "21128000000000000000000000000000",
+        "011a8000040000000000000000000000"
+      ],
+      "publicconfig": {
+        "image_bytes_parameter": 128,
+        "entry_row": 0,
+        "initial_value_hex": "00",
+        "initial_oe_hex": "01",
+        "drive_allow_hex": "01",
+        "open_drain_hex": "00",
+        "peer_initial_value_hex": "00",
+        "peer_initial_oe_hex": "06",
+        "tx_preload_hex": "a6",
+        "arm_tx_count": 1,
+        "arm_rx_capacity": 0,
+        "stop": 0,
+        "ideal_pullups_on_all_lanes": true,
+        "front_end": "resolved tri wires -> one clocked Observed register; consumer uses OLD register",
+        "peer_static_after_last_event": true,
+        "preload_and_start": "shared public setup; leave clear/begin_load/image_we/tx_we/seal/arm/start low after their accepted pulses"
+      },
+      "peer_events": [],
+      "expected_observed_mask_hex": "06",
+      "expected_event_landmarks": [
+        {
+          "run_tick": 1,
+          "event": "cold request",
+          "post": {
+            "requested_row": 0
+          }
+        },
+        {
+          "run_tick": 19,
+          "event": "BYTE S=19 TX_REQ",
+          "pre": {
+            "consumed_tx": 0,
+            "ShiftValid": 0
+          },
+          "post": {
+            "tx_pending": 1,
+            "tx_response_valid": 0,
+            "consumed_tx": 0,
+            "ShiftValid": 0
+          }
+        },
+        {
+          "run_tick": 20,
+          "event": "automatic TX response",
+          "post": {
+            "tx_response_valid": 1,
+            "tx_pending": 0,
+            "consumed_tx": 0,
+            "ShiftValid": 0
+          }
+        },
+        {
+          "run_tick": 21,
+          "event": "TX_LOAD consume old response",
+          "pre": {
+            "tx_response_valid": 1
+          },
+          "post": {
+            "Shift_hex": "a6",
+            "ShiftValid": 1,
+            "nbit": 0,
+            "collect": 0,
+            "consumed_tx": 1,
+            "tx_response_valid": 0,
+            "Driven": 0
+          }
+        },
+        {
+          "run_tick": 22,
+          "event": "DRIVE old loaded endpoint",
+          "pre": {
+            "Shift_hex": "a6"
+          },
+          "post": {
+            "Driven": 1,
+            "pin_value_hex": "00",
+            "pin_oe_hex": "01",
+            "RouteActive": 0
+          }
+        },
+        {
+          "run_tick": 23,
+          "event": "BYTE retire oneedge after finaldrive",
+          "post": {
+            "retired": 1,
+            "next_row": 1,
+            "consumed_tx": 1,
+            "rx_count": 0
+          }
+        },
+        {
+          "run_tick": 24,
+          "event": "next request",
+          "post": {
+            "requested_row": 1
+          }
+        },
+        {
+          "run_tick": 42,
+          "event": "END COMPLETE",
+          "post": {
+            "reason_hex": "01",
+            "run_ticks": 42,
+            "consumed_tx": 1,
+            "rx_count": 0
+          }
+        }
+      ],
+      "expected_pin_intervals": [
+        {
+          "from_tick": 0,
+          "through_tick": 41,
+          "pin_value_hex": "00",
+          "pin_oe_hex": "01"
+        },
+        {
+          "from_tick": 42,
+          "through_tick": "drain_end",
+          "pin_value_hex": "00",
+          "pin_oe_hex": "00"
+        }
+      ],
+      "expected_terminal": {
+        "run_tick": 42,
+        "running": 0,
+        "done": 1,
+        "fault": 0,
+        "reason_hex": "01",
+        "run_ticks": 42,
+        "pin_value_hex": "00",
+        "pin_oe_hex": "00",
+        "first_terminal_stable_through_offrun_drain": true
+      },
+      "expected_rx_hex": "",
+      "window": {
+        "first_run_edge": 0,
+        "last_old_RUN_edge": 42,
+        "paired_records_required": "all rising edges0..terminal inclusive; pre and settled post at everyedge",
+        "offrun_drain_edges": 32,
+        "public_rx_read_schedule": "if expected RX nonempty: assert rx_re at offRUN edge+2 for addresses0..rx_count-1 in increasing order; compare only rx_read_valid; do not read during RUN",
+        "post_drain_conditions": "no new begin_load/arm/start; terminal reason/status/counts/prefix/run_ticks frozen; no extra serial or memory events; no OE reassertion"
+      },
+      "purpose": "TX request/response/load/drive/retire exact19/20/21/22/23; unrequested pin route not implicitly attached; no load/drive endpoint bypass.",
+      "expected_full_wire_rule": "Resolve all8 lanes each callback: no enabled driver -> ideal pullup1; DUTonly or peeronly -> driven bit; disagreeing enabled drivers -> X; this suite deliberately has no enableddriver overlap. Derive oldObserved[t] from stable initialwire for0..1, then resolvedrawjustbeforeedge[t-1]. For a fallingpeer event afterp, firstoldObserved changed atp+2. For a DUT pinchange settledafteredgep, firstoldObserved changed atp+2. Required maskedinput landmarks do not waive whole8-lane callback truth.",
+      "expected_count_schedule": {
+        "consumed_tx_events": [
+          {
+            "run_tick": 21,
+            "value": 1
+          }
+        ],
+        "rx_count_events": [],
+        "default_before_first_event": 0
+      },
+      "fetch_expectations": {
+        "cold": {
+          "request_tick": 1,
+          "read_ticks_inclusive": [
+            2,
+            17
+          ],
+          "assembly_ticks_inclusive": [
+            3,
+            18
+          ],
+          "held_valid_post_tick": 18,
+          "earliest_consume_tick": 19
+        },
+        "ordinary_transition": "retirep -> requestp+1 -> reads p+2..p+17 -> assemblyp+3..p+18 -> heldvalidpostp+18 -> earliest consume p+19; no sameedgefinalfill/consume",
+        "resident_phase": "held record retained for all autonomous phase edges; no interphase or repeat record request",
+        "byte": "held record retained through fixed stages and retire; no source read overwritten Shift; automatic response/commitq+1 independentofnewactionaccept"
+      },
+      "fetch_requests": [
+        {
+          "tick": 1,
+          "row": 0
+        },
+        {
+          "tick": 24,
+          "row": 1
+        }
+      ],
+      "resident_intervals": [
+        {
+          "first": 19,
+          "last": 23,
+          "row": 0
+        },
+        {
+          "first": 42,
+          "last": 42,
+          "row": 1
+        }
+      ],
+      "events": [
+        {
+          "tick": 1,
+          "event": "cold request"
+        },
+        {
+          "tick": 19,
+          "event": "BYTE S=19 TX_REQ"
+        },
+        {
+          "tick": 20,
+          "event": "automatic TX response"
+        },
+        {
+          "tick": 21,
+          "event": "TX_LOAD consume old response"
+        },
+        {
+          "tick": 22,
+          "event": "DRIVE old loaded endpoint"
+        },
+        {
+          "tick": 23,
+          "event": "BYTE retire oneedge after finaldrive"
+        },
+        {
+          "tick": 24,
+          "event": "next request"
+        },
+        {
+          "tick": 42,
+          "event": "END COMPLETE"
+        }
+      ],
+      "assertions": [
+        {
+          "tick": 1,
+          "post": {
+            "requested_row": 0
+          }
+        },
+        {
+          "tick": 19,
+          "pre": {
+            "consumed_tx": 0,
+            "ShiftValid": 0
+          },
+          "post": {
+            "tx_pending": 1,
+            "tx_response_valid": 0,
+            "consumed_tx": 0,
+            "ShiftValid": 0
+          }
+        },
+        {
+          "tick": 20,
+          "post": {
+            "tx_response_valid": 1,
+            "tx_pending": 0,
+            "consumed_tx": 0,
+            "ShiftValid": 0
+          }
+        },
+        {
+          "tick": 21,
+          "pre": {
+            "tx_response_valid": 1
+          },
+          "post": {
+            "Shift_hex": "a6",
+            "ShiftValid": 1,
+            "nbit": 0,
+            "collect": 0,
+            "consumed_tx": 1,
+            "tx_response_valid": 0,
+            "Driven": 0
+          }
+        },
+        {
+          "tick": 22,
+          "pre": {
+            "Shift_hex": "a6"
+          },
+          "post": {
+            "Driven": 1,
+            "pin_value_hex": "00",
+            "pin_oe_hex": "01",
+            "RouteActive": 0
+          }
+        },
+        {
+          "tick": 23,
+          "post": {
+            "retired": 1,
+            "next_row": 1,
+            "consumed_tx": 1,
+            "rx_count": 0
+          }
+        },
+        {
+          "tick": 24,
+          "post": {
+            "requested_row": 1
+          }
+        },
+        {
+          "tick": 42,
+          "post": {
+            "reason_hex": "01",
+            "run_ticks": 42,
+            "consumed_tx": 1,
+            "rx_count": 0
+          }
+        }
+      ],
+      "tracks": [
+        {
+          "field": "pin_value_hex",
+          "first": 0,
+          "last": 74,
+          "changes": [
+            {
+              "tick": 0,
+              "value": 0
+            },
+            {
+              "tick": 42,
+              "value": 0
+            }
+          ]
+        },
+        {
+          "field": "pin_oe_hex",
+          "first": 0,
+          "last": 74,
+          "changes": [
+            {
+              "tick": 0,
+              "value": 1
+            },
+            {
+              "tick": 42,
+              "value": 0
+            }
+          ]
+        },
+        {
+          "field": "consumed_tx",
+          "first": 0,
+          "last": 74,
+          "changes": [
+            {
+              "tick": 0,
+              "value": 0
+            },
+            {
+              "tick": 21,
+              "value": 1
+            }
+          ]
+        },
+        {
+          "field": "rx_count",
+          "first": 0,
+          "last": 74,
+          "changes": [
+            {
+              "tick": 0,
+              "value": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "case_id": "C_BYTE_PUSH_TX_FIXED_STAGES_COMPLETE_PREFIX",
+      "program_id": "byte_push_tx",
+      "rawwords": [
+        "21138000000000000000000000000000",
+        "122720000001ff0000000001ffff0000",
+        "233a8000000000000000000000000000",
+        "033a8000040000000000000000000000"
+      ],
+      "publicconfig": {
+        "image_bytes_parameter": 128,
+        "entry_row": 0,
+        "initial_value_hex": "00",
+        "initial_oe_hex": "01",
+        "drive_allow_hex": "01",
+        "open_drain_hex": "00",
+        "peer_initial_value_hex": "00",
+        "peer_initial_oe_hex": "06",
+        "tx_preload_hex": "a65a",
+        "arm_tx_count": 2,
+        "arm_rx_capacity": 1,
+        "stop": 0,
+        "ideal_pullups_on_all_lanes": true,
+        "front_end": "resolved tri wires -> one clocked Observed register; consumer uses OLD register",
+        "peer_static_after_last_event": true,
+        "preload_and_start": "shared public setup; leave clear/begin_load/image_we/tx_we/seal/arm/start low after their accepted pulses"
+      },
+      "peer_events": [
+        {
+          "after_run_tick": 44,
+          "peer_value_hex": "04",
+          "peer_oe_hex": "06",
+          "first_old_observed_tick": 46,
+          "observed_mask_hex": "06",
+          "observed_value_hex": "04"
+        },
+        {
+          "after_run_tick": 52,
+          "peer_value_hex": "00",
+          "peer_oe_hex": "06",
+          "first_old_observed_tick": 54,
+          "observed_mask_hex": "06",
+          "observed_value_hex": "00"
+        },
+        {
+          "after_run_tick": 54,
+          "peer_value_hex": "04",
+          "peer_oe_hex": "06",
+          "first_old_observed_tick": 56,
+          "observed_mask_hex": "06",
+          "observed_value_hex": "04"
+        }
+      ],
+      "expected_observed_mask_hex": "06",
+      "expected_event_landmarks": [
+        {
+          "run_tick": 19,
+          "event": "initial BYTE TX_REQ",
+          "post": {
+            "tx_pending": 1,
+            "consumed_tx": 0
+          }
+        },
+        {
+          "run_tick": 20,
+          "event": "initial TX response",
+          "post": {
+            "tx_response_valid": 1
+          }
+        },
+        {
+          "run_tick": 21,
+          "event": "initial TX_LOAD collect1",
+          "post": {
+            "Shift_hex": "a6",
+            "ShiftValid": 1,
+            "nbit": 0,
+            "collect": 1,
+            "consumed_tx": 1,
+            "Driven": 0
+          }
+        },
+        {
+          "run_tick": 22,
+          "event": "initial DRIVE",
+          "post": {
+            "Driven": 1
+          }
+        },
+        {
+          "run_tick": 23,
+          "event": "initial BYTE retirement",
+          "post": {
+            "retired": 1,
+            "next_row": 1
+          }
+        },
+        {
+          "run_tick": 24,
+          "event": "next request",
+          "post": {
+            "requested_row": 1
+          }
+        },
+        {
+          "run_tick": 42,
+          "event": "phase0 entry/sample, no repeat bubble",
+          "pre": {
+            "Observed_mask_hex": "04",
+            "Observed_value_hex": "00"
+          },
+          "post": {
+            "phase": 0,
+            "repeat_remaining": 8,
+            "Shift_hex": "4c",
+            "nbit": 1,
+            "collect": 1,
+            "Driven": 1
+          }
+        },
+        {
+          "run_tick": 44,
+          "event": "phase0 entry/sample, no repeat bubble",
+          "pre": {
+            "Observed_mask_hex": "04",
+            "Observed_value_hex": "00"
+          },
+          "post": {
+            "phase": 0,
+            "repeat_remaining": 7,
+            "Shift_hex": "98",
+            "nbit": 2,
+            "collect": 1,
+            "Driven": 1
+          }
+        },
+        {
+          "run_tick": 46,
+          "event": "phase0 entry/sample, no repeat bubble",
+          "pre": {
+            "Observed_mask_hex": "04",
+            "Observed_value_hex": "04"
+          },
+          "post": {
+            "phase": 0,
+            "repeat_remaining": 6,
+            "Shift_hex": "31",
+            "nbit": 3,
+            "collect": 1,
+            "Driven": 1
+          }
+        },
+        {
+          "run_tick": 48,
+          "event": "phase0 entry/sample, no repeat bubble",
+          "pre": {
+            "Observed_mask_hex": "04",
+            "Observed_value_hex": "04"
+          },
+          "post": {
+            "phase": 0,
+            "repeat_remaining": 5,
+            "Shift_hex": "63",
+            "nbit": 4,
+            "collect": 1,
+            "Driven": 1
+          }
+        },
+        {
+          "run_tick": 50,
+          "event": "phase0 entry/sample, no repeat bubble",
+          "pre": {
+            "Observed_mask_hex": "04",
+            "Observed_value_hex": "04"
+          },
+          "post": {
+            "phase": 0,
+            "repeat_remaining": 4,
+            "Shift_hex": "c7",
+            "nbit": 5,
+            "collect": 1,
+            "Driven": 1
+          }
+        },
+        {
+          "run_tick": 52,
+          "event": "phase0 entry/sample, no repeat bubble",
+          "pre": {
+            "Observed_mask_hex": "04",
+            "Observed_value_hex": "04"
+          },
+          "post": {
+            "phase": 0,
+            "repeat_remaining": 3,
+            "Shift_hex": "8f",
+            "nbit": 6,
+            "collect": 1,
+            "Driven": 1
+          }
+        },
+        {
+          "run_tick": 54,
+          "event": "phase0 entry/sample, no repeat bubble",
+          "pre": {
+            "Observed_mask_hex": "04",
+            "Observed_value_hex": "00"
+          },
+          "post": {
+            "phase": 0,
+            "repeat_remaining": 2,
+            "Shift_hex": "1e",
+            "nbit": 7,
+            "collect": 1,
+            "Driven": 1
+          }
+        },
+        {
+          "run_tick": 56,
+          "event": "phase0 entry/sample, no repeat bubble",
+          "pre": {
+            "Observed_mask_hex": "04",
+            "Observed_value_hex": "04"
+          },
+          "post": {
+            "phase": 0,
+            "repeat_remaining": 1,
+            "Shift_hex": "3d",
+            "nbit": 8,
+            "collect": 1,
+            "Driven": 1
+          }
+        },
+        {
+          "run_tick": 58,
+          "event": "final phase1 end/retire",
+          "post": {
+            "retired": 1,
+            "next_row": 2,
+            "Shift_hex": "3d",
+            "nbit": 8,
+            "collect": 1,
+            "consumed_tx": 1,
+            "rx_count": 0
+          }
+        },
+        {
+          "run_tick": 59,
+          "event": "next request",
+          "post": {
+            "requested_row": 2
+          }
+        },
+        {
+          "run_tick": 77,
+          "event": "PUSH+TX S=77 snapshot complete old3D",
+          "pre": {
+            "Shift_hex": "3d",
+            "nbit": 8,
+            "collect": 1,
+            "rx_count": 0
+          },
+          "post": {
+            "rx_pending": 1,
+            "rx_snapshot_hex": "3d",
+            "rx_snapshot_address": 0,
+            "rx_count": 0,
+            "collect": 1,
+            "consumed_tx": 1
+          }
+        },
+        {
+          "run_tick": 78,
+          "event": "automatic RX commit S+1",
+          "pre": {
+            "rx_pending": 1,
+            "rx_snapshot_hex": "3d"
+          },
+          "post": {
+            "rx_pending": 0,
+            "rx_count": 1,
+            "rx_prefix_hex": "3d",
+            "collect": 0,
+            "Shift_hex": "3d",
+            "nbit": 8,
+            "consumed_tx": 1
+          }
+        },
+        {
+          "run_tick": 79,
+          "event": "TX_REQ S+2 only after successful commit",
+          "post": {
+            "tx_pending": 1,
+            "tx_response_valid": 0,
+            "consumed_tx": 1,
+            "Shift_hex": "3d",
+            "rx_count": 1
+          }
+        },
+        {
+          "run_tick": 80,
+          "event": "automatic TX response S+3",
+          "post": {
+            "tx_pending": 0,
+            "tx_response_valid": 1,
+            "consumed_tx": 1,
+            "Shift_hex": "3d"
+          }
+        },
+        {
+          "run_tick": 81,
+          "event": "TX_LOAD S+4",
+          "pre": {
+            "tx_response_valid": 1
+          },
+          "post": {
+            "Shift_hex": "5a",
+            "ShiftValid": 1,
+            "nbit": 0,
+            "collect": 0,
+            "consumed_tx": 2,
+            "Driven": 1,
+            "rx_prefix_hex": "3d"
+          }
+        },
+        {
+          "run_tick": 82,
+          "event": "DRIVE S+5 old loaded5A[7]=0",
+          "pre": {
+            "Shift_hex": "5a"
+          },
+          "post": {
+            "Driven": 0,
+            "pin_value_hex": "00",
+            "pin_oe_hex": "01",
+            "rx_count": 1
+          }
+        },
+        {
+          "run_tick": 83,
+          "event": "BYTE retire S+6",
+          "post": {
+            "retired": 1,
+            "next_row": 3,
+            "consumed_tx": 2,
+            "rx_count": 1
+          }
+        },
+        {
+          "run_tick": 84,
+          "event": "next request",
+          "post": {
+            "requested_row": 3
+          }
+        },
+        {
+          "run_tick": 102,
+          "event": "END COMPLETE",
+          "post": {
+            "reason_hex": "01",
+            "run_ticks": 102,
+            "consumed_tx": 2,
+            "rx_count": 1,
+            "rx_prefix_hex": "3d"
+          }
+        }
+      ],
+      "expected_pin_intervals": [
+        {
+          "from_tick": 0,
+          "through_tick": 101,
+          "pin_value_hex": "00",
+          "pin_oe_hex": "01"
+        },
+        {
+          "from_tick": 102,
+          "through_tick": "drain_end",
+          "pin_value_hex": "00",
+          "pin_oe_hex": "00"
+        }
+      ],
+      "expected_terminal": {
+        "run_tick": 102,
+        "running": 0,
+        "done": 1,
+        "fault": 0,
+        "reason_hex": "01",
+        "run_ticks": 102,
+        "pin_value_hex": "00",
+        "pin_oe_hex": "00",
+        "first_terminal_stable_through_offrun_drain": true
+      },
+      "expected_rx_hex": "3d",
+      "window": {
+        "first_run_edge": 0,
+        "last_old_RUN_edge": 102,
+        "paired_records_required": "all rising edges0..terminal inclusive; pre and settled post at everyedge",
+        "offrun_drain_edges": 32,
+        "public_rx_read_schedule": "if expected RX nonempty: assert rx_re at offRUN edge+2 for addresses0..rx_count-1 in increasing order; compare only rx_read_valid; do not read during RUN",
+        "post_drain_conditions": "no new begin_load/arm/start; terminal reason/status/counts/prefix/run_ticks frozen; no extra serial or memory events; no OE reassertion"
+      },
+      "purpose": "Eight explicit old-observed P2 captures complete collect; PUSH+TX snapshot/commit/request/response/load/drive/retire77..83. Published3D survives laterShift5A and terminal; consumed count increments on each LOAD only.",
+      "expected_full_wire_rule": "Resolve all8 lanes each callback: no enabled driver -> ideal pullup1; DUTonly or peeronly -> driven bit; disagreeing enabled drivers -> X; this suite deliberately has no enableddriver overlap. Derive oldObserved[t] from stable initialwire for0..1, then resolvedrawjustbeforeedge[t-1]. For a fallingpeer event afterp, firstoldObserved changed atp+2. For a DUT pinchange settledafteredgep, firstoldObserved changed atp+2. Required maskedinput landmarks do not waive whole8-lane callback truth.",
+      "expected_count_schedule": {
+        "consumed_tx_events": [
+          {
+            "run_tick": 21,
+            "value": 1
+          },
+          {
+            "run_tick": 81,
+            "value": 2
+          }
+        ],
+        "rx_count_events": [
+          {
+            "run_tick": 78,
+            "value": 1
+          }
+        ],
+        "default_before_first_event": 0
+      },
+      "fetch_expectations": {
+        "cold": {
+          "request_tick": 1,
+          "read_ticks_inclusive": [
+            2,
+            17
+          ],
+          "assembly_ticks_inclusive": [
+            3,
+            18
+          ],
+          "held_valid_post_tick": 18,
+          "earliest_consume_tick": 19
+        },
+        "ordinary_transition": "retirep -> requestp+1 -> reads p+2..p+17 -> assemblyp+3..p+18 -> heldvalidpostp+18 -> earliest consume p+19; no sameedgefinalfill/consume",
+        "resident_phase": "held record retained for all autonomous phase edges; no interphase or repeat record request",
+        "byte": "held record retained through fixed stages and retire; no source read overwritten Shift; automatic response/commitq+1 independentofnewactionaccept"
+      },
+      "fetch_requests": [
+        {
+          "tick": 1,
+          "row": 0
+        },
+        {
+          "tick": 24,
+          "row": 1
+        },
+        {
+          "tick": 59,
+          "row": 2
+        },
+        {
+          "tick": 84,
+          "row": 3
+        }
+      ],
+      "resident_intervals": [
+        {
+          "first": 19,
+          "last": 23,
+          "row": 0
+        },
+        {
+          "first": 42,
+          "last": 58,
+          "row": 1
+        },
+        {
+          "first": 77,
+          "last": 83,
+          "row": 2
+        },
+        {
+          "first": 102,
+          "last": 102,
+          "row": 3
+        }
+      ],
+      "events": [
+        {
+          "tick": 19,
+          "event": "initial BYTE TX_REQ"
+        },
+        {
+          "tick": 20,
+          "event": "initial TX response"
+        },
+        {
+          "tick": 21,
+          "event": "initial TX_LOAD collect1"
+        },
+        {
+          "tick": 22,
+          "event": "initial DRIVE"
+        },
+        {
+          "tick": 23,
+          "event": "initial BYTE retirement"
+        },
+        {
+          "tick": 24,
+          "event": "next request"
+        },
+        {
+          "tick": 42,
+          "event": "phase0 entry/sample, no repeat bubble"
+        },
+        {
+          "tick": 44,
+          "event": "phase0 entry/sample, no repeat bubble"
+        },
+        {
+          "tick": 46,
+          "event": "phase0 entry/sample, no repeat bubble"
+        },
+        {
+          "tick": 48,
+          "event": "phase0 entry/sample, no repeat bubble"
+        },
+        {
+          "tick": 50,
+          "event": "phase0 entry/sample, no repeat bubble"
+        },
+        {
+          "tick": 52,
+          "event": "phase0 entry/sample, no repeat bubble"
+        },
+        {
+          "tick": 54,
+          "event": "phase0 entry/sample, no repeat bubble"
+        },
+        {
+          "tick": 56,
+          "event": "phase0 entry/sample, no repeat bubble"
+        },
+        {
+          "tick": 58,
+          "event": "final phase1 end/retire"
+        },
+        {
+          "tick": 59,
+          "event": "next request"
+        },
+        {
+          "tick": 77,
+          "event": "PUSH+TX S=77 snapshot complete old3D"
+        },
+        {
+          "tick": 78,
+          "event": "automatic RX commit S+1"
+        },
+        {
+          "tick": 79,
+          "event": "TX_REQ S+2 only after successful commit"
+        },
+        {
+          "tick": 80,
+          "event": "automatic TX response S+3"
+        },
+        {
+          "tick": 81,
+          "event": "TX_LOAD S+4"
+        },
+        {
+          "tick": 82,
+          "event": "DRIVE S+5 old loaded5A[7]=0"
+        },
+        {
+          "tick": 83,
+          "event": "BYTE retire S+6"
+        },
+        {
+          "tick": 84,
+          "event": "next request"
+        },
+        {
+          "tick": 102,
+          "event": "END COMPLETE"
+        }
+      ],
+      "assertions": [
+        {
+          "tick": 19,
+          "post": {
+            "tx_pending": 1,
+            "consumed_tx": 0
+          }
+        },
+        {
+          "tick": 20,
+          "post": {
+            "tx_response_valid": 1
+          }
+        },
+        {
+          "tick": 21,
+          "post": {
+            "Shift_hex": "a6",
+            "ShiftValid": 1,
+            "nbit": 0,
+            "collect": 1,
+            "consumed_tx": 1,
+            "Driven": 0
+          }
+        },
+        {
+          "tick": 22,
+          "post": {
+            "Driven": 1
+          }
+        },
+        {
+          "tick": 23,
+          "post": {
+            "retired": 1,
+            "next_row": 1
+          }
+        },
+        {
+          "tick": 24,
+          "post": {
+            "requested_row": 1
+          }
+        },
+        {
+          "tick": 42,
+          "pre": {
+            "Observed_mask_hex": "04",
+            "Observed_value_hex": "00"
+          },
+          "post": {
+            "phase": 0,
+            "repeat_remaining": 8,
+            "Shift_hex": "4c",
+            "nbit": 1,
+            "collect": 1,
+            "Driven": 1
+          }
+        },
+        {
+          "tick": 44,
+          "pre": {
+            "Observed_mask_hex": "04",
+            "Observed_value_hex": "00"
+          },
+          "post": {
+            "phase": 0,
+            "repeat_remaining": 7,
+            "Shift_hex": "98",
+            "nbit": 2,
+            "collect": 1,
+            "Driven": 1
+          }
+        },
+        {
+          "tick": 46,
+          "pre": {
+            "Observed_mask_hex": "04",
+            "Observed_value_hex": "04"
+          },
+          "post": {
+            "phase": 0,
+            "repeat_remaining": 6,
+            "Shift_hex": "31",
+            "nbit": 3,
+            "collect": 1,
+            "Driven": 1
+          }
+        },
+        {
+          "tick": 48,
+          "pre": {
+            "Observed_mask_hex": "04",
+            "Observed_value_hex": "04"
+          },
+          "post": {
+            "phase": 0,
+            "repeat_remaining": 5,
+            "Shift_hex": "63",
+            "nbit": 4,
+            "collect": 1,
+            "Driven": 1
+          }
+        },
+        {
+          "tick": 50,
+          "pre": {
+            "Observed_mask_hex": "04",
+            "Observed_value_hex": "04"
+          },
+          "post": {
+            "phase": 0,
+            "repeat_remaining": 4,
+            "Shift_hex": "c7",
+            "nbit": 5,
+            "collect": 1,
+            "Driven": 1
+          }
+        },
+        {
+          "tick": 52,
+          "pre": {
+            "Observed_mask_hex": "04",
+            "Observed_value_hex": "04"
+          },
+          "post": {
+            "phase": 0,
+            "repeat_remaining": 3,
+            "Shift_hex": "8f",
+            "nbit": 6,
+            "collect": 1,
+            "Driven": 1
+          }
+        },
+        {
+          "tick": 54,
+          "pre": {
+            "Observed_mask_hex": "04",
+            "Observed_value_hex": "00"
+          },
+          "post": {
+            "phase": 0,
+            "repeat_remaining": 2,
+            "Shift_hex": "1e",
+            "nbit": 7,
+            "collect": 1,
+            "Driven": 1
+          }
+        },
+        {
+          "tick": 56,
+          "pre": {
+            "Observed_mask_hex": "04",
+            "Observed_value_hex": "04"
+          },
+          "post": {
+            "phase": 0,
+            "repeat_remaining": 1,
+            "Shift_hex": "3d",
+            "nbit": 8,
+            "collect": 1,
+            "Driven": 1
+          }
+        },
+        {
+          "tick": 58,
+          "post": {
+            "retired": 1,
+            "next_row": 2,
+            "Shift_hex": "3d",
+            "nbit": 8,
+            "collect": 1,
+            "consumed_tx": 1,
+            "rx_count": 0
+          }
+        },
+        {
+          "tick": 59,
+          "post": {
+            "requested_row": 2
+          }
+        },
+        {
+          "tick": 77,
+          "pre": {
+            "Shift_hex": "3d",
+            "nbit": 8,
+            "collect": 1,
+            "rx_count": 0
+          },
+          "post": {
+            "rx_pending": 1,
+            "rx_snapshot_hex": "3d",
+            "rx_snapshot_address": 0,
+            "rx_count": 0,
+            "collect": 1,
+            "consumed_tx": 1
+          }
+        },
+        {
+          "tick": 78,
+          "pre": {
+            "rx_pending": 1,
+            "rx_snapshot_hex": "3d"
+          },
+          "post": {
+            "rx_pending": 0,
+            "rx_count": 1,
+            "rx_prefix_hex": "3d",
+            "collect": 0,
+            "Shift_hex": "3d",
+            "nbit": 8,
+            "consumed_tx": 1
+          }
+        },
+        {
+          "tick": 79,
+          "post": {
+            "tx_pending": 1,
+            "tx_response_valid": 0,
+            "consumed_tx": 1,
+            "Shift_hex": "3d",
+            "rx_count": 1
+          }
+        },
+        {
+          "tick": 80,
+          "post": {
+            "tx_pending": 0,
+            "tx_response_valid": 1,
+            "consumed_tx": 1,
+            "Shift_hex": "3d"
+          }
+        },
+        {
+          "tick": 81,
+          "pre": {
+            "tx_response_valid": 1
+          },
+          "post": {
+            "Shift_hex": "5a",
+            "ShiftValid": 1,
+            "nbit": 0,
+            "collect": 0,
+            "consumed_tx": 2,
+            "Driven": 1,
+            "rx_prefix_hex": "3d"
+          }
+        },
+        {
+          "tick": 82,
+          "pre": {
+            "Shift_hex": "5a"
+          },
+          "post": {
+            "Driven": 0,
+            "pin_value_hex": "00",
+            "pin_oe_hex": "01",
+            "rx_count": 1
+          }
+        },
+        {
+          "tick": 83,
+          "post": {
+            "retired": 1,
+            "next_row": 3,
+            "consumed_tx": 2,
+            "rx_count": 1
+          }
+        },
+        {
+          "tick": 84,
+          "post": {
+            "requested_row": 3
+          }
+        },
+        {
+          "tick": 102,
+          "post": {
+            "reason_hex": "01",
+            "run_ticks": 102,
+            "consumed_tx": 2,
+            "rx_count": 1,
+            "rx_prefix_hex": "3d"
+          }
+        }
+      ],
+      "tracks": [
+        {
+          "field": "pin_value_hex",
+          "first": 0,
+          "last": 134,
+          "changes": [
+            {
+              "tick": 0,
+              "value": 0
+            },
+            {
+              "tick": 102,
+              "value": 0
+            }
+          ]
+        },
+        {
+          "field": "pin_oe_hex",
+          "first": 0,
+          "last": 134,
+          "changes": [
+            {
+              "tick": 0,
+              "value": 1
+            },
+            {
+              "tick": 102,
+              "value": 0
+            }
+          ]
+        },
+        {
+          "field": "consumed_tx",
+          "first": 0,
+          "last": 134,
+          "changes": [
+            {
+              "tick": 0,
+              "value": 0
+            },
+            {
+              "tick": 21,
+              "value": 1
+            },
+            {
+              "tick": 81,
+              "value": 2
+            }
+          ]
+        },
+        {
+          "field": "rx_count",
+          "first": 0,
+          "last": 134,
+          "changes": [
+            {
+              "tick": 0,
+              "value": 0
+            },
+            {
+              "tick": 78,
+              "value": 1
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

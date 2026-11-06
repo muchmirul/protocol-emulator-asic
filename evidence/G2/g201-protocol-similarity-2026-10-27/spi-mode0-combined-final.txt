@@ -1,0 +1,55 @@
+CHIPSIM  SPI reference mode 0 · HDL event replay                                                                                                                          
+I Combined debug · 9 Source · 2 Hardware · 1 Signals · 3 Events · Tab views                                                                                               
+complete · run 8f022008 · e329/796 · 2.825 us · read-only · boundary · paused                                                                                             
+◇ HDL SOURCE · e329                                                                 │◇ RTL HARDWARE · e329                                                                
+spi_study.sv:94 · BROWSE                                                            │spi_study                                                                            
+    82   end                                                                        │   [block] spi_study                                                                 
+    83                                                                              │   [block] check                                                                     
+    84   // Receive path is separate from scheduler. Capture is 75ns after physical │   [proc] always@59 (p:T_11)                                                         
+    85   // sample edge, strictly before next change edge. Checker proves valid win…│   [proc] always@65 (p:T_12)                                                         
+    86   always @(controller_sclk_observed) begin                                   │   [proc] always@69 (p:T_13)                                                         
+    87     if (!controller_csn_observed && ((controller_sclk_observed!=CPOL && CPHA…│   [proc] always@86 (p:T_14)                                                         
+    88       physical_sample_strobe=1;                                              │   [proc] initial@29 (p:T_10)                                                        
+    89       #1; physical_sample_strobe=0;                                          │   [proc] initial@3 (p:T_9)                                                          
+    90       #74; controller_sample_strobe=1;                                       │   [op] buffer Z                                                                     
+    91       controller_rx_partial={controller_rx_partial[6:0],controller_miso_obse…│   [op] buffer Z                                                                     
+    92       controller_samples=controller_samples+1;                               │   [op] buffer Z                                                                     
+    93       if (controller_samples==8) begin controller_rx_complete=controller_rx_…│   [op] buffer Z                                                                     
+ ›  94       #1; controller_sample_strobe=0;                                        │   [op] buffer Z                                                                     
+    95     end                                                                      │   [op] buffer Z                                                                     
+    96   end                                                                        │   [op] concatenate                                                                  
+    97                                                                              │   [op] mux                                                                          
+    98   spi_pin_checker #(.MODE(MODE),.EXPECT_PEER(EXPECT_PEER)) check(            │   [op] mux                                                                          
+    99     .csn(csn_pin),.sclk(sclk_pin),.mosi(mosi_pin),.miso(miso_pin),           │   [op] mux                                                                          
+   100     .controller_capture(controller_sample_strobe),.peer_capture(peer_sample_…│   [op] mux                                                                          
+   101     .controller_result(controller_rx_complete),.peer_result(peer_rx_complete…│   [op] part select                                                                  
+   102     .peer_valid(peer_change_strobe),.peer_oe(peer_miso_oe));                 │   [net] _ivl_0                                                                      
+   103 endmodule                                                                    │   [net] _ivl_10                                                                     
+   104                                                                              │   [net] _ivl_14                                                                     
+   105 // Independent checker: expected bytes are not derived from producer source  │Static connections · ▶ executed · * changed                                         
+◆ SIGNALS · e329                                                                                                                                                          
+EVENT ORDER →                267                    290                    313                    336                    359                    382                    405
+   controller_rx_partial     ───────────────────────────────────────────────────────┬──────┃───────────────────────────────────────────────────────────────────────────┬──
+  0x01                       0x00                                                   │      ┃0x01                                                                       │… 
+                             ───────────────────────────────────────────────────────┴──────┃───────────────────────────────────────────────────────────────────────────┴──
+   controller_sample_strobe                                                        ┌───────┃──┐                                                                       ┌───
+  0x1                                                                              │       ┃  │                                                                       │   
+                             ──────────────────────────────────────────────────────┘       ┃  └───────────────────────────────────────────────────────────────────────┘   
+›  csn_pin                                                                                 ┃                                                                              
+  0x0                                                                                      ┃                                                                              
+                             ──────────────────────────────────────────────────────────────┃──────────────────────────────────────────────────────────────────────────────
+   miso_pin                          ┌─────────────────────────────────────────────────────┃──────────────────────────────────────────────────────────────────────────────
+  0x1                                │                                                     ┃                                                                              
+                             ────────┘                                                     ┃                                                                              
+   mosi_pin                  ──────────────────────────────────────────────────────────────┃─────────┐                                                                    
+  0x1                                                                                      ┃         │                                                                    
+                                                                                           ┃         └────────────────────────────────────────────────────────────────────
+   sclk_pin                                           ┌────────────────────────────────────┃───────────┐                                 ┌────────────────────────────────
+  0x1                                                 │                                    ┃           │                                 │                                
+                             ─────────────────────────┘                                    ┃           └─────────────────────────────────┘                                
+Same-time events stay separate · ≋ mixed column · Enter exact values                                                                                                      
+                                                                                                                                                                          
+                                                                                                                                                                          
+─ COMMANDS ───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+HDL debug · I combined · h/l event · F2 pane · F3 expand · K stops · G follow event                                                                                       
+q quit · ? help · h/l event · Space replay · F2 pane · F3 expand · K stops · C next · Enter detail                                                                        

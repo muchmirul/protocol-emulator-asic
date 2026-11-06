@@ -1,0 +1,35 @@
+{
+  "date": "2026-10-30",
+  "source": "examples/g2-connected-model/candidate-b/g2_b64.sv",
+  "core_sha256": "fc9e90d4717e9437d1753fec85fd23cc405ac95f131355300d7a0ebff5b5a6af",
+  "implemented": "byte-loaded B64 fixed model, actual assembler and SPI0..3/UARTTX programs",
+  "actual_image_bytes": {
+    "spi-single": [
+      88,
+      72,
+      88,
+      72
+    ],
+    "uart-tx-single": 64,
+    "spi-multi": [
+      136,
+      128,
+      136,
+      128
+    ]
+  },
+  "checker_message_scope": "independent sibling reports20 positive single-byte cases (16 SPI and4 UARTTX),3 intended negative checker failures,28892assertions; consult checker-owned results-final-pin-checks.json for authoritative details",
+  "not_established": [
+    "multibyte execution/checks at this handoff",
+    "UART RX",
+    "all I2C",
+    "complete G1 framed host/reset/selection/filter system",
+    "physical timing/area",
+    "candidate selection/G2 pass"
+  ],
+  "parent_review_fixes": [
+    "retirement/finalbyte no old-valid bypass; retained bad source and distinguishing loaded image",
+    "encoded LOOP target checked even fallthrough last iteration; retained raw malformed image and old failure"
+  ],
+  "experiment_constants": "64bit rows;128/256B store;20MHz nominal fixture;SPI10tick halves11tick leadlag;UART174tick bit;multibyte210tick extra gap. Existing G1 targets unchanged; finite state/ports experimental."
+}

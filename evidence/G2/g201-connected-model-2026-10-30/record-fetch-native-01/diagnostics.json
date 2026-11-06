@@ -1,0 +1,20 @@
+[
+  {
+    "stage": "compile",
+    "ok": true,
+    "command": "CHIPSIM_DEBUG_DESIGN=/home/dev/protocol-emulator-asic/evidence/G2/g201-connected-model-2026-10-30/record-fetch-native-01/design.jsonl CHIPSIM_DEBUG_STREAM=/home/dev/protocol-emulator-asic/evidence/G2/g201-connected-model-2026-10-30/record-fetch-native-01/events.jsonl /home/dev/protocol-emulator-asic/scripts/run-tool.sh /home/dev/.local/share/chipsim-debug-tools/iverilog/bin/iverilog -g2012 -Wall -s record_fetch_checker -Precord_fetch_checker.STORE_BYTES=128 -Precord_fetch_checker.RECORD_BYTES=4 -o /home/dev/protocol-emulator-asic/evidence/G2/g201-connected-model-2026-10-30/record-fetch-native-01/simulation.vvp /home/dev/protocol-emulator-asic/evidence/G2/g201-connected-model-2026-10-30/record-fetch-native-01/sources/g2_record_fetch.sv /home/dev/protocol-emulator-asic/evidence/G2/g201-connected-model-2026-10-30/record-fetch-native-01/sources/record_fetch_checker.sv",
+    "code": 0,
+    "reason": null,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "stage": "simulate",
+    "ok": true,
+    "command": "CHIPSIM_DEBUG_DESIGN=/home/dev/protocol-emulator-asic/evidence/G2/g201-connected-model-2026-10-30/record-fetch-native-01/design.jsonl CHIPSIM_DEBUG_STREAM=/home/dev/protocol-emulator-asic/evidence/G2/g201-connected-model-2026-10-30/record-fetch-native-01/events.jsonl /home/dev/protocol-emulator-asic/scripts/run-tool.sh /home/dev/.local/share/chipsim-debug-tools/iverilog/bin/vvp -n /home/dev/protocol-emulator-asic/evidence/G2/g201-connected-model-2026-10-30/record-fetch-native-01/simulation.vvp +compact +vcd=/home/dev/protocol-emulator-asic/evidence/G2/g201-connected-model-2026-10-30/record-fetch-native-01/trace.vcd",
+    "code": 0,
+    "reason": null,
+    "stdout": "VCD info: dumpfile /home/dev/protocol-emulator-asic/evidence/G2/g201-connected-model-2026-10-30/record-fetch-native-01/trace.vcd opened for output.\nPASS compact_fetch STORE=128 RECORD=4 edges=33 checks=1117\n/home/dev/protocol-emulator-asic/evidence/G2/g201-connected-model-2026-10-30/record-fetch-native-01/sources/record_fetch_checker.sv:295: $finish called at 100000 (1ps)\n",
+    "stderr": ""
+  }
+]

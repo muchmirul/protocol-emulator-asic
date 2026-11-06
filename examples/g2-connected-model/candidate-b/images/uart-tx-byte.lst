@@ -1,0 +1,27 @@
+# Candidate-B experimental 64-bit rows; not a timing/execution pass
+# 64 bytes; entry byte 0; CRC d946
+# row byte 64-bit-word       physical bytes (lowest address first) label/kind
+00 000 2000000200000000 00 00 00 00 02 00 00 20 tx_load DATA
+    {"due": 0, "flow": 0, "immediate": 0, "operation": 1, "phase_reset": 0, "target": 0}
+    # Untimed cold startup and registered TX load; literal p0 stays initial idle high while route is disabled.
+01 008 82000000c2802000 00 20 80 c2 00 00 00 82 start SET
+    {"D": 0, "L0_value": 8, "L0_write": 1, "L1_value": 0, "L1_write": 0, "O": 0, "W": 0, "phase_reset": 1, "route_enable": 1, "route_open_drain": 0, "route_pin": 0, "route_write": 1, "target": 2, "wait_origin_reset": 0}
+    # Held reset Driven=0 becomes routed p0 start-low; one finite8-bit loop; anchor phase here.
+02 010 0015d00000000120 20 01 00 00 00 d0 15 00 data_bit ACT
+    {"D": 0, "O": 0, "W": 0, "drive": 1, "due": 174, "flow": 0, "input_pin": 0, "lsb_first": 1, "phase_reset": 1, "serial_mode": 0, "target": 0}
+    # Drive old Shift[0] into held Driven; eight visits produce payload bits0..7 at t174..1392 after start.
+03 018 0000042000000180 80 01 00 00 20 04 00 00 shift ACT
+    {"D": 0, "O": 0, "W": 0, "drive": 0, "due": 0, "flow": 2, "input_pin": 0, "lsb_first": 1, "phase_reset": 0, "serial_mode": 2, "target": 2}
+    # Separate untimed row shifts after output endpoint was held. Old L0 predicts bit-loop target or final stop preparation.
+04 020 20000001fe000000 00 00 00 fe 01 00 00 20 prepare_stop DATA
+    {"due": 0, "flow": 0, "immediate": 255, "operation": 0, "phase_reset": 0, "target": 0}
+    # Prepare one-stop literal in Shift only after all eight TX bits consumed. Driven holds last data bit.
+05 028 0015d00000000120 20 01 00 00 00 d0 15 00 stop ACT
+    {"D": 0, "O": 0, "W": 0, "drive": 1, "due": 174, "flow": 0, "input_pin": 0, "lsb_first": 1, "phase_reset": 1, "serial_mode": 0, "target": 0}
+    # At start+1566 drive old Shift[0]=1. This row begins, but does not complete, final stop bit.
+06 030 0015c00000000000 00 00 00 00 00 c0 15 00 stop_complete ACT
+    {"D": 0, "O": 0, "W": 0, "drive": 0, "due": 174, "flow": 0, "input_pin": 0, "lsb_first": 0, "phase_reset": 0, "serial_mode": 0, "target": 0}
+    # No pin/data effect. Wait a full174ticks of stop before advancing to TERM; no early output release.
+07 038 a010000000000000 00 00 00 00 00 00 10 a0 done TERM
+    {"fault": 0, "reason": 1}
+    # After complete8N1 frame; release OEs. External pull-up maintains idle. No baud/timing qualification implied.

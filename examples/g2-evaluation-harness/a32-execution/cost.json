@@ -1,0 +1,242 @@
+{
+  "schema": "g201-a32-declared-cost-v1",
+  "basis": "Actual declared stored bits, not synthesis or area",
+  "image_capacity_bytes": [
+    128,
+    256
+  ],
+  "categories": {
+    "execution": {
+      "scope": "DUT supervisor ordinary/timer/WAIT/PC/status and fetch runtime/data/diagnosticQ pluspayloadserial/stageQ",
+      "Q_bits": 262,
+      "members": {
+        "supervisor": {
+          "pc": 8,
+          "E_D_L": 63,
+          "due_limit_valid": 2,
+          "flag": 1,
+          "cmask_cvalue": 16,
+          "loop0_loop1": 10,
+          "gate_wait_limit": 19,
+          "wait_reason": 1,
+          "wait_count": 14,
+          "wait_seen": 1,
+          "running_done_fault": 3,
+          "reason": 8
+        },
+        "fetch": {
+          "record_data": 32,
+          "base_address": 8,
+          "response_data": 8,
+          "busy": 1,
+          "record_valid": 1,
+          "issued_count": 3,
+          "assembled_count": 3,
+          "response_valid": 1,
+          "response_lane": 2,
+          "read_address": 8,
+          "assemble_lane": 2,
+          "fetch_accepted": 1,
+          "consume_accepted": 1,
+          "read_issued": 1,
+          "assemble_event": 1,
+          "error": 1
+        },
+        "payload": {
+          "shift_data": 8,
+          "driven": 1,
+          "shift_valid": 1,
+          "nbit": 4,
+          "collect": 1,
+          "tx_response_data": 8,
+          "tx_response_valid": 1,
+          "tx_pending": 1,
+          "tx_pending_addr": 4,
+          "rx_pending_data": 8,
+          "rx_pending_valid": 1,
+          "rx_pending_addr": 4
+        }
+      }
+    },
+    "image": {
+      "scope": "one public bytearray withone readport; runtimefetchQ inexecution; loaderQ inloader_host",
+      "Q_bits": 0,
+      "array_bits": {
+        "128": 1024,
+        "256": 2048
+      }
+    },
+    "payload": {
+      "scope": "sole initializedTXextent+runtimeTXconsumption/RXcapacity/publishedRXprefixcounts; TX/RXarrays",
+      "Q_bits": 20,
+      "members": {
+        "payload": {
+          "initialized_tx_count": 5,
+          "consumed": 5,
+          "rx_capacity": 5,
+          "rx_count": 5
+        }
+      },
+      "array_bits": 256
+    },
+    "loader_host": {
+      "scope": "fetchload/commitmetadata11 plusarmRXmetadata6; isolatedfixtureonly, framedhostmissing",
+      "Q_bits": 17,
+      "members": {
+        "fetch": {
+          "loading": 1,
+          "loaded_count": 9,
+          "executable_valid": 1
+        },
+        "supervisor": {
+          "armed": 1,
+          "armed_rx_capacity": 5
+        }
+      },
+      "full_host_cost_bits": null
+    },
+    "pin_policy": {
+      "scope": "allgvalue/goe/allow/OD/route storedQ; pads/conditioning/async selection missing",
+      "Q_bits": 38,
+      "members": {
+        "pins": {
+          "gvalue": 8,
+          "goe": 8,
+          "drive_allow": 8,
+          "open_drain": 8,
+          "route_pin": 3,
+          "route_mode": 2,
+          "route_active": 1
+        }
+      }
+    },
+    "conditioning": {
+      "scope": "noDUTconditioning implementation; registeredfixtureobservation8 isoutsidedut support; no freecostclaim",
+      "Q_bits": 0,
+      "missing_cost_bits": null,
+      "fixture_observation_register_bits_separate": 8
+    },
+    "safety_reset": {
+      "scope": "independentelapsedwatchdog21Q only; asynchronoussafety/resetrelease/recoverymissing",
+      "Q_bits": 21,
+      "members": {
+        "supervisor": {
+          "run_ticks": 21
+        }
+      },
+      "missing_async_safety_cost_bits": null
+    },
+    "clock_physical": {
+      "scope": "nominal20MHzfixture only, notclocknetwork/physicalimplementation",
+      "Q_bits": 0,
+      "mapped_area_um2": null,
+      "routed_delay_ns": null,
+      "power": null
+    }
+  },
+  "unknowns": {
+    "mapped_area_um2": null,
+    "routed_delay_ns": null,
+    "conditioning_cost_bits": null,
+    "full_host_cost_bits": null,
+    "async_safety_cost_bits": null
+  },
+  "limits": [
+    "No framed host/CRC/COMMIT/recovery/partial flags",
+    "No async reset/isolation/conditioning/physical qualification",
+    "Declared diagnostic fetch Q charged; proposed236 is notactualtotal",
+    "ArmRXcapacity5 andpayloadRXcapacity5 duplicate state counted"
+  ],
+  "whole_system_unknowns": {
+    "mapped_area_um2": null,
+    "routed_delay_ns": null,
+    "power": null,
+    "qualification_pass": null,
+    "conditioning_cost_bits": null,
+    "full_host_cost_bits": null,
+    "async_safety_cost_bits": null
+  },
+  "mapped_area_claim": false,
+  "declared_state_ledger": {
+    "supervisor": {
+      "armed": 1,
+      "armed_rx_capacity": 5,
+      "pc": 8,
+      "E_D_L": 63,
+      "due_limit_valid": 2,
+      "flag": 1,
+      "cmask_cvalue": 16,
+      "loop0_loop1": 10,
+      "gate_wait_limit": 19,
+      "wait_reason": 1,
+      "wait_count": 14,
+      "wait_seen": 1,
+      "running_done_fault": 3,
+      "reason": 8,
+      "run_ticks": 21
+    },
+    "fetch": {
+      "record_data": 32,
+      "base_address": 8,
+      "response_data": 8,
+      "loading": 1,
+      "loaded_count": 9,
+      "executable_valid": 1,
+      "busy": 1,
+      "record_valid": 1,
+      "issued_count": 3,
+      "assembled_count": 3,
+      "response_valid": 1,
+      "response_lane": 2,
+      "read_address": 8,
+      "assemble_lane": 2,
+      "fetch_accepted": 1,
+      "consume_accepted": 1,
+      "read_issued": 1,
+      "assemble_event": 1,
+      "error": 1
+    },
+    "payload": {
+      "shift_data": 8,
+      "driven": 1,
+      "shift_valid": 1,
+      "nbit": 4,
+      "collect": 1,
+      "initialized_tx_count": 5,
+      "consumed": 5,
+      "rx_capacity": 5,
+      "rx_count": 5,
+      "tx_response_data": 8,
+      "tx_response_valid": 1,
+      "tx_pending": 1,
+      "tx_pending_addr": 4,
+      "rx_pending_data": 8,
+      "rx_pending_valid": 1,
+      "rx_pending_addr": 4
+    },
+    "pins": {
+      "gvalue": 8,
+      "goe": 8,
+      "drive_allow": 8,
+      "open_drain": 8,
+      "route_pin": 3,
+      "route_mode": 2,
+      "route_active": 1
+    }
+  },
+  "whole_DUT_nonarray_bits": 358,
+  "taxonomy": "disjoint membership: each declared DUT Q belongs to exactlyonecategory; no optimization/mapping; not normalized toB/C historicalsubtotals",
+  "DUT_arrays_bits": {
+    "128": 1280,
+    "256": 2304
+  },
+  "DUT_total_stored_bits": {
+    "128": 1638,
+    "256": 2662
+  },
+  "fixture_support_not_DUT": {
+    "observed_register_bits": 8,
+    "peerregisters": 16,
+    "testbenchconfiguration_orchestration": "not synthesized; hardwarecostunknown"
+  }
+}

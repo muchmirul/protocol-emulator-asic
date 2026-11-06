@@ -1,0 +1,5346 @@
+{
+  "assumptions_and_constants": {
+    "changed_constants": [],
+    "entry_row_prefix": "0000 (literal passive expression in all five identical frozen testbenches)",
+    "first_posedge_ps": 25000,
+    "period_ps_from_frozen_schema": 50000,
+    "seq_semantics": "emitted order, not cross-process delta/source-statement causality",
+    "settled_ps_from_frozen_schema": 1,
+    "vcd_post_semantics": "at recorded settled timestamp, exactly posedge+1ps",
+    "vcd_pre_semantics": "strictly before actual clk posedge; all resulting fields exactly equal the recorded active-region pre snapshot",
+    "vcd_timescale": "1ps (observed in all five files)"
+  },
+  "created_utc": "2026-11-04T09:45:06.002934+00:00",
+  "inert_checker_text_read": {
+    "bytes": 19744,
+    "executed": false,
+    "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/C/minimal-repair-c128-fault00-20261104T085602252096Z/frozen/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/minimal-repair-retest-20261104T084138113376Z/narrow/checker-freeze-20261104T084949784112Z/sources/repo/examples/g2-evaluation-harness/ac-defect-regressions/check_defects.py",
+    "sha256": "84bcbdf904d9543942a1697036f790797363992815b3abf02ee88cd15c040696"
+  },
+  "input_stability": [
+    {
+      "bytes_after": 333295,
+      "bytes_before": 333295,
+      "mtime_ns_after": 1793784791385605346,
+      "mtime_ns_before": 1793784791385605346,
+      "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/C/minimal-repair-c128-fault00-20261104T085602252096Z/manifest.json",
+      "sha256_after": "00a61af91056f473cdb8fcda8b0b5f574ef61eb3241398870d6f33c6c94f6146",
+      "sha256_before": "00a61af91056f473cdb8fcda8b0b5f574ef61eb3241398870d6f33c6c94f6146",
+      "unchanged": true
+    },
+    {
+      "bytes_after": 343020,
+      "bytes_before": 343020,
+      "mtime_ns_after": 1793784791352421395,
+      "mtime_ns_before": 1793784791352421395,
+      "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/C/minimal-repair-c128-fault00-20261104T085602252096Z/trace.jsonl",
+      "sha256_after": "d813d575d1b8de7f32f76ba56feea379e7af9d95afd089fd2d3464f59f395e03",
+      "sha256_before": "d813d575d1b8de7f32f76ba56feea379e7af9d95afd089fd2d3464f59f395e03",
+      "unchanged": true
+    },
+    {
+      "bytes_after": 37772,
+      "bytes_before": 37772,
+      "mtime_ns_after": 1793784791352421395,
+      "mtime_ns_before": 1793784791352421395,
+      "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/C/minimal-repair-c128-fault00-20261104T085602252096Z/trace.vcd",
+      "sha256_after": "33f496385279d950e4a287943b5454dc39d7bdf95760aefbc747c4148953a18d",
+      "sha256_before": "33f496385279d950e4a287943b5454dc39d7bdf95760aefbc747c4148953a18d",
+      "unchanged": true
+    },
+    {
+      "bytes_after": 333295,
+      "bytes_before": 333295,
+      "mtime_ns_after": 1793784826430789927,
+      "mtime_ns_before": 1793784826430789927,
+      "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/C/minimal-repair-c128-fault01-20261104T085602252096Z/manifest.json",
+      "sha256_after": "e05e3a0219234442eaaf559751f4f01f73e9f8383a74577c990d21c300c06b52",
+      "sha256_before": "e05e3a0219234442eaaf559751f4f01f73e9f8383a74577c990d21c300c06b52",
+      "unchanged": true
+    },
+    {
+      "bytes_after": 343020,
+      "bytes_before": 343020,
+      "mtime_ns_after": 1793784826396749826,
+      "mtime_ns_before": 1793784826396749826,
+      "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/C/minimal-repair-c128-fault01-20261104T085602252096Z/trace.jsonl",
+      "sha256_after": "1ffe8169ae2c3cd35ed0aa5cf3cff29ccbe1fb6d3b380f7aad4982c4b9ea2726",
+      "sha256_before": "1ffe8169ae2c3cd35ed0aa5cf3cff29ccbe1fb6d3b380f7aad4982c4b9ea2726",
+      "unchanged": true
+    },
+    {
+      "bytes_after": 37866,
+      "bytes_before": 37866,
+      "mtime_ns_after": 1793784826396749826,
+      "mtime_ns_before": 1793784826396749826,
+      "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/C/minimal-repair-c128-fault01-20261104T085602252096Z/trace.vcd",
+      "sha256_after": "73296fd240eeddf7fda1dde71a27137fdf17e32579847b994e1b8cffdfd17b4a",
+      "sha256_before": "73296fd240eeddf7fda1dde71a27137fdf17e32579847b994e1b8cffdfd17b4a",
+      "unchanged": true
+    },
+    {
+      "bytes_after": 336942,
+      "bytes_before": 336942,
+      "mtime_ns_after": 1793784864840495239,
+      "mtime_ns_before": 1793784864840495239,
+      "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/C/minimal-repair-c128-fault-unused11-20261104T085602252096Z/manifest.json",
+      "sha256_after": "a3069703c40c3cc5404b93278f2365e7fc010d7b00ea6d99ad319c80ad15919e",
+      "sha256_before": "a3069703c40c3cc5404b93278f2365e7fc010d7b00ea6d99ad319c80ad15919e",
+      "unchanged": true
+    },
+    {
+      "bytes_after": 343020,
+      "bytes_before": 343020,
+      "mtime_ns_after": 1793784864811076083,
+      "mtime_ns_before": 1793784864811076083,
+      "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/C/minimal-repair-c128-fault-unused11-20261104T085602252096Z/trace.jsonl",
+      "sha256_after": "ffe81addf2b69bb8cdf48af70e39f90d8a9ac6a2f4fc4641b8896d97e8d5e009",
+      "sha256_before": "ffe81addf2b69bb8cdf48af70e39f90d8a9ac6a2f4fc4641b8896d97e8d5e009",
+      "unchanged": true
+    },
+    {
+      "bytes_after": 37936,
+      "bytes_before": 37936,
+      "mtime_ns_after": 1793784864811076083,
+      "mtime_ns_before": 1793784864811076083,
+      "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/C/minimal-repair-c128-fault-unused11-20261104T085602252096Z/trace.vcd",
+      "sha256_after": "70a1a63e2cf581e6f0365d37e186c20c64a99ea206883796de6afdb564ad8011",
+      "sha256_before": "70a1a63e2cf581e6f0365d37e186c20c64a99ea206883796de6afdb564ad8011",
+      "unchanged": true
+    },
+    {
+      "bytes_after": 335900,
+      "bytes_before": 335900,
+      "mtime_ns_after": 1793784904409466505,
+      "mtime_ns_before": 1793784904409466505,
+      "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/C/minimal-repair-c128-runread-gpio-20261104T085602252096Z/manifest.json",
+      "sha256_after": "8173507886b0125166885714f173e6610afe0b51f7bfa360d05fcffad1bacf79",
+      "sha256_before": "8173507886b0125166885714f173e6610afe0b51f7bfa360d05fcffad1bacf79",
+      "unchanged": true
+    },
+    {
+      "bytes_after": 343020,
+      "bytes_before": 343020,
+      "mtime_ns_after": 1793784904374377806,
+      "mtime_ns_before": 1793784904374377806,
+      "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/C/minimal-repair-c128-runread-gpio-20261104T085602252096Z/trace.jsonl",
+      "sha256_after": "0b5ebf32e2bf3692c1e35c5cef112341bb3a835fb16726ece9dabd09186a3ce2",
+      "sha256_before": "0b5ebf32e2bf3692c1e35c5cef112341bb3a835fb16726ece9dabd09186a3ce2",
+      "unchanged": true
+    },
+    {
+      "bytes_after": 38402,
+      "bytes_before": 38402,
+      "mtime_ns_after": 1793784904374377806,
+      "mtime_ns_before": 1793784904374377806,
+      "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/C/minimal-repair-c128-runread-gpio-20261104T085602252096Z/trace.vcd",
+      "sha256_after": "d01ee288a478fd49b469ef05e6a1cdd5436ff59f4d305291dba46aae869870d0",
+      "sha256_before": "d01ee288a478fd49b469ef05e6a1cdd5436ff59f4d305291dba46aae869870d0",
+      "unchanged": true
+    },
+    {
+      "bytes_after": 339547,
+      "bytes_before": 339547,
+      "mtime_ns_after": 1793784951975347041,
+      "mtime_ns_before": 1793784951975347041,
+      "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/C/minimal-repair-c128-runread-tx-response-20261104T085602252096Z/manifest.json",
+      "sha256_after": "aaff83bbee01f6a6fe0c993d36e4b967f955b63ec70c737c841423855818f1e4",
+      "sha256_before": "aaff83bbee01f6a6fe0c993d36e4b967f955b63ec70c737c841423855818f1e4",
+      "unchanged": true
+    },
+    {
+      "bytes_after": 352057,
+      "bytes_before": 352057,
+      "mtime_ns_after": 1793784951941698127,
+      "mtime_ns_before": 1793784951941698127,
+      "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/C/minimal-repair-c128-runread-tx-response-20261104T085602252096Z/trace.jsonl",
+      "sha256_after": "7acc8431d5d3418516ea8e69013bb2f2ed38404a68836534c7af14c30cda8109",
+      "sha256_before": "7acc8431d5d3418516ea8e69013bb2f2ed38404a68836534c7af14c30cda8109",
+      "unchanged": true
+    },
+    {
+      "bytes_after": 38738,
+      "bytes_before": 38738,
+      "mtime_ns_after": 1793784951941698127,
+      "mtime_ns_before": 1793784951941698127,
+      "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/C/minimal-repair-c128-runread-tx-response-20261104T085602252096Z/trace.vcd",
+      "sha256_after": "b06e041c08ecab4dc235eb8a9f9a7e04f8f7c22d1507910475c1b1d008a485c6",
+      "sha256_before": "b06e041c08ecab4dc235eb8a9f9a7e04f8f7c22d1507910475c1b1d008a485c6",
+      "unchanged": true
+    }
+  ],
+  "limits_and_blockers": [
+    "No differences were found within the stated raw-data checks. No file-access, parser, width, mapping, actual-clock join, final-callback join, initial-X, or first-clear blocker was found.",
+    "Independent reconstruction/proof of the exact cross-signal intermediate delta callback grouping/order is blocked by the evidence format: each watched VCD identifier has at most one value record at each timestamp, while trace has 26 intermediate same-time tuples. The trace retains complete callback order and each per-field trajectory agrees with VCD old/final values, but settled VCD cannot prove delta interleaving or source-statement causality.",
+    "All observed trace values have valid 0/1/x/z spelling and exact width. 2068 values contain x and none contain z; high-Z callback preservation is therefore not exercised by these five traces (pads have pullups).",
+    "This does not assert finite-checker acceptance, complete provenance/authority acceptance, all A/C cases, broad regression acceptance, or any new hardware execution."
+  ],
+  "manifest_pin_signal_mapping": {
+    "clk": "top.clk",
+    "observed": "top.observed",
+    "peer_oe": "top.peer_oe",
+    "peer_value": "top.peer_value",
+    "pin_oe": "top.pin_oe",
+    "pin_value": "top.pin_value",
+    "raw": "top.raw",
+    "running": "top.running"
+  },
+  "metadata_identity_review": [
+    {
+      "case": "c128-fault00",
+      "schema_content_equal_first": true,
+      "schema_manifest_identity_equal": true,
+      "schema_path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/C/minimal-repair-c128-fault00-20261104T085602252096Z/frozen/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/minimal-repair-retest-20261104T084138113376Z/narrow/checker-freeze-20261104T084949784112Z/sources/repo/examples/g2-evaluation-harness/ac-defect-regressions/trace-schema.json",
+      "schema_sha256": "b4aba16dfc1dad9d8bbca7b49c2faccf56c5c14b8cdfeac5cb0f343f4be4930f",
+      "testbench_sources": [
+        {
+          "bytes": 11890,
+          "expected_tb_bytes_equal": true,
+          "identity_equal": true,
+          "manifest_sha256": "52554d2ce3611e4871286c8afd99f6a2edfe1f11dbc22b09a8ce652a50f92644",
+          "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/C/minimal-repair-c128-fault00-20261104T085602252096Z/frozen/home/dev/protocol-emulator-asic/examples/g2-evaluation-harness/c128-execution/tb-expanded.sv",
+          "sha256": "52554d2ce3611e4871286c8afd99f6a2edfe1f11dbc22b09a8ce652a50f92644"
+        }
+      ],
+      "vcd_mapping_equal_first": true
+    },
+    {
+      "case": "c128-fault01",
+      "schema_content_equal_first": true,
+      "schema_manifest_identity_equal": true,
+      "schema_path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/C/minimal-repair-c128-fault01-20261104T085602252096Z/frozen/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/minimal-repair-retest-20261104T084138113376Z/narrow/checker-freeze-20261104T084949784112Z/sources/repo/examples/g2-evaluation-harness/ac-defect-regressions/trace-schema.json",
+      "schema_sha256": "b4aba16dfc1dad9d8bbca7b49c2faccf56c5c14b8cdfeac5cb0f343f4be4930f",
+      "testbench_sources": [
+        {
+          "bytes": 11890,
+          "expected_tb_bytes_equal": true,
+          "identity_equal": true,
+          "manifest_sha256": "52554d2ce3611e4871286c8afd99f6a2edfe1f11dbc22b09a8ce652a50f92644",
+          "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/C/minimal-repair-c128-fault01-20261104T085602252096Z/frozen/home/dev/protocol-emulator-asic/examples/g2-evaluation-harness/c128-execution/tb-expanded.sv",
+          "sha256": "52554d2ce3611e4871286c8afd99f6a2edfe1f11dbc22b09a8ce652a50f92644"
+        }
+      ],
+      "vcd_mapping_equal_first": true
+    },
+    {
+      "case": "c128-fault-unused11",
+      "schema_content_equal_first": true,
+      "schema_manifest_identity_equal": true,
+      "schema_path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/C/minimal-repair-c128-fault-unused11-20261104T085602252096Z/frozen/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/minimal-repair-retest-20261104T084138113376Z/narrow/checker-freeze-20261104T084949784112Z/sources/repo/examples/g2-evaluation-harness/ac-defect-regressions/trace-schema.json",
+      "schema_sha256": "b4aba16dfc1dad9d8bbca7b49c2faccf56c5c14b8cdfeac5cb0f343f4be4930f",
+      "testbench_sources": [
+        {
+          "bytes": 11890,
+          "expected_tb_bytes_equal": true,
+          "identity_equal": true,
+          "manifest_sha256": "52554d2ce3611e4871286c8afd99f6a2edfe1f11dbc22b09a8ce652a50f92644",
+          "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/C/minimal-repair-c128-fault-unused11-20261104T085602252096Z/frozen/home/dev/protocol-emulator-asic/examples/g2-evaluation-harness/c128-execution/tb-expanded.sv",
+          "sha256": "52554d2ce3611e4871286c8afd99f6a2edfe1f11dbc22b09a8ce652a50f92644"
+        }
+      ],
+      "vcd_mapping_equal_first": true
+    },
+    {
+      "case": "c128-runread-gpio",
+      "schema_content_equal_first": true,
+      "schema_manifest_identity_equal": true,
+      "schema_path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/C/minimal-repair-c128-runread-gpio-20261104T085602252096Z/frozen/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/minimal-repair-retest-20261104T084138113376Z/narrow/checker-freeze-20261104T084949784112Z/sources/repo/examples/g2-evaluation-harness/ac-defect-regressions/trace-schema.json",
+      "schema_sha256": "b4aba16dfc1dad9d8bbca7b49c2faccf56c5c14b8cdfeac5cb0f343f4be4930f",
+      "testbench_sources": [
+        {
+          "bytes": 11890,
+          "expected_tb_bytes_equal": true,
+          "identity_equal": true,
+          "manifest_sha256": "52554d2ce3611e4871286c8afd99f6a2edfe1f11dbc22b09a8ce652a50f92644",
+          "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/C/minimal-repair-c128-runread-gpio-20261104T085602252096Z/frozen/home/dev/protocol-emulator-asic/examples/g2-evaluation-harness/c128-execution/tb-expanded.sv",
+          "sha256": "52554d2ce3611e4871286c8afd99f6a2edfe1f11dbc22b09a8ce652a50f92644"
+        }
+      ],
+      "vcd_mapping_equal_first": true
+    },
+    {
+      "case": "c128-runread-tx-response",
+      "schema_content_equal_first": true,
+      "schema_manifest_identity_equal": true,
+      "schema_path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/C/minimal-repair-c128-runread-tx-response-20261104T085602252096Z/frozen/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/minimal-repair-retest-20261104T084138113376Z/narrow/checker-freeze-20261104T084949784112Z/sources/repo/examples/g2-evaluation-harness/ac-defect-regressions/trace-schema.json",
+      "schema_sha256": "b4aba16dfc1dad9d8bbca7b49c2faccf56c5c14b8cdfeac5cb0f343f4be4930f",
+      "testbench_sources": [
+        {
+          "bytes": 11890,
+          "expected_tb_bytes_equal": true,
+          "identity_equal": true,
+          "manifest_sha256": "52554d2ce3611e4871286c8afd99f6a2edfe1f11dbc22b09a8ce652a50f92644",
+          "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/C/minimal-repair-c128-runread-tx-response-20261104T085602252096Z/frozen/home/dev/protocol-emulator-asic/examples/g2-evaluation-harness/c128-execution/tb-expanded.sv",
+          "sha256": "52554d2ce3611e4871286c8afd99f6a2edfe1f11dbc22b09a8ce652a50f92644"
+        }
+      ],
+      "vcd_mapping_equal_first": true
+    }
+  ],
+  "methods": [
+    "Read and hash manifest.json, trace.jsonl and trace.vcd directly; read frozen schema and testbench sample_state only as text/JSON for widths and native expression mapping. Read one frozen check_defects.py as inert text for scope clarification; none of its imports/functions was executed.",
+    "Fresh Python stdlib VCD text parser follows scopes, var widths, identifier aliases, all timestamps and four-state scalar/vector value records. Pad abbreviated vectors with the leading x/z digit when unknown/high-Z; otherwise pad zero. This is representation decoding, never unknown-to-zero substitution. Parameter values before explicit #0 are time-zero data.",
+    "Match all 102 native sample_state fields, including 23 schema-permitted branch-only fields, at every edge: pre is VCD state strictly before actual clk posedge; post is VCD state at actual edge.time_ps=posedge+1ps. The sole expression transform is literal four-zero prefix for public 4-bit entry_row, exactly matching native sample_state.",
+    "Verify global JSONL seq 0..N-1 and nondecreasing time, contiguous edge_id over all actual VCD positive clock edges, manifest capture timestamps/counts, all trace width-exact four-state strings, and declared registered continuity.",
+    "Inspect every immediate callback in exact emitted seq order, retain all intermediate same-time tuples, compare per-field within-time old/new progression, compare every final tuple to native VCD at that timestamp, and require callbacks at every actual watched VCD tuple-change timestamp.",
+    "Independently verify pullup-resolved actual raw for all edge snapshots and final same-time callbacks, and post observed equals OLD pre raw. Intermediate callbacks are not required to have already-settled raw.",
+    "Rehash/stat all 15 primary inputs after review; exclusive-create JSON and Markdown without overwriting input or frozen bytes."
+  ],
+  "native_field_mapping": {
+    "B": {
+      "expression": "dut.B",
+      "path": "top.dut.B",
+      "width": 21,
+      "zero_prefix": 0
+    },
+    "D": {
+      "expression": "dut.D",
+      "path": "top.dut.D",
+      "width": 21,
+      "zero_prefix": 0
+    },
+    "E": {
+      "expression": "dut.E",
+      "path": "top.dut.E",
+      "width": 21,
+      "zero_prefix": 0
+    },
+    "L": {
+      "expression": "dut.L",
+      "path": "top.dut.L",
+      "width": 21,
+      "zero_prefix": 0
+    },
+    "O": {
+      "expression": "dut.O",
+      "path": "top.dut.O",
+      "width": 21,
+      "zero_prefix": 0
+    },
+    "arm": {
+      "expression": "arm",
+      "path": "top.arm",
+      "width": 1,
+      "zero_prefix": 0
+    },
+    "arm_rx_capacity": {
+      "expression": "arm_rx_capacity",
+      "path": "top.arm_rx_capacity",
+      "width": 5,
+      "zero_prefix": 0
+    },
+    "arm_tx_count": {
+      "expression": "arm_tx_count",
+      "path": "top.arm_tx_count",
+      "width": 5,
+      "zero_prefix": 0
+    },
+    "begin_load": {
+      "expression": "begin_load",
+      "path": "top.begin_load",
+      "width": 1,
+      "zero_prefix": 0
+    },
+    "byte_step": {
+      "expression": "dut.byte_step",
+      "path": "top.dut.byte_step",
+      "width": 3,
+      "zero_prefix": 0
+    },
+    "clear": {
+      "expression": "clear_execution",
+      "path": "top.clear_execution",
+      "width": 1,
+      "zero_prefix": 0
+    },
+    "cmask": {
+      "expression": "dut.CMask",
+      "path": "top.dut.CMask",
+      "width": 8,
+      "zero_prefix": 0
+    },
+    "collect": {
+      "expression": "dut.collect",
+      "path": "top.dut.collect",
+      "width": 1,
+      "zero_prefix": 0
+    },
+    "consumed_tx": {
+      "expression": "consumed_tx",
+      "path": "top.consumed_tx",
+      "width": 5,
+      "zero_prefix": 0
+    },
+    "cvalue": {
+      "expression": "dut.CValue",
+      "path": "top.dut.CValue",
+      "width": 8,
+      "zero_prefix": 0
+    },
+    "done": {
+      "expression": "done",
+      "path": "top.done",
+      "width": 1,
+      "zero_prefix": 0
+    },
+    "drive_allow": {
+      "expression": "drive_allow",
+      "path": "top.drive_allow",
+      "width": 8,
+      "zero_prefix": 0
+    },
+    "driven": {
+      "expression": "dut.driven",
+      "path": "top.dut.driven",
+      "width": 1,
+      "zero_prefix": 0
+    },
+    "due_valid": {
+      "expression": "dut.due_valid",
+      "path": "top.dut.due_valid",
+      "width": 1,
+      "zero_prefix": 0
+    },
+    "entering": {
+      "expression": "dut.entering",
+      "path": "top.dut.entering",
+      "width": 1,
+      "zero_prefix": 0
+    },
+    "entry_row": {
+      "expression": "{4'b0,entry_row}",
+      "path": "top.entry_row",
+      "width": 8,
+      "zero_prefix": 4
+    },
+    "fault": {
+      "expression": "fault",
+      "path": "top.fault",
+      "width": 1,
+      "zero_prefix": 0
+    },
+    "fetch_address": {
+      "expression": "dut.pc",
+      "path": "top.dut.pc",
+      "width": 8,
+      "zero_prefix": 0
+    },
+    "fetch_assembled": {
+      "expression": "dut.assembled_count",
+      "path": "top.dut.assembled_count",
+      "width": 5,
+      "zero_prefix": 0
+    },
+    "fetch_busy": {
+      "expression": "dut.busy",
+      "path": "top.dut.busy",
+      "width": 1,
+      "zero_prefix": 0
+    },
+    "fetch_issued": {
+      "expression": "dut.issued_count",
+      "path": "top.dut.issued_count",
+      "width": 5,
+      "zero_prefix": 0
+    },
+    "fetch_read": {
+      "expression": "dut.read_issued",
+      "path": "top.dut.read_issued",
+      "width": 1,
+      "zero_prefix": 0
+    },
+    "fetch_read_address": {
+      "expression": "dut.read_address",
+      "path": "top.dut.read_address",
+      "width": 8,
+      "zero_prefix": 0
+    },
+    "fetch_request": {
+      "expression": "dut.fetch_request",
+      "path": "top.dut.fetch_request",
+      "width": 1,
+      "zero_prefix": 0
+    },
+    "fetch_response_data": {
+      "expression": "dut.fetch_unit.response_data",
+      "path": "top.dut.fetch_unit.response_data",
+      "width": 8,
+      "zero_prefix": 0
+    },
+    "fetch_response_lane": {
+      "expression": "dut.response_lane",
+      "path": "top.dut.response_lane",
+      "width": 4,
+      "zero_prefix": 0
+    },
+    "fetch_response_valid": {
+      "expression": "dut.response_valid",
+      "path": "top.dut.response_valid",
+      "width": 1,
+      "zero_prefix": 0
+    },
+    "fire": {
+      "expression": "fire",
+      "path": "top.fire",
+      "width": 1,
+      "zero_prefix": 0
+    },
+    "flag": {
+      "expression": "dut.F",
+      "path": "top.dut.F",
+      "width": 1,
+      "zero_prefix": 0
+    },
+    "gate_expired": {
+      "expression": "dut.gate_expired",
+      "path": "top.dut.gate_expired",
+      "width": 1,
+      "zero_prefix": 0
+    },
+    "gate_predicate": {
+      "expression": "dut.gate_predicate",
+      "path": "top.dut.gate_predicate",
+      "width": 1,
+      "zero_prefix": 0
+    },
+    "gate_recognize": {
+      "expression": "dut.gate_recognize",
+      "path": "top.dut.gate_recognize",
+      "width": 1,
+      "zero_prefix": 0
+    },
+    "gate_seen": {
+      "expression": "dut.gate_seen",
+      "path": "top.dut.gate_seen",
+      "width": 1,
+      "zero_prefix": 0
+    },
+    "gate_wait_limit": {
+      "expression": "dut.gate_wait_limit",
+      "path": "top.dut.gate_wait_limit",
+      "width": 19,
+      "zero_prefix": 0
+    },
+    "global_veto": {
+      "expression": "dut.global_veto",
+      "path": "top.dut.global_veto",
+      "width": 1,
+      "zero_prefix": 0
+    },
+    "held_valid": {
+      "expression": "dut.held_valid",
+      "path": "top.dut.held_valid",
+      "width": 1,
+      "zero_prefix": 0
+    },
+    "host_illegal": {
+      "expression": "dut.host_illegal",
+      "path": "top.dut.host_illegal",
+      "width": 1,
+      "zero_prefix": 0
+    },
+    "image_address": {
+      "expression": "image_address",
+      "path": "top.image_address",
+      "width": 8,
+      "zero_prefix": 0
+    },
+    "image_data": {
+      "expression": "image_data",
+      "path": "top.image_data",
+      "width": 8,
+      "zero_prefix": 0
+    },
+    "image_we": {
+      "expression": "image_we",
+      "path": "top.image_we",
+      "width": 1,
+      "zero_prefix": 0
+    },
+    "initial_oe": {
+      "expression": "initial_oe",
+      "path": "top.initial_oe",
+      "width": 8,
+      "zero_prefix": 0
+    },
+    "initial_value": {
+      "expression": "initial_value",
+      "path": "top.initial_value",
+      "width": 8,
+      "zero_prefix": 0
+    },
+    "limit_valid": {
+      "expression": "dut.limit_valid",
+      "path": "top.dut.limit_valid",
+      "width": 1,
+      "zero_prefix": 0
+    },
+    "loop0": {
+      "expression": "dut.L0",
+      "path": "top.dut.L0",
+      "width": 5,
+      "zero_prefix": 0
+    },
+    "loop1": {
+      "expression": "dut.L1",
+      "path": "top.dut.L1",
+      "width": 5,
+      "zero_prefix": 0
+    },
+    "nbit": {
+      "expression": "dut.nbit",
+      "path": "top.dut.nbit",
+      "width": 4,
+      "zero_prefix": 0
+    },
+    "now22": {
+      "expression": "dut.Now",
+      "path": "top.dut.Now",
+      "width": 22,
+      "zero_prefix": 0
+    },
+    "observed": {
+      "expression": "observed",
+      "path": "top.observed",
+      "width": 8,
+      "zero_prefix": 0
+    },
+    "open_drain": {
+      "expression": "open_drain",
+      "path": "top.open_drain",
+      "width": 8,
+      "zero_prefix": 0
+    },
+    "pc": {
+      "expression": "dut.pc",
+      "path": "top.dut.pc",
+      "width": 8,
+      "zero_prefix": 0
+    },
+    "peer_oe": {
+      "expression": "peer_oe",
+      "path": "top.peer_oe",
+      "width": 8,
+      "zero_prefix": 0
+    },
+    "peer_value": {
+      "expression": "peer_value",
+      "path": "top.peer_value",
+      "width": 8,
+      "zero_prefix": 0
+    },
+    "phase": {
+      "expression": "dut.phase",
+      "path": "top.dut.phase",
+      "width": 1,
+      "zero_prefix": 0
+    },
+    "phase_missed": {
+      "expression": "dut.phase_missed",
+      "path": "top.dut.phase_missed",
+      "width": 1,
+      "zero_prefix": 0
+    },
+    "pin_oe": {
+      "expression": "pin_oe",
+      "path": "top.pin_oe",
+      "width": 8,
+      "zero_prefix": 0
+    },
+    "pin_value": {
+      "expression": "pin_value",
+      "path": "top.pin_value",
+      "width": 8,
+      "zero_prefix": 0
+    },
+    "raw": {
+      "expression": "raw",
+      "path": "top.raw",
+      "width": 8,
+      "zero_prefix": 0
+    },
+    "reason": {
+      "expression": "reason",
+      "path": "top.reason",
+      "width": 8,
+      "zero_prefix": 0
+    },
+    "reject_now": {
+      "expression": "reject_now",
+      "path": "top.reject_now",
+      "width": 1,
+      "zero_prefix": 0
+    },
+    "reject_reason": {
+      "expression": "dut.reject_reason",
+      "path": "top.dut.reject_reason",
+      "width": 8,
+      "zero_prefix": 0
+    },
+    "remaining": {
+      "expression": "dut.remaining",
+      "path": "top.dut.remaining",
+      "width": 5,
+      "zero_prefix": 0
+    },
+    "retire_intent": {
+      "expression": "dut.retire_intent",
+      "path": "top.dut.retire_intent",
+      "width": 1,
+      "zero_prefix": 0
+    },
+    "row": {
+      "expression": "dut.held_record",
+      "path": "top.dut.held_record",
+      "width": 128,
+      "zero_prefix": 0
+    },
+    "run_ticks": {
+      "expression": "run_ticks",
+      "path": "top.run_ticks",
+      "width": 21,
+      "zero_prefix": 0
+    },
+    "running": {
+      "expression": "running",
+      "path": "top.running",
+      "width": 1,
+      "zero_prefix": 0
+    },
+    "rx_commit_fire": {
+      "expression": "dut.rx_commit_fire",
+      "path": "top.dut.rx_commit_fire",
+      "width": 1,
+      "zero_prefix": 0
+    },
+    "rx_count": {
+      "expression": "rx_count",
+      "path": "top.rx_count",
+      "width": 5,
+      "zero_prefix": 0
+    },
+    "rx_pending": {
+      "expression": "dut.rx_pending_valid",
+      "path": "top.dut.rx_pending_valid",
+      "width": 1,
+      "zero_prefix": 0
+    },
+    "rx_push": {
+      "expression": "dut.rx_push",
+      "path": "top.dut.rx_push",
+      "width": 1,
+      "zero_prefix": 0
+    },
+    "rx_re": {
+      "expression": "rx_re",
+      "path": "top.rx_re",
+      "width": 1,
+      "zero_prefix": 0
+    },
+    "rx_read_address": {
+      "expression": "rx_read_address",
+      "path": "top.rx_read_address",
+      "width": 4,
+      "zero_prefix": 0
+    },
+    "rx_read_data": {
+      "expression": "rx_read_data",
+      "path": "top.rx_read_data",
+      "width": 8,
+      "zero_prefix": 0
+    },
+    "rx_read_valid": {
+      "expression": "rx_read_valid",
+      "path": "top.rx_read_valid",
+      "width": 1,
+      "zero_prefix": 0
+    },
+    "rx_snapshot": {
+      "expression": "dut.rx_pending_data",
+      "path": "top.dut.rx_pending_data",
+      "width": 8,
+      "zero_prefix": 0
+    },
+    "seal": {
+      "expression": "seal",
+      "path": "top.seal",
+      "width": 1,
+      "zero_prefix": 0
+    },
+    "serial_drive": {
+      "expression": "dut.serial_drive",
+      "path": "top.dut.serial_drive",
+      "width": 1,
+      "zero_prefix": 0
+    },
+    "serial_shift": {
+      "expression": "dut.serial_shift",
+      "path": "top.dut.serial_shift",
+      "width": 1,
+      "zero_prefix": 0
+    },
+    "shift": {
+      "expression": "dut.shift_data",
+      "path": "top.dut.shift_data",
+      "width": 8,
+      "zero_prefix": 0
+    },
+    "shift_valid": {
+      "expression": "dut.shift_valid",
+      "path": "top.dut.shift_valid",
+      "width": 1,
+      "zero_prefix": 0
+    },
+    "start": {
+      "expression": "start",
+      "path": "top.start",
+      "width": 1,
+      "zero_prefix": 0
+    },
+    "started": {
+      "expression": "dut.started",
+      "path": "top.dut.started",
+      "width": 1,
+      "zero_prefix": 0
+    },
+    "static_bounds": {
+      "expression": "dut.static_bounds",
+      "path": "top.dut.static_bounds",
+      "width": 1,
+      "zero_prefix": 0
+    },
+    "static_illegal": {
+      "expression": "dut.static_illegal",
+      "path": "top.dut.static_illegal",
+      "width": 1,
+      "zero_prefix": 0
+    },
+    "stop": {
+      "expression": "stop",
+      "path": "top.stop",
+      "width": 1,
+      "zero_prefix": 0
+    },
+    "transition": {
+      "expression": "dut.transition",
+      "path": "top.dut.transition",
+      "width": 1,
+      "zero_prefix": 0
+    },
+    "tx_address": {
+      "expression": "tx_address",
+      "path": "top.tx_address",
+      "width": 4,
+      "zero_prefix": 0
+    },
+    "tx_data": {
+      "expression": "dut.tx_response_data",
+      "path": "top.dut.tx_response_data",
+      "width": 8,
+      "zero_prefix": 0
+    },
+    "tx_input": {
+      "expression": "tx_data",
+      "path": "top.tx_data",
+      "width": 8,
+      "zero_prefix": 0
+    },
+    "tx_load": {
+      "expression": "dut.tx_load",
+      "path": "top.dut.tx_load",
+      "width": 1,
+      "zero_prefix": 0
+    },
+    "tx_pending": {
+      "expression": "dut.tx_pending",
+      "path": "top.dut.tx_pending",
+      "width": 1,
+      "zero_prefix": 0
+    },
+    "tx_request": {
+      "expression": "dut.tx_request",
+      "path": "top.dut.tx_request",
+      "width": 1,
+      "zero_prefix": 0
+    },
+    "tx_response_fire": {
+      "expression": "dut.tx_response_fire",
+      "path": "top.dut.tx_response_fire",
+      "width": 1,
+      "zero_prefix": 0
+    },
+    "tx_response_valid": {
+      "expression": "dut.tx_response_valid",
+      "path": "top.dut.tx_response_valid",
+      "width": 1,
+      "zero_prefix": 0
+    },
+    "tx_we": {
+      "expression": "tx_we",
+      "path": "top.tx_we",
+      "width": 1,
+      "zero_prefix": 0
+    },
+    "wait_count": {
+      "expression": "dut.wait_count",
+      "path": "top.dut.wait_count",
+      "width": 14,
+      "zero_prefix": 0
+    },
+    "wait_reason": {
+      "expression": "dut.wait_busy_reason",
+      "path": "top.dut.wait_busy_reason",
+      "width": 1,
+      "zero_prefix": 0
+    },
+    "wait_seen": {
+      "expression": "dut.wait_seen",
+      "path": "top.dut.wait_seen",
+      "width": 1,
+      "zero_prefix": 0
+    }
+  },
+  "overall_result": "bounded-raw-data-consistent",
+  "procedural_constraints": {
+    "A_attempt_data_reads": 0,
+    "DUT_runs": 0,
+    "authority_reads_or_changes": 0,
+    "exclusive_new_outputs_outside_freezes": true,
+    "input_edits": 0,
+    "input_files_unchanged": true,
+    "project_helper_checker_test_imports_or_execution": 0,
+    "python_stdlib_data_only": true,
+    "shell_commands": 0
+  },
+  "results": [
+    {
+      "callback_field_trajectory_differences": [],
+      "callbacks_in_exact_emission_order": [
+        {
+          "kind": "pin",
+          "observed": "00000000",
+          "peer_oe": "00000000",
+          "peer_value": "00000000",
+          "pin_oe": "xxxxxxxx",
+          "pin_value": "xxxxxxxx",
+          "raw": "xxxxxxxx",
+          "running": "x",
+          "seq": 0,
+          "time_ps": 0
+        },
+        {
+          "kind": "pin",
+          "observed": "xxxxxxxx",
+          "peer_oe": "00000000",
+          "peer_value": "00000000",
+          "pin_oe": "xxxxxxxx",
+          "pin_value": "xxxxxxxx",
+          "raw": "xxxxxxxx",
+          "running": "0",
+          "seq": 1,
+          "time_ps": 25000
+        },
+        {
+          "kind": "pin",
+          "observed": "xxxxxxxx",
+          "peer_oe": "00000000",
+          "peer_value": "00000000",
+          "pin_oe": "00000000",
+          "pin_value": "00000000",
+          "raw": "xxxxxxxx",
+          "running": "0",
+          "seq": 2,
+          "time_ps": 25000
+        },
+        {
+          "kind": "pin",
+          "observed": "xxxxxxxx",
+          "peer_oe": "00000000",
+          "peer_value": "00000000",
+          "pin_oe": "00000000",
+          "pin_value": "00000000",
+          "raw": "11111111",
+          "running": "0",
+          "seq": 3,
+          "time_ps": 25000
+        },
+        {
+          "kind": "pin",
+          "observed": "11111111",
+          "peer_oe": "00000000",
+          "peer_value": "00000000",
+          "pin_oe": "00000000",
+          "pin_value": "00000000",
+          "raw": "11111111",
+          "running": "0",
+          "seq": 5,
+          "time_ps": 75000
+        },
+        {
+          "kind": "pin",
+          "observed": "11111111",
+          "peer_oe": "00000000",
+          "peer_value": "00000000",
+          "pin_oe": "00000001",
+          "pin_value": "00000000",
+          "raw": "11111111",
+          "running": "1",
+          "seq": 42,
+          "time_ps": 1875000
+        },
+        {
+          "kind": "pin",
+          "observed": "11111111",
+          "peer_oe": "00000000",
+          "peer_value": "00000000",
+          "pin_oe": "00000001",
+          "pin_value": "00000000",
+          "raw": "11111110",
+          "running": "1",
+          "seq": 43,
+          "time_ps": 1875000
+        },
+        {
+          "kind": "pin",
+          "observed": "11111110",
+          "peer_oe": "00000000",
+          "peer_value": "00000000",
+          "pin_oe": "00000001",
+          "pin_value": "00000000",
+          "raw": "11111110",
+          "running": "1",
+          "seq": 45,
+          "time_ps": 1925000
+        },
+        {
+          "kind": "pin",
+          "observed": "11111110",
+          "peer_oe": "00000000",
+          "peer_value": "00000000",
+          "pin_oe": "00000001",
+          "pin_value": "00000000",
+          "raw": "11111110",
+          "running": "0",
+          "seq": 64,
+          "time_ps": 2825000
+        },
+        {
+          "kind": "pin",
+          "observed": "11111110",
+          "peer_oe": "00000000",
+          "peer_value": "00000000",
+          "pin_oe": "00000000",
+          "pin_value": "00000000",
+          "raw": "11111110",
+          "running": "0",
+          "seq": 65,
+          "time_ps": 2825000
+        },
+        {
+          "kind": "pin",
+          "observed": "11111110",
+          "peer_oe": "00000000",
+          "peer_value": "00000000",
+          "pin_oe": "00000000",
+          "pin_value": "00000000",
+          "raw": "11111111",
+          "running": "0",
+          "seq": 66,
+          "time_ps": 2825000
+        },
+        {
+          "kind": "pin",
+          "observed": "11111111",
+          "peer_oe": "00000000",
+          "peer_value": "00000000",
+          "pin_oe": "00000000",
+          "pin_value": "00000000",
+          "raw": "11111111",
+          "running": "0",
+          "seq": 68,
+          "time_ps": 2875000
+        }
+      ],
+      "capture": {
+        "edge_count": 77,
+        "first_time_ps": 25001,
+        "last_time_ps": 3825001,
+        "mode": "full-paired",
+        "physical_edge_count": 77,
+        "terminal_tail_edges": 4
+      },
+      "case": "c128-fault00",
+      "counts": {
+        "callback_field_trajectory_comparisons": 49,
+        "edge_field_vcd_joins": 15708,
+        "edge_records": 77,
+        "edge_values_width_checked": 15708,
+        "final_pin_field_vcd_joins": 49,
+        "intermediate_same_time_pin_records": 5,
+        "multi_callback_timestamp_groups": 3,
+        "pin_records": 12,
+        "pin_timestamp_groups": 7,
+        "pin_values_width_checked": 84,
+        "raw_resolution_and_old_sample_comparisons": 238,
+        "registered_continuity_comparisons": 3040,
+        "trace_four_state_values_with_x": 412,
+        "trace_four_state_values_with_z": 0,
+        "trace_records": 89,
+        "vcd_actual_posedges": 77,
+        "vcd_time_batches": 232,
+        "vcd_value_records": 2262
+      },
+      "directory": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/C/minimal-repair-c128-fault00-20261104T085602252096Z",
+      "edge_field_differences": [],
+      "errors": [],
+      "final_callback_field_differences": [],
+      "first_clear": {
+        "edge_id": 1,
+        "physical_time_ps": 25000,
+        "post_running": "0",
+        "pre_clear": "1",
+        "pre_running": "x",
+        "settled_time_ps": 25001
+      },
+      "global_emission_order": [
+        {
+          "kind": "pin",
+          "seq": 0,
+          "time_ps": 0
+        },
+        {
+          "kind": "pin",
+          "seq": 1,
+          "time_ps": 25000
+        },
+        {
+          "kind": "pin",
+          "seq": 2,
+          "time_ps": 25000
+        },
+        {
+          "kind": "pin",
+          "seq": 3,
+          "time_ps": 25000
+        },
+        {
+          "edge_id": 1,
+          "kind": "edge",
+          "seq": 4,
+          "time_ps": 25001
+        },
+        {
+          "kind": "pin",
+          "seq": 5,
+          "time_ps": 75000
+        },
+        {
+          "edge_id": 2,
+          "kind": "edge",
+          "seq": 6,
+          "time_ps": 75001
+        },
+        {
+          "edge_id": 3,
+          "kind": "edge",
+          "seq": 7,
+          "time_ps": 125001
+        },
+        {
+          "edge_id": 4,
+          "kind": "edge",
+          "seq": 8,
+          "time_ps": 175001
+        },
+        {
+          "edge_id": 5,
+          "kind": "edge",
+          "seq": 9,
+          "time_ps": 225001
+        },
+        {
+          "edge_id": 6,
+          "kind": "edge",
+          "seq": 10,
+          "time_ps": 275001
+        },
+        {
+          "edge_id": 7,
+          "kind": "edge",
+          "seq": 11,
+          "time_ps": 325001
+        },
+        {
+          "edge_id": 8,
+          "kind": "edge",
+          "seq": 12,
+          "time_ps": 375001
+        },
+        {
+          "edge_id": 9,
+          "kind": "edge",
+          "seq": 13,
+          "time_ps": 425001
+        },
+        {
+          "edge_id": 10,
+          "kind": "edge",
+          "seq": 14,
+          "time_ps": 475001
+        },
+        {
+          "edge_id": 11,
+          "kind": "edge",
+          "seq": 15,
+          "time_ps": 525001
+        },
+        {
+          "edge_id": 12,
+          "kind": "edge",
+          "seq": 16,
+          "time_ps": 575001
+        },
+        {
+          "edge_id": 13,
+          "kind": "edge",
+          "seq": 17,
+          "time_ps": 625001
+        },
+        {
+          "edge_id": 14,
+          "kind": "edge",
+          "seq": 18,
+          "time_ps": 675001
+        },
+        {
+          "edge_id": 15,
+          "kind": "edge",
+          "seq": 19,
+          "time_ps": 725001
+        },
+        {
+          "edge_id": 16,
+          "kind": "edge",
+          "seq": 20,
+          "time_ps": 775001
+        },
+        {
+          "edge_id": 17,
+          "kind": "edge",
+          "seq": 21,
+          "time_ps": 825001
+        },
+        {
+          "edge_id": 18,
+          "kind": "edge",
+          "seq": 22,
+          "time_ps": 875001
+        },
+        {
+          "edge_id": 19,
+          "kind": "edge",
+          "seq": 23,
+          "time_ps": 925001
+        },
+        {
+          "edge_id": 20,
+          "kind": "edge",
+          "seq": 24,
+          "time_ps": 975001
+        },
+        {
+          "edge_id": 21,
+          "kind": "edge",
+          "seq": 25,
+          "time_ps": 1025001
+        },
+        {
+          "edge_id": 22,
+          "kind": "edge",
+          "seq": 26,
+          "time_ps": 1075001
+        },
+        {
+          "edge_id": 23,
+          "kind": "edge",
+          "seq": 27,
+          "time_ps": 1125001
+        },
+        {
+          "edge_id": 24,
+          "kind": "edge",
+          "seq": 28,
+          "time_ps": 1175001
+        },
+        {
+          "edge_id": 25,
+          "kind": "edge",
+          "seq": 29,
+          "time_ps": 1225001
+        },
+        {
+          "edge_id": 26,
+          "kind": "edge",
+          "seq": 30,
+          "time_ps": 1275001
+        },
+        {
+          "edge_id": 27,
+          "kind": "edge",
+          "seq": 31,
+          "time_ps": 1325001
+        },
+        {
+          "edge_id": 28,
+          "kind": "edge",
+          "seq": 32,
+          "time_ps": 1375001
+        },
+        {
+          "edge_id": 29,
+          "kind": "edge",
+          "seq": 33,
+          "time_ps": 1425001
+        },
+        {
+          "edge_id": 30,
+          "kind": "edge",
+          "seq": 34,
+          "time_ps": 1475001
+        },
+        {
+          "edge_id": 31,
+          "kind": "edge",
+          "seq": 35,
+          "time_ps": 1525001
+        },
+        {
+          "edge_id": 32,
+          "kind": "edge",
+          "seq": 36,
+          "time_ps": 1575001
+        },
+        {
+          "edge_id": 33,
+          "kind": "edge",
+          "seq": 37,
+          "time_ps": 1625001
+        },
+        {
+          "edge_id": 34,
+          "kind": "edge",
+          "seq": 38,
+          "time_ps": 1675001
+        },
+        {
+          "edge_id": 35,
+          "kind": "edge",
+          "seq": 39,
+          "time_ps": 1725001
+        },
+        {
+          "edge_id": 36,
+          "kind": "edge",
+          "seq": 40,
+          "time_ps": 1775001
+        },
+        {
+          "edge_id": 37,
+          "kind": "edge",
+          "seq": 41,
+          "time_ps": 1825001
+        },
+        {
+          "kind": "pin",
+          "seq": 42,
+          "time_ps": 1875000
+        },
+        {
+          "kind": "pin",
+          "seq": 43,
+          "time_ps": 1875000
+        },
+        {
+          "edge_id": 38,
+          "kind": "edge",
+          "seq": 44,
+          "time_ps": 1875001
+        },
+        {
+          "kind": "pin",
+          "seq": 45,
+          "time_ps": 1925000
+        },
+        {
+          "edge_id": 39,
+          "kind": "edge",
+          "seq": 46,
+          "time_ps": 1925001
+        },
+        {
+          "edge_id": 40,
+          "kind": "edge",
+          "seq": 47,
+          "time_ps": 1975001
+        },
+        {
+          "edge_id": 41,
+          "kind": "edge",
+          "seq": 48,
+          "time_ps": 2025001
+        },
+        {
+          "edge_id": 42,
+          "kind": "edge",
+          "seq": 49,
+          "time_ps": 2075001
+        },
+        {
+          "edge_id": 43,
+          "kind": "edge",
+          "seq": 50,
+          "time_ps": 2125001
+        },
+        {
+          "edge_id": 44,
+          "kind": "edge",
+          "seq": 51,
+          "time_ps": 2175001
+        },
+        {
+          "edge_id": 45,
+          "kind": "edge",
+          "seq": 52,
+          "time_ps": 2225001
+        },
+        {
+          "edge_id": 46,
+          "kind": "edge",
+          "seq": 53,
+          "time_ps": 2275001
+        },
+        {
+          "edge_id": 47,
+          "kind": "edge",
+          "seq": 54,
+          "time_ps": 2325001
+        },
+        {
+          "edge_id": 48,
+          "kind": "edge",
+          "seq": 55,
+          "time_ps": 2375001
+        },
+        {
+          "edge_id": 49,
+          "kind": "edge",
+          "seq": 56,
+          "time_ps": 2425001
+        },
+        {
+          "edge_id": 50,
+          "kind": "edge",
+          "seq": 57,
+          "time_ps": 2475001
+        },
+        {
+          "edge_id": 51,
+          "kind": "edge",
+          "seq": 58,
+          "time_ps": 2525001
+        },
+        {
+          "edge_id": 52,
+          "kind": "edge",
+          "seq": 59,
+          "time_ps": 2575001
+        },
+        {
+          "edge_id": 53,
+          "kind": "edge",
+          "seq": 60,
+          "time_ps": 2625001
+        },
+        {
+          "edge_id": 54,
+          "kind": "edge",
+          "seq": 61,
+          "time_ps": 2675001
+        },
+        {
+          "edge_id": 55,
+          "kind": "edge",
+          "seq": 62,
+          "time_ps": 2725001
+        },
+        {
+          "edge_id": 56,
+          "kind": "edge",
+          "seq": 63,
+          "time_ps": 2775001
+        },
+        {
+          "kind": "pin",
+          "seq": 64,
+          "time_ps": 2825000
+        },
+        {
+          "kind": "pin",
+          "seq": 65,
+          "time_ps": 2825000
+        },
+        {
+          "kind": "pin",
+          "seq": 66,
+          "time_ps": 2825000
+        },
+        {
+          "edge_id": 57,
+          "kind": "edge",
+          "seq": 67,
+          "time_ps": 2825001
+        },
+        {
+          "kind": "pin",
+          "seq": 68,
+          "time_ps": 2875000
+        },
+        {
+          "edge_id": 58,
+          "kind": "edge",
+          "seq": 69,
+          "time_ps": 2875001
+        },
+        {
+          "edge_id": 59,
+          "kind": "edge",
+          "seq": 70,
+          "time_ps": 2925001
+        },
+        {
+          "edge_id": 60,
+          "kind": "edge",
+          "seq": 71,
+          "time_ps": 2975001
+        },
+        {
+          "edge_id": 61,
+          "kind": "edge",
+          "seq": 72,
+          "time_ps": 3025001
+        },
+        {
+          "edge_id": 62,
+          "kind": "edge",
+          "seq": 73,
+          "time_ps": 3075001
+        },
+        {
+          "edge_id": 63,
+          "kind": "edge",
+          "seq": 74,
+          "time_ps": 3125001
+        },
+        {
+          "edge_id": 64,
+          "kind": "edge",
+          "seq": 75,
+          "time_ps": 3175001
+        },
+        {
+          "edge_id": 65,
+          "kind": "edge",
+          "seq": 76,
+          "time_ps": 3225001
+        },
+        {
+          "edge_id": 66,
+          "kind": "edge",
+          "seq": 77,
+          "time_ps": 3275001
+        },
+        {
+          "edge_id": 67,
+          "kind": "edge",
+          "seq": 78,
+          "time_ps": 3325001
+        },
+        {
+          "edge_id": 68,
+          "kind": "edge",
+          "seq": 79,
+          "time_ps": 3375001
+        },
+        {
+          "edge_id": 69,
+          "kind": "edge",
+          "seq": 80,
+          "time_ps": 3425001
+        },
+        {
+          "edge_id": 70,
+          "kind": "edge",
+          "seq": 81,
+          "time_ps": 3475001
+        },
+        {
+          "edge_id": 71,
+          "kind": "edge",
+          "seq": 82,
+          "time_ps": 3525001
+        },
+        {
+          "edge_id": 72,
+          "kind": "edge",
+          "seq": 83,
+          "time_ps": 3575001
+        },
+        {
+          "edge_id": 73,
+          "kind": "edge",
+          "seq": 84,
+          "time_ps": 3625001
+        },
+        {
+          "edge_id": 74,
+          "kind": "edge",
+          "seq": 85,
+          "time_ps": 3675001
+        },
+        {
+          "edge_id": 75,
+          "kind": "edge",
+          "seq": 86,
+          "time_ps": 3725001
+        },
+        {
+          "edge_id": 76,
+          "kind": "edge",
+          "seq": 87,
+          "time_ps": 3775001
+        },
+        {
+          "edge_id": 77,
+          "kind": "edge",
+          "seq": 88,
+          "time_ps": 3825001
+        }
+      ],
+      "initial_callback": {
+        "kind": "pin",
+        "observed": "00000000",
+        "peer_oe": "00000000",
+        "peer_value": "00000000",
+        "pin_oe": "xxxxxxxx",
+        "pin_value": "xxxxxxxx",
+        "raw": "xxxxxxxx",
+        "running": "x",
+        "seq": 0,
+        "time_ps": 0
+      },
+      "inputs": {
+        "manifest.json": {
+          "bytes": 333295,
+          "mtime_ns": 1793784791385605346,
+          "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/C/minimal-repair-c128-fault00-20261104T085602252096Z/manifest.json",
+          "sha256": "00a61af91056f473cdb8fcda8b0b5f574ef61eb3241398870d6f33c6c94f6146"
+        },
+        "trace.jsonl": {
+          "bytes": 343020,
+          "mtime_ns": 1793784791352421395,
+          "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/C/minimal-repair-c128-fault00-20261104T085602252096Z/trace.jsonl",
+          "sha256": "d813d575d1b8de7f32f76ba56feea379e7af9d95afd089fd2d3464f59f395e03"
+        },
+        "trace.vcd": {
+          "bytes": 37772,
+          "mtime_ns": 1793784791352421395,
+          "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/C/minimal-repair-c128-fault00-20261104T085602252096Z/trace.vcd",
+          "sha256": "33f496385279d950e4a287943b5454dc39d7bdf95760aefbc747c4148953a18d"
+        }
+      },
+      "intermediate_same_time_callbacks_retained": [
+        {
+          "kind": "pin",
+          "observed": "xxxxxxxx",
+          "peer_oe": "00000000",
+          "peer_value": "00000000",
+          "pin_oe": "xxxxxxxx",
+          "pin_value": "xxxxxxxx",
+          "raw": "xxxxxxxx",
+          "running": "0",
+          "seq": 1,
+          "time_ps": 25000
+        },
+        {
+          "kind": "pin",
+          "observed": "xxxxxxxx",
+          "peer_oe": "00000000",
+          "peer_value": "00000000",
+          "pin_oe": "00000000",
+          "pin_value": "00000000",
+          "raw": "xxxxxxxx",
+          "running": "0",
+          "seq": 2,
+          "time_ps": 25000
+        },
+        {
+          "kind": "pin",
+          "observed": "11111111",
+          "peer_oe": "00000000",
+          "peer_value": "00000000",
+          "pin_oe": "00000001",
+          "pin_value": "00000000",
+          "raw": "11111111",
+          "running": "1",
+          "seq": 42,
+          "time_ps": 1875000
+        },
+        {
+          "kind": "pin",
+          "observed": "11111110",
+          "peer_oe": "00000000",
+          "peer_value": "00000000",
+          "pin_oe": "00000001",
+          "pin_value": "00000000",
+          "raw": "11111110",
+          "running": "0",
+          "seq": 64,
+          "time_ps": 2825000
+        },
+        {
+          "kind": "pin",
+          "observed": "11111110",
+          "peer_oe": "00000000",
+          "peer_value": "00000000",
+          "pin_oe": "00000000",
+          "pin_value": "00000000",
+          "raw": "11111110",
+          "running": "0",
+          "seq": 65,
+          "time_ps": 2825000
+        }
+      ],
+      "raw_resolution_and_old_sample_differences": [],
+      "result": "bounded-raw-data-consistent",
+      "same_time_final_callback_joins": [
+        {
+          "callback_count": 1,
+          "seq": 0,
+          "time_ps": 0,
+          "vcd_final_equal": true
+        },
+        {
+          "callback_count": 3,
+          "seq": 3,
+          "time_ps": 25000,
+          "vcd_final_equal": true
+        },
+        {
+          "callback_count": 1,
+          "seq": 5,
+          "time_ps": 75000,
+          "vcd_final_equal": true
+        },
+        {
+          "callback_count": 2,
+          "seq": 43,
+          "time_ps": 1875000,
+          "vcd_final_equal": true
+        },
+        {
+          "callback_count": 1,
+          "seq": 45,
+          "time_ps": 1925000,
+          "vcd_final_equal": true
+        },
+        {
+          "callback_count": 3,
+          "seq": 66,
+          "time_ps": 2825000,
+          "vcd_final_equal": true
+        },
+        {
+          "callback_count": 1,
+          "seq": 68,
+          "time_ps": 2875000,
+          "vcd_final_equal": true
+        }
+      ],
+      "t0_unknown_fields": {
+        "pin_oe": "xxxxxxxx",
+        "pin_value": "xxxxxxxx",
+        "raw": "xxxxxxxx",
+        "running": "x"
+      },
+      "terminal_transitions": [
+        {
+          "edge_id": 57,
+          "post_pin_oe": "00000000",
+          "pre_rx_re": "0",
+          "pre_tx_pending": "0",
+          "reason": "00010011",
+          "run_ticks_post": "000000000000000010011",
+          "run_ticks_pre": "000000000000000010010",
+          "time_ps": 2825001
+        }
+      ],
+      "width_errors": []
+    },
+    {
+      "callback_field_trajectory_differences": [],
+      "callbacks_in_exact_emission_order": [
+        {
+          "kind": "pin",
+          "observed": "00000000",
+          "peer_oe": "00000000",
+          "peer_value": "00000000",
+          "pin_oe": "xxxxxxxx",
+          "pin_value": "xxxxxxxx",
+          "raw": "xxxxxxxx",
+          "running": "x",
+          "seq": 0,
+          "time_ps": 0
+        },
+        {
+          "kind": "pin",
+          "observed": "xxxxxxxx",
+          "peer_oe": "00000000",
+          "peer_value": "00000000",
+          "pin_oe": "xxxxxxxx",
+          "pin_value": "xxxxxxxx",
+          "raw": "xxxxxxxx",
+          "running": "0",
+          "seq": 1,
+          "time_ps": 25000
+        },
+        {
+          "kind": "pin",
+          "observed": "xxxxxxxx",
+          "peer_oe": "00000000",
+          "peer_value": "00000000",
+          "pin_oe": "00000000",
+          "pin_value": "00000000",
+          "raw": "xxxxxxxx",
+          "running": "0",
+          "seq": 2,
+          "time_ps": 25000
+        },
+        {
+          "kind": "pin",
+          "observed": "xxxxxxxx",
+          "peer_oe": "00000000",
+          "peer_value": "00000000",
+          "pin_oe": "00000000",
+          "pin_value": "00000000",
+          "raw": "11111111",
+          "running": "0",
+          "seq": 3,
+          "time_ps": 25000
+        },
+        {
+          "kind": "pin",
+          "observed": "11111111",
+          "peer_oe": "00000000",
+          "peer_value": "00000000",
+          "pin_oe": "00000000",
+          "pin_value": "00000000",
+          "raw": "11111111",
+          "running": "0",
+          "seq": 5,
+          "time_ps": 75000
+        },
+        {
+          "kind": "pin",
+          "observed": "11111111",
+          "peer_oe": "00000000",
+          "peer_value": "00000000",
+          "pin_oe": "00000001",
+          "pin_value": "00000000",
+          "raw": "11111111",
+          "running": "1",
+          "seq": 42,
+          "time_ps": 1875000
+        },
+        {
+          "kind": "pin",
+          "observed": "11111111",
+          "peer_oe": "00000000",
+          "peer_value": "00000000",
+          "pin_oe": "00000001",
+          "pin_value": "00000000",
+          "raw": "11111110",
+          "running": "1",
+          "seq": 43,
+          "time_ps": 1875000
+        },
+        {
+          "kind": "pin",
+          "observed": "11111110",
+          "peer_oe": "00000000",
+          "peer_value": "00000000",
+          "pin_oe": "00000001",
+          "pin_value": "00000000",
+          "raw": "11111110",
+          "running": "1",
+          "seq": 45,
+          "time_ps": 1925000
+        },
+        {
+          "kind": "pin",
+          "observed": "11111110",
+          "peer_oe": "00000000",
+          "peer_value": "00000000",
+          "pin_oe": "00000001",
+          "pin_value": "00000000",
+          "raw": "11111110",
+          "running": "0",
+          "seq": 64,
+          "time_ps": 2825000
+        },
+        {
+          "kind": "pin",
+          "observed": "11111110",
+          "peer_oe": "00000000",
+          "peer_value": "00000000",
+          "pin_oe": "00000000",
+          "pin_value": "00000000",
+          "raw": "11111110",
+          "running": "0",
+          "seq": 65,
+          "time_ps": 2825000
+        },
+        {
+          "kind": "pin",
+          "observed": "11111110",
+          "peer_oe": "00000000",
+          "peer_value": "00000000",
+          "pin_oe": "00000000",
+          "pin_value": "00000000",
+          "raw": "11111111",
+          "running": "0",
+          "seq": 66,
+          "time_ps": 2825000
+        },
+        {
+          "kind": "pin",
+          "observed": "11111111",
+          "peer_oe": "00000000",
+          "peer_value": "00000000",
+          "pin_oe": "00000000",
+          "pin_value": "00000000",
+          "raw": "11111111",
+          "running": "0",
+          "seq": 68,
+          "time_ps": 2875000
+        }
+      ],
+      "capture": {
+        "edge_count": 77,
+        "first_time_ps": 25001,
+        "last_time_ps": 3825001,
+        "mode": "full-paired",
+        "physical_edge_count": 77,
+        "terminal_tail_edges": 4
+      },
+      "case": "c128-fault01",
+      "counts": {
+        "callback_field_trajectory_comparisons": 49,
+        "edge_field_vcd_joins": 15708,
+        "edge_records": 77,
+        "edge_values_width_checked": 15708,
+        "final_pin_field_vcd_joins": 49,
+        "intermediate_same_time_pin_records": 5,
+        "multi_callback_timestamp_groups": 3,
+        "pin_records": 12,
+        "pin_timestamp_groups": 7,
+        "pin_values_width_checked": 84,
+        "raw_resolution_and_old_sample_comparisons": 238,
+        "registered_continuity_comparisons": 3040,
+        "trace_four_state_values_with_x": 412,
+        "trace_four_state_values_with_z": 0,
+        "trace_records": 89,
+        "vcd_actual_posedges": 77,
+        "vcd_time_batches": 232,
+        "vcd_value_records": 2270
+      },
+      "directory": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/C/minimal-repair-c128-fault01-20261104T085602252096Z",
+      "edge_field_differences": [],
+      "errors": [],
+      "final_callback_field_differences": [],
+      "first_clear": {
+        "edge_id": 1,
+        "physical_time_ps": 25000,
+        "post_running": "0",
+        "pre_clear": "1",
+        "pre_running": "x",
+        "settled_time_ps": 25001
+      },
+      "global_emission_order": [
+        {
+          "kind": "pin",
+          "seq": 0,
+          "time_ps": 0
+        },
+        {
+          "kind": "pin",
+          "seq": 1,
+          "time_ps": 25000
+        },
+        {
+          "kind": "pin",
+          "seq": 2,
+          "time_ps": 25000
+        },
+        {
+          "kind": "pin",
+          "seq": 3,
+          "time_ps": 25000
+        },
+        {
+          "edge_id": 1,
+          "kind": "edge",
+          "seq": 4,
+          "time_ps": 25001
+        },
+        {
+          "kind": "pin",
+          "seq": 5,
+          "time_ps": 75000
+        },
+        {
+          "edge_id": 2,
+          "kind": "edge",
+          "seq": 6,
+          "time_ps": 75001
+        },
+        {
+          "edge_id": 3,
+          "kind": "edge",
+          "seq": 7,
+          "time_ps": 125001
+        },
+        {
+          "edge_id": 4,
+          "kind": "edge",
+          "seq": 8,
+          "time_ps": 175001
+        },
+        {
+          "edge_id": 5,
+          "kind": "edge",
+          "seq": 9,
+          "time_ps": 225001
+        },
+        {
+          "edge_id": 6,
+          "kind": "edge",
+          "seq": 10,
+          "time_ps": 275001
+        },
+        {
+          "edge_id": 7,
+          "kind": "edge",
+          "seq": 11,
+          "time_ps": 325001
+        },
+        {
+          "edge_id": 8,
+          "kind": "edge",
+          "seq": 12,
+          "time_ps": 375001
+        },
+        {
+          "edge_id": 9,
+          "kind": "edge",
+          "seq": 13,
+          "time_ps": 425001
+        },
+        {
+          "edge_id": 10,
+          "kind": "edge",
+          "seq": 14,
+          "time_ps": 475001
+        },
+        {
+          "edge_id": 11,
+          "kind": "edge",
+          "seq": 15,
+          "time_ps": 525001
+        },
+        {
+          "edge_id": 12,
+          "kind": "edge",
+          "seq": 16,
+          "time_ps": 575001
+        },
+        {
+          "edge_id": 13,
+          "kind": "edge",
+          "seq": 17,
+          "time_ps": 625001
+        },
+        {
+          "edge_id": 14,
+          "kind": "edge",
+          "seq": 18,
+          "time_ps": 675001
+        },
+        {
+          "edge_id": 15,
+          "kind": "edge",
+          "seq": 19,
+          "time_ps": 725001
+        },
+        {
+          "edge_id": 16,
+          "kind": "edge",
+          "seq": 20,
+          "time_ps": 775001
+        },
+        {
+          "edge_id": 17,
+          "kind": "edge",
+          "seq": 21,
+          "time_ps": 825001
+        },
+        {
+          "edge_id": 18,
+          "kind": "edge",
+          "seq": 22,
+          "time_ps": 875001
+        },
+        {
+          "edge_id": 19,
+          "kind": "edge",
+          "seq": 23,
+          "time_ps": 925001
+        },
+        {
+          "edge_id": 20,
+          "kind": "edge",
+          "seq": 24,
+          "time_ps": 975001
+        },
+        {
+          "edge_id": 21,
+          "kind": "edge",
+          "seq": 25,
+          "time_ps": 1025001
+        },
+        {
+          "edge_id": 22,
+          "kind": "edge",
+          "seq": 26,
+          "time_ps": 1075001
+        },
+        {
+          "edge_id": 23,
+          "kind": "edge",
+          "seq": 27,
+          "time_ps": 1125001
+        },
+        {
+          "edge_id": 24,
+          "kind": "edge",
+          "seq": 28,
+          "time_ps": 1175001
+        },
+        {
+          "edge_id": 25,
+          "kind": "edge",
+          "seq": 29,
+          "time_ps": 1225001
+        },
+        {
+          "edge_id": 26,
+          "kind": "edge",
+          "seq": 30,
+          "time_ps": 1275001
+        },
+        {
+          "edge_id": 27,
+          "kind": "edge",
+          "seq": 31,
+          "time_ps": 1325001
+        },
+        {
+          "edge_id": 28,
+          "kind": "edge",
+          "seq": 32,
+          "time_ps": 1375001
+        },
+        {
+          "edge_id": 29,
+          "kind": "edge",
+          "seq": 33,
+          "time_ps": 1425001
+        },
+        {
+          "edge_id": 30,
+          "kind": "edge",
+          "seq": 34,
+          "time_ps": 1475001
+        },
+        {
+          "edge_id": 31,
+          "kind": "edge",
+          "seq": 35,
+          "time_ps": 1525001
+        },
+        {
+          "edge_id": 32,
+          "kind": "edge",
+          "seq": 36,
+          "time_ps": 1575001
+        },
+        {
+          "edge_id": 33,
+          "kind": "edge",
+          "seq": 37,
+          "time_ps": 1625001
+        },
+        {
+          "edge_id": 34,
+          "kind": "edge",
+          "seq": 38,
+          "time_ps": 1675001
+        },
+        {
+          "edge_id": 35,
+          "kind": "edge",
+          "seq": 39,
+          "time_ps": 1725001
+        },
+        {
+          "edge_id": 36,
+          "kind": "edge",
+          "seq": 40,
+          "time_ps": 1775001
+        },
+        {
+          "edge_id": 37,
+          "kind": "edge",
+          "seq": 41,
+          "time_ps": 1825001
+        },
+        {
+          "kind": "pin",
+          "seq": 42,
+          "time_ps": 1875000
+        },
+        {
+          "kind": "pin",
+          "seq": 43,
+          "time_ps": 1875000
+        },
+        {
+          "edge_id": 38,
+          "kind": "edge",
+          "seq": 44,
+          "time_ps": 1875001
+        },
+        {
+          "kind": "pin",
+          "seq": 45,
+          "time_ps": 1925000
+        },
+        {
+          "edge_id": 39,
+          "kind": "edge",
+          "seq": 46,
+          "time_ps": 1925001
+        },
+        {
+          "edge_id": 40,
+          "kind": "edge",
+          "seq": 47,
+          "time_ps": 1975001
+        },
+        {
+          "edge_id": 41,
+          "kind": "edge",
+          "seq": 48,
+          "time_ps": 2025001
+        },
+        {
+          "edge_id": 42,
+          "kind": "edge",
+          "seq": 49,
+          "time_ps": 2075001
+        },
+        {
+          "edge_id": 43,
+          "kind": "edge",
+          "seq": 50,
+          "time_ps": 2125001
+        },
+        {
+          "edge_id": 44,
+          "kind": "edge",
+          "seq": 51,
+          "time_ps": 2175001
+        },
+        {
+          "edge_id": 45,
+          "kind": "edge",
+          "seq": 52,
+          "time_ps": 2225001
+        },
+        {
+          "edge_id": 46,
+          "kind": "edge",
+          "seq": 53,
+          "time_ps": 2275001
+        },
+        {
+          "edge_id": 47,
+          "kind": "edge",
+          "seq": 54,
+          "time_ps": 2325001
+        },
+        {
+          "edge_id": 48,
+          "kind": "edge",
+          "seq": 55,
+          "time_ps": 2375001
+        },
+        {
+          "edge_id": 49,
+          "kind": "edge",
+          "seq": 56,
+          "time_ps": 2425001
+        },
+        {
+          "edge_id": 50,
+          "kind": "edge",
+          "seq": 57,
+          "time_ps": 2475001
+        },
+        {
+          "edge_id": 51,
+          "kind": "edge",
+          "seq": 58,
+          "time_ps": 2525001
+        },
+        {
+          "edge_id": 52,
+          "kind": "edge",
+          "seq": 59,
+          "time_ps": 2575001
+        },
+        {
+          "edge_id": 53,
+          "kind": "edge",
+          "seq": 60,
+          "time_ps": 2625001
+        },
+        {
+          "edge_id": 54,
+          "kind": "edge",
+          "seq": 61,
+          "time_ps": 2675001
+        },
+        {
+          "edge_id": 55,
+          "kind": "edge",
+          "seq": 62,
+          "time_ps": 2725001
+        },
+        {
+          "edge_id": 56,
+          "kind": "edge",
+          "seq": 63,
+          "time_ps": 2775001
+        },
+        {
+          "kind": "pin",
+          "seq": 64,
+          "time_ps": 2825000
+        },
+        {
+          "kind": "pin",
+          "seq": 65,
+          "time_ps": 2825000
+        },
+        {
+          "kind": "pin",
+          "seq": 66,
+          "time_ps": 2825000
+        },
+        {
+          "edge_id": 57,
+          "kind": "edge",
+          "seq": 67,
+          "time_ps": 2825001
+        },
+        {
+          "kind": "pin",
+          "seq": 68,
+          "time_ps": 2875000
+        },
+        {
+          "edge_id": 58,
+          "kind": "edge",
+          "seq": 69,
+          "time_ps": 2875001
+        },
+        {
+          "edge_id": 59,
+          "kind": "edge",
+          "seq": 70,
+          "time_ps": 2925001
+        },
+        {
+          "edge_id": 60,
+          "kind": "edge",
+          "seq": 71,
+          "time_ps": 2975001
+        },
+        {
+          "edge_id": 61,
+          "kind": "edge",
+          "seq": 72,
+          "time_ps": 3025001
+        },
+        {
+          "edge_id": 62,
+          "kind": "edge",
+          "seq": 73,
+          "time_ps": 3075001
+        },
+        {
+          "edge_id": 63,
+          "kind": "edge",
+          "seq": 74,
+          "time_ps": 3125001
+        },
+        {
+          "edge_id": 64,
+          "kind": "edge",
+          "seq": 75,
+          "time_ps": 3175001
+        },
+        {
+          "edge_id": 65,
+          "kind": "edge",
+          "seq": 76,
+          "time_ps": 3225001
+        },
+        {
+          "edge_id": 66,
+          "kind": "edge",
+          "seq": 77,
+          "time_ps": 3275001
+        },
+        {
+          "edge_id": 67,
+          "kind": "edge",
+          "seq": 78,
+          "time_ps": 3325001
+        },
+        {
+          "edge_id": 68,
+          "kind": "edge",
+          "seq": 79,
+          "time_ps": 3375001
+        },
+        {
+          "edge_id": 69,
+          "kind": "edge",
+          "seq": 80,
+          "time_ps": 3425001
+        },
+        {
+          "edge_id": 70,
+          "kind": "edge",
+          "seq": 81,
+          "time_ps": 3475001
+        },
+        {
+          "edge_id": 71,
+          "kind": "edge",
+          "seq": 82,
+          "time_ps": 3525001
+        },
+        {
+          "edge_id": 72,
+          "kind": "edge",
+          "seq": 83,
+          "time_ps": 3575001
+        },
+        {
+          "edge_id": 73,
+          "kind": "edge",
+          "seq": 84,
+          "time_ps": 3625001
+        },
+        {
+          "edge_id": 74,
+          "kind": "edge",
+          "seq": 85,
+          "time_ps": 3675001
+        },
+        {
+          "edge_id": 75,
+          "kind": "edge",
+          "seq": 86,
+          "time_ps": 3725001
+        },
+        {
+          "edge_id": 76,
+          "kind": "edge",
+          "seq": 87,
+          "time_ps": 3775001
+        },
+        {
+          "edge_id": 77,
+          "kind": "edge",
+          "seq": 88,
+          "time_ps": 3825001
+        }
+      ],
+      "initial_callback": {
+        "kind": "pin",
+        "observed": "00000000",
+        "peer_oe": "00000000",
+        "peer_value": "00000000",
+        "pin_oe": "xxxxxxxx",
+        "pin_value": "xxxxxxxx",
+        "raw": "xxxxxxxx",
+        "running": "x",
+        "seq": 0,
+        "time_ps": 0
+      },
+      "inputs": {
+        "manifest.json": {
+          "bytes": 333295,
+          "mtime_ns": 1793784826430789927,
+          "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/C/minimal-repair-c128-fault01-20261104T085602252096Z/manifest.json",
+          "sha256": "e05e3a0219234442eaaf559751f4f01f73e9f8383a74577c990d21c300c06b52"
+        },
+        "trace.jsonl": {
+          "bytes": 343020,
+          "mtime_ns": 1793784826396749826,
+          "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/C/minimal-repair-c128-fault01-20261104T085602252096Z/trace.jsonl",
+          "sha256": "1ffe8169ae2c3cd35ed0aa5cf3cff29ccbe1fb6d3b380f7aad4982c4b9ea2726"
+        },
+        "trace.vcd": {
+          "bytes": 37866,
+          "mtime_ns": 1793784826396749826,
+          "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/C/minimal-repair-c128-fault01-20261104T085602252096Z/trace.vcd",
+          "sha256": "73296fd240eeddf7fda1dde71a27137fdf17e32579847b994e1b8cffdfd17b4a"
+        }
+      },
+      "intermediate_same_time_callbacks_retained": [
+        {
+          "kind": "pin",
+          "observed": "xxxxxxxx",
+          "peer_oe": "00000000",
+          "peer_value": "00000000",
+          "pin_oe": "xxxxxxxx",
+          "pin_value": "xxxxxxxx",
+          "raw": "xxxxxxxx",
+          "running": "0",
+          "seq": 1,
+          "time_ps": 25000
+        },
+        {
+          "kind": "pin",
+          "observed": "xxxxxxxx",
+          "peer_oe": "00000000",
+          "peer_value": "00000000",
+          "pin_oe": "00000000",
+          "pin_value": "00000000",
+          "raw": "xxxxxxxx",
+          "running": "0",
+          "seq": 2,
+          "time_ps": 25000
+        },
+        {
+          "kind": "pin",
+          "observed": "11111111",
+          "peer_oe": "00000000",
+          "peer_value": "00000000",
+          "pin_oe": "00000001",
+          "pin_value": "00000000",
+          "raw": "11111111",
+          "running": "1",
+          "seq": 42,
+          "time_ps": 1875000
+        },
+        {
+          "kind": "pin",
+          "observed": "11111110",
+          "peer_oe": "00000000",
+          "peer_value": "00000000",
+          "pin_oe": "00000001",
+          "pin_value": "00000000",
+          "raw": "11111110",
+          "running": "0",
+          "seq": 64,
+          "time_ps": 2825000
+        },
+        {
+          "kind": "pin",
+          "observed": "11111110",
+          "peer_oe": "00000000",
+          "peer_value": "00000000",
+          "pin_oe": "00000000",
+          "pin_value": "00000000",
+          "raw": "11111110",
+          "running": "0",
+          "seq": 65,
+          "time_ps": 2825000
+        }
+      ],
+      "raw_resolution_and_old_sample_differences": [],
+      "result": "bounded-raw-data-consistent",
+      "same_time_final_callback_joins": [
+        {
+          "callback_count": 1,
+          "seq": 0,
+          "time_ps": 0,
+          "vcd_final_equal": true
+        },
+        {
+          "callback_count": 3,
+          "seq": 3,
+          "time_ps": 25000,
+          "vcd_final_equal": true
+        },
+        {
+          "callback_count": 1,
+          "seq": 5,
+          "time_ps": 75000,
+          "vcd_final_equal": true
+        },
+        {
+          "callback_count": 2,
+          "seq": 43,
+          "time_ps": 1875000,
+          "vcd_final_equal": true
+        },
+        {
+          "callback_count": 1,
+          "seq": 45,
+          "time_ps": 1925000,
+          "vcd_final_equal": true
+        },
+        {
+          "callback_count": 3,
+          "seq": 66,
+          "time_ps": 2825000,
+          "vcd_final_equal": true
+        },
+        {
+          "callback_count": 1,
+          "seq": 68,
+          "time_ps": 2875000,
+          "vcd_final_equal": true
+        }
+      ],
+      "t0_unknown_fields": {
+        "pin_oe": "xxxxxxxx",
+        "pin_value": "xxxxxxxx",
+        "raw": "xxxxxxxx",
+        "running": "x"
+      },
+      "terminal_transitions": [
+        {
+          "edge_id": 57,
+          "post_pin_oe": "00000000",
+          "pre_rx_re": "0",
+          "pre_tx_pending": "0",
+          "reason": "00010011",
+          "run_ticks_post": "000000000000000010011",
+          "run_ticks_pre": "000000000000000010010",
+          "time_ps": 2825001
+        }
+      ],
+      "width_errors": []
+    },
+    {
+      "callback_field_trajectory_differences": [],
+      "callbacks_in_exact_emission_order": [
+        {
+          "kind": "pin",
+          "observed": "00000000",
+          "peer_oe": "00000000",
+          "peer_value": "00000000",
+          "pin_oe": "xxxxxxxx",
+          "pin_value": "xxxxxxxx",
+          "raw": "xxxxxxxx",
+          "running": "x",
+          "seq": 0,
+          "time_ps": 0
+        },
+        {
+          "kind": "pin",
+          "observed": "xxxxxxxx",
+          "peer_oe": "00000000",
+          "peer_value": "00000000",
+          "pin_oe": "xxxxxxxx",
+          "pin_value": "xxxxxxxx",
+          "raw": "xxxxxxxx",
+          "running": "0",
+          "seq": 1,
+          "time_ps": 25000
+        },
+        {
+          "kind": "pin",
+          "observed": "xxxxxxxx",
+          "peer_oe": "00000000",
+          "peer_value": "00000000",
+          "pin_oe": "00000000",
+          "pin_value": "00000000",
+          "raw": "xxxxxxxx",
+          "running": "0",
+          "seq": 2,
+          "time_ps": 25000
+        },
+        {
+          "kind": "pin",
+          "observed": "xxxxxxxx",
+          "peer_oe": "00000000",
+          "peer_value": "00000000",
+          "pin_oe": "00000000",
+          "pin_value": "00000000",
+          "raw": "11111111",
+          "running": "0",
+          "seq": 3,
+          "time_ps": 25000
+        },
+        {
+          "kind": "pin",
+          "observed": "11111111",
+          "peer_oe": "00000000",
+          "peer_value": "00000000",
+          "pin_oe": "00000000",
+          "pin_value": "00000000",
+          "raw": "11111111",
+          "running": "0",
+          "seq": 5,
+          "time_ps": 75000
+        },
+        {
+          "kind": "pin",
+          "observed": "11111111",
+          "peer_oe": "00000000",
+          "peer_value": "00000000",
+          "pin_oe": "00000001",
+          "pin_value": "00000000",
+          "raw": "11111111",
+          "running": "1",
+          "seq": 42,
+          "time_ps": 1875000
+        },
+        {
+          "kind": "pin",
+          "observed": "11111111",
+          "peer_oe": "00000000",
+          "peer_value": "00000000",
+          "pin_oe": "00000001",
+          "pin_value": "00000000",
+          "raw": "11111110",
+          "running": "1",
+          "seq": 43,
+          "time_ps": 1875000
+        },
+        {
+          "kind": "pin",
+          "observed": "11111110",
+          "peer_oe": "00000000",
+          "peer_value": "00000000",
+          "pin_oe": "00000001",
+          "pin_value": "00000000",
+          "raw": "11111110",
+          "running": "1",
+          "seq": 45,
+          "time_ps": 1925000
+        },
+        {
+          "kind": "pin",
+          "observed": "11111110",
+          "peer_oe": "00000000",
+          "peer_value": "00000000",
+          "pin_oe": "00000001",
+          "pin_value": "00000000",
+          "raw": "11111110",
+          "running": "0",
+          "seq": 64,
+          "time_ps": 2825000
+        },
+        {
+          "kind": "pin",
+          "observed": "11111110",
+          "peer_oe": "00000000",
+          "peer_value": "00000000",
+          "pin_oe": "00000000",
+          "pin_value": "00000000",
+          "raw": "11111110",
+          "running": "0",
+          "seq": 65,
+          "time_ps": 2825000
+        },
+        {
+          "kind": "pin",
+          "observed": "11111110",
+          "peer_oe": "00000000",
+          "peer_value": "00000000",
+          "pin_oe": "00000000",
+          "pin_value": "00000000",
+          "raw": "11111111",
+          "running": "0",
+          "seq": 66,
+          "time_ps": 2825000
+        },
+        {
+          "kind": "pin",
+          "observed": "11111111",
+          "peer_oe": "00000000",
+          "peer_value": "00000000",
+          "pin_oe": "00000000",
+          "pin_value": "00000000",
+          "raw": "11111111",
+          "running": "0",
+          "seq": 68,
+          "time_ps": 2875000
+        }
+      ],
+      "capture": {
+        "edge_count": 77,
+        "first_time_ps": 25001,
+        "last_time_ps": 3825001,
+        "mode": "full-paired",
+        "physical_edge_count": 77,
+        "terminal_tail_edges": 4
+      },
+      "case": "c128-fault-unused11",
+      "counts": {
+        "callback_field_trajectory_comparisons": 49,
+        "edge_field_vcd_joins": 15708,
+        "edge_records": 77,
+        "edge_values_width_checked": 15708,
+        "final_pin_field_vcd_joins": 49,
+        "intermediate_same_time_pin_records": 5,
+        "multi_callback_timestamp_groups": 3,
+        "pin_records": 12,
+        "pin_timestamp_groups": 7,
+        "pin_values_width_checked": 84,
+        "raw_resolution_and_old_sample_comparisons": 238,
+        "registered_continuity_comparisons": 3040,
+        "trace_four_state_values_with_x": 412,
+        "trace_four_state_values_with_z": 0,
+        "trace_records": 89,
+        "vcd_actual_posedges": 77,
+        "vcd_time_batches": 232,
+        "vcd_value_records": 2273
+      },
+      "directory": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/C/minimal-repair-c128-fault-unused11-20261104T085602252096Z",
+      "edge_field_differences": [],
+      "errors": [],
+      "final_callback_field_differences": [],
+      "first_clear": {
+        "edge_id": 1,
+        "physical_time_ps": 25000,
+        "post_running": "0",
+        "pre_clear": "1",
+        "pre_running": "x",
+        "settled_time_ps": 25001
+      },
+      "global_emission_order": [
+        {
+          "kind": "pin",
+          "seq": 0,
+          "time_ps": 0
+        },
+        {
+          "kind": "pin",
+          "seq": 1,
+          "time_ps": 25000
+        },
+        {
+          "kind": "pin",
+          "seq": 2,
+          "time_ps": 25000
+        },
+        {
+          "kind": "pin",
+          "seq": 3,
+          "time_ps": 25000
+        },
+        {
+          "edge_id": 1,
+          "kind": "edge",
+          "seq": 4,
+          "time_ps": 25001
+        },
+        {
+          "kind": "pin",
+          "seq": 5,
+          "time_ps": 75000
+        },
+        {
+          "edge_id": 2,
+          "kind": "edge",
+          "seq": 6,
+          "time_ps": 75001
+        },
+        {
+          "edge_id": 3,
+          "kind": "edge",
+          "seq": 7,
+          "time_ps": 125001
+        },
+        {
+          "edge_id": 4,
+          "kind": "edge",
+          "seq": 8,
+          "time_ps": 175001
+        },
+        {
+          "edge_id": 5,
+          "kind": "edge",
+          "seq": 9,
+          "time_ps": 225001
+        },
+        {
+          "edge_id": 6,
+          "kind": "edge",
+          "seq": 10,
+          "time_ps": 275001
+        },
+        {
+          "edge_id": 7,
+          "kind": "edge",
+          "seq": 11,
+          "time_ps": 325001
+        },
+        {
+          "edge_id": 8,
+          "kind": "edge",
+          "seq": 12,
+          "time_ps": 375001
+        },
+        {
+          "edge_id": 9,
+          "kind": "edge",
+          "seq": 13,
+          "time_ps": 425001
+        },
+        {
+          "edge_id": 10,
+          "kind": "edge",
+          "seq": 14,
+          "time_ps": 475001
+        },
+        {
+          "edge_id": 11,
+          "kind": "edge",
+          "seq": 15,
+          "time_ps": 525001
+        },
+        {
+          "edge_id": 12,
+          "kind": "edge",
+          "seq": 16,
+          "time_ps": 575001
+        },
+        {
+          "edge_id": 13,
+          "kind": "edge",
+          "seq": 17,
+          "time_ps": 625001
+        },
+        {
+          "edge_id": 14,
+          "kind": "edge",
+          "seq": 18,
+          "time_ps": 675001
+        },
+        {
+          "edge_id": 15,
+          "kind": "edge",
+          "seq": 19,
+          "time_ps": 725001
+        },
+        {
+          "edge_id": 16,
+          "kind": "edge",
+          "seq": 20,
+          "time_ps": 775001
+        },
+        {
+          "edge_id": 17,
+          "kind": "edge",
+          "seq": 21,
+          "time_ps": 825001
+        },
+        {
+          "edge_id": 18,
+          "kind": "edge",
+          "seq": 22,
+          "time_ps": 875001
+        },
+        {
+          "edge_id": 19,
+          "kind": "edge",
+          "seq": 23,
+          "time_ps": 925001
+        },
+        {
+          "edge_id": 20,
+          "kind": "edge",
+          "seq": 24,
+          "time_ps": 975001
+        },
+        {
+          "edge_id": 21,
+          "kind": "edge",
+          "seq": 25,
+          "time_ps": 1025001
+        },
+        {
+          "edge_id": 22,
+          "kind": "edge",
+          "seq": 26,
+          "time_ps": 1075001
+        },
+        {
+          "edge_id": 23,
+          "kind": "edge",
+          "seq": 27,
+          "time_ps": 1125001
+        },
+        {
+          "edge_id": 24,
+          "kind": "edge",
+          "seq": 28,
+          "time_ps": 1175001
+        },
+        {
+          "edge_id": 25,
+          "kind": "edge",
+          "seq": 29,
+          "time_ps": 1225001
+        },
+        {
+          "edge_id": 26,
+          "kind": "edge",
+          "seq": 30,
+          "time_ps": 1275001
+        },
+        {
+          "edge_id": 27,
+          "kind": "edge",
+          "seq": 31,
+          "time_ps": 1325001
+        },
+        {
+          "edge_id": 28,
+          "kind": "edge",
+          "seq": 32,
+          "time_ps": 1375001
+        },
+        {
+          "edge_id": 29,
+          "kind": "edge",
+          "seq": 33,
+          "time_ps": 1425001
+        },
+        {
+          "edge_id": 30,
+          "kind": "edge",
+          "seq": 34,
+          "time_ps": 1475001
+        },
+        {
+          "edge_id": 31,
+          "kind": "edge",
+          "seq": 35,
+          "time_ps": 1525001
+        },
+        {
+          "edge_id": 32,
+          "kind": "edge",
+          "seq": 36,
+          "time_ps": 1575001
+        },
+        {
+          "edge_id": 33,
+          "kind": "edge",
+          "seq": 37,
+          "time_ps": 1625001
+        },
+        {
+          "edge_id": 34,
+          "kind": "edge",
+          "seq": 38,
+          "time_ps": 1675001
+        },
+        {
+          "edge_id": 35,
+          "kind": "edge",
+          "seq": 39,
+          "time_ps": 1725001
+        },
+        {
+          "edge_id": 36,
+          "kind": "edge",
+          "seq": 40,
+          "time_ps": 1775001
+        },
+        {
+          "edge_id": 37,
+          "kind": "edge",
+          "seq": 41,
+          "time_ps": 1825001
+        },
+        {
+          "kind": "pin",
+          "seq": 42,
+          "time_ps": 1875000
+        },
+        {
+          "kind": "pin",
+          "seq": 43,
+          "time_ps": 1875000
+        },
+        {
+          "edge_id": 38,
+          "kind": "edge",
+          "seq": 44,
+          "time_ps": 1875001
+        },
+        {
+          "kind": "pin",
+          "seq": 45,
+          "time_ps": 1925000
+        },
+        {
+          "edge_id": 39,
+          "kind": "edge",
+          "seq": 46,
+          "time_ps": 1925001
+        },
+        {
+          "edge_id": 40,
+          "kind": "edge",
+          "seq": 47,
+          "time_ps": 1975001
+        },
+        {
+          "edge_id": 41,
+          "kind": "edge",
+          "seq": 48,
+          "time_ps": 2025001
+        },
+        {
+          "edge_id": 42,
+          "kind": "edge",
+          "seq": 49,
+          "time_ps": 2075001
+        },
+        {
+          "edge_id": 43,
+          "kind": "edge",
+          "seq": 50,
+          "time_ps": 2125001
+        },
+        {
+          "edge_id": 44,
+          "kind": "edge",
+          "seq": 51,
+          "time_ps": 2175001
+        },
+        {
+          "edge_id": 45,
+          "kind": "edge",
+          "seq": 52,
+          "time_ps": 2225001
+        },
+        {
+          "edge_id": 46,
+          "kind": "edge",
+          "seq": 53,
+          "time_ps": 2275001
+        },
+        {
+          "edge_id": 47,
+          "kind": "edge",
+          "seq": 54,
+          "time_ps": 2325001
+        },
+        {
+          "edge_id": 48,
+          "kind": "edge",
+          "seq": 55,
+          "time_ps": 2375001
+        },
+        {
+          "edge_id": 49,
+          "kind": "edge",
+          "seq": 56,
+          "time_ps": 2425001
+        },
+        {
+          "edge_id": 50,
+          "kind": "edge",
+          "seq": 57,
+          "time_ps": 2475001
+        },
+        {
+          "edge_id": 51,
+          "kind": "edge",
+          "seq": 58,
+          "time_ps": 2525001
+        },
+        {
+          "edge_id": 52,
+          "kind": "edge",
+          "seq": 59,
+          "time_ps": 2575001
+        },
+        {
+          "edge_id": 53,
+          "kind": "edge",
+          "seq": 60,
+          "time_ps": 2625001
+        },
+        {
+          "edge_id": 54,
+          "kind": "edge",
+          "seq": 61,
+          "time_ps": 2675001
+        },
+        {
+          "edge_id": 55,
+          "kind": "edge",
+          "seq": 62,
+          "time_ps": 2725001
+        },
+        {
+          "edge_id": 56,
+          "kind": "edge",
+          "seq": 63,
+          "time_ps": 2775001
+        },
+        {
+          "kind": "pin",
+          "seq": 64,
+          "time_ps": 2825000
+        },
+        {
+          "kind": "pin",
+          "seq": 65,
+          "time_ps": 2825000
+        },
+        {
+          "kind": "pin",
+          "seq": 66,
+          "time_ps": 2825000
+        },
+        {
+          "edge_id": 57,
+          "kind": "edge",
+          "seq": 67,
+          "time_ps": 2825001
+        },
+        {
+          "kind": "pin",
+          "seq": 68,
+          "time_ps": 2875000
+        },
+        {
+          "edge_id": 58,
+          "kind": "edge",
+          "seq": 69,
+          "time_ps": 2875001
+        },
+        {
+          "edge_id": 59,
+          "kind": "edge",
+          "seq": 70,
+          "time_ps": 2925001
+        },
+        {
+          "edge_id": 60,
+          "kind": "edge",
+          "seq": 71,
+          "time_ps": 2975001
+        },
+        {
+          "edge_id": 61,
+          "kind": "edge",
+          "seq": 72,
+          "time_ps": 3025001
+        },
+        {
+          "edge_id": 62,
+          "kind": "edge",
+          "seq": 73,
+          "time_ps": 3075001
+        },
+        {
+          "edge_id": 63,
+          "kind": "edge",
+          "seq": 74,
+          "time_ps": 3125001
+        },
+        {
+          "edge_id": 64,
+          "kind": "edge",
+          "seq": 75,
+          "time_ps": 3175001
+        },
+        {
+          "edge_id": 65,
+          "kind": "edge",
+          "seq": 76,
+          "time_ps": 3225001
+        },
+        {
+          "edge_id": 66,
+          "kind": "edge",
+          "seq": 77,
+          "time_ps": 3275001
+        },
+        {
+          "edge_id": 67,
+          "kind": "edge",
+          "seq": 78,
+          "time_ps": 3325001
+        },
+        {
+          "edge_id": 68,
+          "kind": "edge",
+          "seq": 79,
+          "time_ps": 3375001
+        },
+        {
+          "edge_id": 69,
+          "kind": "edge",
+          "seq": 80,
+          "time_ps": 3425001
+        },
+        {
+          "edge_id": 70,
+          "kind": "edge",
+          "seq": 81,
+          "time_ps": 3475001
+        },
+        {
+          "edge_id": 71,
+          "kind": "edge",
+          "seq": 82,
+          "time_ps": 3525001
+        },
+        {
+          "edge_id": 72,
+          "kind": "edge",
+          "seq": 83,
+          "time_ps": 3575001
+        },
+        {
+          "edge_id": 73,
+          "kind": "edge",
+          "seq": 84,
+          "time_ps": 3625001
+        },
+        {
+          "edge_id": 74,
+          "kind": "edge",
+          "seq": 85,
+          "time_ps": 3675001
+        },
+        {
+          "edge_id": 75,
+          "kind": "edge",
+          "seq": 86,
+          "time_ps": 3725001
+        },
+        {
+          "edge_id": 76,
+          "kind": "edge",
+          "seq": 87,
+          "time_ps": 3775001
+        },
+        {
+          "edge_id": 77,
+          "kind": "edge",
+          "seq": 88,
+          "time_ps": 3825001
+        }
+      ],
+      "initial_callback": {
+        "kind": "pin",
+        "observed": "00000000",
+        "peer_oe": "00000000",
+        "peer_value": "00000000",
+        "pin_oe": "xxxxxxxx",
+        "pin_value": "xxxxxxxx",
+        "raw": "xxxxxxxx",
+        "running": "x",
+        "seq": 0,
+        "time_ps": 0
+      },
+      "inputs": {
+        "manifest.json": {
+          "bytes": 336942,
+          "mtime_ns": 1793784864840495239,
+          "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/C/minimal-repair-c128-fault-unused11-20261104T085602252096Z/manifest.json",
+          "sha256": "a3069703c40c3cc5404b93278f2365e7fc010d7b00ea6d99ad319c80ad15919e"
+        },
+        "trace.jsonl": {
+          "bytes": 343020,
+          "mtime_ns": 1793784864811076083,
+          "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/C/minimal-repair-c128-fault-unused11-20261104T085602252096Z/trace.jsonl",
+          "sha256": "ffe81addf2b69bb8cdf48af70e39f90d8a9ac6a2f4fc4641b8896d97e8d5e009"
+        },
+        "trace.vcd": {
+          "bytes": 37936,
+          "mtime_ns": 1793784864811076083,
+          "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/C/minimal-repair-c128-fault-unused11-20261104T085602252096Z/trace.vcd",
+          "sha256": "70a1a63e2cf581e6f0365d37e186c20c64a99ea206883796de6afdb564ad8011"
+        }
+      },
+      "intermediate_same_time_callbacks_retained": [
+        {
+          "kind": "pin",
+          "observed": "xxxxxxxx",
+          "peer_oe": "00000000",
+          "peer_value": "00000000",
+          "pin_oe": "xxxxxxxx",
+          "pin_value": "xxxxxxxx",
+          "raw": "xxxxxxxx",
+          "running": "0",
+          "seq": 1,
+          "time_ps": 25000
+        },
+        {
+          "kind": "pin",
+          "observed": "xxxxxxxx",
+          "peer_oe": "00000000",
+          "peer_value": "00000000",
+          "pin_oe": "00000000",
+          "pin_value": "00000000",
+          "raw": "xxxxxxxx",
+          "running": "0",
+          "seq": 2,
+          "time_ps": 25000
+        },
+        {
+          "kind": "pin",
+          "observed": "11111111",
+          "peer_oe": "00000000",
+          "peer_value": "00000000",
+          "pin_oe": "00000001",
+          "pin_value": "00000000",
+          "raw": "11111111",
+          "running": "1",
+          "seq": 42,
+          "time_ps": 1875000
+        },
+        {
+          "kind": "pin",
+          "observed": "11111110",
+          "peer_oe": "00000000",
+          "peer_value": "00000000",
+          "pin_oe": "00000001",
+          "pin_value": "00000000",
+          "raw": "11111110",
+          "running": "0",
+          "seq": 64,
+          "time_ps": 2825000
+        },
+        {
+          "kind": "pin",
+          "observed": "11111110",
+          "peer_oe": "00000000",
+          "peer_value": "00000000",
+          "pin_oe": "00000000",
+          "pin_value": "00000000",
+          "raw": "11111110",
+          "running": "0",
+          "seq": 65,
+          "time_ps": 2825000
+        }
+      ],
+      "raw_resolution_and_old_sample_differences": [],
+      "result": "bounded-raw-data-consistent",
+      "same_time_final_callback_joins": [
+        {
+          "callback_count": 1,
+          "seq": 0,
+          "time_ps": 0,
+          "vcd_final_equal": true
+        },
+        {
+          "callback_count": 3,
+          "seq": 3,
+          "time_ps": 25000,
+          "vcd_final_equal": true
+        },
+        {
+          "callback_count": 1,
+          "seq": 5,
+          "time_ps": 75000,
+          "vcd_final_equal": true
+        },
+        {
+          "callback_count": 2,
+          "seq": 43,
+          "time_ps": 1875000,
+          "vcd_final_equal": true
+        },
+        {
+          "callback_count": 1,
+          "seq": 45,
+          "time_ps": 1925000,
+          "vcd_final_equal": true
+        },
+        {
+          "callback_count": 3,
+          "seq": 66,
+          "time_ps": 2825000,
+          "vcd_final_equal": true
+        },
+        {
+          "callback_count": 1,
+          "seq": 68,
+          "time_ps": 2875000,
+          "vcd_final_equal": true
+        }
+      ],
+      "t0_unknown_fields": {
+        "pin_oe": "xxxxxxxx",
+        "pin_value": "xxxxxxxx",
+        "raw": "xxxxxxxx",
+        "running": "x"
+      },
+      "terminal_transitions": [
+        {
+          "edge_id": 57,
+          "post_pin_oe": "00000000",
+          "pre_rx_re": "0",
+          "pre_tx_pending": "0",
+          "reason": "00010011",
+          "run_ticks_post": "000000000000000010011",
+          "run_ticks_pre": "000000000000000010010",
+          "time_ps": 2825001
+        }
+      ],
+      "width_errors": []
+    },
+    {
+      "callback_field_trajectory_differences": [],
+      "callbacks_in_exact_emission_order": [
+        {
+          "kind": "pin",
+          "observed": "00000000",
+          "peer_oe": "00000000",
+          "peer_value": "00000000",
+          "pin_oe": "xxxxxxxx",
+          "pin_value": "xxxxxxxx",
+          "raw": "xxxxxxxx",
+          "running": "x",
+          "seq": 0,
+          "time_ps": 0
+        },
+        {
+          "kind": "pin",
+          "observed": "xxxxxxxx",
+          "peer_oe": "00000000",
+          "peer_value": "00000000",
+          "pin_oe": "xxxxxxxx",
+          "pin_value": "xxxxxxxx",
+          "raw": "xxxxxxxx",
+          "running": "0",
+          "seq": 1,
+          "time_ps": 25000
+        },
+        {
+          "kind": "pin",
+          "observed": "xxxxxxxx",
+          "peer_oe": "00000000",
+          "peer_value": "00000000",
+          "pin_oe": "00000000",
+          "pin_value": "00000000",
+          "raw": "xxxxxxxx",
+          "running": "0",
+          "seq": 2,
+          "time_ps": 25000
+        },
+        {
+          "kind": "pin",
+          "observed": "xxxxxxxx",
+          "peer_oe": "00000000",
+          "peer_value": "00000000",
+          "pin_oe": "00000000",
+          "pin_value": "00000000",
+          "raw": "11111111",
+          "running": "0",
+          "seq": 3,
+          "time_ps": 25000
+        },
+        {
+          "kind": "pin",
+          "observed": "11111111",
+          "peer_oe": "00000000",
+          "peer_value": "00000000",
+          "pin_oe": "00000000",
+          "pin_value": "00000000",
+          "raw": "11111111",
+          "running": "0",
+          "seq": 5,
+          "time_ps": 75000
+        },
+        {
+          "kind": "pin",
+          "observed": "11111111",
+          "peer_oe": "00000000",
+          "peer_value": "00000000",
+          "pin_oe": "00000001",
+          "pin_value": "00000000",
+          "raw": "11111111",
+          "running": "1",
+          "seq": 42,
+          "time_ps": 1875000
+        },
+        {
+          "kind": "pin",
+          "observed": "11111111",
+          "peer_oe": "00000000",
+          "peer_value": "00000000",
+          "pin_oe": "00000001",
+          "pin_value": "00000000",
+          "raw": "11111110",
+          "running": "1",
+          "seq": 43,
+          "time_ps": 1875000
+        },
+        {
+          "kind": "pin",
+          "observed": "11111110",
+          "peer_oe": "00000000",
+          "peer_value": "00000000",
+          "pin_oe": "00000001",
+          "pin_value": "00000000",
+          "raw": "11111110",
+          "running": "1",
+          "seq": 45,
+          "time_ps": 1925000
+        },
+        {
+          "kind": "pin",
+          "observed": "11111110",
+          "peer_oe": "00000000",
+          "peer_value": "00000000",
+          "pin_oe": "00000001",
+          "pin_value": "00000000",
+          "raw": "11111110",
+          "running": "0",
+          "seq": 64,
+          "time_ps": 2825000
+        },
+        {
+          "kind": "pin",
+          "observed": "11111110",
+          "peer_oe": "00000000",
+          "peer_value": "00000000",
+          "pin_oe": "00000000",
+          "pin_value": "00000000",
+          "raw": "11111110",
+          "running": "0",
+          "seq": 65,
+          "time_ps": 2825000
+        },
+        {
+          "kind": "pin",
+          "observed": "11111110",
+          "peer_oe": "00000000",
+          "peer_value": "00000000",
+          "pin_oe": "00000000",
+          "pin_value": "00000000",
+          "raw": "11111111",
+          "running": "0",
+          "seq": 66,
+          "time_ps": 2825000
+        },
+        {
+          "kind": "pin",
+          "observed": "11111111",
+          "peer_oe": "00000000",
+          "peer_value": "00000000",
+          "pin_oe": "00000000",
+          "pin_value": "00000000",
+          "raw": "11111111",
+          "running": "0",
+          "seq": 68,
+          "time_ps": 2875000
+        }
+      ],
+      "capture": {
+        "edge_count": 77,
+        "first_time_ps": 25001,
+        "last_time_ps": 3825001,
+        "mode": "full-paired",
+        "physical_edge_count": 77,
+        "terminal_tail_edges": 4
+      },
+      "case": "c128-runread-gpio",
+      "counts": {
+        "callback_field_trajectory_comparisons": 49,
+        "edge_field_vcd_joins": 15708,
+        "edge_records": 77,
+        "edge_values_width_checked": 15708,
+        "final_pin_field_vcd_joins": 49,
+        "intermediate_same_time_pin_records": 5,
+        "multi_callback_timestamp_groups": 3,
+        "pin_records": 12,
+        "pin_timestamp_groups": 7,
+        "pin_values_width_checked": 84,
+        "raw_resolution_and_old_sample_comparisons": 238,
+        "registered_continuity_comparisons": 3040,
+        "trace_four_state_values_with_x": 412,
+        "trace_four_state_values_with_z": 0,
+        "trace_records": 89,
+        "vcd_actual_posedges": 77,
+        "vcd_time_batches": 232,
+        "vcd_value_records": 2311
+      },
+      "directory": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/C/minimal-repair-c128-runread-gpio-20261104T085602252096Z",
+      "edge_field_differences": [],
+      "errors": [],
+      "final_callback_field_differences": [],
+      "first_clear": {
+        "edge_id": 1,
+        "physical_time_ps": 25000,
+        "post_running": "0",
+        "pre_clear": "1",
+        "pre_running": "x",
+        "settled_time_ps": 25001
+      },
+      "global_emission_order": [
+        {
+          "kind": "pin",
+          "seq": 0,
+          "time_ps": 0
+        },
+        {
+          "kind": "pin",
+          "seq": 1,
+          "time_ps": 25000
+        },
+        {
+          "kind": "pin",
+          "seq": 2,
+          "time_ps": 25000
+        },
+        {
+          "kind": "pin",
+          "seq": 3,
+          "time_ps": 25000
+        },
+        {
+          "edge_id": 1,
+          "kind": "edge",
+          "seq": 4,
+          "time_ps": 25001
+        },
+        {
+          "kind": "pin",
+          "seq": 5,
+          "time_ps": 75000
+        },
+        {
+          "edge_id": 2,
+          "kind": "edge",
+          "seq": 6,
+          "time_ps": 75001
+        },
+        {
+          "edge_id": 3,
+          "kind": "edge",
+          "seq": 7,
+          "time_ps": 125001
+        },
+        {
+          "edge_id": 4,
+          "kind": "edge",
+          "seq": 8,
+          "time_ps": 175001
+        },
+        {
+          "edge_id": 5,
+          "kind": "edge",
+          "seq": 9,
+          "time_ps": 225001
+        },
+        {
+          "edge_id": 6,
+          "kind": "edge",
+          "seq": 10,
+          "time_ps": 275001
+        },
+        {
+          "edge_id": 7,
+          "kind": "edge",
+          "seq": 11,
+          "time_ps": 325001
+        },
+        {
+          "edge_id": 8,
+          "kind": "edge",
+          "seq": 12,
+          "time_ps": 375001
+        },
+        {
+          "edge_id": 9,
+          "kind": "edge",
+          "seq": 13,
+          "time_ps": 425001
+        },
+        {
+          "edge_id": 10,
+          "kind": "edge",
+          "seq": 14,
+          "time_ps": 475001
+        },
+        {
+          "edge_id": 11,
+          "kind": "edge",
+          "seq": 15,
+          "time_ps": 525001
+        },
+        {
+          "edge_id": 12,
+          "kind": "edge",
+          "seq": 16,
+          "time_ps": 575001
+        },
+        {
+          "edge_id": 13,
+          "kind": "edge",
+          "seq": 17,
+          "time_ps": 625001
+        },
+        {
+          "edge_id": 14,
+          "kind": "edge",
+          "seq": 18,
+          "time_ps": 675001
+        },
+        {
+          "edge_id": 15,
+          "kind": "edge",
+          "seq": 19,
+          "time_ps": 725001
+        },
+        {
+          "edge_id": 16,
+          "kind": "edge",
+          "seq": 20,
+          "time_ps": 775001
+        },
+        {
+          "edge_id": 17,
+          "kind": "edge",
+          "seq": 21,
+          "time_ps": 825001
+        },
+        {
+          "edge_id": 18,
+          "kind": "edge",
+          "seq": 22,
+          "time_ps": 875001
+        },
+        {
+          "edge_id": 19,
+          "kind": "edge",
+          "seq": 23,
+          "time_ps": 925001
+        },
+        {
+          "edge_id": 20,
+          "kind": "edge",
+          "seq": 24,
+          "time_ps": 975001
+        },
+        {
+          "edge_id": 21,
+          "kind": "edge",
+          "seq": 25,
+          "time_ps": 1025001
+        },
+        {
+          "edge_id": 22,
+          "kind": "edge",
+          "seq": 26,
+          "time_ps": 1075001
+        },
+        {
+          "edge_id": 23,
+          "kind": "edge",
+          "seq": 27,
+          "time_ps": 1125001
+        },
+        {
+          "edge_id": 24,
+          "kind": "edge",
+          "seq": 28,
+          "time_ps": 1175001
+        },
+        {
+          "edge_id": 25,
+          "kind": "edge",
+          "seq": 29,
+          "time_ps": 1225001
+        },
+        {
+          "edge_id": 26,
+          "kind": "edge",
+          "seq": 30,
+          "time_ps": 1275001
+        },
+        {
+          "edge_id": 27,
+          "kind": "edge",
+          "seq": 31,
+          "time_ps": 1325001
+        },
+        {
+          "edge_id": 28,
+          "kind": "edge",
+          "seq": 32,
+          "time_ps": 1375001
+        },
+        {
+          "edge_id": 29,
+          "kind": "edge",
+          "seq": 33,
+          "time_ps": 1425001
+        },
+        {
+          "edge_id": 30,
+          "kind": "edge",
+          "seq": 34,
+          "time_ps": 1475001
+        },
+        {
+          "edge_id": 31,
+          "kind": "edge",
+          "seq": 35,
+          "time_ps": 1525001
+        },
+        {
+          "edge_id": 32,
+          "kind": "edge",
+          "seq": 36,
+          "time_ps": 1575001
+        },
+        {
+          "edge_id": 33,
+          "kind": "edge",
+          "seq": 37,
+          "time_ps": 1625001
+        },
+        {
+          "edge_id": 34,
+          "kind": "edge",
+          "seq": 38,
+          "time_ps": 1675001
+        },
+        {
+          "edge_id": 35,
+          "kind": "edge",
+          "seq": 39,
+          "time_ps": 1725001
+        },
+        {
+          "edge_id": 36,
+          "kind": "edge",
+          "seq": 40,
+          "time_ps": 1775001
+        },
+        {
+          "edge_id": 37,
+          "kind": "edge",
+          "seq": 41,
+          "time_ps": 1825001
+        },
+        {
+          "kind": "pin",
+          "seq": 42,
+          "time_ps": 1875000
+        },
+        {
+          "kind": "pin",
+          "seq": 43,
+          "time_ps": 1875000
+        },
+        {
+          "edge_id": 38,
+          "kind": "edge",
+          "seq": 44,
+          "time_ps": 1875001
+        },
+        {
+          "kind": "pin",
+          "seq": 45,
+          "time_ps": 1925000
+        },
+        {
+          "edge_id": 39,
+          "kind": "edge",
+          "seq": 46,
+          "time_ps": 1925001
+        },
+        {
+          "edge_id": 40,
+          "kind": "edge",
+          "seq": 47,
+          "time_ps": 1975001
+        },
+        {
+          "edge_id": 41,
+          "kind": "edge",
+          "seq": 48,
+          "time_ps": 2025001
+        },
+        {
+          "edge_id": 42,
+          "kind": "edge",
+          "seq": 49,
+          "time_ps": 2075001
+        },
+        {
+          "edge_id": 43,
+          "kind": "edge",
+          "seq": 50,
+          "time_ps": 2125001
+        },
+        {
+          "edge_id": 44,
+          "kind": "edge",
+          "seq": 51,
+          "time_ps": 2175001
+        },
+        {
+          "edge_id": 45,
+          "kind": "edge",
+          "seq": 52,
+          "time_ps": 2225001
+        },
+        {
+          "edge_id": 46,
+          "kind": "edge",
+          "seq": 53,
+          "time_ps": 2275001
+        },
+        {
+          "edge_id": 47,
+          "kind": "edge",
+          "seq": 54,
+          "time_ps": 2325001
+        },
+        {
+          "edge_id": 48,
+          "kind": "edge",
+          "seq": 55,
+          "time_ps": 2375001
+        },
+        {
+          "edge_id": 49,
+          "kind": "edge",
+          "seq": 56,
+          "time_ps": 2425001
+        },
+        {
+          "edge_id": 50,
+          "kind": "edge",
+          "seq": 57,
+          "time_ps": 2475001
+        },
+        {
+          "edge_id": 51,
+          "kind": "edge",
+          "seq": 58,
+          "time_ps": 2525001
+        },
+        {
+          "edge_id": 52,
+          "kind": "edge",
+          "seq": 59,
+          "time_ps": 2575001
+        },
+        {
+          "edge_id": 53,
+          "kind": "edge",
+          "seq": 60,
+          "time_ps": 2625001
+        },
+        {
+          "edge_id": 54,
+          "kind": "edge",
+          "seq": 61,
+          "time_ps": 2675001
+        },
+        {
+          "edge_id": 55,
+          "kind": "edge",
+          "seq": 62,
+          "time_ps": 2725001
+        },
+        {
+          "edge_id": 56,
+          "kind": "edge",
+          "seq": 63,
+          "time_ps": 2775001
+        },
+        {
+          "kind": "pin",
+          "seq": 64,
+          "time_ps": 2825000
+        },
+        {
+          "kind": "pin",
+          "seq": 65,
+          "time_ps": 2825000
+        },
+        {
+          "kind": "pin",
+          "seq": 66,
+          "time_ps": 2825000
+        },
+        {
+          "edge_id": 57,
+          "kind": "edge",
+          "seq": 67,
+          "time_ps": 2825001
+        },
+        {
+          "kind": "pin",
+          "seq": 68,
+          "time_ps": 2875000
+        },
+        {
+          "edge_id": 58,
+          "kind": "edge",
+          "seq": 69,
+          "time_ps": 2875001
+        },
+        {
+          "edge_id": 59,
+          "kind": "edge",
+          "seq": 70,
+          "time_ps": 2925001
+        },
+        {
+          "edge_id": 60,
+          "kind": "edge",
+          "seq": 71,
+          "time_ps": 2975001
+        },
+        {
+          "edge_id": 61,
+          "kind": "edge",
+          "seq": 72,
+          "time_ps": 3025001
+        },
+        {
+          "edge_id": 62,
+          "kind": "edge",
+          "seq": 73,
+          "time_ps": 3075001
+        },
+        {
+          "edge_id": 63,
+          "kind": "edge",
+          "seq": 74,
+          "time_ps": 3125001
+        },
+        {
+          "edge_id": 64,
+          "kind": "edge",
+          "seq": 75,
+          "time_ps": 3175001
+        },
+        {
+          "edge_id": 65,
+          "kind": "edge",
+          "seq": 76,
+          "time_ps": 3225001
+        },
+        {
+          "edge_id": 66,
+          "kind": "edge",
+          "seq": 77,
+          "time_ps": 3275001
+        },
+        {
+          "edge_id": 67,
+          "kind": "edge",
+          "seq": 78,
+          "time_ps": 3325001
+        },
+        {
+          "edge_id": 68,
+          "kind": "edge",
+          "seq": 79,
+          "time_ps": 3375001
+        },
+        {
+          "edge_id": 69,
+          "kind": "edge",
+          "seq": 80,
+          "time_ps": 3425001
+        },
+        {
+          "edge_id": 70,
+          "kind": "edge",
+          "seq": 81,
+          "time_ps": 3475001
+        },
+        {
+          "edge_id": 71,
+          "kind": "edge",
+          "seq": 82,
+          "time_ps": 3525001
+        },
+        {
+          "edge_id": 72,
+          "kind": "edge",
+          "seq": 83,
+          "time_ps": 3575001
+        },
+        {
+          "edge_id": 73,
+          "kind": "edge",
+          "seq": 84,
+          "time_ps": 3625001
+        },
+        {
+          "edge_id": 74,
+          "kind": "edge",
+          "seq": 85,
+          "time_ps": 3675001
+        },
+        {
+          "edge_id": 75,
+          "kind": "edge",
+          "seq": 86,
+          "time_ps": 3725001
+        },
+        {
+          "edge_id": 76,
+          "kind": "edge",
+          "seq": 87,
+          "time_ps": 3775001
+        },
+        {
+          "edge_id": 77,
+          "kind": "edge",
+          "seq": 88,
+          "time_ps": 3825001
+        }
+      ],
+      "initial_callback": {
+        "kind": "pin",
+        "observed": "00000000",
+        "peer_oe": "00000000",
+        "peer_value": "00000000",
+        "pin_oe": "xxxxxxxx",
+        "pin_value": "xxxxxxxx",
+        "raw": "xxxxxxxx",
+        "running": "x",
+        "seq": 0,
+        "time_ps": 0
+      },
+      "inputs": {
+        "manifest.json": {
+          "bytes": 335900,
+          "mtime_ns": 1793784904409466505,
+          "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/C/minimal-repair-c128-runread-gpio-20261104T085602252096Z/manifest.json",
+          "sha256": "8173507886b0125166885714f173e6610afe0b51f7bfa360d05fcffad1bacf79"
+        },
+        "trace.jsonl": {
+          "bytes": 343020,
+          "mtime_ns": 1793784904374377806,
+          "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/C/minimal-repair-c128-runread-gpio-20261104T085602252096Z/trace.jsonl",
+          "sha256": "0b5ebf32e2bf3692c1e35c5cef112341bb3a835fb16726ece9dabd09186a3ce2"
+        },
+        "trace.vcd": {
+          "bytes": 38402,
+          "mtime_ns": 1793784904374377806,
+          "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/C/minimal-repair-c128-runread-gpio-20261104T085602252096Z/trace.vcd",
+          "sha256": "d01ee288a478fd49b469ef05e6a1cdd5436ff59f4d305291dba46aae869870d0"
+        }
+      },
+      "intermediate_same_time_callbacks_retained": [
+        {
+          "kind": "pin",
+          "observed": "xxxxxxxx",
+          "peer_oe": "00000000",
+          "peer_value": "00000000",
+          "pin_oe": "xxxxxxxx",
+          "pin_value": "xxxxxxxx",
+          "raw": "xxxxxxxx",
+          "running": "0",
+          "seq": 1,
+          "time_ps": 25000
+        },
+        {
+          "kind": "pin",
+          "observed": "xxxxxxxx",
+          "peer_oe": "00000000",
+          "peer_value": "00000000",
+          "pin_oe": "00000000",
+          "pin_value": "00000000",
+          "raw": "xxxxxxxx",
+          "running": "0",
+          "seq": 2,
+          "time_ps": 25000
+        },
+        {
+          "kind": "pin",
+          "observed": "11111111",
+          "peer_oe": "00000000",
+          "peer_value": "00000000",
+          "pin_oe": "00000001",
+          "pin_value": "00000000",
+          "raw": "11111111",
+          "running": "1",
+          "seq": 42,
+          "time_ps": 1875000
+        },
+        {
+          "kind": "pin",
+          "observed": "11111110",
+          "peer_oe": "00000000",
+          "peer_value": "00000000",
+          "pin_oe": "00000001",
+          "pin_value": "00000000",
+          "raw": "11111110",
+          "running": "0",
+          "seq": 64,
+          "time_ps": 2825000
+        },
+        {
+          "kind": "pin",
+          "observed": "11111110",
+          "peer_oe": "00000000",
+          "peer_value": "00000000",
+          "pin_oe": "00000000",
+          "pin_value": "00000000",
+          "raw": "11111110",
+          "running": "0",
+          "seq": 65,
+          "time_ps": 2825000
+        }
+      ],
+      "raw_resolution_and_old_sample_differences": [],
+      "result": "bounded-raw-data-consistent",
+      "same_time_final_callback_joins": [
+        {
+          "callback_count": 1,
+          "seq": 0,
+          "time_ps": 0,
+          "vcd_final_equal": true
+        },
+        {
+          "callback_count": 3,
+          "seq": 3,
+          "time_ps": 25000,
+          "vcd_final_equal": true
+        },
+        {
+          "callback_count": 1,
+          "seq": 5,
+          "time_ps": 75000,
+          "vcd_final_equal": true
+        },
+        {
+          "callback_count": 2,
+          "seq": 43,
+          "time_ps": 1875000,
+          "vcd_final_equal": true
+        },
+        {
+          "callback_count": 1,
+          "seq": 45,
+          "time_ps": 1925000,
+          "vcd_final_equal": true
+        },
+        {
+          "callback_count": 3,
+          "seq": 66,
+          "time_ps": 2825000,
+          "vcd_final_equal": true
+        },
+        {
+          "callback_count": 1,
+          "seq": 68,
+          "time_ps": 2875000,
+          "vcd_final_equal": true
+        }
+      ],
+      "t0_unknown_fields": {
+        "pin_oe": "xxxxxxxx",
+        "pin_value": "xxxxxxxx",
+        "raw": "xxxxxxxx",
+        "running": "x"
+      },
+      "terminal_transitions": [
+        {
+          "edge_id": 57,
+          "post_pin_oe": "00000000",
+          "pre_rx_re": "1",
+          "pre_tx_pending": "0",
+          "reason": "00010011",
+          "run_ticks_post": "000000000000000010011",
+          "run_ticks_pre": "000000000000000010010",
+          "time_ps": 2825001
+        }
+      ],
+      "width_errors": []
+    },
+    {
+      "callback_field_trajectory_differences": [],
+      "callbacks_in_exact_emission_order": [
+        {
+          "kind": "pin",
+          "observed": "00000000",
+          "peer_oe": "00000000",
+          "peer_value": "00000000",
+          "pin_oe": "xxxxxxxx",
+          "pin_value": "xxxxxxxx",
+          "raw": "xxxxxxxx",
+          "running": "x",
+          "seq": 0,
+          "time_ps": 0
+        },
+        {
+          "kind": "pin",
+          "observed": "xxxxxxxx",
+          "peer_oe": "00000000",
+          "peer_value": "00000000",
+          "pin_oe": "xxxxxxxx",
+          "pin_value": "xxxxxxxx",
+          "raw": "xxxxxxxx",
+          "running": "0",
+          "seq": 1,
+          "time_ps": 25000
+        },
+        {
+          "kind": "pin",
+          "observed": "xxxxxxxx",
+          "peer_oe": "00000000",
+          "peer_value": "00000000",
+          "pin_oe": "00000000",
+          "pin_value": "00000000",
+          "raw": "xxxxxxxx",
+          "running": "0",
+          "seq": 2,
+          "time_ps": 25000
+        },
+        {
+          "kind": "pin",
+          "observed": "xxxxxxxx",
+          "peer_oe": "00000000",
+          "peer_value": "00000000",
+          "pin_oe": "00000000",
+          "pin_value": "00000000",
+          "raw": "11111111",
+          "running": "0",
+          "seq": 3,
+          "time_ps": 25000
+        },
+        {
+          "kind": "pin",
+          "observed": "11111111",
+          "peer_oe": "00000000",
+          "peer_value": "00000000",
+          "pin_oe": "00000000",
+          "pin_value": "00000000",
+          "raw": "11111111",
+          "running": "0",
+          "seq": 5,
+          "time_ps": 75000
+        },
+        {
+          "kind": "pin",
+          "observed": "11111111",
+          "peer_oe": "00000000",
+          "peer_value": "00000000",
+          "pin_oe": "00000000",
+          "pin_value": "00000000",
+          "raw": "11111111",
+          "running": "1",
+          "seq": 43,
+          "time_ps": 1925000
+        },
+        {
+          "kind": "pin",
+          "observed": "11111111",
+          "peer_oe": "00000000",
+          "peer_value": "00000000",
+          "pin_oe": "00000001",
+          "pin_value": "00000000",
+          "raw": "11111111",
+          "running": "1",
+          "seq": 44,
+          "time_ps": 1925000
+        },
+        {
+          "kind": "pin",
+          "observed": "11111111",
+          "peer_oe": "00000000",
+          "peer_value": "00000000",
+          "pin_oe": "00000001",
+          "pin_value": "00000000",
+          "raw": "11111110",
+          "running": "1",
+          "seq": 45,
+          "time_ps": 1925000
+        },
+        {
+          "kind": "pin",
+          "observed": "11111110",
+          "peer_oe": "00000000",
+          "peer_value": "00000000",
+          "pin_oe": "00000001",
+          "pin_value": "00000000",
+          "raw": "11111110",
+          "running": "1",
+          "seq": 47,
+          "time_ps": 1975000
+        },
+        {
+          "kind": "pin",
+          "observed": "11111110",
+          "peer_oe": "00000000",
+          "peer_value": "00000000",
+          "pin_oe": "00000001",
+          "pin_value": "00000000",
+          "raw": "11111110",
+          "running": "0",
+          "seq": 67,
+          "time_ps": 2925000
+        },
+        {
+          "kind": "pin",
+          "observed": "11111110",
+          "peer_oe": "00000000",
+          "peer_value": "00000000",
+          "pin_oe": "00000000",
+          "pin_value": "00000000",
+          "raw": "11111110",
+          "running": "0",
+          "seq": 68,
+          "time_ps": 2925000
+        },
+        {
+          "kind": "pin",
+          "observed": "11111110",
+          "peer_oe": "00000000",
+          "peer_value": "00000000",
+          "pin_oe": "00000000",
+          "pin_value": "00000000",
+          "raw": "11111111",
+          "running": "0",
+          "seq": 69,
+          "time_ps": 2925000
+        },
+        {
+          "kind": "pin",
+          "observed": "11111111",
+          "peer_oe": "00000000",
+          "peer_value": "00000000",
+          "pin_oe": "00000000",
+          "pin_value": "00000000",
+          "raw": "11111111",
+          "running": "0",
+          "seq": 71,
+          "time_ps": 2975000
+        }
+      ],
+      "capture": {
+        "edge_count": 79,
+        "first_time_ps": 25001,
+        "last_time_ps": 3925001,
+        "mode": "full-paired",
+        "physical_edge_count": 79,
+        "terminal_tail_edges": 4
+      },
+      "case": "c128-runread-tx-response",
+      "counts": {
+        "callback_field_trajectory_comparisons": 49,
+        "edge_field_vcd_joins": 16116,
+        "edge_records": 79,
+        "edge_values_width_checked": 16116,
+        "final_pin_field_vcd_joins": 49,
+        "intermediate_same_time_pin_records": 6,
+        "multi_callback_timestamp_groups": 3,
+        "pin_records": 13,
+        "pin_timestamp_groups": 7,
+        "pin_values_width_checked": 91,
+        "raw_resolution_and_old_sample_comparisons": 244,
+        "registered_continuity_comparisons": 3120,
+        "trace_four_state_values_with_x": 420,
+        "trace_four_state_values_with_z": 0,
+        "trace_records": 92,
+        "vcd_actual_posedges": 79,
+        "vcd_time_batches": 238,
+        "vcd_value_records": 2360
+      },
+      "directory": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/C/minimal-repair-c128-runread-tx-response-20261104T085602252096Z",
+      "edge_field_differences": [],
+      "errors": [],
+      "final_callback_field_differences": [],
+      "first_clear": {
+        "edge_id": 1,
+        "physical_time_ps": 25000,
+        "post_running": "0",
+        "pre_clear": "1",
+        "pre_running": "x",
+        "settled_time_ps": 25001
+      },
+      "global_emission_order": [
+        {
+          "kind": "pin",
+          "seq": 0,
+          "time_ps": 0
+        },
+        {
+          "kind": "pin",
+          "seq": 1,
+          "time_ps": 25000
+        },
+        {
+          "kind": "pin",
+          "seq": 2,
+          "time_ps": 25000
+        },
+        {
+          "kind": "pin",
+          "seq": 3,
+          "time_ps": 25000
+        },
+        {
+          "edge_id": 1,
+          "kind": "edge",
+          "seq": 4,
+          "time_ps": 25001
+        },
+        {
+          "kind": "pin",
+          "seq": 5,
+          "time_ps": 75000
+        },
+        {
+          "edge_id": 2,
+          "kind": "edge",
+          "seq": 6,
+          "time_ps": 75001
+        },
+        {
+          "edge_id": 3,
+          "kind": "edge",
+          "seq": 7,
+          "time_ps": 125001
+        },
+        {
+          "edge_id": 4,
+          "kind": "edge",
+          "seq": 8,
+          "time_ps": 175001
+        },
+        {
+          "edge_id": 5,
+          "kind": "edge",
+          "seq": 9,
+          "time_ps": 225001
+        },
+        {
+          "edge_id": 6,
+          "kind": "edge",
+          "seq": 10,
+          "time_ps": 275001
+        },
+        {
+          "edge_id": 7,
+          "kind": "edge",
+          "seq": 11,
+          "time_ps": 325001
+        },
+        {
+          "edge_id": 8,
+          "kind": "edge",
+          "seq": 12,
+          "time_ps": 375001
+        },
+        {
+          "edge_id": 9,
+          "kind": "edge",
+          "seq": 13,
+          "time_ps": 425001
+        },
+        {
+          "edge_id": 10,
+          "kind": "edge",
+          "seq": 14,
+          "time_ps": 475001
+        },
+        {
+          "edge_id": 11,
+          "kind": "edge",
+          "seq": 15,
+          "time_ps": 525001
+        },
+        {
+          "edge_id": 12,
+          "kind": "edge",
+          "seq": 16,
+          "time_ps": 575001
+        },
+        {
+          "edge_id": 13,
+          "kind": "edge",
+          "seq": 17,
+          "time_ps": 625001
+        },
+        {
+          "edge_id": 14,
+          "kind": "edge",
+          "seq": 18,
+          "time_ps": 675001
+        },
+        {
+          "edge_id": 15,
+          "kind": "edge",
+          "seq": 19,
+          "time_ps": 725001
+        },
+        {
+          "edge_id": 16,
+          "kind": "edge",
+          "seq": 20,
+          "time_ps": 775001
+        },
+        {
+          "edge_id": 17,
+          "kind": "edge",
+          "seq": 21,
+          "time_ps": 825001
+        },
+        {
+          "edge_id": 18,
+          "kind": "edge",
+          "seq": 22,
+          "time_ps": 875001
+        },
+        {
+          "edge_id": 19,
+          "kind": "edge",
+          "seq": 23,
+          "time_ps": 925001
+        },
+        {
+          "edge_id": 20,
+          "kind": "edge",
+          "seq": 24,
+          "time_ps": 975001
+        },
+        {
+          "edge_id": 21,
+          "kind": "edge",
+          "seq": 25,
+          "time_ps": 1025001
+        },
+        {
+          "edge_id": 22,
+          "kind": "edge",
+          "seq": 26,
+          "time_ps": 1075001
+        },
+        {
+          "edge_id": 23,
+          "kind": "edge",
+          "seq": 27,
+          "time_ps": 1125001
+        },
+        {
+          "edge_id": 24,
+          "kind": "edge",
+          "seq": 28,
+          "time_ps": 1175001
+        },
+        {
+          "edge_id": 25,
+          "kind": "edge",
+          "seq": 29,
+          "time_ps": 1225001
+        },
+        {
+          "edge_id": 26,
+          "kind": "edge",
+          "seq": 30,
+          "time_ps": 1275001
+        },
+        {
+          "edge_id": 27,
+          "kind": "edge",
+          "seq": 31,
+          "time_ps": 1325001
+        },
+        {
+          "edge_id": 28,
+          "kind": "edge",
+          "seq": 32,
+          "time_ps": 1375001
+        },
+        {
+          "edge_id": 29,
+          "kind": "edge",
+          "seq": 33,
+          "time_ps": 1425001
+        },
+        {
+          "edge_id": 30,
+          "kind": "edge",
+          "seq": 34,
+          "time_ps": 1475001
+        },
+        {
+          "edge_id": 31,
+          "kind": "edge",
+          "seq": 35,
+          "time_ps": 1525001
+        },
+        {
+          "edge_id": 32,
+          "kind": "edge",
+          "seq": 36,
+          "time_ps": 1575001
+        },
+        {
+          "edge_id": 33,
+          "kind": "edge",
+          "seq": 37,
+          "time_ps": 1625001
+        },
+        {
+          "edge_id": 34,
+          "kind": "edge",
+          "seq": 38,
+          "time_ps": 1675001
+        },
+        {
+          "edge_id": 35,
+          "kind": "edge",
+          "seq": 39,
+          "time_ps": 1725001
+        },
+        {
+          "edge_id": 36,
+          "kind": "edge",
+          "seq": 40,
+          "time_ps": 1775001
+        },
+        {
+          "edge_id": 37,
+          "kind": "edge",
+          "seq": 41,
+          "time_ps": 1825001
+        },
+        {
+          "edge_id": 38,
+          "kind": "edge",
+          "seq": 42,
+          "time_ps": 1875001
+        },
+        {
+          "kind": "pin",
+          "seq": 43,
+          "time_ps": 1925000
+        },
+        {
+          "kind": "pin",
+          "seq": 44,
+          "time_ps": 1925000
+        },
+        {
+          "kind": "pin",
+          "seq": 45,
+          "time_ps": 1925000
+        },
+        {
+          "edge_id": 39,
+          "kind": "edge",
+          "seq": 46,
+          "time_ps": 1925001
+        },
+        {
+          "kind": "pin",
+          "seq": 47,
+          "time_ps": 1975000
+        },
+        {
+          "edge_id": 40,
+          "kind": "edge",
+          "seq": 48,
+          "time_ps": 1975001
+        },
+        {
+          "edge_id": 41,
+          "kind": "edge",
+          "seq": 49,
+          "time_ps": 2025001
+        },
+        {
+          "edge_id": 42,
+          "kind": "edge",
+          "seq": 50,
+          "time_ps": 2075001
+        },
+        {
+          "edge_id": 43,
+          "kind": "edge",
+          "seq": 51,
+          "time_ps": 2125001
+        },
+        {
+          "edge_id": 44,
+          "kind": "edge",
+          "seq": 52,
+          "time_ps": 2175001
+        },
+        {
+          "edge_id": 45,
+          "kind": "edge",
+          "seq": 53,
+          "time_ps": 2225001
+        },
+        {
+          "edge_id": 46,
+          "kind": "edge",
+          "seq": 54,
+          "time_ps": 2275001
+        },
+        {
+          "edge_id": 47,
+          "kind": "edge",
+          "seq": 55,
+          "time_ps": 2325001
+        },
+        {
+          "edge_id": 48,
+          "kind": "edge",
+          "seq": 56,
+          "time_ps": 2375001
+        },
+        {
+          "edge_id": 49,
+          "kind": "edge",
+          "seq": 57,
+          "time_ps": 2425001
+        },
+        {
+          "edge_id": 50,
+          "kind": "edge",
+          "seq": 58,
+          "time_ps": 2475001
+        },
+        {
+          "edge_id": 51,
+          "kind": "edge",
+          "seq": 59,
+          "time_ps": 2525001
+        },
+        {
+          "edge_id": 52,
+          "kind": "edge",
+          "seq": 60,
+          "time_ps": 2575001
+        },
+        {
+          "edge_id": 53,
+          "kind": "edge",
+          "seq": 61,
+          "time_ps": 2625001
+        },
+        {
+          "edge_id": 54,
+          "kind": "edge",
+          "seq": 62,
+          "time_ps": 2675001
+        },
+        {
+          "edge_id": 55,
+          "kind": "edge",
+          "seq": 63,
+          "time_ps": 2725001
+        },
+        {
+          "edge_id": 56,
+          "kind": "edge",
+          "seq": 64,
+          "time_ps": 2775001
+        },
+        {
+          "edge_id": 57,
+          "kind": "edge",
+          "seq": 65,
+          "time_ps": 2825001
+        },
+        {
+          "edge_id": 58,
+          "kind": "edge",
+          "seq": 66,
+          "time_ps": 2875001
+        },
+        {
+          "kind": "pin",
+          "seq": 67,
+          "time_ps": 2925000
+        },
+        {
+          "kind": "pin",
+          "seq": 68,
+          "time_ps": 2925000
+        },
+        {
+          "kind": "pin",
+          "seq": 69,
+          "time_ps": 2925000
+        },
+        {
+          "edge_id": 59,
+          "kind": "edge",
+          "seq": 70,
+          "time_ps": 2925001
+        },
+        {
+          "kind": "pin",
+          "seq": 71,
+          "time_ps": 2975000
+        },
+        {
+          "edge_id": 60,
+          "kind": "edge",
+          "seq": 72,
+          "time_ps": 2975001
+        },
+        {
+          "edge_id": 61,
+          "kind": "edge",
+          "seq": 73,
+          "time_ps": 3025001
+        },
+        {
+          "edge_id": 62,
+          "kind": "edge",
+          "seq": 74,
+          "time_ps": 3075001
+        },
+        {
+          "edge_id": 63,
+          "kind": "edge",
+          "seq": 75,
+          "time_ps": 3125001
+        },
+        {
+          "edge_id": 64,
+          "kind": "edge",
+          "seq": 76,
+          "time_ps": 3175001
+        },
+        {
+          "edge_id": 65,
+          "kind": "edge",
+          "seq": 77,
+          "time_ps": 3225001
+        },
+        {
+          "edge_id": 66,
+          "kind": "edge",
+          "seq": 78,
+          "time_ps": 3275001
+        },
+        {
+          "edge_id": 67,
+          "kind": "edge",
+          "seq": 79,
+          "time_ps": 3325001
+        },
+        {
+          "edge_id": 68,
+          "kind": "edge",
+          "seq": 80,
+          "time_ps": 3375001
+        },
+        {
+          "edge_id": 69,
+          "kind": "edge",
+          "seq": 81,
+          "time_ps": 3425001
+        },
+        {
+          "edge_id": 70,
+          "kind": "edge",
+          "seq": 82,
+          "time_ps": 3475001
+        },
+        {
+          "edge_id": 71,
+          "kind": "edge",
+          "seq": 83,
+          "time_ps": 3525001
+        },
+        {
+          "edge_id": 72,
+          "kind": "edge",
+          "seq": 84,
+          "time_ps": 3575001
+        },
+        {
+          "edge_id": 73,
+          "kind": "edge",
+          "seq": 85,
+          "time_ps": 3625001
+        },
+        {
+          "edge_id": 74,
+          "kind": "edge",
+          "seq": 86,
+          "time_ps": 3675001
+        },
+        {
+          "edge_id": 75,
+          "kind": "edge",
+          "seq": 87,
+          "time_ps": 3725001
+        },
+        {
+          "edge_id": 76,
+          "kind": "edge",
+          "seq": 88,
+          "time_ps": 3775001
+        },
+        {
+          "edge_id": 77,
+          "kind": "edge",
+          "seq": 89,
+          "time_ps": 3825001
+        },
+        {
+          "edge_id": 78,
+          "kind": "edge",
+          "seq": 90,
+          "time_ps": 3875001
+        },
+        {
+          "edge_id": 79,
+          "kind": "edge",
+          "seq": 91,
+          "time_ps": 3925001
+        }
+      ],
+      "initial_callback": {
+        "kind": "pin",
+        "observed": "00000000",
+        "peer_oe": "00000000",
+        "peer_value": "00000000",
+        "pin_oe": "xxxxxxxx",
+        "pin_value": "xxxxxxxx",
+        "raw": "xxxxxxxx",
+        "running": "x",
+        "seq": 0,
+        "time_ps": 0
+      },
+      "inputs": {
+        "manifest.json": {
+          "bytes": 339547,
+          "mtime_ns": 1793784951975347041,
+          "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/C/minimal-repair-c128-runread-tx-response-20261104T085602252096Z/manifest.json",
+          "sha256": "aaff83bbee01f6a6fe0c993d36e4b967f955b63ec70c737c841423855818f1e4"
+        },
+        "trace.jsonl": {
+          "bytes": 352057,
+          "mtime_ns": 1793784951941698127,
+          "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/C/minimal-repair-c128-runread-tx-response-20261104T085602252096Z/trace.jsonl",
+          "sha256": "7acc8431d5d3418516ea8e69013bb2f2ed38404a68836534c7af14c30cda8109"
+        },
+        "trace.vcd": {
+          "bytes": 38738,
+          "mtime_ns": 1793784951941698127,
+          "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/C/minimal-repair-c128-runread-tx-response-20261104T085602252096Z/trace.vcd",
+          "sha256": "b06e041c08ecab4dc235eb8a9f9a7e04f8f7c22d1507910475c1b1d008a485c6"
+        }
+      },
+      "intermediate_same_time_callbacks_retained": [
+        {
+          "kind": "pin",
+          "observed": "xxxxxxxx",
+          "peer_oe": "00000000",
+          "peer_value": "00000000",
+          "pin_oe": "xxxxxxxx",
+          "pin_value": "xxxxxxxx",
+          "raw": "xxxxxxxx",
+          "running": "0",
+          "seq": 1,
+          "time_ps": 25000
+        },
+        {
+          "kind": "pin",
+          "observed": "xxxxxxxx",
+          "peer_oe": "00000000",
+          "peer_value": "00000000",
+          "pin_oe": "00000000",
+          "pin_value": "00000000",
+          "raw": "xxxxxxxx",
+          "running": "0",
+          "seq": 2,
+          "time_ps": 25000
+        },
+        {
+          "kind": "pin",
+          "observed": "11111111",
+          "peer_oe": "00000000",
+          "peer_value": "00000000",
+          "pin_oe": "00000000",
+          "pin_value": "00000000",
+          "raw": "11111111",
+          "running": "1",
+          "seq": 43,
+          "time_ps": 1925000
+        },
+        {
+          "kind": "pin",
+          "observed": "11111111",
+          "peer_oe": "00000000",
+          "peer_value": "00000000",
+          "pin_oe": "00000001",
+          "pin_value": "00000000",
+          "raw": "11111111",
+          "running": "1",
+          "seq": 44,
+          "time_ps": 1925000
+        },
+        {
+          "kind": "pin",
+          "observed": "11111110",
+          "peer_oe": "00000000",
+          "peer_value": "00000000",
+          "pin_oe": "00000001",
+          "pin_value": "00000000",
+          "raw": "11111110",
+          "running": "0",
+          "seq": 67,
+          "time_ps": 2925000
+        },
+        {
+          "kind": "pin",
+          "observed": "11111110",
+          "peer_oe": "00000000",
+          "peer_value": "00000000",
+          "pin_oe": "00000000",
+          "pin_value": "00000000",
+          "raw": "11111110",
+          "running": "0",
+          "seq": 68,
+          "time_ps": 2925000
+        }
+      ],
+      "raw_resolution_and_old_sample_differences": [],
+      "result": "bounded-raw-data-consistent",
+      "same_time_final_callback_joins": [
+        {
+          "callback_count": 1,
+          "seq": 0,
+          "time_ps": 0,
+          "vcd_final_equal": true
+        },
+        {
+          "callback_count": 3,
+          "seq": 3,
+          "time_ps": 25000,
+          "vcd_final_equal": true
+        },
+        {
+          "callback_count": 1,
+          "seq": 5,
+          "time_ps": 75000,
+          "vcd_final_equal": true
+        },
+        {
+          "callback_count": 3,
+          "seq": 45,
+          "time_ps": 1925000,
+          "vcd_final_equal": true
+        },
+        {
+          "callback_count": 1,
+          "seq": 47,
+          "time_ps": 1975000,
+          "vcd_final_equal": true
+        },
+        {
+          "callback_count": 3,
+          "seq": 69,
+          "time_ps": 2925000,
+          "vcd_final_equal": true
+        },
+        {
+          "callback_count": 1,
+          "seq": 71,
+          "time_ps": 2975000,
+          "vcd_final_equal": true
+        }
+      ],
+      "t0_unknown_fields": {
+        "pin_oe": "xxxxxxxx",
+        "pin_value": "xxxxxxxx",
+        "raw": "xxxxxxxx",
+        "running": "x"
+      },
+      "terminal_transitions": [
+        {
+          "edge_id": 59,
+          "post_pin_oe": "00000000",
+          "pre_rx_re": "1",
+          "pre_tx_pending": "1",
+          "reason": "00010011",
+          "run_ticks_post": "000000000000000010100",
+          "run_ticks_pre": "000000000000000010011",
+          "time_ps": 2925001
+        }
+      ],
+      "width_errors": []
+    }
+  ],
+  "schema": "C-five-native-trace-VCD-readonly-review-v1",
+  "schema_width_mismatches": [],
+  "scope": "Only the five explicitly named completed C128 narrow attempts. Raw-data consistency review, not a checker rerun, HDL execution, authority decision, refreeze, or broad acceptance.",
+  "summary_counts": {
+    "callback_field_trajectory_comparisons": 245,
+    "edge_field_vcd_joins": 78948,
+    "edge_records": 387,
+    "edge_values_width_checked": 78948,
+    "final_pin_field_vcd_joins": 245,
+    "intermediate_same_time_pin_records": 26,
+    "multi_callback_timestamp_groups": 15,
+    "pin_records": 61,
+    "pin_timestamp_groups": 35,
+    "pin_values_width_checked": 427,
+    "raw_resolution_and_old_sample_comparisons": 1196,
+    "registered_continuity_comparisons": 15280,
+    "trace_four_state_values_with_x": 2068,
+    "trace_four_state_values_with_z": 0,
+    "trace_records": 448,
+    "vcd_actual_posedges": 387,
+    "vcd_time_batches": 1166,
+    "vcd_value_records": 11476
+  }
+}

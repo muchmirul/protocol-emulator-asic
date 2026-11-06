@@ -1,0 +1,72 @@
+{
+  "status": "passed_documentary_checks_only",
+  "checks": {
+    "identity_records_checked": 108,
+    "unique_paths_checked": 100,
+    "execution_declared_bits": 267,
+    "execution_optimized_bits": 262,
+    "support_bits": 107,
+    "historical_netlists": [
+      {
+        "image_bytes": 128,
+        "raw_store_bits": 1280,
+        "sequential_Qbits": {
+          "proc": 438,
+          "opt": 369
+        }
+      },
+      {
+        "image_bytes": 256,
+        "raw_store_bits": 2304,
+        "sequential_Qbits": {
+          "proc": 438,
+          "opt": 369
+        }
+      }
+    ]
+  },
+  "negative_sensitivity_checks": [
+    {
+      "mutation": "missing_conditioning",
+      "outcome": "rejected",
+      "reason": "missing/extra cost category"
+    },
+    {
+      "mutation": "unknown_cost_coerced_zero",
+      "outcome": "rejected",
+      "reason": "conditioning unknown missing cost cannot be numeric"
+    },
+    {
+      "mutation": "declared_execution_wrong",
+      "outcome": "rejected",
+      "reason": "cost execution/support mismatch"
+    },
+    {
+      "mutation": "referenced_hash_wrong",
+      "outcome": "rejected",
+      "reason": "identity mismatch: /home/dev/protocol-emulator-asic/examples/g2-connected-model/candidate-b/g2_b64.sv"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "/home/dev/protocol-emulator-asic/examples/g2-evaluation-harness/common-assumptions.json",
+      "sha256": "93f99da08be95a45d96d5abb92a11f25a2203084ef4fae1f51b8b70893f6f5f8",
+      "bytes": 28969
+    },
+    {
+      "path": "/home/dev/protocol-emulator-asic/examples/g2-evaluation-harness/cost-b64.json",
+      "sha256": "f3720c37c94fe3e6e09043113804c059d6f7601614dd53b442028ee8491ece63",
+      "bytes": 28206
+    },
+    {
+      "path": "/home/dev/protocol-emulator-asic/examples/g2-evaluation-harness/COST.md",
+      "sha256": "d6e17ed956e1385aacc9eeb1f69b8fd039740e10c0aae6226d5b0d9f189921e1",
+      "bytes": 9285
+    }
+  ],
+  "limits": [
+    "Documentary/source-identity checks only; native SystemVerilog not executed.",
+    "Historical generic netlists re-read, not newly synthesized or physically qualified.",
+    "No G1/architecture/G2.01 approval; unknown whole-system support remains null."
+  ]
+}

@@ -1,0 +1,162 @@
+{
+  "format": "candidate-b64-experimental-v1",
+  "rows": [
+    {
+      "kind": "DATA",
+      "operation": "LOAD_L0_IMMEDIATE",
+      "immediate": 0
+    },
+    {
+      "kind": "BRANCH",
+      "condition": "L0_ZERO",
+      "true_target": 3,
+      "false_target": 2
+    },
+    {
+      "kind": "TERM",
+      "fault": 1,
+      "reason": "ILLEGAL_EXECUTION"
+    },
+    {
+      "kind": "DATA",
+      "operation": "LOAD_L1_IMMEDIATE",
+      "immediate": 16
+    },
+    {
+      "kind": "BRANCH",
+      "condition": "L1_ZERO",
+      "true_target": 2,
+      "false_target": 5
+    },
+    {
+      "kind": "DATA",
+      "operation": "LOAD_L0_TX_REMAINING",
+      "flow": "LOOP1",
+      "target": 6
+    },
+    {
+      "kind": "BRANCH",
+      "condition": "L0_ZERO",
+      "true_target": 2,
+      "false_target": 7
+    },
+    {
+      "kind": "DATA",
+      "operation": "TX_TO_SHIFT"
+    },
+    {
+      "kind": "DATA",
+      "operation": "LOAD_L0_TX_REMAINING"
+    },
+    {
+      "kind": "BRANCH",
+      "condition": "TX_REMAINING",
+      "true_target": 10,
+      "false_target": 2
+    },
+    {
+      "kind": "DATA",
+      "operation": "TX_TO_SHIFT"
+    },
+    {
+      "kind": "DATA",
+      "operation": "LOAD_L0_TX_REMAINING"
+    },
+    {
+      "kind": "BRANCH",
+      "condition": "TX_REMAINING",
+      "true_target": 2,
+      "false_target": 13
+    },
+    {
+      "kind": "BRANCH",
+      "condition": "L0_ZERO",
+      "true_target": 14,
+      "false_target": 2
+    },
+    {
+      "kind": "DATA",
+      "operation": "LOAD_L1_IMMEDIATE",
+      "immediate": 0
+    },
+    {
+      "kind": "BRANCH",
+      "condition": "L1_ZERO",
+      "true_target": 16,
+      "false_target": 2
+    },
+    {
+      "kind": "DATA",
+      "operation": "LOAD_L1_RX_REMAINING"
+    },
+    {
+      "kind": "BRANCH",
+      "condition": "RX_REMAINING",
+      "true_target": 18,
+      "false_target": 2
+    },
+    {
+      "kind": "DATA",
+      "operation": "LOAD_IMMEDIATE",
+      "immediate": 61
+    },
+    {
+      "kind": "DATA",
+      "operation": "SHIFT_TO_RX"
+    },
+    {
+      "kind": "DATA",
+      "operation": "LOAD_L0_IMMEDIATE",
+      "immediate": 16
+    },
+    {
+      "kind": "DATA",
+      "operation": "LOAD_L1_RX_REMAINING",
+      "flow": "LOOP0",
+      "target": 22
+    },
+    {
+      "kind": "BRANCH",
+      "condition": "RX_REMAINING",
+      "true_target": 23,
+      "false_target": 2
+    },
+    {
+      "kind": "DATA",
+      "operation": "SHIFT_TO_RX"
+    },
+    {
+      "kind": "DATA",
+      "operation": "LOAD_L1_RX_REMAINING"
+    },
+    {
+      "kind": "BRANCH",
+      "condition": "RX_REMAINING",
+      "true_target": 2,
+      "false_target": 26
+    },
+    {
+      "kind": "BRANCH",
+      "condition": "L1_ZERO",
+      "true_target": 27,
+      "false_target": 2
+    },
+    {
+      "kind": "BRANCH",
+      "condition": "TRUE",
+      "true_target": 2,
+      "false_target": 28,
+      "invert": 1
+    },
+    {
+      "kind": "BRANCH",
+      "condition": "TRUE",
+      "true_target": 29,
+      "false_target": 2
+    },
+    {
+      "kind": "TERM",
+      "reason": "PEER_NACK"
+    }
+  ]
+}

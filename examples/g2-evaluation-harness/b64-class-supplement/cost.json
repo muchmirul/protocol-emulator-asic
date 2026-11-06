@@ -1,0 +1,296 @@
+{
+  "schema": "b64-class-cost-background-v1",
+  "status": "historical-background-not-remeasured",
+  "candidate": "B64 IMAGE_BYTES256",
+  "nonarray_declared_bits": 374,
+  "nonarray_optimized_bits": 369,
+  "mapped_area": null,
+  "mapped_area_note": "unknown; not measured by supplement",
+  "support_logic_area": null,
+  "support_logic_area_note": "unknown; not measured by supplement",
+  "g1_constants_changed": [],
+  "authority": [
+    "/home/dev/protocol-emulator-asic/evidence/G2/g201-connected-model-2026-10-30/search-report-support/candidate-b-state-cost/state-inventory.json",
+    "/home/dev/protocol-emulator-asic/evidence/G2/g201-connected-model-2026-10-30/search-report-support/candidate-b-state-cost/report.md"
+  ],
+  "categories": {
+    "execution": {
+      "status": "historically_counted_experimental_model_favorable_lower_bound",
+      "present_items": [
+        {
+          "name": "Execution: active/lookahead records",
+          "declared_bits": 140,
+          "optimized_unique_bits": 140,
+          "registers": {
+            "active_row": 64,
+            "look_row": 64,
+            "active_valid": 1,
+            "look_valid": 1,
+            "active_pc": 5,
+            "look_pc": 5
+          },
+          "provenance": "state_inventory"
+        },
+        {
+          "name": "Execution: image fetch/response/control",
+          "declared_bits": 32,
+          "optimized_unique_bits": 27,
+          "registers": {
+            "fill_busy": 1,
+            "fill_pc": 5,
+            "fill_issued": 4,
+            "image_response_data": 8,
+            "image_response_pc": 5,
+            "image_response_lane": 3,
+            "image_response_valid": 1,
+            "wanted_pc": 5
+          },
+          "provenance": "state_inventory"
+        },
+        {
+          "name": "Execution: loop and return control",
+          "declared_bits": 16,
+          "optimized_unique_bits": 16,
+          "registers": {
+            "l0": 5,
+            "l1": 5,
+            "return_pc": 5,
+            "return_valid": 1
+          },
+          "provenance": "state_inventory"
+        },
+        {
+          "name": "Execution: phase/wait scheduling",
+          "declared_bits": 60,
+          "optimized_unique_bits": 60,
+          "registers": {
+            "phase_origin": 21,
+            "wait_origin": 21,
+            "wait_started": 1,
+            "condition_run": 1,
+            "stable_span": 16
+          },
+          "provenance": "state_inventory"
+        },
+        {
+          "name": "Execution: TX runtime delivery",
+          "declared_bits": 11,
+          "optimized_unique_bits": 11,
+          "registers": {
+            "tx_requested": 1,
+            "tx_pending": 1,
+            "tx_response_valid": 1,
+            "tx_response_data": 8
+          },
+          "provenance": "state_inventory"
+        },
+        {
+          "name": "Execution: serial shift datapath",
+          "declared_bits": 8,
+          "optimized_unique_bits": 8,
+          "registers": {
+            "serial.shift_state": 8
+          },
+          "provenance": "state_inventory"
+        }
+      ],
+      "present_declared_bits": 267,
+      "present_optimized_unique_bits": 262,
+      "missing_items": [
+        {
+          "name": "support reclassification or later whole-model additions",
+          "bits": null,
+          "status": "unknown_not_in_this_lower_bound"
+        }
+      ],
+      "missing_bits": null,
+      "combinational_cost": "successor/row decode, legality/policy/due compares, row assembly, selectors, loop/control and arithmetic present; mapped area/delay unknown"
+    },
+    "image": {
+      "status": "logical_arrays_only_not_physical_memory_qualification",
+      "present_items": [
+        {
+          "name": "image",
+          "width_bits": 8,
+          "depth_bytes_variants": [
+            128,
+            256
+          ],
+          "raw_bits_variants": [
+            1024,
+            2048
+          ],
+          "ports": "one byte registered RUN read, off-RUN ordered write; responses/slot copies charged execution, metadata charged loader_host"
+        }
+      ],
+      "missing_items": [
+        {
+          "name": "G1 image metadata/CRC/entry-validator support beyond experimental sealed/count guards",
+          "bits": null,
+          "status": "not_implemented_unknown"
+        }
+      ],
+      "missing_bits": null
+    },
+    "payload": {
+      "status": "logical_arrays_only_not_physical_memory_qualification",
+      "present_items": [
+        {
+          "name": "tx",
+          "width_bits": 8,
+          "depth": 16,
+          "bits": 128,
+          "ports": "off-RUN ordered write; separate RUN byte read/response; response bits charged execution"
+        },
+        {
+          "name": "rx",
+          "width_bits": 8,
+          "depth": 16,
+          "bits": 128,
+          "ports": "RUN atomic byte-write/count; off-RUN initialized-prefix read"
+        }
+      ],
+      "missing_items": [
+        {
+          "name": "full G1 complete-byte/partial-result lifecycle and host-drain integration",
+          "bits": null,
+          "status": "not_implemented_unknown"
+        }
+      ],
+      "missing_bits": null
+    },
+    "loader_host": {
+      "status": "partial_direct_loader_not_G1_host",
+      "present_items": [
+        {
+          "name": "Separate loader/lifecycle/status/length",
+          "declared_bits": 48,
+          "optimized_unique_bits": 48,
+          "registers": {
+            "loading": 1,
+            "sealed": 1,
+            "armed": 1,
+            "image_count": 9,
+            "tx_loaded": 5,
+            "tx_limit": 5,
+            "rx_limit": 5,
+            "consumed_tx": 5,
+            "rx_count": 5,
+            "done": 1,
+            "fault": 1,
+            "reason": 8,
+            "running": 1
+          },
+          "provenance": "state_inventory"
+        }
+      ],
+      "present_declared_bits": 48,
+      "present_optimized_unique_bits": 48,
+      "missing_items": [
+        {
+          "name": "framed nibble host/parser/CRC/image CRC/atomic commit/architecture-format metadata/entry validation/replies/status snapshot/host timeout/service bounds",
+          "bits": null,
+          "status": "not_implemented_unknown"
+        },
+        {
+          "name": "request staging up to24B and response snapshot up to24B",
+          "bits": null,
+          "source_bound_bits_if_unshared": 384,
+          "status": "not_implemented_unknown; bound is not implemented cost; sharing unproved"
+        }
+      ],
+      "missing_bits": null
+    },
+    "pin_policy": {
+      "status": "partial_digital_output_policy_route",
+      "present_items": [
+        {
+          "name": "Separate GPIO/policy/route/drive",
+          "declared_bits": 38,
+          "optimized_unique_bits": 38,
+          "registers": {
+            "allow_q": 8,
+            "od_q": 8,
+            "v_q": 8,
+            "e_q": 8,
+            "route_enable": 1,
+            "route_od": 1,
+            "route_pin": 3,
+            "serial.driven_state": 1
+          },
+          "provenance": "state_inventory"
+        }
+      ],
+      "present_declared_bits": 38,
+      "present_optimized_unique_bits": 38,
+      "missing_items": [
+        {
+          "name": "qualified output isolation/selection/pad/board/translator support",
+          "bits": null,
+          "status": "not_implemented_or_not_qualified_unknown"
+        }
+      ],
+      "missing_bits": null,
+      "combinational_cost": "Persistent route composer, GPIO/output muxing, allow/OD enforcement present; physical buffers/drive cost unknown"
+    },
+    "conditioning": {
+      "status": "not_implemented_unknown",
+      "present_items": [],
+      "present_declared_bits": null,
+      "present_optimized_unique_bits": null,
+      "missing_items": [
+        {
+          "name": "host/protocol CDC, input synchronizers/filter, metastability qualification, actual-line/threshold input frontend",
+          "bits": null,
+          "status": "not_implemented_unknown"
+        }
+      ],
+      "missing_bits": null
+    },
+    "safety_reset": {
+      "status": "partial_synchronous_fixture_safety_not_G1_reset",
+      "present_items": [
+        {
+          "name": "Separate watchdog/shared time base",
+          "declared_bits": 21,
+          "optimized_unique_bits": 21,
+          "registers": {
+            "run_ticks": 21
+          },
+          "provenance": "state_inventory"
+        },
+        {
+          "name": "synchronous clear/STOP/reject combinational veto",
+          "bits": null,
+          "accounting": "no additional storage beyond listed state; combinational logic area unknown",
+          "status": "present_digital_fixture_only"
+        }
+      ],
+      "present_declared_bits": 21,
+      "present_optimized_unique_bits": 21,
+      "missing_items": [
+        {
+          "name": "asynchronous reset assertion/release stages, ena-loss isolation/session lockout, qualified independent watchdog/reset/selection paths, full partial-result lifecycle",
+          "bits": null,
+          "status": "not_implemented_unknown"
+        }
+      ],
+      "missing_bits": null,
+      "limits": "run_ticks also drives execution timing; structural sharing is not physically qualified watchdog independence. Phase/wait state is charged execution, not charged twice."
+    },
+    "clock_physical": {
+      "status": "not_implemented_or_not_qualified_unknown",
+      "present_items": [],
+      "present_declared_bits": null,
+      "present_optimized_unique_bits": null,
+      "missing_items": [
+        {
+          "name": "clock source accuracy/clock-tree/reset-tree/physical buffers/pad-ring/power integration",
+          "bits": null,
+          "status": "unknown_not_qualified"
+        }
+      ],
+      "missing_bits": null
+    }
+  }
+}

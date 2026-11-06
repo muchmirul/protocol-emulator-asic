@@ -1,0 +1,1320 @@
+{
+  "schema": "g201-c128-expanded-fixture-v0",
+  "status": "AUTHORING ONLY; no native authorization",
+  "clock_period_ps": 50000,
+  "settled_ps": 1,
+  "loader": {
+    "clear_edges": 2,
+    "begin_edges": 1,
+    "image_write_order": "byte0..length-1 exactly once",
+    "tx_write_order": "byte0..extent-1 exactly once whileloading preseal",
+    "seal_edges": 1,
+    "arm_edges": 1,
+    "start_edges": 1,
+    "noTXslot_if_extent0": true
+  },
+  "peer_schedule": "before_tick k means fixed negedge STARTpos+(k*50000-25000)ps. DUT oldObserved at k sees registered resolvedvalue from k-1. Never relative toPC/fire/phase.",
+  "commands": "samefixednegedge schedule; stop remains until explicit0.",
+  "full_short_capture": "Allclear/load/TX/seal/ARM/START + configuredrunedges +4tail +16publicRXdrain. Public START edge defineselapsed0.",
+  "long_capture": "Fullfirst200 andlast64runedges plus1e5ticklandmarks; immediatepincallbacks alltime;VCDenabledsamewindows;nativeassertionseveryRUNclock actual2Mwatchdog.",
+  "cases": [
+    {
+      "name": "scalar-control",
+      "program": "programs/scalar-control.json",
+      "capacity_bytes": 256,
+      "entry_row": 0,
+      "tx_bytes": [],
+      "arm_tx_count": 0,
+      "rx_capacity": 0,
+      "initial": {
+        "value": 0,
+        "oe": 0,
+        "allow": 255,
+        "od": 0
+      },
+      "run_edges": 285,
+      "terminal_tail_edges": 4,
+      "rx_drain_addresses": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "peer_events": [],
+      "public_command_events": [],
+      "covers": [
+        "00 NOP+STAMP",
+        "01 GPIO",
+        "02 ROUTE inactive",
+        "0A CMP oldmask/F",
+        "0B CMASK",
+        "0C LSET both",
+        "0D LOOP both/decrement/exhaust",
+        "0E BRANCH truefalse",
+        "15 END02+STAMP"
+      ],
+      "notes": "All peers released/pullups. F first1 from ObservedP2&mask, thenCMP F inverted ->0. ExecutedPCs 0,16,32,48,64,64,80,96,112,144,160,176,192,208. Faultrow8 unexecuted. Terminaltick266;285-run window includes19 offRUN clocks.",
+      "capture": "every-edge-full",
+      "raw_image": null
+    },
+    {
+      "name": "scalar-timers",
+      "program": "programs/scalar-timers.json",
+      "capacity_bytes": 256,
+      "entry_row": 0,
+      "tx_bytes": [],
+      "arm_tx_count": 0,
+      "rx_capacity": 0,
+      "initial": {
+        "value": 0,
+        "oe": 0,
+        "allow": 255,
+        "od": 0
+      },
+      "run_edges": 250,
+      "terminal_tail_edges": 4,
+      "rx_drain_addresses": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "peer_events": [],
+      "public_command_events": [],
+      "covers": [
+        "0F TABS exactearly",
+        "10 TEVT oldE",
+        "11 LIMITABS",
+        "12 LIMITEVT oldE",
+        "13 TCLEAR",
+        "17 WCFG",
+        "due hold fetch",
+        "timerSTAMP0",
+        "ENDSTAMP"
+      ],
+      "notes": "Actionticks19,38,57,100,119,160,179,198,217,236. E100then160then236; D100 then160; L700then460. Timerbypass only0F..13; WCFG not duebypass.",
+      "capture": "every-edge-full",
+      "raw_image": null
+    },
+    {
+      "name": "wait-retry",
+      "program": "programs/wait-retry.json",
+      "capacity_bytes": 128,
+      "entry_row": 0,
+      "tx_bytes": [],
+      "arm_tx_count": 0,
+      "rx_capacity": 0,
+      "initial": {
+        "value": 0,
+        "oe": 0,
+        "allow": 255,
+        "od": 0
+      },
+      "run_edges": 110,
+      "terminal_tail_edges": 4,
+      "rx_drain_addresses": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "peer_events": [
+        {
+          "before_tick": 1,
+          "value": 0,
+          "oe": 4
+        },
+        {
+          "before_tick": 58,
+          "value": 4,
+          "oe": 4
+        },
+        {
+          "before_tick": 60,
+          "value": 0,
+          "oe": 4
+        },
+        {
+          "before_tick": 63,
+          "value": 4,
+          "oe": 4
+        }
+      ],
+      "public_command_events": [],
+      "covers": [
+        "14 WAIT firstmatch/retry",
+        "oldregisteredObserved",
+        "WAIT3subsequentticks",
+        "STAMPfirstnotcompletion"
+      ],
+      "notes": "WAITresident57. P2oldlow through58; firsttrue59 writesE59,count0;true60count1;false61 clears;secondfirsttrue64 E64,complete67 (count3), thenTCLEAR86 END105. Fixedpeerchanges atnegatives before58/60/63, neverfire/PC.",
+      "capture": "every-edge-full",
+      "raw_image": null
+    },
+    {
+      "name": "wait-timeout",
+      "program": "programs/wait-timeout.json",
+      "capacity_bytes": 128,
+      "entry_row": 0,
+      "tx_bytes": [],
+      "arm_tx_count": 0,
+      "rx_capacity": 0,
+      "initial": {
+        "value": 0,
+        "oe": 0,
+        "allow": 255,
+        "od": 0
+      },
+      "run_edges": 94,
+      "terminal_tail_edges": 4,
+      "rx_drain_addresses": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "peer_events": [],
+      "public_command_events": [],
+      "covers": [
+        "WAIT persistentL",
+        "WCFGbusyreason12",
+        "Lexpiry90"
+      ],
+      "notes": "WAITfalseuntilL90. Nativefault12at90; noordinary/autonomouswrite.",
+      "capture": "every-edge-full",
+      "raw_image": null
+    },
+    {
+      "name": "wcfg-same-then-change",
+      "program": "programs/wcfg-same-then-change.json",
+      "capacity_bytes": 128,
+      "entry_row": 0,
+      "tx_bytes": [],
+      "arm_tx_count": 0,
+      "rx_capacity": 0,
+      "initial": {
+        "value": 0,
+        "oe": 0,
+        "allow": 255,
+        "od": 0
+      },
+      "run_edges": 80,
+      "terminal_tail_edges": 4,
+      "rx_drain_addresses": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "peer_events": [],
+      "public_command_events": [],
+      "covers": [
+        "WCFG samearmedreason allowed",
+        "WCFG changedarmedreason13"
+      ],
+      "notes": "WCFG19/L38/samereason57;changedreasonfault13tick76; oldgate_limit30 andoldreason0preserved.",
+      "capture": "every-edge-full",
+      "raw_image": null
+    },
+    {
+      "name": "phase-repeat-oldtail",
+      "program": "programs/phase-repeat-oldtail.json",
+      "capacity_bytes": 128,
+      "entry_row": 0,
+      "tx_bytes": [],
+      "arm_tx_count": 0,
+      "rx_capacity": 1,
+      "initial": {
+        "value": 0,
+        "oe": 3,
+        "allow": 3,
+        "od": 0
+      },
+      "run_edges": 140,
+      "terminal_tail_edges": 4,
+      "rx_drain_addresses": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "peer_events": [],
+      "public_command_events": [],
+      "covers": [
+        "BYTEliteral+drive",
+        "PHASErepeat4finite",
+        "PHASEsameedgeDRIVESHIFToldendpoint",
+        "PHASEno-bubbletransition",
+        "PHASEGPIO+exitrouteDetach",
+        "SCALARRX_PUSH",
+        "SCALARDROP",
+        "RXautomaticcommitduringfetch"
+      ],
+      "notes": "BYTEliteralS19/load19 drive20 retire21;ROUTE40;PHASEentry59;phaseB59,61,63,65,67,69,71,73;exit75 usesoldnbit8/collect1 ->ALT4;RX_PUSH94 commit95 duringfetch;DROP113 END132. SameedgeDrive+Shift readsoldA6 endpoint thenold4D etc;8src1shifts finalFF. ExitGPIOhighdetachesroute.",
+      "capture": "every-edge-full",
+      "raw_image": null
+    },
+    {
+      "name": "phase-capture-tail",
+      "program": "programs/phase-capture-tail.json",
+      "capacity_bytes": 128,
+      "entry_row": 0,
+      "tx_bytes": [],
+      "arm_tx_count": 0,
+      "rx_capacity": 0,
+      "initial": {
+        "value": 0,
+        "oe": 0,
+        "allow": 255,
+        "od": 0
+      },
+      "run_edges": 90,
+      "terminal_tail_edges": 4,
+      "rx_drain_addresses": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "peer_events": [],
+      "public_command_events": [],
+      "covers": [
+        "PHASESAMPLE_MODE3toFonly",
+        "oldtailF",
+        "exitrelease",
+        "DIR0DRIVE"
+      ],
+      "notes": "LIT19 CMP38 PHASE57;FfromoldObservedP2=1tick58 withoutShift/nbit;phase1entry60 DRIVEoldMSB1;tail63takesALT4;END82.",
+      "capture": "every-edge-full",
+      "raw_image": null
+    },
+    {
+      "name": "gate-origin0-equality",
+      "program": "programs/gate-origin0-equality.json",
+      "capacity_bytes": 128,
+      "entry_row": 0,
+      "tx_bytes": [],
+      "arm_tx_count": 0,
+      "rx_capacity": 0,
+      "initial": {
+        "value": 0,
+        "oe": 0,
+        "allow": 255,
+        "od": 0
+      },
+      "run_edges": 70,
+      "terminal_tail_edges": 4,
+      "rx_drain_addresses": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "peer_events": [
+        {
+          "before_tick": 1,
+          "value": 0,
+          "oe": 4
+        },
+        {
+          "before_tick": 40,
+          "value": 4,
+          "oe": 4
+        }
+      ],
+      "public_command_events": [],
+      "covers": [
+        "PHASEgate",
+        "ORIGIN0",
+        "gateB+1start"
+      ],
+      "notes": "B38;peerhighbefore40->oldObservedtrue41 exactlyB+3;SAMPLEF/stamp41 accepted,phaseend44,nextentry44,end46,END65. Noearliermiss.",
+      "capture": "every-edge-full",
+      "raw_image": null
+    },
+    {
+      "name": "gate-origin0-miss",
+      "program": "programs/gate-origin0-miss.json",
+      "capacity_bytes": 128,
+      "entry_row": 0,
+      "tx_bytes": [],
+      "arm_tx_count": 0,
+      "rx_capacity": 0,
+      "initial": {
+        "value": 0,
+        "oe": 0,
+        "allow": 255,
+        "od": 0
+      },
+      "run_edges": 46,
+      "terminal_tail_edges": 4,
+      "rx_drain_addresses": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "peer_events": [
+        {
+          "before_tick": 1,
+          "value": 0,
+          "oe": 4
+        },
+        {
+          "before_tick": 41,
+          "value": 4,
+          "oe": 4
+        }
+      ],
+      "public_command_events": [],
+      "covers": [
+        "PHASEgate",
+        "ORIGIN0",
+        "gateB+1start"
+      ],
+      "notes": "B38;sampledeadline41whilegatefalse,firstmiss42 evennewgateappears42;fault13, nostamp/sample. No catchup.",
+      "capture": "every-edge-full",
+      "raw_image": null
+    },
+    {
+      "name": "gate-origin0-offset0",
+      "program": "programs/gate-origin0-offset0.json",
+      "capacity_bytes": 128,
+      "entry_row": 0,
+      "tx_bytes": [],
+      "arm_tx_count": 0,
+      "rx_capacity": 0,
+      "initial": {
+        "value": 0,
+        "oe": 0,
+        "allow": 255,
+        "od": 0
+      },
+      "run_edges": 43,
+      "terminal_tail_edges": 4,
+      "rx_drain_addresses": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "peer_events": [
+        {
+          "before_tick": 1,
+          "value": 0,
+          "oe": 4
+        }
+      ],
+      "public_command_events": [],
+      "covers": [
+        "PHASEgate",
+        "ORIGIN0",
+        "gateB+1start"
+      ],
+      "notes": "B38 withgatefalse/offset0 notearlierstaticinvalid;firstmissB+1=39 faults13 evengatefalse.",
+      "capture": "every-edge-full",
+      "raw_image": null
+    },
+    {
+      "name": "gate-origin1-delayed",
+      "program": "programs/gate-origin1-delayed.json",
+      "capacity_bytes": 128,
+      "entry_row": 0,
+      "tx_bytes": [],
+      "arm_tx_count": 0,
+      "rx_capacity": 0,
+      "initial": {
+        "value": 0,
+        "oe": 0,
+        "allow": 255,
+        "od": 0
+      },
+      "run_edges": 78,
+      "terminal_tail_edges": 4,
+      "rx_drain_addresses": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "peer_events": [
+        {
+          "before_tick": 1,
+          "value": 0,
+          "oe": 4
+        },
+        {
+          "before_tick": 43,
+          "value": 4,
+          "oe": 4
+        }
+      ],
+      "public_command_events": [],
+      "covers": [
+        "PHASEgate",
+        "ORIGIN1",
+        "gateB+1start"
+      ],
+      "notes": "B38;gateG44 frompublicpeer43, O44 stamp+sampleoffset0onG;phaseend50,nextphaseend52,END71;noevents38..43.",
+      "capture": "every-edge-full",
+      "raw_image": null
+    },
+    {
+      "name": "gate-expiry-high",
+      "program": "programs/gate-expiry-high.json",
+      "capacity_bytes": 128,
+      "entry_row": 0,
+      "tx_bytes": [],
+      "arm_tx_count": 0,
+      "rx_capacity": 0,
+      "initial": {
+        "value": 0,
+        "oe": 0,
+        "allow": 255,
+        "od": 0
+      },
+      "run_edges": 48,
+      "terminal_tail_edges": 4,
+      "rx_drain_addresses": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "peer_events": [
+        {
+          "before_tick": 1,
+          "value": 0,
+          "oe": 4
+        },
+        {
+          "before_tick": 42,
+          "value": 4,
+          "oe": 4
+        }
+      ],
+      "public_command_events": [],
+      "covers": [
+        "PHASEgate",
+        "ORIGIN1",
+        "gateB+1start"
+      ],
+      "notes": "B38,Lgate43;peerbefore42 -> oldgatehigh43 exactlyexpiry, expiry11 winsrecognize/stamp/sample; noeffects43.",
+      "capture": "every-edge-full",
+      "raw_image": null
+    },
+    {
+      "name": "byte-all-handoffs",
+      "program": "programs/byte-all-handoffs.json",
+      "capacity_bytes": 128,
+      "entry_row": 0,
+      "tx_bytes": [
+        166,
+        90
+      ],
+      "arm_tx_count": 2,
+      "rx_capacity": 3,
+      "initial": {
+        "value": 0,
+        "oe": 1,
+        "allow": 1,
+        "od": 0
+      },
+      "run_edges": 196,
+      "terminal_tail_edges": 4,
+      "rx_drain_addresses": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "peer_events": [],
+      "public_command_events": [],
+      "covers": [
+        "BYTETXonlyrequestresponseLoadDriveRetire",
+        "BYTEPUSH+TX",
+        "BYTEPUSH+literal",
+        "BYTEPUSHonly",
+        "BYTEdir1+dir0",
+        "RXsnapshotcommitprefix3",
+        "BYTEfixedsubsteps"
+      ],
+      "notes": "BYTE1S19 TXreq19 resp20 load21 drive22 retire23;PHASE42..50;PUSH+TXS69 snapshot69 commit70 req71 resp72 load73 drive74 retire75;PHASE94..102;PUSH+LITS121 snapshot121 commit122 load123 drive124 retire125;PHASE144..152;PUSHonlyS171 snapshot171 commit172 retire173;END192. Draftrun190need196.",
+      "capture": "every-edge-full",
+      "raw_image": null
+    },
+    {
+      "name": "byte-no-drive",
+      "program": "programs/byte-no-drive.json",
+      "capacity_bytes": 128,
+      "entry_row": 0,
+      "tx_bytes": [
+        129
+      ],
+      "arm_tx_count": 1,
+      "rx_capacity": 0,
+      "initial": {
+        "value": 0,
+        "oe": 0,
+        "allow": 255,
+        "od": 0
+      },
+      "run_edges": 125,
+      "terminal_tail_edges": 4,
+      "rx_drain_addresses": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "peer_events": [],
+      "public_command_events": [],
+      "covers": [
+        "BYTEliteralnodrive",
+        "BYTETXnodrive",
+        "scalarDRIVEdir1",
+        "scalarDROP"
+      ],
+      "notes": "LiteralS19load19retire20;DRIVE39 oldLSB0;DROP58;TXBYTE77req77resp78load79retire80;DRIVE99oldMSB1;END118.",
+      "capture": "every-edge-full",
+      "raw_image": null
+    },
+    {
+      "name": "scalar-rx-loop",
+      "program": "programs/scalar-rx-loop.json",
+      "capacity_bytes": 128,
+      "entry_row": 0,
+      "tx_bytes": [],
+      "arm_tx_count": 0,
+      "rx_capacity": 1,
+      "initial": {
+        "value": 0,
+        "oe": 0,
+        "allow": 255,
+        "od": 0
+      },
+      "run_edges": 400,
+      "terminal_tail_edges": 4,
+      "rx_drain_addresses": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "peer_events": [],
+      "public_command_events": [],
+      "covers": [
+        "03 LIT_LOADcollect",
+        "07 SHIFTdir1Observed",
+        "08 RX_PUSH",
+        "09 DROP",
+        "0D LOOP8",
+        "RXautomaticcommitfetch",
+        "oldObserved"
+      ],
+      "notes": "LIT19 LSET38;SHIFT57/95/133/171/209/247/285/323;LOOP76/114/...342;RX_PUSH361 commit362;DROP380 END399;rxFFfromreleasedP2.",
+      "capture": "every-edge-full",
+      "raw_image": null
+    },
+    {
+      "name": "rx-prefix-stop-commit",
+      "program": "programs/rx-prefix-stop-commit.json",
+      "capacity_bytes": 128,
+      "entry_row": 0,
+      "tx_bytes": [],
+      "arm_tx_count": 0,
+      "rx_capacity": 2,
+      "initial": {
+        "value": 0,
+        "oe": 0,
+        "allow": 255,
+        "od": 0
+      },
+      "run_edges": 123,
+      "terminal_tail_edges": 4,
+      "rx_drain_addresses": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "peer_events": [],
+      "public_command_events": [
+        {
+          "before_tick": 116,
+          "stop": 1
+        },
+        {
+          "before_tick": 117,
+          "stop": 0
+        }
+      ],
+      "covers": [
+        "STOPvetoRXcommitsameedge",
+        "publishedprefixpreserved",
+        "RUNrelease"
+      ],
+      "notes": "LIT19ret20;PHASE39..47;PUSH+LIT66 snapshot66 commit67 load68 ret69;PHASE88..96;PUSH115 snapshot115. STOPpublic116 wins secondcommit;prefixfirstFF count1 preserved,secondnotpublished;pendingclears, collectheld1 untilacceptedbegin.",
+      "capture": "every-edge-full",
+      "raw_image": null
+    },
+    {
+      "name": "tx-empty",
+      "program": "programs/tx-empty.json",
+      "capacity_bytes": 128,
+      "entry_row": 0,
+      "tx_bytes": [],
+      "arm_tx_count": 0,
+      "rx_capacity": 0,
+      "initial": {
+        "value": 0,
+        "oe": 0,
+        "allow": 255,
+        "od": 0
+      },
+      "run_edges": 24,
+      "terminal_tail_edges": 4,
+      "rx_drain_addresses": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "peer_events": [],
+      "public_command_events": [],
+      "covers": [
+        "TXextent0fault16",
+        "BYTE noimplicitwait"
+      ],
+      "notes": "BYTErequest19 invalid consumed0>=initialized0 ->fault16, noload/retire.",
+      "capture": "every-edge-full",
+      "raw_image": null
+    },
+    {
+      "name": "rx-full",
+      "program": "programs/rx-full.json",
+      "capacity_bytes": 128,
+      "entry_row": 0,
+      "tx_bytes": [],
+      "arm_tx_count": 0,
+      "rx_capacity": 0,
+      "initial": {
+        "value": 0,
+        "oe": 0,
+        "allow": 255,
+        "od": 0
+      },
+      "run_edges": 72,
+      "terminal_tail_edges": 4,
+      "rx_drain_addresses": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "peer_events": [],
+      "public_command_events": [],
+      "covers": [
+        "RXcapacity0fault17",
+        "snapshotveto"
+      ],
+      "notes": "LIT19ret20 PHASE39..47 PUSH66 withcompleteFF+collect1 butcap0 ->fault17.",
+      "capture": "every-edge-full",
+      "raw_image": null
+    },
+    {
+      "name": "ninth-shift",
+      "program": "programs/ninth-shift.json",
+      "capacity_bytes": 128,
+      "entry_row": 0,
+      "tx_bytes": [],
+      "arm_tx_count": 0,
+      "rx_capacity": 0,
+      "initial": {
+        "value": 0,
+        "oe": 0,
+        "allow": 255,
+        "od": 0
+      },
+      "run_edges": 52,
+      "terminal_tail_edges": 4,
+      "rx_drain_addresses": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "peer_events": [],
+      "public_command_events": [],
+      "covers": [
+        "ninthSHIFTfault13",
+        "sameedgeDRIVEveto"
+      ],
+      "notes": "LIT19 PHASE38..;8shifts38..45;9th46 faults13, noDRIVE/SHIFT ordinarycommit.",
+      "capture": "every-edge-full",
+      "raw_image": null
+    },
+    {
+      "name": "pin-od-route",
+      "program": "programs/pin-od-route.json",
+      "capacity_bytes": 128,
+      "entry_row": 0,
+      "tx_bytes": [],
+      "arm_tx_count": 0,
+      "rx_capacity": 0,
+      "initial": {
+        "value": 0,
+        "oe": 1,
+        "allow": 1,
+        "od": 1
+      },
+      "run_edges": 138,
+      "terminal_tail_edges": 4,
+      "rx_drain_addresses": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "peer_events": [
+        {
+          "before_tick": 58,
+          "value": 0,
+          "oe": 1
+        },
+        {
+          "before_tick": 65,
+          "value": 0,
+          "oe": 0
+        }
+      ],
+      "public_command_events": [],
+      "covers": [
+        "ODrouteDriven1release",
+        "ODrouteDriven0low",
+        "GPIOdetach",
+        "actualresolvedpeer",
+        "fetchholds"
+      ],
+      "notes": "LIT19 ROUTE38 initiallyDriven0driveslow;DRIVE57oldMSB1releases;peerholdsactualrawlow58..64thenreleasedhigh;SHIFT76 zeroesShift;DRIVE95oldMSB0low;GPIO114detach/release;END133.",
+      "capture": "every-edge-full",
+      "raw_image": null
+    },
+    {
+      "name": "pin-policy-fault",
+      "program": "programs/pin-policy-fault.json",
+      "capacity_bytes": 128,
+      "entry_row": 0,
+      "tx_bytes": [],
+      "arm_tx_count": 0,
+      "rx_capacity": 0,
+      "initial": {
+        "value": 0,
+        "oe": 1,
+        "allow": 1,
+        "od": 0
+      },
+      "run_edges": 24,
+      "terminal_tail_edges": 4,
+      "rx_drain_addresses": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "peer_events": [],
+      "public_command_events": [],
+      "covers": [
+        "policy15",
+        "knownfaultvetoGPIO",
+        "actualoutputrelease"
+      ],
+      "notes": "ForbiddenP1GPIO19 faults15, oldGPIOstateunchanged; RUN0releasesP0.",
+      "capture": "every-edge-full",
+      "raw_image": null
+    },
+    {
+      "name": "programmed-fault18",
+      "program": "programs/programmed-fault18.json",
+      "capacity_bytes": 128,
+      "entry_row": 0,
+      "tx_bytes": [],
+      "arm_tx_count": 0,
+      "rx_capacity": 0,
+      "initial": {
+        "value": 0,
+        "oe": 0,
+        "allow": 255,
+        "od": 0
+      },
+      "run_edges": 23,
+      "terminal_tail_edges": 4,
+      "rx_drain_addresses": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "peer_events": [],
+      "public_command_events": [],
+      "covers": [
+        "16 FAULT18",
+        "knownfaultveto"
+      ],
+      "notes": "Fault18at19; noordinaryeffects.",
+      "capture": "every-edge-full",
+      "raw_image": null
+    },
+    {
+      "name": "stop-dominates-fault",
+      "program": "programs/stop-dominates-fault.json",
+      "capacity_bytes": 128,
+      "entry_row": 0,
+      "tx_bytes": [],
+      "arm_tx_count": 0,
+      "rx_capacity": 0,
+      "initial": {
+        "value": 0,
+        "oe": 0,
+        "allow": 255,
+        "od": 0
+      },
+      "run_edges": 23,
+      "terminal_tail_edges": 4,
+      "rx_drain_addresses": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "peer_events": [],
+      "public_command_events": [
+        {
+          "before_tick": 19,
+          "stop": 1
+        },
+        {
+          "before_tick": 20,
+          "stop": 0
+        }
+      ],
+      "covers": [
+        "STOPdominatesnewfault18",
+        "STOPreason03"
+      ],
+      "notes": "PhysicalSTOPatfirstaction19 givesfault0 done0 reason03; noordinaryeffects.",
+      "capture": "every-edge-full",
+      "raw_image": null
+    },
+    {
+      "name": "cold-last-128",
+      "program": "programs/cold-last-128.json",
+      "capacity_bytes": 128,
+      "entry_row": 7,
+      "tx_bytes": [],
+      "arm_tx_count": 0,
+      "rx_capacity": 0,
+      "initial": {
+        "value": 0,
+        "oe": 0,
+        "allow": 255,
+        "od": 0
+      },
+      "run_edges": 23,
+      "terminal_tail_edges": 4,
+      "rx_drain_addresses": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "peer_events": [],
+      "public_command_events": [],
+      "covers": [
+        "capacity128coldelaboration",
+        "lastrecordfullbounds"
+      ],
+      "notes": "Entrylastvalid7 publicARM/START;readsfull16bytesbyteoffset112..127;END19.",
+      "capture": "every-edge-full",
+      "raw_image": null
+    },
+    {
+      "name": "cold-last-256",
+      "program": "programs/cold-last-256.json",
+      "capacity_bytes": 256,
+      "entry_row": 15,
+      "tx_bytes": [],
+      "arm_tx_count": 0,
+      "rx_capacity": 0,
+      "initial": {
+        "value": 0,
+        "oe": 0,
+        "allow": 255,
+        "od": 0
+      },
+      "run_edges": 23,
+      "terminal_tail_edges": 4,
+      "rx_drain_addresses": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "peer_events": [],
+      "public_command_events": [],
+      "covers": [
+        "capacity256coldelaboration",
+        "lastrecordfullbounds"
+      ],
+      "notes": "Entrylastvalid15 publicARM/START;readsfull16bytesbyteoffset240..255;END19.",
+      "capture": "every-edge-full",
+      "raw_image": null
+    },
+    {
+      "name": "watchdog-actual-2m",
+      "program": "programs/watchdog-actual-2m.json",
+      "capacity_bytes": 128,
+      "entry_row": 0,
+      "tx_bytes": [],
+      "arm_tx_count": 0,
+      "rx_capacity": 0,
+      "initial": {
+        "value": 1,
+        "oe": 1,
+        "allow": 1,
+        "od": 0
+      },
+      "run_edges": 2000004,
+      "terminal_tail_edges": 4,
+      "rx_drain_addresses": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "peer_events": [],
+      "public_command_events": [],
+      "covers": [
+        "actual2Mwatchdog",
+        "watchdogbeforecompletion",
+        "everyedgeRUNassertions",
+        "terminalrelease"
+      ],
+      "notes": "Every19tickNOPretirement; RUN remains1 through1999999;fault10at2000000 andrun_ticks2M. No privatewrite/force/divider/changedwatchdog. BoundedJSON/VCDlandmarks plusnativeeveryedgeassertionsplanned.",
+      "capture": "watchdog-landmarks+every-edge-native-assertions",
+      "raw_image": null
+    }
+  ]
+}

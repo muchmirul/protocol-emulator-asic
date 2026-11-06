@@ -1,0 +1,51 @@
+{
+  "status": "bounded model work in progress",
+  "authoritative_source": "/home/dev/protocol-emulator-asic/examples/g2-connected-model/g2_serial_slice.sv",
+  "source_sha256": "1d51a3d3ff154882e80fc77fd682ff99ae617122d9d66facdb94ef70aa5cc1f4",
+  "experimental_resources": {
+    "shift_state_bits": 8,
+    "held_output_bits": 1
+  },
+  "initial_scenario": "all-zero isolated synchronous model; not chip reset/power-up guarantee",
+  "scope": "one shared serial state path; no controls store/fetch, counters, memory, input conditioning, GPIO/OE policy or asynchronous safety implementation",
+  "review": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g2-execution-2026-10-30/shared-serial-path-review.md",
+  "feature_revision": "35ba254382ed9fa579efc2ee11fe087fcfe8a8c9",
+  "first_import": {
+    "status": "built",
+    "original_correspondence": "inconclusive due to >12 bit domain; retained"
+  },
+  "second_import": {
+    "status": "simulation-only",
+    "original_correspondence": {
+      "ok": true,
+      "status": "simulation-only",
+      "checked": 2432,
+      "total": 2432
+    },
+    "rule_coverage": {
+      "status": "complete-scoped-proof",
+      "domainBits": 23,
+      "assignments": "8388608",
+      "scope": "Rule completeness and winning equal-priority agreement for every binary old-state/input assignment at one rising edge; not reachability or temporal/property/HDL-equivalence proof"
+    }
+  },
+  "lifetime_recording": {
+    "status": "simulation-only",
+    "independent_observation_result": "pass",
+    "tx": 166,
+    "rx": 61,
+    "hierarchical_injection": false
+  },
+  "formal_temporal": "not run",
+  "full_protocol_mappings": "not done",
+  "cost_physical": "not measured",
+  "independent_contract_checker": {
+    "status": "pass",
+    "unit_cases": 557056,
+    "sequences": 4352,
+    "edges": 637696,
+    "assertions": 1917185,
+    "negative_checks": "two deliberately wrong same-edge new-value requirements fail on edge3; DUT unmodified",
+    "path": "serial-slice-checker/results.json"
+  }
+}

@@ -2,6 +2,10 @@
 
 # js-challenge
 
+**Start here:** [Current project context, latest attempt and next step](PROJECT_CONTEXT.md)
+· [Work log](docs/work-log.md). Read these before resuming work; current
+engineering scope/authority is recorded there and in the linked live decisions.
+
 This local repository is the Jane Street protocol-emulator development baseline.
 The RTL is the [G0.03 counter smoke-test fixture](docs/g003-smoke-test.md).
 It is not yet a protocol emulator. Earlier adder physical results do not cover
@@ -12,9 +16,11 @@ See [the build baseline](docs/build-baseline.md) for rules,
 confirmed capacity, pinned tools, machine details and actual test evidence.
 
 Run local tools through `scripts/run-tool.sh` to select the isolated Python
-environment and the CMOS5L PDK. Work is local-only: the user deleted the
-GitHub repository and requested local development first. Do not push or
-recreate a remote repository without new authorization.
+environment and the CMOS5L PDK. The owner initially requested local-only
+development, then authorized a private GitHub upload on 2026-11-06:
+https://github.com/muchmirul/protocol-emulator-asic . Keep it private.
+GitHub Actions is disabled; upload approval does not authorize engineering
+runs, physical builds or public release. See the current context for HOLD.
 Project name: `js-challenge`; local folder: `protocol-emulator-asic`.
 
 The earlier AI-generated CPU experiment is isolated in the separate local repo

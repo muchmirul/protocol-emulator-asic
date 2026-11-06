@@ -1,0 +1,286 @@
+TAP version 13
+# Subtest: HDL lowering rejects unsupported netlists without making initial-state or connectivity guesses
+ok 1 - HDL lowering rejects unsupported netlists without making initial-state or connectivity guesses
+  ---
+  duration_ms: 6.984042
+  type: 'test'
+  ...
+# Subtest: real Yosys-derived connections correspond to original RTL and retain source/tool/staleness evidence
+ok 2 - real Yosys-derived connections correspond to original RTL and retain source/tool/staleness evidence # SKIP
+  ---
+  duration_ms: 0.427569
+  type: 'test'
+  ...
+# Subtest: real HDL import rejects asynchronous state, latches, uninitialized state and logic loops with retained diagnostics
+ok 3 - real HDL import rejects asynchronous state, latches, uninitialized state and logic loops with retained diagnostics # SKIP
+  ---
+  duration_ms: 0.246308
+  type: 'test'
+  ...
+# Subtest: real counter/capture RTL lowering retains every flop bit and agrees with the original across its full binary one-edge domain
+ok 4 - real counter/capture RTL lowering retains every flop bit and agrees with the original across its full binary one-edge domain # SKIP
+  ---
+  duration_ms: 0.243727
+  type: 'test'
+  ...
+# Subtest: managed circuit jobs retain scoped checks, immutable source and inspectable portable evidence
+not ok 5 - managed circuit jobs retain scoped checks, immutable source and inspectable portable evidence
+  ---
+  duration_ms: 7.239969
+  type: 'test'
+  location: '/home/dev/chipsim-sync-20261027/test/circuit-managed.test.js:13:1'
+  failureType: 'testCodeFailure'
+  error: "ENOENT: no such file or directory, open '/home/dev/examples/connected-circuit/swap.json'"
+  code: 'ENOENT'
+  stack: |-
+    async open (node:internal/fs/promises:639:25)
+    async readFile (node:internal/fs/promises:1252:14)
+    async TestContext.<anonymous> (file:///home/dev/chipsim-sync-20261027/test/circuit-managed.test.js:21:7)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+# Subtest: the copyable agent starter enforces rule and native correspondence readiness
+not ok 6 - the copyable agent starter enforces rule and native correspondence readiness
+  ---
+  duration_ms: 6.34069
+  type: 'test'
+  location: '/home/dev/chipsim-sync-20261027/test/circuit-managed.test.js:87:1'
+  failureType: 'testCodeFailure'
+  error: "ENOENT: no such file or directory, lstat '/home/dev/examples/connected-circuit'"
+  code: 'ENOENT'
+  stack: |-
+    async lstat (node:internal/fs/promises:1028:18)
+    async Promise.all (index 0)
+    async checkPaths (node:internal/fs/cp/cp:76:39)
+    async cpFn (node:internal/fs/cp/cp:65:17)
+    async TestContext.<anonymous> (file:///home/dev/chipsim-sync-20261027/test/circuit-managed.test.js:93:5)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: connected TUI separates static rules and one-step probes, preserves the cursor and restores portable sessions
+not ok 7 - connected TUI separates static rules and one-step probes, preserves the cursor and restores portable sessions
+  ---
+  duration_ms: 14.709359
+  type: 'test'
+  location: '/home/dev/chipsim-sync-20261027/test/circuit-tui.test.js:17:1'
+  failureType: 'testCodeFailure'
+  error: "ENOENT: no such file or directory, open '/home/dev/examples/connected-circuit/swap.json'"
+  code: 'ENOENT'
+  stack: |-
+    async open (node:internal/fs/promises:639:25)
+    async readBounded (file:///home/dev/chipsim-sync-20261027/src/agent/io.js:13:18)
+    async readJSON (file:///home/dev/chipsim-sync-20261027/src/agent/io.js:34:17)
+    async loadCircuitView (file:///home/dev/chipsim-sync-20261027/src/circuit/view.js:76:16)
+    async TuiState.loadCircuitFile (file:///home/dev/chipsim-sync-20261027/src/tui/state.js:978:19)
+    async TestContext.<anonymous> (file:///home/dev/chipsim-sync-20261027/test/circuit-tui.test.js:21:3)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+# Subtest: native connected view follows actual time/cursor without replacing the recording; portable evidence reopens
+not ok 8 - native connected view follows actual time/cursor without replacing the recording; portable evidence reopens
+  ---
+  duration_ms: 3.612851
+  type: 'test'
+  location: '/home/dev/chipsim-sync-20261027/test/circuit-tui.test.js:88:1'
+  failureType: 'testCodeFailure'
+  error: "ENOENT: no such file or directory, open '/home/dev/examples/connected-circuit/swap.json'"
+  code: 'ENOENT'
+  stack: |-
+    async open (node:internal/fs/promises:639:25)
+    async readBounded (file:///home/dev/chipsim-sync-20261027/src/agent/io.js:13:18)
+    async readCircuit (file:///home/dev/chipsim-sync-20261027/src/circuit/files.js:53:17)
+    async buildCircuit (file:///home/dev/chipsim-sync-20261027/src/circuit/files.js:127:18)
+    async TestContext.<anonymous> (file:///home/dev/chipsim-sync-20261027/test/circuit-tui.test.js:93:16)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: connected swap exhaustively samples old state, independent of declaration/rule/connection order
+not ok 9 - connected swap exhaustively samples old state, independent of declaration/rule/connection order
+  ---
+  duration_ms: 12.228547
+  type: 'test'
+  location: '/home/dev/chipsim-sync-20261027/test/circuit.test.js:33:1'
+  failureType: 'testCodeFailure'
+  error: "ENOENT: no such file or directory, open '/home/dev/examples/connected-circuit/swap.json'"
+  code: 'ENOENT'
+  stack: |-
+    async open (node:internal/fs/promises:639:25)
+    async readFile (node:internal/fs/promises:1252:14)
+    async fixture (file:///home/dev/chipsim-sync-20261027/test/circuit.test.js:25:14)
+    async TestContext.<anonymous> (file:///home/dev/chipsim-sync-20261027/test/circuit.test.js:34:16)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+# Subtest: load/hold tables use explicit priorities, synchronous reset and no tick-zero or held-clock edge
+not ok 10 - load/hold tables use explicit priorities, synchronous reset and no tick-zero or held-clock edge
+  ---
+  duration_ms: 4.034669
+  type: 'test'
+  location: '/home/dev/chipsim-sync-20261027/test/circuit.test.js:63:1'
+  failureType: 'testCodeFailure'
+  error: "ENOENT: no such file or directory, open '/home/dev/examples/connected-circuit/load-hold.json'"
+  code: 'ENOENT'
+  stack: |-
+    async open (node:internal/fs/promises:639:25)
+    async readFile (node:internal/fs/promises:1252:14)
+    async fixture (file:///home/dev/chipsim-sync-20261027/test/circuit.test.js:25:14)
+    async TestContext.<anonymous> (file:///home/dev/chipsim-sync-20261027/test/circuit.test.js:64:16)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: exact symbolic coverage produces executable missing-case/conflict witnesses and retains inconclusive budgets
+not ok 11 - exact symbolic coverage produces executable missing-case/conflict witnesses and retains inconclusive budgets
+  ---
+  duration_ms: 2.583772
+  type: 'test'
+  location: '/home/dev/chipsim-sync-20261027/test/circuit.test.js:103:1'
+  failureType: 'testCodeFailure'
+  error: "ENOENT: no such file or directory, open '/home/dev/examples/connected-circuit/load-hold.json'"
+  code: 'ENOENT'
+  stack: |-
+    async open (node:internal/fs/promises:639:25)
+    async readFile (node:internal/fs/promises:1252:14)
+    async fixture (file:///home/dev/chipsim-sync-20261027/test/circuit.test.js:25:14)
+    async TestContext.<anonymous> (file:///home/dev/chipsim-sync-20261027/test/circuit.test.js:104:16)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: connections reject absent paths, width mismatch, duplicate drivers, unsupported constructs and loops
+not ok 12 - connections reject absent paths, width mismatch, duplicate drivers, unsupported constructs and loops
+  ---
+  duration_ms: 2.395076
+  type: 'test'
+  location: '/home/dev/chipsim-sync-20261027/test/circuit.test.js:164:1'
+  failureType: 'testCodeFailure'
+  error: "ENOENT: no such file or directory, open '/home/dev/examples/connected-circuit/swap.json'"
+  code: 'ENOENT'
+  stack: |-
+    async open (node:internal/fs/promises:639:25)
+    async readFile (node:internal/fs/promises:1252:14)
+    async fixture (file:///home/dev/chipsim-sync-20261027/test/circuit.test.js:25:14)
+    async TestContext.<anonymous> (file:///home/dev/chipsim-sync-20261027/test/circuit.test.js:165:18)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: symbolic and concrete vector expressions agree with independent arithmetic/selection expectations
+ok 13 - symbolic and concrete vector expressions agree with independent arithmetic/selection expectations
+  ---
+  duration_ms: 9.494492
+  type: 'test'
+  ...
+# Subtest: large state remains a compact checkable relation rather than an enumerated lookup table
+not ok 14 - large state remains a compact checkable relation rather than an enumerated lookup table
+  ---
+  duration_ms: 3.545883
+  type: 'test'
+  location: '/home/dev/chipsim-sync-20261027/test/circuit.test.js:251:1'
+  failureType: 'testCodeFailure'
+  error: "ENOENT: no such file or directory, open '/home/dev/examples/connected-circuit/swap.json'"
+  code: 'ENOENT'
+  stack: |-
+    async open (node:internal/fs/promises:639:25)
+    async readFile (node:internal/fs/promises:1252:14)
+    async fixture (file:///home/dev/chipsim-sync-20261027/test/circuit.test.js:25:14)
+    async TestContext.<anonymous> (file:///home/dev/chipsim-sync-20261027/test/circuit.test.js:252:18)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: connected counter/capture exhaustively preserves old-state sampling, selected paths and explicit reset priority
+not ok 15 - connected counter/capture exhaustively preserves old-state sampling, selected paths and explicit reset priority
+  ---
+  duration_ms: 1.997343
+  type: 'test'
+  location: '/home/dev/chipsim-sync-20261027/test/circuit.test.js:272:1'
+  failureType: 'testCodeFailure'
+  error: "ENOENT: no such file or directory, open '/home/dev/examples/connected-circuit/counter-capture.json'"
+  code: 'ENOENT'
+  stack: |-
+    async open (node:internal/fs/promises:639:25)
+    async readFile (node:internal/fs/promises:1252:14)
+    async fixture (file:///home/dev/chipsim-sync-20261027/test/circuit.test.js:25:14)
+    async TestContext.<anonymous> (file:///home/dev/chipsim-sync-20261027/test/circuit.test.js:273:32)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: captured source/tool identities reject stale source and changed derived artifacts without overwriting bundles
+not ok 16 - captured source/tool identities reject stale source and changed derived artifacts without overwriting bundles
+  ---
+  duration_ms: 4.516339
+  type: 'test'
+  location: '/home/dev/chipsim-sync-20261027/test/circuit.test.js:321:1'
+  failureType: 'testCodeFailure'
+  error: "ENOENT: no such file or directory, open '/home/dev/examples/connected-circuit/swap.json'"
+  code: 'ENOENT'
+  stack: |-
+    async open (node:internal/fs/promises:639:25)
+    async readFile (node:internal/fs/promises:1252:14)
+    async fixture (file:///home/dev/chipsim-sync-20261027/test/circuit.test.js:25:14)
+    async TestContext.<anonymous> (file:///home/dev/chipsim-sync-20261027/test/circuit.test.js:325:42)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: circuit CLI discovery, structured diagnostics and uncovered-domain failure
+not ok 17 - circuit CLI discovery, structured diagnostics and uncovered-domain failure
+  ---
+  duration_ms: 3.283243
+  type: 'test'
+  location: '/home/dev/chipsim-sync-20261027/test/circuit.test.js:341:1'
+  failureType: 'testCodeFailure'
+  error: "Cannot read properties of undefined (reading 'domain')"
+  code: 'ERR_TEST_FAILURE'
+  name: 'TypeError'
+  stack: |-
+    TestContext.<anonymous> (file:///home/dev/chipsim-sync-20261027/test/circuit.test.js:347:17)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: an independent SMT solver checks emitted coverage and post-commit counter/capture values
+ok 18 - an independent SMT solver checks emitted coverage and post-commit counter/capture values # SKIP
+  ---
+  duration_ms: 0.979212
+  type: 'test'
+  ...
+# Subtest: real Icarus correspondence checks all swap/load cases, mismatch evidence and simultaneous event stimulus
+not ok 19 - real Icarus correspondence checks all swap/load cases, mismatch evidence and simultaneous event stimulus
+  ---
+  duration_ms: 4.003679
+  type: 'test'
+  location: '/home/dev/chipsim-sync-20261027/test/circuit.test.js:399:1'
+  failureType: 'testCodeFailure'
+  error: "ENOENT: no such file or directory, open '/home/dev/examples/connected-circuit/swap.json'"
+  code: 'ENOENT'
+  stack: |-
+    async open (node:internal/fs/promises:639:25)
+    async readBounded (file:///home/dev/chipsim-sync-20261027/src/agent/io.js:13:18)
+    async readCircuit (file:///home/dev/chipsim-sync-20261027/src/circuit/files.js:53:17)
+    async buildCircuit (file:///home/dev/chipsim-sync-20261027/src/circuit/files.js:127:18)
+    async TestContext.<anonymous> (file:///home/dev/chipsim-sync-20261027/test/circuit.test.js:409:22)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: real 64-bit datapaths preserve overflow, high bits and old-state capture on explicit cases
+not ok 20 - real 64-bit datapaths preserve overflow, high bits and old-state capture on explicit cases
+  ---
+  duration_ms: 2.704857
+  type: 'test'
+  location: '/home/dev/chipsim-sync-20261027/test/circuit.test.js:535:1'
+  failureType: 'testCodeFailure'
+  error: "ENOENT: no such file or directory, open '/home/dev/examples/connected-circuit/counter-capture.json'"
+  code: 'ENOENT'
+  stack: |-
+    async open (node:internal/fs/promises:639:25)
+    async readFile (node:internal/fs/promises:1252:14)
+    async fixture (file:///home/dev/chipsim-sync-20261027/test/circuit.test.js:25:14)
+    async TestContext.<anonymous> (file:///home/dev/chipsim-sync-20261027/test/circuit.test.js:540:14)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+1..20
+# tests 20
+# suites 0
+# pass 2
+# fail 14
+# cancelled 0
+# skipped 4
+# todo 0
+# duration_ms 229.7635

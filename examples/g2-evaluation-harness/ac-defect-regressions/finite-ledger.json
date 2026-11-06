@@ -1,0 +1,903 @@
+{
+  "schema": "g201-ac-defect-finite-ledger-v1",
+  "cases": {
+    "a32-fault00": {
+      "case_id": "a32-fault00",
+      "branch": "A32",
+      "status": "AUTHORING_ONLY: independently frozen finite defect regression; root GO required",
+      "scenario": "fault00",
+      "program": "../programs/a32-fault00.json",
+      "capacity_bytes": 128,
+      "entry_row": 0,
+      "manual_record_words_hex": [
+        "b0200000",
+        "a8200001"
+      ],
+      "manual_image_hex": "000020b0010020a8",
+      "fixture": {
+        "period_ps": 50000,
+        "settled_ps": 1,
+        "clear_edges": 2,
+        "initial_value": 0,
+        "initial_oe": 1,
+        "drive_allow": 1,
+        "open_drain": 0,
+        "tx_bytes": [],
+        "arm_rx_capacity": 0,
+        "initial_peer_value": 0,
+        "initial_peer_oe": 0,
+        "peer_events": [],
+        "host_events": [],
+        "run_edges": 7,
+        "terminal_tail_edges": 4,
+        "rx_drain_addresses": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15
+        ]
+      },
+      "expected": {
+        "first_old_held_tick": 7,
+        "actions": [],
+        "fault_landmark": {
+          "tick": 7,
+          "static_illegal": 1,
+          "static_bounds": 0,
+          "selected_reason": 19,
+          "fire": 0,
+          "global_veto": 1,
+          "ordinary_writes": false,
+          "fetch_consume": false
+        },
+        "terminal": {
+          "tick": 7,
+          "running": 0,
+          "done": 0,
+          "fault": 1,
+          "reason": 19,
+          "run_ticks": 7,
+          "rx_count": 0,
+          "consumed_tx": 0,
+          "pin_value": 0,
+          "pin_oe": 0
+        },
+        "pending_tx_cancel_tick": null
+      },
+      "derivation": "Literal A/C format fields and first action R+3 from public START; q+1 TX response automatically canceled by onRUN rx_re. Invalid FAULT operands are never programmed reason candidates. No native/DUT observations."
+    },
+    "a32-fault01": {
+      "case_id": "a32-fault01",
+      "branch": "A32",
+      "status": "AUTHORING_ONLY: independently frozen finite defect regression; root GO required",
+      "scenario": "fault01",
+      "program": "../programs/a32-fault01.json",
+      "capacity_bytes": 128,
+      "entry_row": 0,
+      "manual_record_words_hex": [
+        "b0200001",
+        "a8200001"
+      ],
+      "manual_image_hex": "010020b0010020a8",
+      "fixture": {
+        "period_ps": 50000,
+        "settled_ps": 1,
+        "clear_edges": 2,
+        "initial_value": 0,
+        "initial_oe": 1,
+        "drive_allow": 1,
+        "open_drain": 0,
+        "tx_bytes": [],
+        "arm_rx_capacity": 0,
+        "initial_peer_value": 0,
+        "initial_peer_oe": 0,
+        "peer_events": [],
+        "host_events": [],
+        "run_edges": 7,
+        "terminal_tail_edges": 4,
+        "rx_drain_addresses": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15
+        ]
+      },
+      "expected": {
+        "first_old_held_tick": 7,
+        "actions": [],
+        "fault_landmark": {
+          "tick": 7,
+          "static_illegal": 1,
+          "static_bounds": 0,
+          "selected_reason": 19,
+          "fire": 0,
+          "global_veto": 1,
+          "ordinary_writes": false,
+          "fetch_consume": false
+        },
+        "terminal": {
+          "tick": 7,
+          "running": 0,
+          "done": 0,
+          "fault": 1,
+          "reason": 19,
+          "run_ticks": 7,
+          "rx_count": 0,
+          "consumed_tx": 0,
+          "pin_value": 0,
+          "pin_oe": 0
+        },
+        "pending_tx_cancel_tick": null
+      },
+      "derivation": "Literal A/C format fields and first action R+3 from public START; q+1 TX response automatically canceled by onRUN rx_re. Invalid FAULT operands are never programmed reason candidates. No native/DUT observations."
+    },
+    "a32-fault-unused11": {
+      "case_id": "a32-fault-unused11",
+      "branch": "A32",
+      "status": "AUTHORING_ONLY: independently frozen finite defect regression; root GO required",
+      "scenario": "fault-unused11",
+      "program": "../programs/a32-fault-unused11.json",
+      "capacity_bytes": 128,
+      "entry_row": 0,
+      "manual_record_words_hex": [
+        "b0200111",
+        "a8200001"
+      ],
+      "manual_image_hex": "110120b0010020a8",
+      "fixture": {
+        "period_ps": 50000,
+        "settled_ps": 1,
+        "clear_edges": 2,
+        "initial_value": 0,
+        "initial_oe": 1,
+        "drive_allow": 1,
+        "open_drain": 0,
+        "tx_bytes": [],
+        "arm_rx_capacity": 0,
+        "initial_peer_value": 0,
+        "initial_peer_oe": 0,
+        "peer_events": [],
+        "host_events": [],
+        "run_edges": 7,
+        "terminal_tail_edges": 4,
+        "rx_drain_addresses": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15
+        ]
+      },
+      "expected": {
+        "first_old_held_tick": 7,
+        "actions": [],
+        "fault_landmark": {
+          "tick": 7,
+          "static_illegal": 1,
+          "static_bounds": 0,
+          "selected_reason": 19,
+          "fire": 0,
+          "global_veto": 1,
+          "ordinary_writes": false,
+          "fetch_consume": false
+        },
+        "terminal": {
+          "tick": 7,
+          "running": 0,
+          "done": 0,
+          "fault": 1,
+          "reason": 19,
+          "run_ticks": 7,
+          "rx_count": 0,
+          "consumed_tx": 0,
+          "pin_value": 0,
+          "pin_oe": 0
+        },
+        "pending_tx_cancel_tick": null
+      },
+      "derivation": "Literal A/C format fields and first action R+3 from public START; q+1 TX response automatically canceled by onRUN rx_re. Invalid FAULT operands are never programmed reason candidates. No native/DUT observations."
+    },
+    "a32-runread-gpio": {
+      "case_id": "a32-runread-gpio",
+      "branch": "A32",
+      "status": "AUTHORING_ONLY: independently frozen finite defect regression; root GO required",
+      "scenario": "runread-gpio",
+      "program": "../programs/a32-runread-gpio.json",
+      "capacity_bytes": 128,
+      "entry_row": 0,
+      "manual_record_words_hex": [
+        "08200018",
+        "a8200001"
+      ],
+      "manual_image_hex": "18002008010020a8",
+      "fixture": {
+        "period_ps": 50000,
+        "settled_ps": 1,
+        "clear_edges": 2,
+        "initial_value": 0,
+        "initial_oe": 1,
+        "drive_allow": 1,
+        "open_drain": 0,
+        "tx_bytes": [],
+        "arm_rx_capacity": 0,
+        "initial_peer_value": 0,
+        "initial_peer_oe": 0,
+        "peer_events": [],
+        "host_events": [
+          {
+            "after_run_tick": 6,
+            "rx_re": 1,
+            "rx_read_address": 0
+          },
+          {
+            "after_run_tick": 7,
+            "rx_re": 0
+          }
+        ],
+        "run_edges": 7,
+        "terminal_tail_edges": 4,
+        "rx_drain_addresses": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15
+        ]
+      },
+      "expected": {
+        "first_old_held_tick": 7,
+        "actions": [],
+        "fault_landmark": {
+          "tick": 7,
+          "static_illegal": 0,
+          "static_bounds": 0,
+          "selected_reason": 19,
+          "fire": 0,
+          "global_veto": 1,
+          "ordinary_writes": false,
+          "fetch_consume": false
+        },
+        "terminal": {
+          "tick": 7,
+          "running": 0,
+          "done": 0,
+          "fault": 1,
+          "reason": 19,
+          "run_ticks": 7,
+          "rx_count": 0,
+          "consumed_tx": 0,
+          "pin_value": 0,
+          "pin_oe": 0
+        },
+        "pending_tx_cancel_tick": null
+      },
+      "derivation": "Literal A/C format fields and first action R+3 from public START; q+1 TX response automatically canceled by onRUN rx_re. Invalid FAULT operands are never programmed reason candidates. No native/DUT observations."
+    },
+    "a32-runread-tx-response": {
+      "case_id": "a32-runread-tx-response",
+      "branch": "A32",
+      "status": "AUTHORING_ONLY: independently frozen finite defect regression; root GO required",
+      "scenario": "runread-tx-response",
+      "program": "../programs/a32-runread-tx-response.json",
+      "capacity_bytes": 128,
+      "entry_row": 0,
+      "manual_record_words_hex": [
+        "20200000",
+        "a8200001"
+      ],
+      "manual_image_hex": "00002020010020a8",
+      "fixture": {
+        "period_ps": 50000,
+        "settled_ps": 1,
+        "clear_edges": 2,
+        "initial_value": 0,
+        "initial_oe": 1,
+        "drive_allow": 1,
+        "open_drain": 0,
+        "tx_bytes": [
+          166
+        ],
+        "arm_rx_capacity": 0,
+        "initial_peer_value": 0,
+        "initial_peer_oe": 0,
+        "peer_events": [],
+        "host_events": [
+          {
+            "after_run_tick": 7,
+            "rx_re": 1,
+            "rx_read_address": 0
+          },
+          {
+            "after_run_tick": 8,
+            "rx_re": 0
+          }
+        ],
+        "run_edges": 8,
+        "terminal_tail_edges": 4,
+        "rx_drain_addresses": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15
+        ]
+      },
+      "expected": {
+        "first_old_held_tick": 7,
+        "actions": [
+          {
+            "tick": 7,
+            "row": 0,
+            "pc": 0,
+            "op": "TX_REQ"
+          }
+        ],
+        "fault_landmark": {
+          "tick": 8,
+          "static_illegal": 0,
+          "static_bounds": 0,
+          "selected_reason": 19,
+          "fire": 0,
+          "global_veto": 1,
+          "ordinary_writes": false,
+          "fetch_consume": false
+        },
+        "terminal": {
+          "tick": 8,
+          "running": 0,
+          "done": 0,
+          "fault": 1,
+          "reason": 19,
+          "run_ticks": 8,
+          "rx_count": 0,
+          "consumed_tx": 0,
+          "pin_value": 0,
+          "pin_oe": 0
+        },
+        "pending_tx_cancel_tick": 8
+      },
+      "derivation": "Literal A/C format fields and first action R+3 from public START; q+1 TX response automatically canceled by onRUN rx_re. Invalid FAULT operands are never programmed reason candidates. No native/DUT observations."
+    },
+    "c128-fault00": {
+      "case_id": "c128-fault00",
+      "branch": "C128",
+      "status": "AUTHORING_ONLY: independently frozen finite defect regression; root GO required",
+      "scenario": "fault00",
+      "program": "../programs/c128-fault00.json",
+      "capacity_bytes": 128,
+      "entry_row": 0,
+      "manual_record_words_hex": [
+        "011b0000000000000000000000000000",
+        "011a8000040000000000000000000000"
+      ],
+      "manual_image_hex": "00000000000000000000000000001b0100000000000000000000000400801a01",
+      "fixture": {
+        "period_ps": 50000,
+        "settled_ps": 1,
+        "clear_edges": 2,
+        "initial_value": 0,
+        "initial_oe": 1,
+        "drive_allow": 1,
+        "open_drain": 0,
+        "tx_bytes": [],
+        "arm_rx_capacity": 0,
+        "initial_peer_value": 0,
+        "initial_peer_oe": 0,
+        "peer_events": [],
+        "host_events": [],
+        "run_edges": 19,
+        "terminal_tail_edges": 4,
+        "rx_drain_addresses": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15
+        ]
+      },
+      "expected": {
+        "first_old_held_tick": 19,
+        "actions": [],
+        "fault_landmark": {
+          "tick": 19,
+          "static_illegal": 1,
+          "static_bounds": 0,
+          "selected_reason": 19,
+          "fire": 0,
+          "global_veto": 1,
+          "ordinary_writes": false,
+          "fetch_consume": false
+        },
+        "terminal": {
+          "tick": 19,
+          "running": 0,
+          "done": 0,
+          "fault": 1,
+          "reason": 19,
+          "run_ticks": 19,
+          "rx_count": 0,
+          "consumed_tx": 0,
+          "pin_value": 0,
+          "pin_oe": 0
+        },
+        "pending_tx_cancel_tick": null
+      },
+      "derivation": "Literal A/C format fields and first action R+3 from public START; q+1 TX response automatically canceled by onRUN rx_re. Invalid FAULT operands are never programmed reason candidates. No native/DUT observations."
+    },
+    "c128-fault01": {
+      "case_id": "c128-fault01",
+      "branch": "C128",
+      "status": "AUTHORING_ONLY: independently frozen finite defect regression; root GO required",
+      "scenario": "fault01",
+      "program": "../programs/c128-fault01.json",
+      "capacity_bytes": 128,
+      "entry_row": 0,
+      "manual_record_words_hex": [
+        "011b0000040000000000000000000000",
+        "011a8000040000000000000000000000"
+      ],
+      "manual_image_hex": "00000000000000000000000400001b0100000000000000000000000400801a01",
+      "fixture": {
+        "period_ps": 50000,
+        "settled_ps": 1,
+        "clear_edges": 2,
+        "initial_value": 0,
+        "initial_oe": 1,
+        "drive_allow": 1,
+        "open_drain": 0,
+        "tx_bytes": [],
+        "arm_rx_capacity": 0,
+        "initial_peer_value": 0,
+        "initial_peer_oe": 0,
+        "peer_events": [],
+        "host_events": [],
+        "run_edges": 19,
+        "terminal_tail_edges": 4,
+        "rx_drain_addresses": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15
+        ]
+      },
+      "expected": {
+        "first_old_held_tick": 19,
+        "actions": [],
+        "fault_landmark": {
+          "tick": 19,
+          "static_illegal": 1,
+          "static_bounds": 0,
+          "selected_reason": 19,
+          "fire": 0,
+          "global_veto": 1,
+          "ordinary_writes": false,
+          "fetch_consume": false
+        },
+        "terminal": {
+          "tick": 19,
+          "running": 0,
+          "done": 0,
+          "fault": 1,
+          "reason": 19,
+          "run_ticks": 19,
+          "rx_count": 0,
+          "consumed_tx": 0,
+          "pin_value": 0,
+          "pin_oe": 0
+        },
+        "pending_tx_cancel_tick": null
+      },
+      "derivation": "Literal A/C format fields and first action R+3 from public START; q+1 TX response automatically canceled by onRUN rx_re. Invalid FAULT operands are never programmed reason candidates. No native/DUT observations."
+    },
+    "c128-fault-unused11": {
+      "case_id": "c128-fault-unused11",
+      "branch": "C128",
+      "status": "AUTHORING_ONLY: independently frozen finite defect regression; root GO required",
+      "scenario": "fault-unused11",
+      "program": "../programs/c128-fault-unused11.json",
+      "capacity_bytes": 128,
+      "entry_row": 0,
+      "manual_record_words_hex": [
+        "011b0004440000000000000000000000",
+        "011a8000040000000000000000000000"
+      ],
+      "manual_image_hex": "00000000000000000000004404001b0100000000000000000000000400801a01",
+      "fixture": {
+        "period_ps": 50000,
+        "settled_ps": 1,
+        "clear_edges": 2,
+        "initial_value": 0,
+        "initial_oe": 1,
+        "drive_allow": 1,
+        "open_drain": 0,
+        "tx_bytes": [],
+        "arm_rx_capacity": 0,
+        "initial_peer_value": 0,
+        "initial_peer_oe": 0,
+        "peer_events": [],
+        "host_events": [],
+        "run_edges": 19,
+        "terminal_tail_edges": 4,
+        "rx_drain_addresses": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15
+        ]
+      },
+      "expected": {
+        "first_old_held_tick": 19,
+        "actions": [],
+        "fault_landmark": {
+          "tick": 19,
+          "static_illegal": 1,
+          "static_bounds": 0,
+          "selected_reason": 19,
+          "fire": 0,
+          "global_veto": 1,
+          "ordinary_writes": false,
+          "fetch_consume": false
+        },
+        "terminal": {
+          "tick": 19,
+          "running": 0,
+          "done": 0,
+          "fault": 1,
+          "reason": 19,
+          "run_ticks": 19,
+          "rx_count": 0,
+          "consumed_tx": 0,
+          "pin_value": 0,
+          "pin_oe": 0
+        },
+        "pending_tx_cancel_tick": null
+      },
+      "derivation": "Literal A/C format fields and first action R+3 from public START; q+1 TX response automatically canceled by onRUN rx_re. Invalid FAULT operands are never programmed reason candidates. No native/DUT observations."
+    },
+    "c128-runread-gpio": {
+      "case_id": "c128-runread-gpio",
+      "branch": "C128",
+      "status": "AUTHORING_ONLY: independently frozen finite defect regression; root GO required",
+      "scenario": "runread-gpio",
+      "program": "../programs/c128-runread-gpio.json",
+      "capacity_bytes": 128,
+      "entry_row": 0,
+      "manual_record_words_hex": [
+        "01108000600000000000000000000000",
+        "011a8000040000000000000000000000"
+      ],
+      "manual_image_hex": "0000000000000000000000600080100100000000000000000000000400801a01",
+      "fixture": {
+        "period_ps": 50000,
+        "settled_ps": 1,
+        "clear_edges": 2,
+        "initial_value": 0,
+        "initial_oe": 1,
+        "drive_allow": 1,
+        "open_drain": 0,
+        "tx_bytes": [],
+        "arm_rx_capacity": 0,
+        "initial_peer_value": 0,
+        "initial_peer_oe": 0,
+        "peer_events": [],
+        "host_events": [
+          {
+            "after_run_tick": 18,
+            "rx_re": 1,
+            "rx_read_address": 0
+          },
+          {
+            "after_run_tick": 19,
+            "rx_re": 0
+          }
+        ],
+        "run_edges": 19,
+        "terminal_tail_edges": 4,
+        "rx_drain_addresses": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15
+        ]
+      },
+      "expected": {
+        "first_old_held_tick": 19,
+        "actions": [],
+        "fault_landmark": {
+          "tick": 19,
+          "static_illegal": 0,
+          "static_bounds": 0,
+          "selected_reason": 19,
+          "fire": 0,
+          "global_veto": 1,
+          "ordinary_writes": false,
+          "fetch_consume": false
+        },
+        "terminal": {
+          "tick": 19,
+          "running": 0,
+          "done": 0,
+          "fault": 1,
+          "reason": 19,
+          "run_ticks": 19,
+          "rx_count": 0,
+          "consumed_tx": 0,
+          "pin_value": 0,
+          "pin_oe": 0
+        },
+        "pending_tx_cancel_tick": null
+      },
+      "derivation": "Literal A/C format fields and first action R+3 from public START; q+1 TX response automatically canceled by onRUN rx_re. Invalid FAULT operands are never programmed reason candidates. No native/DUT observations."
+    },
+    "c128-runread-tx-response": {
+      "case_id": "c128-runread-tx-response",
+      "branch": "C128",
+      "status": "AUTHORING_ONLY: independently frozen finite defect regression; root GO required",
+      "scenario": "runread-tx-response",
+      "program": "../programs/c128-runread-tx-response.json",
+      "capacity_bytes": 128,
+      "entry_row": 0,
+      "manual_record_words_hex": [
+        "01120000000000000000000000000000",
+        "011a8000040000000000000000000000"
+      ],
+      "manual_image_hex": "0000000000000000000000000000120100000000000000000000000400801a01",
+      "fixture": {
+        "period_ps": 50000,
+        "settled_ps": 1,
+        "clear_edges": 2,
+        "initial_value": 0,
+        "initial_oe": 1,
+        "drive_allow": 1,
+        "open_drain": 0,
+        "tx_bytes": [
+          166
+        ],
+        "arm_rx_capacity": 0,
+        "initial_peer_value": 0,
+        "initial_peer_oe": 0,
+        "peer_events": [],
+        "host_events": [
+          {
+            "after_run_tick": 19,
+            "rx_re": 1,
+            "rx_read_address": 0
+          },
+          {
+            "after_run_tick": 20,
+            "rx_re": 0
+          }
+        ],
+        "run_edges": 20,
+        "terminal_tail_edges": 4,
+        "rx_drain_addresses": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15
+        ]
+      },
+      "expected": {
+        "first_old_held_tick": 19,
+        "actions": [
+          {
+            "tick": 19,
+            "row": 0,
+            "pc": 0,
+            "op": "TX_REQ"
+          }
+        ],
+        "fault_landmark": {
+          "tick": 20,
+          "static_illegal": 0,
+          "static_bounds": 0,
+          "selected_reason": 19,
+          "fire": 0,
+          "global_veto": 1,
+          "ordinary_writes": false,
+          "fetch_consume": false
+        },
+        "terminal": {
+          "tick": 20,
+          "running": 0,
+          "done": 0,
+          "fault": 1,
+          "reason": 19,
+          "run_ticks": 20,
+          "rx_count": 0,
+          "consumed_tx": 0,
+          "pin_value": 0,
+          "pin_oe": 0
+        },
+        "pending_tx_cancel_tick": 20
+      },
+      "derivation": "Literal A/C format fields and first action R+3 from public START; q+1 TX response automatically canceled by onRUN rx_re. Invalid FAULT operands are never programmed reason candidates. No native/DUT observations."
+    }
+  },
+  "programs": {
+    "a32-fault00": {
+      "raw_record_words_hex": [
+        "b0200000",
+        "a8200001"
+      ]
+    },
+    "a32-fault01": {
+      "raw_record_words_hex": [
+        "b0200001",
+        "a8200001"
+      ]
+    },
+    "a32-fault-unused11": {
+      "raw_record_words_hex": [
+        "b0200111",
+        "a8200001"
+      ]
+    },
+    "a32-runread-gpio": {
+      "raw_record_words_hex": [
+        "08200018",
+        "a8200001"
+      ]
+    },
+    "a32-runread-tx-response": {
+      "raw_record_words_hex": [
+        "20200000",
+        "a8200001"
+      ]
+    },
+    "c128-fault00": {
+      "raw_record_words_hex": [
+        "011b0000000000000000000000000000",
+        "011a8000040000000000000000000000"
+      ]
+    },
+    "c128-fault01": {
+      "raw_record_words_hex": [
+        "011b0000040000000000000000000000",
+        "011a8000040000000000000000000000"
+      ]
+    },
+    "c128-fault-unused11": {
+      "raw_record_words_hex": [
+        "011b0004440000000000000000000000",
+        "011a8000040000000000000000000000"
+      ]
+    },
+    "c128-runread-gpio": {
+      "raw_record_words_hex": [
+        "01108000600000000000000000000000",
+        "011a8000040000000000000000000000"
+      ]
+    },
+    "c128-runread-tx-response": {
+      "raw_record_words_hex": [
+        "01120000000000000000000000000000",
+        "011a8000040000000000000000000000"
+      ]
+    }
+  },
+  "constants_changed": [],
+  "scope": "Ten finite independently authored public loaded scalar regressions; no general interpreter/scheduler. No native or HDL acceptance.",
+  "gaps": [
+    "A scalar RX_PUSH q+1 RUNread with earlier committed prefix intentionally omitted; no A RX-commit cancellation proof from this suite. C resident worker owns RXcommit/STOP/RUNread.",
+    "No STOP/newfault race in this suite; resident/common suites separate.",
+    "No exhaustive Cartesian combinations, legal FAULT18 handled by separate common/smoke.",
+    "Physical/CDC/asynchronous/clock-loss/full-host/reset qualification unknown; binary initialized logic only, X/Z retained observationally."
+  ]
+}

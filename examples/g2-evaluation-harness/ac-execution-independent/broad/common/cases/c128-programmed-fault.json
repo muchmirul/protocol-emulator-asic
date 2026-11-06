@@ -1,0 +1,75 @@
+{
+  "case_id": "c128-programmed-fault",
+  "branch": "C128",
+  "status": "authoring-only; rawnegativeimage whenannotated; rootGO freshnative required",
+  "program": "../programs/c128-programmed-fault.json",
+  "capacity_bytes": 128,
+  "entry_row": 0,
+  "manual_record_words_hex": [
+    "01108000600000000000000000000000",
+    "011b0000600000000000000000000000"
+  ],
+  "manual_image_hex": "0000000000000000000000600080100100000000000000000000006000001b01",
+  "fixture": {
+    "period_ps": 50000,
+    "settled_ps": 1,
+    "clear_edges": 2,
+    "initial_value": 0,
+    "initial_oe": 1,
+    "drive_allow": 1,
+    "open_drain": 0,
+    "tx_bytes": [],
+    "arm_rx_capacity": 0,
+    "initial_peer_value": 0,
+    "initial_peer_oe": 0,
+    "peer_events": [],
+    "run_edges": 38,
+    "terminal_tail_edges": 4,
+    "rx_drain_addresses": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+    ]
+  },
+  "expected": {
+    "actions": [
+      {
+        "tick": 19,
+        "row": 0,
+        "pc": 0
+      }
+    ],
+    "fault_landmark": {
+      "tick": 38,
+      "fault_candidate": "programmed18",
+      "ordinary_writes": false,
+      "pin_oe": 0
+    },
+    "terminal": {
+      "tick": 38,
+      "running": 0,
+      "done": 0,
+      "fault": 1,
+      "reason": 24,
+      "run_ticks": 38,
+      "rx_count": 0,
+      "consumed_tx": 0,
+      "pin_value": 0,
+      "pin_oe": 0
+    }
+  },
+  "derivation": "Manual opcode/ARG/headerpack from ACformat+currentstaticeligibilityclarification; no DUTresults/workerexpectedreads. Raw13/bounds14priority requires pre-veto candidates exposed read-only, not new statusstate."
+}

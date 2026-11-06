@@ -1,0 +1,55 @@
+CHIPSIM  UART reference rx · HDL event replay                                                                                                                             
+I Combined debug · 9 Source · 2 Hardware · 1 Signals · 3 Events · Tab views                                                                                               
+complete · run 2d61b968 · e118/272 · 40.435502 us · read-only · boundary · paused                                                                                         
+◇ HDL SOURCE · e118                                                                 │◇ RTL HARDWARE · e118                                                                
+uart_reference.sv:44 · BROWSE                                                       │uart_rx_tb                                                                           
+    32                 sample_strobe=1;                                             │   [block] uart_rx_tb                                                                
+    33                 if (observed_input != 0) begin                               │   [block] receiver                                                                  
+    34                     false_start_count=false_start_count+1;                   │   [proc] always@45 (p:T_4)                                                          
+    35                     $display("RX_FALSE_START t_ns=%0.3f", $realtime);        │   [proc] always@58 (p:T_5)                                                          
+    36                     #0.001; sample_strobe=0;                                 │   [proc] always@67 (p:T_6)                                                          
+    37                 end else begin                                               │   [proc] initial@19 (p:T_3)                                                         
+    38                     #0.001; sample_strobe=0;                                 │   [proc] initial@3 (p:T_2)                                                          
+    39                     for(k=0;k<8;k=k+1) begin                                 │   [proc] initial@74 (p:T_7)                                                         
+    40                         #(SAMPLE_BIT_NS-0.001);                              │   [proc] initial@97 (p:T_8)                                                         
+    41                         sample_index=k+1; sample_strobe=1;                   │   [op] buffer Z                                                                     
+    42                         partial_byte[k]=observed_input;                      │   [op] mux                                                                          
+    43                         $display("RX_SAMPLE index=%0d pin=%0d partial=%02x t…│   [net] _ivl_0                                                                      
+ ›  44                         #0.001; sample_strobe=0;                             │   [net] byte_valid = 0x0                                                            
+    45                     end                                                      │   [net] CASE = 0x00000000                                                           
+    46                     #(SAMPLE_BIT_NS-0.001);                                  │   [var] check_frame_active = 0x1                                                    
+    47                     sample_index=9; sample_strobe=1;                         │   [net] CHECK_PEER_BIT_PS = 0x008324B1                                              
+    48                     if (observed_input == 1) begin                           │   [var] check_sample_ps = 0x0000000001CF977A                                        
+    49                         received_byte=partial_byte; byte_valid=1;            │   [var] edge_offset_ps = 0x0000000001896E13                                         
+    50                         $display("RX_VALID data=%02x t_ns=%0.3f", received_b…│   [net] false_start_count = 0x0                                                     
+    51                     end else begin                                           │   [net] framing_fault = 0x0                                                         
+    52                         framing_fault=1;                                     │   [var] k = 0x00000002                                                              
+    53                         $display("RX_FRAMING_FAULT discarded=%02x t_ns=%0.3f…│   [net] LOCAL_BIT_PS = 0x0084746C                                                   
+    54                     end                                                      │   [var] nearest_edge_ps = 0x0000000001896E13                                        
+    55                     #0.001; sample_strobe=0;                                 │Static connections · ▶ executed · * changed                                         
+◆ SIGNALS · e118                                                                                                                                                          
+EVENT ORDER →                56                     79                     102                    125                    148                    171                    194
+   byte_valid                                                                              ┃                                                                              
+  0x0                                                                                      ┃                                                                              
+                             ──────────────────────────────────────────────────────────────┃──────────────────────────────────────────────────────────────────────────────
+   partial_byte              ─────────────────┬─────────────────┬──────────────────────────┃───────────────────┬─────────────────┬────────────────────────────────────────
+  0x03                       0x00             │0x01             │0x03                      ┃                   │0x0B             │0x1B                                    
+                             ─────────────────┴─────────────────┴──────────────────────────┃───────────────────┴─────────────────┴────────────────────────────────────────
+   received_byte             ──────────────────────────────────────────────────────────────┃──────────────────────────────────────────────────────────────────────────────
+  0x00                                                                                     ┃0x00                                                                          
+                             ──────────────────────────────────────────────────────────────┃──────────────────────────────────────────────────────────────────────────────
+›  rx_pin                           ┌─────────────────────────────────────────┐            ┃         ┌─────────────────────────────────────────┐                      ┌───
+  0x0                               │                                         │            ┃         │                                         │                      │   
+                             ───────┘                                         └────────────┃─────────┘                                         └──────────────────────┘   
+   sample_index              ───────────────┬─────────────────┬───────────────────────┬────┃─────────────────┬─────────────────┬───────────────────────┬──────────────────
+  0x3                        0x0            │0x1              │0x2                    │    ┃0x3              │0x4              │0x5                    │0x6               
+                             ───────────────┴─────────────────┴───────────────────────┴────┃─────────────────┴─────────────────┴───────────────────────┴──────────────────
+   sample_strobe                             ┌───────┐         ┌───────┐               ┌───┃──┐               ┌───────┐         ┌───────┐               ┌──────┐          
+  0x1                                        │       │         │       │               │   ┃  │               │       │         │       │               │      │          
+                             ────────────────┘       └─────────┘       └───────────────┘   ┃  └───────────────┘       └─────────┘       └───────────────┘      └──────────
+Same-time events stay separate · ≋ mixed column · Enter exact values                                                                                                      
+                                                                                                                                                                          
+                                                                                                                                                                          
+─ COMMANDS ───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+HDL debug · I combined · h/l event · F2 pane · F3 expand · K stops · G follow event                                                                                       
+q quit · ? help · h/l event · Space replay · F2 pane · F3 expand · K stops · C next · Enter detail                                                                        

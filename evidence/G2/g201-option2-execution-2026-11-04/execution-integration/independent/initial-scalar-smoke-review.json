@@ -1,0 +1,118 @@
+{
+  "schema": "g201-ac-independent-initial-smoke-review-v1",
+  "created_utc": "2026-11-04T06:13:19.444719+00:00",
+  "status": "A32 and C128 six-row scalar loaded smoke accepted; not broader acceptance",
+  "checker": {
+    "freeze": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/independent/checker-freeze-v2-20261104T060423824439Z",
+    "sha256": "590ef2675d6bd745d76d6f641c0c8ef70e2e31990f031af17287fefb7e81ff83",
+    "schema_sha256": "b4aba16dfc1dad9d8bbca7b49c2faccf56c5c14b8cdfeac5cb0f343f4be4930f",
+    "expectations_sha256": "f0b2f523f1f6a9c9472ff42d2ee6c7dbb64097821a1831cf64322af818fcb37e",
+    "unit_methods": 8,
+    "unit_scope": "synthetic checker sensitivity, not HDL coverage"
+  },
+  "A32": {
+    "attempt": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/A/A-smoke-20261104T060657988500Z",
+    "audit": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/independent/audit-A32-20261104T060935970015Z",
+    "native_exit_code": 0,
+    "independent_checker_exit_code": 0,
+    "result": {
+      "schema": "g201-ac-independent-check-result-v1",
+      "branch": "A32",
+      "case": "scalar-smoke",
+      "accepted": true,
+      "checks": 21562,
+      "errors": [],
+      "metrics": {
+        "action_ticks": [
+          7,
+          14,
+          21,
+          28,
+          35,
+          42
+        ],
+        "request_ticks": [
+          1,
+          8,
+          15,
+          22,
+          29,
+          36
+        ],
+        "stall_edges": 36,
+        "stall_scope": "nonfiring RUN edges; this scalar smoke has only actual image/TX occupancy, no WAIT/due attribution"
+      },
+      "scope": "six-row scalar loaded smoke only; no PHASE/BYTE, timing/fault/RX-prefix/physical acceptance"
+    },
+    "trace_sha256": "f63eef1a0cf92c31dd0913faaf9045dbaaaf2d1aea46cc6e0c3ab9f050ef3131",
+    "vcd_sha256": "76f945ba956fe993d8dcefa968f2e9a12c56dd0648d2f21462c50d0c30b7ec11",
+    "image_sha256": "75503687baedc4f596a5b29321c620189bd60d92f5a04c048673fc6d91e3d8b4",
+    "capture_edges": 93,
+    "pin_callbacks": 17,
+    "all_source_hashes_match": true,
+    "declared_nonarray_bits": 358
+  },
+  "C128": {
+    "attempt": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/C/smoke-20261104T061101047901Z",
+    "audit": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/independent/audit-C128-20261104T061202344358Z",
+    "native_exit_code": 0,
+    "independent_checker_exit_code": 0,
+    "result": {
+      "schema": "g201-ac-independent-check-result-v1",
+      "branch": "C128",
+      "case": "scalar-smoke",
+      "accepted": true,
+      "checks": 54205,
+      "errors": [],
+      "metrics": {
+        "action_ticks": [
+          19,
+          38,
+          57,
+          76,
+          95,
+          114
+        ],
+        "request_ticks": [
+          1,
+          20,
+          39,
+          58,
+          77,
+          96
+        ],
+        "stall_edges": 108,
+        "stall_scope": "nonfiring RUN edges; this scalar smoke has only actual image/TX occupancy, no WAIT/due attribution"
+      },
+      "scope": "six-row scalar loaded smoke only; no PHASE/BYTE, timing/fault/RX-prefix/physical acceptance"
+    },
+    "trace_sha256": "8d9be3805a5fe423d133eb04dedf4a56300ecf7e8690f22d0ff8396b02eecfe1",
+    "vcd_sha256": "940d805839ff31b6c1793bc639bb53a447213961cd9d7b82cb3a9c0c26af9f0c",
+    "image_sha256": "127143bd5c00cf2aa20b214874561bed00f873d4151966045a98669c0b1835fd",
+    "capture_edges": 237,
+    "pin_callbacks": 15,
+    "all_source_hashes_match": true,
+    "declared_nonarray_bits": 515
+  },
+  "changed_constants": [],
+  "assumptions": [
+    "Actual PC is native byte address, not row index. v1 checker adapter defect found by source audit and fixed/frozen v2 before any accepted native build.",
+    "Explicit fixture RUN terminal bookkeeping commits decisionNow including END/STOP/fault, then freezes offRUN; prior B-derived premise superseded.",
+    "ARM consumes sole TX extent; no independent START count operand.",
+    "Native tools/venv environment not hermetic; before-command hashes and known mutable environment limits retained."
+  ],
+  "scope_limits": [
+    "Only six frozen SCALAR rows at image capacity128 execute in these attempts.",
+    "No WAIT/due/L/branch, static13/bounds14 priority, STOP/fault/watchdog, RX-prefix/collection, PHASE/BYTE, OD/XZ/subclock protocol or physical acceptance.",
+    "No G1 constant/reset/protocol change; no architecture adoption or G2 pass.",
+    "Declared Q inventories include actual diagnostics/duplicated state, not mapped area. Unknown physical/full-host/conditioning/async safety costs remain null.",
+    "Independent worker ran project-venv frozen Python checkers only; no DUT compile/simulation or native rerun."
+  ],
+  "retained_history": {
+    "A060254": "assembly0 only, old adapter/missing lifecycle copy, superseded unexecuted HDL",
+    "A060500": "assembly0 compile4 lexer ternary whitespace, no simulation",
+    "A060517": "assembly/compile/sim0 but checker failed: authority basename collision, incomplete self-command, missing time0 public callback; independently rechecked failure",
+    "C060957": "assembly/compile/sim0 but checker failed: incomplete self-command and missing time0 callback"
+  },
+  "harness_fixes": "Fresh unique attempt snapshots preserve full authority path; completed native manifest excludes in-progress checker self-record; actual time0 sample after fileopen plus unchanged immediate normal callbacks. No DUT/expected action change for these harness fixes."
+}

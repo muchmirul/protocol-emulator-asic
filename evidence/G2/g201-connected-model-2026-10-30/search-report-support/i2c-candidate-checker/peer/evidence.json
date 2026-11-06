@@ -1,0 +1,33 @@
+{
+  "scope": "Independent causal native-SV I2C peer fixture self-tests only; no DUT/candidate or physical timing claim",
+  "sources_sha256": {
+    "i2c_open_drain_peer.sv": "6c649722b20437842c25b209f53c4747f352d53e3dc0a102f40ea2c6cfd72b33",
+    "peer_selftest.sv": "8766a9314f5aa996ccee829791a53872a888964b6438b88a6a69b770e764ffc2",
+    "README.md": "b772a5793c3b53499b11753f0a5df2d602afe5355da1ca053cd972634206cccc"
+  },
+  "commands": {
+    "compile": "/home/dev/protocol-emulator-asic/scripts/run-tool.sh iverilog -g2012 -Wall -s peer_selftest -o /home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g2-execution-2026-10-30/i2c-candidate-checker/peer/peer_selftest.vvp /home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g2-execution-2026-10-30/i2c-candidate-checker/peer/i2c_open_drain_peer.sv /home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g2-execution-2026-10-30/i2c-candidate-checker/peer/peer_selftest.sv",
+    "run": "/home/dev/protocol-emulator-asic/scripts/run-tool.sh vvp /home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g2-execution-2026-10-30/i2c-candidate-checker/peer/peer_selftest.vvp"
+  },
+  "runs": [
+    {
+      "compile_log": "compile-01.log",
+      "compile_exit": 0,
+      "run_log": "run-01.log",
+      "run_exit": 0,
+      "note": "wait_ns field printed picoseconds via %t; preserved"
+    },
+    {
+      "compile_log": "compile-02.log",
+      "compile_exit": 0,
+      "run_log": "run-02.log",
+      "run_exit": 0,
+      "note": "wait_ns numeric ns label corrected"
+    }
+  ],
+  "self_tests_passed": 7,
+  "failed_runs": 0,
+  "vcd": "peer_selftest.vcd",
+  "changed_G1_constants": false,
+  "project_files_changed": false
+}

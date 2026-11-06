@@ -1,0 +1,341 @@
+{
+  "scope": "Private event-driven binary I2C reference studies; not selected hardware or full G1/G2 approval",
+  "source": "i2c_study.sv",
+  "source_sha256": "f15e91af543f92cbd794e1d5ee0db2635ff3d2d5b0f36a42d92c54220bde853a",
+  "top": "i2c_study",
+  "timescale": "1ns/1ps; logs ns; VCD ps",
+  "expected": {
+    "address7": "0x52",
+    "controller_write_bytes": [
+      "0xA4",
+      "0xA6",
+      "0xA5"
+    ],
+    "target_read_byte": "0x3C",
+    "sequence": "START A4 ACK A6 ACK repeatedSTART A5 ACK 3C NACK STOP",
+    "data_bytes_total": 2
+  },
+  "signal_prefix": "i2c_study.",
+  "connections": {
+    "scl": {
+      "controller_drive": [
+        "c_scl_low",
+        "c_scl_oe",
+        "c_scl_data"
+      ],
+      "peer_drive": [
+        "t_scl_low",
+        "t_scl_oe",
+        "t_scl_data"
+      ],
+      "resolved_pin": "scl_pin",
+      "observed": [
+        "c_scl_observed",
+        "t_scl_observed"
+      ],
+      "control": [
+        "controller_waiting_high",
+        "release_time",
+        "observed_high_time",
+        "timeout_fault"
+      ]
+    },
+    "sda": {
+      "controller_source": [
+        "controller_tx_byte",
+        "controller_bit"
+      ],
+      "controller_drive": [
+        "c_sda_low",
+        "c_sda_oe",
+        "c_sda_data"
+      ],
+      "peer_source": [
+        "target_tx_byte",
+        "target_bit"
+      ],
+      "peer_drive": [
+        "t_sda_low",
+        "t_sda_oe",
+        "t_sda_data"
+      ],
+      "resolved_pin": "sda_pin",
+      "observed": [
+        "c_sda_observed",
+        "t_sda_observed"
+      ],
+      "receive": [
+        "controller_rx_sample",
+        "controller_rx_byte",
+        "controller_ack_sample",
+        "target_rx_byte",
+        "target_nack_sample"
+      ]
+    }
+  },
+  "constants": {
+    "FAST": {
+      "low_ns": 1600,
+      "high_ns": 1000,
+      "period_ns": 2600,
+      "rate_khz": 384.61538461538464,
+      "start_hold_ns": 750,
+      "restart_setup_ns": 750,
+      "stop_setup_ns": 750,
+      "busfree_ns": 1500
+    },
+    "STANDARD": {
+      "low_ns": 5400,
+      "high_ns": 4900,
+      "period_ns": 10300,
+      "rate_khz": 97.0873786407767,
+      "start_hold_ns": 4200,
+      "restart_setup_ns": 4900,
+      "stop_setup_ns": 4200,
+      "busfree_ns": 4900
+    },
+    "data_delay_after_actual_fall_ns": 200,
+    "receive_sample": "halfway through selected high interval after actual observed high",
+    "stretch": "after third actual SCL fall, target asserts low at +100ns and releases at +(LOW_NS+1000)ns; adds 1000ns after controller release",
+    "stuck": "target holds SCL low from 100ns, no release",
+    "reference_wait_timeout_ns": 1100000,
+    "fixture_deadline_ns": 2000000,
+    "wallclock_timeout_ms": 30000,
+    "initial_settle_ns": 1,
+    "final_finish_delay_ns": 1,
+    "electrical": "tri1, ideal zero-delay binary resolution; drive low or Z only"
+  },
+  "runs": {
+    "standard": {
+      "directory": "runs/standard-02",
+      "manifest": "standard.project.json",
+      "ok": true,
+      "source_sha256": "f15e91af543f92cbd794e1d5ee0db2635ff3d2d5b0f36a42d92c54220bde853a",
+      "artifacts": {
+        "result": "runs/standard-02/result.json",
+        "diagnostics": "runs/standard-02/diagnostics.json",
+        "observer": "runs/standard-02/events.jsonl",
+        "design": "runs/standard-02/design.jsonl",
+        "debug": "runs/standard-02/debug.json",
+        "vcd": "runs/standard-02/trace.vcd",
+        "waveform": "runs/standard-02/waveform.json"
+      },
+      "debug_status": {
+        "complete": true,
+        "reason": "finished",
+        "limits": []
+      },
+      "debug_events": 2315,
+      "signals": 73,
+      "timestamps": 139,
+      "final": {
+        "done": 1,
+        "timeout_fault": 0,
+        "controller_rx_byte": 60,
+        "start_count": 2,
+        "stop_count": 1,
+        "ack_high_count": 3,
+        "ack_low_count": 3,
+        "min_low": 5400,
+        "min_high": 4900,
+        "min_period": 10300,
+        "max_ordinary_period": 10300,
+        "waited_high_count": 0,
+        "total_wait_ns": 0
+      },
+      "pass_lines": [
+        "WAIT_MEASURE count=0 total_ns=0",
+        "PASS FAST=0 STRETCH=0 starts=2 stops=1 ACK_high_low=3/3 RX=3c ordinary_periods=34 min_low_ns=5400 min_high_ns=4900 period_min_max_ns=10300/10300"
+      ]
+    },
+    "fast": {
+      "directory": "runs/fast-04",
+      "manifest": "fast.project.json",
+      "ok": true,
+      "source_sha256": "f15e91af543f92cbd794e1d5ee0db2635ff3d2d5b0f36a42d92c54220bde853a",
+      "artifacts": {
+        "result": "runs/fast-04/result.json",
+        "diagnostics": "runs/fast-04/diagnostics.json",
+        "observer": "runs/fast-04/events.jsonl",
+        "design": "runs/fast-04/design.jsonl",
+        "debug": "runs/fast-04/debug.json",
+        "vcd": "runs/fast-04/trace.vcd",
+        "waveform": "runs/fast-04/waveform.json"
+      },
+      "debug_status": {
+        "complete": true,
+        "reason": "finished",
+        "limits": []
+      },
+      "debug_events": 2315,
+      "signals": 73,
+      "timestamps": 139,
+      "final": {
+        "done": 1,
+        "timeout_fault": 0,
+        "controller_rx_byte": 60,
+        "start_count": 2,
+        "stop_count": 1,
+        "ack_high_count": 3,
+        "ack_low_count": 3,
+        "min_low": 1600,
+        "min_high": 1000,
+        "min_period": 2600,
+        "max_ordinary_period": 2600,
+        "waited_high_count": 0,
+        "total_wait_ns": 0
+      },
+      "pass_lines": [
+        "WAIT_MEASURE count=0 total_ns=0",
+        "PASS FAST=1 STRETCH=0 starts=2 stops=1 ACK_high_low=3/3 RX=3c ordinary_periods=34 min_low_ns=1600 min_high_ns=1000 period_min_max_ns=2600/2600"
+      ]
+    },
+    "standard-stretch": {
+      "directory": "runs/standard-stretch-02",
+      "manifest": "standard-stretch.project.json",
+      "ok": true,
+      "source_sha256": "f15e91af543f92cbd794e1d5ee0db2635ff3d2d5b0f36a42d92c54220bde853a",
+      "artifacts": {
+        "result": "runs/standard-stretch-02/result.json",
+        "diagnostics": "runs/standard-stretch-02/diagnostics.json",
+        "observer": "runs/standard-stretch-02/events.jsonl",
+        "design": "runs/standard-stretch-02/design.jsonl",
+        "debug": "runs/standard-stretch-02/debug.json",
+        "vcd": "runs/standard-stretch-02/trace.vcd",
+        "waveform": "runs/standard-stretch-02/waveform.json"
+      },
+      "debug_status": {
+        "complete": true,
+        "reason": "finished",
+        "limits": []
+      },
+      "debug_events": 2331,
+      "signals": 73,
+      "timestamps": 141,
+      "final": {
+        "done": 1,
+        "timeout_fault": 0,
+        "controller_rx_byte": 60,
+        "start_count": 2,
+        "stop_count": 1,
+        "ack_high_count": 3,
+        "ack_low_count": 3,
+        "min_low": 5400,
+        "min_high": 4900,
+        "min_period": 10300,
+        "max_ordinary_period": 10300,
+        "waited_high_count": 1,
+        "total_wait_ns": 1000
+      },
+      "pass_lines": [
+        "WAIT_MEASURE count=1 total_ns=1000",
+        "PASS FAST=0 STRETCH=1 starts=2 stops=1 ACK_high_low=3/3 RX=3c ordinary_periods=33 min_low_ns=5400 min_high_ns=4900 period_min_max_ns=10300/10300"
+      ]
+    },
+    "fast-stretch": {
+      "directory": "runs/fast-stretch-02",
+      "manifest": "fast-stretch.project.json",
+      "ok": true,
+      "source_sha256": "f15e91af543f92cbd794e1d5ee0db2635ff3d2d5b0f36a42d92c54220bde853a",
+      "artifacts": {
+        "result": "runs/fast-stretch-02/result.json",
+        "diagnostics": "runs/fast-stretch-02/diagnostics.json",
+        "observer": "runs/fast-stretch-02/events.jsonl",
+        "design": "runs/fast-stretch-02/design.jsonl",
+        "debug": "runs/fast-stretch-02/debug.json",
+        "vcd": "runs/fast-stretch-02/trace.vcd",
+        "waveform": "runs/fast-stretch-02/waveform.json"
+      },
+      "debug_status": {
+        "complete": true,
+        "reason": "finished",
+        "limits": []
+      },
+      "debug_events": 2331,
+      "signals": 73,
+      "timestamps": 141,
+      "final": {
+        "done": 1,
+        "timeout_fault": 0,
+        "controller_rx_byte": 60,
+        "start_count": 2,
+        "stop_count": 1,
+        "ack_high_count": 3,
+        "ack_low_count": 3,
+        "min_low": 1600,
+        "min_high": 1000,
+        "min_period": 2600,
+        "max_ordinary_period": 2600,
+        "waited_high_count": 1,
+        "total_wait_ns": 1000
+      },
+      "pass_lines": [
+        "WAIT_MEASURE count=1 total_ns=1000",
+        "PASS FAST=1 STRETCH=1 starts=2 stops=1 ACK_high_low=3/3 RX=3c ordinary_periods=33 min_low_ns=1600 min_high_ns=1000 period_min_max_ns=2600/2600"
+      ]
+    },
+    "fast-stuck": {
+      "directory": "runs/fast-stuck-02",
+      "manifest": "fast-stuck.project.json",
+      "ok": true,
+      "source_sha256": "f15e91af543f92cbd794e1d5ee0db2635ff3d2d5b0f36a42d92c54220bde853a",
+      "artifacts": {
+        "result": "runs/fast-stuck-02/result.json",
+        "diagnostics": "runs/fast-stuck-02/diagnostics.json",
+        "observer": "runs/fast-stuck-02/events.jsonl",
+        "design": "runs/fast-stuck-02/design.jsonl",
+        "debug": "runs/fast-stuck-02/debug.json",
+        "vcd": "runs/fast-stuck-02/trace.vcd",
+        "waveform": "runs/fast-stuck-02/waveform.json"
+      },
+      "debug_status": {
+        "complete": true,
+        "reason": "finished",
+        "limits": []
+      },
+      "debug_events": 111,
+      "signals": 73,
+      "timestamps": 6,
+      "final": {
+        "done": 1,
+        "timeout_fault": 1,
+        "controller_rx_byte": 0,
+        "start_count": 0,
+        "stop_count": 0,
+        "ack_high_count": 0,
+        "ack_low_count": 0,
+        "min_low": 18446744073709551615,
+        "min_high": 18446744073709551615,
+        "min_period": 18446744073709551615,
+        "max_ordinary_period": 0,
+        "waited_high_count": 1,
+        "total_wait_ns": 1100000
+      },
+      "pass_lines": [
+        "EXPECTED_TIMEOUT release_ns=1501 timeout_ns=1101501 own_outputs_released=1",
+        "PASS expected stuck-low timeout_ns=1100000"
+      ]
+    }
+  },
+  "failures_retained": {
+    "runs/fast-01": "runtime assertion checked resolved SCL too early in same delta as command; fixed actual-low wait",
+    "runs/fast-02": "instrumented vvp native join_detach assertion with automatic fork task; made nonreentrant high_wait static"
+  },
+  "superseded_successes": [
+    "runs/fast-03",
+    "runs/standard-01",
+    "runs/standard-stretch-01",
+    "runs/fast-stretch-01",
+    "runs/fast-stuck-01"
+  ],
+  "omissions": [
+    "separate W-only/R-only cases, length16, multi-byte read ACKs",
+    "NACK termination case, boundary timeout race, recovery/reload and physical STOP input",
+    "1ms legal stretch, aggregate49/50ms, bus-busy release acquisition",
+    "analog rise/fall, leakage, thresholds, pads, filters, spike suppression, clock/corner/CDC proof",
+    "hardware tick mapping, scheduler feasibility, area/resources/program/storage/host costs",
+    "multi-controller/arbitration/target role in a selected chip",
+    "held-out protocol and full G1/G2 acceptance"
+  ],
+  "timeout_limit": "At exact reference expiry a simultaneously high line may win; G1 timeout-wins priority is not demonstrated. No hardware timer implementation."
+}

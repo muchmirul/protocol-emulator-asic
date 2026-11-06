@@ -1,0 +1,28 @@
+{
+  "schema": "g201-c128-runner-authorization-contract-v1",
+  "status": "AUTHORING ONLY; current root status HOLD deniesallcommands",
+  "required_cli": "--authorization /absolute/root-current-execution-authorization.json",
+  "root_document_schema": "g201-root-execution-authorization-v1",
+  "required_root_status": "GO_SCOPED_DUT_EXECUTION",
+  "grant_location": "C.allowed_cases.scalar-smoke",
+  "inputs_sha256_exact_keys": [
+    "candidate",
+    "testbench",
+    "runner",
+    "program",
+    "config",
+    "expectations",
+    "schema",
+    "checker",
+    "profile"
+  ],
+  "commands_exact": [
+    "tool-identity",
+    "assemble",
+    "compile",
+    "native",
+    "independent-check"
+  ],
+  "behavior": "NoGO/badhash/missingscope -> exceptionbeforeattemptcreation or subprocess. Re-readrootfile andinputidentities beforeeveryproducercommand andchecker. Verifyallfrozenconsumedsourcehashesagainbeforeeveryproducercommand. Existingpassedfrozenrunnersuntouched. Expandedrunnerrequiresseparateexactcaserecord, notinferredfromscalar-smokegrant.",
+  "constants_changed": []
+}

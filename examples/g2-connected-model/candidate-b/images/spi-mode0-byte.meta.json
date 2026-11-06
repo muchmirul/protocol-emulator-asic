@@ -1,0 +1,321 @@
+{
+  "format": "candidate-b64-experimental-v1",
+  "status": "assembled-not-execution-or-timing-qualified",
+  "architecture_id": null,
+  "image_format_revision": null,
+  "identifier_status": "experimental encoding; no assigned G1 transport identifiers",
+  "capacity_bytes": 256,
+  "image_bytes": 88,
+  "row_count": 11,
+  "entry_row": 0,
+  "entry_byte_offset": 0,
+  "crc16_ccitt_false": "7099",
+  "sha256": "f43d0cabe59941c476c2f41dce8e503c85ce492dbeab7af21b5a9a7a1816d25e",
+  "byte_order": "little-endian eight-byte rows; hex is one physical-address byte per line",
+  "labels": {
+    "setup": {
+      "row": 0,
+      "byte_address": 0
+    },
+    "tx_load": {
+      "row": 1,
+      "byte_address": 8
+    },
+    "first_mosi": {
+      "row": 2,
+      "byte_address": 16
+    },
+    "cs_assert": {
+      "row": 3,
+      "byte_address": 24
+    },
+    "first_capture": {
+      "row": 4,
+      "byte_address": 32
+    },
+    "change": {
+      "row": 5,
+      "byte_address": 40
+    },
+    "capture": {
+      "row": 6,
+      "byte_address": 48
+    },
+    "final_return": {
+      "row": 7,
+      "byte_address": 56
+    },
+    "cs_deassert": {
+      "row": 8,
+      "byte_address": 64
+    },
+    "rx_publish": {
+      "row": 9,
+      "byte_address": 72
+    },
+    "done": {
+      "row": 10,
+      "byte_address": 80
+    }
+  },
+  "experiment": {
+    "name": "SPI mode0 one-byte full-duplex experimental loop",
+    "mode": 0,
+    "tx_count": 1,
+    "rx_capacity": 1,
+    "bit_order": "MSB first",
+    "input_pin": 2,
+    "output_route_pin": 1,
+    "initial_fetch": "starts at RUN; no READY prefetch",
+    "half_cycle_ticks": 10,
+    "cs_lead_lag_ticks": 11,
+    "timing_status": "not qualified",
+    "assumptions": [
+      "20 MHz +/-100 ppm comparison clock; output/input path budgets not proved.",
+      "One active row and one lookahead row; cold successor action at k+10.",
+      "TX request at k; response at k+1; DATA may consume old valid at k+2.",
+      "11-tick CS lead/lag is experimental, not a changed G1 requirement.",
+      "Only one byte; no byte-gap or multi-byte completion claim.",
+      "First capture shifts Observed[p2]; later change drives old Shift MSB through held Driven, with SCLK on the same row.",
+      "Host/fixture must enforce inter-transaction CS-high gap before another RUN."
+    ]
+  },
+  "pin_policy": {
+    "drive_allow_mask": 11,
+    "open_drain_mask": 0,
+    "initial_oe_mask": 11,
+    "initial_output_value": 8
+  },
+  "rows": [
+    {
+      "row": 0,
+      "byte_address": 0,
+      "label": "setup",
+      "kind": "SET",
+      "word_hex": "810b080bca700000",
+      "bytes_hex": "000070ca0b080b81",
+      "fields": {
+        "target": 1,
+        "W": 11,
+        "D": 8,
+        "O": 11,
+        "route_write": 1,
+        "route_enable": 1,
+        "route_pin": 1,
+        "route_open_drain": 0,
+        "L0_write": 1,
+        "L0_value": 7,
+        "L1_write": 0,
+        "L1_value": 0,
+        "phase_reset": 0,
+        "wait_origin_reset": 0
+      },
+      "note": "Untimed startup; holds CS high, SCLK low; route uses held reset Driven=0."
+    },
+    {
+      "row": 1,
+      "byte_address": 8,
+      "label": "tx_load",
+      "kind": "DATA",
+      "word_hex": "2000000200000000",
+      "bytes_hex": "0000000002000020",
+      "fields": {
+        "due": 0,
+        "phase_reset": 0,
+        "flow": 0,
+        "target": 0,
+        "operation": 1,
+        "immediate": 0
+      },
+      "note": "Untimed; wait for real TX response. No image literal substitutes for payload."
+    },
+    {
+      "row": 2,
+      "byte_address": 16,
+      "label": "first_mosi",
+      "kind": "ACT",
+      "word_hex": "0000000000000020",
+      "bytes_hex": "2000000000000000",
+      "fields": {
+        "due": 0,
+        "phase_reset": 0,
+        "flow": 0,
+        "target": 0,
+        "W": 0,
+        "D": 0,
+        "O": 0,
+        "input_pin": 0,
+        "lsb_first": 0,
+        "serial_mode": 0,
+        "drive": 1
+      },
+      "note": "Untimed CPHA0 preload: Driven gets old loaded Shift[7], no shift."
+    },
+    {
+      "row": 3,
+      "byte_address": 24,
+      "label": "cs_assert",
+      "kind": "SET",
+      "word_hex": "8408000800002000",
+      "bytes_hex": "0020000008000884",
+      "fields": {
+        "target": 4,
+        "W": 8,
+        "D": 0,
+        "O": 8,
+        "route_write": 0,
+        "route_enable": 0,
+        "route_pin": 0,
+        "route_open_drain": 0,
+        "L0_write": 0,
+        "L0_value": 0,
+        "L1_write": 0,
+        "L1_value": 0,
+        "phase_reset": 1,
+        "wait_origin_reset": 0
+      },
+      "note": "First phase origin is accepted CS assertion, after cold startup and TX latency."
+    },
+    {
+      "row": 4,
+      "byte_address": 32,
+      "label": "first_capture",
+      "kind": "ACT",
+      "word_hex": "0001700010101440",
+      "bytes_hex": "4014101000700100",
+      "fields": {
+        "due": 11,
+        "phase_reset": 1,
+        "flow": 0,
+        "target": 0,
+        "W": 1,
+        "D": 1,
+        "O": 1,
+        "input_pin": 2,
+        "lsb_first": 0,
+        "serial_mode": 1,
+        "drive": 0
+      },
+      "note": "Leading rising edge, sample MISO into Shift; Driven holds bit7."
+    },
+    {
+      "row": 5,
+      "byte_address": 40,
+      "label": "change",
+      "kind": "ACT",
+      "word_hex": "0001500010001020",
+      "bytes_hex": "2010001000500100",
+      "fields": {
+        "due": 10,
+        "phase_reset": 1,
+        "flow": 0,
+        "target": 0,
+        "W": 1,
+        "D": 0,
+        "O": 1,
+        "input_pin": 0,
+        "lsb_first": 0,
+        "serial_mode": 0,
+        "drive": 1
+      },
+      "note": "Trailing falling edge; Driven gets old Shift[7] for next bit. No shift."
+    },
+    {
+      "row": 6,
+      "byte_address": 48,
+      "label": "capture",
+      "kind": "ACT",
+      "word_hex": "0001545010101440",
+      "bytes_hex": "4014101050540100",
+      "fields": {
+        "due": 10,
+        "phase_reset": 1,
+        "flow": 2,
+        "target": 5,
+        "W": 1,
+        "D": 1,
+        "O": 1,
+        "input_pin": 2,
+        "lsb_first": 0,
+        "serial_mode": 1,
+        "drive": 0
+      },
+      "note": "Seven visits sample bits6..0. Old L0 selects known successor; final visit falls through."
+    },
+    {
+      "row": 7,
+      "byte_address": 56,
+      "label": "final_return",
+      "kind": "ACT",
+      "word_hex": "0001500010001000",
+      "bytes_hex": "0010001000500100",
+      "fields": {
+        "due": 10,
+        "phase_reset": 1,
+        "flow": 0,
+        "target": 0,
+        "W": 1,
+        "D": 0,
+        "O": 1,
+        "input_pin": 0,
+        "lsb_first": 0,
+        "serial_mode": 0,
+        "drive": 0
+      },
+      "note": "Eighth trailing edge returns CPOL; do not corrupt complete RX Shift or MOSI hold."
+    },
+    {
+      "row": 8,
+      "byte_address": 64,
+      "label": "cs_deassert",
+      "kind": "ACT",
+      "word_hex": "0001700080808000",
+      "bytes_hex": "0080808000700100",
+      "fields": {
+        "due": 11,
+        "phase_reset": 1,
+        "flow": 0,
+        "target": 0,
+        "W": 8,
+        "D": 8,
+        "O": 8,
+        "input_pin": 0,
+        "lsb_first": 0,
+        "serial_mode": 0,
+        "drive": 0
+      },
+      "note": "CS high after experimental 11-tick lag; full RX byte still in Shift."
+    },
+    {
+      "row": 9,
+      "byte_address": 72,
+      "label": "rx_publish",
+      "kind": "DATA",
+      "word_hex": "2000000400000000",
+      "bytes_hex": "0000000004000020",
+      "fields": {
+        "due": 0,
+        "phase_reset": 0,
+        "flow": 0,
+        "target": 0,
+        "operation": 2,
+        "immediate": 0
+      },
+      "note": "Publish old complete Shift atomically with RX count before terminal release."
+    },
+    {
+      "row": 10,
+      "byte_address": 80,
+      "label": "done",
+      "kind": "TERM",
+      "word_hex": "a010000000000000",
+      "bytes_hex": "00000000000010a0",
+      "fields": {
+        "fault": 0,
+        "reason": 1
+      },
+      "note": "Normal terminal request only; independent waveform checker must establish protocol correctness."
+    }
+  ],
+  "source": "/home/dev/protocol-emulator-asic/examples/g2-connected-model/candidate-b/programs/spi-mode0-byte.json"
+}

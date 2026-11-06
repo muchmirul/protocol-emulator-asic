@@ -1,0 +1,67 @@
+{
+  "format": "candidate-b64-experimental-v1",
+  "rows": [
+    {
+      "kind": "SET",
+      "target": 1,
+      "wait_origin_reset": 1,
+      "phase_reset": 1
+    },
+    {
+      "kind": "BRANCH",
+      "condition": "RUN_AGE",
+      "true_target": 3,
+      "false_target": 2,
+      "immediate": 28
+    },
+    {
+      "kind": "BRANCH",
+      "condition": "RUN_AGE",
+      "true_target": 3,
+      "false_target": 2,
+      "immediate": 28
+    },
+    {
+      "kind": "BRANCH",
+      "condition": "PHASE_AGE",
+      "true_target": 5,
+      "false_target": 4,
+      "immediate": 37
+    },
+    {
+      "kind": "BRANCH",
+      "condition": "PHASE_AGE",
+      "true_target": 5,
+      "false_target": 2,
+      "immediate": 37
+    },
+    {
+      "kind": "BRANCH",
+      "condition": "WAIT_AGE",
+      "true_target": 7,
+      "false_target": 6,
+      "immediate": 56
+    },
+    {
+      "kind": "BRANCH",
+      "condition": "WAIT_AGE",
+      "true_target": 7,
+      "false_target": 2,
+      "immediate": 56
+    },
+    {
+      "kind": "WAIT",
+      "reference": "WAIT_ORIGIN",
+      "timeout": 75,
+      "stable_ticks": 0,
+      "M": 4,
+      "X": 4,
+      "success_target": 8
+    },
+    {
+      "kind": "TERM",
+      "fault": 1,
+      "reason": "UART_FRAMING"
+    }
+  ]
+}

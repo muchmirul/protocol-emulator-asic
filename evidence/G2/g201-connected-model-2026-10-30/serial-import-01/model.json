@@ -1,0 +1,2158 @@
+{
+  "format": "chipsim-circuit",
+  "version": 1,
+  "id": "imported_g2_serial_slice",
+  "name": "HDL connected circuit: g2_serial_slice",
+  "description": "Derived from Yosys binary gate/flop connections. Register labels map to retained RTL state bits; reset behavior remains in the connected logic, not inferred from signal names.",
+  "clock": {
+    "signal": "clk",
+    "edge": "rising"
+  },
+  "inputs": [
+    {
+      "id": "clk",
+      "width": 1,
+      "initial": 0
+    },
+    {
+      "id": "clear_execution",
+      "width": 1,
+      "initial": 0
+    },
+    {
+      "id": "load",
+      "width": 1,
+      "initial": 0
+    },
+    {
+      "id": "shift",
+      "width": 1,
+      "initial": 0
+    },
+    {
+      "id": "drive",
+      "width": 1,
+      "initial": 0
+    },
+    {
+      "id": "lsb_first",
+      "width": 1,
+      "initial": 0
+    },
+    {
+      "id": "payload_data",
+      "width": 8,
+      "initial": 0
+    },
+    {
+      "id": "observed_bit",
+      "width": 1,
+      "initial": 0
+    }
+  ],
+  "state": [
+    {
+      "id": "R0",
+      "width": 1,
+      "initial": 0,
+      "ports": {
+        "d": 1
+      },
+      "rules": [
+        {
+          "id": "clocked",
+          "priority": 0,
+          "reason": "load",
+          "when": {
+            "bits": 1,
+            "width": 1
+          },
+          "value": {
+            "ref": "d"
+          }
+        }
+      ]
+    },
+    {
+      "id": "R1",
+      "width": 1,
+      "initial": 0,
+      "ports": {
+        "d": 1
+      },
+      "rules": [
+        {
+          "id": "clocked",
+          "priority": 0,
+          "reason": "load",
+          "when": {
+            "bits": 1,
+            "width": 1
+          },
+          "value": {
+            "ref": "d"
+          }
+        }
+      ]
+    },
+    {
+      "id": "R2",
+      "width": 1,
+      "initial": 0,
+      "ports": {
+        "d": 1
+      },
+      "rules": [
+        {
+          "id": "clocked",
+          "priority": 0,
+          "reason": "load",
+          "when": {
+            "bits": 1,
+            "width": 1
+          },
+          "value": {
+            "ref": "d"
+          }
+        }
+      ]
+    },
+    {
+      "id": "R3",
+      "width": 1,
+      "initial": 0,
+      "ports": {
+        "d": 1
+      },
+      "rules": [
+        {
+          "id": "clocked",
+          "priority": 0,
+          "reason": "load",
+          "when": {
+            "bits": 1,
+            "width": 1
+          },
+          "value": {
+            "ref": "d"
+          }
+        }
+      ]
+    },
+    {
+      "id": "R4",
+      "width": 1,
+      "initial": 0,
+      "ports": {
+        "d": 1
+      },
+      "rules": [
+        {
+          "id": "clocked",
+          "priority": 0,
+          "reason": "load",
+          "when": {
+            "bits": 1,
+            "width": 1
+          },
+          "value": {
+            "ref": "d"
+          }
+        }
+      ]
+    },
+    {
+      "id": "R5",
+      "width": 1,
+      "initial": 0,
+      "ports": {
+        "d": 1
+      },
+      "rules": [
+        {
+          "id": "clocked",
+          "priority": 0,
+          "reason": "load",
+          "when": {
+            "bits": 1,
+            "width": 1
+          },
+          "value": {
+            "ref": "d"
+          }
+        }
+      ]
+    },
+    {
+      "id": "R6",
+      "width": 1,
+      "initial": 0,
+      "ports": {
+        "d": 1
+      },
+      "rules": [
+        {
+          "id": "clocked",
+          "priority": 0,
+          "reason": "load",
+          "when": {
+            "bits": 1,
+            "width": 1
+          },
+          "value": {
+            "ref": "d"
+          }
+        }
+      ]
+    },
+    {
+      "id": "R7",
+      "width": 1,
+      "initial": 0,
+      "ports": {
+        "d": 1
+      },
+      "rules": [
+        {
+          "id": "clocked",
+          "priority": 0,
+          "reason": "load",
+          "when": {
+            "bits": 1,
+            "width": 1
+          },
+          "value": {
+            "ref": "d"
+          }
+        }
+      ]
+    },
+    {
+      "id": "R8",
+      "width": 1,
+      "initial": 0,
+      "ports": {
+        "d": 1
+      },
+      "rules": [
+        {
+          "id": "clocked",
+          "priority": 0,
+          "reason": "load",
+          "when": {
+            "bits": 1,
+            "width": 1
+          },
+          "value": {
+            "ref": "d"
+          }
+        }
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "G0",
+      "width": 1,
+      "ports": {
+        "A": 1,
+        "B": 1
+      },
+      "expression": {
+        "op": "and",
+        "args": [
+          {
+            "ref": "A"
+          },
+          {
+            "ref": "B"
+          }
+        ]
+      }
+    },
+    {
+      "id": "G1",
+      "width": 1,
+      "ports": {
+        "A": 1,
+        "B": 1,
+        "S": 1
+      },
+      "expression": {
+        "op": "mux",
+        "args": [
+          {
+            "ref": "S"
+          },
+          {
+            "ref": "B"
+          },
+          {
+            "ref": "A"
+          }
+        ]
+      }
+    },
+    {
+      "id": "G2",
+      "width": 1,
+      "ports": {
+        "A": 1,
+        "B": 1,
+        "S": 1
+      },
+      "expression": {
+        "op": "mux",
+        "args": [
+          {
+            "ref": "S"
+          },
+          {
+            "ref": "B"
+          },
+          {
+            "ref": "A"
+          }
+        ]
+      }
+    },
+    {
+      "id": "G3",
+      "width": 1,
+      "ports": {
+        "A": 1,
+        "B": 1,
+        "S": 1
+      },
+      "expression": {
+        "op": "mux",
+        "args": [
+          {
+            "ref": "S"
+          },
+          {
+            "ref": "B"
+          },
+          {
+            "ref": "A"
+          }
+        ]
+      }
+    },
+    {
+      "id": "G4",
+      "width": 1,
+      "ports": {
+        "A": 1,
+        "B": 1,
+        "S": 1
+      },
+      "expression": {
+        "op": "mux",
+        "args": [
+          {
+            "ref": "S"
+          },
+          {
+            "ref": "B"
+          },
+          {
+            "ref": "A"
+          }
+        ]
+      }
+    },
+    {
+      "id": "G5",
+      "width": 1,
+      "ports": {
+        "A": 1,
+        "B": 1,
+        "S": 1
+      },
+      "expression": {
+        "op": "mux",
+        "args": [
+          {
+            "ref": "S"
+          },
+          {
+            "ref": "B"
+          },
+          {
+            "ref": "A"
+          }
+        ]
+      }
+    },
+    {
+      "id": "G6",
+      "width": 1,
+      "ports": {
+        "A": 1,
+        "B": 1,
+        "S": 1
+      },
+      "expression": {
+        "op": "mux",
+        "args": [
+          {
+            "ref": "S"
+          },
+          {
+            "ref": "B"
+          },
+          {
+            "ref": "A"
+          }
+        ]
+      }
+    },
+    {
+      "id": "G7",
+      "width": 1,
+      "ports": {
+        "A": 1,
+        "B": 1,
+        "S": 1
+      },
+      "expression": {
+        "op": "mux",
+        "args": [
+          {
+            "ref": "S"
+          },
+          {
+            "ref": "B"
+          },
+          {
+            "ref": "A"
+          }
+        ]
+      }
+    },
+    {
+      "id": "G8",
+      "width": 1,
+      "ports": {
+        "A": 1,
+        "B": 1,
+        "S": 1
+      },
+      "expression": {
+        "op": "mux",
+        "args": [
+          {
+            "ref": "S"
+          },
+          {
+            "ref": "B"
+          },
+          {
+            "ref": "A"
+          }
+        ]
+      }
+    },
+    {
+      "id": "G9",
+      "width": 1,
+      "ports": {
+        "A": 1,
+        "B": 1,
+        "S": 1
+      },
+      "expression": {
+        "op": "mux",
+        "args": [
+          {
+            "ref": "S"
+          },
+          {
+            "ref": "B"
+          },
+          {
+            "ref": "A"
+          }
+        ]
+      }
+    },
+    {
+      "id": "G10",
+      "width": 1,
+      "ports": {
+        "A": 1,
+        "B": 1,
+        "S": 1
+      },
+      "expression": {
+        "op": "mux",
+        "args": [
+          {
+            "ref": "S"
+          },
+          {
+            "ref": "B"
+          },
+          {
+            "ref": "A"
+          }
+        ]
+      }
+    },
+    {
+      "id": "G11",
+      "width": 1,
+      "ports": {
+        "A": 1,
+        "B": 1,
+        "S": 1
+      },
+      "expression": {
+        "op": "mux",
+        "args": [
+          {
+            "ref": "S"
+          },
+          {
+            "ref": "B"
+          },
+          {
+            "ref": "A"
+          }
+        ]
+      }
+    },
+    {
+      "id": "G12",
+      "width": 1,
+      "ports": {
+        "A": 1,
+        "B": 1,
+        "S": 1
+      },
+      "expression": {
+        "op": "mux",
+        "args": [
+          {
+            "ref": "S"
+          },
+          {
+            "ref": "B"
+          },
+          {
+            "ref": "A"
+          }
+        ]
+      }
+    },
+    {
+      "id": "G13",
+      "width": 1,
+      "ports": {
+        "A": 1,
+        "B": 1,
+        "S": 1
+      },
+      "expression": {
+        "op": "mux",
+        "args": [
+          {
+            "ref": "S"
+          },
+          {
+            "ref": "B"
+          },
+          {
+            "ref": "A"
+          }
+        ]
+      }
+    },
+    {
+      "id": "G14",
+      "width": 1,
+      "ports": {
+        "A": 1,
+        "B": 1,
+        "S": 1
+      },
+      "expression": {
+        "op": "mux",
+        "args": [
+          {
+            "ref": "S"
+          },
+          {
+            "ref": "B"
+          },
+          {
+            "ref": "A"
+          }
+        ]
+      }
+    },
+    {
+      "id": "G15",
+      "width": 1,
+      "ports": {
+        "A": 1,
+        "B": 1,
+        "S": 1
+      },
+      "expression": {
+        "op": "mux",
+        "args": [
+          {
+            "ref": "S"
+          },
+          {
+            "ref": "B"
+          },
+          {
+            "ref": "A"
+          }
+        ]
+      }
+    },
+    {
+      "id": "G16",
+      "width": 1,
+      "ports": {
+        "A": 1,
+        "B": 1,
+        "S": 1
+      },
+      "expression": {
+        "op": "mux",
+        "args": [
+          {
+            "ref": "S"
+          },
+          {
+            "ref": "B"
+          },
+          {
+            "ref": "A"
+          }
+        ]
+      }
+    },
+    {
+      "id": "G17",
+      "width": 1,
+      "ports": {
+        "A": 1,
+        "B": 1,
+        "S": 1
+      },
+      "expression": {
+        "op": "mux",
+        "args": [
+          {
+            "ref": "S"
+          },
+          {
+            "ref": "B"
+          },
+          {
+            "ref": "A"
+          }
+        ]
+      }
+    },
+    {
+      "id": "G18",
+      "width": 1,
+      "ports": {
+        "A": 1,
+        "B": 1,
+        "S": 1
+      },
+      "expression": {
+        "op": "mux",
+        "args": [
+          {
+            "ref": "S"
+          },
+          {
+            "ref": "B"
+          },
+          {
+            "ref": "A"
+          }
+        ]
+      }
+    },
+    {
+      "id": "G19",
+      "width": 1,
+      "ports": {
+        "A": 1,
+        "B": 1,
+        "S": 1
+      },
+      "expression": {
+        "op": "mux",
+        "args": [
+          {
+            "ref": "S"
+          },
+          {
+            "ref": "B"
+          },
+          {
+            "ref": "A"
+          }
+        ]
+      }
+    },
+    {
+      "id": "G20",
+      "width": 1,
+      "ports": {
+        "A": 1,
+        "B": 1,
+        "S": 1
+      },
+      "expression": {
+        "op": "mux",
+        "args": [
+          {
+            "ref": "S"
+          },
+          {
+            "ref": "B"
+          },
+          {
+            "ref": "A"
+          }
+        ]
+      }
+    },
+    {
+      "id": "G21",
+      "width": 1,
+      "ports": {
+        "A": 1,
+        "B": 1,
+        "S": 1
+      },
+      "expression": {
+        "op": "mux",
+        "args": [
+          {
+            "ref": "S"
+          },
+          {
+            "ref": "B"
+          },
+          {
+            "ref": "A"
+          }
+        ]
+      }
+    },
+    {
+      "id": "G22",
+      "width": 1,
+      "ports": {
+        "A": 1,
+        "B": 1,
+        "S": 1
+      },
+      "expression": {
+        "op": "mux",
+        "args": [
+          {
+            "ref": "S"
+          },
+          {
+            "ref": "B"
+          },
+          {
+            "ref": "A"
+          }
+        ]
+      }
+    },
+    {
+      "id": "G23",
+      "width": 1,
+      "ports": {
+        "A": 1,
+        "B": 1,
+        "S": 1
+      },
+      "expression": {
+        "op": "mux",
+        "args": [
+          {
+            "ref": "S"
+          },
+          {
+            "ref": "B"
+          },
+          {
+            "ref": "A"
+          }
+        ]
+      }
+    },
+    {
+      "id": "G24",
+      "width": 1,
+      "ports": {
+        "A": 1,
+        "B": 1,
+        "S": 1
+      },
+      "expression": {
+        "op": "mux",
+        "args": [
+          {
+            "ref": "S"
+          },
+          {
+            "ref": "B"
+          },
+          {
+            "ref": "A"
+          }
+        ]
+      }
+    },
+    {
+      "id": "G25",
+      "width": 1,
+      "ports": {
+        "A": 1,
+        "B": 1,
+        "S": 1
+      },
+      "expression": {
+        "op": "mux",
+        "args": [
+          {
+            "ref": "S"
+          },
+          {
+            "ref": "B"
+          },
+          {
+            "ref": "A"
+          }
+        ]
+      }
+    },
+    {
+      "id": "G26",
+      "width": 1,
+      "ports": {
+        "A": 1,
+        "B": 1,
+        "S": 1
+      },
+      "expression": {
+        "op": "mux",
+        "args": [
+          {
+            "ref": "S"
+          },
+          {
+            "ref": "B"
+          },
+          {
+            "ref": "A"
+          }
+        ]
+      }
+    },
+    {
+      "id": "G27",
+      "width": 1,
+      "ports": {
+        "A": 1,
+        "B": 1,
+        "S": 1
+      },
+      "expression": {
+        "op": "mux",
+        "args": [
+          {
+            "ref": "S"
+          },
+          {
+            "ref": "B"
+          },
+          {
+            "ref": "A"
+          }
+        ]
+      }
+    },
+    {
+      "id": "G28",
+      "width": 1,
+      "ports": {
+        "A": 1,
+        "B": 1,
+        "S": 1
+      },
+      "expression": {
+        "op": "mux",
+        "args": [
+          {
+            "ref": "S"
+          },
+          {
+            "ref": "B"
+          },
+          {
+            "ref": "A"
+          }
+        ]
+      }
+    },
+    {
+      "id": "G29",
+      "width": 1,
+      "ports": {
+        "A": 1,
+        "B": 1,
+        "S": 1
+      },
+      "expression": {
+        "op": "mux",
+        "args": [
+          {
+            "ref": "S"
+          },
+          {
+            "ref": "B"
+          },
+          {
+            "ref": "A"
+          }
+        ]
+      }
+    },
+    {
+      "id": "G30",
+      "width": 1,
+      "ports": {
+        "A": 1,
+        "B": 1,
+        "S": 1
+      },
+      "expression": {
+        "op": "mux",
+        "args": [
+          {
+            "ref": "S"
+          },
+          {
+            "ref": "B"
+          },
+          {
+            "ref": "A"
+          }
+        ]
+      }
+    },
+    {
+      "id": "G31",
+      "width": 1,
+      "ports": {
+        "A": 1,
+        "B": 1,
+        "S": 1
+      },
+      "expression": {
+        "op": "mux",
+        "args": [
+          {
+            "ref": "S"
+          },
+          {
+            "ref": "B"
+          },
+          {
+            "ref": "A"
+          }
+        ]
+      }
+    },
+    {
+      "id": "G32",
+      "width": 1,
+      "ports": {
+        "A": 1,
+        "B": 1,
+        "S": 1
+      },
+      "expression": {
+        "op": "mux",
+        "args": [
+          {
+            "ref": "S"
+          },
+          {
+            "ref": "B"
+          },
+          {
+            "ref": "A"
+          }
+        ]
+      }
+    },
+    {
+      "id": "G33",
+      "width": 1,
+      "ports": {
+        "A": 1,
+        "B": 1,
+        "S": 1
+      },
+      "expression": {
+        "op": "mux",
+        "args": [
+          {
+            "ref": "S"
+          },
+          {
+            "ref": "B"
+          },
+          {
+            "ref": "A"
+          }
+        ]
+      }
+    },
+    {
+      "id": "G34",
+      "width": 1,
+      "ports": {
+        "A": 1,
+        "B": 1,
+        "S": 1
+      },
+      "expression": {
+        "op": "mux",
+        "args": [
+          {
+            "ref": "S"
+          },
+          {
+            "ref": "B"
+          },
+          {
+            "ref": "A"
+          }
+        ]
+      }
+    },
+    {
+      "id": "G35",
+      "width": 1,
+      "ports": {
+        "A": 1,
+        "B": 1,
+        "S": 1
+      },
+      "expression": {
+        "op": "mux",
+        "args": [
+          {
+            "ref": "S"
+          },
+          {
+            "ref": "B"
+          },
+          {
+            "ref": "A"
+          }
+        ]
+      }
+    },
+    {
+      "id": "G36",
+      "width": 1,
+      "ports": {
+        "A": 1,
+        "B": 1,
+        "S": 1
+      },
+      "expression": {
+        "op": "mux",
+        "args": [
+          {
+            "ref": "S"
+          },
+          {
+            "ref": "B"
+          },
+          {
+            "ref": "A"
+          }
+        ]
+      }
+    },
+    {
+      "id": "G37",
+      "width": 1,
+      "ports": {
+        "A": 1,
+        "B": 1,
+        "S": 1
+      },
+      "expression": {
+        "op": "mux",
+        "args": [
+          {
+            "ref": "S"
+          },
+          {
+            "ref": "B"
+          },
+          {
+            "ref": "A"
+          }
+        ]
+      }
+    },
+    {
+      "id": "G38",
+      "width": 1,
+      "ports": {
+        "A": 1,
+        "B": 1,
+        "S": 1
+      },
+      "expression": {
+        "op": "mux",
+        "args": [
+          {
+            "ref": "S"
+          },
+          {
+            "ref": "B"
+          },
+          {
+            "ref": "A"
+          }
+        ]
+      }
+    },
+    {
+      "id": "G39",
+      "width": 1,
+      "ports": {
+        "A": 1,
+        "B": 1,
+        "S": 1
+      },
+      "expression": {
+        "op": "mux",
+        "args": [
+          {
+            "ref": "S"
+          },
+          {
+            "ref": "B"
+          },
+          {
+            "ref": "A"
+          }
+        ]
+      }
+    },
+    {
+      "id": "G40",
+      "width": 1,
+      "ports": {
+        "A": 1,
+        "B": 1,
+        "S": 1
+      },
+      "expression": {
+        "op": "mux",
+        "args": [
+          {
+            "ref": "S"
+          },
+          {
+            "ref": "B"
+          },
+          {
+            "ref": "A"
+          }
+        ]
+      }
+    },
+    {
+      "id": "G41",
+      "width": 1,
+      "ports": {
+        "A": 1,
+        "B": 1,
+        "S": 1
+      },
+      "expression": {
+        "op": "mux",
+        "args": [
+          {
+            "ref": "S"
+          },
+          {
+            "ref": "B"
+          },
+          {
+            "ref": "A"
+          }
+        ]
+      }
+    },
+    {
+      "id": "G42",
+      "width": 1,
+      "ports": {
+        "A": 1,
+        "B": 1,
+        "S": 1
+      },
+      "expression": {
+        "op": "mux",
+        "args": [
+          {
+            "ref": "S"
+          },
+          {
+            "ref": "B"
+          },
+          {
+            "ref": "A"
+          }
+        ]
+      }
+    },
+    {
+      "id": "G43",
+      "width": 1,
+      "ports": {
+        "A": 1,
+        "B": 1,
+        "S": 1
+      },
+      "expression": {
+        "op": "mux",
+        "args": [
+          {
+            "ref": "S"
+          },
+          {
+            "ref": "B"
+          },
+          {
+            "ref": "A"
+          }
+        ]
+      }
+    },
+    {
+      "id": "G44",
+      "width": 1,
+      "ports": {
+        "A": 1,
+        "B": 1,
+        "S": 1
+      },
+      "expression": {
+        "op": "mux",
+        "args": [
+          {
+            "ref": "S"
+          },
+          {
+            "ref": "B"
+          },
+          {
+            "ref": "A"
+          }
+        ]
+      }
+    },
+    {
+      "id": "Constant0",
+      "width": 1,
+      "ports": {},
+      "expression": {
+        "bits": 0,
+        "width": 1
+      }
+    },
+    {
+      "id": "Bus0",
+      "width": 8,
+      "ports": {
+        "b0": 1,
+        "b1": 1,
+        "b2": 1,
+        "b3": 1,
+        "b4": 1,
+        "b5": 1,
+        "b6": 1,
+        "b7": 1
+      },
+      "expression": {
+        "op": "concat",
+        "args": [
+          {
+            "ref": "b7"
+          },
+          {
+            "ref": "b6"
+          },
+          {
+            "ref": "b5"
+          },
+          {
+            "ref": "b4"
+          },
+          {
+            "ref": "b3"
+          },
+          {
+            "ref": "b2"
+          },
+          {
+            "ref": "b1"
+          },
+          {
+            "ref": "b0"
+          }
+        ]
+      }
+    }
+  ],
+  "outputs": [
+    {
+      "id": "shift_q",
+      "width": 8
+    },
+    {
+      "id": "driven_q",
+      "width": 1
+    },
+    {
+      "id": "conflict",
+      "width": 1
+    }
+  ],
+  "connections": [
+    {
+      "from": "node.G35",
+      "to": "state.R0.d"
+    },
+    {
+      "from": "node.G36",
+      "to": "state.R1.d"
+    },
+    {
+      "from": "node.G37",
+      "to": "state.R2.d"
+    },
+    {
+      "from": "node.G38",
+      "to": "state.R3.d"
+    },
+    {
+      "from": "node.G39",
+      "to": "state.R4.d"
+    },
+    {
+      "from": "node.G40",
+      "to": "state.R5.d"
+    },
+    {
+      "from": "node.G41",
+      "to": "state.R6.d"
+    },
+    {
+      "from": "node.G42",
+      "to": "state.R7.d"
+    },
+    {
+      "from": "node.G10",
+      "to": "state.R8.d"
+    },
+    {
+      "from": "input.load",
+      "slice": [
+        0,
+        0
+      ],
+      "to": "node.G0.A"
+    },
+    {
+      "from": "input.shift",
+      "slice": [
+        0,
+        0
+      ],
+      "to": "node.G0.B"
+    },
+    {
+      "from": "state.R0",
+      "to": "node.G1.A"
+    },
+    {
+      "from": "state.R2",
+      "to": "node.G1.B"
+    },
+    {
+      "from": "input.lsb_first",
+      "slice": [
+        0,
+        0
+      ],
+      "to": "node.G1.S"
+    },
+    {
+      "from": "state.R1",
+      "to": "node.G2.A"
+    },
+    {
+      "from": "state.R3",
+      "to": "node.G2.B"
+    },
+    {
+      "from": "input.lsb_first",
+      "slice": [
+        0,
+        0
+      ],
+      "to": "node.G2.S"
+    },
+    {
+      "from": "state.R2",
+      "to": "node.G3.A"
+    },
+    {
+      "from": "state.R4",
+      "to": "node.G3.B"
+    },
+    {
+      "from": "input.lsb_first",
+      "slice": [
+        0,
+        0
+      ],
+      "to": "node.G3.S"
+    },
+    {
+      "from": "state.R3",
+      "to": "node.G4.A"
+    },
+    {
+      "from": "state.R5",
+      "to": "node.G4.B"
+    },
+    {
+      "from": "input.lsb_first",
+      "slice": [
+        0,
+        0
+      ],
+      "to": "node.G4.S"
+    },
+    {
+      "from": "state.R4",
+      "to": "node.G5.A"
+    },
+    {
+      "from": "state.R6",
+      "to": "node.G5.B"
+    },
+    {
+      "from": "input.lsb_first",
+      "slice": [
+        0,
+        0
+      ],
+      "to": "node.G5.S"
+    },
+    {
+      "from": "state.R5",
+      "to": "node.G6.A"
+    },
+    {
+      "from": "state.R7",
+      "to": "node.G6.B"
+    },
+    {
+      "from": "input.lsb_first",
+      "slice": [
+        0,
+        0
+      ],
+      "to": "node.G6.S"
+    },
+    {
+      "from": "state.R6",
+      "to": "node.G7.A"
+    },
+    {
+      "from": "input.observed_bit",
+      "slice": [
+        0,
+        0
+      ],
+      "to": "node.G7.B"
+    },
+    {
+      "from": "input.lsb_first",
+      "slice": [
+        0,
+        0
+      ],
+      "to": "node.G7.S"
+    },
+    {
+      "from": "state.R8",
+      "to": "node.G8.A"
+    },
+    {
+      "from": "node.G43",
+      "to": "node.G8.B"
+    },
+    {
+      "from": "input.drive",
+      "slice": [
+        0,
+        0
+      ],
+      "to": "node.G8.S"
+    },
+    {
+      "from": "node.G8",
+      "to": "node.G9.A"
+    },
+    {
+      "from": "state.R8",
+      "to": "node.G9.B"
+    },
+    {
+      "from": "node.G0",
+      "to": "node.G9.S"
+    },
+    {
+      "from": "node.G9",
+      "to": "node.G10.A"
+    },
+    {
+      "from": "node.Constant0",
+      "to": "node.G10.B"
+    },
+    {
+      "from": "input.clear_execution",
+      "slice": [
+        0,
+        0
+      ],
+      "to": "node.G10.S"
+    },
+    {
+      "from": "state.R0",
+      "to": "node.G11.A"
+    },
+    {
+      "from": "node.G44",
+      "to": "node.G11.B"
+    },
+    {
+      "from": "input.shift",
+      "slice": [
+        0,
+        0
+      ],
+      "to": "node.G11.S"
+    },
+    {
+      "from": "state.R1",
+      "to": "node.G12.A"
+    },
+    {
+      "from": "node.G1",
+      "to": "node.G12.B"
+    },
+    {
+      "from": "input.shift",
+      "slice": [
+        0,
+        0
+      ],
+      "to": "node.G12.S"
+    },
+    {
+      "from": "state.R2",
+      "to": "node.G13.A"
+    },
+    {
+      "from": "node.G2",
+      "to": "node.G13.B"
+    },
+    {
+      "from": "input.shift",
+      "slice": [
+        0,
+        0
+      ],
+      "to": "node.G13.S"
+    },
+    {
+      "from": "state.R3",
+      "to": "node.G14.A"
+    },
+    {
+      "from": "node.G3",
+      "to": "node.G14.B"
+    },
+    {
+      "from": "input.shift",
+      "slice": [
+        0,
+        0
+      ],
+      "to": "node.G14.S"
+    },
+    {
+      "from": "state.R4",
+      "to": "node.G15.A"
+    },
+    {
+      "from": "node.G4",
+      "to": "node.G15.B"
+    },
+    {
+      "from": "input.shift",
+      "slice": [
+        0,
+        0
+      ],
+      "to": "node.G15.S"
+    },
+    {
+      "from": "state.R5",
+      "to": "node.G16.A"
+    },
+    {
+      "from": "node.G5",
+      "to": "node.G16.B"
+    },
+    {
+      "from": "input.shift",
+      "slice": [
+        0,
+        0
+      ],
+      "to": "node.G16.S"
+    },
+    {
+      "from": "state.R6",
+      "to": "node.G17.A"
+    },
+    {
+      "from": "node.G6",
+      "to": "node.G17.B"
+    },
+    {
+      "from": "input.shift",
+      "slice": [
+        0,
+        0
+      ],
+      "to": "node.G17.S"
+    },
+    {
+      "from": "state.R7",
+      "to": "node.G18.A"
+    },
+    {
+      "from": "node.G7",
+      "to": "node.G18.B"
+    },
+    {
+      "from": "input.shift",
+      "slice": [
+        0,
+        0
+      ],
+      "to": "node.G18.S"
+    },
+    {
+      "from": "node.G11",
+      "to": "node.G19.A"
+    },
+    {
+      "from": "input.payload_data",
+      "slice": [
+        0,
+        0
+      ],
+      "to": "node.G19.B"
+    },
+    {
+      "from": "input.load",
+      "slice": [
+        0,
+        0
+      ],
+      "to": "node.G19.S"
+    },
+    {
+      "from": "node.G12",
+      "to": "node.G20.A"
+    },
+    {
+      "from": "input.payload_data",
+      "slice": [
+        1,
+        1
+      ],
+      "to": "node.G20.B"
+    },
+    {
+      "from": "input.load",
+      "slice": [
+        0,
+        0
+      ],
+      "to": "node.G20.S"
+    },
+    {
+      "from": "node.G13",
+      "to": "node.G21.A"
+    },
+    {
+      "from": "input.payload_data",
+      "slice": [
+        2,
+        2
+      ],
+      "to": "node.G21.B"
+    },
+    {
+      "from": "input.load",
+      "slice": [
+        0,
+        0
+      ],
+      "to": "node.G21.S"
+    },
+    {
+      "from": "node.G14",
+      "to": "node.G22.A"
+    },
+    {
+      "from": "input.payload_data",
+      "slice": [
+        3,
+        3
+      ],
+      "to": "node.G22.B"
+    },
+    {
+      "from": "input.load",
+      "slice": [
+        0,
+        0
+      ],
+      "to": "node.G22.S"
+    },
+    {
+      "from": "node.G15",
+      "to": "node.G23.A"
+    },
+    {
+      "from": "input.payload_data",
+      "slice": [
+        4,
+        4
+      ],
+      "to": "node.G23.B"
+    },
+    {
+      "from": "input.load",
+      "slice": [
+        0,
+        0
+      ],
+      "to": "node.G23.S"
+    },
+    {
+      "from": "node.G16",
+      "to": "node.G24.A"
+    },
+    {
+      "from": "input.payload_data",
+      "slice": [
+        5,
+        5
+      ],
+      "to": "node.G24.B"
+    },
+    {
+      "from": "input.load",
+      "slice": [
+        0,
+        0
+      ],
+      "to": "node.G24.S"
+    },
+    {
+      "from": "node.G17",
+      "to": "node.G25.A"
+    },
+    {
+      "from": "input.payload_data",
+      "slice": [
+        6,
+        6
+      ],
+      "to": "node.G25.B"
+    },
+    {
+      "from": "input.load",
+      "slice": [
+        0,
+        0
+      ],
+      "to": "node.G25.S"
+    },
+    {
+      "from": "node.G18",
+      "to": "node.G26.A"
+    },
+    {
+      "from": "input.payload_data",
+      "slice": [
+        7,
+        7
+      ],
+      "to": "node.G26.B"
+    },
+    {
+      "from": "input.load",
+      "slice": [
+        0,
+        0
+      ],
+      "to": "node.G26.S"
+    },
+    {
+      "from": "node.G19",
+      "to": "node.G27.A"
+    },
+    {
+      "from": "state.R0",
+      "to": "node.G27.B"
+    },
+    {
+      "from": "node.G0",
+      "to": "node.G27.S"
+    },
+    {
+      "from": "node.G20",
+      "to": "node.G28.A"
+    },
+    {
+      "from": "state.R1",
+      "to": "node.G28.B"
+    },
+    {
+      "from": "node.G0",
+      "to": "node.G28.S"
+    },
+    {
+      "from": "node.G21",
+      "to": "node.G29.A"
+    },
+    {
+      "from": "state.R2",
+      "to": "node.G29.B"
+    },
+    {
+      "from": "node.G0",
+      "to": "node.G29.S"
+    },
+    {
+      "from": "node.G22",
+      "to": "node.G30.A"
+    },
+    {
+      "from": "state.R3",
+      "to": "node.G30.B"
+    },
+    {
+      "from": "node.G0",
+      "to": "node.G30.S"
+    },
+    {
+      "from": "node.G23",
+      "to": "node.G31.A"
+    },
+    {
+      "from": "state.R4",
+      "to": "node.G31.B"
+    },
+    {
+      "from": "node.G0",
+      "to": "node.G31.S"
+    },
+    {
+      "from": "node.G24",
+      "to": "node.G32.A"
+    },
+    {
+      "from": "state.R5",
+      "to": "node.G32.B"
+    },
+    {
+      "from": "node.G0",
+      "to": "node.G32.S"
+    },
+    {
+      "from": "node.G25",
+      "to": "node.G33.A"
+    },
+    {
+      "from": "state.R6",
+      "to": "node.G33.B"
+    },
+    {
+      "from": "node.G0",
+      "to": "node.G33.S"
+    },
+    {
+      "from": "node.G26",
+      "to": "node.G34.A"
+    },
+    {
+      "from": "state.R7",
+      "to": "node.G34.B"
+    },
+    {
+      "from": "node.G0",
+      "to": "node.G34.S"
+    },
+    {
+      "from": "node.G27",
+      "to": "node.G35.A"
+    },
+    {
+      "from": "node.Constant0",
+      "to": "node.G35.B"
+    },
+    {
+      "from": "input.clear_execution",
+      "slice": [
+        0,
+        0
+      ],
+      "to": "node.G35.S"
+    },
+    {
+      "from": "node.G28",
+      "to": "node.G36.A"
+    },
+    {
+      "from": "node.Constant0",
+      "to": "node.G36.B"
+    },
+    {
+      "from": "input.clear_execution",
+      "slice": [
+        0,
+        0
+      ],
+      "to": "node.G36.S"
+    },
+    {
+      "from": "node.G29",
+      "to": "node.G37.A"
+    },
+    {
+      "from": "node.Constant0",
+      "to": "node.G37.B"
+    },
+    {
+      "from": "input.clear_execution",
+      "slice": [
+        0,
+        0
+      ],
+      "to": "node.G37.S"
+    },
+    {
+      "from": "node.G30",
+      "to": "node.G38.A"
+    },
+    {
+      "from": "node.Constant0",
+      "to": "node.G38.B"
+    },
+    {
+      "from": "input.clear_execution",
+      "slice": [
+        0,
+        0
+      ],
+      "to": "node.G38.S"
+    },
+    {
+      "from": "node.G31",
+      "to": "node.G39.A"
+    },
+    {
+      "from": "node.Constant0",
+      "to": "node.G39.B"
+    },
+    {
+      "from": "input.clear_execution",
+      "slice": [
+        0,
+        0
+      ],
+      "to": "node.G39.S"
+    },
+    {
+      "from": "node.G32",
+      "to": "node.G40.A"
+    },
+    {
+      "from": "node.Constant0",
+      "to": "node.G40.B"
+    },
+    {
+      "from": "input.clear_execution",
+      "slice": [
+        0,
+        0
+      ],
+      "to": "node.G40.S"
+    },
+    {
+      "from": "node.G33",
+      "to": "node.G41.A"
+    },
+    {
+      "from": "node.Constant0",
+      "to": "node.G41.B"
+    },
+    {
+      "from": "input.clear_execution",
+      "slice": [
+        0,
+        0
+      ],
+      "to": "node.G41.S"
+    },
+    {
+      "from": "node.G34",
+      "to": "node.G42.A"
+    },
+    {
+      "from": "node.Constant0",
+      "to": "node.G42.B"
+    },
+    {
+      "from": "input.clear_execution",
+      "slice": [
+        0,
+        0
+      ],
+      "to": "node.G42.S"
+    },
+    {
+      "from": "state.R7",
+      "to": "node.G43.A"
+    },
+    {
+      "from": "state.R0",
+      "to": "node.G43.B"
+    },
+    {
+      "from": "input.lsb_first",
+      "slice": [
+        0,
+        0
+      ],
+      "to": "node.G43.S"
+    },
+    {
+      "from": "input.observed_bit",
+      "slice": [
+        0,
+        0
+      ],
+      "to": "node.G44.A"
+    },
+    {
+      "from": "state.R1",
+      "to": "node.G44.B"
+    },
+    {
+      "from": "input.lsb_first",
+      "slice": [
+        0,
+        0
+      ],
+      "to": "node.G44.S"
+    },
+    {
+      "from": "state.R0",
+      "to": "node.Bus0.b0"
+    },
+    {
+      "from": "state.R1",
+      "to": "node.Bus0.b1"
+    },
+    {
+      "from": "state.R2",
+      "to": "node.Bus0.b2"
+    },
+    {
+      "from": "state.R3",
+      "to": "node.Bus0.b3"
+    },
+    {
+      "from": "state.R4",
+      "to": "node.Bus0.b4"
+    },
+    {
+      "from": "state.R5",
+      "to": "node.Bus0.b5"
+    },
+    {
+      "from": "state.R6",
+      "to": "node.Bus0.b6"
+    },
+    {
+      "from": "state.R7",
+      "to": "node.Bus0.b7"
+    },
+    {
+      "from": "node.Bus0",
+      "to": "output.shift_q"
+    },
+    {
+      "from": "state.R8",
+      "to": "output.driven_q"
+    },
+    {
+      "from": "node.G0",
+      "to": "output.conflict"
+    }
+  ]
+}

@@ -1,0 +1,71 @@
+{
+  "schema": "g201-minimal-repair-exact-execution-dispatch-v1",
+  "status": "GO_EXACT_ONCE_PER_CASE_AND_BRANCH",
+  "reviewed_draft": {
+    "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/minimal-repair-retest-20261104T084138113376Z/A-C-fresh-exact-execution-root-DRAFT.json",
+    "sha256": "bff7a8cce8915403e3e0d826030731962885e469568b36211d9a385243aababe"
+  },
+  "A": {
+    "case_order": [
+      "scalar-smoke",
+      "a32-fault00",
+      "a32-fault01",
+      "a32-fault-unused11",
+      "a32-runread-gpio",
+      "a32-runread-tx-response"
+    ],
+    "proposal": {
+      "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/minimal-repair-retest-20261104T084138113376Z/A/final-inventory-plans-proposal.json",
+      "sha256": "83a6717543403b5de135f08fb0a3dc57f0dd8b73c0c50e523c03a71a7a285007"
+    },
+    "commands": "per_case[].runner_invocation_proposed_only exact argv/cwd once, four ordered commands including frozen checker; explicit combined creation+execution only",
+    "grant_shape": "exact inactive per-case grants of83a; each absentattempt/exclusiveclaim single-use"
+  },
+  "C": {
+    "case_order": [
+      "scalar-smoke",
+      "c128-fault00",
+      "c128-fault01",
+      "c128-fault-unused11",
+      "c128-runread-gpio",
+      "c128-runread-tx-response"
+    ],
+    "prepared_handoff": {
+      "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/minimal-repair-retest-20261104T084138113376Z/C/copy-only-prepared-handoff-20261104T091243839602Z.json",
+      "sha256": "1058c93a8052dc7b98d304d452e875f18c086519924e59ca3ac1caa90b081ce6"
+    },
+    "commands": "outer_execute_cli_proposals_NOT_AUTHORIZED in eff721 draft; exact argv/cwd once. Actual each command-plan producer_commands order then checker_command",
+    "grant_shape": "actual inventory-bound grants, no preparation/retry/clone; six empty command histories/executionclaimsabsent before dispatch"
+  },
+  "every_command_preflight": [
+    "Current designated root exact SHA and exact branch/case grant",
+    "Live originals and hierarchy-preserving frozen copies unchanged, tool hashes/resolutions/executable/PATH/environment unchanged",
+    "Exact selected authority/config/program/schema/profile/readiness identities and source/tool closure",
+    "Producer artifacts rechecked before each consumer; real public producer output only, no privatewrites/force",
+    "Completed producer manifest finalized before checker, exclusive external contemporaneous path/SHA/byte-length receipt; unchanged immediately before/after checker; no producer append/selfreference"
+  ],
+  "stop_rule": "Whole affected branch STOP immediately on any failure/partial/nonzero/drift/collision/checkerrejection. Do not run later cases or retry. Preserve all claims/attempts/logs/errors, report promptly. Other branch independent exact scope only.",
+  "after_each_case": "Record exact outer argv/cwd/start/end/PID/exit/stdout/stderr; terminal manifest path+SHA+bytes and checker receipt/result. Report progress and all-command-ended state.",
+  "result_handoff": "Every invoked and uninvoked case status, actual sources/programs/images/stimuli/traces/VCD/logs/producer+checker receipts/results with path/SHA/bytes; keep failures and qualifications. No task/winner/allthree/physical claim.",
+  "no_changes": [
+    "RTL/hardware",
+    "constants",
+    "source/checker/expected inputs",
+    "B",
+    "broader cases",
+    "timing",
+    "protocol",
+    "physical",
+    "reset",
+    "dependencies"
+  ],
+  "constants_changed": [],
+  "adopted_root": {
+    "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/root-current-execution-authorization.json",
+    "sha256": "697cfb975bb4111fba582696eb4b6933a81b0ecfc9014ca40af13c4c22c777c4"
+  },
+  "exact_review": {
+    "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/minimal-repair-retest-20261104T084138113376Z/review/actual-C-prepared-A-C-exact-grant-readonly-review-20261104T092730920845Z.json",
+    "sha256": "057015effa8a3dc0950e7023f1ec937838d31cbc2e9069e85d16659e8e8c4d7e"
+  }
+}

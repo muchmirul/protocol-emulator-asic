@@ -1,0 +1,75 @@
+{
+  "schema": "g201-c128-resident-extra-proposals-v0",
+  "status": "AUTHORINGONLY unexecuted; independentworkerderiveownexpected",
+  "cases": [
+    {
+      "name": "phase-route-conflict",
+      "program": "programs/phase-route-conflict.json",
+      "capacity_bytes": 128,
+      "tx_bytes": [],
+      "rx_capacity": 1,
+      "initial": {
+        "value": 0,
+        "oe": 1,
+        "allow": 1,
+        "od": 0
+      },
+      "run_edges": 61,
+      "notes": "LIT19 ROUTE38inactiveprofile; PHASEentry57nonholdPIN0+routeattach0+DRIVE+SHIFT conflicts13. Allordinaryeffectsnone (ShiftA6,nbit0,Driven0,Eold,GPIO/route unchanged) thenRUN0actualrelease. No dynamicpinpolicy15byprofilemode."
+    },
+    {
+      "name": "phase-tail-observed-late-true",
+      "program": "programs/phase-tail-observed.json",
+      "capacity_bytes": 128,
+      "tx_bytes": [],
+      "rx_capacity": 0,
+      "initial": {
+        "value": 0,
+        "oe": 2,
+        "allow": 2,
+        "od": 0
+      },
+      "peer_events": [
+        {
+          "before_tick": 1,
+          "value": 0,
+          "oe": 4
+        },
+        {
+          "before_tick": 25,
+          "value": 4,
+          "oe": 4
+        }
+      ],
+      "run_edges": 48,
+      "notes": "PHASEB19 phase1B22 exit25; oldObservedP2 remains0at25despitepublicpeerhighbefore25->registerednewhigh25, soNEXTnormalEND01 row1 at44. EXITGPIOP1highstillunconditional. NoTAILbypass."
+    },
+    {
+      "name": "phase-tail-observed-early-true",
+      "program": "programs/phase-tail-observed.json",
+      "capacity_bytes": 128,
+      "tx_bytes": [],
+      "rx_capacity": 0,
+      "initial": {
+        "value": 0,
+        "oe": 2,
+        "allow": 2,
+        "od": 0
+      },
+      "peer_events": [
+        {
+          "before_tick": 1,
+          "value": 0,
+          "oe": 4
+        },
+        {
+          "before_tick": 24,
+          "value": 4,
+          "oe": 4
+        }
+      ],
+      "run_edges": 48,
+      "notes": "PHASEB19 phase1B22 exit25;oldObservedP2 highfrom24 acceptedold25 ->ALTrow2 END02at44;EXITGPIOsameasfalse. Actualoldregisteredconditiononly."
+    }
+  ]
+}

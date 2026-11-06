@@ -1,0 +1,10 @@
+read_verilog -sv source.sv
+hierarchy -check -top g2_serial_slice
+proc
+flatten
+check -assert
+techmap
+simplemap
+opt_clean
+check -assert
+write_json netlist.json

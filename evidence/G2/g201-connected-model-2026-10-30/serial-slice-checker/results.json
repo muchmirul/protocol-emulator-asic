@@ -1,0 +1,86 @@
+{
+  "date": "2026-10-30",
+  "scope": "Bounded digital component acceptance only; no protocol/timing/physical/G1/G2 acceptance claim",
+  "authority": "../shared-serial-path-proposal.md; ../notion-start.json Theses/G2.01; approved G1/workflow docs",
+  "dut_authored_or_edited_by_checker": false,
+  "dut_read_to_derive_expectations": false,
+  "chipsim_used_as_oracle": false,
+  "input_sha256": {
+    "/home/dev/protocol-emulator-asic/examples/g2-connected-model/g2_serial_slice.sv": "1d51a3d3ff154882e80fc77fd682ff99ae617122d9d66facdb94ef70aa5cc1f4",
+    "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g2-execution-2026-10-30/serial-slice-checker/serial_slice_expectations.sv": "2a2b7cec70d8dac415184212b21333be4f0c13fc4803b09b78500d146022b89c",
+    "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g2-execution-2026-10-30/serial-slice-checker/serial_slice_checker.sv": "aa7297fa23f5403b57722b1d2c9da984f97326ada93b43c2632cea959b833026",
+    "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g2-execution-2026-10-30/shared-serial-path-proposal.md": "f2f8e25bc0af9e9475d68d52dc0977f7efb7c0f9753dbd568a54a95de20b3fb3"
+  },
+  "inputs_unchanged_after_run": {
+    "/home/dev/protocol-emulator-asic/examples/g2-connected-model/g2_serial_slice.sv": true,
+    "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g2-execution-2026-10-30/serial-slice-checker/serial_slice_expectations.sv": true,
+    "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g2-execution-2026-10-30/serial-slice-checker/serial_slice_checker.sv": true,
+    "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g2-execution-2026-10-30/shared-serial-path-proposal.md": true
+  },
+  "acceptance": {
+    "status": "passed_stated_bounds",
+    "directory": "runs/acceptance-01",
+    "compile_exit_code": 0,
+    "simulation_exit_code": 0,
+    "duration_seconds": 11.014822744999037,
+    "unit_control_cases": 32768,
+    "unit_payload_cases": 524288,
+    "full_duplex_sequences": 4096,
+    "lsb_receive_sequences": 256,
+    "unit_cases_total": 557056,
+    "sequences_total": 4352,
+    "rising_edges": 637696,
+    "assertion_checkpoints": 1917185,
+    "case_identity_total": 561408
+  },
+  "checker_sanity": {
+    "status": "passed_checker_arithmetic_only_no_DUT",
+    "directory": "runs/selftest-01",
+    "compile_exit_code": 0,
+    "simulation_exit_code": 0,
+    "duration_seconds": 29.963691896000455,
+    "comparisons": 1181184,
+    "input_sha256": {
+      "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g2-execution-2026-10-30/serial-slice-checker/serial_slice_expectations.sv": "2a2b7cec70d8dac415184212b21333be4f0c13fc4803b09b78500d146022b89c",
+      "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g2-execution-2026-10-30/serial-slice-checker/expectations_selftest.sv": "73d10d2065cd7bb7e3f6ab361a22ff54b0363df242748c138f04dba8b81c16aa"
+    }
+  },
+  "mismatch_sensitivity": {
+    "load_bypass": {
+      "status": "rejected_wrong_requirement_as_expected",
+      "directory": "runs/negative-load_bypass-01",
+      "simulation_exit_code": 1,
+      "duration_seconds": 0.01916521099883539,
+      "named_failure_verified": true,
+      "edge": 3,
+      "wrong_expected_driven": 0,
+      "actual_contract_driven": 1
+    },
+    "shift_new": {
+      "status": "rejected_wrong_requirement_as_expected",
+      "directory": "runs/negative-shift_new-01",
+      "simulation_exit_code": 1,
+      "duration_seconds": 0.024049646001003566,
+      "named_failure_verified": true,
+      "edge": 3,
+      "wrong_expected_driven": 0,
+      "actual_contract_driven": 1
+    }
+  },
+  "compiler_warnings": [
+    "Checker package has no explicit time unit/precision; it contains pure zero-time functions only.",
+    "DUT has inherited testbench timescale. All checker timing is illustrative simulation settling, not protocol/physical timing."
+  ],
+  "limits": [
+    "Independent AI-authored checker, not human certification.",
+    "Initial zero is an isolated scenario, not silicon power-up.",
+    "Hierarchical writes are allowed only for one-edge arbitrary-state unit verification.",
+    "Multi-edge scenarios use public ports only, not qualified protocol peers.",
+    "Binary stable sampled inputs; no X/Z input, CDC/metastability, clock-loss, pad or analog evidence.",
+    "Not an exhaustive full combined input/state domain or arbitrary-trace proof.",
+    "Payload values fully crossed in load domain, not in all control/observation combinations.",
+    "Full-duplex receives eight fixed patterns, not all RX bytes.",
+    "No protocol waveform/timing/control-delivery/host/watchdog/STOP/safety/area/formal/physical qualification.",
+    "Sensitivity runs challenge wrong external requirements only, not a DUT mutation campaign."
+  ]
+}

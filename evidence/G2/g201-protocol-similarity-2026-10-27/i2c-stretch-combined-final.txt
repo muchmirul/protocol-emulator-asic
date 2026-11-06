@@ -1,0 +1,55 @@
+CHIPSIM  I2C fast-stretch causal reference · HDL event replay                                                                                                             
+I Combined debug · 9 Source · 2 Hardware · 1 Signals · 3 Events · Tab views                                                                                               
+complete · run adc87f35 · e268/2330 · 9.051 us · read-only · boundary · paused                                                                                            
+◇ HDL SOURCE · e268                                                                 │◇ RTL HARDWARE · e268                                                                
+i2c_study.sv:42 · BROWSE                                                            │i2c_study                                                                            
+    30   time data_change_time=0, last_stop=0, last_start=0;                        │   [block] i2c_study                                                                 
+    31   time min_low=64'hffffffffffffffff, min_high=64'hffffffffffffffff;          │   [begin] controller_process                                                        
+    32   time min_period=64'hffffffffffffffff, max_ordinary_period=0;               │   [task] high_wait                                                                  
+    33   reg have_fall=0, have_rise=0, have_data=0, awaiting_first_fall=0;          │   [task] pulse                                                                      
+    34   integer phase=0; // 1=start,2=write address,3=write data,4=restart,5=read …│   [task] receive_byte                                                               
+    35                                                                              │   [task] send_byte                                                                  
+    36   task high_wait;                                                            │   [begin] target_process                                                            
+    37     begin                                                                    │   [task] target_receive_ack                                                         
+    38       release_time=$time; controller_waiting_high=1;                         │   [begin] target_stretch                                                            
+    39       fork : bounded_wait                                                    │   [proc] always@143 (p:T_8)                                                         
+    40         begin wait(c_scl_observed===1'b1); end                               │   [proc] initial@111 (p:T_6)                                                        
+    41         begin #(WAIT_NS); if(c_scl_observed!==1'b1) timeout_fault=1; end     │   [proc] initial@131 (p:T_7)                                                        
+ ›  42       join_any                                                               │   [proc] initial@197 (p:T_9)                                                        
+    43       disable bounded_wait;                                                  │   [proc] initial@228 (p:T_10)                                                       
+    44       controller_waiting_high=0; observed_high_time=$time;                   │   [proc] initial@3 (p:T_5)                                                          
+    45       if($time>release_time) waited_high_count=waited_high_count+1;          │   [op] buffer Z                                                                     
+    46       total_wait_ns=total_wait_ns+$time-release_time;                        │   [op] buffer Z                                                                     
+    47       if(timeout_fault) begin                                                │   [op] buffer Z                                                                     
+    48         c_scl_low=0; c_sda_low=0; phase=8;                                   │   [op] buffer Z                                                                     
+    49         $display("EXPECTED_TIMEOUT release_ns=%0t timeout_ns=%0t own_outputs…│   [op] buffer Z                                                                     
+    50         if(!STUCK) $fatal(1,"unexpected wait timeout");                      │   [op] buffer Z                                                                     
+    51       end else $display("SCL_RELEASE_OBSERVE release_ns=%0t high_ns=%0t wait…│   [op] buffer Z                                                                     
+    52     end                                                                      │   [op] buffer Z                                                                     
+    53   endtask                                                                    │Static connections · ▶ executed · * changed                                         
+◆ SIGNALS · e268                                                                                                                                                          
+EVENT ORDER →                206                    229                    252                    275                    298                    321                    344
+›  c_scl_low                                      ┌──────────────────────────────────┐     ┃                                ┌────────────────────────────┐                
+  0x0                                             │                                  │     ┃                                │                            │                
+                             ─────────────────────┘                                  └─────┃────────────────────────────────┘                            └────────────────
+   controller_rx_byte        ──────────────────────────────────────────────────────────────┃──────────────────────────────────────────────────────────────────────────────
+  0x00                                                                                     ┃0x00                                                                          
+                             ──────────────────────────────────────────────────────────────┃──────────────────────────────────────────────────────────────────────────────
+   controller_waiting_high   ──┐                                                        ┌──┃──────────────┐                                                 ┌──────────┐  
+  0x1                          │                                                        │  ┃              │                                                 │          │  
+                               └────────────────────────────────────────────────────────┘  ┃              └─────────────────────────────────────────────────┘          └──
+   scl_pin                   ─────────────────────────┐                                    ┃     ┌──────────────────────────────┐                              ┌──────────
+  0x0                                                 │                                    ┃     │                              │                              │          
+                                                      └────────────────────────────────────┃─────┘                              └──────────────────────────────┘          
+   sda_pin                                                                ┌────────────────┃──────────────────────────────────────────────────┐                           
+  0x1                                                                     │                ┃                                                  │                           
+                             ─────────────────────────────────────────────┘                ┃                                                  └───────────────────────────
+   t_scl_low                                                        ┌──────────────────────┃──┐                                                                           
+  0x1                                                               │                      ┃  │                                                                           
+                             ───────────────────────────────────────┘                      ┃  └───────────────────────────────────────────────────────────────────────────
+Same-time events stay separate · ≋ mixed column · Enter exact values                                                                                                      
+                                                                                                                                                                          
+                                                                                                                                                                          
+─ COMMANDS ───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+HDL debug · I combined · h/l event · F2 pane · F3 expand · K stops · G follow event                                                                                       
+q quit · ? help · h/l event · Space replay · F2 pane · F3 expand · K stops · C next · Enter detail                                                                        
