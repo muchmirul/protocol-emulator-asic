@@ -133,3 +133,15 @@ new executions or a complete reconstruction of earlier history.
   preserved original evidence rather than formatting it for Git.
 - Live authority hash remains ea08140ef7d6581d08f69075ad325eeb3ce526d9653233469f81bd3dd3337475;
   root RTL/test/config bytes unchanged. No native/checker/build executed.
+
+## 2026-11-06T13:07:31.563161+00:00 — Private upload verified
+
+- Initial workspace checkpoint `0c45c6015b7e0634b7a110013e65be27e0987101`
+  pushed to private `muchmirul/protocol-emulator-asic`, branch main; remote
+  HEAD equals local checkpoint. No force push. Repository Actions remains
+  disabled and GitHub reports zero workflow runs.
+- GitHub accepted the 51.94 MiB historical expected.json with a size warning;
+  it remains included to preserve review evidence. No history rewrite or LFS
+  migration. Cache/installer exclusions above remain local and intact.
+- A documentation follow-up records this receipt and preserves concurrent
+  source-check context; no engineering execution or permission change.

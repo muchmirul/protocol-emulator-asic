@@ -1,6 +1,6 @@
 # Current project context
 
-Last reconciled: 2026-11-06T13:02:21.831962+00:00 (UTC).
+Last reconciled: 2026-11-06T13:04:52.953319+00:00 (UTC).
 Read this file first when starting or resuming work in this directory.
 This is a local navigation and handoff summary, not an engineering approval or
 replacement for the linked decisions, contracts and evidence.
@@ -24,14 +24,25 @@ replacement for the linked decisions, contracts and evidence.
 
 ## Latest work — do not confuse publication with a new test
 
-**In-flight source check (2026-11-06T13:01:28.219275+00:00):** owner requested checking the Kanban against `/home/dev/protocol-emulator-asic` implementation. Scope is read/hash-only source, configuration and retained-manifest inspection; no preparation, assembly, compilation, simulation or checker execution. A/C HOLD and existing owner-question boundary remain unchanged. Findings will be recorded in the work log.
+**Latest source check (2026-11-06T13:04:52.953319+00:00) — complete:** checked actual active RTL/config,
+A/B/C models, shared modules, harness source and retained frozen build identities.
+Active ASIC remains the G0 counter; A/B/C are separate experimental models under
+`examples/`, not integrated chip implementations. All12 fresh A/C completed
+manifest hashes and54 current/frozen RTL bindings matched; B retained core/serial/
+assembler and mapping identities also match. No status promotion is warranted.
+Full mapping/host/reset/pad/physical acceptance and raw-consume clarification
+remain open. See [implementation check](docs/g2-implementation-check-2026-11-06.md).
+Notion G2 and G2.01 received the source-check summary; no task statuses changed.
+No project command/test/checker/build was run, and no source/hardware/numerical
+constant or execution authority changed. Current postrun HOLD remains in force.
 
 **Current update (2026-11-06):** rechecked live Notion task/rules/G2 board;
 statuses, qualified results and unresolved consume semantics agree with this
 handoff. The owner explicitly approved a **private GitHub push** named
 `protocol-emulator-asic`. Private repository created:
-https://github.com/muchmirul/protocol-emulator-asic . Initial upload is in
-progress; repository creation is not completed push verification.
+https://github.com/muchmirul/protocol-emulator-asic . Initial workspace upload
+completed at `0c45c6015b7e0634b7a110013e65be27e0987101` on `main`;
+remote commit identity and private visibility verified.
 GitHub Actions is disabled to prevent automatic test/physical runs.
 No engineering execution, semantic change or new A/C grant is approved.
 
