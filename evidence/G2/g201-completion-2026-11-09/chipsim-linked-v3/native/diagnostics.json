@@ -1,0 +1,39 @@
+[
+  {
+    "stage": "compile",
+    "ok": true,
+    "command": "iverilog",
+    "args": [
+      "-g2012",
+      "-s",
+      "top",
+      "-o",
+      "/home/dev/protocol-emulator-asic/evidence/G2/g201-completion-2026-11-09/chipsim-linked-v3/native/simulation.vvp",
+      "./g2_record_fetch.sv",
+      "./g2_ac_scalar_decode.sv",
+      "./g2_ac_serial_payload.sv",
+      "./g2_ac_pins.sv",
+      "./g2_a32.sv",
+      "./tb_scalar_stream.sv"
+    ],
+    "code": 0,
+    "signal": null,
+    "reason": null,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "stage": "simulate",
+    "ok": true,
+    "command": "vvp",
+    "args": [
+      "-n",
+      "/home/dev/protocol-emulator-asic/evidence/G2/g201-completion-2026-11-09/chipsim-linked-v3/native/simulation.vvp"
+    ],
+    "code": 0,
+    "signal": null,
+    "reason": null,
+    "stdout": "VCD info: dumpfile trace.vcd opened for output.\nA32 streaming scalar-smoke selfchecks PASS edges=93\n./tb_scalar_stream.sv:71: $finish called at 4650000 (1ps)\n",
+    "stderr": ""
+  }
+]

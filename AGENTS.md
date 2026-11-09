@@ -14,7 +14,9 @@ Before each engineering step, read the owner-adopted project development rules:
 https://www.notion.so/3fdc71b601838188b94dd4a0235247f6 (All Theses — Core Convictions and Development Rules).
 Notion is the current thesis/decision source; do not create a competing local rule list.
 Apply those rules with G1 and the current task's goals/acceptance; record actual
-results/limits. G2.01 is in progress, not accepted; no candidate or ISA selected.
+results/limits. G2.01 is complete within its agreed finite scope; read
+evidence/G2/g201-completion-2026-11-09/completion-report.md. G2 remains
+Blocked/unpassed; no candidate or ISA selected.
 The previous AI-generated CPU is isolated at
 /home/dev/protocol-emulator-asic-experiment-qwen. Do not use its code, ISA,
 register count or timing/loader assumptions as candidate A or a starting default.

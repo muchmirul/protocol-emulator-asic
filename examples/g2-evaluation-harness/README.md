@@ -1,4 +1,13 @@
-# G2.01 evaluation harness — work in progress
+# G2.01 evaluation harness
+
+Current checkpoint — November 9, 2026: **G2.01 complete within its agreed finite
+scope; G2 remains Blocked/unpassed.** Use the
+[current reusable package](validated-g201/README.md) and
+[completion report](../../evidence/G2/g201-completion-2026-11-09/completion-report.md).
+All three SystemVerilog candidates have bounded actual execution evidence.
+Full mappings, feasibility, complete-chip integration and architecture selection
+retain their later obligations. Entries below are historical checkpoints and
+retain their original fixtures/results/qualifications.
 
 ## Current completion boundary — option 2 — 2026-11-03
 

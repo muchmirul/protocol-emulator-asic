@@ -1,0 +1,13 @@
+# C128 PHASE/BYTE manual programs — first-ready derivations
+
+AUTHORING ONLY. No DUT/source/assembler read; no compiler, simulator, native tool, or outcome trace. These are required expectations, not observed results or coverage.
+
+All seven programs in `c128-manual-programs.json` are manually packed from the supplied C128 bit tables. The final case ledger will provide all peer schedules. Earliest finished cases:
+
+- `phase_oldsim_repeat_tail`: cold request1 -> LOAD19 -> ROUTE38 -> PHASE B57. P0 is legal push-pull output (`initial_oe=01, drive_allow=01, open_drain=00`); peer owns P1/P2 (`peer_oe=06`), starts P1=1/P2=0 before RUN, then changes P1 low on falling edge after tick69; consumer sees low first at71. Phase0 at57 drives old A6[7]=1 and shifts in old P1=1 ->4D. Phase1 at60 captures P1 into F at61. No-bubble repeat phase0 at64 drives old4D[7]=0 and shifts ->9B; phase1 entry67 captures F=1 at68. End71 sees oldF1, not currentP1=0, detaches route and drives P0 high; ALT4 selected. Retire71 -> END90 reason02. P0 post-edge levels: low through56, high57..63, low64..70, high71..89, released at90. No sample at71.
+- `byte_tx_only`: preload TX[A6], arm_count1, capacity0, P0 initial OE1/value0, peer P1/P2 low. BYTE S19 request -> response20 -> load21 (`consumed=1, Shift=A6`) -> drive22 (`Driven=1`, unattached route so P0 stayslow) -> retire23 -> END42 reason01. No new endpoint drive at21.
+- `byte_push_tx`: preload TX[A6,5A], arm_count2, capacity1. First BYTE request19/response20/load21/drive22/retire23. Resident PHASE B42 samples input P2 at42,44,46,48,50,52,54,56; old-observed bits00111101 give post-shifts4C,98,31,63,C7,8F,1E,3D; final nbit8/collect1. Peer startslow, P2 rises after44 (first oldhigh46), falls after52 (oldlow54), rises after54 (oldhigh56). Repeat pairs are [42,44,46,48,50,52,54,56], their phase1 entries [43,45,47,49,51,53,55,57]; retire58 -> BYTE PUSH+TX S77. Snapshot77 old3D -> RXcommit78 `[3D]`, count1/collect0; TXrequest79 -> response80 -> load81 Shift5A consumed2 -> drive82 endpoint0 -> retire83 -> END102. Snapshot is not a direct Shift read at commit. No load at79 or81 drive bypass.
+
+The public ideal front-end specified by the parent resolves real wires: falling-edge peer change after RunNow=p is sampled into Observed at p+1 and is old to the consumer at p+2. No direct observed injection and no physical/filter-delay claim.
+
+Final ledger will require full paired RUN edges through terminal and32 offRUN drain edges, with public RX reads only offRUN. RUN terminal edge writes run_ticks=decisionNow, then freezes. END masks outputs. No approved constants change; small durations and gate wait16 are explicit case controls, not new protocol limits.

@@ -1,0 +1,83 @@
+{
+  "schema": "g201-completion-shared-profile-v1",
+  "status": "PREPARATION_NOT_EXECUTED_OR_ACCEPTED",
+  "date": "2026-11-07",
+  "task": "https://www.notion.so/3f8c71b60183814089b5f88f87d82319",
+  "rules": "https://www.notion.so/3fdc71b601838188b94dd4a0235247f6",
+  "authority": "Notion current owner decisions and unchanged G1 provisional contracts; local file is an evidence summary, not a replacement rule source",
+  "reference_identity_file": "semantics-reference-identities.json",
+  "nominal_fixture_period_ps": 50000,
+  "settled_sample_ps": 1,
+  "image_variants_bytes": [
+    128,
+    256
+  ],
+  "tx_rx_capacity_bytes_each": 16,
+  "run_watchdog_actual_ticks": 2000000,
+  "new_consume_requirement": "No accepted consume or ordinary/automatic commit on fault/STOP edge. Raw intent may remain high; cancellation/global veto wins. Record raw intent, POST registered accepted work and concrete committed effects separately. PRE pulse may belong to prior edge. Historical metadata unchanged.",
+  "A": {
+    "record_bits": 32,
+    "held_records": 1,
+    "cold_first_action_run_tick": 7,
+    "request_to_first_action_ticks": 6,
+    "retire_to_next_action_ticks": 7,
+    "rtl_sha256": "0e5a654427dc82fc7390c7a04f6fcd5dcf4f6cdc52e99a3184eff9fc870dea35"
+  },
+  "B": {
+    "record_bits": 64,
+    "active_records": 1,
+    "lookahead_records": 1,
+    "cold_first_action_run_tick": 10,
+    "cold_selected_successor_ticks": 10,
+    "rtl_sha256": "fc9e90d4717e9437d1753fec85fd23cc405ac95f131355300d7a0ebff5b5a6af",
+    "existing_evidence_only": true,
+    "ordinary_guard_applicability": "Data source capacity, output policy, encoding/target and loop/flow legality evaluated on old active_valid, not A/C eligible-edge rule.",
+    "new_reason_arbitration": "Source ordered rejection assignments; host_bad overrides prior active-row/wait rejection; watchdog RUN_TIMEOUT overrides host_bad. Physical STOP suppresses reject_now and wins terminal reason03. Not A/C global lowest-numeric arbitration.",
+    "terminal_elapsed": "STOP/reject branch holds prior run_ticks; ordinary RUN and normal TERM use edge_time=run_ticks+1. A/C terminal decision increments elapsed.",
+    "invalid_public_rx_data": "Invalid/out-of-prefix data0, unlike A/C x; valid0 on invalid address. Preserve each branch contract."
+  },
+  "C": {
+    "record_bits": 128,
+    "held_records": 1,
+    "cold_first_action_run_tick": 19,
+    "request_to_first_action_ticks": 18,
+    "retire_to_next_action_ticks": 19,
+    "resident_PHASE_pairs_range": [
+      1,
+      16
+    ],
+    "rtl_sha256": "1ff81bd578b7334f0573c4c83f8de8d17367d7932b4acc80924ac247ee89a253"
+  },
+  "cost_categories": [
+    "execution",
+    "image",
+    "payload",
+    "loader_host",
+    "pin_policy",
+    "conditioning",
+    "safety_reset",
+    "clock_physical"
+  ],
+  "unknowns": {
+    "total_required_cost": null,
+    "mapped_area_um2": null,
+    "routed_delay_ns": null,
+    "power": null,
+    "full_host_cost": null,
+    "conditioning_cost": null,
+    "async_safety_cost": null,
+    "physical_clock_loss_response": null
+  },
+  "limits": [
+    "No G1/numerical/RTL changes",
+    "Ideal digital frontend is not pad/conditioning qualification",
+    "No baseline mappings, host/reset or physical closure",
+    "New exact grants reviewed separately; old HOLD unchanged",
+    "Historical different fixtures preserved, not conflated"
+  ],
+  "revision": "Branch-attributed B guard/arbitration/terminal accounting clarification; no runtime/model/constant change",
+  "supersedes_profile_for_summary": {
+    "path": "/home/dev/.prime/agent/session-artifacts/01a1b0e1-8858-74ef-b715-fd2c29aeab60/g201-completion-20261107T142102Z/shared-profile.json",
+    "sha256": "b27068f1f114ca4fa43c9fc6c3d66b594d81de357a890c9f6363a0d3f3e3b729"
+  }
+}

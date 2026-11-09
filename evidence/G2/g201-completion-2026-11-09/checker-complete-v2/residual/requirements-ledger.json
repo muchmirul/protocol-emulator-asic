@@ -1,0 +1,184 @@
+{
+  "schema": "g201-residual-requirements-ledger-v1",
+  "branches": [
+    "A32",
+    "C128"
+  ],
+  "exact_corrected_candidate_sha256": {
+    "A32": "0e5a654427dc82fc7390c7a04f6fcd5dcf4f6cdc52e99a3184eff9fc870dea35",
+    "C128": "1ff81bd578b7334f0573c4c83f8de8d17367d7932b4acc80924ac247ee89a253"
+  },
+  "required_profile_sha256": "a142d8cfa1156906905f2350be173c19b4b233cbe710c9f6ff1e59ea448cb085",
+  "source_version_coverage_rule": "All native coverage empty here. Old scalar passes belong old hardware. New source-authored finite expectations do not transfer native coverage to corrected revisions.",
+  "covered_by_new_authored_inputs_only": [
+    "actual2M watchdog two NOP loops",
+    "immediate reserved nonFAULT static13 before future due",
+    "A out-image NEXT and C untaken out-image ALT pure14",
+    "128/256 highest legal cold entry and full public image extents"
+  ],
+  "existing_frozen_common_authored_only": [
+    "input-prefix0/1",
+    "timing controls TABS/TEVT/WCFG/LIMITABS/LIMITEVT/TCLEAR representatives",
+    "programmed FAULT18"
+  ],
+  "existing_other_owners": [
+    "narrow raw FAULT00/01/unusedbit13 plus RUNrxread globals",
+    "C resident PHASE/BYTE/STOP/commit/read classes"
+  ],
+  "not_claimed": [
+    "all operand/condition/source/direction Cartesian coverage",
+    "all memory address isolation or array erasure",
+    "independent full2M internal state proof",
+    "full protocol or physical timing/area/power/CDC/silicon qualification",
+    "G2.01 acceptance or all-three acceptance"
+  ],
+  "cases": [
+    {
+      "case_id": "a32-bounds14-next-outside-image",
+      "branch": "A32",
+      "class": "bounds14",
+      "capacity_bytes": 128,
+      "entry_row": 0,
+      "case_path": "short/cases/a32-bounds14-next-outside-image.json",
+      "case_sha256": "51c5fddf295133eee8c7a79a484329219d0eece77758c8482cc4647aca2b4010",
+      "program_path": "short/programs/a32-bounds14-next-outside-image-producer.json",
+      "program_sha256": "8b140524574763f1a9c978d5b0084707ac8e4fee9828cab564f71cce7bf86e75",
+      "native_status": "NOT RUN; no GO",
+      "authored_coverage": "fixed finite expectations/checker contract only",
+      "remaining_adapter_blocker": "exact full-input source inventory/root grant and native evidence required"
+    },
+    {
+      "case_id": "a32-cold-capacity-128-last-entry",
+      "branch": "A32",
+      "class": "cold-boundary",
+      "capacity_bytes": 128,
+      "entry_row": 31,
+      "case_path": "short/cases/a32-cold-capacity-128-last-entry.json",
+      "case_sha256": "66e5d8a6f6512a64219d1547e6218b247b662905317610cfb163daa990270e8e",
+      "program_path": "short/programs/a32-cold-capacity-128-last-entry.json",
+      "program_sha256": "929251ba9a7c93af90e69e3ff87b0d6c7adc779bb56bda1c5c6e5c3e1a32176d",
+      "native_status": "NOT RUN; no GO",
+      "authored_coverage": "fixed finite expectations/checker contract only",
+      "remaining_adapter_blocker": "exact full-input source inventory/root grant and native evidence required"
+    },
+    {
+      "case_id": "a32-cold-capacity-256-last-entry",
+      "branch": "A32",
+      "class": "cold-boundary",
+      "capacity_bytes": 256,
+      "entry_row": 63,
+      "case_path": "short/cases/a32-cold-capacity-256-last-entry.json",
+      "case_sha256": "24916f9f10ee867f06ce55565589e518496680bdc975c2cb273e902ff3caaf4a",
+      "program_path": "short/programs/a32-cold-capacity-256-last-entry.json",
+      "program_sha256": "f9b869e78d398912b3f4ac5f407ac57beb89a544c781356583fe939c680fb8a6",
+      "native_status": "NOT RUN; no GO",
+      "authored_coverage": "fixed finite expectations/checker contract only",
+      "remaining_adapter_blocker": "exact full-input source inventory/root grant and native evidence required"
+    },
+    {
+      "case_id": "a32-static13-before-due",
+      "branch": "A32",
+      "class": "static13-before-due",
+      "capacity_bytes": 128,
+      "entry_row": 0,
+      "case_path": "short/cases/a32-static13-before-due.json",
+      "case_sha256": "95828b283dd9c95ca037df63dd0d45440c53eed2bc643dd520c0735a529da765",
+      "program_path": "short/programs/a32-static13-before-due-producer.json",
+      "program_sha256": "09ad08d7b281e85fc3cb2b69cfe2ca0d6ff3d5c88e7c13bfe04bd149014f136b",
+      "native_status": "NOT RUN; no GO",
+      "authored_coverage": "fixed finite expectations/checker contract only",
+      "remaining_adapter_blocker": "exact full-input source inventory/root grant and native evidence required"
+    },
+    {
+      "case_id": "c128-bounds14-untaken-alt",
+      "branch": "C128",
+      "class": "bounds14",
+      "capacity_bytes": 128,
+      "entry_row": 0,
+      "case_path": "short/cases/c128-bounds14-untaken-alt.json",
+      "case_sha256": "ffedb30df36ca6a7b52834503231b2ed1c92438233bc04453c4743acaad04a9a",
+      "program_path": "short/programs/c128-bounds14-untaken-alt-producer.json",
+      "program_sha256": "c8618b226f044985b2da21caa411f959121057110c7aab928a270d957a20729e",
+      "native_status": "NOT RUN; no GO",
+      "authored_coverage": "fixed finite expectations/checker contract only",
+      "remaining_adapter_blocker": "C public legal-assembler bytepatch producer not provided/approved"
+    },
+    {
+      "case_id": "c128-cold-capacity-128-last-entry",
+      "branch": "C128",
+      "class": "cold-boundary",
+      "capacity_bytes": 128,
+      "entry_row": 7,
+      "case_path": "short/cases/c128-cold-capacity-128-last-entry.json",
+      "case_sha256": "29b71b4a2bc82ba34e915251966210bdead751197c2535b6ae5c6f6391d30fd7",
+      "program_path": "short/programs/c128-cold-capacity-128-last-entry.json",
+      "program_sha256": "ab7ca48ca509fe0f5d655d298b52173164328e15917fd6d54c1abee4f9015d3e",
+      "native_status": "NOT RUN; no GO",
+      "authored_coverage": "fixed finite expectations/checker contract only",
+      "remaining_adapter_blocker": "exact full-input source inventory/root grant and native evidence required"
+    },
+    {
+      "case_id": "c128-cold-capacity-256-last-entry",
+      "branch": "C128",
+      "class": "cold-boundary",
+      "capacity_bytes": 256,
+      "entry_row": 15,
+      "case_path": "short/cases/c128-cold-capacity-256-last-entry.json",
+      "case_sha256": "8ca5f3262703a64a5cecece99b9b2a251317d2b7933e86f51acfb1acd73e8aa4",
+      "program_path": "short/programs/c128-cold-capacity-256-last-entry.json",
+      "program_sha256": "cbe716a67a82ca8fbe19195ce7254859a908484ac5db1050e2625f35f218c63c",
+      "native_status": "NOT RUN; no GO",
+      "authored_coverage": "fixed finite expectations/checker contract only",
+      "remaining_adapter_blocker": "exact full-input source inventory/root grant and native evidence required"
+    },
+    {
+      "case_id": "c128-static13-before-due",
+      "branch": "C128",
+      "class": "static13-before-due",
+      "capacity_bytes": 128,
+      "entry_row": 0,
+      "case_path": "short/cases/c128-static13-before-due.json",
+      "case_sha256": "be989fb3e1c754faba85d46ef7a68bd4125eff36b36782fa5cdfe8769a840898",
+      "program_path": "short/programs/c128-static13-before-due-producer.json",
+      "program_sha256": "54a1ccd1fc4101262a0d9354526fd072ac5e30f30b0383070abc81cda52d6a5f",
+      "native_status": "NOT RUN; no GO",
+      "authored_coverage": "fixed finite expectations/checker contract only",
+      "remaining_adapter_blocker": "C public legal-assembler bytepatch producer not provided/approved"
+    },
+    {
+      "case_id": "a32-watchdog-2m",
+      "branch": "A32",
+      "class": "watchdog2M",
+      "capacity_bytes": 128,
+      "entry_row": 0,
+      "case_path": "watchdog/cases/a32-watchdog-2m.json",
+      "case_sha256": "91c76c2f4b90bad74862d5b61deb9fc912f015531683b00070f77ab41ea56ce2",
+      "program_path": "watchdog/programs/a32-watchdog-2m.json",
+      "program_sha256": "cea0c6097ab5738ef9fe64c85765ecf6d13fbe4b09ac1c7be335ba9c233846ff",
+      "native_status": "NOT RUN; no GO",
+      "authored_coverage": "fixed finite expectations/checker contract only",
+      "remaining_adapter_blocker": "full longrun fixed calendar, continuous81-width VCD wires and native everyedge source/rawcount/receipt"
+    },
+    {
+      "case_id": "c128-watchdog-2m",
+      "branch": "C128",
+      "class": "watchdog2M",
+      "capacity_bytes": 128,
+      "entry_row": 0,
+      "case_path": "watchdog/cases/c128-watchdog-2m.json",
+      "case_sha256": "e9e442e3614baa380cfae86c47249a3884d663dc92dc3d04f59f715120525314",
+      "program_path": "watchdog/programs/c128-watchdog-2m.json",
+      "program_sha256": "32f9b61f9b2e00e712ac7e1a5334e6a44ba9dfea586862f327e983efae03647f",
+      "native_status": "NOT RUN; no GO",
+      "authored_coverage": "fixed finite expectations/checker contract only",
+      "remaining_adapter_blocker": "full longrun fixed calendar, continuous81-width VCD wires and native everyedge source/rawcount/receipt"
+    }
+  ],
+  "assumptions": [
+    "approved ideal50ns conditioned synchronous fixture and pullupFF",
+    "no peer or host command during residualRUN",
+    "bytePC from approved packing, 1-based absoluteedge calendar",
+    "negative strict legal producer assembled first then only declared public bytes patched"
+  ],
+  "constants_changed": []
+}

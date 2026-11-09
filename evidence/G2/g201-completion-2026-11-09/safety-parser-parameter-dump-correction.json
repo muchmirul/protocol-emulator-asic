@@ -1,0 +1,8 @@
+{
+  "original_failure": "native-A-v2/a32-programmed-fault-v1/accepted-work-check.stdout.log",
+  "finding": "Icarus emits initial declared-parameter-only $dumpall before #0. No waveform filtering occurred.",
+  "correction": "New safety-checker-v4 permits exactly one pre-time parameter-only block, forbids wires/unknown codes/second block and continues rejecting runtime dumpall/dumpon/dumpoff.",
+  "synthetic_result": "17/17 tests pass; original16 plus targeted parameter-dump regression",
+  "hardware_changes": false,
+  "requirements_changed": false
+}

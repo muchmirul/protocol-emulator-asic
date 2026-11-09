@@ -1,0 +1,40 @@
+CHIPSIM  G2.01 A32 bounded scalar oldShift linked debugger witness · HDL event replay                                   
+I Combined debug · 9 Source · 2 Hardware · 1 Signals · 3 Events · Tab views                                             
+complete · run 9ddac015 · e1683/4123 · 1.525 us · active · process · paused                                             
+◆ HDL SOURCE · e1683                                       │◇ RTL HARDWARE · e1683                                      
+top.dut.always@104 (p:T_10) · g2_a32.sv:104                │top.dut                                                     
+    96  wire fetch_request=running&&!held_valid&&!fetch_bu…│   [block] top.dut                                          
+    97  wire fetch_consume=retire_candidate&&!is_end;      │   [block] data                                             
+    98  assign reject_now=(reject_reason!=0)&&!clear_execu…│   [block] decode                                           
+    99  assign fire=retire_candidate&&!stop&&!reject_now&&…│   [function] earlier                                       
+   100                                                     │   [block] fetch                                            
+   101  function automatic [7:0] earlier(input [7:0] a,inp…│   [block] pins                                             
+   102   earlier=(a==0)?b:((b==0||a<b)?a:b);               │›▶ [proc] always@104 (p:T_10)                              
+   103  endfunction                                        │   [proc] always@175 (p:T_11)                               
+▶› 104  always @* begin                                   │   [op] add                                                 
+   105   independent_reason=0;                             │   [op] add                                                 
+   106   if(host_illegal) independent_reason=8'h13;        │   [op] add                                                 
+   107   if(start_bounds) independent_reason=earlier(indep…│   [op] add                                                 
+   108   if(start_policy) independent_reason=earlier(indep…│Static connections · ▶ executed · * changed                
+   109   if(running) begin                                 │host_illegal = 0x0 ─sensitivity→ always@104 (p:T_10)        
+   110    if(now22>=WATCHDOG) independent_reason=earlier(i…│start_bounds = 0x0 ─sensitivity→ always@104 (p:T_10)        
+   111    if(limit_valid&&now22>={1'b0,L}) independent_rea…│independent_reason = 0x00 ─sensitivity→ always@104 (p:T_10) 
+◇ SIGNALS · e1683                                                                                                       
+EVENT ORDER →                1621           1636           1651           1666           1681           1696            
+   fetch_reject              ────┐                                                         ┃                            
+  0x0                            │                                                         ┃                            
+                                 └─────────────────────────────────────────────────────────┃────────────────────────────
+   host_illegal                                                                            ┃                            
+  0x0                                                                                      ┃                            
+                             ──────────────────────────────────────────────────────────────┃────────────────────────────
+›  independent_reason        ──────────────────────────────────────────────────────────────┃──────────────┬─────────────
+  0x00                       0x00                                                          ┃              │0x13         
+                             ──────────────────────────────────────────────────────────────┃──────────────┴─────────────
+   is_programmed_fault                                                                     ┃                            
+  X                          X·····························································x····························
+                                                                                           ┃                            
+Same-time events stay separate · ≋ mixed column · Enter exact values                                                    
+                                                                                                                        
+─ COMMANDS ─────────────────────────────────────────────────────────────────────────────────────────────────────────────
+HDL debug · I combined · h/l event · F2 pane · F3 expand · K stops · G follow event                                     
+q quit · ? help · h/l event · Space replay · F2 pane · F3 expand · K stops · C next · Enter detail                      

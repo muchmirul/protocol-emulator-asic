@@ -1,0 +1,882 @@
+{
+  "schema": "g201-c128-resident-case-v1",
+  "case_id": "c_byte_push_tx_fixed_stages_complete_prefix",
+  "branch": "C128",
+  "status": "preregistered independent child spec-only ledger adaptation; no native",
+  "capacity_bytes": 128,
+  "entry_row": 0,
+  "program": "../programs/byte_push_tx.json",
+  "manual_record_words_hex": [
+    "21138000000000000000000000000000",
+    "122720000001ff0000000001ffff0000",
+    "233a8000000000000000000000000000",
+    "033a8000040000000000000000000000"
+  ],
+  "manual_image_hex": "000000000000000000000000008013210000ffff0100000000ff01000020271200000000000000000000000000803a2300000000000000000000000400803a03",
+  "fixture": {
+    "period_ps": 50000,
+    "settled_ps": 1,
+    "clear_edges": 2,
+    "initial_value": 0,
+    "initial_oe": 1,
+    "drive_allow": 1,
+    "open_drain": 0,
+    "tx_bytes": [
+      166,
+      90
+    ],
+    "arm_tx_count": 2,
+    "arm_rx_capacity": 1,
+    "initial_peer_value": 0,
+    "initial_peer_oe": 6,
+    "run_edges": 114,
+    "terminal_tail_edges": 4,
+    "rx_drain_addresses": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "peer_events": [
+      {
+        "after_run_tick": 44,
+        "peer_value": 4,
+        "peer_oe": 6
+      },
+      {
+        "after_run_tick": 52,
+        "peer_value": 0,
+        "peer_oe": 6
+      },
+      {
+        "after_run_tick": 54,
+        "peer_value": 4,
+        "peer_oe": 6
+      }
+    ],
+    "public_command_events": []
+  },
+  "expected": {
+    "fetch_requests": [
+      {
+        "tick": 1,
+        "row": 0
+      },
+      {
+        "tick": 24,
+        "row": 1
+      },
+      {
+        "tick": 59,
+        "row": 2
+      },
+      {
+        "tick": 84,
+        "row": 3
+      }
+    ],
+    "resident_intervals": [
+      {
+        "first": 19,
+        "last": 23,
+        "row": 0
+      },
+      {
+        "first": 42,
+        "last": 58,
+        "row": 1
+      },
+      {
+        "first": 77,
+        "last": 83,
+        "row": 2
+      },
+      {
+        "first": 102,
+        "last": 102,
+        "row": 3
+      }
+    ],
+    "terminal": {
+      "tick": 102,
+      "running": 0,
+      "done": 1,
+      "fault": 0,
+      "reason": 1,
+      "run_ticks": 102,
+      "pin_value": 0,
+      "pin_oe": 0,
+      "consumed_tx": 2,
+      "rx_count": 1
+    },
+    "rx_prefix": [
+      61
+    ],
+    "tracks": {
+      "pin_value": {
+        "first": 0,
+        "last": 134,
+        "changes": [
+          [
+            0,
+            0
+          ],
+          [
+            102,
+            0
+          ]
+        ]
+      },
+      "pin_oe": {
+        "first": 0,
+        "last": 134,
+        "changes": [
+          [
+            0,
+            1
+          ],
+          [
+            102,
+            0
+          ]
+        ]
+      },
+      "consumed_tx": {
+        "first": 0,
+        "last": 134,
+        "changes": [
+          [
+            0,
+            0
+          ],
+          [
+            21,
+            1
+          ],
+          [
+            81,
+            2
+          ]
+        ]
+      },
+      "rx_count": {
+        "first": 0,
+        "last": 134,
+        "changes": [
+          [
+            0,
+            0
+          ],
+          [
+            78,
+            1
+          ]
+        ]
+      },
+      "shift": {
+        "first": 21,
+        "last": 101,
+        "changes": [
+          [
+            21,
+            166
+          ],
+          [
+            42,
+            76
+          ],
+          [
+            44,
+            152
+          ],
+          [
+            46,
+            49
+          ],
+          [
+            48,
+            99
+          ],
+          [
+            50,
+            199
+          ],
+          [
+            52,
+            143
+          ],
+          [
+            54,
+            30
+          ],
+          [
+            56,
+            61
+          ],
+          [
+            81,
+            90
+          ]
+        ]
+      },
+      "driven": {
+        "first": 0,
+        "last": 101,
+        "changes": [
+          [
+            0,
+            0
+          ],
+          [
+            22,
+            1
+          ],
+          [
+            82,
+            0
+          ]
+        ]
+      },
+      "nbit": {
+        "first": 0,
+        "last": 101,
+        "changes": [
+          [
+            0,
+            0
+          ],
+          [
+            42,
+            1
+          ],
+          [
+            44,
+            2
+          ],
+          [
+            46,
+            3
+          ],
+          [
+            48,
+            4
+          ],
+          [
+            50,
+            5
+          ],
+          [
+            52,
+            6
+          ],
+          [
+            54,
+            7
+          ],
+          [
+            56,
+            8
+          ],
+          [
+            81,
+            0
+          ]
+        ]
+      },
+      "collect": {
+        "first": 0,
+        "last": 101,
+        "changes": [
+          [
+            0,
+            0
+          ],
+          [
+            21,
+            1
+          ],
+          [
+            78,
+            0
+          ]
+        ]
+      },
+      "rx_pending": {
+        "first": 0,
+        "last": 102,
+        "changes": [
+          [
+            0,
+            0
+          ],
+          [
+            77,
+            1
+          ],
+          [
+            78,
+            0
+          ]
+        ]
+      },
+      "rx_snapshot": {
+        "first": 77,
+        "last": 101,
+        "changes": [
+          [
+            77,
+            61
+          ]
+        ]
+      },
+      "tx_pending": {
+        "first": 0,
+        "last": 102,
+        "changes": [
+          [
+            0,
+            0
+          ],
+          [
+            19,
+            1
+          ],
+          [
+            20,
+            0
+          ],
+          [
+            79,
+            1
+          ],
+          [
+            80,
+            0
+          ]
+        ]
+      },
+      "tx_response_valid": {
+        "first": 0,
+        "last": 102,
+        "changes": [
+          [
+            0,
+            0
+          ],
+          [
+            20,
+            1
+          ],
+          [
+            21,
+            0
+          ],
+          [
+            80,
+            1
+          ],
+          [
+            81,
+            0
+          ]
+        ]
+      },
+      "E": {
+        "first": 0,
+        "last": 101,
+        "changes": [
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      "flag": {
+        "first": 0,
+        "last": 101,
+        "changes": [
+          [
+            0,
+            0
+          ]
+        ]
+      }
+    },
+    "assertions": [
+      {
+        "tick": 19,
+        "pre": {},
+        "post": {
+          "tx_pending": 1,
+          "consumed_tx": 0
+        }
+      },
+      {
+        "tick": 20,
+        "pre": {},
+        "post": {
+          "tx_response_valid": 1
+        }
+      },
+      {
+        "tick": 21,
+        "pre": {},
+        "post": {
+          "shift": 166,
+          "shift_valid": 1,
+          "nbit": 0,
+          "collect": 1,
+          "consumed_tx": 1,
+          "driven": 0
+        }
+      },
+      {
+        "tick": 22,
+        "pre": {},
+        "post": {
+          "driven": 1
+        }
+      },
+      {
+        "tick": 23,
+        "pre": {
+          "fire": 1,
+          "retire_intent": 1
+        },
+        "post": {
+          "pc": 16
+        }
+      },
+      {
+        "tick": 24,
+        "pre": {
+          "fetch_request": 1,
+          "fetch_address": 16
+        },
+        "post": {}
+      },
+      {
+        "tick": 42,
+        "pre": {},
+        "post": {
+          "phase": 0,
+          "remaining": 8,
+          "shift": 76,
+          "nbit": 1,
+          "collect": 1,
+          "driven": 1
+        },
+        "masked_pre": {
+          "observed": [
+            4,
+            0
+          ]
+        }
+      },
+      {
+        "tick": 44,
+        "pre": {},
+        "post": {
+          "phase": 0,
+          "remaining": 7,
+          "shift": 152,
+          "nbit": 2,
+          "collect": 1,
+          "driven": 1
+        },
+        "masked_pre": {
+          "observed": [
+            4,
+            0
+          ]
+        }
+      },
+      {
+        "tick": 46,
+        "pre": {},
+        "post": {
+          "phase": 0,
+          "remaining": 6,
+          "shift": 49,
+          "nbit": 3,
+          "collect": 1,
+          "driven": 1
+        },
+        "masked_pre": {
+          "observed": [
+            4,
+            4
+          ]
+        }
+      },
+      {
+        "tick": 48,
+        "pre": {},
+        "post": {
+          "phase": 0,
+          "remaining": 5,
+          "shift": 99,
+          "nbit": 4,
+          "collect": 1,
+          "driven": 1
+        },
+        "masked_pre": {
+          "observed": [
+            4,
+            4
+          ]
+        }
+      },
+      {
+        "tick": 50,
+        "pre": {},
+        "post": {
+          "phase": 0,
+          "remaining": 4,
+          "shift": 199,
+          "nbit": 5,
+          "collect": 1,
+          "driven": 1
+        },
+        "masked_pre": {
+          "observed": [
+            4,
+            4
+          ]
+        }
+      },
+      {
+        "tick": 52,
+        "pre": {},
+        "post": {
+          "phase": 0,
+          "remaining": 3,
+          "shift": 143,
+          "nbit": 6,
+          "collect": 1,
+          "driven": 1
+        },
+        "masked_pre": {
+          "observed": [
+            4,
+            4
+          ]
+        }
+      },
+      {
+        "tick": 54,
+        "pre": {},
+        "post": {
+          "phase": 0,
+          "remaining": 2,
+          "shift": 30,
+          "nbit": 7,
+          "collect": 1,
+          "driven": 1
+        },
+        "masked_pre": {
+          "observed": [
+            4,
+            0
+          ]
+        }
+      },
+      {
+        "tick": 56,
+        "pre": {},
+        "post": {
+          "phase": 0,
+          "remaining": 1,
+          "shift": 61,
+          "nbit": 8,
+          "collect": 1,
+          "driven": 1
+        },
+        "masked_pre": {
+          "observed": [
+            4,
+            4
+          ]
+        }
+      },
+      {
+        "tick": 58,
+        "pre": {
+          "fire": 1,
+          "retire_intent": 1
+        },
+        "post": {
+          "pc": 32,
+          "shift": 61,
+          "nbit": 8,
+          "collect": 1,
+          "consumed_tx": 1,
+          "rx_count": 0
+        }
+      },
+      {
+        "tick": 59,
+        "pre": {
+          "fetch_request": 1,
+          "fetch_address": 32
+        },
+        "post": {}
+      },
+      {
+        "tick": 77,
+        "pre": {
+          "shift": 61,
+          "nbit": 8,
+          "collect": 1,
+          "rx_count": 0
+        },
+        "post": {
+          "rx_pending": 1,
+          "rx_snapshot": 61,
+          "rx_count": 0,
+          "collect": 1,
+          "consumed_tx": 1
+        }
+      },
+      {
+        "tick": 78,
+        "pre": {
+          "rx_pending": 1,
+          "rx_snapshot": 61
+        },
+        "post": {
+          "rx_pending": 0,
+          "rx_count": 1,
+          "collect": 0,
+          "shift": 61,
+          "nbit": 8,
+          "consumed_tx": 1
+        }
+      },
+      {
+        "tick": 79,
+        "pre": {},
+        "post": {
+          "tx_pending": 1,
+          "tx_response_valid": 0,
+          "consumed_tx": 1,
+          "shift": 61,
+          "rx_count": 1
+        }
+      },
+      {
+        "tick": 80,
+        "pre": {},
+        "post": {
+          "tx_pending": 0,
+          "tx_response_valid": 1,
+          "consumed_tx": 1,
+          "shift": 61
+        }
+      },
+      {
+        "tick": 81,
+        "pre": {
+          "tx_response_valid": 1
+        },
+        "post": {
+          "shift": 90,
+          "shift_valid": 1,
+          "nbit": 0,
+          "collect": 0,
+          "consumed_tx": 2,
+          "driven": 1
+        }
+      },
+      {
+        "tick": 82,
+        "pre": {
+          "shift": 90
+        },
+        "post": {
+          "driven": 0,
+          "pin_value": 0,
+          "pin_oe": 1,
+          "rx_count": 1
+        }
+      },
+      {
+        "tick": 83,
+        "pre": {
+          "fire": 1,
+          "retire_intent": 1
+        },
+        "post": {
+          "pc": 48,
+          "consumed_tx": 2,
+          "rx_count": 1
+        }
+      },
+      {
+        "tick": 84,
+        "pre": {
+          "fetch_request": 1,
+          "fetch_address": 48
+        },
+        "post": {}
+      },
+      {
+        "tick": 102,
+        "pre": {},
+        "post": {
+          "reason": 1,
+          "run_ticks": 102,
+          "consumed_tx": 2,
+          "rx_count": 1
+        }
+      }
+    ],
+    "events": {
+      "fire": {
+        "fields": [
+          "fire"
+        ],
+        "ticks": [
+          19,
+          20,
+          21,
+          22,
+          23,
+          42,
+          43,
+          44,
+          45,
+          46,
+          47,
+          48,
+          49,
+          50,
+          51,
+          52,
+          53,
+          54,
+          55,
+          56,
+          57,
+          58,
+          77,
+          78,
+          79,
+          80,
+          81,
+          82,
+          83,
+          102
+        ]
+      },
+      "retire": {
+        "fields": [
+          "fire",
+          "retire_intent"
+        ],
+        "ticks": [
+          23,
+          58,
+          83,
+          102
+        ]
+      },
+      "serial_drive": {
+        "fields": [
+          "fire",
+          "serial_drive"
+        ],
+        "ticks": [
+          22,
+          82
+        ]
+      },
+      "serial_shift": {
+        "fields": [
+          "fire",
+          "serial_shift"
+        ],
+        "ticks": [
+          42,
+          44,
+          46,
+          48,
+          50,
+          52,
+          54,
+          56
+        ]
+      },
+      "tx_request": {
+        "fields": [
+          "tx_request"
+        ],
+        "ticks": [
+          19,
+          79
+        ]
+      },
+      "tx_response": {
+        "fields": [
+          "tx_response_fire"
+        ],
+        "ticks": [
+          20,
+          80
+        ]
+      },
+      "tx_load": {
+        "fields": [
+          "fire",
+          "tx_load"
+        ],
+        "ticks": [
+          21,
+          81
+        ]
+      },
+      "rx_push": {
+        "fields": [
+          "fire",
+          "rx_push"
+        ],
+        "ticks": [
+          77
+        ]
+      },
+      "rx_commit": {
+        "fields": [
+          "rx_commit_fire"
+        ],
+        "ticks": [
+          78
+        ]
+      },
+      "reject": {
+        "fields": [
+          "reject_now"
+        ],
+        "ticks": []
+      }
+    }
+  },
+  "constants_changed": [],
+  "independent_ledger_binding": {
+    "path": "/home/dev/protocol-emulator-asic/examples/g2-evaluation-harness/ac-execution-independent/broad/c-phase-byte/c128-phase-byte-cases.json",
+    "sha256": "e04804946fbeecf0e3c4835d326e2456c51739ee2218b522da0e5422e35712e5",
+    "case_id": "C_BYTE_PUSH_TX_FIXED_STAGES_COMPLETE_PREFIX"
+  },
+  "derivation": "Independent child c128-phase-byte-derivation.md row C_BYTE_PUSH_TX_FIXED_STAGES_COMPLETE_PREFIX adapted into native field map; public lifecycle normalized to two clear, START=bytes+TX+6; fixedcapture includes terminal+12 extraoffRUN then4tail16drain (32offRUN total). No retiming of RUN semantics. Absent route/GValue/GOE/rx_snapshot_address not invented; relevant public pin/output/drain effects checked. Request/retire semantic facts are preedges not poststored regs. Native manifest must bind child source ledger too."
+}

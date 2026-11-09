@@ -1,0 +1,23 @@
+{
+  "schema": "g201-independent-observation-disclosure-v1",
+  "created_utc": "2026-11-04T06:45:53.086343+00:00",
+  "purpose": "Resolve own prompt mistake STOP reason10 vs physicalSTOP03 before final regression freeze",
+  "authority": {
+    "path": "/home/dev/protocol-emulator-asic/docs/reset-recovery.md",
+    "sha256": "c7787d4eefb8b62fc6786a72f6babcd9143ccf8d18dd7c2d9f4ab41380f571ad",
+    "citation": "0x03 HOST_STOP physical/framed stop in terminal reason table"
+  },
+  "accidental_search_exposure": {
+    "method": "Python filename-filtered repository text search for reason03/STOP; should have excluded execution directories",
+    "path": "/home/dev/protocol-emulator-asic/examples/g2-evaluation-harness/c128-execution/expanded-v0/fixture-config.json",
+    "only_exposed_lines": [
+      "STOPreason03",
+      "PhysicalSTOPatfirstaction19 givesfault0 done0 reason03; noordinaryeffects."
+    ],
+    "no_full_worker_ledger_read": true,
+    "no_native_outcome_read": true
+  },
+  "disposition": "Do not claim completely unexposed STOP expectation. Main STOP03 derives approved reset-recovery authority independently. New rawFAULT/RUNread ledgers remain fresh source-derived; disclose at readiness. No native/DUT commands.",
+  "correction": "own spawn prompt STOP10 corrected to03; approved constants unchanged",
+  "constants_changed": []
+}

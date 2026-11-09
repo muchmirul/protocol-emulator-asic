@@ -1,0 +1,369 @@
+{
+  "case_id": "a32-compact3-flow-input-rx",
+  "branch": "A32",
+  "status": "AUTHORINGONLY after implementer diagnostic observations; independent outcome-blind derivation, not before-observation preregistration; freshfreeze+rootGO required",
+  "program": "../programs/flow-input-rx.json",
+  "capacity_bytes": 128,
+  "entry_row": 0,
+  "manual_record_words_hex": [
+    "b82000c8",
+    "884001f4",
+    "a0700083",
+    "58800202",
+    "50a0000f",
+    "7240018a",
+    "08e00018",
+    "19000100",
+    "61200010",
+    "39400003",
+    "69600012",
+    "41800000",
+    "49a00000",
+    "51c00023",
+    "71e0048a",
+    "02100000",
+    "9a200002",
+    "aa200002",
+    "b2400018"
+  ],
+  "manual_image_hex": "c80020b8f4014088830070a0020280580f00a0508a0140721800e00800010019100020610300403912006069000080410000a0492300c0518a04e071000010020200209a020020aa180040b2",
+  "fixture": {
+    "period_ps": 50000,
+    "settled_ps": 1,
+    "clear_edges": 2,
+    "initial_value": 0,
+    "initial_oe": 1,
+    "drive_allow": 1,
+    "open_drain": 0,
+    "tx_bytes": [],
+    "arm_rx_capacity": 1,
+    "initial_peer_value": 0,
+    "initial_peer_oe": 2,
+    "peer_events": [
+      {
+        "after_run_tick": 24,
+        "peer_value": 2,
+        "peer_oe": 2
+      },
+      {
+        "after_run_tick": 26,
+        "peer_value": 0,
+        "peer_oe": 2
+      },
+      {
+        "after_run_tick": 28,
+        "peer_value": 2,
+        "peer_oe": 2
+      }
+    ],
+    "host_events": [],
+    "run_edges": 235,
+    "terminal_tail_edges": 4,
+    "rx_drain_addresses": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+    ]
+  },
+  "expected": {
+    "actions": [
+      {
+        "tick": 7,
+        "row": 0,
+        "pc": 0
+      },
+      {
+        "tick": 14,
+        "row": 1,
+        "pc": 4
+      },
+      {
+        "tick": 32,
+        "row": 2,
+        "pc": 8
+      },
+      {
+        "tick": 39,
+        "row": 3,
+        "pc": 12
+      },
+      {
+        "tick": 46,
+        "row": 4,
+        "pc": 16
+      },
+      {
+        "tick": 53,
+        "row": 5,
+        "pc": 20
+      },
+      {
+        "tick": 60,
+        "row": 6,
+        "pc": 24
+      },
+      {
+        "tick": 67,
+        "row": 7,
+        "pc": 28
+      },
+      {
+        "tick": 74,
+        "row": 8,
+        "pc": 32
+      },
+      {
+        "tick": 81,
+        "row": 9,
+        "pc": 36
+      },
+      {
+        "tick": 88,
+        "row": 10,
+        "pc": 40
+      },
+      {
+        "tick": 95,
+        "row": 9,
+        "pc": 36
+      },
+      {
+        "tick": 102,
+        "row": 10,
+        "pc": 40
+      },
+      {
+        "tick": 109,
+        "row": 9,
+        "pc": 36
+      },
+      {
+        "tick": 116,
+        "row": 10,
+        "pc": 40
+      },
+      {
+        "tick": 123,
+        "row": 9,
+        "pc": 36
+      },
+      {
+        "tick": 130,
+        "row": 10,
+        "pc": 40
+      },
+      {
+        "tick": 137,
+        "row": 9,
+        "pc": 36
+      },
+      {
+        "tick": 144,
+        "row": 10,
+        "pc": 40
+      },
+      {
+        "tick": 151,
+        "row": 9,
+        "pc": 36
+      },
+      {
+        "tick": 158,
+        "row": 10,
+        "pc": 40
+      },
+      {
+        "tick": 165,
+        "row": 9,
+        "pc": 36
+      },
+      {
+        "tick": 172,
+        "row": 10,
+        "pc": 40
+      },
+      {
+        "tick": 179,
+        "row": 9,
+        "pc": 36
+      },
+      {
+        "tick": 186,
+        "row": 10,
+        "pc": 40
+      },
+      {
+        "tick": 193,
+        "row": 11,
+        "pc": 44
+      },
+      {
+        "tick": 200,
+        "row": 12,
+        "pc": 48
+      },
+      {
+        "tick": 207,
+        "row": 13,
+        "pc": 52
+      },
+      {
+        "tick": 214,
+        "row": 14,
+        "pc": 56
+      },
+      {
+        "tick": 221,
+        "row": 15,
+        "pc": 60
+      },
+      {
+        "tick": 228,
+        "row": 16,
+        "pc": 64
+      },
+      {
+        "tick": 235,
+        "row": 17,
+        "pc": 68
+      }
+    ],
+    "terminal": {
+      "tick": 235,
+      "running": 0,
+      "done": 1,
+      "fault": 0,
+      "reason": 2,
+      "run_ticks": 235,
+      "rx_count": 1,
+      "consumed_tx": 0,
+      "pin_value": 0,
+      "pin_oe": 0
+    },
+    "E_terminal": 221,
+    "wait_first_match_ticks": [
+      26,
+      30
+    ],
+    "wait_reset_tick": 28,
+    "wait_complete_tick": 32,
+    "wait_earliest_action_tick": 21,
+    "shift_ticks": [
+      81,
+      95,
+      109,
+      123,
+      137,
+      151,
+      165,
+      179
+    ],
+    "loop_ticks": [
+      88,
+      102,
+      116,
+      130,
+      144,
+      158,
+      172,
+      186
+    ],
+    "rx_snapshot_tick": 193,
+    "rx_commit_tick": 194,
+    "rx_byte": 255,
+    "branch_outcomes": [
+      {
+        "tick": 53,
+        "taken": true,
+        "F": 1,
+        "target": 6
+      },
+      {
+        "tick": 214,
+        "taken": false,
+        "F": 0,
+        "next": 15
+      }
+    ],
+    "landmarks": [
+      {
+        "tick": 26,
+        "post": {
+          "E": 26,
+          "wait_seen": 1,
+          "wait_count": 0
+        }
+      },
+      {
+        "tick": 28,
+        "post": {
+          "E": 26,
+          "wait_seen": 0,
+          "wait_count": 0
+        }
+      },
+      {
+        "tick": 30,
+        "post": {
+          "E": 30,
+          "wait_seen": 1,
+          "wait_count": 0
+        }
+      },
+      {
+        "tick": 46,
+        "post": {
+          "flag": 1
+        }
+      },
+      {
+        "tick": 194,
+        "post": {
+          "rx_count": 1,
+          "collect": 0,
+          "rx_pending": 0
+        }
+      },
+      {
+        "tick": 207,
+        "post": {
+          "flag": 0
+        }
+      },
+      {
+        "tick": 221,
+        "post": {
+          "E": 221
+        }
+      },
+      {
+        "tick": 228,
+        "post": {
+          "limit_valid": 0
+        }
+      }
+    ]
+  },
+  "public_inputs_identity": {
+    "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/A/three-composition-public-inputs-only.json",
+    "sha256": "e330064166624d9e0e3506559ccdb61eb7e0dd5f284c4f82dfd119efc61a0eb3",
+    "original_program": {
+      "path": "/home/dev/protocol-emulator-asic/examples/g2-evaluation-harness/a32-execution/programs/flow-input-rx.json",
+      "sha256": "4d2733d65f71508e5691f1998aee46f40b60e0e74618ae96c3c8f65a6ae4c3a0"
+    }
+  },
+  "derivation": "ManuallyderivedfromapprovedACformat/publicsourcefields+fixedpublicscheduleONLY. Implementerpreviouslyranunauthorizeddiagnostics andcouldhavetunedinputs; independentdidNOTreadworkerexpectedledgers/expandedoutcomes. Thisneworaclecannotretroactivelyregisteroldruns; exactcasesrequirefreshfreeze/rootGO."
+}

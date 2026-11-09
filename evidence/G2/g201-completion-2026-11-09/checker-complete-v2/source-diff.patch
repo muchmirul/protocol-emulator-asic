@@ -1,0 +1,635 @@
+--- frozen/check_common.py
++++ new/check_common.py
+@@ -28,7 +28,7 @@
+ CASE_HASHES = {'a32-input-prefix-0.json': '576e9d476858762d720a874b7e8e6913330d8e5e32ebe9847a98536645eedf1c', 'a32-input-prefix-1.json': 'faa3fc113e791a99438259ce5606ceb8c6c47105c2abdf2b40c7a8db7ad61074', 'c128-input-prefix-0.json': '0072d5a8dc833d79374437334a05794f082bdd8ba0c5c5d540fdc9827792b380', 'c128-input-prefix-1.json': 'c04eda718886f58babd192fe1a835ec4389e1604dbb89a8181395dc6362a53b2'}
+ SOURCE_HASHES = {'a32-input-prefix.json': 'af8b900c9aa72b5773ac2c63483a4387ed30bc40039b979691fc1d11efe318b0', 'c128-input-prefix.json': '9103af821831bc75d91f8a8bbbb6c8edaa5843ba06b565cc3eadbf0f1b1bced1'}
+ SCHEMA_SHA256 = 'b4aba16dfc1dad9d8bbca7b49c2faccf56c5c14b8cdfeac5cb0f343f4be4930f'
+-EXPANDED_SCHEMA_SHA256 = '74c60261550a391b9d5ca6835ab9660da2fc3b2b9955105f22fc9a84f907d607'
++EXPANDED_SCHEMA_SHA256 = '706173ea398a6d023c254e8aed1290180a76a6b8ac9ca11ee863ccc3a0abb3bd'
+ HELPER_SHA256 = '590ef2675d6bd745d76d6f641c0c8ef70e2e31990f031af17287fefb7e81ff83'
+ WORDS = {'A32': ['b82007d0', '88400708', 'a0700083', '98800002', '58a00404', '50c0000f', '70e0024a', '09000018', '01300000', '19400100', '61600010', '39800004', '69a00016', '41c00000', '49e00000', 'a9f00002'], 'C128': ['011b801f400000000000000000000000', '0228801c200000000000000000000000', '033a40020c0000000000000000000000', '04498000080000000000000000000000', '05558010100000000000000000000000', '066500003c0000000000000000000000', '07970000280000000000000000000000', '08808000600000000000000000000000', '09904000000000000000000000000000', '0aa18004000000000000000000000000', '0bb60000400000000000000000000000', '0cc38000100000000000000000000000', '0db68000000000000000000000000000', '0ee40000000000000000000000000000', '0ff48000000000000000000000000000', '0ffac000080000000000000000000000']}
+ 
+@@ -394,7 +394,8 @@
+             if edge:
+                 expect(checks, edge["pre"], dict(pc=pc, held_valid=int(tick > final_fill)),
+                        "finite OLD PC/held lifetime")
+-                expect(checks, edge["post"], dict(held_valid=int(final_fill <= tick < retire)),
++                successor = actions[index + 1]["pc"] if tick == retire and index + 1 < len(actions) else pc
++                expect(checks, edge["post"], dict(pc=successor, held_valid=int(final_fill <= tick < retire)),
+                        "finite held fill/retirement lifetime")
+     expected_reads = {}
+     for request, pc in requests:
+@@ -424,40 +425,55 @@
+ def check_wait(ticks, manual, checks):
+     exp = manual["expected"]
+     first = exp["wait_earliest_action_tick"]
++    branch = "A32" if manual["record_bytes"] == 4 else "C128"
+     # Only ten resident edges: F F F T T F F T T T; no renewed limit on retry.
+     seen = [0, 0, 0, 1, 1, 0, 0, 1, 1, 1]
+     counts = [0, 0, 0, 0, 1, 0, 0, 0, 1, 2]
+     epochs = [0, 0, 0, first + 3, first + 3, first + 3, first + 3, first + 7, first + 7, first + 7]
+     for offset in range(10):
+-        edge = ticks.get(first + offset)
++        tick = first + offset
++        edge = ticks.get(tick)
+         checks.need(edge is not None, "missing finite WAIT resident edge")
+         if not edge:
+             continue
+         pre, post = edge["pre"], edge["post"]
+-        expect(checks, pre, dict(held_valid=1, pc=2 * manual["record_bytes"], L=1800, limit_valid=1,
++        expect(checks, pre, dict(running=1, held_valid=1, row=int(WORDS[branch][2], 16),
++               pc=2 * manual["record_bytes"], run_ticks=tick - 1, now22=tick,
++               static_illegal=0, static_bounds=0, D=0, due_valid=0,
++               L=1800, limit_valid=1, stop=0, clear=0, reject_now=0,
++               reject_reason=0, global_veto=0), "WAIT OLD eligibility witnesses")
++        expect(checks, pre, dict(E=epochs[offset - 1] if offset else 0,
+                wait_seen=seen[offset - 1] if offset else 0,
+                wait_count=counts[offset - 1] if offset else 0), "WAIT OLD retry/count/limit")
+         checks.need(pre["observed"][-2] == ("1" if seen[offset] else "0"), "WAIT consumes OLD input pin1")
+         expect(checks, post, dict(E=epochs[offset], L=1800, limit_valid=1), "WAIT first-match/retry stamp")
++        expect(checks, post, dict(pc=(2 if offset < 9 else 3) * manual["record_bytes"],
++               held_valid=int(offset < 9)), "WAIT finite committed residency/successor")
+         if offset < 9:
+             expect(checks, post, dict(wait_seen=seen[offset], wait_count=counts[offset], held_valid=1),
+                    "WAIT local continuous interval")
+-        # Trace fire is resident eligibility, not retirement; WAIT remains held until success.
+-        expect(checks, pre, dict(fire=1), "WAIT resident eligibility every observation edge")
++        # Branch is frozen case authority, not an inference from observed fire.
++        expect(checks, pre, dict(fire=int(branch == "C128" or offset == 9)), "WAIT branch-native raw fire")
+     # Post-retirement local WAIT counters have no specified public value.
+ 
+ 
+ def check_actions(ticks, manual, checks):
+     exp = manual["expected"]
+     actions = exp["actions"]
+-    wanted = [(a["tick"], a["pc"]) for a in actions]
+     wait_first, wait_last = exp["wait_earliest_action_tick"], exp["wait_complete_tick"]
+-    actual = [(tick, number(edge["pre"]["pc"])) for tick, edge in ticks.items()
+-              if edge["pre"]["fire"] == "1" and not (wait_first <= tick < wait_last)]
+-    expected_fire = sorted({a["tick"] for a in actions} | set(range(wait_first, wait_last + 1)))
+-    checks.need([tick for tick, edge in ticks.items() if edge["pre"]["fire"] == "1"] == expected_fire,
+-                "finite fire eligibility set (resident WAIT is not retirement)")
+-    checks.need(actual == wanted, "finite retirement ticks/PC order")
++    expected_fire = {action["tick"] for action in actions}
++    if manual["record_bytes"] == 16:
++        expected_fire.update(range(wait_first, wait_last + 1))
++    for tick, edge in ticks.items():
++        expect(checks, edge["pre"], dict(fire=int(tick in expected_fire)), "finite branch-native raw fire predicate")
++    # Check retirement consequences independently of fire, not the registered
++    # accepted-consume pulse absent this schema. END cancels the held record below.
++    wanted = [(action["tick"], action["pc"], actions[index + 1]["pc"])
++              for index, action in enumerate(actions[:-1])]
++    actual = [(tick, number(edge["pre"]["pc"]), number(edge["post"]["pc"]))
++              for tick, edge in ticks.items() if edge["pre"]["held_valid"] == "1"
++              and edge["post"]["held_valid"] == "0" and tick != exp["terminal"]["tick"]]
++    checks.need(actual == wanted, "finite committed ordinary retirement ticks/PC/successor order")
+     variant = exp["F_after_CMP"]
+     shift = 0
+     shift_index = 0
+@@ -565,6 +581,10 @@
+     terminal = ticks.get(exp["terminal"]["tick"])
+     checks.need(terminal is not None, "missing END terminal edge")
+     if terminal:
++        expect(checks, terminal["pre"], dict(running=1, held_valid=1, pc=exp["actions"][-1]["pc"],
++               fire=1, global_veto=1, stop=0, clear=0, reject_now=0), "END native action and terminal veto")
++        expect(checks, terminal["post"], dict(pc=exp["actions"][-1]["pc"], held_valid=0),
++               "END cancels held record without ordinary successor")
+         fields = {field: value for field, value in exp["terminal"].items() if field != "tick"}
+         fields["E"] = exp["E_terminal"]
+         expect(checks, terminal["post"], fields, "END02 terminal/STAMP")
+@@ -573,6 +593,7 @@
+         for edge in edges:
+             if edge["edge_id"] <= terminal["edge_id"]:
+                 continue
++            expect(checks, edge["pre"], dict(fetch_request=0), "terminal tail no successor fetch")
+             expect(checks, edge["post"], fields, "terminal tail latch/output/prefix hold")
+             expect(checks, edge["post"], dict(rx_pending=0, tx_pending=0, tx_response_valid=0,
+                    held_valid=0, fetch_busy=0, fetch_response_valid=0), "no automatic terminal-tail write")
+
+--- frozen/test_check_common.py
++++ new/test_check_common.py
+@@ -13,6 +13,15 @@
+ _spec.loader.exec_module(cc)
+ SCHEMA = json.loads((HERE / "trace-schema-common-expanded.json").read_text())
+ TESTDATA = HERE / "synthetic-output"
++
++# Independently source-derived from immutable A77-99/207-215 and C101-103/235-258/393-427.
++# Literal test tables, not calls to the checker raw-fire predicate or a captured trace.
++BRANCH_TABLES = {
++    "A32": dict(first=21, last=30, wait_pc=8, successor_pc=12,
++                raw_fire="0000000001", next_request=31, next_action=37),
++    "C128": dict(first=57, last=66, wait_pc=32, successor_pc=48,
++                 raw_fire="1111111111", next_request=67, next_action=85),
++}
+ 
+ 
+ def values(**fields):
+@@ -68,24 +77,35 @@
+             put(pre, rx_count=1)
+             put(post, rx_count=1)
+         ticks[tick] = dict(pre=pre, post=post)
+-    for tick in range(exp["wait_earliest_action_tick"], exp["wait_complete_tick"]):
+-        ticks[tick] = dict(pre=values(fire=1, pc=2 * manual["record_bytes"]), post=values())
++    branch = "A32" if manual["record_bytes"] == 4 else "C128"
++    table = BRANCH_TABLES[branch]
++    for tick in range(table["first"], table["last"]):
++        ticks[tick] = dict(pre=values(fire=int(table["raw_fire"][tick - table["first"]]),
++                                    pc=table["wait_pc"], held_valid=1),
++                           post=values(pc=table["wait_pc"], held_valid=1))
+     ticks[exp["rx_commit_tick"]] = dict(pre=values(rx_pending=1, rx_snapshot=exp["rx_byte"]), post=values(rx_count=1))
+     return dict(sorted(ticks.items()))
+ 
+ 
+ def wait_witness(manual):
+-    first = manual["expected"]["wait_earliest_action_tick"]
++    branch = "A32" if manual["record_bytes"] == 4 else "C128"
++    table = BRANCH_TABLES[branch]
++    first = table["first"]
+     seen = [0, 0, 0, 1, 1, 0, 0, 1, 1, 1]
+     count = [0, 0, 0, 0, 1, 0, 0, 0, 1, 2]
+     stamps = [0, 0, 0, first + 3, first + 3, first + 3, first + 3, first + 7, first + 7, first + 7]
+     ticks = {}
+     for offset in range(10):
+-        ticks[first + offset] = dict(
+-            pre=values(held_valid=1, pc=2 * manual["record_bytes"], L=1800, limit_valid=1,
++        tick = first + offset
++        ticks[tick] = dict(
++            pre=values(running=1, run_ticks=tick - 1, now22=tick,
++                       held_valid=1, row=int(cc.WORDS[branch][2], 16), pc=table["wait_pc"],
++                       E=stamps[offset - 1] if offset else 0, L=1800, limit_valid=1,
+                        wait_seen=seen[offset - 1] if offset else 0,
+-                       wait_count=count[offset - 1] if offset else 0, observed=seen[offset] << 1, fire=1),
+-            post=values(E=stamps[offset], L=1800, limit_valid=1, wait_seen=seen[offset],
++                       wait_count=count[offset - 1] if offset else 0, observed=seen[offset] << 1,
++                       fire=int(table["raw_fire"][offset])),
++            post=values(pc=table["wait_pc"] if offset < 9 else table["successor_pc"],
++                        E=stamps[offset], L=1800, limit_valid=1, wait_seen=seen[offset],
+                         wait_count=count[offset], held_valid=int(offset != 9)))
+     return ticks
+ 
+@@ -99,7 +119,8 @@
+         final_fill = request + manual["record_bytes"] + 1
+         for tick in range(request, action["tick"] + 1):
+             put(ticks[tick]["pre"], pc=pc, held_valid=int(tick > final_fill))
+-            put(ticks[tick]["post"], held_valid=int(final_fill <= tick < action["tick"]))
++            successor = actions[index + 1]["pc"] if tick == action["tick"] and index + 1 < len(actions) else pc
++            put(ticks[tick]["post"], pc=successor, held_valid=int(final_fill <= tick < action["tick"]))
+         put(ticks[request]["pre"], fetch_request=1, fetch_address=pc)
+         for lane in range(manual["record_bytes"]):
+             byte = manual["image"][pc + lane]
+@@ -155,23 +176,35 @@
+         if tick in requests:
+             target, held = requests[tick], False
+         pre = state.copy()
++        fire = int(tick in actions)
++        if tick in wait:
++            fire = int(BRANCH_TABLES[branch]["raw_fire"][tick - BRANCH_TABLES[branch]["first"]])
+         put(pre, running=1, run_ticks=tick - 1, now22=tick, pc=target["pc"], held_valid=int(held),
+-            row=int(cc.WORDS[branch][target["row"]], 16), fire=int(tick in actions or tick in wait))
+-        for field in ("fetch_request", "fetch_address", "fetch_response_valid", "fetch_response_lane", "fetch_response_data"):
++            fire=fire, global_veto=int(tick == exp["terminal"]["tick"]))
++        for field in ("fetch_request", "fetch_address"):
+             pre[field] = fetch[tick]["pre"][field]
+         if tick in wait:
+             for field in ("wait_seen", "wait_count", "observed"):
+                 pre[field] = wait[tick]["pre"][field]
+         post = pre.copy()
+         put(post, run_ticks=tick)
+-        for field in ("fetch_read", "fetch_read_address", "fetch_response_valid", "fetch_response_lane", "fetch_response_data", "fetch_assembled"):
++        for field in ("fetch_read", "fetch_read_address", "fetch_response_valid"):
+             post[field] = fetch[tick]["post"][field]
++        if post["fetch_response_valid"] == "1":
++            for field in ("fetch_response_lane", "fetch_response_data"):
++                post[field] = fetch[tick]["post"][field]
++        if tick in requests:
++            put(post, fetch_assembled=0)
++        if fetch[tick]["post"]["fetch_assembled"] != "00000":
++            post["fetch_assembled"] = fetch[tick]["post"]["fetch_assembled"]
+         if fetch[tick]["post"]["held_valid"] == "1":
+             held = True
++            put(post, row=int(cc.WORDS[branch][target["row"]], 16))
+         if tick in wait:
+             for field in ("E", "wait_seen", "wait_count"):
+                 post[field] = wait[tick]["post"][field]
+         if tick in actions:
++            put(post, wait_seen=0, wait_count=0)
+             row = actions[tick]["row"]
+             if row == 0:
+                 put(post, gate_wait_limit=1000)
+@@ -203,7 +236,8 @@
+             if row == 14:
+                 put(post, shift_valid=0, nbit=0, collect=0)
+             if row == 15:
+-                put(post, E=tick, running=0, done=1, reason=2, pin_value=0, pin_oe=0)
++                put(post, E=tick, running=0, done=1, reason=2, pin_value=0, pin_oe=0,
++                    fire=0, global_veto=0)
+             held = False
+             next_actions = [item for item in exp["actions"] if item["tick"] > tick]
+             if next_actions:
+@@ -211,10 +245,13 @@
+         if tick == exp["rx_commit_tick"]:
+             put(post, rx_pending=0, rx_count=1, collect=0)
+         put(post, held_valid=int(held))
+-        edges.append(dict(edge_id=tick, pre=pre, post=post))
++        edges.append(dict(kind="edge", seq=tick - 1, edge_id=tick,
++                          time_ps=25001 + (tick - 1) * 50000, pre=pre, post=post))
+         state = post.copy()
+     for tail in range(1, 21):
+-        edges.append(dict(edge_id=exp["terminal"]["tick"] + tail, pre=state.copy(), post=state.copy()))
++        tick = exp["terminal"]["tick"] + tail
++        edges.append(dict(kind="edge", seq=tick - 1, edge_id=tick,
++                          time_ps=25001 + (tick - 1) * 50000, pre=state.copy(), post=state.copy()))
+     return edges
+ 
+ 
+@@ -364,6 +401,341 @@
+                 cc.check_execution(edges, manual, checks)
+                 self.assertTrue(any("terminal tail ordinary write veto: shift" in error for error in checks.errors))
+                 self.assertTrue(any("terminal tail latch/output/prefix hold rx_count" in error for error in checks.errors))
++
++    def clean_execution(self, branch, variant):
++        manual = cc.manual_authority(branch, variant)
++        edges = execution_witness(manual)
++        checks = cc.Checks()
++        cc.check_execution(edges, manual, checks)
++        self.assertClean(checks)
++        return manual, edges
++
++    def assertSemanticError(self, checks, predicate):
++        self.assertTrue(any(predicate in error for error in checks.errors), checks.errors)
++
++    def test_literal_branch_tables_and_four_contiguous_positives(self):
++        for branch, table in BRANCH_TABLES.items():
++            for variant in (0, 1):
++                with self.subTest(branch=branch, variant=variant):
++                    manual, edges = self.clean_execution(branch, variant)
++                    self.assertEqual(manual["expected"]["wait_earliest_action_tick"], table["first"])
++                    self.assertEqual(manual["expected"]["wait_complete_tick"], table["last"])
++                    self.assertEqual("".join(edge["pre"]["fire"] for edge in edges[table["first"] - 1:table["last"]]),
++                                     table["raw_fire"])
++                    self.assertEqual(cc.number(edges[table["last"] - 1]["post"]["pc"]), table["successor_pc"])
++                    self.assertEqual(edges[table["next_request"] - 1]["pre"]["fetch_request"], "1")
++                    self.assertEqual(edges[table["next_action"] - 1]["pre"]["fire"], "1")
++                    pin = dict(kind="pin", seq=len(edges), time_ps=edges[-1]["time_ps"],
++                               **{field: edges[-1]["post"][field] for field in cc._helpers.PIN_FIELDS})
++                    checks = cc.Checks()
++                    cc.envelope(edges + [pin], SCHEMA, checks)
++                    self.assertClean(checks)
++
++    def test_each_WAIT_edge_branch_native_raw_fire(self):
++        for branch, table in BRANCH_TABLES.items():
++            for variant in (0, 1):
++                for tick in range(table["first"], table["last"] + 1):
++                    with self.subTest(branch=branch, variant=variant, tick=tick):
++                        manual, edges = self.clean_execution(branch, variant)
++                        edges[tick - 1]["pre"]["fire"] = "0" if table["raw_fire"][tick - table["first"]] == "1" else "1"
++                        checks = cc.Checks()
++                        cc.check_execution(edges, manual, checks)
++                        self.assertSemanticError(checks, "WAIT branch-native raw fire")
++                        self.assertSemanticError(checks, "finite branch-native raw fire predicate")
++
++    def test_fetch_final_fill_ordinary_END_and_unknown_raw_fire(self):
++        for branch, table in BRANCH_TABLES.items():
++            for variant in (0, 1):
++                manual = cc.manual_authority(branch, variant)
++                mutations = [(1, "1"), (manual["record_bytes"] + 2, "1"),
++                             (manual["expected"]["actions"][0]["tick"], "0"),
++                             (manual["expected"]["terminal"]["tick"], "0"),
++                             (table["first"], "x"), (table["last"], "z")]
++                for tick, value in mutations:
++                    with self.subTest(branch=branch, variant=variant, tick=tick, value=value):
++                        manual, edges = self.clean_execution(branch, variant)
++                        edges[tick - 1]["pre"]["fire"] = value
++                        checks = cc.Checks()
++                        cc.check_execution(edges, manual, checks)
++                        self.assertSemanticError(checks, "finite branch-native raw fire predicate")
++
++    def test_each_OLD_WAIT_eligibility_witness_remains_required(self):
++        mutations = dict(running=0, held_valid=0, row=0, pc=1, run_ticks=0, now22=1,
++                         static_illegal=1, static_bounds=1, D=1, due_valid=1,
++                         L=1801, limit_valid=0, stop=1, clear=1, reject_now=1,
++                         reject_reason=19, global_veto=1)
++        for branch, table in BRANCH_TABLES.items():
++            for variant in (0, 1):
++                manual = cc.manual_authority(branch, variant)
++                for field, value in mutations.items():
++                    with self.subTest(branch=branch, variant=variant, field=field):
++                        ticks = wait_witness(manual)
++                        clean = cc.Checks()
++                        cc.check_wait(ticks, manual, clean)
++                        self.assertClean(clean)
++                        put(ticks[table["first"]]["pre"], **{field: value})
++                        checks = cc.Checks()
++                        cc.check_wait(ticks, manual, checks)
++                        self.assertSemanticError(checks, "WAIT OLD eligibility witnesses " + field)
++                ticks = wait_witness(manual)
++                del ticks[table["first"] + 4]
++                checks = cc.Checks()
++                cc.check_wait(ticks, manual, checks)
++                self.assertSemanticError(checks, "missing finite WAIT resident edge")
++
++    def test_WAIT_sample_false_retry_count_E_L_mutations(self):
++        for branch, table in BRANCH_TABLES.items():
++            for variant in (0, 1):
++                mutations = [(3, "pre", "observed", 0, "WAIT consumes OLD input pin1"),
++                             (0, "post", "wait_seen", 1, "WAIT local continuous interval wait_seen"),
++                             (3, "post", "wait_count", 1, "WAIT local continuous interval wait_count"),
++                             (5, "post", "wait_seen", 1, "WAIT local continuous interval wait_seen"),
++                             (5, "post", "wait_count", 1, "WAIT local continuous interval wait_count"),
++                             (6, "pre", "wait_seen", 1, "WAIT OLD retry/count/limit wait_seen"),
++                             (6, "pre", "wait_count", 1, "WAIT OLD retry/count/limit wait_count"),
++                             (7, "post", "E", table["first"] + 3, "WAIT first-match/retry stamp E"),
++                             (9, "post", "E", table["last"], "WAIT first-match/retry stamp E"),
++                             (2, "post", "E", table["first"] + 2, "WAIT first-match/retry stamp E"),
++                             (5, "post", "L", 1801, "WAIT first-match/retry stamp L"),
++                             (5, "post", "limit_valid", 0, "WAIT first-match/retry stamp limit_valid"),
++                             (8, "pre", "E", table["first"] + 3, "WAIT OLD retry/count/limit E")]
++                for offset, side, field, value, predicate in mutations:
++                    with self.subTest(branch=branch, variant=variant, offset=offset, side=side, field=field):
++                        manual, edges = self.clean_execution(branch, variant)
++                        put(edges[table["first"] + offset - 1][side], **{field: value})
++                        checks = cc.Checks()
++                        cc.check_execution(edges, manual, checks)
++                        self.assertSemanticError(checks, predicate)
++
++    def test_WAIT_early_stuck_wrong_and_missing_retirement_consequences(self):
++        for branch, table in BRANCH_TABLES.items():
++            for variant in (0, 1):
++                mutations = [(offset, field, value) for offset in (0, 3, 4, 5, 7, 8)
++                             for field, value in (("held_valid", 0), ("pc", table["successor_pc"]))]
++                mutations += [(9, "held_valid", 1), (9, "pc", table["wait_pc"]), (9, "pc", 0)]
++                for offset, field, value in mutations:
++                    with self.subTest(branch=branch, variant=variant, offset=offset, field=field, value=value):
++                        manual, edges = self.clean_execution(branch, variant)
++                        put(edges[table["first"] + offset - 1]["post"], **{field: value})
++                        checks = cc.Checks()
++                        cc.check_execution(edges, manual, checks)
++                        self.assertSemanticError(checks, "WAIT finite committed residency/successor " + field)
++                        self.assertSemanticError(checks, "finite held fill/retirement lifetime " + field)
++                manual, edges = self.clean_execution(branch, variant)
++                del edges[table["first"] + 3]
++                checks = cc.Checks()
++                cc.check_execution(edges, manual, checks)
++                self.assertSemanticError(checks, "fixed complete RUN window")
++                self.assertSemanticError(checks, "missing finite WAIT resident edge")
++                manual, edges = self.clean_execution(branch, variant)
++                put(edges[table["first"] - 1]["pre"], pc=table["wait_pc"] + 1)
++                checks = cc.Checks()
++                cc.check_execution(edges, manual, checks)
++                self.assertSemanticError(checks, "actual native byte PC alignment/extent")
++
++    def test_next_fetch_and_manual_response_mutations(self):
++        for branch, table in BRANCH_TABLES.items():
++            for variant in (0, 1):
++                for tick, field, value in ((table["last"], "fetch_request", 1),
++                                           (table["next_request"], "fetch_request", 0),
++                                           (table["next_request"] + 1, "fetch_request", 1),
++                                           (table["next_request"], "fetch_address", table["successor_pc"] + 1)):
++                    with self.subTest(branch=branch, variant=variant, tick=tick, field=field):
++                        manual, edges = self.clean_execution(branch, variant)
++                        put(edges[tick - 1]["pre"], **{field: value})
++                        checks = cc.Checks()
++                        cc.check_execution(edges, manual, checks)
++                        self.assertSemanticError(checks, "finite request schedule/byte PC")
++                for tick, side, field, value, predicate in (
++                        (2, "post", "fetch_response_lane", 1, "registered native byte read fetch_response_lane"),
++                        (3, "pre", "fetch_response_valid", 0, "OLD native byte response fetch_response_valid"),
++                        (3, "pre", "fetch_response_data", 255, "OLD native byte response fetch_response_data"),
++                        (3, "post", "fetch_assembled", 2, "R+2 OLD response assembly fetch_assembled")):
++                    manual, edges = self.clean_execution(branch, variant)
++                    put(edges[tick - 1][side], **{field: value})
++                    checks = cc.Checks()
++                    cc.check_execution(edges, manual, checks)
++                    self.assertSemanticError(checks, predicate)
++
++    def test_END_separate_veto_and_terminal_consequences(self):
++        mutations = [("pre", "global_veto", 0, "END native action and terminal veto global_veto"),
++                     ("post", "held_valid", 1, "END cancels held record without ordinary successor held_valid"),
++                     ("post", "pc", 0, "END cancels held record without ordinary successor pc"),
++                     ("post", "pin_oe", 1, "END02 terminal/STAMP pin_oe"),
++                     ("post", "done", 0, "END02 terminal/STAMP done"),
++                     ("post", "rx_pending", 1, "terminal cancels all pending valid state rx_pending"),
++                     ("post", "fetch_busy", 1, "terminal cancels all pending valid state fetch_busy")]
++        for branch in BRANCH_TABLES:
++            for variant in (0, 1):
++                for side, field, value, predicate in mutations:
++                    manual, edges = self.clean_execution(branch, variant)
++                    terminal = manual["expected"]["terminal"]["tick"]
++                    self.assertEqual(edges[terminal - 1]["pre"]["fire"], "1")
++                    self.assertEqual(edges[terminal - 1]["pre"]["global_veto"], "1")
++                    put(edges[terminal - 1][side], **{field: value})
++                    checks = cc.Checks()
++                    cc.check_execution(edges, manual, checks)
++                    self.assertSemanticError(checks, predicate)
++                manual, edges = self.clean_execution(branch, variant)
++                put(edges[-1]["post"], shift=23)
++                checks = cc.Checks()
++                cc.check_execution(edges, manual, checks)
++                self.assertSemanticError(checks, "terminal tail ordinary write veto: shift")
++
++    def test_nonterminal_veto_and_unsolicited_write_mutations(self):
++        for branch in BRANCH_TABLES:
++            for variant in (0, 1):
++                mutations = [("pre", field, 1, "no unexpected terminal safety condition " + field)
++                             for field in ("stop", "clear", "reject_now")]
++                mutations += [("pre", "global_veto", 1, "ordinary RUN not vetoed global_veto"),
++                              ("post", "shift", 1, "ordinary/automatic write forbidden: shift"),
++                              ("post", "loop1", 1, "no automatic TX/unused loop write loop1"),
++                              ("post", "consumed_tx", 1, "no automatic TX/unused loop write consumed_tx"),
++                              ("post", "rx_count", 1, "RX prefix only snapshot/commit+1 rx_count")]
++                for side, field, value, predicate in mutations:
++                    manual, edges = self.clean_execution(branch, variant)
++                    put(edges[0][side], **{field: value})
++                    checks = cc.Checks()
++                    cc.check_execution(edges, manual, checks)
++                    self.assertSemanticError(checks, predicate)
++
++    def test_four_case_identity_fixture_and_program_mutations(self):
++        for name in cc.CASE_HASHES:
++            original_path = HERE / "common/cases" / name
++            original = json.loads(original_path.read_text())
++            case_path = self.directory / "cases" / name
++            case_path.parent.mkdir(parents=True, exist_ok=True)
++            program_path = (case_path.parent / original["program"]).resolve()
++            program_path.parent.mkdir(parents=True, exist_ok=True)
++            program_path.write_bytes((original_path.parent / original["program"]).read_bytes())
++            case_path.write_bytes(original_path.read_bytes())
++            checks = cc.Checks()
++            cc.load_case(case_path, checks)
++            self.assertClean(checks)
++            for key, value, predicate in (("branch", "wrong", "case identity"),
++                                           ("fixture", {}, "case exact public fixture"),
++                                           ("expected", {}, "case finite manual landmarks"),
++                                           ("manual_record_words_hex", [], "case manual field words")):
++                changed = copy.deepcopy(original)
++                changed[key] = value
++                case_path.write_text(json.dumps(changed))
++                checks = cc.Checks()
++                cc.load_case(case_path, checks)
++                self.assertSemanticError(checks, predicate)
++            case_path.write_bytes(original_path.read_bytes())
++            program = json.loads(program_path.read_text())
++            program["rows"][0]["gate_wait_limit"] = 999
++            program_path.write_text(json.dumps(program))
++            checks = cc.Checks()
++            cc.load_case(case_path, checks)
++            self.assertSemanticError(checks, "frozen public program source")
++            self.assertSemanticError(checks, "exact public source operands")
++
++    def test_public_VCD_raw_join_clock_and_unknown_to_zero_mutations(self):
++        mapping = {field: "tb." + field for field in cc._helpers.PUBLIC_VCD}
++        codes = {field: chr(33 + index) for index, field in enumerate(mapping)}
++        lines = ["$timescale 1ps $end", "$scope module tb $end"]
++        for field, code in codes.items():
++            lines.append("$var wire %d %s %s $end" % (1 if field == "clk" else SCHEMA["widths"][field], code, field))
++        lines += ["$upscope $end", "$enddefinitions $end", "#0"]
++        lines += ["b0 " + code for code in codes.values()]
++        lines += ["#25000", "1" + codes["clk"], "#25001"]
++        path = self.directory / "raw-public.vcd"
++        path.write_text("\n".join(lines) + "\n")
++        edge = dict(time_ps=25001, pre=values(), post=values())
++        pin = dict(kind="pin", seq=0, time_ps=0, **{field: edge["post"][field] for field in cc._helpers.PIN_FIELDS})
++        clean = cc.Checks()
++        cc.check_vcd(path, mapping, [edge], [pin], SCHEMA, clean)
++        self.assertClean(clean)
++        for side in ("pre", "post"):
++            changed = copy.deepcopy(edge)
++            put(changed[side], raw=1)
++            checks = cc.Checks()
++            cc.check_vcd(path, mapping, [changed], [pin], SCHEMA, checks)
++            self.assertSemanticError(checks, "VCD/" + ("preedge" if side == "pre" else "postedge") + " public join raw")
++        changed = dict(edge, time_ps=25002)
++        checks = cc.Checks()
++        cc.check_vcd(path, mapping, [changed], [pin], SCHEMA, checks)
++        self.assertSemanticError(checks, "native clock/settled timestamp join")
++        unknown_lines = ["bx " + codes["raw"] if line == "b0 " + codes["raw"] else line for line in lines]
++        path.write_text("\n".join(unknown_lines) + "\n")
++        checks = cc.Checks()
++        cc.check_vcd(path, mapping, [edge], [pin], SCHEMA, checks)
++        self.assertSemanticError(checks, "VCD/preedge public join raw")
++        self.assertSemanticError(checks, "VCD/postedge public join raw")
++
++    def test_new_OLD_sample_side_and_RX_commit_sensitivities(self):
++        for branch, table in BRANCH_TABLES.items():
++            for variant in (0, 1):
++                manual, edges = self.clean_execution(branch, variant)
++                edge = edges[table["first"] + 3 - 1]
++                put(edge["pre"], observed=0, raw=0)
++                put(edge["post"], observed=2, raw=2)
++                checks = cc.Checks()
++                cc.check_execution(edges, manual, checks)
++                self.assertSemanticError(checks, "WAIT consumes OLD input pin1")
++                for side, field, value, predicate in (
++                        ("pre", "rx_pending", 0, "OLD RX write slot rx_pending"),
++                        ("pre", "rx_snapshot", 1 - variant, "OLD RX write slot rx_snapshot"),
++                        ("post", "collect", 1, "RX commit+1 clears collect collect"),
++                        ("post", "rx_count", 0, "RX commit+1 clears collect rx_count")):
++                    manual, edges = self.clean_execution(branch, variant)
++                    tick = manual["expected"]["rx_commit_tick"]
++                    self.assertEqual(edges[tick - 1]["pre"]["fire"], "0")
++                    put(edges[tick - 1][side], **{field: value})
++                    checks = cc.Checks()
++                    cc.check_execution(edges, manual, checks)
++                    self.assertSemanticError(checks, predicate)
++
++    def test_END_fetch_tail_E_and_ordinary_retirement_order_mutations(self):
++        for branch in BRANCH_TABLES:
++            for variant in (0, 1):
++                manual, edges = self.clean_execution(branch, variant)
++                terminal = manual["expected"]["terminal"]["tick"]
++                put(edges[terminal - 1]["post"], E=terminal - 1)
++                checks = cc.Checks()
++                cc.check_execution(edges, manual, checks)
++                self.assertSemanticError(checks, "END02 terminal/STAMP E")
++                manual, edges = self.clean_execution(branch, variant)
++                first_action = manual["expected"]["actions"][0]
++                put(edges[first_action["tick"] - 1]["post"], held_valid=1)
++                checks = cc.Checks()
++                cc.check_execution(edges, manual, checks)
++                self.assertSemanticError(checks, "finite committed ordinary retirement ticks/PC/successor order")
++                manual, edges = self.clean_execution(branch, variant)
++                put(edges[manual["expected"]["terminal"]["tick"]]["pre"], fetch_request=1)
++                checks = cc.Checks()
++                cc.check_execution(edges, manual, checks)
++                self.assertSemanticError(checks, "terminal tail no successor fetch fetch_request")
++
++    def test_complete_continuity_width_and_missing_edge_mutations(self):
++        manual, edges = self.clean_execution("A32", 0)
++        pin = dict(kind="pin", seq=len(edges), time_ps=edges[-1]["time_ps"],
++                   **{field: edges[-1]["post"][field] for field in cc._helpers.PIN_FIELDS})
++        checks = cc.Checks()
++        cc.envelope(edges + [pin], SCHEMA, checks)
++        self.assertClean(checks)
++        changed = copy.deepcopy(edges)
++        changed[8]["pre"]["shift"] = "x" * 8
++        checks = cc.Checks()
++        cc.envelope(changed + [pin], SCHEMA, checks)
++        self.assertSemanticError(checks, "pre/post continuity shift")
++        changed = copy.deepcopy(edges)
++        del changed[20]["pre"]["fire"]
++        checks = cc.Checks()
++        cc.envelope(changed + [pin], SCHEMA, checks)
++        self.assertSemanticError(checks, "four-state width fire")
++        changed = copy.deepcopy(edges)
++        changed[20]["pre"]["fire"] = "00"
++        checks = cc.Checks()
++        cc.envelope(changed + [pin], SCHEMA, checks)
++        self.assertSemanticError(checks, "four-state width fire")
++        changed = copy.deepcopy(edges)
++        del changed[24]
++        checks = cc.Checks()
++        cc.envelope(changed + [pin], SCHEMA, checks)
++        self.assertSemanticError(checks, "paired edge sequence")
++        self.assertSemanticError(checks, "clock period")
+ 
+     def test_unknown_is_not_zero_and_four_state_is_retained(self):
+         self.assertIsNone(cc.number("xxxxxxxx"))
+@@ -465,6 +837,19 @@
+         checks = cc.Checks()
+         cc.validate_manifest(manifest_path, case_path, checks, schema_path=HERE / "trace-schema-common-expanded.json")
+         self.assertClean(checks)
++        for omitted_path in (HERE / "test_check_common.py", HERE / "trace-schema-common-expanded.json"):
++            changed = copy.deepcopy(expanded)
++            changed["sources"] = [source for source in changed["sources"] if source["path"] != str(omitted_path)]
++            manifest_path.write_text(json.dumps(changed))
++            checks = cc.Checks()
++            cc.validate_manifest(manifest_path, case_path, checks, schema_path=HERE / "trace-schema-common-expanded.json")
++            self.assertSemanticError(checks, "source freeze omits authority/helper/checker/tests: " + omitted_path.name)
++        stale_schema = copy.deepcopy(expanded)
++        stale_schema["artifacts"]["schema"]["sha256"] = "0" * 64
++        manifest_path.write_text(json.dumps(stale_schema))
++        checks = cc.Checks()
++        cc.validate_manifest(manifest_path, case_path, checks, schema_path=HERE / "trace-schema-common-expanded.json")
++        self.assertSemanticError(checks, "artifact schema: sha256 mismatch")
+         altered_schema = copy.deepcopy(SCHEMA)
+         altered_schema["continuity"].append("gate_wait_limit")
+         schema_path = self.directory / "bad-schema.json"
+
+--- frozen/trace-schema-common-expanded.json
++++ new/trace-schema-common-expanded.json
+@@ -1,5 +1,5 @@
+ {
+-  "schema": "g201-ac-common-expanded-trace-v1",
++  "schema": "g201-ac-common-expanded-trace-input-prefix-branchfire-v2",
+   "period_ps": 50000,
+   "settled_ps": 1,
+   "values": "width-exact binary strings preserving x/z. Zero extension of A row/PC and narrower branch counters is passive; no unknown-to-zero substitution. Uninitialized payload/image datapath remains x until real writes.",
+@@ -325,5 +325,17 @@
+   "timing": "Pre captured active region at positive edge; post captured 1ps later. edge.time_ps is settled capture time (+1ps), so seq timestamps remain nondecreasing with immediate callbacks. edge_id counts all positive edges from sim start. Pin callbacks immediate sensitivity always block with no #0 debounce. seq emitted order is not delta/source-statement causality.",
+   "additional_fields": "Branch-only phase/BYTE/decoder/fault candidate fields allowed, recorded using same width-exact four-state rule. Document mapping in branch README.",
+   "public_loader": "Capture whole simulation from initial clear through public byte preload/seal/arm/start, all RUN clocks, terminal tail and RX drain; no private store force/write. OffRUN rx_re/read_valid must be observed even for empty smoke.",
+-  "pc_units": "byte_address (actual native register), always record-aligned; entry_row is public record index passively zero-extended to8"
++  "pc_units": "byte_address (actual native register), always record-aligned; entry_row is public record index passively zero-extended to8",
++  "branch_specific_fire_contract": {
++    "scope": "Only the four frozen A32/C128 SCALAR input-prefix variants0/1; not C PHASE/BYTE, other cases, or a normalized cross-branch action signal.",
++    "branch_authority": "Selected frozen case filename, exact case/program hashes, and manual record_bytes; never infer branch from captured fire values.",
++    "raw_capture": "fire remains the unchanged passive native one-bit signal in PRE and POST with x/z preserved. Do not map dut.eligible to fire or synthesize a normalized fire field.",
++    "A32": "Native fire is veto-qualified retire_candidate. WAIT progresses on eligible OLD state independently of fire. PRE fire is0 on nine unsuccessful resident edges21..29 and1 at success30; full finite fire set is unchanged frozen action ticks including END.",
++    "C128_SCALAR": "Native fire is veto-qualified action_intent. KIND0 WAIT action_intent remains1 throughout eligible residence57..66; retire_intent equals OLD wait_success. Full finite PRE fire set is frozen action ticks union57..66. This equation does not cover PHASE/BYTE.",
++    "OLD_WAIT_eligibility": "Each resident edge requires OLD running1/held1/literal WAIT row-PC/Now=run_ticks+1/static legal/due_valid0/L1800/limit_valid1/stop0/clear0/reject_now0/reject_reason0/global_veto0. OLD input/count/seen/false/retry/E/L and PC/held lifetime remain separately checked.",
++    "retirement_consequences": "Check committed OLD held1 to POST held0, exact literal successor byte-PC and next-edge fetch schedule independently of fire. These are observable retirement consequences, not direct proof of the fetch registered consume_accepted pulse. Raw fetch/retire intents are not accepted-work evidence.",
++    "END": "END is separate terminal cancellation: PRE fire1/global_veto1; POST PC stays at END/held0, terminal E/status/reason02/release/pending cancellation and frozen tail. A raw fetch_consume0, C raw consume_record1; both canceled, but raw consume/cancel/registered accepted pulse are not required by this81-field schema and are not directly checked here.",
++    "VCD_join_limit": "Unchanged check_trace.check_vcd joins clk and running/pin_value/pin_oe/peer_value/peer_oe/raw/observed only. Fire, PC, held and internal consume/cancel are not independently VCD-joined. Provenance is not an internal VCD join.",
++    "POST_fire": "Captured raw four-state native value, not a retirement receipt; finite raw-fire decision predicates use PRE. No POST fire reinterpretation."
++  }
+ }

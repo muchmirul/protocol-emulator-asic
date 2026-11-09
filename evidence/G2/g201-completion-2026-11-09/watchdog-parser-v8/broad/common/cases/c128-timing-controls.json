@@ -1,0 +1,176 @@
+{
+  "case_id": "c128-timing-controls",
+  "branch": "C128",
+  "status": "authoring-only; root GO and fresh native attempt required",
+  "program": "../programs/c128-timing-controls.json",
+  "capacity_bytes": 256,
+  "entry_row": 0,
+  "manual_record_words_hex": [
+    "01104000000000000000000000000000",
+    "02278001c80000000000000000000000",
+    "033b801f400000000000000000000000",
+    "04480002ac0000000000000000000000",
+    "0550c000600000000000000000000000",
+    "06688005580000000000000000000000",
+    "07790002f80000000000000000000000",
+    "088b803e800000000000000000000000",
+    "099980000c0000000000000000000000",
+    "099ac000040000000000000000000000"
+  ],
+  "manual_image_hex": "000000000000000000000000004010010000000000000000000000c8018027020000000000000000000000401f803b030000000000000000000000ac0200480400000000000000000000006000c05005000000000000000000000058058068060000000000000000000000f8020079070000000000000000000000803e808b0800000000000000000000000c0080990900000000000000000000000400c09a09",
+  "fixture": {
+    "period_ps": 50000,
+    "settled_ps": 1,
+    "clear_edges": 2,
+    "initial_value": 0,
+    "initial_oe": 1,
+    "drive_allow": 1,
+    "open_drain": 0,
+    "tx_bytes": [],
+    "arm_rx_capacity": 0,
+    "initial_peer_value": 0,
+    "initial_peer_oe": 0,
+    "peer_events": [],
+    "run_edges": 285,
+    "terminal_tail_edges": 4,
+    "rx_drain_addresses": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+    ]
+  },
+  "expected": {
+    "actions": [
+      {
+        "tick": 19,
+        "row": 0,
+        "pc": 0
+      },
+      {
+        "tick": 38,
+        "row": 1,
+        "pc": 16
+      },
+      {
+        "tick": 114,
+        "row": 2,
+        "pc": 32
+      },
+      {
+        "tick": 133,
+        "row": 3,
+        "pc": 48
+      },
+      {
+        "tick": 190,
+        "row": 4,
+        "pc": 64
+      },
+      {
+        "tick": 209,
+        "row": 5,
+        "pc": 80
+      },
+      {
+        "tick": 228,
+        "row": 6,
+        "pc": 96
+      },
+      {
+        "tick": 247,
+        "row": 7,
+        "pc": 112
+      },
+      {
+        "tick": 266,
+        "row": 8,
+        "pc": 128
+      },
+      {
+        "tick": 285,
+        "row": 9,
+        "pc": 144
+      }
+    ],
+    "timing_landmarks": [
+      {
+        "tick": 19,
+        "E": 19
+      },
+      {
+        "tick": 38,
+        "D": 114,
+        "due_valid": 1
+      },
+      {
+        "tick": 114,
+        "due_valid": 0,
+        "E": 19,
+        "note": "WCFG17 does not bypass due; heldrow2 stalls untilD"
+      },
+      {
+        "tick": 133,
+        "D": 190,
+        "due_valid": 1
+      },
+      {
+        "tick": 190,
+        "E": 190,
+        "due_valid": 0,
+        "pin_value": 1
+      },
+      {
+        "tick": 209,
+        "L": 342,
+        "limit_valid": 1
+      },
+      {
+        "tick": 228,
+        "L": 380,
+        "limit_valid": 1
+      },
+      {
+        "tick": 247,
+        "L": 380,
+        "limit_valid": 1,
+        "gate_wait_limit": 2000,
+        "wait_reason": 0
+      },
+      {
+        "tick": 266,
+        "due_valid": 0,
+        "limit_valid": 0
+      },
+      {
+        "tick": 285,
+        "E": 285
+      }
+    ],
+    "terminal": {
+      "tick": 285,
+      "running": 0,
+      "done": 1,
+      "fault": 0,
+      "reason": 1,
+      "run_ticks": 285,
+      "rx_count": 0,
+      "consumed_tx": 0,
+      "pin_value": 0,
+      "pin_oe": 0
+    }
+  },
+  "derivation": "NOP STAMP establishesE=g. TABS due6g delays nonbypassWCFG until6g. TEVT oldE+9g setsD10g; GPIO at10g stampsE. LIMITABS18g replacedbyLIMITEVT oldE+10g=20g. Same-reasonWCFG underLallowed; TCLEAR disarmsbeforeEND15g. No DUToutcomes/assemblerimports."
+}

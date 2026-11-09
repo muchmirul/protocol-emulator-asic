@@ -1,0 +1,213 @@
+{
+  "schema": "g201-ac-residual-short-public-adapter-contract-v1",
+  "status": "AUTHORING ONLY; parent checker and root native authorization required",
+  "case_selection": [
+    "/home/dev/protocol-emulator-asic/examples/g2-evaluation-harness/ac-execution-independent/residual/short/cases/a32-static13-before-due.json",
+    "/home/dev/protocol-emulator-asic/examples/g2-evaluation-harness/ac-execution-independent/residual/short/cases/a32-bounds14-next-outside-image.json",
+    "/home/dev/protocol-emulator-asic/examples/g2-evaluation-harness/ac-execution-independent/residual/short/cases/a32-cold-capacity-128-last-entry.json",
+    "/home/dev/protocol-emulator-asic/examples/g2-evaluation-harness/ac-execution-independent/residual/short/cases/a32-cold-capacity-256-last-entry.json",
+    "/home/dev/protocol-emulator-asic/examples/g2-evaluation-harness/ac-execution-independent/residual/short/cases/c128-static13-before-due.json",
+    "/home/dev/protocol-emulator-asic/examples/g2-evaluation-harness/ac-execution-independent/residual/short/cases/c128-bounds14-untaken-alt.json",
+    "/home/dev/protocol-emulator-asic/examples/g2-evaluation-harness/ac-execution-independent/residual/short/cases/c128-cold-capacity-128-last-entry.json",
+    "/home/dev/protocol-emulator-asic/examples/g2-evaluation-harness/ac-execution-independent/residual/short/cases/c128-cold-capacity-256-last-entry.json"
+  ],
+  "case_source_contract": {
+    "program_field": "Exact source path relative to case directory; legal rows JSON only; strict assembler before any patch",
+    "source_sha256_field": "public_producer_contract.source_sha256",
+    "negative_case_selector": "Explicit nonempty producer_patches on selected case BEFORE production; never try assembler then raw fallback",
+    "patches": "Each element has EXACT keys byte_offset and value, unique absolute image offset; integer offset within original length; value0..255. No row-relative offsets or bit-level hidden repair.",
+    "original_proof_fields": [
+      "producer_manual_record_words_hex",
+      "producer_manual_image_hex"
+    ],
+    "final_proof_fields": [
+      "manual_record_words_hex",
+      "manual_image_hex"
+    ],
+    "proof_only": "Independent expected forms are comparison inputs only. Public producer must consume only case.program legal source; never manual oracle words/bytes."
+  },
+  "official_assembler_outputs": {
+    "suffixes": {
+      "bin": ".bin",
+      "hex": ".hex",
+      "rows": ".rows.hex",
+      "metadata": ".meta.json"
+    },
+    "required_joins": [
+      "source_sha256 equals exact frozen legal public program source SHA256",
+      "image_sha256 joins actual .bin bytes",
+      "actual .hex is exact little-endian byte stream",
+      "actual .rows.hex is one width-exact record per committed row",
+      "metadata.rows carries each actual assembled word and its original legal fields",
+      "all original words/binary match independent producer_manual_* oracle before patch"
+    ],
+    "no_execution_or_acceptance_credit": true
+  },
+  "A32_public_patch": {
+    "status": "Approved common public producer interface, not executed by author",
+    "adapter": "/home/dev/protocol-emulator-asic/examples/g2-evaluation-harness/a32-execution/patch_public_image.py",
+    "sha256": "1da41076cae643ee82cef744154fb0f4ca21407773ab6dd85e790881812f9b1b",
+    "branches": [
+      "A32"
+    ],
+    "CLI": [
+      "--case CASE",
+      "--input-prefix ORIGINAL_PREFIX",
+      "--output-prefix NEW_PREFIX",
+      "--receipt NEW_RECEIPT"
+    ],
+    "selection": "Only cases with nonempty producer_patches; no output overwrite; preserve all original files",
+    "post_metadata_key": "producer_patch",
+    "kind": "declared_public_byte_patches_after_strict_assembly",
+    "producer_patch_fields": [
+      "kind",
+      "case",
+      "assembled_inputs",
+      "patches",
+      "applied_bytes",
+      "changed_rows",
+      "source_sha256_unchanged",
+      "warning"
+    ],
+    "assembled_inputs_keys": [
+      "bin",
+      "hex",
+      "rows",
+      "metadata"
+    ],
+    "artifact_object_exact_keys": [
+      "path",
+      "sha256"
+    ],
+    "changed_rows_fields": [
+      "row",
+      "before_word_hex",
+      "after_word_hex"
+    ],
+    "applied_bytes_fields": [
+      "byte_offset",
+      "before",
+      "after"
+    ],
+    "post_changed_row": "Preserve original_assembled_fields verbatim; update word/arg/next/stamp/op=RAW_PATCHED/raw_opcode per approved adapter. Original legal op is NOP for static13 and END for A bounds14.",
+    "receipt_schema": "g201-a32-public-image-patch-receipt-v1",
+    "receipt_fields": [
+      "schema",
+      "case",
+      "assembler_outputs_preserved",
+      "postpatch_outputs",
+      "declared_patches",
+      "applied_bytes",
+      "changed_rows",
+      "source_sha256_unchanged",
+      "hardware_loading"
+    ],
+    "attempt_roles_required": [
+      "assembled_image_bin",
+      "assembled_image_hex",
+      "assembled_image_rows",
+      "assembled_image_metadata",
+      "public_image_patch"
+    ],
+    "join": "Do not require obsolete raw_patch metadata. Compare exact original/final words from manual case oracle, source_sha256 preservation, actual declared byte delta, full after-image SHA256, metadata rows, and receipt hashes."
+  },
+  "C128_public_patch": {
+    "status": "BLOCKED: approved A32 patcher rejects branch!=A32; no C128 counterpart selected",
+    "affected_case_ids": [
+      "c128-static13-before-due",
+      "c128-bounds14-untaken-alt"
+    ],
+    "required_before_GO": [
+      "Root/owner approves explicit C128 declared byte patch materializer and exact receipt/schema, frozen with case/assembler/source/metadata",
+      "128-bit words,16-byte records, full length preserved, original SCALAR fields retained verbatim, final row marked patched, no strict-assembly legal-encoding claim for final rows",
+      "Same whole-image original/final/source hashes and exact byte receipt facts; no invented assembler negative interface",
+      "Alternatively root explicitly extends narrow raw-source permission to residual in a new disposition and separately freezes that different producer; current permission does not extend"
+    ],
+    "exact_manual_deltas": {
+      "c128-static13-before-due": {
+        "patches": [
+          {
+            "byte_offset": 30,
+            "value": 12
+          }
+        ],
+        "before_words": [
+          "01178002800000000000000000000000",
+          "00000000000000000000000000000000"
+        ],
+        "after_words": [
+          "01178002800000000000000000000000",
+          "000c0000000000000000000000000000"
+        ]
+      },
+      "c128-bounds14-untaken-alt": {
+        "patches": [
+          {
+            "byte_offset": 14,
+            "value": 23
+          }
+        ],
+        "before_words": [
+          "00070000000000000000000000000000"
+        ],
+        "after_words": [
+          "00170000000000000000000000000000"
+        ]
+      }
+    },
+    "forbidden": [
+      "Run A32 patcher on C with format fallback",
+      "Pass raw_record_words_hex as residual legal source",
+      "Assemble illegal OP18/invalid target and treat expected rejection as image",
+      "Write/force DUT memory privately"
+    ]
+  },
+  "cold_public_production": {
+    "affected_case_ids": [
+      "a32-cold-capacity-128-last-entry",
+      "a32-cold-capacity-256-last-entry",
+      "c128-cold-capacity-128-last-entry",
+      "c128-cold-capacity-256-last-entry"
+    ],
+    "contract": "Strict assemble all explicit rows, load all bytes once through public image_we addresses0..capacity-1 in order, seal exact capacity, TXinitialized0, ARM count0/capacity0, START checked final entry. No patch, no array reset, no padding substitution, no aliases, no claim to test all rows by one END.",
+    "legal_row_counts": {
+      "A32_128": 32,
+      "A32_256": 64,
+      "C128_128": 8,
+      "C128_256": 16
+    }
+  },
+  "fixture": {
+    "trace_schema": {
+      "path": "/home/dev/protocol-emulator-asic/examples/g2-evaluation-harness/ac-execution-independent/broad/trace-schema-common-expanded.json",
+      "sha256": "74c60261550a391b9d5ca6835ab9660da2fc3b2b9955105f22fc9a84f907d607"
+    },
+    "period_ps": 50000,
+    "first_posedge_ps": 25000,
+    "settled_ps": 1,
+    "clear_edges": 2,
+    "start_global_edge": "6+actual_committed_image_bytes+initialized_TX_bytes; all these cases TX0",
+    "capture_edges": "start_global_edge+case.fixture.run_edges+4+16",
+    "post_START": "Elapsed0, initial_value0 initial_oe1 drive_allow1 open_drain0; peer_value0 peer_oe0; no RUN host/peer/STOP events",
+    "full_schedule": "Public clear/preload/seal/ARM/START; every RUN clock through planned terminal (g or2g), four further offRUN clocks, then addresses0..15 one per fixed offRUN clock. Do not terminate capture based on actual done/fault/PC/fire.",
+    "trace": "Full paired 81-field pre/post from initial clear through terminal+tail+drain; immediate four-state pin callbacks; full-clock VCD through final drain. Preserve x/z, actual byte PC, actual read/response/final assembly/held-valid.",
+    "no_state_driven_stimulus": true
+  },
+  "expected_API": {
+    "actions": "Accepted actions/retirements only: static TABS atg; bounds none; cold END atg",
+    "fetch_arrivals": "First decision with OLD complete held row (accepted action/retirement or static fault), g=7A/19C for first fetch;2g=14A/38C for second. Post final-fill/held-valid is one tick earlier. Includes row that faults.",
+    "terminal": "Defined status/reason/run_ticks/RX/TX/pins plus retained E/D/L. Cold due_valid=limit_valid0. Static/bounds terminal comparison validity unspecified; do not assume clear or retained flags.",
+    "timing_post_tracks": "Inclusive post-edge RUN tick spans; preterminal tracks define armed future D. Parent may add dynamic _case_path only in memory, never mutate frozen case.",
+    "fault_landmark": "PRE oldRUN1, Now, complete old held row, static flags, selected reason, fire0, reject/globalveto1. No consume/ordinary writes; post fault and release.",
+    "rx_drain": "All16 addresses read_valid0; invalid rx_read_data unconstrained because arrays unreset"
+  },
+  "required_missing_attempt_artifacts": [
+    "Actual strict assembler source/output provenance and commands",
+    "Actual postpatch metadata and receipt for negative images",
+    "Native manifest bound to full frozen source hierarchy/profile/schema/checker/cases/config/tools/cost inventory",
+    "Root per-attempt GO",
+    "Native paired trace, immediate callbacks, full VCD, command exits/stdout/stderr and independent external checker result"
+  ],
+  "no_GO": true,
+  "no_constants_changed": true
+}

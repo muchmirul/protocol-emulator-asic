@@ -5,6 +5,13 @@
 **Start here:** [Current project context, latest attempt and next step](PROJECT_CONTEXT.md)
 · [Work log](docs/work-log.md). Read these before resuming work; current
 engineering scope/authority is recorded there and in the linked live decisions.
+The [current task progress mirror](docs/project-progress.md) matches Notion's
+G2 task statuses and separates completed evidence from remaining development.
+
+G2.01 bounded candidate semantics, reusable harness and all-three finite execution
+review are complete. See the [completion report](evidence/G2/g201-completion-2026-11-09/completion-report.md).
+G2 remains Blocked: full protocol mappings, feasibility and architecture selection
+are unfinished.
 
 This local repository is the Jane Street protocol-emulator development baseline.
 The RTL is the [G0.03 counter smoke-test fixture](docs/g003-smoke-test.md).

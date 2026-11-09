@@ -1,0 +1,96 @@
+{
+  "created_utc": "2026-11-09T01:52:59.067807+00:00",
+  "scope": "Execute reviewed32 synthetic checker tests only; old campaign remains untouched",
+  "source_review_sha256": "817f19c6ab47c875cafcd72722181654e394f58ed1b20ad95b3660f1144254d1",
+  "files": [
+    {
+      "path": "README.md",
+      "sha256": "665e1962802b3a0964c6bef926b49d2e54b4c3502341bc79d32f0ecf7ad050b5",
+      "bytes": 5362
+    },
+    {
+      "path": "broad/check_common.py",
+      "sha256": "0cccd5a03c2df098cea389388115dcdc307df4a1069af40d56d6f279e73e8488",
+      "bytes": 40926
+    },
+    {
+      "path": "broad/common/cases/a32-input-prefix-0.json",
+      "sha256": "576e9d476858762d720a874b7e8e6913330d8e5e32ebe9847a98536645eedf1c",
+      "bytes": 5061
+    },
+    {
+      "path": "broad/common/cases/a32-input-prefix-1.json",
+      "sha256": "faa3fc113e791a99438259ce5606ceb8c6c47105c2abdf2b40c7a8db7ad61074",
+      "bytes": 4914
+    },
+    {
+      "path": "broad/common/cases/c128-input-prefix-0.json",
+      "sha256": "0072d5a8dc833d79374437334a05794f082bdd8ba0c5c5d540fdc9827792b380",
+      "bytes": 5868
+    },
+    {
+      "path": "broad/common/cases/c128-input-prefix-1.json",
+      "sha256": "c04eda718886f58babd192fe1a835ec4389e1604dbb89a8181395dc6362a53b2",
+      "bytes": 5721
+    },
+    {
+      "path": "broad/common/programs/a32-input-prefix.json",
+      "sha256": "af8b900c9aa72b5773ac2c63483a4387ed30bc40039b979691fc1d11efe318b0",
+      "bytes": 1411
+    },
+    {
+      "path": "broad/common/programs/c128-input-prefix.json",
+      "sha256": "9103af821831bc75d91f8a8bbbb6c8edaa5843ba06b565cc3eadbf0f1b1bced1",
+      "bytes": 2244
+    },
+    {
+      "path": "broad/test_check_common.py",
+      "sha256": "fa04ccb82544d55d5edc042d1480e6a786d9e6e070448e0708dff3d044beded8",
+      "bytes": 52030
+    },
+    {
+      "path": "broad/trace-schema-common-expanded.json",
+      "sha256": "706173ea398a6d023c254e8aed1290180a76a6b8ac9ca11ee863ccc3a0abb3bd",
+      "bytes": 9577
+    },
+    {
+      "path": "check_trace.py",
+      "sha256": "590ef2675d6bd745d76d6f641c0c8ef70e2e31990f031af17287fefb7e81ff83",
+      "bytes": 29174
+    },
+    {
+      "path": "source-closure.json",
+      "sha256": "f0481102049dee6e71fa847fe676b9e3f286e1c8a95764c2760e8d75dd25385e",
+      "bytes": 45413
+    },
+    {
+      "path": "source-diff.patch",
+      "sha256": "3216e845567c9dd28dcaf7d3b00c8b7fbbddbc43048a7d66f92d9519a1241c94",
+      "bytes": 43060
+    },
+    {
+      "path": "trace-schema.json",
+      "sha256": "b4aba16dfc1dad9d8bbca7b49c2faccf56c5c14b8cdfeac5cb0f343f4be4930f",
+      "bytes": 6883
+    }
+  ],
+  "argv": [
+    "/usr/bin/python3",
+    "-I",
+    "-S",
+    "-B",
+    "/home/dev/protocol-emulator-asic/evidence/G2/g201-completion-2026-11-09/checker-baseline32/broad/test_check_common.py",
+    "-f"
+  ],
+  "environment": {
+    "HOME": "/home/dev/protocol-emulator-asic/evidence/G2/g201-completion-2026-11-09/home",
+    "TMPDIR": "/home/dev/protocol-emulator-asic/evidence/G2/g201-completion-2026-11-09/tmp",
+    "LANG": "C",
+    "LC_ALL": "C",
+    "TZ": "UTC"
+  },
+  "expected": "32 named tests, OK, exit0; all copied source hashes unchanged",
+  "writes": "Only new copy synthetic-output temporary fixtures and new raw logs; cleanup may remove fabricated per-test files",
+  "review": "Existing independent source review applies to identical14 source files. Current agent reviewed supported shell/argv/env/log execution; this is not a new independent human review. No hermetic/sandbox claim. No target cache writes with -B.",
+  "failure": "Preserve raw logs and result; do not relabel a failure or overwrite this attempt."
+}

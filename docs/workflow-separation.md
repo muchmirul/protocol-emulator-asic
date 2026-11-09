@@ -1,5 +1,14 @@
 # Independent workflow and archived CPU experiment
 
+Current checkpoint — November 9, 2026: G2.01 bounded semantics/harness and finite
+all-three execution review are complete. See the
+[completion report](../evidence/G2/g201-completion-2026-11-09/completion-report.md)
+and [current context](../PROJECT_CONTEXT.md). G2 remains Blocked/unpassed;
+full mappings, feasibility and architecture selection remain unfinished. The
+separation record below describes October18; its statement that an executable
+evaluator is absent is historical. The archive boundary and G0 ASIC selection
+remain in force.
+
 Date: 2026-10-18. Owner requested separation of the earlier AI-generated
 implementation from the independent, Notion-tracked engineering workflow.
 

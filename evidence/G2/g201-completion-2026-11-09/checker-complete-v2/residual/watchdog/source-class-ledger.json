@@ -1,0 +1,65 @@
+{
+  "schema": "g201-ac-residual-watchdog-source-class-ledger-v1",
+  "status": "independent authoring only; adapter blocker; no native GO or acceptance",
+  "cases": [
+    {
+      "case_id": "a32-watchdog-2m",
+      "branch": "A32",
+      "program": "../programs/a32-watchdog-2m.json",
+      "manual_word": "00000000",
+      "image_sha256": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119",
+      "capacity_bytes": 128,
+      "entry_row": 0,
+      "watchdog_run_edges": 2000000,
+      "landmark_count": 313,
+      "last_action_tick": 1999998,
+      "last_request_tick": 1999999,
+      "native_status": "not run"
+    },
+    {
+      "case_id": "c128-watchdog-2m",
+      "branch": "C128",
+      "program": "../programs/c128-watchdog-2m.json",
+      "manual_word": "00000000000000000000000000000000",
+      "image_sha256": "374708fff7719dd5979ec875d56cd2286f6d3cf7ec317a3b25632aab28ec37bb",
+      "capacity_bytes": 128,
+      "entry_row": 0,
+      "watchdog_run_edges": 2000000,
+      "landmark_count": 325,
+      "last_action_tick": 1999997,
+      "last_request_tick": 1999998,
+      "native_status": "not run"
+    }
+  ],
+  "covered_by_authored_expectations_only": [
+    "Official-schema legal NOP selfloop delivery gap A7/C19",
+    "Manual zero image and public whole-byte preload",
+    "Exact 2M oldRUN terminal reason10hex/run_ticks2M/actual pin release",
+    "Pending image fetch cancellation (A no old response; C valid lane0 discarded)",
+    "No ordinary datapath/timer/loop/payload writes; E/D/L0",
+    "Fixed bounded paired landmarks/time0 unfiltered callbacks/fullcontinuousVCD contract",
+    "Exact native everyedge assertion groups/counts and bound receipt contract"
+  ],
+  "missing_until_fresh_authorized_native": [
+    "Root per-attempt GO",
+    "Full longrun adapter fixed calendar",
+    "Native everyedge assertion implementation/source freeze",
+    "Full unbroken clock/public-signal VCD from0 throughdrain",
+    "Raw immediate unfiltered callback trace",
+    "Native counters/failures/receipt bound to fullsource/log/actualsimulationexit",
+    "Independent checker boundedlandmark proof result"
+  ],
+  "not_covered": [
+    "Full independent2M-edge correctness proof",
+    "256byte capacity",
+    "Non-NOP instruction classes",
+    "Protocol/physical/CDC/reset/host-framing/silicon",
+    "G2.01/all-three acceptance"
+  ],
+  "assumptions": [
+    "Exactly public 50ns/1ps synchronous ideal conditioned fixture",
+    "PullupFF peerOE00, no host/peer/STOPcommands duringRUN",
+    "1based edgeIDs firstposedge25000/settled25001, STARTR+6"
+  ],
+  "constants_changed": []
+}

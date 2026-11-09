@@ -1,0 +1,284 @@
+{
+  "case_id": "c128-input-prefix-0",
+  "branch": "C128",
+  "status": "authoring-only; root GO and fresh native attempt required",
+  "program": "../programs/c128-input-prefix.json",
+  "capacity_bytes": 256,
+  "entry_row": 0,
+  "manual_record_words_hex": [
+    "011b801f400000000000000000000000",
+    "0228801c200000000000000000000000",
+    "033a40020c0000000000000000000000",
+    "04498000080000000000000000000000",
+    "05558010100000000000000000000000",
+    "066500003c0000000000000000000000",
+    "07970000280000000000000000000000",
+    "08808000600000000000000000000000",
+    "09904000000000000000000000000000",
+    "0aa18004000000000000000000000000",
+    "0bb60000400000000000000000000000",
+    "0cc38000100000000000000000000000",
+    "0db68000000000000000000000000000",
+    "0ee40000000000000000000000000000",
+    "0ff48000000000000000000000000000",
+    "0ffac000080000000000000000000000"
+  ],
+  "manual_image_hex": "0000000000000000000000401f801b010000000000000000000000201c80280200000000000000000000000c02403a03000000000000000000000008008049040000000000000000000000101080550500000000000000000000003c000065060000000000000000000000280000970700000000000000000000006000808008000000000000000000000000004090090000000000000000000000000480a10a0000000000000000000000400000b60b0000000000000000000000100080c30c0000000000000000000000000080b60d0000000000000000000000000000e40e0000000000000000000000000080f40f00000000000000000000000800c0fa0f",
+  "fixture": {
+    "period_ps": 50000,
+    "settled_ps": 1,
+    "clear_edges": 2,
+    "initial_value": 0,
+    "initial_oe": 1,
+    "drive_allow": 1,
+    "open_drain": 0,
+    "tx_bytes": [],
+    "arm_rx_capacity": 2,
+    "initial_peer_value": 0,
+    "initial_peer_oe": 6,
+    "peer_events": [
+      {
+        "after_run_tick": 58,
+        "peer_value": 2,
+        "peer_oe": 6
+      },
+      {
+        "after_run_tick": 60,
+        "peer_value": 0,
+        "peer_oe": 6
+      },
+      {
+        "after_run_tick": 62,
+        "peer_value": 2,
+        "peer_oe": 6
+      }
+    ],
+    "run_edges": 579,
+    "terminal_tail_edges": 4,
+    "rx_drain_addresses": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+    ]
+  },
+  "expected": {
+    "actions": [
+      {
+        "tick": 19,
+        "row": 0,
+        "pc": 0
+      },
+      {
+        "tick": 38,
+        "row": 1,
+        "pc": 16
+      },
+      {
+        "tick": 66,
+        "row": 2,
+        "pc": 32
+      },
+      {
+        "tick": 85,
+        "row": 3,
+        "pc": 48
+      },
+      {
+        "tick": 104,
+        "row": 4,
+        "pc": 64
+      },
+      {
+        "tick": 123,
+        "row": 5,
+        "pc": 80
+      },
+      {
+        "tick": 142,
+        "row": 6,
+        "pc": 96
+      },
+      {
+        "tick": 161,
+        "row": 7,
+        "pc": 112
+      },
+      {
+        "tick": 180,
+        "row": 8,
+        "pc": 128
+      },
+      {
+        "tick": 199,
+        "row": 9,
+        "pc": 144
+      },
+      {
+        "tick": 218,
+        "row": 10,
+        "pc": 160
+      },
+      {
+        "tick": 237,
+        "row": 11,
+        "pc": 176
+      },
+      {
+        "tick": 256,
+        "row": 12,
+        "pc": 192
+      },
+      {
+        "tick": 275,
+        "row": 11,
+        "pc": 176
+      },
+      {
+        "tick": 294,
+        "row": 12,
+        "pc": 192
+      },
+      {
+        "tick": 313,
+        "row": 11,
+        "pc": 176
+      },
+      {
+        "tick": 332,
+        "row": 12,
+        "pc": 192
+      },
+      {
+        "tick": 351,
+        "row": 11,
+        "pc": 176
+      },
+      {
+        "tick": 370,
+        "row": 12,
+        "pc": 192
+      },
+      {
+        "tick": 389,
+        "row": 11,
+        "pc": 176
+      },
+      {
+        "tick": 408,
+        "row": 12,
+        "pc": 192
+      },
+      {
+        "tick": 427,
+        "row": 11,
+        "pc": 176
+      },
+      {
+        "tick": 446,
+        "row": 12,
+        "pc": 192
+      },
+      {
+        "tick": 465,
+        "row": 11,
+        "pc": 176
+      },
+      {
+        "tick": 484,
+        "row": 12,
+        "pc": 192
+      },
+      {
+        "tick": 503,
+        "row": 11,
+        "pc": 176
+      },
+      {
+        "tick": 522,
+        "row": 12,
+        "pc": 192
+      },
+      {
+        "tick": 541,
+        "row": 13,
+        "pc": 208
+      },
+      {
+        "tick": 560,
+        "row": 14,
+        "pc": 224
+      },
+      {
+        "tick": 579,
+        "row": 15,
+        "pc": 240
+      }
+    ],
+    "wait_first_match_ticks": [
+      60,
+      64
+    ],
+    "wait_reset_tick": 62,
+    "wait_complete_tick": 66,
+    "wait_earliest_action_tick": 57,
+    "branch_tick": 142,
+    "branch_taken": false,
+    "F_after_CMP": 0,
+    "E_after_WAIT": 64,
+    "E_terminal": 579,
+    "shift_ticks": [
+      237,
+      275,
+      313,
+      351,
+      389,
+      427,
+      465,
+      503
+    ],
+    "loop_ticks": [
+      256,
+      294,
+      332,
+      370,
+      408,
+      446,
+      484,
+      522
+    ],
+    "rx_snapshot_tick": 541,
+    "rx_commit_tick": 542,
+    "rx_byte": 0,
+    "terminal": {
+      "tick": 579,
+      "running": 0,
+      "done": 1,
+      "fault": 0,
+      "reason": 2,
+      "run_ticks": 579,
+      "rx_count": 1,
+      "consumed_tx": 0,
+      "pin_value": 0,
+      "pin_oe": 0
+    },
+    "observations": {
+      "input_pin": 1,
+      "condition_pin": 2,
+      "rule": "raw public peer change at falling edge after p is sampled at p+1 and first consumed old at p+2"
+    }
+  },
+  "derivation": "Only source fields, registered public fixture and R+3 fetch cadence used. No DUT outcome trace or production assembler import. WAIT count starts0 on firsttrue, false resets localinterval notL, retrySTAMP retained untilENDstamp. Branch selects from oldF, eight SHIFT+LOOP pairs publish one byte; DROP cannot delete committed prefix."
+}

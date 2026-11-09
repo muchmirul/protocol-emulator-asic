@@ -1,0 +1,381 @@
+{
+  "schema": "g201-c128-resident-case-v1",
+  "case_id": "c_origin0_end_equality_no_enabled_events",
+  "branch": "C128",
+  "status": "preregistered independent child spec-only ledger adaptation; no native",
+  "capacity_bytes": 128,
+  "entry_row": 0,
+  "program": "../programs/origin0_end_equality.json",
+  "manual_record_words_hex": [
+    "011b8000800000000000000000000000",
+    "122000c00003ffff13000002ffff0000",
+    "022a8000040000000000000000000000"
+  ],
+  "manual_image_hex": "00000000000000000000008000801b010000ffff02000013ffff0300c000201200000000000000000000000400802a02",
+  "fixture": {
+    "period_ps": 50000,
+    "settled_ps": 1,
+    "clear_edges": 2,
+    "initial_value": 0,
+    "initial_oe": 1,
+    "drive_allow": 1,
+    "open_drain": 0,
+    "tx_bytes": [],
+    "arm_tx_count": 0,
+    "arm_rx_capacity": 0,
+    "initial_peer_value": 0,
+    "initial_peer_oe": 6,
+    "run_edges": 74,
+    "terminal_tail_edges": 4,
+    "rx_drain_addresses": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "peer_events": [
+      {
+        "after_run_tick": 39,
+        "peer_value": 2,
+        "peer_oe": 6
+      },
+      {
+        "after_run_tick": 41,
+        "peer_value": 0,
+        "peer_oe": 6
+      }
+    ],
+    "public_command_events": []
+  },
+  "expected": {
+    "fetch_requests": [
+      {
+        "tick": 1,
+        "row": 0
+      },
+      {
+        "tick": 20,
+        "row": 1
+      },
+      {
+        "tick": 44,
+        "row": 2
+      }
+    ],
+    "resident_intervals": [
+      {
+        "first": 19,
+        "last": 19,
+        "row": 0
+      },
+      {
+        "first": 38,
+        "last": 43,
+        "row": 1
+      },
+      {
+        "first": 62,
+        "last": 62,
+        "row": 2
+      }
+    ],
+    "terminal": {
+      "tick": 62,
+      "running": 0,
+      "done": 1,
+      "fault": 0,
+      "reason": 1,
+      "run_ticks": 62,
+      "pin_value": 0,
+      "pin_oe": 0,
+      "consumed_tx": 0,
+      "rx_count": 0
+    },
+    "rx_prefix": [],
+    "tracks": {
+      "pin_value": {
+        "first": 0,
+        "last": 94,
+        "changes": [
+          [
+            0,
+            0
+          ],
+          [
+            38,
+            1
+          ],
+          [
+            62,
+            0
+          ]
+        ]
+      },
+      "pin_oe": {
+        "first": 0,
+        "last": 94,
+        "changes": [
+          [
+            0,
+            1
+          ],
+          [
+            38,
+            1
+          ],
+          [
+            62,
+            0
+          ]
+        ]
+      },
+      "consumed_tx": {
+        "first": 0,
+        "last": 94,
+        "changes": [
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      "rx_count": {
+        "first": 0,
+        "last": 94,
+        "changes": [
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      "driven": {
+        "first": 0,
+        "last": 61,
+        "changes": [
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      "nbit": {
+        "first": 0,
+        "last": 61,
+        "changes": [
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      "flag": {
+        "first": 0,
+        "last": 61,
+        "changes": [
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      "E": {
+        "first": 0,
+        "last": 61,
+        "changes": [
+          [
+            0,
+            0
+          ]
+        ]
+      }
+    },
+    "assertions": [
+      {
+        "tick": 19,
+        "pre": {
+          "fire": 1,
+          "retire_intent": 1
+        },
+        "post": {}
+      },
+      {
+        "tick": 38,
+        "pre": {},
+        "post": {
+          "phase": 0,
+          "B": 38,
+          "O": 38,
+          "gate_seen": 0,
+          "pin_value": 1,
+          "pin_oe": 1
+        }
+      },
+      {
+        "tick": 39,
+        "pre": {},
+        "post": {
+          "gate_seen": 0
+        },
+        "masked_pre": {
+          "observed": [
+            2,
+            0
+          ]
+        }
+      },
+      {
+        "tick": 40,
+        "pre": {},
+        "post": {
+          "gate_seen": 0
+        }
+      },
+      {
+        "tick": 41,
+        "pre": {},
+        "post": {
+          "phase": 1,
+          "O": 41
+        },
+        "masked_pre": {
+          "observed": [
+            2,
+            2
+          ]
+        }
+      },
+      {
+        "tick": 43,
+        "pre": {
+          "fire": 1,
+          "retire_intent": 1
+        },
+        "post": {
+          "pc": 32
+        },
+        "masked_pre": {
+          "observed": [
+            2,
+            0
+          ]
+        }
+      },
+      {
+        "tick": 44,
+        "pre": {
+          "fetch_request": 1,
+          "fetch_address": 32
+        },
+        "post": {}
+      },
+      {
+        "tick": 62,
+        "pre": {},
+        "post": {
+          "reason": 1,
+          "run_ticks": 62
+        }
+      }
+    ],
+    "events": {
+      "fire": {
+        "fields": [
+          "fire"
+        ],
+        "ticks": [
+          19,
+          38,
+          39,
+          40,
+          41,
+          42,
+          43,
+          62
+        ]
+      },
+      "retire": {
+        "fields": [
+          "fire",
+          "retire_intent"
+        ],
+        "ticks": [
+          19,
+          43,
+          62
+        ]
+      },
+      "serial_drive": {
+        "fields": [
+          "fire",
+          "serial_drive"
+        ],
+        "ticks": []
+      },
+      "serial_shift": {
+        "fields": [
+          "fire",
+          "serial_shift"
+        ],
+        "ticks": []
+      },
+      "tx_request": {
+        "fields": [
+          "tx_request"
+        ],
+        "ticks": []
+      },
+      "tx_response": {
+        "fields": [
+          "tx_response_fire"
+        ],
+        "ticks": []
+      },
+      "tx_load": {
+        "fields": [
+          "fire",
+          "tx_load"
+        ],
+        "ticks": []
+      },
+      "rx_push": {
+        "fields": [
+          "fire",
+          "rx_push"
+        ],
+        "ticks": []
+      },
+      "rx_commit": {
+        "fields": [
+          "rx_commit_fire"
+        ],
+        "ticks": []
+      },
+      "reject": {
+        "fields": [
+          "reject_now"
+        ],
+        "ticks": []
+      }
+    }
+  },
+  "constants_changed": [],
+  "independent_ledger_binding": {
+    "path": "/home/dev/protocol-emulator-asic/examples/g2-evaluation-harness/ac-execution-independent/broad/c-phase-byte/c128-phase-byte-cases.json",
+    "sha256": "e04804946fbeecf0e3c4835d326e2456c51739ee2218b522da0e5422e35712e5",
+    "case_id": "C_ORIGIN0_END_EQUALITY_NO_ENABLED_EVENTS"
+  },
+  "derivation": "Independent child c128-phase-byte-derivation.md row C_ORIGIN0_END_EQUALITY_NO_ENABLED_EVENTS adapted into native field map; public lifecycle normalized to two clear, START=bytes+TX+6; fixedcapture includes terminal+12 extraoffRUN then4tail16drain (32offRUN total). No retiming of RUN semantics. Absent route/GValue/GOE/rx_snapshot_address not invented; relevant public pin/output/drain effects checked. Request/retire semantic facts are preedges not poststored regs. Native manifest must bind child source ledger too."
+}

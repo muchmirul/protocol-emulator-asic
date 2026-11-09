@@ -1,5 +1,16 @@
 # G2 connected chip model exploration
 
+## Current checkpoint — November9,2026
+
+G2.01 is **Done within its agreed finite scope**. A10/C29 short native cases,
+actual2M watchdogs for both, qualified A scalar reuse, retained B evidence,
+selected PHASE/BYTE and accepted-consumption checks and a new valid linked
+ChipSim witness are complete. Use the [completion report](../../evidence/G2/g201-completion-2026-11-09/completion-report.md)
+and [current project progress](../../docs/project-progress.md). G2 remains
+Blocked/unpassed; full mappings, feasibility and architecture selection remain
+unfinished. Older checkpoints below retain their original source/capture cutoffs;
+the new witness does not repair or relabel the old invalid capture.
+
 Status: modeling in progress; no architecture or circuit implementation accepted.
 Authority: [owner-adopted model-first rules](https://www.notion.so/3fdc71b601838188b94dd4a0235247f6), G2.01 and approved G1 contracts.
 

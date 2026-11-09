@@ -1,0 +1,80 @@
+{
+  "case_id": "a32-gpio-rx-re",
+  "branch": "A32",
+  "status": "authoring-only; exact root GO and fresh native attempt required",
+  "program": "../programs/a32-gpio-rx-re.json",
+  "capacity_bytes": 128,
+  "entry_row": 0,
+  "manual_record_words_hex": [
+    "08200018",
+    "a8200001"
+  ],
+  "manual_image_hex": "18002008010020a8",
+  "raw_patch": null,
+  "producer_patches": [],
+  "fixture": {
+    "period_ps": 50000,
+    "settled_ps": 1,
+    "clear_edges": 2,
+    "initial_value": 0,
+    "initial_oe": 1,
+    "drive_allow": 1,
+    "open_drain": 0,
+    "tx_bytes": [],
+    "arm_rx_capacity": 2,
+    "initial_peer_value": 0,
+    "initial_peer_oe": 0,
+    "peer_events": [],
+    "host_events": [
+      {
+        "after_run_tick": 6,
+        "rx_re": 1
+      }
+    ],
+    "run_edges": 7,
+    "terminal_tail_edges": 4,
+    "rx_drain_addresses": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+    ]
+  },
+  "expected": {
+    "actions": [],
+    "fetch_rows": [
+      0
+    ],
+    "terminal": {
+      "tick": 7,
+      "running": 0,
+      "done": 0,
+      "fault": 1,
+      "reason": 19,
+      "run_ticks": 7,
+      "rx_count": 0,
+      "consumed_tx": 0,
+      "pin_value": 0,
+      "pin_oe": 0
+    },
+    "raw_static_illegal": 0,
+    "rejected_new_reason": 19,
+    "rx_prefix_bytes": [],
+    "snapshot_ticks": [],
+    "commit_ticks": [],
+    "forbidden_commit_tick": null
+  },
+  "derivation": "Fresh source-derived finite ROOT defect regression; no DUT outcome/worker expected reads. g=R+3. Manual fields and fixed public stimulus, not general interpretation."
+}

@@ -1,0 +1,6 @@
+{
+  "original_failure": "chipsim-linked-v2/native/result.json",
+  "finding": "Native compile succeeded, but trailing newline after24 valid scalar bytes made Icarus fscanf return0 rather than the fixture expected-1. No candidate assertion failed.",
+  "correction": "Fresh fixture edition reads trailing characters and permits only ASCII whitespace/EOF; extra numeric or malformed input remains rejected. No word count, program, timing, host stimulus, candidate RTL or tool cap change.",
+  "new_fixture_sha256": "d73208dab771cb0c1a9911bfe4f6391176abf96e6e069cff56491b19cef3900f"
+}

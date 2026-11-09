@@ -1,0 +1,142 @@
+{
+  "case_id": "a32-cold-last-128",
+  "branch": "A32",
+  "status": "authoring-only; rootGO freshnative required",
+  "program": "../programs/a32-cold-last-128.json",
+  "capacity_bytes": 128,
+  "entry_row": 31,
+  "manual_record_words_hex": [
+    "00000000",
+    "00200000",
+    "00400000",
+    "00600000",
+    "00800000",
+    "00a00000",
+    "00c00000",
+    "00e00000",
+    "01000000",
+    "01200000",
+    "01400000",
+    "01600000",
+    "01800000",
+    "01a00000",
+    "01c00000",
+    "01e00000",
+    "02000000",
+    "02200000",
+    "02400000",
+    "02600000",
+    "02800000",
+    "02a00000",
+    "02c00000",
+    "02e00000",
+    "03000000",
+    "03200000",
+    "03400000",
+    "03600000",
+    "03800000",
+    "03a00000",
+    "03c00000",
+    "abe00001"
+  ],
+  "manual_image_hex": "00000000000020000000400000006000000080000000a0000000c0000000e00000000001000020010000400100006001000080010000a0010000c0010000e00100000002000020020000400200006002000080020000a0020000c0020000e00200000003000020030000400300006003000080030000a0030000c0030100e0ab",
+  "fixture": {
+    "period_ps": 50000,
+    "settled_ps": 1,
+    "clear_edges": 2,
+    "initial_value": 0,
+    "initial_oe": 1,
+    "drive_allow": 1,
+    "open_drain": 0,
+    "tx_bytes": [],
+    "arm_rx_capacity": 0,
+    "initial_peer_value": 0,
+    "initial_peer_oe": 0,
+    "peer_events": [],
+    "run_edges": 7,
+    "terminal_tail_edges": 4,
+    "rx_drain_addresses": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+    ]
+  },
+  "expected": {
+    "actions": [
+      {
+        "tick": 7,
+        "row": 31,
+        "pc": 124
+      }
+    ],
+    "request_ticks": [
+      1
+    ],
+    "fetch_reads": [
+      {
+        "tick": 2,
+        "address": 124,
+        "lane": 0
+      },
+      {
+        "tick": 3,
+        "address": 125,
+        "lane": 1
+      },
+      {
+        "tick": 4,
+        "address": 126,
+        "lane": 2
+      },
+      {
+        "tick": 5,
+        "address": 127,
+        "lane": 3
+      }
+    ],
+    "fetch_assemblies": [
+      {
+        "tick": 3,
+        "lane": 0
+      },
+      {
+        "tick": 4,
+        "lane": 1
+      },
+      {
+        "tick": 5,
+        "lane": 2
+      },
+      {
+        "tick": 6,
+        "lane": 3
+      }
+    ],
+    "terminal": {
+      "tick": 7,
+      "running": 0,
+      "done": 1,
+      "fault": 0,
+      "reason": 1,
+      "run_ticks": 7,
+      "rx_count": 0,
+      "consumed_tx": 0,
+      "pin_value": 0,
+      "pin_oe": 0
+    }
+  },
+  "derivation": "Loadexactlycapacitybytes publicly. STARTentrylastcompleterow. ColdfetchrequestRUN1; onebyteat2+i,responseassembly3+i; heldvalidafterR+2; oldheldENDactsR+3. NoSTARTfetchclearorfabricatedlastrowbypass; finalreadaddresscapacity-1."
+}

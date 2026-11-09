@@ -1,0 +1,88 @@
+{
+  "case_id": "c128-fault01",
+  "branch": "C128",
+  "status": "authoring-only; exact root GO and fresh native attempt required",
+  "program": "../programs/c128-fault18-producer.json",
+  "capacity_bytes": 128,
+  "entry_row": 0,
+  "manual_record_words_hex": [
+    "000b0000040000000000000000000000"
+  ],
+  "manual_image_hex": "00000000000000000000000400000b00",
+  "raw_patch": {
+    "schema": "g201-ac-public-raw-patch-v1",
+    "row": 0,
+    "byte_offset": 0,
+    "record_bytes": 16,
+    "producer_word_hex": "000b0000600000000000000000000000",
+    "final_word_hex": "000b0000040000000000000000000000",
+    "before_image_sha256": "5b3be6d50e5f9dc83218f7df6bfa75e7ebdcf6a690d759df3346bc4cb413df00",
+    "after_image_sha256": "5c41576f58c374a65819ee9e9f4fa2d467e76c41015068515813edf94b55730c"
+  },
+  "producer_patches": [
+    {
+      "byte_offset": 11,
+      "value": 4
+    }
+  ],
+  "fixture": {
+    "period_ps": 50000,
+    "settled_ps": 1,
+    "clear_edges": 2,
+    "initial_value": 0,
+    "initial_oe": 1,
+    "drive_allow": 1,
+    "open_drain": 0,
+    "tx_bytes": [],
+    "arm_rx_capacity": 2,
+    "initial_peer_value": 0,
+    "initial_peer_oe": 0,
+    "peer_events": [],
+    "host_events": [],
+    "run_edges": 19,
+    "terminal_tail_edges": 4,
+    "rx_drain_addresses": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+    ]
+  },
+  "expected": {
+    "actions": [],
+    "fetch_rows": [
+      0
+    ],
+    "terminal": {
+      "tick": 19,
+      "running": 0,
+      "done": 0,
+      "fault": 1,
+      "reason": 19,
+      "run_ticks": 19,
+      "rx_count": 0,
+      "consumed_tx": 0,
+      "pin_value": 0,
+      "pin_oe": 0
+    },
+    "raw_static_illegal": 1,
+    "rejected_new_reason": 19,
+    "rx_prefix_bytes": [],
+    "snapshot_ticks": [],
+    "commit_ticks": [],
+    "forbidden_commit_tick": null
+  },
+  "derivation": "Fresh source-derived finite ROOT defect regression; no DUT outcome/worker expected reads. g=R+3. Manual fields and fixed public stimulus, not general interpretation."
+}

@@ -1,0 +1,28 @@
+{
+  "schema": "g201-ac-watchdog-native-log-contract-v1",
+  "scope": "Required native raw-log supplement to fixed watchdog adapter contract. Authoring-only; no native permission.",
+  "adapter_contract_sha256": "fe591cde8c14e92049433bccbe32c6984718b9a2a16d40fa0627b94139df55cd",
+  "required_exact_lines": [
+    "WATCHDOG_ASSERTION_GROUP name=elapsed_run_epoch evaluated_run_edges=2000000 failures=0",
+    "WATCHDOG_ASSERTION_GROUP name=no_earlier_terminal evaluated_run_edges=2000000 failures=0",
+    "WATCHDOG_ASSERTION_GROUP name=pin_serial_timer_hold evaluated_run_edges=2000000 failures=0",
+    "WATCHDOG_ASSERTION_GROUP name=fetch_pattern_bounds evaluated_run_edges=2000000 failures=0",
+    "WATCHDOG_ASSERTION_GROUP name=pending_cancel_tail evaluated_run_edges=2000000 failures=0 evaluated_tail_edges=20"
+  ],
+  "required_counts_line": "WATCHDOG_COUNTS case=<case_id> requests=<fixed_request_count> actions=<fixed_action_count> tail_edges=20 callback_records=<actual_all_raw_pin_records>",
+  "case_counts": {
+    "a32-watchdog-2m": {
+      "requests": 285715,
+      "actions": 285714
+    },
+    "c128-watchdog-2m": {
+      "requests": 105264,
+      "actions": 105263
+    }
+  },
+  "multiplicity": "Exactly one of each assertion-group/count/success line; no unknown or failed watchdog group/count lines.",
+  "source_binding": "Complete native testbench/assertion source plus raw log/actual simulation stdout/zero exit remain SHA-bound under adapter contract.",
+  "mapping_blocker": "Both A/C passive source descriptions confirm fetch_read/address map registered read_issued/read_address; frozen common POST-read checks remain consistent and untouched. Independent residual phase literals for these two fields are deliberately omitted rather than deriving behavior from implementation. Raw81 capture/VCD joins retain both; response/lane/data, assembly/counts, held, bytePC and requests remain strict. No unresolved read-debug blocker is claimed. Native long adapter/fullsource/wires/assertion receipts remain absent.",
+  "vcd_mapping_blocker": "Native adapter must surface common-width passive wires for all81 paired fields (A row zeroextended32to128, PC/counters exact common widths), continuously dump all clocks/public fields. No implicit transforms or unknown-to-zero conversion.",
+  "limitations": "Raw group counts/log/source/exit are native assertions, not independent full2Mstate proof; intra-timestamp callback delta ordering not proved."
+}

@@ -1,0 +1,353 @@
+{
+  "case_id": "c128-cold-capacity-128-last-entry",
+  "branch": "C128",
+  "status": "AUTHORING ONLY; no checker/native result; no GO",
+  "program": "../programs/c128-cold-capacity-128-last-entry.json",
+  "capacity_bytes": 128,
+  "entry_row": 7,
+  "producer_manual_record_words_hex": [
+    "07700000000000000000000000000000",
+    "07700000000000000000000000000000",
+    "07700000000000000000000000000000",
+    "07700000000000000000000000000000",
+    "07700000000000000000000000000000",
+    "07700000000000000000000000000000",
+    "07700000000000000000000000000000",
+    "077a8000040000000000000000000000"
+  ],
+  "manual_record_words_hex": [
+    "07700000000000000000000000000000",
+    "07700000000000000000000000000000",
+    "07700000000000000000000000000000",
+    "07700000000000000000000000000000",
+    "07700000000000000000000000000000",
+    "07700000000000000000000000000000",
+    "07700000000000000000000000000000",
+    "077a8000040000000000000000000000"
+  ],
+  "producer_manual_image_hex": "0000000000000000000000000000700700000000000000000000000000007007000000000000000000000000000070070000000000000000000000000000700700000000000000000000000000007007000000000000000000000000000070070000000000000000000000000000700700000000000000000000000400807a07",
+  "manual_image_hex": "0000000000000000000000000000700700000000000000000000000000007007000000000000000000000000000070070000000000000000000000000000700700000000000000000000000000007007000000000000000000000000000070070000000000000000000000000000700700000000000000000000000400807a07",
+  "image_length_bytes": 128,
+  "producer_patches": [],
+  "fixture": {
+    "period_ps": 50000,
+    "settled_ps": 1,
+    "clear_edges": 2,
+    "initial_value": 0,
+    "initial_oe": 1,
+    "drive_allow": 1,
+    "open_drain": 0,
+    "tx_bytes": [],
+    "arm_rx_capacity": 0,
+    "initial_peer_value": 0,
+    "initial_peer_oe": 0,
+    "peer_events": [],
+    "host_events": [],
+    "run_edges": 19,
+    "terminal_tail_edges": 4,
+    "rx_drain_addresses": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+    ]
+  },
+  "expected": {
+    "actions": [
+      {
+        "tick": 19,
+        "row": 7,
+        "pc": 112
+      }
+    ],
+    "fetch_arrivals": [
+      {
+        "tick": 19,
+        "row": 7,
+        "pc": 112
+      }
+    ],
+    "fetch_rows": [
+      7
+    ],
+    "request_ticks": [
+      1
+    ],
+    "fetch_reads": [
+      {
+        "tick": 2,
+        "address": 112,
+        "lane": 0
+      },
+      {
+        "tick": 3,
+        "address": 113,
+        "lane": 1
+      },
+      {
+        "tick": 4,
+        "address": 114,
+        "lane": 2
+      },
+      {
+        "tick": 5,
+        "address": 115,
+        "lane": 3
+      },
+      {
+        "tick": 6,
+        "address": 116,
+        "lane": 4
+      },
+      {
+        "tick": 7,
+        "address": 117,
+        "lane": 5
+      },
+      {
+        "tick": 8,
+        "address": 118,
+        "lane": 6
+      },
+      {
+        "tick": 9,
+        "address": 119,
+        "lane": 7
+      },
+      {
+        "tick": 10,
+        "address": 120,
+        "lane": 8
+      },
+      {
+        "tick": 11,
+        "address": 121,
+        "lane": 9
+      },
+      {
+        "tick": 12,
+        "address": 122,
+        "lane": 10
+      },
+      {
+        "tick": 13,
+        "address": 123,
+        "lane": 11
+      },
+      {
+        "tick": 14,
+        "address": 124,
+        "lane": 12
+      },
+      {
+        "tick": 15,
+        "address": 125,
+        "lane": 13
+      },
+      {
+        "tick": 16,
+        "address": 126,
+        "lane": 14
+      },
+      {
+        "tick": 17,
+        "address": 127,
+        "lane": 15
+      }
+    ],
+    "fetch_assemblies": [
+      {
+        "tick": 3,
+        "lane": 0
+      },
+      {
+        "tick": 4,
+        "lane": 1
+      },
+      {
+        "tick": 5,
+        "lane": 2
+      },
+      {
+        "tick": 6,
+        "lane": 3
+      },
+      {
+        "tick": 7,
+        "lane": 4
+      },
+      {
+        "tick": 8,
+        "lane": 5
+      },
+      {
+        "tick": 9,
+        "lane": 6
+      },
+      {
+        "tick": 10,
+        "lane": 7
+      },
+      {
+        "tick": 11,
+        "lane": 8
+      },
+      {
+        "tick": 12,
+        "lane": 9
+      },
+      {
+        "tick": 13,
+        "lane": 10
+      },
+      {
+        "tick": 14,
+        "lane": 11
+      },
+      {
+        "tick": 15,
+        "lane": 12
+      },
+      {
+        "tick": 16,
+        "lane": 13
+      },
+      {
+        "tick": 17,
+        "lane": 14
+      },
+      {
+        "tick": 18,
+        "lane": 15
+      }
+    ],
+    "timing_post_tracks": [
+      {
+        "first_tick": 0,
+        "last_tick": 19,
+        "E": 0,
+        "D": 0,
+        "L": 0,
+        "due_valid": 0,
+        "limit_valid": 0
+      }
+    ],
+    "terminal": {
+      "tick": 19,
+      "running": 0,
+      "done": 1,
+      "fault": 0,
+      "reason": 1,
+      "run_ticks": 19,
+      "rx_count": 0,
+      "consumed_tx": 0,
+      "pin_value": 0,
+      "pin_oe": 0,
+      "E": 0,
+      "D": 0,
+      "L": 0,
+      "due_valid": 0,
+      "limit_valid": 0
+    },
+    "cancelled_validity_fields": [
+      "held_valid",
+      "fetch_busy",
+      "fetch_response_valid",
+      "tx_pending",
+      "tx_response_valid",
+      "rx_pending"
+    ],
+    "rx_prefix_bytes": [],
+    "snapshot_ticks": [],
+    "commit_ticks": [],
+    "post_terminal_run_ticks": 19,
+    "no_earlier_terminal": true,
+    "fetch_arrivals_semantics": "First decision edge using the OLD complete held record: accepted retirement or immediate static-veto tick. Final full-row assembly/held-valid is post-edge one tick earlier.",
+    "fixture_pins": {
+      "start_post_pin_value": 0,
+      "start_post_pin_oe": 1,
+      "run_preterminal_pin_value": 0,
+      "run_preterminal_pin_oe": 1,
+      "terminal_and_offrun_pin_value": 0,
+      "terminal_and_offrun_pin_oe": 0,
+      "preterminal_raw_resolved_byte": 254,
+      "post_terminal_raw_resolved_byte": 255,
+      "terminal_observed_reads_old_register": true,
+      "quiescent_observation_after_terminal_plus_one": 255
+    },
+    "offrun_rx_drain": {
+      "addresses": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "rx_read_valid": 0,
+      "rx_count": 0,
+      "data": "Do not compare rx_read_data when rx_read_valid=0; array contents unreset/unknown"
+    },
+    "serial_control_hold": {
+      "shift": 0,
+      "driven": 0,
+      "shift_valid": 0,
+      "nbit": 0,
+      "collect": 0,
+      "tx_pending": 0,
+      "tx_response_valid": 0,
+      "rx_pending": 0,
+      "consumed_tx": 0,
+      "rx_count": 0
+    },
+    "other_control_hold": {
+      "loop0": 0,
+      "loop1": 0,
+      "flag": 0,
+      "cmask": 0,
+      "cvalue": 0,
+      "wait_count": 0,
+      "wait_seen": 0
+    }
+  },
+  "derivation": "Exactly 128 bytes / 8 public legal rows; every filler NOP targets the final legal row7, not an omitted/padded record. START at row7, actual byte PC112; END01 NEXT7 ALT7. Request RUN1; reads2..17, assemblies3..18, first terminal action g=19. Highest read address127; no alias, no array reset, no extra first-row execution.",
+  "manual_image_role": "Expected-only independent word packing; NEVER a producer source, raw-source fallback, or substitute for separately preserved assembler and public patch outputs",
+  "public_producer_contract": {
+    "source_kind": "official legal rows JSON, selected before any assembly",
+    "source_sha256": "ab7ca48ca509fe0f5d655d298b52173164328e15917fd6d54c1abee4f9015d3e",
+    "negative_encoding_not_official_assembler_accepted": false,
+    "source_sha_preserved_through_patch": true,
+    "patch_application": "No patch; ordinary public image preload of actual strict assembly output",
+    "raw_source_permission": "NOT authorized for residual; root-raw-source-disposition applies only to ac-defect-regressions"
+  },
+  "provenance": {
+    "expectation_derivation": "Fresh published A/C field packing and finite fetch/elapsed arithmetic, not DUT outcomes",
+    "schema_reuse": "Common fixture/expected field names and public program shape only; reads disclosed in README and authoring-ledger.json",
+    "advisory_drafts_not_credited": true,
+    "official_assembler_run": false,
+    "patch_tool_run": false,
+    "DUT_executed": false
+  }
+}

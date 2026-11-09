@@ -1,0 +1,152 @@
+{
+  "schema": "g201-chipsim-linked-exact-command-plan-v1",
+  "status": "PREPARED_NOT_EXECUTED_PARENT_GRANT_REQUIRED",
+  "case_id": "a32-scalar-oldShift-linked",
+  "attempt_path": "/home/dev/protocol-emulator-asic/evidence/G2/g201-completion-2026-11-09/chipsim-linked-v1",
+  "commands": [
+    {
+      "label": "native-scalar",
+      "role": "simulation",
+      "argv": [
+        "/home/dev/.local/share/pi-node/node-v22.23.2-linux-x64/bin/node",
+        "/home/dev/chipsim/scripts/chipsim.mjs",
+        "hdl",
+        "run",
+        "/home/dev/.prime/agent/session-artifacts/01a1b0e1-8858-74ef-b715-fd2c29aeab60/g201-completion-20261107T142102Z/chipsim-prep/fixture/project.json",
+        "--no-debug",
+        "--out",
+        "/home/dev/protocol-emulator-asic/evidence/G2/g201-completion-2026-11-09/chipsim-linked-v1/native"
+      ],
+      "cwd": "/home/dev/protocol-emulator-asic",
+      "env": {
+        "HOME": "/home/dev",
+        "PATH": "/home/dev/protocol-emulator-asic/.venv/bin:/home/dev/.local/bin:/usr/bin:/bin",
+        "VIRTUAL_ENV": "/home/dev/protocol-emulator-asic/.venv",
+        "PYTHONNOUSERSITE": "1",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "PYTHONHASHSEED": "0",
+        "LC_ALL": "C.UTF-8",
+        "LANG": "C.UTF-8",
+        "TZ": "UTC",
+        "IVERILOG_DUMPER": "vcd",
+        "CHIPSIM_HDL_DEBUG_TOOLS": "/home/dev/.local/share/chipsim-debug-tools",
+        "NODE_NO_WARNINGS": "1"
+      },
+      "outputs": [
+        "/home/dev/protocol-emulator-asic/evidence/G2/g201-completion-2026-11-09/chipsim-linked-v1/native/result.json",
+        "/home/dev/protocol-emulator-asic/evidence/G2/g201-completion-2026-11-09/chipsim-linked-v1/native/diagnostics.json",
+        "/home/dev/protocol-emulator-asic/evidence/G2/g201-completion-2026-11-09/chipsim-linked-v1/native/trace.vcd",
+        "/home/dev/protocol-emulator-asic/evidence/G2/g201-completion-2026-11-09/chipsim-linked-v1/native/sources/native-edges.jsonl"
+      ]
+    },
+    {
+      "label": "debug-scalar",
+      "role": "simulation",
+      "argv": [
+        "/home/dev/.local/share/pi-node/node-v22.23.2-linux-x64/bin/node",
+        "/home/dev/chipsim/scripts/chipsim.mjs",
+        "hdl",
+        "run",
+        "/home/dev/.prime/agent/session-artifacts/01a1b0e1-8858-74ef-b715-fd2c29aeab60/g201-completion-20261107T142102Z/chipsim-prep/fixture/project.json",
+        "--debug",
+        "--out",
+        "/home/dev/protocol-emulator-asic/evidence/G2/g201-completion-2026-11-09/chipsim-linked-v1/debug"
+      ],
+      "cwd": "/home/dev/protocol-emulator-asic",
+      "env": {
+        "HOME": "/home/dev",
+        "PATH": "/home/dev/protocol-emulator-asic/.venv/bin:/home/dev/.local/bin:/usr/bin:/bin",
+        "VIRTUAL_ENV": "/home/dev/protocol-emulator-asic/.venv",
+        "PYTHONNOUSERSITE": "1",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "PYTHONHASHSEED": "0",
+        "LC_ALL": "C.UTF-8",
+        "LANG": "C.UTF-8",
+        "TZ": "UTC",
+        "IVERILOG_DUMPER": "vcd",
+        "CHIPSIM_HDL_DEBUG_TOOLS": "/home/dev/.local/share/chipsim-debug-tools",
+        "NODE_NO_WARNINGS": "1"
+      },
+      "outputs": [
+        "/home/dev/protocol-emulator-asic/evidence/G2/g201-completion-2026-11-09/chipsim-linked-v1/debug/result.json",
+        "/home/dev/protocol-emulator-asic/evidence/G2/g201-completion-2026-11-09/chipsim-linked-v1/debug/diagnostics.json",
+        "/home/dev/protocol-emulator-asic/evidence/G2/g201-completion-2026-11-09/chipsim-linked-v1/debug/trace.vcd",
+        "/home/dev/protocol-emulator-asic/evidence/G2/g201-completion-2026-11-09/chipsim-linked-v1/debug/design.jsonl",
+        "/home/dev/protocol-emulator-asic/evidence/G2/g201-completion-2026-11-09/chipsim-linked-v1/debug/events.jsonl",
+        "/home/dev/protocol-emulator-asic/evidence/G2/g201-completion-2026-11-09/chipsim-linked-v1/debug/debug.json",
+        "/home/dev/protocol-emulator-asic/evidence/G2/g201-completion-2026-11-09/chipsim-linked-v1/debug/sources/native-edges.jsonl"
+      ]
+    },
+    {
+      "label": "linked-integrity",
+      "role": "checker",
+      "argv": [
+        "/home/dev/.local/share/pi-node/node-v22.23.2-linux-x64/bin/node",
+        "/home/dev/.prime/agent/session-artifacts/01a1b0e1-8858-74ef-b715-fd2c29aeab60/g201-completion-20261107T142102Z/chipsim-prep/validate-linked-capture-v3.mjs",
+        "/home/dev/protocol-emulator-asic/evidence/G2/g201-completion-2026-11-09/chipsim-linked-v1/native",
+        "/home/dev/protocol-emulator-asic/evidence/G2/g201-completion-2026-11-09/chipsim-linked-v1/debug",
+        "/home/dev/.prime/agent/session-artifacts/01a1b0e1-8858-74ef-b715-fd2c29aeab60/g201-completion-20261107T142102Z/chipsim-prep/linked-source-closure-v4.json"
+      ],
+      "cwd": "/home/dev/chipsim",
+      "env": {
+        "HOME": "/home/dev",
+        "PATH": "/home/dev/protocol-emulator-asic/.venv/bin:/home/dev/.local/bin:/usr/bin:/bin",
+        "VIRTUAL_ENV": "/home/dev/protocol-emulator-asic/.venv",
+        "PYTHONNOUSERSITE": "1",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "PYTHONHASHSEED": "0",
+        "LC_ALL": "C.UTF-8",
+        "LANG": "C.UTF-8",
+        "TZ": "UTC",
+        "IVERILOG_DUMPER": "vcd",
+        "CHIPSIM_HDL_DEBUG_TOOLS": "/home/dev/.local/share/chipsim-debug-tools",
+        "NODE_NO_WARNINGS": "1"
+      },
+      "outputs": [
+        "/home/dev/protocol-emulator-asic/evidence/G2/g201-completion-2026-11-09/chipsim-linked-v1/debug/linked-acceptance.json",
+        "/home/dev/protocol-emulator-asic/evidence/G2/g201-completion-2026-11-09/chipsim-linked-v1/debug/linked-review.session.json",
+        "/home/dev/protocol-emulator-asic/evidence/G2/g201-completion-2026-11-09/chipsim-linked-v1/debug/observer-projection.vcd",
+        "/home/dev/protocol-emulator-asic/evidence/G2/g201-completion-2026-11-09/chipsim-linked-v1/debug/native-instrumented-comparison.json",
+        "/home/dev/protocol-emulator-asic/evidence/G2/g201-completion-2026-11-09/chipsim-linked-v1/debug/native-observer-comparison.json",
+        "/home/dev/protocol-emulator-asic/evidence/G2/g201-completion-2026-11-09/chipsim-linked-v1/debug/combined-120x40.txt",
+        "/home/dev/protocol-emulator-asic/evidence/G2/g201-completion-2026-11-09/chipsim-linked-v1/debug/combined-80x24.txt"
+      ]
+    }
+  ],
+  "artifacts": {
+    "native_result": "/home/dev/protocol-emulator-asic/evidence/G2/g201-completion-2026-11-09/chipsim-linked-v1/native/result.json",
+    "native_vcd": "/home/dev/protocol-emulator-asic/evidence/G2/g201-completion-2026-11-09/chipsim-linked-v1/native/trace.vcd",
+    "native_edges": "/home/dev/protocol-emulator-asic/evidence/G2/g201-completion-2026-11-09/chipsim-linked-v1/native/sources/native-edges.jsonl",
+    "debug_result": "/home/dev/protocol-emulator-asic/evidence/G2/g201-completion-2026-11-09/chipsim-linked-v1/debug/result.json",
+    "debug_vcd": "/home/dev/protocol-emulator-asic/evidence/G2/g201-completion-2026-11-09/chipsim-linked-v1/debug/trace.vcd",
+    "debug_edges": "/home/dev/protocol-emulator-asic/evidence/G2/g201-completion-2026-11-09/chipsim-linked-v1/debug/sources/native-edges.jsonl",
+    "debug_recording": "/home/dev/protocol-emulator-asic/evidence/G2/g201-completion-2026-11-09/chipsim-linked-v1/debug/debug.json",
+    "debug_raw_events": "/home/dev/protocol-emulator-asic/evidence/G2/g201-completion-2026-11-09/chipsim-linked-v1/debug/events.jsonl",
+    "debug_raw_design": "/home/dev/protocol-emulator-asic/evidence/G2/g201-completion-2026-11-09/chipsim-linked-v1/debug/design.jsonl"
+  },
+  "failure_policy": "The unchanged runner stops on any nonzero command or missing required output; it does not delete outer evidence it has already written and leaves whatever child artifacts still exist. It never retries or reuses an attempt. Unchanged ChipSim src/agent/io.js createDirectory removes the native/debug child build directory recursively on an uncaught callback exception from src/hdl/run.js, so not every inner artifact is guaranteed to survive. Ordinary reported simulation/PARTIAL failure is normally returned and retained; uncaught build/import/write errors may remove a child directory. Record that absence and preserve outer evidence; do not recreate deleted evidence, rerun, alter cleanup, or silently continue. Honest PARTIAL returns CLI1 and stops before linked-integrity; separate exact parent inspection authority is required.",
+  "preparation_revision": 4,
+  "supersedes": {
+    "path": "/home/dev/.prime/agent/session-artifacts/01a1b0e1-8858-74ef-b715-fd2c29aeab60/g201-completion-20261107T142102Z/chipsim-prep/command-plan-v3.json",
+    "sha256": "a220ccae56500069946460c02af99b461843715a4cadabcc14261f4d575ad4b3",
+    "reason": "NEWv4 metadata selects reviewed existing executor plus explicit805 runtime closure. Native/debug command dictionaries and validator bytes unchanged. Only checker closure argv changes to NEWv4 closure metadata; attempt/cwd/environment/output paths unchanged. All older plans never executed and remain frozen."
+  },
+  "unchanged_tool_cleanup_limitation": {
+    "source": {
+      "path": "/home/dev/chipsim/src/agent/io.js",
+      "sha256": "a0874c5d1e90bfa06581c923dc30b3c47538396e5b3cdbf7aeb1a36a0068bc67"
+    },
+    "lines": "48-65",
+    "caller": "/home/dev/chipsim/src/hdl/run.js:307-638",
+    "runtime_edited": false,
+    "policy": "The unchanged runner stops on any nonzero command or missing required output; it does not delete outer evidence it has already written and leaves whatever child artifacts still exist. It never retries or reuses an attempt. Unchanged ChipSim src/agent/io.js createDirectory removes the native/debug child build directory recursively on an uncaught callback exception from src/hdl/run.js, so not every inner artifact is guaranteed to survive. Ordinary reported simulation/PARTIAL failure is normally returned and retained; uncaught build/import/write errors may remove a child directory. Record that absence and preserve outer evidence; do not recreate deleted evidence, rerun, alter cleanup, or silently continue. Honest PARTIAL returns CLI1 and stops before linked-integrity; separate exact parent inspection authority is required."
+  },
+  "outer_executor": {
+    "path": "/home/dev/.prime/agent/session-artifacts/01a1b0e1-8858-74ef-b715-fd2c29aeab60/g201-completion-20261107T142102Z/A-prep/revisions/native-v3/run_completion.py",
+    "sha256": "528042ee5be2591b072158a608cb57865871b0dcb8140660ec7eeb028f72d283"
+  },
+  "outer_python_runtime_binding": {
+    "path": "/home/dev/.prime/agent/session-artifacts/01a1b0e1-8858-74ef-b715-fd2c29aeab60/g201-completion-20261107T142102Z/python-runtime-binding-20261107.json",
+    "sha256": "077d7ce5d5cdf25a4b40bdb2b89043fda28c9db82cb6153563c7e204fcb90063"
+  }
+}

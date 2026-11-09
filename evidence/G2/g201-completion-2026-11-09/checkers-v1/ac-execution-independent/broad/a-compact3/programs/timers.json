@@ -1,0 +1,76 @@
+{
+  "rows": [
+    {
+      "op": "NOP",
+      "next": 1,
+      "stamp": true
+    },
+    {
+      "op": "WCFG",
+      "next": 2,
+      "busy_reason": 1,
+      "gate_wait_limit": 50
+    },
+    {
+      "op": "TABS",
+      "next": 3,
+      "tick": 45
+    },
+    {
+      "op": "TCLEAR",
+      "next": 4,
+      "clear_due": 1,
+      "clear_limit": 0
+    },
+    {
+      "op": "TABS",
+      "next": 5,
+      "tick": 60
+    },
+    {
+      "op": "GPIO",
+      "next": 6,
+      "pin": 0,
+      "value": 1,
+      "oe": 1,
+      "stamp": true
+    },
+    {
+      "op": "TEVT",
+      "next": 7,
+      "offset": 40
+    },
+    {
+      "op": "NOP",
+      "next": 8,
+      "stamp": true
+    },
+    {
+      "op": "LIMITABS",
+      "next": 9,
+      "tick": 200
+    },
+    {
+      "op": "WCFG",
+      "next": 10,
+      "busy_reason": 1,
+      "gate_wait_limit": 80
+    },
+    {
+      "op": "LIMITEVT",
+      "next": 11,
+      "offset": 150
+    },
+    {
+      "op": "TCLEAR",
+      "next": 12,
+      "clear_due": 0,
+      "clear_limit": 1
+    },
+    {
+      "op": "END",
+      "next": 12,
+      "reason": 1
+    }
+  ]
+}

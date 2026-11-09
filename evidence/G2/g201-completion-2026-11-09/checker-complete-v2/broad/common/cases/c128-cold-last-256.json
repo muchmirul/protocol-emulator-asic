@@ -1,0 +1,234 @@
+{
+  "case_id": "c128-cold-last-256",
+  "branch": "C128",
+  "status": "authoring-only; rootGO freshnative required",
+  "program": "../programs/c128-cold-last-256.json",
+  "capacity_bytes": 256,
+  "entry_row": 15,
+  "manual_record_words_hex": [
+    "00000000000000000000000000000000",
+    "01100000000000000000000000000000",
+    "02200000000000000000000000000000",
+    "03300000000000000000000000000000",
+    "04400000000000000000000000000000",
+    "05500000000000000000000000000000",
+    "06600000000000000000000000000000",
+    "07700000000000000000000000000000",
+    "08800000000000000000000000000000",
+    "09900000000000000000000000000000",
+    "0aa00000000000000000000000000000",
+    "0bb00000000000000000000000000000",
+    "0cc00000000000000000000000000000",
+    "0dd00000000000000000000000000000",
+    "0ee00000000000000000000000000000",
+    "0ffa8000040000000000000000000000"
+  ],
+  "manual_image_hex": "000000000000000000000000000000000000000000000000000000000000100100000000000000000000000000002002000000000000000000000000000030030000000000000000000000000000400400000000000000000000000000005005000000000000000000000000000060060000000000000000000000000000700700000000000000000000000000008008000000000000000000000000000090090000000000000000000000000000a00a0000000000000000000000000000b00b0000000000000000000000000000c00c0000000000000000000000000000d00d0000000000000000000000000000e00e0000000000000000000000040080fa0f",
+  "fixture": {
+    "period_ps": 50000,
+    "settled_ps": 1,
+    "clear_edges": 2,
+    "initial_value": 0,
+    "initial_oe": 1,
+    "drive_allow": 1,
+    "open_drain": 0,
+    "tx_bytes": [],
+    "arm_rx_capacity": 0,
+    "initial_peer_value": 0,
+    "initial_peer_oe": 0,
+    "peer_events": [],
+    "run_edges": 19,
+    "terminal_tail_edges": 4,
+    "rx_drain_addresses": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+    ]
+  },
+  "expected": {
+    "actions": [
+      {
+        "tick": 19,
+        "row": 15,
+        "pc": 240
+      }
+    ],
+    "request_ticks": [
+      1
+    ],
+    "fetch_reads": [
+      {
+        "tick": 2,
+        "address": 240,
+        "lane": 0
+      },
+      {
+        "tick": 3,
+        "address": 241,
+        "lane": 1
+      },
+      {
+        "tick": 4,
+        "address": 242,
+        "lane": 2
+      },
+      {
+        "tick": 5,
+        "address": 243,
+        "lane": 3
+      },
+      {
+        "tick": 6,
+        "address": 244,
+        "lane": 4
+      },
+      {
+        "tick": 7,
+        "address": 245,
+        "lane": 5
+      },
+      {
+        "tick": 8,
+        "address": 246,
+        "lane": 6
+      },
+      {
+        "tick": 9,
+        "address": 247,
+        "lane": 7
+      },
+      {
+        "tick": 10,
+        "address": 248,
+        "lane": 8
+      },
+      {
+        "tick": 11,
+        "address": 249,
+        "lane": 9
+      },
+      {
+        "tick": 12,
+        "address": 250,
+        "lane": 10
+      },
+      {
+        "tick": 13,
+        "address": 251,
+        "lane": 11
+      },
+      {
+        "tick": 14,
+        "address": 252,
+        "lane": 12
+      },
+      {
+        "tick": 15,
+        "address": 253,
+        "lane": 13
+      },
+      {
+        "tick": 16,
+        "address": 254,
+        "lane": 14
+      },
+      {
+        "tick": 17,
+        "address": 255,
+        "lane": 15
+      }
+    ],
+    "fetch_assemblies": [
+      {
+        "tick": 3,
+        "lane": 0
+      },
+      {
+        "tick": 4,
+        "lane": 1
+      },
+      {
+        "tick": 5,
+        "lane": 2
+      },
+      {
+        "tick": 6,
+        "lane": 3
+      },
+      {
+        "tick": 7,
+        "lane": 4
+      },
+      {
+        "tick": 8,
+        "lane": 5
+      },
+      {
+        "tick": 9,
+        "lane": 6
+      },
+      {
+        "tick": 10,
+        "lane": 7
+      },
+      {
+        "tick": 11,
+        "lane": 8
+      },
+      {
+        "tick": 12,
+        "lane": 9
+      },
+      {
+        "tick": 13,
+        "lane": 10
+      },
+      {
+        "tick": 14,
+        "lane": 11
+      },
+      {
+        "tick": 15,
+        "lane": 12
+      },
+      {
+        "tick": 16,
+        "lane": 13
+      },
+      {
+        "tick": 17,
+        "lane": 14
+      },
+      {
+        "tick": 18,
+        "lane": 15
+      }
+    ],
+    "terminal": {
+      "tick": 19,
+      "running": 0,
+      "done": 1,
+      "fault": 0,
+      "reason": 1,
+      "run_ticks": 19,
+      "rx_count": 0,
+      "consumed_tx": 0,
+      "pin_value": 0,
+      "pin_oe": 0
+    }
+  },
+  "derivation": "Loadexactlycapacitybytes publicly. STARTentrylastcompleterow. ColdfetchrequestRUN1; onebyteat2+i,responseassembly3+i; heldvalidafterR+2; oldheldENDactsR+3. NoSTARTfetchclearorfabricatedlastrowbypass; finalreadaddresscapacity-1."
+}

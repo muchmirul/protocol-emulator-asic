@@ -1,0 +1,64 @@
+{
+  "schema": "g201-fresh-common-staging-contract-v1",
+  "status": "AUTHORING ONLY; staging/test command not native GO",
+  "program_input": "Selected case.program source only; productionassembler may be used by IMPLEMENTER afterrootGO, independent manualwordoracle mustnotbeinputtoassembler",
+  "cases": [
+    "/home/dev/protocol-emulator-asic/examples/g2-evaluation-harness/ac-execution-independent/broad/common/cases/a32-input-prefix-0.json",
+    "/home/dev/protocol-emulator-asic/examples/g2-evaluation-harness/ac-execution-independent/broad/common/cases/a32-input-prefix-1.json",
+    "/home/dev/protocol-emulator-asic/examples/g2-evaluation-harness/ac-execution-independent/broad/common/cases/c128-input-prefix-0.json",
+    "/home/dev/protocol-emulator-asic/examples/g2-evaluation-harness/ac-execution-independent/broad/common/cases/c128-input-prefix-1.json",
+    "/home/dev/protocol-emulator-asic/examples/g2-evaluation-harness/ac-execution-independent/broad/common/cases/a32-timing-controls.json",
+    "/home/dev/protocol-emulator-asic/examples/g2-evaluation-harness/ac-execution-independent/broad/common/cases/a32-programmed-fault.json",
+    "/home/dev/protocol-emulator-asic/examples/g2-evaluation-harness/ac-execution-independent/broad/common/cases/c128-timing-controls.json",
+    "/home/dev/protocol-emulator-asic/examples/g2-evaluation-harness/ac-execution-independent/broad/common/cases/c128-programmed-fault.json"
+  ],
+  "selected_acceptance_classes": [
+    "input-prefix-0",
+    "input-prefix-1",
+    "timing-controls",
+    "programmed-fault"
+  ],
+  "unselected_cases": "All static/miss/cold drafts and legacy compact3 excluded until owncheckerreadiness/rootGO",
+  "fixture_config": "config and expectations roles bind exact selected caseJSON; completefixture keys, manualexpected ignoredbystimulusmaterializer",
+  "timing": {
+    "period_ps": 50000,
+    "first_posedge_ps": 25000,
+    "settled_observation_ps": 1,
+    "start_global_edge": "6+imagebytes+txbytes",
+    "capture_edges": "start+fixture.run_edges+20",
+    "tail_edges": 4,
+    "drain_addresses": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+    ]
+  },
+  "peer_events": "eventafter_run_tickp setatfallingafterp, beforep+1; oldObservedconsumer firstp+2; actualresolvedtri8weakpullup nets preserved x/z",
+  "native_manifest": "g201-ac-execution-attempt-v1, completeimmutable source/program/config/checker/schema/profile/cost/tools beforefirstassembly/compile/simcommand; completednativecommands only, externalcheckerreceipt",
+  "checker_cli": {
+    "input": "<venv>/python <frozen-owned>/broad/check_common.py MANIFEST --case CASE --output RESULT",
+    "timing_fault": "<venv>/python <frozen-owned>/broad/check_timing_fault.py MANIFEST --case CASE --output RESULT"
+  },
+  "wait_fire": "raw fire every residenteligibleWAITedge; expected.actions are retirementticks (completion only), notallfireticks",
+  "cost": "8categories present; realdeclaredQincludingduplicates/diagnostics; physical/supportunknowns explicitnull, no mappedarea",
+  "root_go": "Only explicitrootperattemptGO matching finalimmutablefreezeidentities; rereadroot-current-execution-authorization.jsonbeforeeveryplannedprojectcommand",
+  "transport": "79 immutablecommon widths plus passivegate_wait_limit19/wait_reason1, strict81 pairedfields+continuity; Cmayemitdocumented21residentextras",
+  "selected_schema": {
+    "path": "broad/trace-schema-common-expanded.json",
+    "sha256": "74c60261550a391b9d5ca6835ab9660da2fc3b2b9955105f22fc9a84f907d607"
+  },
+  "root_split": "Freshcommon4classes/8casesonly; narrowdefectsrootg201-AC-defect-regressions, Cresidentrootg201-C-resident-independent, noothercasesselected"
+}

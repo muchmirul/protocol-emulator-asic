@@ -1,0 +1,559 @@
+{
+  "case_id": "c128-static13-before-due",
+  "branch": "C128",
+  "status": "AUTHORING ONLY; no checker/native result; no GO",
+  "program": "../programs/c128-static13-before-due-producer.json",
+  "capacity_bytes": 128,
+  "entry_row": 0,
+  "producer_manual_record_words_hex": [
+    "01178002800000000000000000000000",
+    "00000000000000000000000000000000"
+  ],
+  "manual_record_words_hex": [
+    "01178002800000000000000000000000",
+    "000c0000000000000000000000000000"
+  ],
+  "producer_manual_image_hex": "0000000000000000000000800280170100000000000000000000000000000000",
+  "manual_image_hex": "0000000000000000000000800280170100000000000000000000000000000c00",
+  "image_length_bytes": 32,
+  "producer_patches": [
+    {
+      "byte_offset": 30,
+      "value": 12
+    }
+  ],
+  "fixture": {
+    "period_ps": 50000,
+    "settled_ps": 1,
+    "clear_edges": 2,
+    "initial_value": 0,
+    "initial_oe": 1,
+    "drive_allow": 1,
+    "open_drain": 0,
+    "tx_bytes": [],
+    "arm_rx_capacity": 0,
+    "initial_peer_value": 0,
+    "initial_peer_oe": 0,
+    "peer_events": [],
+    "host_events": [],
+    "run_edges": 38,
+    "terminal_tail_edges": 4,
+    "rx_drain_addresses": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+    ]
+  },
+  "expected": {
+    "actions": [
+      {
+        "tick": 19,
+        "row": 0,
+        "pc": 0
+      }
+    ],
+    "fetch_arrivals": [
+      {
+        "tick": 19,
+        "row": 0,
+        "pc": 0
+      },
+      {
+        "tick": 38,
+        "row": 1,
+        "pc": 16
+      }
+    ],
+    "fetch_rows": [
+      0,
+      1
+    ],
+    "request_ticks": [
+      1,
+      20
+    ],
+    "fetch_reads": [
+      {
+        "tick": 2,
+        "address": 0,
+        "lane": 0
+      },
+      {
+        "tick": 3,
+        "address": 1,
+        "lane": 1
+      },
+      {
+        "tick": 4,
+        "address": 2,
+        "lane": 2
+      },
+      {
+        "tick": 5,
+        "address": 3,
+        "lane": 3
+      },
+      {
+        "tick": 6,
+        "address": 4,
+        "lane": 4
+      },
+      {
+        "tick": 7,
+        "address": 5,
+        "lane": 5
+      },
+      {
+        "tick": 8,
+        "address": 6,
+        "lane": 6
+      },
+      {
+        "tick": 9,
+        "address": 7,
+        "lane": 7
+      },
+      {
+        "tick": 10,
+        "address": 8,
+        "lane": 8
+      },
+      {
+        "tick": 11,
+        "address": 9,
+        "lane": 9
+      },
+      {
+        "tick": 12,
+        "address": 10,
+        "lane": 10
+      },
+      {
+        "tick": 13,
+        "address": 11,
+        "lane": 11
+      },
+      {
+        "tick": 14,
+        "address": 12,
+        "lane": 12
+      },
+      {
+        "tick": 15,
+        "address": 13,
+        "lane": 13
+      },
+      {
+        "tick": 16,
+        "address": 14,
+        "lane": 14
+      },
+      {
+        "tick": 17,
+        "address": 15,
+        "lane": 15
+      },
+      {
+        "tick": 21,
+        "address": 16,
+        "lane": 0
+      },
+      {
+        "tick": 22,
+        "address": 17,
+        "lane": 1
+      },
+      {
+        "tick": 23,
+        "address": 18,
+        "lane": 2
+      },
+      {
+        "tick": 24,
+        "address": 19,
+        "lane": 3
+      },
+      {
+        "tick": 25,
+        "address": 20,
+        "lane": 4
+      },
+      {
+        "tick": 26,
+        "address": 21,
+        "lane": 5
+      },
+      {
+        "tick": 27,
+        "address": 22,
+        "lane": 6
+      },
+      {
+        "tick": 28,
+        "address": 23,
+        "lane": 7
+      },
+      {
+        "tick": 29,
+        "address": 24,
+        "lane": 8
+      },
+      {
+        "tick": 30,
+        "address": 25,
+        "lane": 9
+      },
+      {
+        "tick": 31,
+        "address": 26,
+        "lane": 10
+      },
+      {
+        "tick": 32,
+        "address": 27,
+        "lane": 11
+      },
+      {
+        "tick": 33,
+        "address": 28,
+        "lane": 12
+      },
+      {
+        "tick": 34,
+        "address": 29,
+        "lane": 13
+      },
+      {
+        "tick": 35,
+        "address": 30,
+        "lane": 14
+      },
+      {
+        "tick": 36,
+        "address": 31,
+        "lane": 15
+      }
+    ],
+    "fetch_assemblies": [
+      {
+        "tick": 3,
+        "lane": 0
+      },
+      {
+        "tick": 4,
+        "lane": 1
+      },
+      {
+        "tick": 5,
+        "lane": 2
+      },
+      {
+        "tick": 6,
+        "lane": 3
+      },
+      {
+        "tick": 7,
+        "lane": 4
+      },
+      {
+        "tick": 8,
+        "lane": 5
+      },
+      {
+        "tick": 9,
+        "lane": 6
+      },
+      {
+        "tick": 10,
+        "lane": 7
+      },
+      {
+        "tick": 11,
+        "lane": 8
+      },
+      {
+        "tick": 12,
+        "lane": 9
+      },
+      {
+        "tick": 13,
+        "lane": 10
+      },
+      {
+        "tick": 14,
+        "lane": 11
+      },
+      {
+        "tick": 15,
+        "lane": 12
+      },
+      {
+        "tick": 16,
+        "lane": 13
+      },
+      {
+        "tick": 17,
+        "lane": 14
+      },
+      {
+        "tick": 18,
+        "lane": 15
+      },
+      {
+        "tick": 22,
+        "lane": 0
+      },
+      {
+        "tick": 23,
+        "lane": 1
+      },
+      {
+        "tick": 24,
+        "lane": 2
+      },
+      {
+        "tick": 25,
+        "lane": 3
+      },
+      {
+        "tick": 26,
+        "lane": 4
+      },
+      {
+        "tick": 27,
+        "lane": 5
+      },
+      {
+        "tick": 28,
+        "lane": 6
+      },
+      {
+        "tick": 29,
+        "lane": 7
+      },
+      {
+        "tick": 30,
+        "lane": 8
+      },
+      {
+        "tick": 31,
+        "lane": 9
+      },
+      {
+        "tick": 32,
+        "lane": 10
+      },
+      {
+        "tick": 33,
+        "lane": 11
+      },
+      {
+        "tick": 34,
+        "lane": 12
+      },
+      {
+        "tick": 35,
+        "lane": 13
+      },
+      {
+        "tick": 36,
+        "lane": 14
+      },
+      {
+        "tick": 37,
+        "lane": 15
+      }
+    ],
+    "fault_landmark": {
+      "tick": 38,
+      "row": 1,
+      "pc": 16,
+      "now22": 38,
+      "held_valid": 1,
+      "row_hex": "000c0000000000000000000000000000",
+      "E": 0,
+      "D": 160,
+      "L": 0,
+      "due_valid": 1,
+      "limit_valid": 0,
+      "comparison": "Now<D",
+      "static_illegal": 1,
+      "static_bounds": 0,
+      "rawstatic13": true,
+      "rawbounds14": false,
+      "selected_reason": 19,
+      "reject_now": 1,
+      "reject_reason": 19,
+      "global_veto": 1,
+      "fire": 0,
+      "ordinary_writes": false,
+      "fetch_consume": false
+    },
+    "timing_post_tracks": [
+      {
+        "first_tick": 0,
+        "last_tick": 18,
+        "E": 0,
+        "D": 0,
+        "L": 0,
+        "due_valid": 0,
+        "limit_valid": 0
+      },
+      {
+        "first_tick": 19,
+        "last_tick": 37,
+        "E": 0,
+        "D": 160,
+        "L": 0,
+        "due_valid": 1,
+        "limit_valid": 0
+      }
+    ],
+    "terminal": {
+      "tick": 38,
+      "running": 0,
+      "done": 0,
+      "fault": 1,
+      "reason": 19,
+      "run_ticks": 38,
+      "rx_count": 0,
+      "consumed_tx": 0,
+      "pin_value": 0,
+      "pin_oe": 0,
+      "E": 0,
+      "D": 160,
+      "L": 0
+    },
+    "terminal_validity_unspecified": [
+      "due_valid",
+      "limit_valid"
+    ],
+    "cancelled_validity_fields": [
+      "held_valid",
+      "fetch_busy",
+      "fetch_response_valid",
+      "tx_pending",
+      "tx_response_valid",
+      "rx_pending"
+    ],
+    "rx_prefix_bytes": [],
+    "snapshot_ticks": [],
+    "commit_ticks": [],
+    "post_terminal_run_ticks": 38,
+    "no_earlier_terminal": true,
+    "fetch_arrivals_semantics": "First decision edge using the OLD complete held record: accepted retirement or immediate static-veto tick. Final full-row assembly/held-valid is post-edge one tick earlier.",
+    "fixture_pins": {
+      "start_post_pin_value": 0,
+      "start_post_pin_oe": 1,
+      "run_preterminal_pin_value": 0,
+      "run_preterminal_pin_oe": 1,
+      "terminal_and_offrun_pin_value": 0,
+      "terminal_and_offrun_pin_oe": 0,
+      "preterminal_raw_resolved_byte": 254,
+      "post_terminal_raw_resolved_byte": 255,
+      "terminal_observed_reads_old_register": true,
+      "quiescent_observation_after_terminal_plus_one": 255
+    },
+    "offrun_rx_drain": {
+      "addresses": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "rx_read_valid": 0,
+      "rx_count": 0,
+      "data": "Do not compare rx_read_data when rx_read_valid=0; array contents unreset/unknown"
+    },
+    "serial_control_hold": {
+      "shift": 0,
+      "driven": 0,
+      "shift_valid": 0,
+      "nbit": 0,
+      "collect": 0,
+      "tx_pending": 0,
+      "tx_response_valid": 0,
+      "rx_pending": 0,
+      "consumed_tx": 0,
+      "rx_count": 0
+    },
+    "other_control_hold": {
+      "loop0": 0,
+      "loop1": 0,
+      "flag": 0,
+      "cmask": 0,
+      "cvalue": 0,
+      "wait_count": 0,
+      "wait_seen": 0
+    }
+  },
+  "derivation": "Published layout: legal TABS at tick g=19 arms D=160. Retire p=g requests row1 at p+1. Full row1 is post-held at 37; first old complete held valid at 38 has reserved OP18 and legal targets/zero ARG. Static13 wins immediately although Now<D. No programmed FAULT. Public NOP source is assembled separately, then declared absolute byte patch changes only OP bits.",
+  "manual_public_patch_proof": {
+    "schema": "g201-residual-short-manual-public-patch-proof-v1",
+    "row": 1,
+    "byte_offset": 16,
+    "record_bytes": 16,
+    "producer_word_hex": "00000000000000000000000000000000",
+    "final_word_hex": "000c0000000000000000000000000000",
+    "before_image_sha256": "676e444acfcf5623a645852f3761cbfc1efa67d294f9b3f6d48e6e44696e0f21",
+    "after_image_sha256": "83f6beb8cfb3f83c92859b822075258bab5c9f02f80029fed941ed9e72d3c146",
+    "role": "Independent expected arithmetic only; not actual assembler output or patch receipt",
+    "applied_bytes": [
+      {
+        "byte_offset": 30,
+        "before": 0,
+        "after": 12
+      }
+    ],
+    "original_record_words_hex": [
+      "01178002800000000000000000000000",
+      "00000000000000000000000000000000"
+    ],
+    "final_record_words_hex": [
+      "01178002800000000000000000000000",
+      "000c0000000000000000000000000000"
+    ]
+  },
+  "manual_image_role": "Expected-only independent word packing; NEVER a producer source, raw-source fallback, or substitute for separately preserved assembler and public patch outputs",
+  "public_producer_contract": {
+    "source_kind": "official legal rows JSON, selected before any assembly",
+    "source_sha256": "54a1ccd1fc4101262a0d9354526fd072ac5e30f30b0383070abc81cda52d6a5f",
+    "negative_encoding_not_official_assembler_accepted": true,
+    "source_sha_preserved_through_patch": true,
+    "patch_application": "Separate declared byte-offset/value patch after successful strict assembly, before ordinary public image preload",
+    "raw_source_permission": "NOT authorized for residual; root-raw-source-disposition applies only to ac-defect-regressions"
+  },
+  "provenance": {
+    "expectation_derivation": "Fresh published A/C field packing and finite fetch/elapsed arithmetic, not DUT outcomes",
+    "schema_reuse": "Common fixture/expected field names and public program shape only; reads disclosed in README and authoring-ledger.json",
+    "advisory_drafts_not_credited": true,
+    "official_assembler_run": false,
+    "patch_tool_run": false,
+    "DUT_executed": false
+  }
+}

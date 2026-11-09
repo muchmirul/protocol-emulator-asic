@@ -1,0 +1,88 @@
+{
+  "case_id": "a32-fault00",
+  "branch": "A32",
+  "status": "authoring-only; exact root GO and fresh native attempt required",
+  "program": "../programs/a32-fault18-producer.json",
+  "capacity_bytes": 128,
+  "entry_row": 0,
+  "manual_record_words_hex": [
+    "b0000000"
+  ],
+  "manual_image_hex": "000000b0",
+  "raw_patch": {
+    "schema": "g201-ac-public-raw-patch-v1",
+    "row": 0,
+    "byte_offset": 0,
+    "record_bytes": 4,
+    "producer_word_hex": "b0000018",
+    "final_word_hex": "b0000000",
+    "before_image_sha256": "a7b5444accc76838e4bd8b9e5486780c9722acd2206ed981bf8994ba556df246",
+    "after_image_sha256": "ddee2e686b915c9e1592827ddf844d6e0a4280cae905fad493e3db80a7373308"
+  },
+  "producer_patches": [
+    {
+      "byte_offset": 0,
+      "value": 0
+    }
+  ],
+  "fixture": {
+    "period_ps": 50000,
+    "settled_ps": 1,
+    "clear_edges": 2,
+    "initial_value": 0,
+    "initial_oe": 1,
+    "drive_allow": 1,
+    "open_drain": 0,
+    "tx_bytes": [],
+    "arm_rx_capacity": 2,
+    "initial_peer_value": 0,
+    "initial_peer_oe": 0,
+    "peer_events": [],
+    "host_events": [],
+    "run_edges": 7,
+    "terminal_tail_edges": 4,
+    "rx_drain_addresses": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+    ]
+  },
+  "expected": {
+    "actions": [],
+    "fetch_rows": [
+      0
+    ],
+    "terminal": {
+      "tick": 7,
+      "running": 0,
+      "done": 0,
+      "fault": 1,
+      "reason": 19,
+      "run_ticks": 7,
+      "rx_count": 0,
+      "consumed_tx": 0,
+      "pin_value": 0,
+      "pin_oe": 0
+    },
+    "raw_static_illegal": 1,
+    "rejected_new_reason": 19,
+    "rx_prefix_bytes": [],
+    "snapshot_ticks": [],
+    "commit_ticks": [],
+    "forbidden_commit_tick": null
+  },
+  "derivation": "Fresh source-derived finite ROOT defect regression; no DUT outcome/worker expected reads. g=R+3. Manual fields and fixed public stimulus, not general interpretation."
+}

@@ -1,0 +1,30 @@
+test_actual_pullup_and_old_observations_four_state (__main__.RegressionTests.test_actual_pullup_and_old_observations_four_state) ... ok
+test_all_finite_execution_examples (__main__.RegressionTests.test_all_finite_execution_examples) ... ok
+test_all_manual_images_and_raw_producer_joins (__main__.RegressionTests.test_all_manual_images_and_raw_producer_joins) ... ok
+test_all_public_load_and_fixed_host_pulse_windows (__main__.RegressionTests.test_all_public_load_and_fixed_host_pulse_windows) ... ok
+test_fourteen_frozen_manual_cases (__main__.RegressionTests.test_fourteen_frozen_manual_cases) ... ok
+test_generic_provenance_calls_our_checker_tests_and_case (__main__.RegressionTests.test_generic_provenance_calls_our_checker_tests_and_case) ... FAIL
+
+======================================================================
+FAIL: test_generic_provenance_calls_our_checker_tests_and_case (__main__.RegressionTests.test_generic_provenance_calls_our_checker_tests_and_case)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/dev/protocol-emulator-asic/evidence/G2/g201-completion-2026-11-09/checker-complete-v2/broad/test_check_regression.py", line 254, in test_generic_provenance_calls_our_checker_tests_and_case
+    path=self.dir/"manifest.json";path.write_text(json.dumps(manifest));c=cr.Checks();cr.cc.validate_manifest(path,case_path,c,checker_path=HERE/"check_regression.py",tests_path=HERE/"test_check_regression.py",schema_path=schema);self.clean(c)
+                                                                                                                                                                                                                                      ^^^^^^^^^^^^^
+  File "/home/dev/protocol-emulator-asic/evidence/G2/g201-completion-2026-11-09/checker-complete-v2/broad/test_check_regression.py", line 108, in clean
+    def clean(self,c):self.assertEqual(c.errors,[])
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: ['source freeze omits authority/helper/checker/tests: trace-schema.json'] != []
+
+First list contains 1 additional elements.
+First extra element 0:
+'source freeze omits authority/helper/checker/tests: trace-schema.json'
+
+- ['source freeze omits authority/helper/checker/tests: trace-schema.json']
++ []
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.351s
+
+FAILED (failures=1)

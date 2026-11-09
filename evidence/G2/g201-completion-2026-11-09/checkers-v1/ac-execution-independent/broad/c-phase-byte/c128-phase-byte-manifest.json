@@ -1,0 +1,123 @@
+{
+  "schema": "c128-authoring-artifact-manifest-v1",
+  "status": "AUTHORING_ONLY_NOT_EXECUTED",
+  "scope": "Manual independent expectations, metadata consistency only. No sourceRTL/productionassembler/outcometrace/compile/sim/native tooling used.",
+  "files": [
+    {
+      "filename": "c128-manual-programs.json",
+      "sha256": "af7653acc55fcb85852edcd9a4b4ccb7eb9f31a7dbbfaaaa20db5c2da485556f",
+      "bytes": 16757
+    },
+    {
+      "filename": "c128-first-ready-derivation.md",
+      "sha256": "d5b9c2c2766d1e1344b7e7d797a6c480b92f283a12938b516baf699c7433d3df",
+      "bytes": 2701
+    },
+    {
+      "filename": "c128-phase-byte-cases.json",
+      "sha256": "e04804946fbeecf0e3c4835d326e2456c51739ee2218b522da0e5422e35712e5",
+      "bytes": 121558
+    },
+    {
+      "filename": "c128-phase-byte-derivation.md",
+      "sha256": "91421ae0e8df721ee4b4a97f089a29f8aa678da63fe3bd73cf17d74817e6be59",
+      "bytes": 5999
+    }
+  ],
+  "metadata_consistency_only": {
+    "program_sizes": [
+      {
+        "program_id": "phase_oldsim_repeat_tail",
+        "bytes": 80,
+        "rows": 5
+      },
+      {
+        "program_id": "origin0_offset0",
+        "bytes": 64,
+        "rows": 4
+      },
+      {
+        "program_id": "origin0_event_equality",
+        "bytes": 64,
+        "rows": 4
+      },
+      {
+        "program_id": "origin0_end_equality",
+        "bytes": 48,
+        "rows": 3
+      },
+      {
+        "program_id": "origin1_recognize_offset0",
+        "bytes": 80,
+        "rows": 5
+      },
+      {
+        "program_id": "byte_tx_only",
+        "bytes": 32,
+        "rows": 2
+      },
+      {
+        "program_id": "byte_push_tx",
+        "bytes": 64,
+        "rows": 4
+      }
+    ],
+    "case_count": 9,
+    "checks": "record hex-to-little-endian identity, concat imagehash/length, rawword references, tx extent length, peerp+2 arithmetic; not encoding/model/behavior verification"
+  },
+  "source_bindings": [
+    {
+      "path": "/home/dev/protocol-emulator-asic/evidence/G2/g201-connected-model-2026-10-30/search-report-support/candidate-ac-control-formats.md",
+      "sha256": "016d570e746d416ef801b7881506062e9d6162cda97da694508665a132e5497e"
+    },
+    {
+      "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/owner-C-origin0-immediate-20261104T054104230362Z/owner-decision.json",
+      "sha256": "038b936c2f38a3c10cfd65a15d70e492e777716d28b6c8ace07c0890b9e3e24e"
+    },
+    {
+      "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/owner-C-origin0-immediate-20261104T054104230362Z/decision-integration-review.md",
+      "sha256": "f5aa643095c3756d3d05a5b3b31e0a25a355e6158f24c45724742679c0245e06"
+    },
+    {
+      "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/public-fixture-interface.md",
+      "sha256": "396695cf47cc9cd699b59babec82b0264cae4cda7ee5eaafca29fc08c6a8f050"
+    },
+    {
+      "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/superseding-fixture-clarifications.md",
+      "sha256": "8533b492814ddec620ed7205faea50168c5f4df93d8db84582f2a2c6c4722d91"
+    },
+    {
+      "path": "/home/dev/protocol-emulator-asic/AGENTS.md",
+      "sha256": "1865fa53680697f15c0679f973d7c8ff8f738dcb74aa41e84f37cd27f3759bdc"
+    },
+    {
+      "path": "/home/dev/protocol-emulator-asic/docs/g1-approval.md",
+      "sha256": "8054f70f7799a8867d8dd47b8aecf2e6d77e4dfc2f104a07335d0c91b572076e"
+    },
+    {
+      "path": "/home/dev/protocol-emulator-asic/docs/workflow-separation.md",
+      "sha256": "1812b4d29f2c9da37d5898284d1408c72c460b31034afe122fa66b5d922467bc"
+    },
+    {
+      "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/notion-theses-before.json",
+      "sha256": "cacd5a871b89534d079073318a20877555e4a5a26ad19b5b421a006bb2d77bba"
+    },
+    {
+      "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/notion-task-before.json",
+      "sha256": "69f3187de9318d1d80abf7a7e8f949215e71dfedb282955cb5aa262540836137"
+    },
+    {
+      "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/notion-C-before.json",
+      "sha256": "f95ad446079937fe525b1cbdc6498a562435df97d9cdbbdad6b04055bc0e34c4"
+    },
+    {
+      "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/notion-task-implementation-start-after.json",
+      "sha256": "317af3547dd7a511c62e3d0f2eb8b391c686816c7a9a7079c2755ae09e6880b1"
+    },
+    {
+      "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/common-profile-before-implementation.json",
+      "sha256": "a142d8cfa1156906905f2350be173c19b4b233cbe710c9f6ff1e59ea448cb085"
+    }
+  ],
+  "assumptions_and_constants": "See derivation and ledger. No approvedconstant changed. Parentprovided idealpullups/registeredfront-end and firstaction19; explicit loaded durations1..4/repeats2,8/gatewait16 only."
+}

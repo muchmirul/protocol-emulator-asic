@@ -1,5 +1,11 @@
 # G2.01 — Logic table v0.1 for owner review
 
+Progress note — November9,2026: G2.01 is complete within its agreed finite scope;
+see [current project progress](project-progress.md) and the
+[completion report](../evidence/G2/g201-completion-2026-11-09/completion-report.md).
+This earlier operations draft remains unapproved as a hardware truth table;
+its historical progress wording does not describe the current task status.
+
 > **Owner clarification — 2026-10-27:** this is a behavioral/operations
 > reference, not the requested hardware truth/next-state table. The owner
 > confirmed current stored state + connected control/data inputs -> next stored

@@ -1,0 +1,176 @@
+{
+  "case_id": "a32-timing-controls",
+  "branch": "A32",
+  "status": "authoring-only; root GO and fresh native attempt required",
+  "program": "../programs/a32-timing-controls.json",
+  "capacity_bytes": 128,
+  "entry_row": 0,
+  "manual_record_words_hex": [
+    "00300000",
+    "7840002a",
+    "b86007d0",
+    "8080003f",
+    "08b00018",
+    "88c0007e",
+    "90e00046",
+    "b9000fa0",
+    "99200003",
+    "a9300001"
+  ],
+  "manual_image_hex": "000030002a004078d00760b83f0080801800b0087e00c0884600e090a00f00b903002099010030a9",
+  "fixture": {
+    "period_ps": 50000,
+    "settled_ps": 1,
+    "clear_edges": 2,
+    "initial_value": 0,
+    "initial_oe": 1,
+    "drive_allow": 1,
+    "open_drain": 0,
+    "tx_bytes": [],
+    "arm_rx_capacity": 0,
+    "initial_peer_value": 0,
+    "initial_peer_oe": 0,
+    "peer_events": [],
+    "run_edges": 105,
+    "terminal_tail_edges": 4,
+    "rx_drain_addresses": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+    ]
+  },
+  "expected": {
+    "actions": [
+      {
+        "tick": 7,
+        "row": 0,
+        "pc": 0
+      },
+      {
+        "tick": 14,
+        "row": 1,
+        "pc": 4
+      },
+      {
+        "tick": 42,
+        "row": 2,
+        "pc": 8
+      },
+      {
+        "tick": 49,
+        "row": 3,
+        "pc": 12
+      },
+      {
+        "tick": 70,
+        "row": 4,
+        "pc": 16
+      },
+      {
+        "tick": 77,
+        "row": 5,
+        "pc": 20
+      },
+      {
+        "tick": 84,
+        "row": 6,
+        "pc": 24
+      },
+      {
+        "tick": 91,
+        "row": 7,
+        "pc": 28
+      },
+      {
+        "tick": 98,
+        "row": 8,
+        "pc": 32
+      },
+      {
+        "tick": 105,
+        "row": 9,
+        "pc": 36
+      }
+    ],
+    "timing_landmarks": [
+      {
+        "tick": 7,
+        "E": 7
+      },
+      {
+        "tick": 14,
+        "D": 42,
+        "due_valid": 1
+      },
+      {
+        "tick": 42,
+        "due_valid": 0,
+        "E": 7,
+        "note": "WCFG17 does not bypass due; heldrow2 stalls untilD"
+      },
+      {
+        "tick": 49,
+        "D": 70,
+        "due_valid": 1
+      },
+      {
+        "tick": 70,
+        "E": 70,
+        "due_valid": 0,
+        "pin_value": 1
+      },
+      {
+        "tick": 77,
+        "L": 126,
+        "limit_valid": 1
+      },
+      {
+        "tick": 84,
+        "L": 140,
+        "limit_valid": 1
+      },
+      {
+        "tick": 91,
+        "L": 140,
+        "limit_valid": 1,
+        "gate_wait_limit": 2000,
+        "wait_reason": 0
+      },
+      {
+        "tick": 98,
+        "due_valid": 0,
+        "limit_valid": 0
+      },
+      {
+        "tick": 105,
+        "E": 105
+      }
+    ],
+    "terminal": {
+      "tick": 105,
+      "running": 0,
+      "done": 1,
+      "fault": 0,
+      "reason": 1,
+      "run_ticks": 105,
+      "rx_count": 0,
+      "consumed_tx": 0,
+      "pin_value": 0,
+      "pin_oe": 0
+    }
+  },
+  "derivation": "NOP STAMP establishesE=g. TABS due6g delays nonbypassWCFG until6g. TEVT oldE+9g setsD10g; GPIO at10g stampsE. LIMITABS18g replacedbyLIMITEVT oldE+10g=20g. Same-reasonWCFG underLallowed; TCLEAR disarmsbeforeEND15g. No DUToutcomes/assemblerimports."
+}

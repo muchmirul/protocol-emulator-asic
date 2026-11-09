@@ -1,0 +1,136 @@
+{
+  "schema": "g201-c128-declared-cost-v1",
+  "scope": "Declared finite stored bits; not synthesis or whole-system physical area. Combinational nets and fixture/TB excluded from DUT stored Q.",
+  "variants": {
+    "128": {
+      "declared_stored_bits_total": 1795,
+      "raw_image_bits": 1024,
+      "raw_payload_bits": 256,
+      "controller_bits": 226,
+      "fetch_nonimage_bits": 189,
+      "payload_nonarray_bits": 62,
+      "pins_bits": 38
+    },
+    "256": {
+      "declared_stored_bits_total": 2819,
+      "raw_image_bits": 2048,
+      "raw_payload_bits": 256,
+      "controller_bits": 226,
+      "fetch_nonimage_bits": 189,
+      "payload_nonarray_bits": 62,
+      "pins_bits": 38
+    }
+  },
+  "categories": {
+    "execution": {
+      "declared_bits": 408,
+      "scope": "Private execution plus fetch/serial lifetime stored control; not mapped area."
+    },
+    "image": {
+      "declared_bits": {
+        "128": 1024,
+        "256": 2048
+      },
+      "scope": "Single fixed byte image array."
+    },
+    "payload": {
+      "declared_bits": 256,
+      "scope": "TX16/RX16 raw arrays; lifetime registers included execution."
+    },
+    "loader_host": {
+      "implemented_fixture_metadata_bits": 37,
+      "full_host_additional_bits": null,
+      "scope": "Implemented fixture load/arm metadata only; full framed host additional cost unknown."
+    },
+    "pin_policy": {
+      "declared_bits": 38,
+      "scope": "GPIO/route and committed allow/OD policy."
+    },
+    "conditioning": {
+      "additional_bits": null,
+      "scope": "Actual conditioning/CDC/filter not implemented; TBideal register excluded."
+    },
+    "safety_reset": {
+      "implemented_sync_run_time_status_bits": 32,
+      "async_reset_selection_additional_bits": null,
+      "scope": "RUNelapsed/status/diagnostic bookkeeping; asynchronous reset/selection absent."
+    },
+    "clock_physical": {
+      "additional_bits": null,
+      "mapped_area_um2": null,
+      "delay_ns": null,
+      "power": null,
+      "scope": "Physical clock/pad/area/timing/power not measured."
+    }
+  },
+  "stored_groups": {
+    "controller": {
+      "armed": 1,
+      "armed_rx_capacity": 5,
+      "pc": 8,
+      "E_D_L": 63,
+      "due_limit_valid": 2,
+      "gate_wait_limit": 19,
+      "wait_busy_reason_F": 2,
+      "CMask_CValue": 16,
+      "L0_L1": 10,
+      "wait_count_seen": 15,
+      "B_O": 42,
+      "remaining": 5,
+      "phase_gate_seen_started": 3,
+      "byte_step": 3,
+      "running_done_fault_reason": 11,
+      "run_ticks": 21
+    },
+    "fetch": {
+      "image": 1024,
+      "base_address": 8,
+      "response_data": 8,
+      "fetch_consume_read_assemble_error_eventflags": 5,
+      "record_valid": 1,
+      "record_data": 128,
+      "executable_valid_loading": 2,
+      "loaded_count": 9,
+      "busy": 1,
+      "issued_assembled_counts": 10,
+      "response_valid": 1,
+      "response_lane": 4,
+      "read_address": 8,
+      "assemble_lane": 4
+    },
+    "payload": {
+      "tx_rx_arrays": 256,
+      "shift_driven_valid_nbit_collect": 15,
+      "initialized_consumed_capacity_count": 20,
+      "tx_response_data_valid_pending_address": 14,
+      "rx_pending_data_valid_address": 13
+    },
+    "pins": {
+      "gvalue_goe_policy": 32,
+      "route_pin_mode_active": 6
+    }
+  },
+  "unknowns": {
+    "mapped_area_um2": null,
+    "routed_delay_ns": null,
+    "power": null,
+    "full_host_bits": null,
+    "conditioning_bits": null,
+    "async_safety_bits": null
+  },
+  "notes": [
+    "Counts include fetch diagnostic registers and duplicated arm RXcapacity/payload RXcapacity. Arrays unreset. All actual declarations counted even when generic synthesis might optimize them.",
+    "Image128/256 and payloadTX/RX16 each; one image read port, TX one request/response read port, RX one pending write and offRUN read mux.",
+    "No fullhost/CRC/atomicCOMMIT/partialstatus/recovery; no asyncreset/selection/clockloss safety or conditioning; unknown costs are null not zero."
+  ],
+  "whole_system_unknowns": {
+    "mapped_area_um2": null,
+    "routed_delay_ns": null,
+    "power": null,
+    "qualification_pass": null,
+    "conditioning_cost_bits": null,
+    "full_host_cost_bits": null,
+    "async_safety_cost_bits": null
+  },
+  "mapped_area_claim": false
+}

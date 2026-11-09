@@ -1,0 +1,120 @@
+{
+  "case_id": "a32-compact3-programmed-fault",
+  "branch": "A32",
+  "status": "AUTHORINGONLY after implementer diagnostic observations; independent outcome-blind derivation, not before-observation preregistration; freshfreeze+rootGO required",
+  "program": "../programs/programmed-fault.json",
+  "capacity_bytes": 128,
+  "entry_row": 0,
+  "manual_record_words_hex": [
+    "b0000018"
+  ],
+  "manual_image_hex": "180000b0",
+  "fixture": {
+    "period_ps": 50000,
+    "settled_ps": 1,
+    "clear_edges": 2,
+    "initial_value": 0,
+    "initial_oe": 1,
+    "drive_allow": 1,
+    "open_drain": 0,
+    "tx_bytes": [],
+    "arm_rx_capacity": 0,
+    "initial_peer_value": 0,
+    "initial_peer_oe": 0,
+    "peer_events": [],
+    "host_events": [
+      {
+        "after_run_tick": 7,
+        "stop": 1
+      },
+      {
+        "after_run_tick": 8,
+        "arm": 1
+      }
+    ],
+    "run_edges": 7,
+    "terminal_tail_edges": 4,
+    "rx_drain_addresses": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+    ]
+  },
+  "expected": {
+    "actions": [],
+    "terminal": {
+      "tick": 7,
+      "running": 0,
+      "done": 0,
+      "fault": 1,
+      "reason": 24,
+      "run_ticks": 7,
+      "rx_count": 0,
+      "consumed_tx": 0,
+      "pin_value": 0,
+      "pin_oe": 0
+    },
+    "E_terminal": 0,
+    "landmarks": [
+      {
+        "tick": 7,
+        "pre": {
+          "held_valid": 1,
+          "reject_now": 1,
+          "reject_reason": 24
+        },
+        "post": {
+          "running": 0,
+          "fault": 1,
+          "reason": 24,
+          "run_ticks": 7
+        }
+      },
+      {
+        "tick": 8,
+        "pre": {
+          "stop": 1
+        },
+        "post": {
+          "fault": 1,
+          "reason": 24,
+          "run_ticks": 7
+        }
+      },
+      {
+        "tick": 9,
+        "pre": {
+          "arm": 1,
+          "reject_now": 1
+        },
+        "post": {
+          "fault": 1,
+          "reason": 24,
+          "run_ticks": 7
+        }
+      }
+    ]
+  },
+  "public_inputs_identity": {
+    "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/A/three-composition-public-inputs-only.json",
+    "sha256": "e330064166624d9e0e3506559ccdb61eb7e0dd5f284c4f82dfd119efc61a0eb3",
+    "original_program": {
+      "path": "/home/dev/protocol-emulator-asic/examples/g2-evaluation-harness/a32-execution/programs/programmed-fault.json",
+      "sha256": "d7dc80c6513b50ecc5a11ea48210a31706185c4120daa91b01f0a659f9bf2792"
+    }
+  },
+  "derivation": "ManuallyderivedfromapprovedACformat/publicsourcefields+fixedpublicscheduleONLY. Implementerpreviouslyranunauthorizeddiagnostics andcouldhavetunedinputs; independentdidNOTreadworkerexpectedledgers/expandedoutcomes. Thisneworaclecannotretroactivelyregisteroldruns; exactcasesrequirefreshfreeze/rootGO."
+}

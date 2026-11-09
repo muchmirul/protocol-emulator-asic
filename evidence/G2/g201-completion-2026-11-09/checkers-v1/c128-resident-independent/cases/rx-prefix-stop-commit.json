@@ -1,0 +1,568 @@
+{
+  "schema": "g201-c128-resident-case-v1",
+  "case_id": "rx-prefix-stop-commit",
+  "branch": "C128",
+  "status": "preregistered spec only; no native observations",
+  "authority": "exact packing + C executable audit section4 + owner ORIGIN0/timing clarifications",
+  "capacity_bytes": 128,
+  "entry_row": 0,
+  "program": "../programs/rx-prefix-stop-commit.json",
+  "manual_record_words_hex": [
+    "21150000000000000000000000000000",
+    "122308040001ff0020000001ff002000",
+    "233d0000000000000000000000000000",
+    "144308040001ff0020000001ff002000",
+    "25580000000000000000000000000000",
+    "055a8000040000000000000000000000"
+  ],
+  "manual_image_hex": "00000000000000000000000000001521002000ff0100002000ff01000408231200000000000000000000000000003d23002000ff0100002000ff0100040843140000000000000000000000000000582500000000000000000000000400805a05",
+  "fixture": {
+    "period_ps": 50000,
+    "settled_ps": 1,
+    "clear_edges": 2,
+    "initial_value": 0,
+    "initial_oe": 0,
+    "drive_allow": 255,
+    "open_drain": 0,
+    "tx_bytes": [],
+    "arm_tx_count": 0,
+    "arm_rx_capacity": 2,
+    "initial_peer_value": 0,
+    "initial_peer_oe": 0,
+    "run_edges": 123,
+    "terminal_tail_edges": 4,
+    "rx_drain_addresses": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "peer_events": [],
+    "public_command_events": [
+      {
+        "before_tick": 116,
+        "stop": 1
+      },
+      {
+        "before_tick": 117,
+        "stop": 0
+      }
+    ]
+  },
+  "expected": {
+    "events": {
+      "fire": {
+        "fields": [
+          "fire"
+        ],
+        "ticks": [
+          19,
+          20,
+          39,
+          40,
+          41,
+          42,
+          43,
+          44,
+          45,
+          46,
+          47,
+          66,
+          67,
+          68,
+          69,
+          88,
+          89,
+          90,
+          91,
+          92,
+          93,
+          94,
+          95,
+          96,
+          115
+        ]
+      },
+      "retire": {
+        "fields": [
+          "fire",
+          "retire_intent"
+        ],
+        "ticks": [
+          20,
+          47,
+          69,
+          96
+        ]
+      },
+      "serial_drive": {
+        "fields": [
+          "fire",
+          "serial_drive"
+        ],
+        "ticks": []
+      },
+      "serial_shift": {
+        "fields": [
+          "fire",
+          "serial_shift"
+        ],
+        "ticks": [
+          39,
+          40,
+          41,
+          42,
+          43,
+          44,
+          45,
+          46,
+          88,
+          89,
+          90,
+          91,
+          92,
+          93,
+          94,
+          95
+        ]
+      },
+      "tx_request": {
+        "fields": [
+          "tx_request"
+        ],
+        "ticks": []
+      },
+      "tx_response": {
+        "fields": [
+          "tx_response_fire"
+        ],
+        "ticks": []
+      },
+      "tx_load": {
+        "fields": [
+          "fire",
+          "tx_load"
+        ],
+        "ticks": []
+      },
+      "rx_push": {
+        "fields": [
+          "fire",
+          "rx_push"
+        ],
+        "ticks": [
+          66,
+          115
+        ]
+      },
+      "rx_commit": {
+        "fields": [
+          "rx_commit_fire"
+        ],
+        "ticks": [
+          67
+        ]
+      },
+      "reject": {
+        "fields": [
+          "reject_now"
+        ],
+        "ticks": []
+      }
+    },
+    "tracks": {
+      "shift": {
+        "first": 19,
+        "last": 115,
+        "changes": [
+          [
+            19,
+            0
+          ],
+          [
+            39,
+            1
+          ],
+          [
+            40,
+            3
+          ],
+          [
+            41,
+            7
+          ],
+          [
+            42,
+            15
+          ],
+          [
+            43,
+            31
+          ],
+          [
+            44,
+            63
+          ],
+          [
+            45,
+            127
+          ],
+          [
+            46,
+            255
+          ],
+          [
+            68,
+            0
+          ],
+          [
+            88,
+            1
+          ],
+          [
+            89,
+            3
+          ],
+          [
+            90,
+            7
+          ],
+          [
+            91,
+            15
+          ],
+          [
+            92,
+            31
+          ],
+          [
+            93,
+            63
+          ],
+          [
+            94,
+            127
+          ],
+          [
+            95,
+            255
+          ]
+        ]
+      },
+      "nbit": {
+        "first": 0,
+        "last": 115,
+        "changes": [
+          [
+            0,
+            0
+          ],
+          [
+            39,
+            1
+          ],
+          [
+            40,
+            2
+          ],
+          [
+            41,
+            3
+          ],
+          [
+            42,
+            4
+          ],
+          [
+            43,
+            5
+          ],
+          [
+            44,
+            6
+          ],
+          [
+            45,
+            7
+          ],
+          [
+            46,
+            8
+          ],
+          [
+            68,
+            0
+          ],
+          [
+            88,
+            1
+          ],
+          [
+            89,
+            2
+          ],
+          [
+            90,
+            3
+          ],
+          [
+            91,
+            4
+          ],
+          [
+            92,
+            5
+          ],
+          [
+            93,
+            6
+          ],
+          [
+            94,
+            7
+          ],
+          [
+            95,
+            8
+          ]
+        ]
+      },
+      "collect": {
+        "first": 0,
+        "last": 115,
+        "changes": [
+          [
+            0,
+            0
+          ],
+          [
+            19,
+            1
+          ],
+          [
+            67,
+            0
+          ],
+          [
+            68,
+            1
+          ]
+        ]
+      },
+      "rx_count": {
+        "first": 0,
+        "last": 116,
+        "changes": [
+          [
+            0,
+            0
+          ],
+          [
+            67,
+            1
+          ]
+        ]
+      },
+      "rx_pending": {
+        "first": 0,
+        "last": 116,
+        "changes": [
+          [
+            0,
+            0
+          ],
+          [
+            66,
+            1
+          ],
+          [
+            67,
+            0
+          ],
+          [
+            115,
+            1
+          ],
+          [
+            116,
+            0
+          ]
+        ]
+      },
+      "rx_snapshot": {
+        "first": 66,
+        "last": 115,
+        "changes": [
+          [
+            66,
+            255
+          ]
+        ]
+      },
+      "driven": {
+        "first": 0,
+        "last": 115,
+        "changes": [
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      "pin_value": {
+        "first": 0,
+        "last": 116,
+        "changes": [
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      "pin_oe": {
+        "first": 0,
+        "last": 116,
+        "changes": [
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      "E": {
+        "first": 0,
+        "last": 115,
+        "changes": [
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      "flag": {
+        "first": 0,
+        "last": 115,
+        "changes": [
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      "consumed_tx": {
+        "first": 0,
+        "last": 116,
+        "changes": [
+          [
+            0,
+            0
+          ]
+        ]
+      }
+    },
+    "assertions": [
+      {
+        "tick": 116,
+        "pre": {
+          "rx_pending": 1,
+          "rx_count": 1,
+          "stop": 1,
+          "fire": 0,
+          "global_veto": 1,
+          "rx_commit_fire": 0,
+          "nbit": 8,
+          "collect": 1,
+          "shift_valid": 1,
+          "rx_read_valid": 0
+        },
+        "post": {
+          "rx_pending": 0,
+          "rx_count": 1,
+          "shift": 255,
+          "nbit": 0,
+          "collect": 0,
+          "consumed_tx": 0,
+          "shift_valid": 0
+        }
+      }
+    ],
+    "rx_prefix": [
+      255
+    ],
+    "resident_intervals": [
+      {
+        "first": 19,
+        "last": 20,
+        "row": 0
+      },
+      {
+        "first": 39,
+        "last": 47,
+        "row": 1
+      },
+      {
+        "first": 66,
+        "last": 69,
+        "row": 2
+      },
+      {
+        "first": 88,
+        "last": 96,
+        "row": 3
+      },
+      {
+        "first": 115,
+        "last": 116,
+        "row": 4
+      }
+    ],
+    "fetch_requests": [
+      {
+        "tick": 1,
+        "row": 0
+      },
+      {
+        "tick": 21,
+        "row": 1
+      },
+      {
+        "tick": 48,
+        "row": 2
+      },
+      {
+        "tick": 70,
+        "row": 3
+      },
+      {
+        "tick": 97,
+        "row": 4
+      }
+    ],
+    "terminal": {
+      "tick": 116,
+      "running": 0,
+      "done": 0,
+      "fault": 0,
+      "reason": 3,
+      "run_ticks": 116,
+      "rx_count": 1,
+      "consumed_tx": 0,
+      "pin_value": 0,
+      "pin_oe": 0
+    }
+  },
+  "constants_changed": [],
+  "derivation": "Literal19 retires20; four phase39..47 destructive pairs sample39..46 -> FF. PUSH66/commit67 then literal68 retires69; same phase88..96 -> FF. PUSH115 queues second FF. Public STOP116 vetoes old pending RX commit, terminates with elapsed116/reason03/fault0, clears shift_valid/nbit/collect, and preserves Shift and committed FF prefix/count1. PRE RUN publication is disabled. No public rx_re is asserted on this terminal edge; fixed later offRUN drains publish only the committed prefix. No DROP or new pending RX commit is accepted. Source: unchanged g2_ac_serial_payload.sv cancellation and offRUN public RX-read assignments."
+}

@@ -1,9 +1,164 @@
 # Current project context
 
-Last reconciled: 2026-11-06T13:04:52.953319+00:00 (UTC).
+Last reconciled: 2026-11-09T03:54:27.995067+00:00 (UTC); fresh local/Notion progress sync completed.
 Read this file first when starting or resuming work in this directory.
 This is a local navigation and handoff summary, not an engineering approval or
 replacement for the linked decisions, contracts and evidence.
+
+## Current checkpoint — G2.01 complete within the agreed finite scope
+
+GitHub publication active: owner requested “commit the progress on github”.
+Preparing current progress/harness/result evidence for private origin/main;
+GitHub Actions is disabled. Publication scope is documented in
+[the evidence boundary](evidence/G2/g201-completion-2026-11-09/PUBLICATION.md).
+Source/progress/results, manifests, logs and paired traces are included; large
+waveforms, repeated runtime/input freezes and compiled simulators remain local.
+Preflight found no credential-pattern matches or oversized published files.
+
+Fresh local/Notion sync: all11 current pages were compared with local progress.
+Six downstream task cards were updated from their November6 cutoff. Current
+statuses: G2.01 Done; G2.02–.06 In progress; G2.07 Blocked; G2 Blocked/unpassed.
+The [current task progress mirror](docs/project-progress.md) records each card's
+implemented evidence, remaining work and live Notion link. Older checkpoints
+below are history. This was documentation-only work; no simulation/build started.
+Fresh sync verification: [audit and receipts](evidence/G2/progress-sync-2026-11-09T035122Z/README.md).
+
+[G2.01 in Notion](https://www.notion.so/3f8c71b60183814089b5f88f87d82319)
+is **Done**. The owner instruction “finish the g2.01 then” resumed NEW work;
+the completion review now establishes the existing Output/Acceptance and finite
+all-three executable/tested scope. **G2 remains Blocked/unpassed.**
+
+Read the [completion report](evidence/G2/g201-completion-2026-11-09/completion-report.md)
+for all23 requirement dispositions, exact evidence, failures and remaining gaps.
+Use the [reusable harness](examples/g2-evaluation-harness/validated-g201/README.md).
+
+- A10 finite cases passed:2032 paired edges/143 direct accepted pulses; plus an
+  actual2,000,000-oldRUN-edge watchdog. Planned exact-current-source A scalar
+  reuse supplies standalone TX_REQ/TX_LOAD/DRIVE/ROUTE evidence.
+- C29 finite cases passed:7014 paired edges/130 direct accepted pulses; plus an
+  actual2,000,000-oldRUN-edge watchdog. Includes selected PHASE/BYTE compositions.
+- Both watchdogs have0 failures in all5 native assertion groups and20 tail edges;
+  new hash-bound v10 post-run checks and safety supplements pass. Original
+  parser failures remain FAILED; no original producer manifest is rewritten.
+  Independent checks cover bounded internal landmarks and full clock/public
+  calendar; every-edge internal-state assertions are native receipts.
+- B40 class rows and P20/H32/E25/S13 remain separately qualified retained
+  exact-source evidence. Reuse audit matched466 bindings; no B rerun.
+- Operation audit joins259 expected paths; A/C each have selected23 ordinary/
+  normal-terminal classes plus one FAULT veto class. Direct consumption and
+  synchronous startup audit pass all39 complete finite A/C captures.
+- Linked ChipSim witness passes:511 signals/4124 events/all36 public ports;
+  source/process/RTL/event correspondence and portable roundtrip checked.
+- Final evidence audit matches28,865 producer bindings, all17 protected source/
+  config hashes and276 reusable package files, without findings. Checker/fixture
+  synthetic and native-format suites pass; exact scopes are in the report.
+
+Latest actual work: final operation/provenance/requirement review and publication.
+No command remains running. The final review is current-agent review using
+independently authored primary checkers/retained source reviews, not independent
+human certification. All earlier failures, owner STOP, frozen evidence and consumed
+old grants remain preserved history.
+
+Notion G2.01, G2 stage, Development Framework, MASTER map and rule-page progress
+checkpoint carry the same disposition; successful write receipts are in
+[evidence](evidence/G2/g201-completion-2026-11-09/notion-publication-receipts.json).
+The stage/task dependency and global requirement acceptance are not promoted.
+
+Next project work: G2.02–.04 complete baseline protocol mappings/cycle budgets
+and address known A SPI/C Fast-I2C conflicts; G2.05 establishes implementation/
+whole-system feasibility, G2.06 compares and G2.07 reviews selection. Full host/
+CRC/COMMIT, lifecycle/reset/isolation/recovery, conditioning/clock loss/pads/PPA
+and named negative matrices remain unverified. Costs expose eight categories and
+unknowns; declared stored bits are not physical area. G1 numerical targets and
+all candidate/shared RTL are unchanged. Active ASIC build remains the G0 counter;
+no winner, final ISA/member, whole-chip or physical pass, public release or new
+push is created by this completion. No further engineering campaign was started.
+
+## Historical checkpoint — prior owner stop and documentation reconciliation
+
+**STOPPED by owner at 2026-11-08T17:59:29Z (November 9, 00:59 WIB).**
+The [latest Notion G2.01 checkpoint](https://www.notion.so/3f8c71b60183814089b5f88f87d82319)
+supersedes the 17:55 conditional-run approval and earlier preparation states
+retained below. The owner's current request authorizes this documentation sync,
+not resumption of candidate engineering, preparation campaigns or execution.
+G2.01 remains **In progress, not accepted**; G2 remains **Blocked/unpassed**.
+No winner, final ISA or complete chip integration has been approved.
+
+### Progress toward building the chip candidates
+
+G0 passed its scoped counter-flow check; G1 is an owner-approved provisional
+specification baseline. Current work is G2 model development and evaluation.
+Live task properties are G2.01–G2.06 **In progress**, G2.07 **Blocked**.
+These are completion states, not statements that work is currently running.
+Later chip implementation follows reviewed architecture selection.
+
+| Candidate | Implemented local model | Retained execution evidence | Remaining development/validation |
+| --- | --- | --- | --- |
+| A32 — sequential | [32-bit row consumer](examples/g2-connected-model/candidate-a/runtime/g2_a32.sv), finite fetch, scalar operations, payload/pin/timer/safety composition | Current-source scalar smoke plus five narrow witnesses; full declared narrow-case acceptance remains qualified. Latest expanded `a32-input-prefix-0` attempt was rejected by its checker. | Broader operation/composition evidence, actual 2,000,000-tick watchdog evidence, complete baseline mappings and timing feasibility. |
+| B64 — concurrent I/O | [64-bit active/lookahead model](examples/g2-connected-model/candidate-b/g2_b64.sv), concurrent serial/GPIO; bounded SPI and UART TX programs/images | Retained 25-case native suite (including two actual 2,000,000-tick watchdog runs) and a separately scoped 13-case supplement. Reuse exact-source evidence; do not combine scopes into a universal pass. | Full UART RX/I2C mappings, full baseline timing and system/physical qualification. Multibyte SPI image presence alone is not executed pin-test evidence. |
+| C128 — timer/shifter sequencer | [128-bit descriptor consumer](examples/g2-connected-model/candidate-c/runtime/g2_c128.sv), SCALAR, resident PHASE and BYTE logic | Current-source scalar smoke plus five narrow witnesses; implemented PHASE/BYTE logic does not establish accepted execution coverage. | Broader PHASE/BYTE and composition evidence, actual 2,000,000-tick watchdog evidence, complete baseline mappings and timing feasibility. |
+
+All three main model hashes still match the identities in the
+[November 6 implementation cross-check](docs/g2-implementation-check-2026-11-06.md).
+For current semantics, read [the November 7 boundary](docs/g2-semantics-and-harness-2026-11-07.md)
+with live owner decisions; older pending raw-consume wording is historical.
+Retained results and qualifications are linked in the
+[fresh limited A/C report](evidence/G2/g201-option2-execution-2026-11-04/reports/fresh-minimal-repair-test-results.md),
+[B extended review](evidence/G2/g201-option2-execution-2026-11-04/reports/B-extended-independent-review.md)
+and [B class review](evidence/G2/g201-option2-execution-2026-11-04/reports/B-class-independent-review.md).
+
+The active ASIC build still selects the [G0 counter](src/project.v), not any
+candidate. Full host/framing/CRC/COMMIT/recovery, asynchronous reset/isolation,
+input conditioning, pads and whole-system physical costs remain unqualified.
+Known A SPI/C Fast-I2C timing conflicts remain unresolved; no G1 limit is relaxed.
+The separate 256-byte FF image/fetch experiment reached routing and three-corner
+post-route STA (setup +33.2401 ns, hold +0.1053 ns); it has no established final
+Magic DRC/LVS/precheck or full-flow signoff. It does not qualify a whole candidate.
+See the [G2 physical checkpoint](https://www.notion.so/3f8c71b60183816898a8dad3876e1550).
+
+### Latest actual attempt and subsequent preparation
+
+- The November 8 first expanded A attempt completed fixture generation,
+  assembly, compilation and simulation, then failed its independent checker:
+  10 errors out of 89,301 checks. Read-only diagnosis found that A's `fire`
+  means retirement, while the checker required it throughout resident WAIT
+  eligibility. The failure stays FAILED; this diagnosis is not a DUT pass.
+- The original `GLOBAL_STOP_NO_RETRY`, consumed first grant and suspended
+  remaining 40 grants remain terminal history. Do not reuse that campaign.
+- A NEW four-case checker/test/schema package subsequently completed bounded
+  independent source review. Its 32 methods remain **NOT RUN**. R07 direct
+  registered accepted-consume observability remains unsatisfied/deferred;
+  consequence checks are not full retirement proof. FR05 multifault tests
+  remain supplemental; fabricated VCD checks cover clock plus seven public pins.
+- Earlier 51 passing synthetic checker methods remain qualified checker evidence,
+  not native candidate acceptance. A valid combined ChipSim capture, WD31 results,
+  A/C actual 2,000,000-tick evidence and final acceptance remain missing.
+- Corrected launch-plan feasibility was reviewed, but no frozen corrected author
+  handoff or cleared final exact-plan review existed before the owner stop.
+  No new synthetic test, run-copy or attempt was launched under that conditional
+  approval. Local corrected-plan/handoff/result/attempt paths were absent at sync.
+
+### Evidence navigation and resume point
+
+Completion root:
+`/home/dev/.prime/agent/session-artifacts/01a1b0e1-8858-74ef-b715-fd2c29aeab60/g201-completion-20261107T142102Z`.
+Latest working subdirectory: `synthetic-plan-correction-20261108T174311Z/`.
+Its `notion-owner-stop-progress-readback-20261108T175932Z.json` preserves the
+final owner-stop publication/readback (SHA256
+`d8aab4332453486dee10b2885728a8224e35ba2c14cf146858dd5af216837e18`).
+The [completion navigation README](evidence/G2/g201-completion-2026-11-07/README.md)
+and [work log](docs/work-log.md) now reflect that checkpoint.
+
+Only after an explicit owner restart: re-read live authority, inspect any
+partial corrected-plan files without overwriting them, obtain a frozen corrected
+handoff and review that exact edition before considering execution. A generic
+wake, historical approval or documentation update is not a restart. Global
+REQ-023/016/002 verification and G2 acceptance remain outstanding.
+
+For subsequent authorized progress, keep this summary, the append-only work log
+and the completion navigation README aligned with the corresponding Notion
+checkpoint. Record candidate/version, implemented capability, actual result,
+limits, blocker and next permitted step; keep historical evidence unchanged.
 
 ## Project and authority
 
@@ -21,6 +176,180 @@ replacement for the linked decisions, contracts and evidence.
 - Read [G1 approval](docs/g1-approval.md),
   [workflow separation](docs/workflow-separation.md) and the current task's
   live goals/acceptance before engineering work. Notion remains the decision source.
+
+
+## Retained checkpoint history
+
+The entries below retain their original point-in-time wording. Current execution
+authority and progress are stated above; older ACTIVE/IN PROGRESS/approval/next
+step statements do not override the final owner stop.
+
+## Single synthetic run CONDITIONALLY APPROVED — 2026-11-08T17:55:06.048918+00:00
+
+Owner “yes” explicitly approves exactlyone synthetic-test run ONCE correctedplanexactindependentreviewCLEARS, stopanyfailure/unclearresult/noretry/oldcampaignnotrestarted. Approval `owner-conditional-single-synthetic-run-approval-v1.json`3367a3d52f8fe5b2725eac9da1340db9ca9feb73ca6e58b0849cf7b3e50620e1/1788B. Correctedauthorhandoffpending; no setup/copy/log/command activation yet. Parentwillbindexactplan/handoff/review/approvalreleasebeforeactivation. GoalNEW`bf7676cf-2ac4-4210-b9ab-e6c49e30df27` objective “finish g2.01 job” ACTIVE pergoal.get; previousgoalerrorhistorical, tasknotcomplete. No constantschanged. PreserveoldSTOP/R07/FR05/publicVCDlimits. Stoppreparationexpansion; finishreview then carryauthorizedfiniteattempt, notnewcampaign. Noothernative/Chip/WD/driver/grant/retriesauthorized.
+
+## Corrected synthetic-plan preparation/review IN PROGRESS — 2026-11-08T17:43:11.269060+00:00
+
+Owner: “hmmm i think we need to keep progressing until end of the plan”, responding to preparing/reviewing corrected plan, explicitly no execution. Continue NEW edition under `/home/dev/.prime/agent/session-artifacts/01a1b0e1-8858-74ef-b715-fd2c29aeab60/g201-completion-20261107T142102Z/synthetic-plan-correction-20261108T174311Z`; authority `owner-corrected-plan-preparation-authority-v1.json`. Resolve ER01 using supported bash launch layer and exact target redirects/env, NOT hidden directPopen/API or generic runner; ER02 distinguish historical nav/read records from explicit launch inputs; ER03 pointerfix. Prior plan/review/source package/STOP immutable. Static reads/hashes/source review only; no test/import/AST/compile/probe/shell/native/ChipSim/checker/fixture/driver/grant/audit/copy/log activation. No constants/RTL/G1/Git changes. Complete correction+independent review without repeated approval pauses within preparation scope; separate future owner execution release still required. Goal tracker error/task unfinished; G2.01 In progress. Author/reviewer parallel tasks; parent owns publication/release.
+
+### Supported-bash feasibility checklist received — 2026-11-08T17:47:46.382667+00:00
+
+Independent12controls `/home/dev/.prime/agent/session-artifacts/01a1b0e1-8858-74ef-b715-fd2c29aeab60/g201-completion-20261107T142102Z/synthetic-plan-correction-20261108T174311Z/independent-review/independent-supported-bash-comparison-feasibility-v1.json`d833ebebb59a9e316021fbcf13e6f2e313f3b78fb21e737fc0d6c2160d11dff0/27576B+MDefc94d17/6480B; parent24nestedrefs0drift; receipt `parent-supported-bash-feasibility-received-v1.json`. Oneforegroundsupportedbash guardedsetup/env-i/targetrawredirs feasible, noexec/exit/background/set-e. Outerstartupnotcleanedbyenv-i; -Cnotsecuritynofollow/O_EXCL; bothlogpathsabsentuntilredirs/partialfirstlogfailurepreservedHOLD. ToolPIDouter/targetPIDnull; fenceresultnotreaped, runningfalsebeforepostchecks. Closedtypedlaunchinputs vs historicalnavrecords resolvesER02inNEWedition only. Authorincorporatingcontrols, finalexactreviewpendinghandoff. No targetimport/AST/compile/probe/shell/checker/fixture/test/native/driver/grants/audits/copy/logactivation/constantschanges. Existingpreparationauthoritycontinues; executionseparateapproval.
+
+## Synthetic plan preparation/review FINISHED — HOLD — 2026-11-08T17:30:18.500790+00:00
+
+Currentroot `/home/dev/.prime/agent/session-artifacts/01a1b0e1-8858-74ef-b715-fd2c29aeab60/g201-completion-20261107T142102Z/synthetic-validation-plan-20261108T170053Z`. Exactplanebae19ea/1215317B+MD68be07a2; handoffd541f76d/34836B+MDc3023289 immutable. Finalindependentreview `final-independent-exact-synthetic-plan-review-v1.json`7cc64cb41b5d2da0c2d92865b23feedf8761a97d549bb12d68bcbc0ade364227/742312B+MD644adfbb/8956B: HOLD_NOT_EXECUTION_READY. Parentdisposition `parent-exact-synthetic-plan-final-review-disposition-v1.json`108d8b5c1acf6d78c0695b9fdb7de27800120a5e04a6e2567c5b5f1c4624d367/5753B; parent1184reviewnestedrefs0drift. NotionfinalHOLDreadbackverified `notion-exact-plan-review-final-HOLD-readback-v1.json`; authorconcurred. ER01BLOCKERsupportedexactlaunchinterfaceabsent (frozenshellfalse/no-wrapper/fullenv/separateFDvsavailablebashshell/ambientouterenv/mergedcapture). NoPopen/API/shellsubstitution/runner. ER02knownhistoricalPROJECT_CONTEXTnavhashdrift+allbindingscomparisonambiguity requiresNEWeditionprecisescope, no silentwaive/rebaseline/appendonlyproof. ER03minorprosepointerexpected_methods mustnameimmutable_package.expected_method_order inNEWedition. Source14/runtime1071/82dirs/oldSTOPmatch;32methodIDssourceonlynotresults. Stablehost/loader/namespaceassumptions notsandbox/hermeticproof. R07UNSATISFIEDdeferred/FR05multifaultsupplemental/publicfabricatedVCDclk+7limitsremain. NO targetimport/AST/compile/probe/shell/checker/fixture/test/native/ChipSim/driver/grant/audit/copyactivation. ALLNOTRUN/resultnull/constantsNONE. OldGLOBALSTOPpermanent/no retry/reuse/reconstruction. GoaltrackerERRORnotcomplete/G2.01Inprogress/G2unpassed. AuthorizedplanstageFINISHEDwithblockers; childrenstopengineering. NextawaitownerdecisiononNEWcorrectedplanpreparation/review scope bindingactualsupportedlauncher+precisecomparisoninputs. NoNEWedition/launcherimplementation/executionyet; laterexactreview+separateownerexecutionrelease required.
+
+### Exact synthetic plan handoff received/final review active — 2026-11-08T17:25:35.156519+00:00
+
+Planebae19ea/1215317B+MD68be07a2, handoffd541f76d/34836B+MDc3023289 under `/home/dev/.prime/agent/session-artifacts/01a1b0e1-8858-74ef-b715-fd2c29aeab60/g201-completion-20261107T142102Z/synthetic-validation-plan-20261108T170053Z`. Parentreceipt `parent-frozen-plan-handoff-receipt-v1.json`8fb2c5ec/236234B;2016+8nestedrefs: currentengineering0drift,14futurecopyexpectedabsent, onehistoricalPROJECT_CONTEXTnavdrift. Finalexactindependentreviewassignedchecker-contract-independent. Releaseblockerunderreview: F03existingexecutioninterface unspecified; availablebashstringusesinternal shell/ambientouterenv/mergedcapture, exactplanrequiresno-shell/no-wrapper/separatebinaryFD/fullenv. DoNOTinventdirectPopen/API/runner; materialcorrectionrequiresNEWauthorizededition. All-bindingsvsnavhashambiguity+minorresultpointerreviewed separately. No source/cache/STOPchanged; noactivation/import/AST/compile/probe/fixture/checker/test/shell/native/ChipSim/driver/grants. R07unsatisfied/FR05/publicVCDlimits remain; constantsNONE. Notion milestoneverified. GoaltrackerERRORnotcomplete; rostercompletedvsactualauthorrunning/revieweridle werepointintimeconflictingobservations, notauthority. Nextreceivefinalreview/fan-in; executionunauthorized.
+
+## Synthetic-test execution plan preparation — 2026-11-08T17:00:53.764764+00:00
+
+Owner replied “yes” to preparing/reviewing the exact synthetic-test execution plan, explicitly NOT test/native/retry execution. IN PROGRESS under `/home/dev/.prime/agent/session-artifacts/01a1b0e1-8858-74ef-b715-fd2c29aeab60/g201-completion-20261107T142102Z/synthetic-validation-plan-20261108T170053Z`; authority `owner-validation-plan-preparation-authority.json`. Source package `/home/dev/.prime/agent/session-artifacts/01a1b0e1-8858-74ef-b715-fd2c29aeab60/g201-completion-20261107T142102Z/poststop-checker-preparation-20261108T162553Z/checker-package` immutable, final source review817f19c6 partialonly/R07unsatisfied/no fullretirementproof. New plan covers exact commands/runtime/startup/environment/allowed writes/containment/stop/results; static reads/hashes only, no imports/AST/probes/compile/checker/tests/shell/native/ChipSim, no run-copy/attempt activation/grants/driver. OldGLOBALSTOPterminal. Separate exact review+future owner release required. No constants changed; G2.01Inprogress/goalINCOMPLETE.
+
+### Synthetic-plan independent checklist received — 2026-11-08 17:06 UTC
+
+Under `/home/dev/.prime/agent/session-artifacts/01a1b0e1-8858-74ef-b715-fd2c29aeab60/g201-completion-20261107T142102Z/synthetic-validation-plan-20261108T170053Z`, independent12requirement checklistb776e45052a719fa33bd1405ec37b2abee2a2ad871e70a863ddee12ca2cffdaf/558812B+MD1a1e1ecb/5170B; parent1910nestedrefs0drift, notlock. Parent source import/write/cleanup mapa8860326/9534B; checklistreceipt `parent-independent-plan-checklist-received-v1.json`. Author exactplanhandoff pending, finalexactreviewNOTSTARTED. Proposedonesyntheticdirectscript with-I-S-B/failfast; noimports/probes/AST/compile/checker/tests/shell/native/ChipSim/driver/grants/copyactivation. -Bcachedreads remain; source/runtime/cacheidentitystatic nothermetic, writesdeclared notsandboxed, cleanupdeletes per-mutanttempfiles evenfailure. R07unsatisfied/publicVCDonly/FR05limits unchanged. Notion checklistmilestone readbackverified. No constantschanged; oldSTOPterminal/goalINCOMPLETE.
+
+## New checker source preparation — 2026-11-08T16:25:53.614410+00:00
+
+Owner explicitly replied “i need the plan to executed in progress” then “i approve it as long as the progress moving” after the stated preparation/review-only proposal. **IN PROGRESS:** NEW separate checker/test/schema edition and independent source review. No tests/imports/compile/native/ChipSim or replacement campaign authorized by this preparation approval. Original GLOBAL_STOP_NO_RETRY, failed driver/row/grants and all historical evidence remain immutable. Current work root: `/home/dev/.prime/agent/session-artifacts/01a1b0e1-8858-74ef-b715-fd2c29aeab60/g201-completion-20261107T142102Z/poststop-checker-preparation-20261108T162553Z`; authority `owner-source-preparation-authority.json`. Sole checker owner writes new sources; independent reviewer assesses branch contract and sensitivity. A retirement-fire/C scalar action-fire remain distinct; preserve OLD eligibility/progress/hold/retirement/veto/provenance checks. RTL, aliases, case/program/image/stimulus/manual tick/profile/constants unchanged. Goal incomplete; Notion G2.01 In progress.
+
+
+### Approved bounded source preparation and independent review finished — 2026-11-08 17:02 UTC
+
+Source-only milestone complete, NOT G2.01 acceptance. Exact final review `independent-review/final-independent-fourcase-source-review-v1.json`817f19c6ab47c875cafcd72722181654e394f58ed1b20ad95b3660f1144254d1/115502B +MDa115539b/6437B under `/home/dev/.prime/agent/session-artifacts/01a1b0e1-8858-74ef-b715-fd2c29aeab60/g201-completion-20261107T142102Z/poststop-checker-preparation-20261108T162553Z`. Verdict PARTIAL SOURCE PREPARATION ONLY, no new blocking source defect identified in bounded14file edition; author agrees no correction requested. Parent final disposition `parent-source-preparation-independent-review-final-disposition-v1.json`e0c68361a791a9511efb93b870cc10f1492732a8806a11e8f387889cc73f8946/6381B;102nestedreviewrefs engineering0drift, solehistoricalPROJECT_CONTEXTnavigationreadidentity drift bounded. Immutable handoffb8a2dd86/package unchanged, not rewritten to erase historical pendingreview state.
+
+AllR01–R13 reconciled. R07 directregisteredacceptedconsume pulse remains UNSATISFIED/NOTESTABLISHED deferredobservabilitygap (notN/A); no fullretirementproof, correctness/readiness/acceptance.32methods TEXTCOUNT ONLY, allNOTRUN/null. FR05 retainedmultifaultmethods supplemental, not allsinglefault; newcoretargeted labels present. VCDclk+7publicpins only; nointernaljoins. Runtime/startup/environment/command/writecontainment and futurecompatibility/integration remain separate. No constants/oldconsumer/RTL/alias/case/program/profile changes.
+
+Notion final milestone readback verified in `notion-source-preparation-independent-review-complete-readback-v1.json`. Next needs separate prospective owner authority for exact synthetic-only validation preparation/plan/review, then separate execution release; currently no tests/imports/AST/compile/fixture/checker/shell/native/ChipSim/driver/grants authorized. OldGLOBALSTOPterminal/no reconstruction/retry/reuse. G2.01Inprogress/G2unpassed/REQ023016002globallyunverified/goalINCOMPLETE.
+
+
+### Immutable source handoff received; final independent source review assigned — 2026-11-08 16:55 UTC
+
+Under `/home/dev/.prime/agent/session-artifacts/01a1b0e1-8858-74ef-b715-fd2c29aeab60/g201-completion-20261107T142102Z/poststop-checker-preparation-20261108T162553Z`: `author-fourcase-branchfire-source-handoff-v1.json` b8a2dd865c8b0b05935cee8a93119cf8d4c42333c216da328eb6dd9180b9c944/110723B + MD c747da37/9091B.14file package/257644B; checker0cccd5a0/testsfa04ccb8/primaryschema706173ea.32 test methods TEXTCOUNT ONLY, NOT RUN. Parent115nestedrefs: engineering0drift; sole PROJECT_CONTEXT historical read/navigation drift explicitly bounded. Patch recomputed exact against correct frozen primary81 SHA74c60261; only schema identifier+documentary contract changes, no widths/fields/continuity. Parent receiptV2 abec764714e123ea2688f6f6816fdee8d873b8d5bcc6d8e600e0739750b81d67/11503B supersedesV1wrong comparison-base selection, not author package finding. Canonical79/helper/6case-program bytes unchanged.
+
+Final exact-source review assigned checker-contract-independent; pending. R07 direct registered acceptedconsume remains unsatisfied NOT ESTABLISHED/deferred observabilitygap; PC/held/successor/nextfetch are consequence checks only, not fullretirementproof. VCD clk+7pins only. All imports/AST/compile/tests/native/ChipSim/driver/grants NOT RUN. No constants/oldconsumers changed; oldGLOBALSTOPterminal. Notion readback verified in `notion-source-handoff-final-review-started-readback-v1.json`. Goal incomplete.
+
+
+### Source preparation dependency/mutation milestone — 2026-11-08 16:33 UTC
+
+Bounded selected39 ordinary command-plan/static-source assessment complete: only A/C input-prefix0/1 (four cases) directly invoke common checker;38/39 inventory inclusion is not direct use. New package stays four-case only, with no consumer/vendor repoint or hash synchronization. Reports: `parent-static-consumer-impact-source-only-v1.json` SHA256 `c3c51835303cec45fcd91f6b0170aeb81fb3fd32a583d63b37f0f0f1dd0ddfe1`; `parent-static-helper-consumer-impact-addendum-v1.json` SHA256 `e4e1828bae7c5ea2d209c3767a8972a5c4d23515d76baa42e1d332fc5503c3be` under `/home/dev/.prime/agent/session-artifacts/01a1b0e1-8858-74ef-b715-fd2c29aeab60/g201-completion-20261107T142102Z/poststop-checker-preparation-20261108T162553Z`. Timing imports common check_fetch; regression/short/watchdog provenance/helper behavior remains separate.
+
+Independent requirements/mutation assessment received: `independent-contract-and-mutation-assessment-v1.json` SHA256 `03d267e6263414989aba094d20f25386a0bde73da4be59b77e8d373ec85d57ea`/114526B + MD `d96435053f1e70c55e7800d8a75f73ee8b1918e0d49572b5cc761dfcab685d61`/5779B.13 predicates,33 identities,27 excerpts; parent nested identity check0drift. This is requirements only, NOT final source approval. Author handoff/final independent source review pending. A WAIT fire0000000001 vs C1111111111; both OLD eligibilityall1. Ordinary accepted retirement must remain separate from raw fire and END cancellation. Existing clock/pin VCD joins are not all-internal signal joins.
+
+Notion dependency progress publication readback verified; `notion-static-impact-complete-readback-v1.json` retained. Tests/imports/AST/compile/native/ChipSim/driver calls NOT RUN; old GLOBAL_STOP_NO_RETRY and all grants/history unchanged. No constants changed. G2.01 In progress; goal incomplete.
+
+## Five approved deliverables — completion HOLD — 2026-11-08 15:09 UTC
+
+Independent formal completion-HOLD pair received: `producer-review/post-global-stop-independent-completion-hold-v1.json` `a0f0da1409b236135f844eb7c827f23c50a9045f12968db25c7d323e5c8dc190`/32539B and MD `606a7fe238b98473d4ed7f30932f1e13ea86b713886e4618279cfda66b4800f6`/8443B. Parent rehashed38 nested occurrences,0drift; receipt `parent-poststop-independent-completion-HOLD-received-20261108-v1.json` `8686f6a8be52eeb47d2e338c42e28c2d5c5be71710b02f875e019a4d62776689`. Reviewer confirms finite five-deliverable HOLD, not correction approval or runtime permission. Notion readback verified. No source/tests/RTL/constants changed.
+
+Exact owner items1–5 were audited; M1–M5 are not formal acceptance IDs. Semantics and accepted-work definition, reviewed finite ledger, qualified historical reuse, frozen checker preparation and qualified51 synthetic method passes support partial progress. They do not supply remaining native A/C acceptance, WD31 outcome, true2M A/C evidence or a valid linked ChipSim capture. First native row remains FAILED; first grant consumed, remaining40 suspended, future2nativeWD unauthorized. G2.01 In progress, G2 unpassed; goal incomplete.
+
+Parent disposition `parent-five-approved-deliverables-terminal-stop-disposition-20261108-v9.json` SHA256 `32dbf7233cfd5ea0939af827e29009976a23faa6e3cb1719b275d304aaa474f7` (20902B) is in the session root. It replaces v8 navigation status only, never history/authority. Sole checker owner and independent source cross-check agree on the prospective minimum: NEW immutable checker/test/schema source preparation could document A retirement-fire versus C scalar resident-action-fire and correct branch-specific assertions/fixtures. Preserve strict OLD eligibility, input/count/false/retry/E/L, PC/held lifetime, accepted retirement/successor/next-fetch, veto and raw/VCD/provenance checks; no DUT/alias/case/stimulus/constant normalization. Proposal only; not applied or tested.
+
+Owner decision needed: retain HOLD or explicitly authorize only new source preparation/review. Tests or any replacement campaign require separate exact prospective authority. Never resume existing41_driver, reuse consumed/suspended grants or overwrite/reclassify STOP/failure. No source/checker/RTL/constants changed. REQ023/016/002 remain globally unverified; their later mapping/timing/held-out/selection work is not added to current scope. Declared storage counts are not PPA/ranking; missing whole-system costs remain null. Notion audit publication readback verified.
+
+## Independent first-failure diagnosis — 2026-11-08 15:05 UTC
+
+**GLOBAL_STOP_NO_RETRY. No retry or acceptance.** Independent source/JSONL/VCD review confirms the bounded A WAIT fire-contract mismatch: eligibility is1 on ticks21–30, but A fire is retirement (0 on21–29,1 on30). The frozen checker conflated the two, explaining nine resident-fire failures plus one fire-set failure out of89,301 checks. This is not a missing schema or demonstrated DUT failure; it is also not a full DUT pass or corrected-checker result. C fire denotes a different accepted-action signal; any prospective correction must be branch-specific and retain progress/hold/retirement/veto sensitivity.
+
+Finding pair in the session root: `review/ordinary-first-attempt-failure-independent-readonly-diagnosis-20261108T145853428513Z.json` SHA256 `83d7c4403ab6d6cff78c732e536a42acb0af6be41b200d1314d2df8ce5ac5a09` (41093B); MD `955d1d23e21163ba44a9828f4abd021c8c2b18650340a3d98ad25b36283f8177` (3736B). Parent rehashed26 nested references with no drift. Independent source39/artifact20 joins match; all40 later grants remain suspended and their selected claim/attempt/output paths were passively absent. No process-absence or hermeticity proof. First grant consumed; failure/audit/STOP/driver/history immutable. No checker/model/RTL/constant changes or new test execution. Diagnosis published and Notion readback verified. G2.01 In progress; G2 unpassed; completion/goal incomplete. Prospective replacement work requires separate owner authority.
+
+## Historical G2.01 completion preparation — 2026-11-07T14:21:02.549007+00:00
+
+Owner now requested **"do it all and documented the progress to notion g2.01"**
+after the five-step proposal. New approved scope: separate raw intent from
+accepted consume/commit (cancellation must win); finite missing A/C coverage;
+independent frozen expectations/checkers; fresh reviewed exact attempts and
+ChipSim capture diagnosis; completion evidence package and Notion progress.
+Raw intent need not be forced low. Historical metadata/checkers/results and
+qualifications remain unchanged; no retrospective acceptance.
+
+**In flight:** exact-input preparation and source review for finite A/C operations,
+old-state composition, residuals and actual2M watchdogs. Shared NEW checker
+copies are owned solely by `completion-independent-plan`; A/C own producers.
+Independent reviews now cover checker premises, producer/native command closure,
+and semantics/cost/coverage. Current shared checker freeze is v4 SHA
+`8676af361ca52fe458691084782ff437afd955a20896e2c72d112a61e2051625`; no test execution is authorized by that file.
+New copies correct initial PREclear X, final same-time callback resolution,
+invalid RX data and source-derived terminal cleanup/publication expectations.
+Historical programs/cases/checkers/results and qualifications stay unchanged.
+
+Prepared `docs/g2-semantics-and-harness-2026-11-07.md`, source/profile/runtime
+identity records, B exact-source reuse and passive observers. The C plan adds
+strict scalar retirement smoke rather than count BYTE internals as scalar ops.
+Notion G2.01 has current source-review progress. ChipSim B historical capture
+remains invalid due to unelaborated process references; a NEW A streaming fixture
+is being prepared, no DUT features/constant removals or signal512 limit change.
+
+The original synthetic sequence stopped after trace8/8, common18/18,
+timing/fault6/6 PASS and regression17/18 with one positive-provenance fixture
+failure. All failure/claims/logs remain unchanged; old05–07 stay suspended.
+Four NEW independently audited exact single-use synthetic grants then completed:
+regression-v5 18/18, short8/8, resident9/9, combined accepted-work safety16/16 PASS.
+All587 frozen source/authority and805 bounded Python runtime identities matched.
+Independent outcome review685fd4d3 and second-read9c98e474 confirm retained51
+passes and unchanged587source/805runtime identities. They also identify a parent
+prelaunch documentation gap: audit54f71dab omitted the requested b0bf second-review
+binding. Later receipts bind it but do not repair prelaunch compliance. Preserve
+this qualification; no retrospective approval or rerun. See NEW parent disposition
+`parent-synthetic-outcome-qualification-20261108-v1.json`. The51 passing checker
+methods are not DUT cases, protocol coverage or hardware approval.
+See `synthetic-postfailure-sequence-result-v1.json` SHA000a65523c86ddab54a4b9637e01a4e330131898bcc3e143b43976d2c3fd54ab
+under the completion evidence root. No rerun of consumed grants is allowed.
+Notion G2.01 progress inserted and readback verified at this checkpoint.
+No fresh assembler/compiler/native simulator/ChipSim/tool probe has run.
+
+Combined safety `rev3/` ad46ecb4/9ea4993 now has source reviews plus16/16 synthetic
+sensitivity PASS; blocked retention-only `revisions/fetch-retention-v3/` is distinct.
+Current A0e5a scalar six-row source reuse is independently qualified (21,746 retained
+checks, manifestb460db/result99a563); proposed new scope10short+actual2M=11.
+Optional scalar12 preparation is separate, not mandatory execution or wider reuse.
+C proposed scope29short including strict scalar+actual2M=30. Corrected ledgers and
+requirement-by-requirement disposition remain pending; no final acceptance.
+
+Native A/C remain held. NEW A native-v3 and C closure-v4 producer/runner packages
+await final independent source reviews; old A runner drift approvals do not transfer.
+Lazy-open acceptance was withdrawn. Exact NEW static file-descriptor initialization
+is the selected source-only approach; no procedural reopen/callback filtering.
+Its target compiler/runtime support remains unmeasured. NEW watchdog checker/cases/
+contract/tests must qualify static decode at each corresponding valid held sample,
+retain rawX/Z and all effect/counter checks, and require source-exact hostPOST values.
+START POST has rawhost1 on both branches; C legal SEAL POST also has rawhost1.
+These are recomputed POST values, not OLD accepted faults. NEW source-only ruling:
+`WATCHDOG-HOST-POST-SOURCE-RULING-20261107T1536.json`; no execution granted.
+ChipSim v2 all275 source hashes match but independent review retains HOLD for full
+raw/portable metadata equality, precise structural$unit and cleanup limitations.
+NEW v3 preparation continues.511 is estimated observed signal/path slots, not total
+design objects or a measured fixed512-limit pass. No capture grant.
+Frozen coordination `COORDINATION-20261107T1521-SOURCE-ONLY.json` otherwise stands;
+its old synthetic-pending and blankethostPOST0 shorthand are superseded as above.
+
+
+### Resume checkpoint — 2026-11-08T11:50:11.533888+00:00
+
+Read live Notion rules/task and retained exact controls. The51 new synthetic
+passes remain unchanged; no rerun. Coveragev2 now has qualified independent source
+reviews, not behavioral acceptance. Native10A/29C fullclosure reviews still pending.
+A NEWv3path receipt46b60c81 resolves priorpathcondition; all10casefiles include
+805runtime+bindingJSON, with exactfiles API enforced; explicitfinaldisposition pending.
+ChipSim v3validator closes priorcorrespondence sourcefindings but runnerlifecycle
+HOLD790ff1ae remains. NEWv4 may rebind exactreviewedA-v3executor only aftersource
+compatibility review; alloldfreezes retained. Soleindependentauthor will finish
+NEWwatchdogv7; A/C producer-only NEWpassivehost/state fields must matchfinalcontract.
+Controls: RESUME-20261108-SOURCE-ONLY-COORDINATION.json. No execution/grant/constant
+change. Next: finishreviews/NEWwatchdogclosure and requirementdisposition, then
+consider exactsingleuse native/capturegrants. G2.01 Inprogress/G2unpassed.
+
+Every grant binds exact inputs/tools/commands/cwd/environment, unique attempt and
+exclusive claim. Historical old grants remain consumed and HOLD unchanged.
+No RTL, G1/numerical constants, active ASIC, physical flow, full protocol mappings,
+Git/index/remotes or push. New scope/evidence root:
+`/home/dev/.prime/agent/session-artifacts/01a1b0e1-8858-74ef-b715-fd2c29aeab60/g201-completion-20261107T142102Z`.
+G2.01 remains In progress; G2 Blocked/unpassed. Below unresolved-owner wording
+is historical, superseded only for the consume clarification and this new scope.
 
 ## Latest work — do not confuse publication with a new test
 
@@ -63,6 +392,130 @@ artifacts. These are later than the November 4 A/C retests:
 - Source for these two updates: the dated sections at the top of the live
   Notion task, read during this reconciliation. Physical artifacts were not
   independently revalidated during this documentation update.
+
+### Actual grant bytes issued unconsumed; no launch — 2026-11-08
+
+Parentcreated39ordinarysingle-useGOobjects plus1ChipSimGOobject usingreviewedDRAFT
+fieldswithstatus-onlyreplacement. Ordinaryfinaldispatchbdcb0242; ChipSimgrant7cd1b626
+andfinaldispatch189c15d5. All1293uniqueunioninputhashesmatch, all40claims/attemptsabsent.
+NEWindependentactualgrant/finaldispatchbyte-reviews requested. No test/native/capture
+command andno claimconsumption. ALLapplicablefinalreviewboundNEWparentprelaunchaudit
+stillmandatorybeforelaunch; exactGOstatus alone doesnotreleaseparentdispatch.
+This supersedes older noactualgrant statements as currentstate only. OldHOLDs preserved,
+WDsyntheticgrantabsent/31unrun/nativeWDseparate; no constantschanged.
+
+### Exact grant byte preparation in flight; launch remains held — 2026-11-08
+
+Ordinary39 fieldreviewf16aeed2 andChipSimdraftd74e4c3c/adoption40d3bc6c find no
+concrete exactfield blockers. Parent is preparing immutable actualGO objects and
+finaldispatch bytes for separate independentreview under ownerfinite scope. Only
+DRAFTstatus becomes GO_EXACT_SINGLE_USE; frozenexactA/Cobjects stayunchanged.
+No claim/caseattempt/launch permitted untilNEWactualgrant/finaldispatchreviews and
+NEWparentprelaunchaudit explicitlybinds ALLfinalreview path/SHA/bytes. Parentnever
+createsrunnerclaim; externalhelper separatelybound. Runtime/cleanup/temp/retention
+qualifications remain. WDsynthetic finaldraftreceipt andfullnativeproducerreviews
+stillpending. No test/native/capture orconstantchange by thispreparation.
+
+### Bounded ordinary parent preparation completed — 2026-11-08
+
+Independent exacttopologyreview6b863935 thenparentprep-onlyauthorityb711ce2e permitted
+ONLYtwo nonrecursiveexclusive mkdirs: C-attempts andordinary39-native-grants-v1.
+Fourexclusivebefore/afterreceipts retainabsence/ancestorstats/newtargetstat andbinding.
+Resultaacc30ba: bothparents emptycanonicalnonsymlink;39attempts/grants/claims absent.
+No test/tool/native/capture command; noGOgrants. Oldabsence reports remainhistorical.
+WDnative snapshot53a6 is an operative READ/HASH dependency (runner/manifest/common),
+not semanticconfiguration. Cqualificationfdbe7dea andAnewaddendum preserveoverbroad
+frozen no-read labels; nativefullreviewmustbindthisdistinction. Shared31tests do not
+readcontext; no blanket documentary exemption. Exactgrant reviews pending.
+
+### Shared watchdog and ChipSim final source reviews received — 2026-11-08
+
+Shared watchdog whole-package review587402ce binds9e3ade15/9f58251f/proposal562824f9
+and childrenf80c/a3f3/21bd. No concrete shared source blocker remains. Exact272/805
+identities match; oldcontextdrift retained. Parentadoptionc9a196d6 selects conditional
+freshowned maintainedusableTMP assumption, not sandbox/guaranteednofallback. Exact
+synthetic8ac1runner/grant/dispatch draft1eaf9b07 needs review;31methods remain unrun.
+A WDv2readiness40f7a2a7/plan47978880 (1115inputs) and CWDreadiness96029a66/plan51a84381
+(884inputs) now freeze exactsharedv2; parenthash0drift, independentfullproducerreviews
+pending. Ordinary39 unchanged, actualattempts absent.
+ChipSimv4freshwholepackagereview2da1ab7c finds no new concrete source blocker; oldv3
+HOLD preserved. Parentadoptione5c05519 covers exact bounded805/prestartenv/cleanup/
+declaredretention limitations and existing internaliverilog/vvp-V calls ONLYinside
+futureexactcapturecommands. No standaloneprobe permission. ExactDRAFT3e81c5e7 under
+independentreview; noactualgrant/capture.512fixed,511stillestimate.
+OrdinaryE22dispatch reviewed a55d2e03/helperadoption8ca65670. Exactfield90016b87 and
+newliteralpreparation8f5893a5 reviewpending. No mkdir/grants/claims/attempts created.
+Five-step progressv3de0ecce2/repo navigation updated. Acceptance remains unproved.
+
+### Ordinary39 final source adoption and requirement disposition — 2026-11-08
+
+Final independent ordinaryA10review7885c3d6 andC29reviewd7c1448e report no concrete
+source blockers. Parent source/runtime adoption560c54f7 explicitly covers exact805
+bounded nonhermetic runtime, inactiveC87b safety metadata and historical nestedAGENTS
+mismatch. It is NOT execution authority. Exact39 instantiated field drafts90016b87
+are DRAFT_NOT_GO; final review/dispatch/grants/all-review-bound prelaunch audit pending.
+Outerhelper /usr/bin/env identity886e5fa8 and external control/claim writes are source
+proposed6e1a70ec; C-attempts exactparent topology proposal69e3e0a0 not performed.
+Independent scopedREQ023/016/002dispositionea6c146e retains globalunverified statuses;
+actual39short+two2M+linkedcapture+finalresults/review remain required.
+Watchdog NEWv2readiness9e3ade15/closure9f58251f binds immutablecontext snapshot53a6da00;
+all272source+805runtime hashes match. Oldv1mismatch remains preserved; independent
+fullreview pending. Proposalv3_562824f9 correctly states tempfile fallback and conditional
+writeboundaries, not sandbox. Checker1147/tests f6fd unchanged;31methods still unexecuted.
+Five-step progressv2c0ce5849 and repoREADME navigation updated; not accepted/selfcontained.
+
+### Watchdog final source freeze and retained documentary mismatch — 2026-11-08
+
+Shared watchdogv7 checker1147fb08/testsf6fdcab6/primary9637/31 AST methods
+are frozen in readinessfb8034c8/closure1cf5e0c2, but parent source readback
+6b920895 found one of272 dependencies stale: this mutable PROJECT_CONTEXT.md.
+All other271 and805 runtime hashes match. No tests executed. Frozenv1 preserved;
+sole author must supply NEW immutable documentary snapshot closure/readiness,
+with independent review, not waive drift or roll back this handoff. A/C WD-only
+source package preparation is authorized; execution/grants remain held.
+Ordinary39 SOURCEplan647fc383 independently reviewed23aa7e66 has correct row APIs;
+final dispatch still needs outer /usr/bin/env identity and external control/claim
+write paths. Templatev3 corrected wording3f62940b independently confirmedde50f8d2.
+
+### ChipSim v4 source freeze — 2026-11-08
+
+NEW v4 freezec9a1586f/readinesscca0c575 binds1081 selected files, all rehashed
+without mismatches. It reuses exact A-native-v3 executor528042ee and unchanged
+validator1984ff; prior v3 HOLD790ff remains immutable. Independent whole-package
+review is pending; no executor approval transfers and no runtime/capture authority
+is granted.512 is unchanged. Native/debug commands and DUT/fixture are preserved.
+Source-only grant TEMPLATEv3 SHA3f62940b corrects v2 wording: A hashes the FULL
+plan.commands including checkers; C hashes producer-only commands and separately
+binds checker_commands via exact plan JSON. v2 remains unchanged. Not a grant.
+
+### Completion report and coverage correction — 2026-11-08
+
+Navigation report: [completion checkpoint](evidence/G2/g201-completion-2026-11-07/README.md).
+It references external artifacts; it is not a self-contained evidence bundle.
+Five-step progress99723ddd separates source support from pending actual evidence.
+Native grant contract TEMPLATE02b8d54b adds C command_plan/runtime_binding fields;
+it is NOT a grant and awaits independent confirmation. Six wrong primary_checker
+labels in frozen coveragev2 remain preserved. NEW report correction424e6d0a supplies
+exact timing/short checker references; independent confirmation9dadcdbe supports
+the addendum only. Actual plans already select these checkers. No result/count/
+status change or native authority. A10 command/inventory audits46438e7e/76e99eea
+report no concrete source blockers; final A/C whole-package receipts pending.
+Constants unchanged.
+
+### Independent synthetic outcome review — 2026-11-08
+
+Both read-only outcome audits retain51 selected method passes with no exact-output
+identity blocker; original failure/suspended grants and587source/805runtime hashes
+remain unchanged. The parent acknowledges the omitted supplementary second-review
+binding in the prelaunch audit. No historical record is corrected or retro-approved.
+NEW disposition: `parent-synthetic-outcome-qualification-20261108-v1.json` under the
+completion root. Future exact prelaunch audits must bind all applicable receipts.
+
+Watchdog v7 now needs NEW safety-schema supersets A102/C120 for its85-field primary
+schema. This preserves the strict unchanged safety checker and ordinary A98/C117
+schemas. Sole shared author owns these NEW schemas; producer-only sources are
+separately prepared. Full frozen package reviews and all execution remain held.
+No HDL/compiler/simulator/probe/capture or new tests ran; constants unchanged.
 
 ## Last actual A/C experiment — 2026-11-04
 
@@ -158,3 +611,100 @@ entries and immutable evidence. Record corrections as new dated entries.
 If this summary conflicts with live authority, owner decisions or evidence,
 stop and reconcile it before acting. Do not update Notion blindly or duplicate
 already completed publication.
+
+
+### G2.01 checkpoint — 2026-11-08: parent orchestration source HOLD
+Forty actual grants (ordinary39 + ChipSim1) remain issued UNCONSUMED; no new test/native/capture/claim/attempt. The exact parent orchestration v1 source90fdf09d was never loaded/executed; text review found eager C plan-default, polling-exception/global-stop and cumulative prior-evidence coverage gaps. Preserve immutable v1/HOLD1ac43eff and require NEW corrected independently reviewed code, actual-grant/final-dispatch reviews and ALL-final-review-bound prelaunch audit. JSON dispatch policies alone are not implementation proof.
+WD source draft/mechanism a67133ef + effects310b20a2 + FINALbindings2a8562ea complete source-only;31 methods UNRUN/no WD grant. Temp clarifiera5bee9f1 separates ancestorstat/absence observations from ownership/umaskACL/capacity/maintainedTMP assumptions; no postmkdir checks/sandbox. Native WD full-package fan-ince39170e MUST pair erratum09e91d68 (bf6a disposition label vs actualproposal562824f9); true2M grants/results absent. Progress v4 8ae5a171; Notion G2.01 inserted and readback verified, local notion-helper-source-hold-watchdog-source-review-progress-readback-20261108.json. README navigation updated. G2.01 In progress; G2/G2.07 blocked/unpassed; REQ023/016/002 globally unverified. All frozen failures/HOLD/suspended05–07/qualified51 preserved. No RTL/G1/constants/Git/index/remotes changes.
+
+
+### G2.01 in flight — 2026-11-08 WD exact grant preparation only
+Live task/rules/local instructions reread. Main WD draft/effects/binding review a671/310b/FINAL2a85 and prospective temp clarification review16ecd8bc complete. Parent now prepares one NEW actual synthetic grant with direct children/dispositions/clarifier/review bindings and exact finaldispatch for independent actual review. No test/claim/attempt/launch; existing40 grants unconsumed. Preparation scope retained at parent-watchdog-v7-final-grant-preparation-scope-20261108-v1.json. Exact orchestration review and NEW ALL-review-bound prelaunch remain mandatory.
+
+
+### G2.01 checkpoint — 2026-11-08: forty-one grants unconsumed
+WD actualgrant46c92c88/292544 andfinaldispatch7c7dcdde/13269 issuedexclusively forindependentactualreview;1091directinputs0drift, noclaim/attempt/launch. Currenttotal41GOobjectsUNCONSUMED (ordinary39+Chip1+WDsynthetic1). This supersedes current noWDgrant/40only assertions as historical checkpoints. WD31stillUNRUN. ProspectiveTMPclarifiera5bee reviewed16ecd8bc, nofallbackpermission/sandbox/checksfiction. Chipactualreviewsa7a8/47b complete SOURCE-only, applicablelineage081f/f93d/de50 andallnewreceiptsmandatoryinNEWprelaunch. Nativeorchestrationv1HOLDpreserved; NEWSOURCEv29003e7de/22134 NEVERloaded/executed, independentreviewsrunning. Nativev2notWDorchestration;WDneedsseparatereviewedmechanism. NoALLreviewprelaunchrelease. NotionG2.01 updated/readbackverified; localnotion-fortyone-grants-unconsumed-native-v2-source-review-held-readback-20261108.json. No tests/probes/capture/RTL/G1/constants/Git/index/remotes changes; G2.01inprogress/globalrequnverified.
+
+
+### G2.01 checkpoint — 2026-11-08 ordinary39 actual source reviews complete
+IndependentactualGO/finaldispatch0c6e6dd9/1197718+MDc8be26d6 read/hashverified, binds field352e/4912113+MD1b6b andfiniteeffects0b158/1163669+MD; noconcreteliteralmismatch39objects/1036activeidentities. Parentroster v2cf375849/18450 has54uniqueapplicableidentities, explicitlyPENDINGall9003implementation/effectsmain/children andNOTprelaunch. All41GOobjectsUNCONSUMED/no claims/attempts/commands. Nativev1immutableHOLD/nativev2textreviewrunning; WDhelperSOURCEworkerbuilding,noapproval. ALL3ordinary/Chip/WDstopspathsmandatoryeverylaneaudit. NotionG2.01updated/readbackretainednotion-ordinary39-actual-source-review-complete-launch-held-readback-20261108.json. No constantschanged; statusinprogress/globalrequnverified.
+
+
+### G2.01 checkpoint — 2026-11-08 nativev2 lifecycleHOLD, NEWv3+WDhelper sourcereviews
+Independentreview confirmed nativev29003 constructorpreflight/statehandoffidentityfailurecanraisewithoutSTOP; parentHOLD5a99f148 preservesv2neverloaded/executed. Existingcleansecondarymustpairforthcomingappend-onlycorrection. NEWnativev3093b9855/23841 frozen, ctor/check_frozen/stateprotected,invalidAPIterminal,existingSTOPpreserved,all3stopliteralmandatory; NEWfullindependentreviewsrequested/nolaunchpermission. NEWseparateWDhelper3b627b5c/25555+SOURCE-ONLYrationale08370684/10427 frozen andindependentreviewsrequested; neverloaded/imported/AST/compiled/tested/probed/executed. TrustedparentmustnotcontinueANYlaneafterANYexceptionevenOSSTOPwritefailure; nooverwritetry. Nativepriorstateisretainedtrees/artifactsonly, NEWauditsmustexplicitcumulativeunionallprior/currentliveinputs+dispatch/audit/source/reviews/helper/history/neverrebaseline. NoALLreviewprelaunchauditexists. All41GOobjectsUNCONSUMED/no claims/attempts/commands/capture. Notionreadback notion-native-v2-lifecycle-hold-v3-and-WD-helper-source-review-readback-20261108.json. G2.01inprogress/globalrequnverified/noconstantschanged.
+
+
+### G2.01 source-only addendum — nativev3 also HOLD
+Producerreviewfound Cprogress.checker_receipts storedexactreceiptbindingsnotjoinedbyparentfinish. Thisgapappliestov29003andNEWv3093b; entirecompletedtreepostbaselinecannotretroactivelycloseit. ParentHOLD a2cf7318320ed4959740a12a1272e14262a2a433232cc5de074fcf25f6698127 preservesbothimmutable/neitherloaded/executed. ReviewerscompleteALLremainingstoredanchorchecksBEFOREoneNEWv4source; nonewrittenyet. No grantrewrite/test/probe/claims/attempts; all41UNCONSUMED. WDhelper3b627b5c remainsseparateSOURCEreviewpending. No constantschanged.
+
+
+### G2.01 checkpoint — 2026-11-08 globaldriverSOURCEpreparation
+Passiveall41grantSHA/bytesunchangedandall41claim+attemptpathsabsent; observationsnotlock/reservation. Checkpointparent-global-driver-source-preparation-and-fortyone-passive-checkpoint-20261108-v1.jsonretainsidentities. Chipstoredanchorsurveycomplete/A-CfinishingBEFOREoneNEWv4(noneexists). V2/v3immutableHOLD. ParentGlobalDriverSOURCEworkerpreparesoneirreversiblememoryglobalno-continuelatchALLlanesANYexceptioninclctornoobject/OSstopwritefailure, trustedliteralstops/cumulativeEXPECTEDunion/no rebaseline; noauto-source-load. NEWindependentreview+exactinvocation+lastcreatedALLreviewauditmandatory, nointent-asapproval. WDactualsecond88108df7/1110854read/hashreceived;mainpending. WDhelper3b62reviewpending. No claims/attempts/commands/test/probe/capture/constantschanges. Notionglobaldriverreadbackverified;G2.01inprogress/globalrequnverified.
+
+
+### G2.01 checkpoint — 2026-11-08 parent driver source frozen, launch HOLD
+New definition-only `parent_completion_driver_v1.py` d498f67d/15510 and SOURCE-ONLY rationale0a4fded5/11980 frozen/read/hash; independent full implementation/effects review requested. No load/import/AST/compile/test/execute. Driver latches before its OWN failure handling; helper internal catch may run first, under trusted single retained driver/no concurrent or reentrant lane calls. Clarifier1bf90e21 preserves this limit; no durable stop guarantee. Exact invocation/manifest/audit-builder sources still absent. Chip supplement30d44e82/35264 joins896f/2ba1v3HOLD; C sweep8f6a92c3/1080092+MDa5ba and mandatory8755/71a6classification pairs received/read/hash:40orderedreceiptrefs need initialstoredjoins; directauthorization/inventory/templateprovenance separate from duplicate command/produced-file consistency. Nativev4 is in-memory STRING ONLY, waits full A/C fan-in before ONE freeze. Candidate includes exact safety result4hash provenance on16lanes, no semantic oracle duplication. Checkpointparent-global-driver-source-received-chip-C-anchor-formulas-progress-20261108-v1.json. Notionreadback verified. All41UNCONSUMED; no tests/capture/claims/attempts/STOP or hardware constants changed. G2.01 In progress/globalrequirementsunverified.
+
+
+### G2.01 in flight — 2026-11-08 whole stored-anchor survey received; ONE v4 source preparation
+Whole A/C/selectedChip survey complete/frozen0c77f0e0/567397+MD3efd10d2/5578; parentfullread/hash78expectedunique refs0drift. All16 safetyprovenance paths/hashes independentlyderived and matchfan-in(A5+C11/64fields). Scopecheckpointparent-native-v4-whole-survey-received-pre-freeze-scope-20261108-v1.json. Wait ONE Chip secondary-consistency clarification before ONE new nativev4 immutable source+README; then NEWfullordinary/Chipreviews+secondreads. Secondary10source-table rows perchild/session.recording+cursor equality are finite redundant storedprovenance, notnewexternalhashroots/runtimeproof or semanticoracleduplication. No v4 sourcefile existsyet; candidate STRINGONLY. Additional independent driver reviewerdriver-independent-review admittedinparallelWDreviews;d498driverstillUNAPPROVED. All41UNCONSUMED/noexecution/constantschanged.
+
+
+### G2.01 checkpoint — 2026-11-08 ONE nativev4 source frozen; NEW reviews pending
+CompletefiniteA/C/selectedChip survey0c77/567397+MD3efd/5578pairedqualification63cd/13270+MD5a8d/2133+Chipclarifier0179/54807read/hashverified. Parent78expectedunique refs0drift;16safetyresultpath/hashderivationsmatchA5+C11/64fields. ONE NEW parent_native_orchestration_v4.py0b5e9d8b6ec4164e8da2b74ed33471cfac13ba6a63f942f5a469d21a4a39fc4f/32833 +SOURCE-ONLY rationale d60b4af6456dfea46ab94d0b493d583d9d7ec38eebdca9a89453c673fbb7ce9e/8766frozen/readbackequal; NEVERloaded/imported/AST/compiled/tested/probed/executed. Successionsourceb178b50e/4318; latestprogressparent-five-step-progress-20261108-v7.json60dcc354/42884. FreshFULLordinary/Chipimplementation+effectsreviews andparallelsecondreadsrequested; noapprovaltransferfromv1/v2/v3HOLD. Chipsecondary20source-table rows/sessionrecording/cursor finiteconsistencyincluded notnewhashroot/oracle/runtimeproof. Driverd498independentFULLreviewdriver-independent-review underway; exactfutureinvocation/manifest/auditbuilderstillabsent anddriverunapproved. WDactualMAIN/helper3b62reviews pending. All41UNCONSUMED/noactualaudit/launch/claim/attempt/STOP/tests/capture/constantschanges. Notionv4sourcefrozenreadbackverified;G2.01Inprogress/globalrequirementsunverified.
+
+
+### G2.01 source-review milestone — 2026-11-08 13:50Z; runtime HOLD unchanged
+Full independent driver review a9514eca/19397+MDa67cc16d/15679 received/read/hashboundrefs0drift. No concrete defect under ONE retained trusted synchronous/nonreentrant driver assumptions; conditional source support ONLY, not execution approval. Driver latch precedes DRIVER-owned handling only; helper may capture/STOP first within synchronous call. Nativev4 compatibility text read is NOT fullnativeapproval. Chip nativev4 secondread3303ffe4/301665+MD47039e38/10347 received/fullread;88currentexpectedidentitypaths0drift, no new bounded A/Chip defect. Mainordinary/Chipnativev4reviewsandWDactualMAIN/helperreviews stillpending. Exact invocation/selectionmanifest/auditbuildersource ABSENT/unreviewed; ALL-review cumulative EXPECTED union and LAST-created audits stillrequired. Newcheckpointparent-driver-source-review-and-native-v4-chip-secondread-received-20261108-v1.json;allhistoricalHOLD/correctionsretained. No helper source loaded/imported/AST/compiled/tested/executed;all41unconsumed/no claims/attempts/audits/STOP/runtimeoutputs/constantschanges.
+
+
+### G2.01 separate true2M watchdog source scope — 2026-11-08 13:54Z
+Source-only adoption PARENT-NATIVE-WATCHDOG-TWO-MILLION-SOURCE-ADOPTION-20261108-v1.json ce6e3b7f/16530 created for futureDRAFTreviewONLY, notGO. ParentcurrentA1115+C884=1999activeinventoryhashesmatch0drift; readhashcheckpointparent-native-watchdog-two-million-active-inventory-readhash-20261108-v1.json. Pairedce39170e+09e91d68proposal-labelerratum+A0852e960successor mandatory. Snapshot53a6/19865 active nativeinput; AAGENTS65ad/2246 active; no sharedsyntheticnonconsumptiontransfer. 805boundednonhermetic/static/TMP/sparsecoverage qualifications retained. WD31mustsuccessfullyrununderexistingunconsumedgrantandindependentoutcomereviewBEFOREanynativeWDGO. NoactualnativeWDgrants/draftsissued; separateexactdrafts/dispatch/sourceapplicability/extra2case driverselectionreviewsneeded. Ordinary39+ChiphelperapprovalwouldnottransfertoWD. Currentexisting3-lane driverselectionmustexplicitlyreconcileextra2nativecasesbeforelaunch. ParentreadcurrentNotionrules/task8e3dc6f4/184693. WDactualMAINandhelperreviewbacklogstillmissing; independentwd-actual-main-final-reviewandwd-helper-full-final-reviewadmittedinparallel, priorreviewworkeraskedPAUSEnewduplicateauthoring/unlessalreadyfrozen. No claims/attempts/audits/STOP/launch/tests/captures/constantschanges;all41unconsumed/G2.01Inprogress.
+
+
+### G2.01 execution-path focus — 2026-11-08 13:57Z
+Owner asked ensure progress, not more review loops. RemainingworkersinstructedfinishFREEZE/HANDOFFcurrentboundedreviews; no reopeningcompletedsurveysunlessconcretedefect. ParentassembledNEWknownapplicablereviewunion108exactexpectedpaths,0conflicts/0currentdrift:parent-all41-applicable-review-roster-v3-PENDING-MAINS-20261108.json3964286b/41264. ExplicitlyNOTclosed/notprelaunch:extendnativev4ordinary/Chipmains+children,WDMAIN/helperreviews,andfutureexactinvocation/selectionmanifest/auditbuilderreceiptsbeforeindependentALLsemanticcompletenessreviewandLASTaudits. Driverconditionala951+MDa67c/Chipsecond3303+4703remainSOURCEonly;no approvaltransfer. Activeordinary/Chip/WDMAIN/helperreviewworkers confirmedrunning;WDMAINindependently1091+805hashesmatch0drift/531fexact/noactualfieldmismatchreportedyet. NextimplementationworkexactlaunchpackageAFTERfullnativev4reviews;no additional surveys. All41UNCONSUMED/no test/capture/claim/attempt/audit/STOP/constantschange.
+
+
+### G2.01 Chip nativev4 FULL source review received — 2026-11-08 13:59Z
+MainChipd97b2d70/2040686+MD1e228729/10432receivedpairedsecond3303ffe4/301665+47039e38/10347; no newconcretedefectinboundedsource. Parent1238nestedexpectedrefschecked: onlyhistoricalauthorityPROJECT_CONTEXT0894/37535→6cee/38557changedfromparentprogressappend, outsideactive1081Chipinventory; originalreceiptunaltered/newqualification68960c32/4006mandatory, no rebaseline/no reviewrestart. Mainordinarycheckscomplete/no concretedefectreported;2existingworkerimmutablechildreceiptsandfinalfaninpending. Exactlaunchsourcepackageauthoringhelduntilthatfullhandoff, authorACKnoautoload/noedits. WDMAIN/helperreviewnearingfreeze; independenthelperSECONDassignedexistingdriver-independent-review inparallel. Latestprogressparent-five-step-progress-20261108-v8.json6d80de3b/46750;Notionnative-v4-Chip-main-complete-ordinary-handoff-pendingreadbackverified. Existing41onlynextlaunchscope;extra2nativeWDcasesseparatelaterreviewafterWD31success. All41UNCONSUMED/no test/capture/claim/attempt/audit/STOP/constantschange.
+
+
+### G2.01 WDMAIN/helper source reviews received; launchsourceauthoring moving — 2026-11-08 14:01Z
+ActualWDMAIN16c61c98/1407939+MD1e578557/6649receivedpaired88108second; helperFULLMAIN716ded20/703259+MDebacbfb0/21094received. Neitherconcreteboundeddefect; parenthelper1116nestedexpectedrefs0drift. ActualMAIN1106nestedrefsONLYhistoricalPROJECT_CONTEXT0894/37535changedparentappend, outsideactive1091; no rewrite/rebaseline/restart/activeinputexemption. Newreceivedcheckpointparent-WD-actual-MAIN-helper-full-received-launch-source-preparation-20261108-v1.json1f6debb4/4272. SOURCEAUTHORINGNOWperparent-existing41-launch-source-only-preparation-scope-20261108-v1.json19c07ca6/5875: nativev4frozen+freshFULL520lineChipmain/second+driverindepreviewmeetspriorfreeze+fullreviewprereq, so changedconservativewaitordinaryhandoffsequencingforTEXTauthoringONLY. Ordinarymain+2childhandoffs/helperSECONDstillmandatorybeforelaunchpackagefinalreview/release. Existing41ONLYexactinvocation/source-load/auditbuilder/selectionTEMPLATEauthoring; no load/import/AST/compile/test/probe/execute oractualaudit/grant/claim/attempt/STOP. Allfrozenhelpersimmutable/noadditionalnativeWDcases. NotionWD-main-helper-received-launch-source-authoring-startedreadbackverified. All41UNCONSUMED/constantsunchanged/G2.01Inprogress.
+
+
+### G2.01 exactlaunch package constraints resolved — 2026-11-08 14:05Z
+WDhelperSECONDc82cd5bc/1116755+MD5fb7d98b/17680received/fullread1106nestedexpectedrefs0drift; pairedMAIN716d/ebacandactualMAIN16c6/1e57/88108no concretedefectboundedtrustedguards. Bootstrapunavoidabletrustedboundaryreviewneeded: loadONLYdriverdefinitions/retainONEdriverimmediately; allpostallocationinvocation/native/WD/auditbuilderloadsunderdriverguard, no claimpreobjectguard. Parentexpectedledgerparent-existing41-EXPECTED-input-review-history-ledger-v1-SOURCE-ONLY.jsonf6bfbd19/3061829contains1656currentfullpathSHAbytes0conflicts/drift,408sizesjoinedexistingindepreviewfullrefsWHEREoriginalexpectedpathSHAagrees(no originalArefmutation/rebaseline),587historicalfullrefsjoinedexistingboundJSON0drift+24postfailureoutputs. Independentledgerreviewwd-actual-main-final-review active; ledgerNOTfinalmanifest/audit/closedroster, pendingordinary/newWD/launchreviewslisted. ConcretecomposerblockerWDtreeincludesroot/nativeomitsroot makesWD→nativehandofffail; chooseordinary39→Chip1→WD31LAST (sourceorderdecisioncd94394e/4140), no helperrewrite/wrappernormalization/droppingpriorstate. WDnative2extraexcludedlaterafterWD31success. Exactlaunchsourceauthoringparent-global-driver-source active, ordinary2workerreceipts/mainfaninpending. Notionlaunch-order-expected-ledger-WD-second-completereadbackverified. No actualaudits/grants/claims/attempts/STOP/test/capture/sourceexecution/constantschange/all41UNCONSUMED.
+
+
+### G2.01 fullnativeV4/ledgerreviews COMPLETE; exactlaunch source pending — 2026-11-08 14:14Z
+OrdinaryFULLmain e7f71e09/2516630+MDf1eab524/6896andBOTHindependentchildren7e14ce53/17861460+MD23a73149/13637,6e518800/1172875+MDc2738fa7/6313received/fullread. Allthreeboundedno concreteimplementation/finiteeffectblocker, no executionauthority. Parent1413existingnestedidentities0drift;24944prospectiveC/safetysnapshotformulasabsentexpectedfutureoutputs, NOTcurrentinputswillnotblindlypromotetofrozenunion. Mainall15publicationgates/primary18checks(not17handofftypo)/second858predicates10gates. Ledgerindependentreview4a903147/60124+MD366b5d29/3338complete:1656current/587history/24outputsallmatch,408expectedsizejoins151ordinary0c6e+257Chipd97b; no liveSHArebaseline/originalAschemamutation. KnownrosterV5parent-all41-applicable-review-roster-v5-KNOWN-SCOPE-LAUNCH-PENDING-20261108.json351586d4/60674contains126reviewrefs+reasonedroles/historypairs, 0actualSHAbytesdrift. PreservesV4metadata-onlydictionaryinequalityfalseflags(no bytechange)andsupersedeswithprojectionoforiginalexpectedpathSHAbytes. IndependentKNOWNsemanticapplicabilityreviewwd-helper-full-final-reviewactive; finalALLcannotclosebeforeexactlaunchpackage/reviews/finalmanifest. Extra2nativeWDsourceadoptionqualification0762bae9/35857+MD6effadc1/2721received13gates29refs, futureDRAFTonly/NOTexisting41/WD31success+newsourceapplicability/selection/releaserequired. Parentcheckpointe8c89c23/5691. ExactlaunchdefinitionsWRITTENbutNOTfrozen/imported; authorfinishingrationale/bootstrap. Allhelpermainhandoffscomplete; no furtherfullsurveys. Remainingexactlaunchimplementation/effects/bootstrapreview+finalmanifestreconcile+NEWLASTaudits/currentauthority/release. Notionordinary-v4-all-receipts-ledger-reviewed-launch-source-pendingreadbackverified. All41UNCONSUMED/no targetexecution/actualaudit/claim/attempt/STOP/constantschanges.
+
+
+### G2.01 exactlaunchpackage FROZEN; independentreviews active — 2026-11-08 14:18Z
+NEWsourceonlypackage4filesimmutable: parent_existing41_invocation_v1.pyfb896fe6/6910, parent_existing41_audit_builder_v1.pydd89849e/8637, parent-existing41-selection-manifest-TEMPLATE-v1.jsond50363a8/673004, parent_existing41_launch_v1.SOURCE-ONLY.md0bb3b6ae/14951. No targetload/import/AST/compile/test/probe/execute. Freshfullimplementation/bootstrapreviewdriver-independent-review and finiteeffects/secondreadchipsim-witness-reviewSTARTEDparallel; existingd498/0b5e/3b62unchanged. Template116snapshotreviewsNOTFINAL/NOTGOexplicitpending126+laterreview/control/source refs; actualmanifest/exactliteralbootstrapsubstitutions+externalclosure refs stillrequiresindependentreview, thenNEWactualauditsLAST. Nativeharnessbashsourceprovenance49ec1190/15422boundkernelbash.py68a1ffad/53710; immediateBashHandlePopenbeforereturnsourceobservedbuton-diskhashnotcodeobjectproof. Concreteouterenvqualification: parenthelperreplacementrow→native14fixedspawnadditions→ordinaryshellPWD/SHLVL/_semantics(notexhaustivehelperenv)→existingexactenv-iinnerassignments. Parentqualifiedsourceadoptionb835e0b1/53730pendingindepreviews/finalrelease, no dispatch/runnerenv/sourcechanged. Passive41PATHwalkselects/usr/bin/bashbc5945fe/1446024ALREADYEXPECTEDhistory, notnewbaseline; no prefix/overrideinrows. Bindadoption49ec/68a1/bash+reviewsbeforefinalmanifest/auditrelease. IndependentKNOWNrostersemanticreview2fdf40b7/129995+MD29ff1572/8383COMPLETE126refsallmatch/noactive41receiptomission; futureWDce391+09e91+A0852classifiedEXCLUDEDfuture2casesnotcurrent41approval. cf375/17ef/1bf90/f6bfcontrolsboundbasisMUSTfinalunion(not126alone). FinalALLstillpendingnewpackage/actualmanifestreviews. Checkpoint191ea43c/6016; Notionexisting41-launch-package-frozen-independent-reviews-startedreadbackverified. Noactualmanifest/audit/grant/claim/attempt/STOP/runtimeoutputs/reservation/all41UNCONSUMED. OnlyNEWpackagepath/source/dispatch/orderconstantswritten; hardware/numeric/G1/RTL/driver/helpersunchanged.
+
+
+### G2.01 launch full review received; selection staged only — 2026-11-08 14:30Z
+ExactlaunchFULLreviewd377f1c4/24504+MDc89335e2/18173 and mandatoryouteraddendum36989e90/5227+MDca80de39/2389 acceptedqualifiedsourceboundary/noconcretedefect. Effectssecondreviewstillpending; no edits/runs. FinalselectionINMEMORY2019expectedrefs132reviewrefs/0conflict0drift; known126/1656current/587history/24outputsallcarriedunchanged. NOTWRITTEN/NOTRELEASED. ExplicittrustednonhostilePATHnamespace/noPATHmutationassumption; freshpassivecandidateobservationspointintimeNOTimplementation-enforcedcandidatewalk. Fullrowenvomitsorphan-journal/ownerkeys: startupjournalmaynotenroll/backgroundwatchmayconsultrestoredenv; nativehandletrackingNOTdurableorphan/no-leakproof. Popenmaystartbeforestartupfailure/noreturnedhandle: possiblyconsumedattemptglobalSTOP/SAMEdriverlatch/noretry/preserveonlyavailablecapture. Bindb835+49ec+68a1+expectedbashbc5945+bothindependentreviews/finalALLclosureinfinalunion/releasebasis. Noactualmanifest/audit/claim/attempt/STOP/targetload. All41UNCONSUMED. Notion14:22readbackverified; checkpoint2f98c0b5/5104. ConstantschangedNONE.
+
+
+### G2.01 final selection manifest frozen; independent checks active — 2026-11-08 14:34Z
+Effectssecond2b5c38ee/41019+MDba23b5f4/7704completeconditionalnoconcreteboundeddefect. ParentNEWimmutablefinalmanifest parent-existing41-final-selection-manifest-v1.json963aa80e/817736:2022frozenexpected134requiredreviews, known126+current1656/history587/outputs24+4basiscontrols+launchmain/addendum/effects+outercallback/harness/bash/currentNotion6eb1qualifiedbasis. Zero prewriteexpectedconflict/drift. StatusrequiredbyconstructorNOTclaimalreadyreviewed; execution_authorizedFALSE. wd-actual-main-final-reviewandwd-helper-full-final-reviewassignedexactmanifestbyte/ledgerandindependentsemanticALLclosureparallel; no repeatbroadsourcework. Externalreviewrefsaftermanifestavoids selfhashcycle. Noactualaudit/load/claim/attempt/STOP/run; all41unconsumed. ExactbootstrapliteralFINAL_MANIFEST_REF/CLOSURE_REVIEWSsubstitutionreview+separatecurrentauthority/source-loadrelease+freshobservations+LASTaudits/concreteauditread-onlyreviewstillneeded. Narrowauditchronologyquestionassignedauthor: begin_next_lanewritesLASTauditthenconstructorinsideoneguardedcall; proposeindependentread-onlyauditreview/messagebeforerealfirstlaunchwithoutNEWpost-auditdiskreceipt/control. No helper/sourceedit. Notionfinalmanifestfrozenreadbackverified14:34. ConstantschangedNONE.
+
+
+### G2.01 finalmanifest V1 HOLD — 2026-11-08 14:37Z
+Independent963aa80eactualmanifestreconcilefoundONEcumulativeEXPECTEDomission: parent-all41-applicable-review-roster-v3-PENDING-MAINS-20261108.json3964286b/41264explicitinimmutabletemplatefrozen_bindingsmissingfinal2022. Parentconfirmedrealomission, NOTnavigationexclusion; HOLD b4644cf3/1831preservesV1unchanged. Known126+8reviews/1656current/587history/24outputsfinitechecksremaincorrectbutnotfulltemplatecontrolclosure. NEWv2candidateINMEMORYrestoresoriginal3964+V1/HOLDprovenance; alltemplatefrozen/historyrefsnowincludedandnopredecessorexpectedchanged. AwaitcompactV1byte/semanticreceiptsbeforeNEWv2freeze+narrowdeltaonly. Nohelper/package/driver/RTL/numericchanges. Independentauthor/driverreviewermessagessupportseparatepermissionsequence: firstsource-load/auditwrite+constructor(no process), thenread-onlyexactactualauditindependentmessageassessment, thenseparateprocesslaunchrelease; LASTauditprecedesconstructorandprecreationreviewsallbound, ownpostcreationauditreviewNOTfalselyprebound. Anynewapplicableidentity/changeafteraudit=>STOP/reconcile,noauditrewrite/driverreconstruction/retry. Notruntimeauthority; stricterbeforeconstructorrulewouldrequireprospectiveclarification/HOLD. NotionV1HOLDreadbackverified. All41UNCONSUMED/no actualaudit/load/run/claim/attempt/STOP.
+
+
+### G2.01 finalmanifest V2 frozen — 2026-11-08 14:39Z
+NEW parent-existing41-final-selection-manifest-v2.json2f1d463cd6c42871651454e2b8bf3eb5868b730f47cefcf11722eb52f9d191aa/828872:2031expected140reviewrefs. All2022V1expectedunchanged, all1663templatefrozen+612historycarryunchanged;9addedexpectedrefs=original3964+V1+HOLD+byte3e2f/db58+semanticd769/022f+MANDATORYfb735/fa7dqualification. V1HOLDnotretroaccepted; semanticqualificationWITHDRAWSV1cumulativeALLsupportwhilefinite134findingsstand. Onlysupersession/reasonedqualification/auditsequenceclarificationadded; all41/source/commands/env/cwd/lanes/stops/orderunchanged. NarrowindependentV2byte/semanticcontinuationsactive(no broadresearchrestart). NotionV2readbackverified14:39. Bootstrapexternalpreobjectliteralreviewboundaryindependentassessmentpending; no rewrite/author/loadyet. All41unconsumed/noactualaudits/claims/attempts/STOP/runs. ConstantsNONE.
+
+
+### G2.01 V2 independent checks complete; bootstrap exacttext frozen — 2026-11-08 14:43Z
+V2delta14182174/30635+MD7f02f1cd/3148 and semantic03b6c6bf/16556+MDc45e7b90/6275supportcorrectedfiniteprecreationreviewset, no newdefect. Bothnestedrefs0drift. Parentprospectivelyadoptedexternalbootstrap+postauditgates45cda3aa/4999, independentdriverreviewerread/hashconfirmed. NEWbootstrapSOURCEONLY parent-existing41-v2-exact-bootstrap-SOURCE-ONLY-v1.py7fe5602098fbcabfe429daa052ed3e0edf767f02a6f6bbd9539d2540f46229a7/6918,27lines; byteforbyteoldrationaleblockexcept2literalplaceholders. Fourclosure roles2/7/2/4(13uniquefiles) exactV2/launch/semantic/ledger/adoption45cd. IndependentwholetextliteralMESSAGEacceptancecompleted(driverreviewer), separateeffectsliteralcheckpending. TextNOTloaded/ASTparsed/compiled/executed; noactualaudit/process. ExplicitexternalpreobjecttrustboundaryNOTmechanicallymanifest/auditfrozen; executeonlysamebytesonceAFTERbothreviews/currentauthority/separateparentpermission. OneexactdriverdefinitionsloadthenimmediateretainONEdriver, laterbind/invocation/helper/builderguarded. 2037preloadexpectedidentities0drift/all3stopsabsent/41claimattemptoutputsetsabsent/PATHpassivewalkallselectexpectedbc5945bash, pointintimenotlocks. NotionV2checks/bootstrapreviewreadbackverified. Source-load/runtimeHOLD/all41unconsumed.
+
+
+### G2.01 FIRST ORDINARY FAILURE — GLOBAL_STOP_NO_RETRY — 2026-11-08 14:55Z
+Bothexactbootstrapreviewscompleted;7fe56020executedONCEretainingexisting41_driver/invocation. Separateonceauditconstructorcreatedc5ece8a4/1466522(2037frozen145reviews39rows). BothindependentactualauditreadonlyMESSAGEassessmentscompletedbeforeseparatefirstPROCESSrelease. Row1a32-input-prefix-0grant466a389aCONSUMED; fixture/assembly/compile/simulationexit0, independent-checkexit1/outerexit1. CheckeracceptedFALSE/89301checks/10errors(9WAITresidentfireeligibility+finitefireeligibilityset), rootcausePENDINGnotDUTpass. SAMEdriverfinish_readyONCElatchedfailedTRUE; preserveordinarySTOP5ce0626c/467. NOretry/newdriver/grantreuse/later38ordinary/Chip/WD31/extra2nativeWD. Remaining40grantclaimattemptoutputsetsabsentpassiveobservation; no lateraudits. AvailableVCD/logs/checker/manifest/claim/parentoutputswholefailedtreehashedpostfailureinparent-existing41-first-ordinary-failure-retention-v1.json; observationnotvalidatedcompletestate/hermeticproof. Solecheckerowner+independentreviewerread-onlydiagnosisactive; no source/RTL/constantschanged. NotionGLOBALSTOPreadbackverified. G2.01Inprogress/completionBLOCKED, goalINCOMPLETE.

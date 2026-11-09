@@ -1,5 +1,12 @@
 # G2.01 — Evaluation approach — HDL-first method
 
+Current progress — November9,2026: G2.01 is **Done within its agreed finite
+scope**. See the [completion report](../evidence/G2/g201-completion-2026-11-09/completion-report.md)
+and [live-task progress mirror](project-progress.md). G2 remains Blocked/unpassed;
+full mappings, feasibility and architecture selection remain unfinished. The
+draft plan and dated checkpoints below are historical; their In progress/pending
+completion wording is superseded by the current review.
+
 Status: DRAFT; method selected 2026-10-20. G2.01 is In progress; acceptance is not met.
 No candidate implementation is accepted; no full protocol mapping or architecture selection is claimed.
 

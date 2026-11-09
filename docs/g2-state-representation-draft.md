@@ -1,5 +1,11 @@
 # G2.01 — Chip-state representation draft for owner review
 
+Progress note — November9,2026: G2.01 is complete within its agreed finite scope;
+see [current project progress](project-progress.md) and the
+[completion report](../evidence/G2/g201-completion-2026-11-09/completion-report.md).
+This earlier proposal retains its own draft/unapproved status. G2.01 In progress
+statements below are historical; no architecture or physical qualification follows.
+
 Status: DRAFT. This is a representation proposal and hand-worked example, not
 an executable schema, compiler, candidate architecture or suitability proof.
 Notion G2.01 remains authoritative for decisions and acceptance. The earlier

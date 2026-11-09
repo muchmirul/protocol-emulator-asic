@@ -1,0 +1,274 @@
+{
+  "case_id": "a32-input-prefix-1",
+  "branch": "A32",
+  "status": "authoring-only; root GO and fresh native attempt required",
+  "program": "../programs/a32-input-prefix.json",
+  "capacity_bytes": 128,
+  "entry_row": 0,
+  "manual_record_words_hex": [
+    "b82007d0",
+    "88400708",
+    "a0700083",
+    "98800002",
+    "58a00404",
+    "50c0000f",
+    "70e0024a",
+    "09000018",
+    "01300000",
+    "19400100",
+    "61600010",
+    "39800004",
+    "69a00016",
+    "41c00000",
+    "49e00000",
+    "a9f00002"
+  ],
+  "manual_image_hex": "d00720b808074088830070a0020080980404a0580f00c0504a02e07018000009000030010001401910006061040080391600a0690000c0410000e0490200f0a9",
+  "fixture": {
+    "period_ps": 50000,
+    "settled_ps": 1,
+    "clear_edges": 2,
+    "initial_value": 0,
+    "initial_oe": 1,
+    "drive_allow": 1,
+    "open_drain": 0,
+    "tx_bytes": [],
+    "arm_rx_capacity": 2,
+    "initial_peer_value": 4,
+    "initial_peer_oe": 6,
+    "peer_events": [
+      {
+        "after_run_tick": 22,
+        "peer_value": 6,
+        "peer_oe": 6
+      },
+      {
+        "after_run_tick": 24,
+        "peer_value": 4,
+        "peer_oe": 6
+      },
+      {
+        "after_run_tick": 26,
+        "peer_value": 6,
+        "peer_oe": 6
+      }
+    ],
+    "run_edges": 205,
+    "terminal_tail_edges": 4,
+    "rx_drain_addresses": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+    ]
+  },
+  "expected": {
+    "actions": [
+      {
+        "tick": 7,
+        "row": 0,
+        "pc": 0
+      },
+      {
+        "tick": 14,
+        "row": 1,
+        "pc": 4
+      },
+      {
+        "tick": 30,
+        "row": 2,
+        "pc": 8
+      },
+      {
+        "tick": 37,
+        "row": 3,
+        "pc": 12
+      },
+      {
+        "tick": 44,
+        "row": 4,
+        "pc": 16
+      },
+      {
+        "tick": 51,
+        "row": 5,
+        "pc": 20
+      },
+      {
+        "tick": 58,
+        "row": 6,
+        "pc": 24
+      },
+      {
+        "tick": 65,
+        "row": 9,
+        "pc": 36
+      },
+      {
+        "tick": 72,
+        "row": 10,
+        "pc": 40
+      },
+      {
+        "tick": 79,
+        "row": 11,
+        "pc": 44
+      },
+      {
+        "tick": 86,
+        "row": 12,
+        "pc": 48
+      },
+      {
+        "tick": 93,
+        "row": 11,
+        "pc": 44
+      },
+      {
+        "tick": 100,
+        "row": 12,
+        "pc": 48
+      },
+      {
+        "tick": 107,
+        "row": 11,
+        "pc": 44
+      },
+      {
+        "tick": 114,
+        "row": 12,
+        "pc": 48
+      },
+      {
+        "tick": 121,
+        "row": 11,
+        "pc": 44
+      },
+      {
+        "tick": 128,
+        "row": 12,
+        "pc": 48
+      },
+      {
+        "tick": 135,
+        "row": 11,
+        "pc": 44
+      },
+      {
+        "tick": 142,
+        "row": 12,
+        "pc": 48
+      },
+      {
+        "tick": 149,
+        "row": 11,
+        "pc": 44
+      },
+      {
+        "tick": 156,
+        "row": 12,
+        "pc": 48
+      },
+      {
+        "tick": 163,
+        "row": 11,
+        "pc": 44
+      },
+      {
+        "tick": 170,
+        "row": 12,
+        "pc": 48
+      },
+      {
+        "tick": 177,
+        "row": 11,
+        "pc": 44
+      },
+      {
+        "tick": 184,
+        "row": 12,
+        "pc": 48
+      },
+      {
+        "tick": 191,
+        "row": 13,
+        "pc": 52
+      },
+      {
+        "tick": 198,
+        "row": 14,
+        "pc": 56
+      },
+      {
+        "tick": 205,
+        "row": 15,
+        "pc": 60
+      }
+    ],
+    "wait_first_match_ticks": [
+      24,
+      28
+    ],
+    "wait_reset_tick": 26,
+    "wait_complete_tick": 30,
+    "wait_earliest_action_tick": 21,
+    "branch_tick": 58,
+    "branch_taken": true,
+    "F_after_CMP": 1,
+    "E_after_WAIT": 28,
+    "E_terminal": 205,
+    "shift_ticks": [
+      79,
+      93,
+      107,
+      121,
+      135,
+      149,
+      163,
+      177
+    ],
+    "loop_ticks": [
+      86,
+      100,
+      114,
+      128,
+      142,
+      156,
+      170,
+      184
+    ],
+    "rx_snapshot_tick": 191,
+    "rx_commit_tick": 192,
+    "rx_byte": 255,
+    "terminal": {
+      "tick": 205,
+      "running": 0,
+      "done": 1,
+      "fault": 0,
+      "reason": 2,
+      "run_ticks": 205,
+      "rx_count": 1,
+      "consumed_tx": 0,
+      "pin_value": 0,
+      "pin_oe": 0
+    },
+    "observations": {
+      "input_pin": 1,
+      "condition_pin": 2,
+      "rule": "raw public peer change at falling edge after p is sampled at p+1 and first consumed old at p+2"
+    }
+  },
+  "derivation": "Only source fields, registered public fixture and R+3 fetch cadence used. No DUT outcome trace or production assembler import. WAIT count starts0 on firsttrue, false resets localinterval notL, retrySTAMP retained untilENDstamp. Branch selects from oldF, eight SHIFT+LOOP pairs publish one byte; DROP cannot delete committed prefix."
+}

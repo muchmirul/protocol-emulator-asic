@@ -1,0 +1,10 @@
+{
+  "schema": "g201-residual-fetch-debug-phase-disposition-v1",
+  "status": "pre-native authoring correction plus passive-map clarification; no DUT outcome consulted",
+  "reason": "Approved format fixes physical byte read/registered response/OLD response assembly timing, but does not define whether the existing fetch_read debug field is a registered read witness or combinational next-decision intent. The immutable common77a9 helper checks post-read; new watchdog drafts assumed pre-read. Neither assumption is adopted for new residual evidence.",
+  "new_residual_checks": "Exact public request bytePC, registered response-valid/lane/data on q+1..q+R, OLD response assembly q+2..q+R+1, final held lifetime, action schedule, full raw81 capture and continuous VCD literal joins. fetch_read/address remain captured and VCD-joined but have no independent phase expectation.",
+  "old_common": "Immutable common77a9 and initial590ef untouched. BOTH implementers passively confirmed fetch_read maps registered read_issued and address maps read_address: common POST read q+lane+1 is consistent, not a next-decision intent. No existing common oracle defect was found.",
+  "native_assertions": "Fetch assertions must use registered response/assembly, bytePC/request, held and action states. Direct read-debug phase assertions are not required or credited until root defines mapping.",
+  "constants_changed": [],
+  "passive_mapping_disclosure": "A and C implementer source-only descriptions: read_issued/read_address assigned always_ff and expose accepted read strobe/address for that edge. This worker did not open DUT source or inspect outcomes. Initial new watchdog draft inferred PRE combinational intent without authority; removed before final freeze. New residual oracle still derives registered response/assembly from approved format, not the implementation; raw debug fields merely VCD joined."
+}

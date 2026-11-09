@@ -1,0 +1,384 @@
+{
+  "schema": "g201-c128-resident-case-v1",
+  "case_id": "phase-od-old-source",
+  "branch": "C128",
+  "status": "preregistered spec only; no native observations",
+  "authority": "exact packing + C executable audit section4 + owner ORIGIN0/timing clarifications",
+  "capacity_bytes": 128,
+  "entry_row": 0,
+  "program": "../programs/phase-od-old-source.json",
+  "manual_record_words_hex": [
+    "01118002000000000000000000000000",
+    "02210000c00000000000000000000000",
+    "13301003000200000000000200ff0000",
+    "033a8000040000000000000000000000"
+  ],
+  "manual_image_hex": "000000000000000000000000028011010000000000000000000000c0000021020000ff0002000000000002000310301300000000000000000000000400803a03",
+  "fixture": {
+    "period_ps": 50000,
+    "settled_ps": 1,
+    "clear_edges": 2,
+    "initial_value": 0,
+    "initial_oe": 1,
+    "drive_allow": 1,
+    "open_drain": 1,
+    "tx_bytes": [],
+    "arm_tx_count": 0,
+    "arm_rx_capacity": 0,
+    "initial_peer_value": 0,
+    "initial_peer_oe": 1,
+    "run_edges": 85,
+    "terminal_tail_edges": 4,
+    "rx_drain_addresses": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "peer_events": [
+      {
+        "before_tick": 62,
+        "value": 0,
+        "oe": 0
+      }
+    ],
+    "public_command_events": []
+  },
+  "expected": {
+    "fetch_requests": [
+      {
+        "tick": 1,
+        "row": 0
+      },
+      {
+        "tick": 20,
+        "row": 1
+      },
+      {
+        "tick": 39,
+        "row": 2
+      },
+      {
+        "tick": 62,
+        "row": 3
+      }
+    ],
+    "resident_intervals": [
+      {
+        "first": 19,
+        "last": 19,
+        "row": 0
+      },
+      {
+        "first": 38,
+        "last": 38,
+        "row": 1
+      },
+      {
+        "first": 57,
+        "last": 61,
+        "row": 2
+      },
+      {
+        "first": 80,
+        "last": 80,
+        "row": 3
+      }
+    ],
+    "rx_prefix": [],
+    "events": {
+      "fire": {
+        "fields": [
+          "fire"
+        ],
+        "ticks": [
+          19,
+          38,
+          57,
+          58,
+          59,
+          60,
+          61,
+          80
+        ]
+      },
+      "retire": {
+        "fields": [
+          "fire",
+          "retire_intent"
+        ],
+        "ticks": [
+          19,
+          38,
+          61,
+          80
+        ]
+      },
+      "serial_drive": {
+        "fields": [
+          "fire",
+          "serial_drive"
+        ],
+        "ticks": [
+          57,
+          59
+        ]
+      },
+      "serial_shift": {
+        "fields": [
+          "fire",
+          "serial_shift"
+        ],
+        "ticks": [
+          57
+        ]
+      },
+      "tx_request": {
+        "fields": [
+          "tx_request"
+        ],
+        "ticks": []
+      },
+      "tx_response": {
+        "fields": [
+          "tx_response_fire"
+        ],
+        "ticks": []
+      },
+      "tx_load": {
+        "fields": [
+          "fire",
+          "tx_load"
+        ],
+        "ticks": []
+      },
+      "rx_push": {
+        "fields": [
+          "fire",
+          "rx_push"
+        ],
+        "ticks": []
+      },
+      "rx_commit": {
+        "fields": [
+          "rx_commit_fire"
+        ],
+        "ticks": []
+      },
+      "reject": {
+        "fields": [
+          "reject_now"
+        ],
+        "ticks": []
+      }
+    },
+    "terminal": {
+      "tick": 80,
+      "running": 0,
+      "done": 1,
+      "fault": 0,
+      "reason": 1,
+      "run_ticks": 80,
+      "consumed_tx": 0,
+      "rx_count": 0,
+      "pin_value": 0,
+      "pin_oe": 0
+    },
+    "tracks": {
+      "shift": {
+        "first": 19,
+        "last": 79,
+        "changes": [
+          [
+            19,
+            128
+          ],
+          [
+            57,
+            0
+          ]
+        ]
+      },
+      "driven": {
+        "first": 0,
+        "last": 79,
+        "changes": [
+          [
+            0,
+            0
+          ],
+          [
+            57,
+            1
+          ],
+          [
+            59,
+            0
+          ]
+        ]
+      },
+      "nbit": {
+        "first": 0,
+        "last": 79,
+        "changes": [
+          [
+            0,
+            0
+          ],
+          [
+            57,
+            1
+          ]
+        ]
+      },
+      "pin_value": {
+        "first": 0,
+        "last": 80,
+        "changes": [
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      "pin_oe": {
+        "first": 0,
+        "last": 79,
+        "changes": [
+          [
+            0,
+            1
+          ],
+          [
+            57,
+            0
+          ],
+          [
+            59,
+            1
+          ],
+          [
+            61,
+            0
+          ]
+        ]
+      },
+      "E": {
+        "first": 0,
+        "last": 79,
+        "changes": [
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      "flag": {
+        "first": 0,
+        "last": 79,
+        "changes": [
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      "collect": {
+        "first": 0,
+        "last": 79,
+        "changes": [
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      "consumed_tx": {
+        "first": 0,
+        "last": 80,
+        "changes": [
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      "rx_count": {
+        "first": 0,
+        "last": 80,
+        "changes": [
+          [
+            0,
+            0
+          ]
+        ]
+      }
+    },
+    "assertions": [
+      {
+        "tick": 57,
+        "pre": {
+          "shift": 128,
+          "observed": 254
+        },
+        "post": {
+          "shift": 0,
+          "driven": 1,
+          "pin_value": 0,
+          "pin_oe": 0,
+          "raw": 254
+        }
+      },
+      {
+        "tick": 58,
+        "pre": {
+          "observed": 254
+        },
+        "post": {
+          "observed": 254
+        }
+      },
+      {
+        "tick": 59,
+        "pre": {
+          "shift": 0
+        },
+        "post": {
+          "driven": 0,
+          "pin_oe": 1
+        }
+      },
+      {
+        "tick": 61,
+        "post": {
+          "pin_oe": 0,
+          "raw": 254
+        }
+      },
+      {
+        "tick": 62,
+        "pre": {
+          "raw": 255,
+          "observed": 254
+        },
+        "post": {
+          "observed": 255
+        }
+      }
+    ]
+  },
+  "constants_changed": [],
+  "derivation": "LOAD19=80; ROUTE38 ODactiveP0 initiallyDriven0 sinklow. PHASE57 INPUT_SRC2=ObservedP0, sameold80 DRIVE1 releasesownOE and SHIFT oldObservedP0low ->00/nbit1; peerP0heldlow means raw/Observed remains0 (no ownrelease bypass). P1entry59driveold00 ->Driven0/sink. Exit61unconditionallyP0release/detach; peerstilllow. Peerreleasebefore62 gives raw1 registered62, oldconsumer63. END80. PhysicalOD/current/threshold unknown."
+}

@@ -1,0 +1,102 @@
+{
+  "created_utc": "2026-11-09T02:27:39.523578+00:00",
+  "scope": "Complete native fixture parsing and scalar selfchecks; three valid and three deliberately invalid files",
+  "source_hashes": {
+    "g2_record_fetch.sv": "197b805d23d834724d05fde53a02679e79c5635fc63e7b20d31e87be57815150",
+    "g2_ac_scalar_decode.sv": "a7c3c95166c83d1dea9d067e2cadf1fdf7cc4369b8b5f895196ae9c62394b7e4",
+    "g2_ac_serial_payload.sv": "647f631c7a39e278e787f81fd95ab49093946767b72924be250293c6135acf84",
+    "g2_ac_pins.sv": "00c2aee19a1d8e23af1893825e36dc217cda977d7ff1d99c5d750587029d19f4",
+    "g2_a32.sv": "0e5a654427dc82fc7390c7a04f6fcd5dcf4f6cdc52e99a3184eff9fc870dea35",
+    "tb_scalar_stream.sv": "d73208dab771cb0c1a9911bfe4f6391176abf96e6e069cff56491b19cef3900f"
+  },
+  "compile_argv": [
+    "/home/dev/.local/bin/iverilog",
+    "-g2012",
+    "-s",
+    "top",
+    "-o",
+    "/home/dev/protocol-emulator-asic/evidence/G2/g201-completion-2026-11-09/chipsim-fixture-eof-tests/simulation.vvp",
+    "/home/dev/protocol-emulator-asic/evidence/G2/g201-completion-2026-11-09/chipsim-fixture-v3/g2_record_fetch.sv",
+    "/home/dev/protocol-emulator-asic/evidence/G2/g201-completion-2026-11-09/chipsim-fixture-v3/g2_ac_scalar_decode.sv",
+    "/home/dev/protocol-emulator-asic/evidence/G2/g201-completion-2026-11-09/chipsim-fixture-v3/g2_ac_serial_payload.sv",
+    "/home/dev/protocol-emulator-asic/evidence/G2/g201-completion-2026-11-09/chipsim-fixture-v3/g2_ac_pins.sv",
+    "/home/dev/protocol-emulator-asic/evidence/G2/g201-completion-2026-11-09/chipsim-fixture-v3/g2_a32.sv",
+    "/home/dev/protocol-emulator-asic/evidence/G2/g201-completion-2026-11-09/chipsim-fixture-v3/tb_scalar_stream.sv"
+  ],
+  "compile_exit_code": 0,
+  "cases": [
+    {
+      "case": "newline",
+      "argv": [
+        "/home/dev/.local/bin/vvp",
+        "/home/dev/protocol-emulator-asic/evidence/G2/g201-completion-2026-11-09/chipsim-fixture-eof-tests/simulation.vvp"
+      ],
+      "started_utc": "2026-11-09T02:27:39.444945+00:00",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "passed": true,
+      "image_sha256": "3d49f3028900e13d03301e05b0c3c8617efbd59497cb424567a68ae4c315cc7f"
+    },
+    {
+      "case": "no-newline",
+      "argv": [
+        "/home/dev/.local/bin/vvp",
+        "/home/dev/protocol-emulator-asic/evidence/G2/g201-completion-2026-11-09/chipsim-fixture-eof-tests/simulation.vvp"
+      ],
+      "started_utc": "2026-11-09T02:27:39.460077+00:00",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "passed": true,
+      "image_sha256": "f484d8c109699125813a2de06eef0b67f6923d9935d6cc83401ee79bdeccad0e"
+    },
+    {
+      "case": "whitespace",
+      "argv": [
+        "/home/dev/.local/bin/vvp",
+        "/home/dev/protocol-emulator-asic/evidence/G2/g201-completion-2026-11-09/chipsim-fixture-eof-tests/simulation.vvp"
+      ],
+      "started_utc": "2026-11-09T02:27:39.474209+00:00",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "passed": true,
+      "image_sha256": "72ef9333e690a8af74ea5df729495859c0fcb8acdc7c83faa3ef0b313de2d960"
+    },
+    {
+      "case": "extra-byte",
+      "argv": [
+        "/home/dev/.local/bin/vvp",
+        "/home/dev/protocol-emulator-asic/evidence/G2/g201-completion-2026-11-09/chipsim-fixture-eof-tests/simulation.vvp"
+      ],
+      "started_utc": "2026-11-09T02:27:39.488051+00:00",
+      "exit_code": 1,
+      "expected_exit_code": 1,
+      "passed": true,
+      "image_sha256": "66ec1edaafcabfe9ed01d0c6a908f5cbe5a216b111f0c816e6d4ae42ba4cdb02"
+    },
+    {
+      "case": "garbage",
+      "argv": [
+        "/home/dev/.local/bin/vvp",
+        "/home/dev/protocol-emulator-asic/evidence/G2/g201-completion-2026-11-09/chipsim-fixture-eof-tests/simulation.vvp"
+      ],
+      "started_utc": "2026-11-09T02:27:39.500003+00:00",
+      "exit_code": 1,
+      "expected_exit_code": 1,
+      "passed": true,
+      "image_sha256": "02c6d8db69dfd365cf78feed2a8de2f1566b69b2ba33353ca8a5c7fa4de36dc8"
+    },
+    {
+      "case": "short-image",
+      "argv": [
+        "/home/dev/.local/bin/vvp",
+        "/home/dev/protocol-emulator-asic/evidence/G2/g201-completion-2026-11-09/chipsim-fixture-eof-tests/simulation.vvp"
+      ],
+      "started_utc": "2026-11-09T02:27:39.512481+00:00",
+      "exit_code": 1,
+      "expected_exit_code": 1,
+      "passed": true,
+      "image_sha256": "629e48751daa78c14bd7c6c6c134c213400000fc90731fcc9b3285d0906d49d0"
+    }
+  ],
+  "passed": 6
+}

@@ -1,0 +1,258 @@
+{
+  "A32": {
+    "branch": "A32",
+    "case": "scalar-smoke",
+    "record_bits": 32,
+    "capacity_bytes": 128,
+    "image_hex": "000020200000402800006030280080100100a0380100a0a8",
+    "row_words_hex": [
+      "20200000",
+      "28400000",
+      "30600000",
+      "10800028",
+      "38a00001",
+      "a8a00001"
+    ],
+    "action_ticks": [
+      7,
+      14,
+      21,
+      28,
+      35,
+      42
+    ],
+    "request_ticks": [
+      1,
+      8,
+      15,
+      22,
+      29,
+      36
+    ],
+    "action_ops": [
+      "TX_REQ",
+      "TX_LOAD",
+      "DRIVE",
+      "ROUTE",
+      "SHIFT",
+      "END"
+    ],
+    "action_pcs": [
+      0,
+      4,
+      8,
+      12,
+      16,
+      20
+    ],
+    "terminal_tick": 42,
+    "terminal_reason": 1,
+    "terminal_fault": 0,
+    "terminal_done": 1,
+    "terminal_run_ticks": 42,
+    "post_action_shift": [
+      null,
+      166,
+      166,
+      166,
+      77,
+      77
+    ],
+    "post_action_driven": [
+      0,
+      0,
+      1,
+      1,
+      1,
+      1
+    ],
+    "post_action_pin_value": [
+      0,
+      0,
+      0,
+      1,
+      1,
+      0
+    ],
+    "post_action_pin_oe": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      0
+    ],
+    "terminal_consumed_tx": 1,
+    "terminal_rx_count": 0,
+    "terminal_tail_edges": 4,
+    "coverage": [
+      "finite public image/TX load+seal+arm+start",
+      "old complete held record before action; no same-edge finalfill",
+      "byte read/response/assembly causal order",
+      "one held record; 7/19 edge action gap",
+      "automatic TX request+1 response during fetch",
+      "old TX response load consumed once",
+      "old A6 endpoint DRIVE=1; separate SHIFT_ONE yields4D while Driven holds1",
+      "real routed PP P0 transition with immediate callbacks",
+      "END reason01 actual output release and fixed tail"
+    ],
+    "not_covered": [
+      "WAIT/branch/RX prefix",
+      "PHASE/BYTE",
+      "static13/bounds14 priority",
+      "STOP/fault/watchdog",
+      "protocol timing",
+      "OD/XZ/subclock peer events"
+    ],
+    "start_global_edge": 31,
+    "capture_edges": 93,
+    "first_time_ps": 25001,
+    "last_time_ps": 4625001,
+    "rx_drain_global_edges": [
+      78,
+      79,
+      80,
+      81,
+      82,
+      83,
+      84,
+      85,
+      86,
+      87,
+      88,
+      89,
+      90,
+      91,
+      92,
+      93
+    ]
+  },
+  "C128": {
+    "branch": "C128",
+    "case": "scalar-smoke",
+    "record_bits": 128,
+    "capacity_bytes": 128,
+    "image_hex": "0000000000000000000000000000120100000000000000000000000000802202000000000000000000000000000033030000000000000000000000a0000041040000000000000000000000040080530500000000000000000000000400805a05",
+    "row_words_hex": [
+      "01120000000000000000000000000000",
+      "02228000000000000000000000000000",
+      "03330000000000000000000000000000",
+      "04410000a00000000000000000000000",
+      "05538000040000000000000000000000",
+      "055a8000040000000000000000000000"
+    ],
+    "action_ticks": [
+      19,
+      38,
+      57,
+      76,
+      95,
+      114
+    ],
+    "request_ticks": [
+      1,
+      20,
+      39,
+      58,
+      77,
+      96
+    ],
+    "action_ops": [
+      "TX_REQ",
+      "TX_LOAD",
+      "DRIVE",
+      "ROUTE",
+      "SHIFT",
+      "END"
+    ],
+    "action_pcs": [
+      0,
+      16,
+      32,
+      48,
+      64,
+      80
+    ],
+    "terminal_tick": 114,
+    "terminal_reason": 1,
+    "terminal_fault": 0,
+    "terminal_done": 1,
+    "terminal_run_ticks": 114,
+    "post_action_shift": [
+      null,
+      166,
+      166,
+      166,
+      77,
+      77
+    ],
+    "post_action_driven": [
+      0,
+      0,
+      1,
+      1,
+      1,
+      1
+    ],
+    "post_action_pin_value": [
+      0,
+      0,
+      0,
+      1,
+      1,
+      0
+    ],
+    "post_action_pin_oe": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      0
+    ],
+    "terminal_consumed_tx": 1,
+    "terminal_rx_count": 0,
+    "terminal_tail_edges": 4,
+    "coverage": [
+      "finite public image/TX load+seal+arm+start",
+      "old complete held record before action; no same-edge finalfill",
+      "byte read/response/assembly causal order",
+      "one held record; 7/19 edge action gap",
+      "automatic TX request+1 response during fetch",
+      "old TX response load consumed once",
+      "old A6 endpoint DRIVE=1; separate SHIFT_ONE yields4D while Driven holds1",
+      "real routed PP P0 transition with immediate callbacks",
+      "END reason01 actual output release and fixed tail"
+    ],
+    "not_covered": [
+      "WAIT/branch/RX prefix",
+      "PHASE/BYTE",
+      "static13/bounds14 priority",
+      "STOP/fault/watchdog",
+      "protocol timing",
+      "OD/XZ/subclock peer events"
+    ],
+    "start_global_edge": 103,
+    "capture_edges": 237,
+    "first_time_ps": 25001,
+    "last_time_ps": 11825001,
+    "rx_drain_global_edges": [
+      222,
+      223,
+      224,
+      225,
+      226,
+      227,
+      228,
+      229,
+      230,
+      231,
+      232,
+      233,
+      234,
+      235,
+      236,
+      237
+    ]
+  }
+}

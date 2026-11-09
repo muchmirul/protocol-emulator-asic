@@ -1,0 +1,559 @@
+{
+  "schema": "c128-manual-program-catalog-v1",
+  "status": "AUTHORING_ONLY_NOT_EXECUTED",
+  "authority_format_sha256": "016d570e746d416ef801b7881506062e9d6162cda97da694508665a132e5497e",
+  "packing": "word bits 8*j +:8 are byte j; each displayed 32-hex word is most-significant hex first; write little_endian_bytes_hex in increasing byte address order. No assembler or project module used.",
+  "descriptor_defaults": {
+    "scalar": {
+      "stamp": 0,
+      "low90": 0
+    },
+    "phase": {
+      "dir": 0,
+      "tail_invert": 0,
+      "exit_pin": 0,
+      "exit_cmd": 0,
+      "phase_defaults": {
+        "drive_at": 255,
+        "sample_at": 255,
+        "pin": 0,
+        "pin_cmd": 0,
+        "gate": 0,
+        "origin": 0,
+        "sample_mode": 0,
+        "stamp_gate": 0,
+        "route_cmd": 0,
+        "reserved": 0
+      }
+    },
+    "byte": {
+      "push_rx": 0,
+      "load_kind": 1,
+      "collect": 0,
+      "drive_after": 1,
+      "dir": 0,
+      "literal8": 0,
+      "low102": 0
+    }
+  },
+  "programs": {
+    "phase_oldsim_repeat_tail": {
+      "image_bytes_parameter": 128,
+      "committed_length_bytes": 80,
+      "entry_row": 0,
+      "records": [
+        {
+          "label": "load_A6",
+          "word_hex": "01118002980000000000000000000000",
+          "little_endian_bytes_hex": "00000000000000000000009802801101",
+          "fields": {
+            "kind": 0,
+            "op": "LIT_LOAD",
+            "op_hex": "03",
+            "arg_hex": "000a6",
+            "next": 1,
+            "alt": 1
+          },
+          "row": 0
+        },
+        {
+          "label": "route_P0",
+          "word_hex": "02210000a00000000000000000000000",
+          "little_endian_bytes_hex": "0000000000000000000000a000002102",
+          "fields": {
+            "kind": 0,
+            "op": "ROUTE",
+            "op_hex": "02",
+            "arg_hex": "00028",
+            "next": 2,
+            "alt": 2
+          },
+          "row": 1
+        },
+        {
+          "label": "resident_repeat2",
+          "word_hex": "13411a820003000000040004ff010060",
+          "little_endian_bytes_hex": "600001ff0400040000000300821a4113",
+          "fields": {
+            "kind": 1,
+            "next": 3,
+            "alt": 4,
+            "repeat": 2,
+            "dir": 0,
+            "input_src": 3,
+            "tail_cond": 10,
+            "exit_pin": 0,
+            "exit_cmd": 2,
+            "phase0": {
+              "duration": 3,
+              "drive_at": 0,
+              "sample_at": 0,
+              "route_cmd": 1
+            },
+            "phase1": {
+              "duration": 4,
+              "sample_at": 1,
+              "sample_mode": 3
+            }
+          },
+          "row": 2
+        },
+        {
+          "label": "fallthrough_COMPLETE",
+          "word_hex": "033a8000040000000000000000000000",
+          "little_endian_bytes_hex": "00000000000000000000000400803a03",
+          "fields": {
+            "kind": 0,
+            "op": "END",
+            "arg_hex": "00001",
+            "next": 3,
+            "alt": 3
+          },
+          "row": 3
+        },
+        {
+          "label": "taken_PEER_NACK",
+          "word_hex": "044a8000080000000000000000000000",
+          "little_endian_bytes_hex": "00000000000000000000000800804a04",
+          "fields": {
+            "kind": 0,
+            "op": "END",
+            "arg_hex": "00002",
+            "next": 4,
+            "alt": 4
+          },
+          "row": 4
+        }
+      ],
+      "image_hex": "000000000000000000000098028011010000000000000000000000a000002102600001ff0400040000000300821a411300000000000000000000000400803a0300000000000000000000000800804a04",
+      "image_sha256": "f6beb58fc5e5ede2174cc575fc03b680d5dc28a4dc7eeaad1f6f9966984627d7",
+      "trailing_uncommitted_bytes": "not written, not executable, not part of image"
+    },
+    "origin0_offset0": {
+      "image_bytes_parameter": 128,
+      "committed_length_bytes": 64,
+      "entry_row": 0,
+      "records": [
+        {
+          "label": "load_A6",
+          "word_hex": "01118002980000000000000000000000",
+          "little_endian_bytes_hex": "00000000000000000000009802801101",
+          "fields": {
+            "kind": 0,
+            "op": "LIT_LOAD",
+            "arg_hex": "000a6",
+            "next": 1,
+            "alt": 1
+          },
+          "row": 0
+        },
+        {
+          "label": "gate_limit16",
+          "word_hex": "022b8000800000000000000000000000",
+          "little_endian_bytes_hex": "00000000000000000000008000802b02",
+          "fields": {
+            "kind": 0,
+            "op": "WCFG",
+            "arg_hex": "00020",
+            "next": 2,
+            "alt": 2
+          },
+          "row": 1
+        },
+        {
+          "label": "origin0_earlier_sample0",
+          "word_hex": "133020c00004010013600002ffff0000",
+          "little_endian_bytes_hex": "0000ffff0200601300010400c0203013",
+          "fields": {
+            "kind": 1,
+            "next": 3,
+            "alt": 3,
+            "repeat": 1,
+            "input_src": 4,
+            "tail_cond": 3,
+            "phase0": {
+              "duration": 4,
+              "drive_at": 1,
+              "sample_at": 0,
+              "pin": 0,
+              "pin_cmd": 2,
+              "gate": 3,
+              "origin": 0,
+              "sample_mode": 3
+            },
+            "phase1": {
+              "duration": 2
+            }
+          },
+          "row": 2
+        },
+        {
+          "label": "unreached_COMPLETE",
+          "word_hex": "033a8000040000000000000000000000",
+          "little_endian_bytes_hex": "00000000000000000000000400803a03",
+          "fields": {
+            "kind": 0,
+            "op": "END",
+            "arg_hex": "00001",
+            "next": 3,
+            "alt": 3
+          },
+          "row": 3
+        }
+      ],
+      "image_hex": "0000000000000000000000980280110100000000000000000000008000802b020000ffff0200601300010400c020301300000000000000000000000400803a03",
+      "image_sha256": "f1ccad008c7b7171d43740aa721e20ed12d2ec5e5737e139630bb32151f2477e",
+      "trailing_uncommitted_bytes": "not written, not executable, not part of image"
+    },
+    "origin0_event_equality": {
+      "image_bytes_parameter": 128,
+      "committed_length_bytes": 64,
+      "entry_row": 0,
+      "records": [
+        {
+          "label": "load_A6",
+          "word_hex": "01118002980000000000000000000000",
+          "little_endian_bytes_hex": "00000000000000000000009802801101",
+          "fields": {
+            "kind": 0,
+            "op": "LIT_LOAD",
+            "arg_hex": "000a6",
+            "next": 1,
+            "alt": 1
+          },
+          "row": 0
+        },
+        {
+          "label": "gate_limit16",
+          "word_hex": "022b8000800000000000000000000000",
+          "little_endian_bytes_hex": "00000000000000000000008000802b02",
+          "fields": {
+            "kind": 0,
+            "op": "WCFG",
+            "arg_hex": "00020",
+            "next": 2,
+            "alt": 2
+          },
+          "row": 1
+        },
+        {
+          "label": "origin0_gate_on_event2",
+          "word_hex": "133020c00004020213600002ffff0000",
+          "little_endian_bytes_hex": "0000ffff0200601302020400c0203013",
+          "fields": {
+            "kind": 1,
+            "next": 3,
+            "alt": 3,
+            "repeat": 1,
+            "input_src": 4,
+            "tail_cond": 3,
+            "phase0": {
+              "duration": 4,
+              "drive_at": 2,
+              "sample_at": 2,
+              "pin": 0,
+              "pin_cmd": 2,
+              "gate": 3,
+              "origin": 0,
+              "sample_mode": 3
+            },
+            "phase1": {
+              "duration": 2
+            }
+          },
+          "row": 2
+        },
+        {
+          "label": "COMPLETE",
+          "word_hex": "033a8000040000000000000000000000",
+          "little_endian_bytes_hex": "00000000000000000000000400803a03",
+          "fields": {
+            "kind": 0,
+            "op": "END",
+            "arg_hex": "00001",
+            "next": 3,
+            "alt": 3
+          },
+          "row": 3
+        }
+      ],
+      "image_hex": "0000000000000000000000980280110100000000000000000000008000802b020000ffff0200601302020400c020301300000000000000000000000400803a03",
+      "image_sha256": "20bdde3052ca1436f3aa4ee9474d109b6b40bc1593d2d61904b39cb17ddb2f83",
+      "trailing_uncommitted_bytes": "not written, not executable, not part of image"
+    },
+    "origin0_end_equality": {
+      "image_bytes_parameter": 128,
+      "committed_length_bytes": 48,
+      "entry_row": 0,
+      "records": [
+        {
+          "label": "gate_limit16",
+          "word_hex": "011b8000800000000000000000000000",
+          "little_endian_bytes_hex": "00000000000000000000008000801b01",
+          "fields": {
+            "kind": 0,
+            "op": "WCFG",
+            "arg_hex": "00020",
+            "next": 1,
+            "alt": 1
+          },
+          "row": 0
+        },
+        {
+          "label": "origin0_gate_on_end3",
+          "word_hex": "122000c00003ffff13000002ffff0000",
+          "little_endian_bytes_hex": "0000ffff02000013ffff0300c0002012",
+          "fields": {
+            "kind": 1,
+            "next": 2,
+            "alt": 2,
+            "repeat": 1,
+            "input_src": 0,
+            "tail_cond": 3,
+            "phase0": {
+              "duration": 3,
+              "drive_at": 255,
+              "sample_at": 255,
+              "pin": 0,
+              "pin_cmd": 2,
+              "gate": 3,
+              "origin": 0
+            },
+            "phase1": {
+              "duration": 2
+            }
+          },
+          "row": 1
+        },
+        {
+          "label": "COMPLETE",
+          "word_hex": "022a8000040000000000000000000000",
+          "little_endian_bytes_hex": "00000000000000000000000400802a02",
+          "fields": {
+            "kind": 0,
+            "op": "END",
+            "arg_hex": "00001",
+            "next": 2,
+            "alt": 2
+          },
+          "row": 2
+        }
+      ],
+      "image_hex": "00000000000000000000008000801b010000ffff02000013ffff0300c000201200000000000000000000000400802a02",
+      "image_sha256": "9447b5b33a83302ed02d36f4d0e488672874f52599b736c333bd95eccda4ec08",
+      "trailing_uncommitted_bytes": "not written, not executable, not part of image"
+    },
+    "origin1_recognize_offset0": {
+      "image_bytes_parameter": 128,
+      "committed_length_bytes": 80,
+      "entry_row": 0,
+      "records": [
+        {
+          "label": "load_A6",
+          "word_hex": "01118002980000000000000000000000",
+          "little_endian_bytes_hex": "00000000000000000000009802801101",
+          "fields": {
+            "kind": 0,
+            "op": "LIT_LOAD",
+            "arg_hex": "000a6",
+            "next": 1,
+            "alt": 1
+          },
+          "row": 0
+        },
+        {
+          "label": "gate_limit16",
+          "word_hex": "022b8000800000000000000000000000",
+          "little_endian_bytes_hex": "00000000000000000000008000802b02",
+          "fields": {
+            "kind": 0,
+            "op": "WCFG",
+            "arg_hex": "00020",
+            "next": 2,
+            "alt": 2
+          },
+          "row": 1
+        },
+        {
+          "label": "origin1_gateG",
+          "word_hex": "134020c00004000013900002ffff0800",
+          "little_endian_bytes_hex": "0008ffff0200901300000400c0204013",
+          "fields": {
+            "kind": 1,
+            "next": 3,
+            "alt": 4,
+            "repeat": 1,
+            "input_src": 4,
+            "tail_cond": 3,
+            "phase0": {
+              "duration": 4,
+              "drive_at": 0,
+              "sample_at": 0,
+              "pin": 0,
+              "pin_cmd": 2,
+              "gate": 3,
+              "origin": 1,
+              "sample_mode": 0,
+              "stamp_gate": 1
+            },
+            "phase1": {
+              "duration": 2,
+              "pin": 0,
+              "pin_cmd": 1
+            }
+          },
+          "row": 2
+        },
+        {
+          "label": "fallthrough_COMPLETE",
+          "word_hex": "033a8000040000000000000000000000",
+          "little_endian_bytes_hex": "00000000000000000000000400803a03",
+          "fields": {
+            "kind": 0,
+            "op": "END",
+            "arg_hex": "00001",
+            "next": 3,
+            "alt": 3
+          },
+          "row": 3
+        },
+        {
+          "label": "untaken_PEER_NACK",
+          "word_hex": "044a8000080000000000000000000000",
+          "little_endian_bytes_hex": "00000000000000000000000800804a04",
+          "fields": {
+            "kind": 0,
+            "op": "END",
+            "arg_hex": "00002",
+            "next": 4,
+            "alt": 4
+          },
+          "row": 4
+        }
+      ],
+      "image_hex": "0000000000000000000000980280110100000000000000000000008000802b020008ffff0200901300000400c020401300000000000000000000000400803a0300000000000000000000000800804a04",
+      "image_sha256": "3df0b65a5414fdbb45352a0a8da8794a718bfa7571de19c499146c3736c10e22",
+      "trailing_uncommitted_bytes": "not written, not executable, not part of image"
+    },
+    "byte_tx_only": {
+      "image_bytes_parameter": 128,
+      "committed_length_bytes": 32,
+      "entry_row": 0,
+      "records": [
+        {
+          "label": "BYTE_TX_drive",
+          "word_hex": "21128000000000000000000000000000",
+          "little_endian_bytes_hex": "00000000000000000000000000801221",
+          "fields": {
+            "kind": 2,
+            "next": 1,
+            "alt": 1,
+            "push_rx": 0,
+            "load_kind": 1,
+            "collect": 0,
+            "drive_after": 1,
+            "dir": 0,
+            "literal8": 0
+          },
+          "row": 0
+        },
+        {
+          "label": "COMPLETE",
+          "word_hex": "011a8000040000000000000000000000",
+          "little_endian_bytes_hex": "00000000000000000000000400801a01",
+          "fields": {
+            "kind": 0,
+            "op": "END",
+            "arg_hex": "00001",
+            "next": 1,
+            "alt": 1
+          },
+          "row": 1
+        }
+      ],
+      "image_hex": "0000000000000000000000000080122100000000000000000000000400801a01",
+      "image_sha256": "6aeee44388800c030e23771458009c0029828eb240b8c819c859bb80491c40c5",
+      "trailing_uncommitted_bytes": "not written, not executable, not part of image"
+    },
+    "byte_push_tx": {
+      "image_bytes_parameter": 128,
+      "committed_length_bytes": 64,
+      "entry_row": 0,
+      "records": [
+        {
+          "label": "BYTE_TX_collect",
+          "word_hex": "21138000000000000000000000000000",
+          "little_endian_bytes_hex": "00000000000000000000000000801321",
+          "fields": {
+            "kind": 2,
+            "next": 1,
+            "alt": 1,
+            "push_rx": 0,
+            "load_kind": 1,
+            "collect": 1,
+            "drive_after": 1,
+            "dir": 0,
+            "literal8": 0
+          },
+          "row": 0
+        },
+        {
+          "label": "eight_input_captures",
+          "word_hex": "122720000001ff0000000001ffff0000",
+          "little_endian_bytes_hex": "0000ffff0100000000ff010000202712",
+          "fields": {
+            "kind": 1,
+            "next": 2,
+            "alt": 2,
+            "repeat": 8,
+            "dir": 0,
+            "input_src": 4,
+            "tail_cond": 0,
+            "phase0": {
+              "duration": 1,
+              "sample_at": 0,
+              "sample_mode": 0
+            },
+            "phase1": {
+              "duration": 1
+            }
+          },
+          "row": 1
+        },
+        {
+          "label": "BYTE_PUSH_TX_drive",
+          "word_hex": "233a8000000000000000000000000000",
+          "little_endian_bytes_hex": "00000000000000000000000000803a23",
+          "fields": {
+            "kind": 2,
+            "next": 3,
+            "alt": 3,
+            "push_rx": 1,
+            "load_kind": 1,
+            "collect": 0,
+            "drive_after": 1,
+            "dir": 0,
+            "literal8": 0
+          },
+          "row": 2
+        },
+        {
+          "label": "COMPLETE",
+          "word_hex": "033a8000040000000000000000000000",
+          "little_endian_bytes_hex": "00000000000000000000000400803a03",
+          "fields": {
+            "kind": 0,
+            "op": "END",
+            "arg_hex": "00001",
+            "next": 3,
+            "alt": 3
+          },
+          "row": 3
+        }
+      ],
+      "image_hex": "000000000000000000000000008013210000ffff0100000000ff01000020271200000000000000000000000000803a2300000000000000000000000400803a03",
+      "image_sha256": "1d9a0d5528d8c3bb1923710f97eacccbc1a0d71fca2fdd460573c884aad60019",
+      "trailing_uncommitted_bytes": "not written, not executable, not part of image"
+    }
+  }
+}

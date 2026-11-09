@@ -1,0 +1,236 @@
+{
+  "case_id": "a32-compact3-timers",
+  "branch": "A32",
+  "status": "AUTHORINGONLY after implementer diagnostic observations; independent outcome-blind derivation, not before-observation preregistration; freshfreeze+rootGO required",
+  "program": "../programs/timers.json",
+  "capacity_bytes": 128,
+  "entry_row": 0,
+  "manual_record_words_hex": [
+    "00300000",
+    "b8400065",
+    "7860002d",
+    "98800001",
+    "78a0003c",
+    "08d00018",
+    "80e00028",
+    "01100000",
+    "892000c8",
+    "b94000a1",
+    "91600096",
+    "99800002",
+    "a9800001"
+  ],
+  "manual_image_hex": "00003000650040b82d006078010080983c00a0781800d0082800e08000001001c8002089a10040b99600609102008099010080a9",
+  "fixture": {
+    "period_ps": 50000,
+    "settled_ps": 1,
+    "clear_edges": 2,
+    "initial_value": 0,
+    "initial_oe": 1,
+    "drive_allow": 1,
+    "open_drain": 0,
+    "tx_bytes": [],
+    "arm_rx_capacity": 0,
+    "initial_peer_value": 0,
+    "initial_peer_oe": 0,
+    "peer_events": [],
+    "host_events": [],
+    "run_edges": 135,
+    "terminal_tail_edges": 4,
+    "rx_drain_addresses": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+    ]
+  },
+  "expected": {
+    "actions": [
+      {
+        "tick": 7,
+        "row": 0,
+        "pc": 0
+      },
+      {
+        "tick": 14,
+        "row": 1,
+        "pc": 4
+      },
+      {
+        "tick": 21,
+        "row": 2,
+        "pc": 8
+      },
+      {
+        "tick": 28,
+        "row": 3,
+        "pc": 12
+      },
+      {
+        "tick": 35,
+        "row": 4,
+        "pc": 16
+      },
+      {
+        "tick": 60,
+        "row": 5,
+        "pc": 20
+      },
+      {
+        "tick": 67,
+        "row": 6,
+        "pc": 24
+      },
+      {
+        "tick": 100,
+        "row": 7,
+        "pc": 28
+      },
+      {
+        "tick": 107,
+        "row": 8,
+        "pc": 32
+      },
+      {
+        "tick": 114,
+        "row": 9,
+        "pc": 36
+      },
+      {
+        "tick": 121,
+        "row": 10,
+        "pc": 40
+      },
+      {
+        "tick": 128,
+        "row": 11,
+        "pc": 44
+      },
+      {
+        "tick": 135,
+        "row": 12,
+        "pc": 48
+      }
+    ],
+    "terminal": {
+      "tick": 135,
+      "running": 0,
+      "done": 1,
+      "fault": 0,
+      "reason": 1,
+      "run_ticks": 135,
+      "rx_count": 0,
+      "consumed_tx": 0,
+      "pin_value": 0,
+      "pin_oe": 0
+    },
+    "E_terminal": 100,
+    "landmarks": [
+      {
+        "tick": 7,
+        "post": {
+          "E": 7
+        }
+      },
+      {
+        "tick": 14,
+        "post": {
+          "gate_wait_limit": 50,
+          "wait_reason": 1
+        }
+      },
+      {
+        "tick": 21,
+        "post": {
+          "D": 45,
+          "due_valid": 1
+        }
+      },
+      {
+        "tick": 28,
+        "post": {
+          "due_valid": 0
+        }
+      },
+      {
+        "tick": 35,
+        "post": {
+          "D": 60,
+          "due_valid": 1
+        }
+      },
+      {
+        "tick": 60,
+        "post": {
+          "E": 60,
+          "due_valid": 0,
+          "pin_value": 1
+        }
+      },
+      {
+        "tick": 67,
+        "post": {
+          "D": 100,
+          "due_valid": 1
+        }
+      },
+      {
+        "tick": 100,
+        "post": {
+          "E": 100,
+          "due_valid": 0
+        }
+      },
+      {
+        "tick": 107,
+        "post": {
+          "L": 200,
+          "limit_valid": 1
+        }
+      },
+      {
+        "tick": 114,
+        "post": {
+          "L": 200,
+          "limit_valid": 1,
+          "gate_wait_limit": 80,
+          "wait_reason": 1
+        }
+      },
+      {
+        "tick": 121,
+        "post": {
+          "L": 250,
+          "limit_valid": 1
+        }
+      },
+      {
+        "tick": 128,
+        "post": {
+          "limit_valid": 0
+        }
+      }
+    ]
+  },
+  "public_inputs_identity": {
+    "path": "/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g201-option2-20261104T021537384989Z/ac-execution-20261104T054832451649Z/A/three-composition-public-inputs-only.json",
+    "sha256": "e330064166624d9e0e3506559ccdb61eb7e0dd5f284c4f82dfd119efc61a0eb3",
+    "original_program": {
+      "path": "/home/dev/protocol-emulator-asic/examples/g2-evaluation-harness/a32-execution/programs/timers.json",
+      "sha256": "8ab2f62b42a94204331d790818e8e417691631f85ea3068e43f4bc7619e11028"
+    }
+  },
+  "derivation": "ManuallyderivedfromapprovedACformat/publicsourcefields+fixedpublicscheduleONLY. Implementerpreviouslyranunauthorizeddiagnostics andcouldhavetunedinputs; independentdidNOTreadworkerexpectedledgers/expandedoutcomes. Thisneworaclecannotretroactivelyregisteroldruns; exactcasesrequirefreshfreeze/rootGO."
+}

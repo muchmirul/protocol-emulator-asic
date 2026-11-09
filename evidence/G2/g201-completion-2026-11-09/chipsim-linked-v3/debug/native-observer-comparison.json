@@ -1,0 +1,430 @@
+{
+  "format": "chipsim-hdl-comparison",
+  "version": 1,
+  "configuration": {
+    "mode": "continuous",
+    "signals": [
+      {
+        "left": "top.dut.clk",
+        "right": "s:top.dut.clk",
+        "role": "input"
+      },
+      {
+        "left": "top.dut.clear_execution",
+        "right": "s:top.dut.clear_execution",
+        "role": "input"
+      },
+      {
+        "left": "top.dut.stop",
+        "right": "s:top.dut.stop",
+        "role": "input"
+      },
+      {
+        "left": "top.dut.begin_load",
+        "right": "s:top.dut.begin_load",
+        "role": "input"
+      },
+      {
+        "left": "top.dut.image_we",
+        "right": "s:top.dut.image_we",
+        "role": "input"
+      },
+      {
+        "left": "top.dut.image_address",
+        "right": "s:top.dut.image_address",
+        "role": "input"
+      },
+      {
+        "left": "top.dut.image_data",
+        "right": "s:top.dut.image_data",
+        "role": "input"
+      },
+      {
+        "left": "top.dut.seal",
+        "right": "s:top.dut.seal",
+        "role": "input"
+      },
+      {
+        "left": "top.dut.tx_we",
+        "right": "s:top.dut.tx_we",
+        "role": "input"
+      },
+      {
+        "left": "top.dut.tx_address",
+        "right": "s:top.dut.tx_address",
+        "role": "input"
+      },
+      {
+        "left": "top.dut.tx_data",
+        "right": "s:top.dut.tx_data",
+        "role": "input"
+      },
+      {
+        "left": "top.dut.arm",
+        "right": "s:top.dut.arm",
+        "role": "input"
+      },
+      {
+        "left": "top.dut.arm_tx_count",
+        "right": "s:top.dut.arm_tx_count",
+        "role": "input"
+      },
+      {
+        "left": "top.dut.arm_rx_capacity",
+        "right": "s:top.dut.arm_rx_capacity",
+        "role": "input"
+      },
+      {
+        "left": "top.dut.start",
+        "right": "s:top.dut.start",
+        "role": "input"
+      },
+      {
+        "left": "top.dut.entry_row",
+        "right": "s:top.dut.entry_row",
+        "role": "input"
+      },
+      {
+        "left": "top.dut.initial_value",
+        "right": "s:top.dut.initial_value",
+        "role": "input"
+      },
+      {
+        "left": "top.dut.initial_oe",
+        "right": "s:top.dut.initial_oe",
+        "role": "input"
+      },
+      {
+        "left": "top.dut.drive_allow",
+        "right": "s:top.dut.drive_allow",
+        "role": "input"
+      },
+      {
+        "left": "top.dut.open_drain",
+        "right": "s:top.dut.open_drain",
+        "role": "input"
+      },
+      {
+        "left": "top.dut.observed_pins",
+        "right": "s:top.dut.observed_pins",
+        "role": "input"
+      },
+      {
+        "left": "top.dut.rx_re",
+        "right": "s:top.dut.rx_re",
+        "role": "input"
+      },
+      {
+        "left": "top.dut.rx_read_address",
+        "right": "s:top.dut.rx_read_address",
+        "role": "input"
+      },
+      {
+        "left": "top.dut.rx_read_data",
+        "right": "s:top.dut.rx_read_data",
+        "role": "output"
+      },
+      {
+        "left": "top.dut.rx_read_valid",
+        "right": "s:top.dut.rx_read_valid",
+        "role": "output"
+      },
+      {
+        "left": "top.dut.pin_value",
+        "right": "s:top.dut.pin_value",
+        "role": "output"
+      },
+      {
+        "left": "top.dut.pin_oe",
+        "right": "s:top.dut.pin_oe",
+        "role": "output"
+      },
+      {
+        "left": "top.dut.running",
+        "right": "s:top.dut.running",
+        "role": "output"
+      },
+      {
+        "left": "top.dut.done",
+        "right": "s:top.dut.done",
+        "role": "output"
+      },
+      {
+        "left": "top.dut.fault",
+        "right": "s:top.dut.fault",
+        "role": "output"
+      },
+      {
+        "left": "top.dut.reason",
+        "right": "s:top.dut.reason",
+        "role": "output"
+      },
+      {
+        "left": "top.dut.consumed_tx",
+        "right": "s:top.dut.consumed_tx",
+        "role": "output"
+      },
+      {
+        "left": "top.dut.rx_count",
+        "right": "s:top.dut.rx_count",
+        "role": "output"
+      },
+      {
+        "left": "top.dut.run_ticks",
+        "right": "s:top.dut.run_ticks",
+        "role": "output"
+      },
+      {
+        "left": "top.dut.reject_now",
+        "right": "s:top.dut.reject_now",
+        "role": "output"
+      },
+      {
+        "left": "top.dut.fire",
+        "right": "s:top.dut.fire",
+        "role": "output"
+      }
+    ]
+  },
+  "match": true,
+  "mode": "continuous",
+  "rangeFs": {
+    "from": "0",
+    "to": "4650000000"
+  },
+  "samples": 280,
+  "mappings": [
+    {
+      "left": "top.dut.clk",
+      "right": "s:top.dut.clk",
+      "width": 1,
+      "role": "input"
+    },
+    {
+      "left": "top.dut.clear_execution",
+      "right": "s:top.dut.clear_execution",
+      "width": 1,
+      "role": "input"
+    },
+    {
+      "left": "top.dut.stop",
+      "right": "s:top.dut.stop",
+      "width": 1,
+      "role": "input"
+    },
+    {
+      "left": "top.dut.begin_load",
+      "right": "s:top.dut.begin_load",
+      "width": 1,
+      "role": "input"
+    },
+    {
+      "left": "top.dut.image_we",
+      "right": "s:top.dut.image_we",
+      "width": 1,
+      "role": "input"
+    },
+    {
+      "left": "top.dut.image_address",
+      "right": "s:top.dut.image_address",
+      "width": 8,
+      "role": "input"
+    },
+    {
+      "left": "top.dut.image_data",
+      "right": "s:top.dut.image_data",
+      "width": 8,
+      "role": "input"
+    },
+    {
+      "left": "top.dut.seal",
+      "right": "s:top.dut.seal",
+      "width": 1,
+      "role": "input"
+    },
+    {
+      "left": "top.dut.tx_we",
+      "right": "s:top.dut.tx_we",
+      "width": 1,
+      "role": "input"
+    },
+    {
+      "left": "top.dut.tx_address",
+      "right": "s:top.dut.tx_address",
+      "width": 4,
+      "role": "input"
+    },
+    {
+      "left": "top.dut.tx_data",
+      "right": "s:top.dut.tx_data",
+      "width": 8,
+      "role": "input"
+    },
+    {
+      "left": "top.dut.arm",
+      "right": "s:top.dut.arm",
+      "width": 1,
+      "role": "input"
+    },
+    {
+      "left": "top.dut.arm_tx_count",
+      "right": "s:top.dut.arm_tx_count",
+      "width": 5,
+      "role": "input"
+    },
+    {
+      "left": "top.dut.arm_rx_capacity",
+      "right": "s:top.dut.arm_rx_capacity",
+      "width": 5,
+      "role": "input"
+    },
+    {
+      "left": "top.dut.start",
+      "right": "s:top.dut.start",
+      "width": 1,
+      "role": "input"
+    },
+    {
+      "left": "top.dut.entry_row",
+      "right": "s:top.dut.entry_row",
+      "width": 6,
+      "role": "input"
+    },
+    {
+      "left": "top.dut.initial_value",
+      "right": "s:top.dut.initial_value",
+      "width": 8,
+      "role": "input"
+    },
+    {
+      "left": "top.dut.initial_oe",
+      "right": "s:top.dut.initial_oe",
+      "width": 8,
+      "role": "input"
+    },
+    {
+      "left": "top.dut.drive_allow",
+      "right": "s:top.dut.drive_allow",
+      "width": 8,
+      "role": "input"
+    },
+    {
+      "left": "top.dut.open_drain",
+      "right": "s:top.dut.open_drain",
+      "width": 8,
+      "role": "input"
+    },
+    {
+      "left": "top.dut.observed_pins",
+      "right": "s:top.dut.observed_pins",
+      "width": 8,
+      "role": "input"
+    },
+    {
+      "left": "top.dut.rx_re",
+      "right": "s:top.dut.rx_re",
+      "width": 1,
+      "role": "input"
+    },
+    {
+      "left": "top.dut.rx_read_address",
+      "right": "s:top.dut.rx_read_address",
+      "width": 4,
+      "role": "input"
+    },
+    {
+      "left": "top.dut.rx_read_data",
+      "right": "s:top.dut.rx_read_data",
+      "width": 8,
+      "role": "output"
+    },
+    {
+      "left": "top.dut.rx_read_valid",
+      "right": "s:top.dut.rx_read_valid",
+      "width": 1,
+      "role": "output"
+    },
+    {
+      "left": "top.dut.pin_value",
+      "right": "s:top.dut.pin_value",
+      "width": 8,
+      "role": "output"
+    },
+    {
+      "left": "top.dut.pin_oe",
+      "right": "s:top.dut.pin_oe",
+      "width": 8,
+      "role": "output"
+    },
+    {
+      "left": "top.dut.running",
+      "right": "s:top.dut.running",
+      "width": 1,
+      "role": "output"
+    },
+    {
+      "left": "top.dut.done",
+      "right": "s:top.dut.done",
+      "width": 1,
+      "role": "output"
+    },
+    {
+      "left": "top.dut.fault",
+      "right": "s:top.dut.fault",
+      "width": 1,
+      "role": "output"
+    },
+    {
+      "left": "top.dut.reason",
+      "right": "s:top.dut.reason",
+      "width": 8,
+      "role": "output"
+    },
+    {
+      "left": "top.dut.consumed_tx",
+      "right": "s:top.dut.consumed_tx",
+      "width": 5,
+      "role": "output"
+    },
+    {
+      "left": "top.dut.rx_count",
+      "right": "s:top.dut.rx_count",
+      "width": 5,
+      "role": "output"
+    },
+    {
+      "left": "top.dut.run_ticks",
+      "right": "s:top.dut.run_ticks",
+      "width": 21,
+      "role": "output"
+    },
+    {
+      "left": "top.dut.reject_now",
+      "right": "s:top.dut.reject_now",
+      "width": 1,
+      "role": "output"
+    },
+    {
+      "left": "top.dut.fire",
+      "right": "s:top.dut.fire",
+      "width": 1,
+      "role": "output"
+    }
+  ],
+  "coverageMatches": true,
+  "coverage": {
+    "leftStart": "0",
+    "rightStart": "0",
+    "leftEnd": "4650000000",
+    "rightEnd": "4650000000"
+  },
+  "changedSamples": 0,
+  "inputDifferences": 0,
+  "outputDifferences": 0,
+  "unavailable": 0,
+  "firstDifferenceFs": null,
+  "differences": [],
+  "truncated": false,
+  "stimulus": "Mapped inputs agree at the compared times; unlisted inputs are not checked.",
+  "scope": "Only mapped dumped signals and held values in the compared interval. Delta-cycle history and unlisted signals are not compared; this is not whole-design equivalence."
+}

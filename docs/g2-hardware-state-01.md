@@ -1,5 +1,11 @@
 # G2.01 — Hardware state 01: first reset-release bit
 
+Progress note — November9,2026: G2.01 is complete within its agreed finite scope;
+see [current project progress](project-progress.md) and the
+[completion report](../evidence/G2/g201-completion-2026-11-09/completion-report.md).
+This earlier reset-bit proposal remains a draft. G2.01 completion does not approve
+or verify its asynchronous reset implementation or a final architecture.
+
 DRAFT for owner review, 2026-10-27. One proposed stored bit, not selected or
 implemented chip hardware. No RTL or ChipSim run is added by this definition.
 

@@ -1,0 +1,149 @@
+{
+  "format": "chipsim-hdl-result",
+  "version": 1,
+  "ok": true,
+  "root": "/home/dev/protocol-emulator-asic/evidence/G2/g201-completion-2026-11-09/chipsim-linked-v3/native",
+  "project": {
+    "format": "chipsim-hdl-project",
+    "version": 1,
+    "name": "G2.01 A32 bounded scalar oldShift linked debugger witness",
+    "language": "verilog",
+    "standard": "2012",
+    "top": "top",
+    "sources": [
+      "g2_record_fetch.sv",
+      "g2_ac_scalar_decode.sv",
+      "g2_ac_serial_payload.sv",
+      "g2_ac_pins.sv",
+      "g2_a32.sv",
+      "tb_scalar_stream.sv"
+    ],
+    "includeDirs": [],
+    "assets": [
+      "smoke.hex",
+      "a-scalar-smoke.json",
+      "smoke-config.json",
+      "smoke-expectations.json"
+    ],
+    "parameters": {},
+    "waveform": "trace.vcd",
+    "timeoutMs": 30000
+  },
+  "sources": [
+    {
+      "file": "g2_record_fetch.sv",
+      "bytes": 7256,
+      "sha256": "197b805d23d834724d05fde53a02679e79c5635fc63e7b20d31e87be57815150"
+    },
+    {
+      "file": "g2_ac_scalar_decode.sv",
+      "bytes": 6488,
+      "sha256": "a7c3c95166c83d1dea9d067e2cadf1fdf7cc4369b8b5f895196ae9c62394b7e4"
+    },
+    {
+      "file": "g2_ac_serial_payload.sv",
+      "bytes": 7231,
+      "sha256": "647f631c7a39e278e787f81fd95ab49093946767b72924be250293c6135acf84"
+    },
+    {
+      "file": "g2_ac_pins.sv",
+      "bytes": 5006,
+      "sha256": "00c2aee19a1d8e23af1893825e36dc217cda977d7ff1d99c5d750587029d19f4"
+    },
+    {
+      "file": "g2_a32.sv",
+      "bytes": 12683,
+      "sha256": "0e5a654427dc82fc7390c7a04f6fcd5dcf4f6cdc52e99a3184eff9fc870dea35"
+    },
+    {
+      "file": "tb_scalar_stream.sv",
+      "bytes": 4163,
+      "sha256": "d73208dab771cb0c1a9911bfe4f6391176abf96e6e069cff56491b19cef3900f"
+    },
+    {
+      "file": "smoke.hex",
+      "bytes": 72,
+      "sha256": "3d49f3028900e13d03301e05b0c3c8617efbd59497cb424567a68ae4c315cc7f"
+    },
+    {
+      "file": "a-scalar-smoke.json",
+      "bytes": 459,
+      "sha256": "0834b031eee04657b6ed4275b7e41ebde08f63508e7f9dff9dc15d9086e523ba"
+    },
+    {
+      "file": "smoke-config.json",
+      "bytes": 535,
+      "sha256": "aed43e11dff6116f568dbdccc1ac804b955122267979633c8cb0c0971817374b"
+    },
+    {
+      "file": "smoke-expectations.json",
+      "bytes": 4994,
+      "sha256": "f0b2f523f1f6a9c9472ff42d2ee6c7dbb64097821a1831cf64322af818fcb37e"
+    }
+  ],
+  "tools": [
+    {
+      "command": "iverilog",
+      "available": true,
+      "version": "Icarus Verilog version 12.0 (stable) ()",
+      "reason": null
+    },
+    {
+      "command": "vvp",
+      "available": true,
+      "version": "Icarus Verilog runtime version 12.0 (stable) ()",
+      "reason": null
+    }
+  ],
+  "stages": [
+    {
+      "stage": "compile",
+      "ok": true,
+      "command": "iverilog",
+      "args": [
+        "-g2012",
+        "-s",
+        "top",
+        "-o",
+        "/home/dev/protocol-emulator-asic/evidence/G2/g201-completion-2026-11-09/chipsim-linked-v3/native/simulation.vvp",
+        "./g2_record_fetch.sv",
+        "./g2_ac_scalar_decode.sv",
+        "./g2_ac_serial_payload.sv",
+        "./g2_ac_pins.sv",
+        "./g2_a32.sv",
+        "./tb_scalar_stream.sv"
+      ],
+      "code": 0,
+      "signal": null,
+      "reason": null,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "stage": "simulate",
+      "ok": true,
+      "command": "vvp",
+      "args": [
+        "-n",
+        "/home/dev/protocol-emulator-asic/evidence/G2/g201-completion-2026-11-09/chipsim-linked-v3/native/simulation.vvp"
+      ],
+      "code": 0,
+      "signal": null,
+      "reason": null,
+      "stdout": "VCD info: dumpfile trace.vcd opened for output.\nA32 streaming scalar-smoke selfchecks PASS edges=93\n./tb_scalar_stream.sv:71: $finish called at 4650000 (1ps)\n",
+      "stderr": ""
+    }
+  ],
+  "error": null,
+  "artifacts": {
+    "result": "/home/dev/protocol-emulator-asic/evidence/G2/g201-completion-2026-11-09/chipsim-linked-v3/native/result.json",
+    "diagnostics": "/home/dev/protocol-emulator-asic/evidence/G2/g201-completion-2026-11-09/chipsim-linked-v3/native/diagnostics.json",
+    "vcd": "/home/dev/protocol-emulator-asic/evidence/G2/g201-completion-2026-11-09/chipsim-linked-v3/native/trace.vcd",
+    "waveform": "/home/dev/protocol-emulator-asic/evidence/G2/g201-completion-2026-11-09/chipsim-linked-v3/native/waveform.json"
+  },
+  "tui": [
+    "chipsim",
+    "--vcd",
+    "/home/dev/protocol-emulator-asic/evidence/G2/g201-completion-2026-11-09/chipsim-linked-v3/native/waveform.json"
+  ]
+}

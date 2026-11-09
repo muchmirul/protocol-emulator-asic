@@ -1,0 +1,325 @@
+{
+  "case_id": "a32-rx-prefix-stop-rx-re",
+  "branch": "A32",
+  "status": "authoring-only; exact root GO and fresh native attempt required",
+  "program": "../programs/a32-rx-prefix.json",
+  "capacity_bytes": 128,
+  "entry_row": 0,
+  "manual_record_words_hex": [
+    "18200100",
+    "60400010",
+    "38600001",
+    "68800004",
+    "40a00000",
+    "18c00100",
+    "60e00010",
+    "39000001",
+    "6920000e",
+    "41400000",
+    "a9400001"
+  ],
+  "manual_image_hex": "000120181000406001006038040080680000a0400001c0181000e060010000390e00206900004041010040a9",
+  "raw_patch": null,
+  "producer_patches": [],
+  "fixture": {
+    "period_ps": 50000,
+    "settled_ps": 1,
+    "clear_edges": 2,
+    "initial_value": 0,
+    "initial_oe": 1,
+    "drive_allow": 1,
+    "open_drain": 0,
+    "tx_bytes": [],
+    "arm_rx_capacity": 2,
+    "initial_peer_value": 0,
+    "initial_peer_oe": 0,
+    "peer_events": [],
+    "host_events": [
+      {
+        "after_run_tick": 266,
+        "rx_re": 1,
+        "stop": 1
+      }
+    ],
+    "run_edges": 267,
+    "terminal_tail_edges": 4,
+    "rx_drain_addresses": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+    ]
+  },
+  "expected": {
+    "actions": [
+      {
+        "tick": 7,
+        "row": 0,
+        "pc": 0
+      },
+      {
+        "tick": 14,
+        "row": 1,
+        "pc": 4
+      },
+      {
+        "tick": 21,
+        "row": 2,
+        "pc": 8
+      },
+      {
+        "tick": 28,
+        "row": 3,
+        "pc": 12
+      },
+      {
+        "tick": 35,
+        "row": 2,
+        "pc": 8
+      },
+      {
+        "tick": 42,
+        "row": 3,
+        "pc": 12
+      },
+      {
+        "tick": 49,
+        "row": 2,
+        "pc": 8
+      },
+      {
+        "tick": 56,
+        "row": 3,
+        "pc": 12
+      },
+      {
+        "tick": 63,
+        "row": 2,
+        "pc": 8
+      },
+      {
+        "tick": 70,
+        "row": 3,
+        "pc": 12
+      },
+      {
+        "tick": 77,
+        "row": 2,
+        "pc": 8
+      },
+      {
+        "tick": 84,
+        "row": 3,
+        "pc": 12
+      },
+      {
+        "tick": 91,
+        "row": 2,
+        "pc": 8
+      },
+      {
+        "tick": 98,
+        "row": 3,
+        "pc": 12
+      },
+      {
+        "tick": 105,
+        "row": 2,
+        "pc": 8
+      },
+      {
+        "tick": 112,
+        "row": 3,
+        "pc": 12
+      },
+      {
+        "tick": 119,
+        "row": 2,
+        "pc": 8
+      },
+      {
+        "tick": 126,
+        "row": 3,
+        "pc": 12
+      },
+      {
+        "tick": 133,
+        "row": 4,
+        "pc": 16
+      },
+      {
+        "tick": 140,
+        "row": 5,
+        "pc": 20
+      },
+      {
+        "tick": 147,
+        "row": 6,
+        "pc": 24
+      },
+      {
+        "tick": 154,
+        "row": 7,
+        "pc": 28
+      },
+      {
+        "tick": 161,
+        "row": 8,
+        "pc": 32
+      },
+      {
+        "tick": 168,
+        "row": 7,
+        "pc": 28
+      },
+      {
+        "tick": 175,
+        "row": 8,
+        "pc": 32
+      },
+      {
+        "tick": 182,
+        "row": 7,
+        "pc": 28
+      },
+      {
+        "tick": 189,
+        "row": 8,
+        "pc": 32
+      },
+      {
+        "tick": 196,
+        "row": 7,
+        "pc": 28
+      },
+      {
+        "tick": 203,
+        "row": 8,
+        "pc": 32
+      },
+      {
+        "tick": 210,
+        "row": 7,
+        "pc": 28
+      },
+      {
+        "tick": 217,
+        "row": 8,
+        "pc": 32
+      },
+      {
+        "tick": 224,
+        "row": 7,
+        "pc": 28
+      },
+      {
+        "tick": 231,
+        "row": 8,
+        "pc": 32
+      },
+      {
+        "tick": 238,
+        "row": 7,
+        "pc": 28
+      },
+      {
+        "tick": 245,
+        "row": 8,
+        "pc": 32
+      },
+      {
+        "tick": 252,
+        "row": 7,
+        "pc": 28
+      },
+      {
+        "tick": 259,
+        "row": 8,
+        "pc": 32
+      },
+      {
+        "tick": 266,
+        "row": 9,
+        "pc": 36
+      }
+    ],
+    "fetch_rows": [
+      0,
+      1,
+      2,
+      3,
+      2,
+      3,
+      2,
+      3,
+      2,
+      3,
+      2,
+      3,
+      2,
+      3,
+      2,
+      3,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      7,
+      8,
+      7,
+      8,
+      7,
+      8,
+      7,
+      8,
+      7,
+      8,
+      7,
+      8,
+      7,
+      8,
+      9
+    ],
+    "terminal": {
+      "tick": 267,
+      "running": 0,
+      "done": 0,
+      "fault": 0,
+      "reason": 3,
+      "run_ticks": 267,
+      "rx_count": 1,
+      "consumed_tx": 0,
+      "pin_value": 0,
+      "pin_oe": 0
+    },
+    "raw_static_illegal": 0,
+    "rejected_new_reason": 19,
+    "rx_prefix_bytes": [
+      255
+    ],
+    "snapshot_ticks": [
+      133,
+      266
+    ],
+    "commit_ticks": [
+      134
+    ],
+    "forbidden_commit_tick": 267
+  },
+  "derivation": "Fresh source-derived finite ROOT defect regression; no DUT outcome/worker expected reads. g=R+3. Manual fields and fixed public stimulus, not general interpretation."
+}

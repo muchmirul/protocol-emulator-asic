@@ -1,0 +1,98 @@
+{
+  "rows": [
+    {
+      "op": "WCFG",
+      "next": 1,
+      "busy_reason": 0,
+      "gate_wait_limit": 1000
+    },
+    {
+      "op": "LIMITABS",
+      "next": 2,
+      "tick": 1800
+    },
+    {
+      "op": "WAIT",
+      "next": 3,
+      "cond": 3,
+      "invert": 0,
+      "stable_ticks": 2,
+      "stamp": true
+    },
+    {
+      "op": "TCLEAR",
+      "next": 4,
+      "clear_due": 0,
+      "clear_limit": 1
+    },
+    {
+      "op": "CMASK",
+      "next": 5,
+      "mask": 4,
+      "value": 4
+    },
+    {
+      "op": "CMP",
+      "next": 6,
+      "cond": 15,
+      "invert": 0
+    },
+    {
+      "op": "BRANCH",
+      "next": 7,
+      "cond": 10,
+      "invert": 0,
+      "target": 9
+    },
+    {
+      "op": "GPIO",
+      "next": 8,
+      "pin": 0,
+      "value": 1,
+      "oe": 1
+    },
+    {
+      "op": "NOP",
+      "next": 9,
+      "stamp": true
+    },
+    {
+      "op": "LIT_LOAD",
+      "next": 10,
+      "literal": 0,
+      "collect": 1
+    },
+    {
+      "op": "LSET",
+      "next": 11,
+      "which": 0,
+      "value": 8
+    },
+    {
+      "op": "SHIFT",
+      "next": 12,
+      "src": 4,
+      "dir": 0
+    },
+    {
+      "op": "LOOP",
+      "next": 13,
+      "which": 0,
+      "target": 11
+    },
+    {
+      "op": "RX_PUSH",
+      "next": 14
+    },
+    {
+      "op": "DROP",
+      "next": 15
+    },
+    {
+      "op": "END",
+      "next": 15,
+      "reason": 2,
+      "stamp": true
+    }
+  ]
+}
