@@ -1,19 +1,22 @@
 # Current project context
 
-Last reconciled: 2026-11-09T03:54:27.995067+00:00 (UTC); fresh local/Notion progress sync completed.
+Last reconciled: 2026-11-09T04:06:36.603723+00:00 (UTC); private progress publication verified.
 Read this file first when starting or resuming work in this directory.
 This is a local navigation and handoff summary, not an engineering approval or
 replacement for the linked decisions, contracts and evidence.
 
 ## Current checkpoint — G2.01 complete within the agreed finite scope
 
-GitHub publication active: owner requested “commit the progress on github”.
-Preparing current progress/harness/result evidence for private origin/main;
-GitHub Actions is disabled. Publication scope is documented in
-[the evidence boundary](evidence/G2/g201-completion-2026-11-09/PUBLICATION.md).
+GitHub publication completed: owner requested “commit the progress on github”.
+Progress commit [ef94bf0](https://github.com/muchmirul/protocol-emulator-asic/commit/ef94bf04e7a54ae1e3355cc56b0bdf94c098e230)
+was pushed to private origin/main; the remote SHA matches. Private visibility,
+GitHub Actions disabled and0 workflow runs were verified. The same commit link
+is recorded on Notion G2.01. [Publication receipt](evidence/G2/github-progress-publication-2026-11-09/receipt.json).
 Source/progress/results, manifests, logs and paired traces are included; large
 waveforms, repeated runtime/input freezes and compiled simulators remain local.
-Preflight found no credential-pattern matches or oversized published files.
+See [the publication boundary](evidence/G2/g201-completion-2026-11-09/PUBLICATION.md).
+No simulation/physical build was run; G2/task acceptance is unchanged. The receipt
+and this completed handoff are included in the follow-up metadata commit.
 
 Fresh local/Notion sync: all11 current pages were compared with local progress.
 Six downstream task cards were updated from their November6 cutoff. Current

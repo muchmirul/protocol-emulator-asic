@@ -673,3 +673,9 @@ Owner explicitly requested “commit the progress on github”. Preparing a revi
 ## 2026-11-09T04:05:18.617749+00:00 — Private publication preflight passed
 
 Staged3939 progress/source/evidence files (332.4MiB uncompressed; Git deduplicates/compresses these). All276 reusable-package identities and17 protected source/config hashes match. No credential-pattern findings; no staged file exceeds50MiB; runtime/input snapshot trees, large waveforms and compiled simulators remain local under documented ignore rules. Whitespace check passes for authored navigation/source; original source-diff.patch context whitespace is preserved as hash-bound evidence and excluded from that formatting check. No HDL tests rerun for this archival commit. Next commit and non-force push main, then verify remote identity/private visibility/Actions-disabled state and record the receipt.
+
+## 2026-11-09T04:06:36.604091+00:00 — Progress commit pushed and private publication verified
+
+Progress commit ef94bf04e7a54ae1e3355cc56b0bdf94c098e230 (3939files) pushed to origin/main at muchmirul/protocol-emulator-asic. git ls-remote matches exact local SHA; GitHub API confirms private=true, Actions enabled=false and0 workflow runs for that commit. Working tree was clean immediately after the push. Notion G2.01 now links the commit and states the same local-artifact boundary and unchanged task/G2 acceptance.
+
+Recorded evidence/G2/github-progress-publication-2026-11-09/receipt.json and completed handoff; publishing these in a small follow-up metadata commit. Raw waveforms/runtime/input freezes/compiled simulators retained locally, not deleted. Source/package/hash preflight unchanged; no new engineering tests, workflow run, public release, G1 change or architecture selection.
