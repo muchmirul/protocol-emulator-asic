@@ -1514,3 +1514,25 @@ now drafted (commit fb68554):
   the key-docs reference.
 Both are DRAFT status, owner review pending; on approval they fix the case
 and configuration that G3.05/G3.06 run against.
+
+## 2026-11-10 — G3.06/G3.07 pre-gate plans drafted; all 7 WPs now have prep docs
+
+- docs/g306-integrated-checkpoint-plan-v0.1-draft.md: checkpoint scope
+  (C128 core + G3.02 storage/loader HW + G3.03 G1.03 loader + G3.04 paths),
+  LibreLane 8x4 STAPrePNR at 49.995 ns screening (20,002,000 Hz) with 50 ns
+  release claim (ADR-003 constraints, G2.05 flow), pass criteria mapped to
+  the Notion acceptance (zero DRC, utilization within the provisional 40%
+  objective vs the 34.6% C128-only baseline, clean post-route STA all
+  corners, every figure traced to a run artifact, delta accounting vs
+  G2.05), and the corrective-decision alternative path (failure + documented
+  ADR-003/ADR-001 reopening, no silent waiver).
+- docs/g307-stage-review-checklist-v0.1-draft.md: per-WP acceptance
+  checklist (G3.01-G3.06), the four separate status reports (hardware /
+  software / verification / physical), review method with the recorded
+  self-review limitation, standing known-limitations register (REQ-020
+  pad, self-review, screening/release split, A32/B64 pre-route-only, open
+  record items), required-changes record (open risks/ADRs/deferred work/G4
+  prerequisites), outputs (review record + Notion + work log; gate state
+  change stays owner action).
+Commit c4e2930. All seven G3 WPs now have committed pre-gate prep docs; the
+post-acceptance sequence is fully specified end-to-end.
