@@ -58,9 +58,21 @@ Owner sets the G2 stage state. We record it (section 0, step 1 above); we do not
    the remote URL (or approve local-only retention) before any push.
 
 ### D4 — Notion G2 WP status sync (owner action)
-Owner sets the G2 WP Status properties; agent supplies (on request) the
-per-WP target status + evidence pointer table. The G2 stage page already
-carries the owner action item noting this.
+Owner sets the G2 WP Status properties (agent may not change record states
+without owner instruction). Table ready for execution (statuses fetched
+2026-11-10T14:47Z):
+
+| WP | page | Status now | Status target | evidence (work repo unless noted) |
+|---|---|---|---|---|
+| G2.01 | 3f8c71b6-0183-8140-89b5-f88f87d82319 | Done | Done (no change) | evidence/G2/g201-completion-2026-11-09/ |
+| G2.02 | 3f8c71b6-0183-8184-8e04-f4454f44ef9b | In progress | Done | evidence/G2/g202-mapping-2026-11-09/ (6/6 PASS) |
+| G2.03 | 3f8c71b6-0183-814e-a013-e8219e0cf7d3 | In progress | Done | evidence/G2/g203-mapping-2026-11-09/ (5/6; UART RX drift retained as evidence per acceptance) |
+| G2.04 | 3f8c71b6-0183-81ce-8f30-c864e1a7149e | In progress | Done | evidence/G2/g204-candidate-c-2026-11-09/ (6/6 + 3/3 PASS) |
+| G2.05 | 3f8c71b6-0183-8190-8a7b-ecf2812f5bf2 | In progress | Done | G2.05 repo report-synthesis.md + c128/runs/physical-01 |
+| G2.06 | 3f8c71b6-0183-81e3-889f-d0ccdb663d23 | In progress | Done | evidence/G2/g206-comparison-2026-11-10/ (comparison + clock-memory-selection) |
+| G2.07 | 3f8c71b6-0183-8195-8356-e710552341ba | Blocked | Done | evidence/G2/g207-baseline-2026-11-10/ + docs/architecture-spec-v1.0-draft.md + docs/operation-config-contract-v1.0-draft.md |
+
+The G2 stage page already carries the owner action item noting this.
 
 ## 2. Post-acceptance sequence (agent-executed, in order)
 
