@@ -56,6 +56,9 @@ Owner sets the G2 stage state. We record it (section 0, step 1 above); we do not
    /home/dev/protocol-emulator-asic-g2-physical/g205-candidates-20261110,
    commits 494ed1e + 521dc01; **no remote configured** — owner must supply
    the remote URL (or approve local-only retention) before any push.
+   Pre-state verified 2026-11-10T14:48Z: single branch `main` at 521dc01,
+   no tags; on URL supply: `git remote add origin <URL> && git push -u
+   origin main`.
 
 ### D4 — Notion G2 WP status sync (owner action)
 Owner sets the G2 WP Status properties (agent may not change record states
