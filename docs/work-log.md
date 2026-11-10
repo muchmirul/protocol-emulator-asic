@@ -1475,3 +1475,16 @@ integration gap register GAP-1..5; (7) work-repo documentation index;
 (8) Notion page + collection ID index; (9) current owner action. Fetched
 back and verified (all sections rendered). This page is the standing
 documentation surface and will be updated at every milestone.
+
+## 2026-11-10 — RSK-012 (G2 gate-delay schedule risk) recorded in the Notion risk register
+
+Created in Risks Decisions and Changes (collection 6d60eb11-dc30-417b-9572-08695ea70d5f):
+RSK-012 "G2 gate delay compresses the G3 schedule" (page 414c71b6-0183-8138-9239-f2c8905ef147),
+Status Open, Severity High, Review by 2026-11-11, Stages G2+G3, owner = project owner.
+Trigger: G2 Blocked since planned finish 11-08; G3 scheduled 11-09 -> 11-22, G4 starts 11-23;
+each day of delay beyond 11-10 puts G3.05 -> G3.07 and the G4 start at risk. Action: accept on
+11-10 (package complete; G3.01 compresses ~1 day, G3.02-04 parallel -> schedule preserved);
+if it slips, re-baseline G3 dates via G3.02-04 parallelism and record in the change record.
+Quantified impact + gate-package pointers in the record body (links to the
+local-protocol-asic page section 3). Register now: 12 risks + 3 ADRs.
+local-protocol-asic page updated with the RSK-012 reference at page start.
