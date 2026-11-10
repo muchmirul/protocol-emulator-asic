@@ -1609,3 +1609,17 @@ no tags, no remote. Runbook D3 item 4 now records the verified pre-state
 and the exact commands on URL supply: git remote add origin <URL> && git
 push -u origin main. Every D3 item (1-4) now has a verified pre-state and
 determined execution.
+
+## 2026-11-10 — G2 gate ACCEPTED by owner; acceptance runbook executed
+
+Owner accepted the G2 gate in session and approved all four decision
+items (gate acceptance, ADR-001/002/003 approval, record items, WP
+status sync) plus instruction to drive completion through G7.
+Executed: work log + change record entries; ADR-001/002/003 repo
+drafts -> Accepted; info.yaml tiles 6x4 -> 8x4 (D3.1); local cmos5l
+branch deleted (D3.2); work repo pushed to origin (D3.3, owner
+approved); G2.05 experiment repo retained local-only pending a remote
+URL (D3.4); Notion acceptance notes inserted on the G2 stage page and
+the three ADR pages; G2 WP status sync table ready for the owner's
+Notion UI (D4). G3.01 starts from the committed operation test
+matrix (v0.1-draft -> v1.0-baseline on WP start).

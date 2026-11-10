@@ -1,5 +1,18 @@
 # Baseline change record
 
+## 2026-11-10 — G2 gate accepted by owner; provisional baseline confirmed
+
+Owner accepted the G2 gate in session (2026-11-10, ~15:55Z) with the
+provisional baseline confirmed: **C128** 128-bit descriptor engine,
+20 MHz clock (49.995 ns), 256-byte FF image store + 16B/16B FF TX/RX
+buffers, no SRAM, **8x4 tiles**. ADR-001/002/003 accepted (repo drafts
+updated to Accepted; Notion ADR records to be moved off "NOT
+SELECTED"/"Proposed" by owner in the Notion UI). Record items applied:
+info.yaml tiles 6x4 -> 8x4 (this commit); obsolete local cmos5l branch
+deleted; work repo pushed to origin (fast-forward, owner-approved).
+G2.05 experiment repo retained local-only (no remote supplied). G3
+unblocked: G3.01 starts from the baselined operation test matrix.
+
 ## 2026-11-10 — G2 provisional baseline (pending owner acceptance)
 
 G2.06/G2.07 selected **C128** (128-bit descriptor engine) as the provisional
