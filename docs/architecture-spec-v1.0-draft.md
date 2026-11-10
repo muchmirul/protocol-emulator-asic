@@ -175,9 +175,11 @@ SHIFT src select (arg[3:0]): 0 -> 0, 1 -> 1, 2..9 -> observed[0..7],
 ## 6. Execution cost model (measured at 20 MHz)
 
 - Non-spin row-to-row: 19 ticks (fetch pipeline).
-- WAIT (cond true at first fire t, N=stable_ticks): success at t+N (commit),
-  next row at t+N+19; N=0 = indefinite (requires valid limit, else
-  dynamic_illegal, reason 0x11 family).
+- WAIT (cond first true at t, N=stable_ticks): success at t+N (commit),
+  next row at t+N+19; N=0 succeeds on the first tick the condition is true
+  (poll). A valid limit (LIMITABS/LIMITEVT) is REQUIRED for any WAIT —
+  without one the row is dynamic_illegal (0x13); with one, expiry faults
+  0x11/0x12. WAIT with an active due is dynamic_illegal (0x13).
 - PHASE row (2*(repeat_minus_one+1) phases, per-phase duration d): phase-activity ticks as programmed (baseline I2C programs use 8 pairs); row entry = previous commit + 19; row retires at the end of the last P1.
 - Host protocol (one-time, outside run_ticks): begin_load -> N x image_we ->
   K x tx_we -> seal -> arm -> start; measured 21+N negedges with the
@@ -200,9 +202,9 @@ the run watchdog (0x10) is the minimum and overrides all others:
 | reason | class | triggered by |
 |---|---|---|
 | 0x10 | run watchdog | run_ticks >= 2,000,000 |
-| 0x11 | WAIT limit | WAIT expired, no busy reason |
-| 0x12 | WAIT limit | WAIT expired with busy reason (gate_wait_limit) |
-| 0x13 | illegal family | host_illegal (multi-command cycle, command while running, rx_re while running, start/arm after fault or 0x03 state), static_illegal (op arg outside allowed mask / extra_illegal), dynamic_illegal, data_illegal (TX/RX op in invalid state), pin_illegal, WAIT with due_valid, phase_missed (phase gate not met by due) |
+| 0x11 | WAIT limit | WAIT or phase-gate expired (Now >= L, or Now >= phase_entry + gate_wait_limit), no busy reason |
+| 0x12 | WAIT limit | same, with busy reason (WCFG wait_busy_reason=1) |
+| 0x13 | illegal family | host_illegal (multi-command cycle, command while running, rx_re while running, start/arm after fault or 0x03 state), static_illegal (op arg outside allowed mask / extra_illegal; SCALAR bits [89:0] non-zero; BYTE bits [101:0] non-zero; BYTE alt!=next or load_kind=3 or literal with load_kind!=2 or dir without drive_after; PHASE word phase_bad; kind 3..15), dynamic_illegal (LOOP counter=0; TABS tick <= Now or >= 2,000,000; WAIT without valid limit or with active due; WCFG busy-reason mismatch with active limit; gated phase without gate_wait_limit), data_illegal (TX/RX op in invalid state), pin_illegal, due expiry (due_valid && Now > D), phase_missed |
 | 0x14 | boundary | start_bounds, static_bounds (target row beyond committed image), fetch reject while running |
 | 0x15 | policy | pin_policy (drive beyond allow / High drive on open-drain), start_policy_bad (start without sealed image or arm) |
 | 0x16 | data fault | TX operation with empty TX FIFO |

@@ -1234,3 +1234,37 @@ g2-architecture-review-2026-11-10.md). Findings and fixes:
 3. clock-memory-selection.md audited: all figures consistent with
    comparison.md, report-synthesis.md, and the G1 approval decisions; no
    changes needed.
+
+## 2026-11-10 — G3.01 operation test matrix drafted (v0.1); spec WAIT/fault refinements
+
+Pre-gate preparation (G2 gate still Blocked; G3.01 depends on G2.07, delivered):
+docs/g301-operation-test-matrix-v0.1-draft.md drafted against the G3.01 Notion
+acceptance criteria (traces per approved operation/configuration transition;
+boundary + invalid behavior; lint/syntax) and its requirements (REQ-002,
+REQ-013, REQ-015). All facts verified this session against assemble.py (OPS
+table, operand layouts) and the RTL (static/dynamic legality case tables,
+BYTE-row legality, phase_bad, gate decode 0..4, wait_success, dynamic_illegal
+per op, the full reason-assignment block, the terminal if-chain).
+
+Key behaviors pinned during verification (now in the matrix):
+- WAIT N=0 in C128 = poll (success on the first tick the condition is true);
+  a valid limit is REQUIRED for any WAIT (else 0x13 dynamic); WAIT with an
+  active due is 0x13. (The earlier "N=0 = indefinite" note was A32 semantics —
+  spec section 6 corrected.)
+- LOOP with counter=0 is 0x13 dynamic (not a fall-through).
+- TABS tick <= Now or >= 2,000,000 is 0x13 dynamic.
+- Gated phase without WCFG gate_wait_limit is 0x13; gate expiry
+  (Now >= phase entry + gate_wait_limit) faults 0x11/0x12; unhandled due
+  expiry (due_valid && Now > D) is 0x13.
+- Host STOP while running -> reason 0x03, done=0, fault=0 (terminal chain:
+  clear > stop > reject > start > begin/arm > END).
+- BYTE row legality: load_kind=3 illegal; load_kind=0 requires push_rx and
+  no collect/drive_after; literal requires load_kind=2; dir requires
+  drive_after; bits [101:0] zero; alt == next. SCALAR bits [89:0] zero.
+- WCFG busy-reason mismatch with an active limit is 0x13 dynamic.
+
+Spec updated to match (WAIT line section 6; fault table 0x11/0x12 gain the
+gate-expiry trigger, 0x13 gains the dynamic_illegal breakdown and due expiry);
+G2.07 input manifest re-hashed. Matrix is a draft — baselined when G3.01
+starts; two open items (same-tick WAIT success vs limit expiry; gate expiry
+with an active WAIT) are pinned by their tests.
