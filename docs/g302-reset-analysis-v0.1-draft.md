@@ -70,13 +70,20 @@ synchronizer and no outputs-held-released window. Resolution: add the
 (the G2.05 adapter is a G2 experiment artifact, explicitly not the G1
 host/safety interface).
 
-**GAP-4 — host RESET opcode.** G1.06 defines host opcode 0x00 RESET/UNSELECTED
-(image-valid=0; armed=0; counts/indices/reasons=0; parser empty; OE=0
-asynchronously). The G2.05 adapter command set is 0x01..0x0D (0x01 = CLEAR,
-the closest mapping) — a different opcode space. The G3.03 programming tool +
-host loader must either implement the G1.06 opcode set or record a deviation
-for owner review (G3.03 delta; noted here because the reset command is the
-boundary between G3.02 and G3.03).
+**GAP-4 — host protocol (G1.03).** Correction (2026-11-10): G1.06's
+"0x00 RESET/UNSELECTED" is a **state code** in the link-state table (state
+outputs: OE=0 asynchronously, value=0, host ready/valid/run/alert=0), not a
+host opcode. The normative host command set is G1.03 (interfaces.md): framed
+nibbles (OPCODE, LEN, PAYLOAD, CRC16) over the dedicated ui_in/uo_out host
+path, opcodes 0x00 DISCOVER .. 0x7F STOP, 16 status codes, 16/256/512-cycle
+response budgets, START key C3 3C with START_PENDING, sticky host error, and
+the 13-byte BEGIN_IMAGE envelope carrying architecture_id,
+image_format_revision, length, entry, image CRC and the four pin-policy
+masks. The G2.05 adapter (byte-strobe commands 0x01..0x0D, host control
+multiplexed onto uio[4:7]) is an experiment artifact, not a G1.03 loader: the
+G3.03 loader implements the full G1.03 protocol (analysis:
+docs/g303-host-protocol-analysis-v0.1-draft.md). The reset-state outputs of
+GAP-1/2/3 above are the hardware side of state 0x00.
 
 ## 3. Positive: load/limit acceptance items already evidenced (G2.05)
 

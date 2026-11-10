@@ -1310,3 +1310,32 @@ complete C128 reset path against the owner-approved G1.06 contract
   from G2.05 (external byte-serial load 3/3, write_legal sequential-address
   rule, seal_legal 16-byte boundary, start_bounds/static_bounds 0x14,
   start_policy_bad 0x15 — all verified in RTL this session).
+
+## 2026-11-10 — G3.03 host-protocol analysis drafted (v0.1); GAP-4 corrected in G3.02 analysis
+
+Pre-gate preparation: docs/g303-host-protocol-analysis-v0.1-draft.md,
+verified against the owner-approved G1.03 contract (interfaces.md rev 0.1),
+G1.06, the G2.05 adapter RTL and the C128 core. Key content:
+
+- Full G1.03 host protocol captured: dedicated nibble host path
+  (ui_in[0:6]/uo_out[0:7]), frame format (OPCODE, LEN, PAYLOAD, CRC16;
+  init 0xFFFF, poly 0x1021, MSB-first, check vector 123456789 -> 0x29B1),
+  9 opcodes (DISCOVER/STATUS/RECOVER/BEGIN_IMAGE/WRITE_IMAGE/COMMIT/ARM_DATA/
+  START/READ_RX/STOP), 16 status codes, 16/256/512-cycle response budgets,
+  START key C3 3C with START_PENDING (RUN begins on acceptance of the last
+  success-response nibble), sticky host error, DISCOVER 24B / STATUS 17B /
+  BEGIN_IMAGE 13B payload layouts (pin policy = envelope bytes 9-12, the
+  four C128 config inputs).
+- Cross-checks consistent: 20 MHz, watchdog 2,000,000 cycles = C128 0x10
+  threshold = G1.06 100 ms; short_wait 22,000 = 1.1 ms G1.06 limit.
+- G2.05 adapter characterized as experiment (byte-strobe 0x01-0x0D, host
+  control on uio[4:7] — a G1.03 pin-map deviation); full G2.05 -> G1.03
+  command mapping table with per-command deltas; core-side support confirmed
+  (all G1.03 commands map to existing C128 inputs/status outputs; deltas are
+  adapter/tool level).
+- G3.03 acceptance mapping + 5 open questions (response budgets in RTL,
+  host handshake fidelity in TB, link-timeout tests, uio[4:7] multiplex
+  removal, GAP-4 correction).
+- GAP-4 in the G3.02 reset analysis corrected: G1.06 "0x00
+  RESET/UNSELECTED" is a state code, not an opcode; the G1.03 opcode set is
+  normative.
