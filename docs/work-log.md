@@ -1123,3 +1123,20 @@ G2.07 deliverables written (all v1.0-draft, pending G2 gate acceptance):
   cmos5l branch) + recorded gaps of the rejected candidates.
 - C128 full PnR is now fully closed: zero OpenROAD DRC + clean post-route STA
   (all corners) + 0 PDN/antenna + zero Magic DRC.
+
+## 2026-11-10 — G2.05 experiment versioned (REQ-025) + committed-state replay PASS
+
+- /home/dev/protocol-emulator-asic-g2-physical/g205-candidates-20261110 was not
+  under version control; initialized a local git repository (main, no remote)
+  and committed the full experiment as 494ed1e: adapters (tt_um_g2_*_256), DUT
+  sources, testbenches, images, LibreLane configs (info.yaml, src/*.json, tt/),
+  constraints, synthesis logs, reports, launch records, hash manifests (115
+  files, 1.2M). runs/, waveforms and compiled simulators excluded (re-runnable;
+  provenance in artifact-hashes-synthesis.json).
+- REQ-026-style replay from the committed state: recompiled c128 adapter sim
+  from committed sources (iverilog -g2012, fresh build /tmp/sim_replay.vvp) and
+  ran with +IMAGE=test/image.hex: result IDENTICAL to the recorded G2.05 run —
+  TERMINAL done=1 fault=0 reason=01 ticks=8771 tx=16. Commit state verified
+  complete and reproducible.
+- Work repo G2.02-G2.07 deliverables were already committed locally as 4272f9d
+  earlier today (no push; owner approval required for push).
