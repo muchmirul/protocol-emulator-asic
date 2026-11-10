@@ -1140,3 +1140,10 @@ G2.07 deliverables written (all v1.0-draft, pending G2 gate acceptance):
   complete and reproducible.
 - Work repo G2.02-G2.07 deliverables were already committed locally as 4272f9d
   earlier today (no push; owner approval required for push).
+
+## 2026-11-10 — G2.05 committed-state replay completed: 3/3 candidates PASS
+
+- Follow-up to the replay entry above: a32 (ticks=3522 tx=2) and b64
+  (ticks=28037 tx=16) replays from the committed sources also match the
+  recorded G2.05 results exactly (done=1 fault=0 reason=01 each). All three
+  committed candidate experiments are verified complete and reproducible.
