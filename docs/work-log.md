@@ -1488,3 +1488,29 @@ if it slips, re-baseline G3 dates via G3.02-04 parallelism and record in the cha
 Quantified impact + gate-package pointers in the record body (links to the
 local-protocol-asic page section 3). Register now: 12 risks + 3 ADRs.
 local-protocol-asic page updated with the RSK-012 reference at page start.
+
+## 2026-11-10 — ADR-002 and ADR-003 drafted (D03 9-field format); runbook step added
+
+The G2 gate output is ADR-001 (architecture). ADR-002 ("Approve baseline
+protocol operating cases") and ADR-003 ("Select memory, clock and tile
+configuration") are the follow-on Proposed records with no repo drafts —
+now drafted (commit fb68554):
+
+- docs/adr/ADR-002.md: baselines the G2.04 verified operating case on the
+  selected C128 — UART TX+RX 115200 (174-tick bit period, 114,942.5 baud,
+  -0.228%), SPI0/SPI3 1 MHz within CSn (312/331-tick bytes), I2C 100k/400k
+  (SCL 200/50 ticks), 16-byte transfers, plus the three extended I2C
+  behaviors as the held-out capability baseline. Rejected: on-pad strict-rate
+  cases (no pad data — REQ-020/RSK-004), UART-only reduction, averaged-rate
+  SPI baselining. REQ-009/010/011/012/016/020/024.
+- docs/adr/ADR-003.md: 256B FF image store + 16B/16B FF buffers, no SRAM
+  (deferred — RSK-003, no area pressure 34.6% < 40%); 20 MHz (50 ns release,
+  49.995 ns screening, 0.5 ns uncertainty, corner policy typ/slow/fast;
+  C128 post-route setup WNS +15.58/+26.43/+32.66, hold +0.990/+0.399/+0.097,
+  zero violations); 8x4 tile (die 1,724.16 x 710.64 um). Rejected: SRAM,
+  128B store, 6x4, other clocks. REQ-001/016/017/018.
+- Runbook: new step 2 after gate acceptance — owner review of ADR-002/003,
+  then Notion records off "Proposed"; steps renumbered; ADR-001/002/003 in
+  the key-docs reference.
+Both are DRAFT status, owner review pending; on approval they fix the case
+and configuration that G3.05/G3.06 run against.
