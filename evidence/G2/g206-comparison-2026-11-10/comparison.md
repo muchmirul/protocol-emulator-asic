@@ -174,7 +174,7 @@ Justification (each clause tied to evidence above):
 - Clock/memory selection: clock-memory-selection.md (this directory).
 - Draft ADR: /home/dev/protocol-emulator-asic/docs/adr/ADR-001.md.
 
-## 6. Erratum (2026-11-10)
+## 8. Erratum (2026-11-10)
 
 The cost-premium figure in the selection justification originally read "+2.0%
 vs B64"; the computed value for the measured pre-route areas (286,154 vs

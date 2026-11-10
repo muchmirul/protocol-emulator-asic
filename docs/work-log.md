@@ -1339,3 +1339,36 @@ G1.06, the G2.05 adapter RTL and the C128 core. Key content:
 - GAP-4 in the G3.02 reset analysis corrected: G1.06 "0x00
   RESET/UNSELECTED" is a state code, not an opcode; the G1.03 opcode set is
   normative.
+
+## 2026-11-10 — G2 gate-brief line-by-line audit; section-numbering + manifest staleness defects found and fixed
+
+Line-by-line audit of docs/g2-gate-decision-brief.md (the gate-package entry
+document): every evidence path, figure, and claim verified against the repo —
+six evidence dirs + three cycle-budget.md files + all docs/ADR paths present;
+five cost axes + REQ-020 section 6 confirmed in comparison.md; report figures
+(418,112 um^2, 34.6%, zero DRC, PDN/antenna, Magic "No errors found."
+(COUNT: 0)) confirmed in report-synthesis.md; ADR-001 +8.0% erratum state
+consistent (no stale +2.0%); replay ticks 3522/28037/8771 as recorded.
+
+Defects found and fixed:
+1. comparison.md: the dated Erratum section was numbered "## 6" (duplicate of
+   the Speed-claim section; it followed section 7). Renumbered to "## 8".
+2. report-synthesis.md: the appended Magic-DRC section was numbered "## 8"
+   immediately after section 5. Renumbered to "## 6" (G2.05 repo
+   documentation-only commit 521dc01; no content or figure changes).
+3. G2.06 manifest (g206-comparison-2026-11-10/input-manifest.json): stale
+   pre-erratum files.comparison.md and files.adr-001-draft entries, duplicated
+   top-level re-hash keys from the ADR-001 erratum follow-up, and stale
+   referenced g205_report / g205_artifact_hashes (the magic-drc step appended
+   artifacts to both files after the manifest was generated). Restructured
+   (duplicates removed), entries re-hashed, "reverified" field added.
+4. G2.07 baseline manifest (g207-baseline-2026-11-10/input-manifest.json):
+   stale g206-comparison and g205-report entries re-hashed; "reverified"
+   field added.
+
+Both manifests now fully re-verified hash-by-hash against disk (G2.06:
+11/11 entries incl. the three cycle budgets and the two c128 physical
+reports; G2.07: all file entries incl. drc.magic.rpt and rtl-commit
+6293e0c). Gate-brief replay line updated to cite the 521dc01
+documentation-only follow-up. No figures, conclusions, or evidence content
+changed; all other brief claims verified accurate.

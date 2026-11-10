@@ -40,7 +40,8 @@ repository view of the same evidence, for the owner's acceptance review.
    formula). No measured evidence invalidated.
 3. Committed-state replay (REQ-025/026 style): the G2.05 repo at 494ed1e
    reproduces all three adapter results exactly (ticks 3522 / 28037 / 8771,
-   done=1 fault=0 reason=01).
+   done=1 fault=0 reason=01). Documentation-only follow-up 521dc01 renumbered
+   the report's Magic-DRC section (no content or figure changes).
 
 ## Decisions requested from the owner
 
