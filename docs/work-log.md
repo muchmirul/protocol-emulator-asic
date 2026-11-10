@@ -1579,3 +1579,14 @@ today in c4e2930). Posted the standard "Pre-gate preparation" note (commit,
 doc path, acceptance verbatim, plan summary) at the G3.06 and G3.07 WP page
 starts. All seven G3 WP pages now consistently point at their committed
 prep docs. Notion SQL allowance still exhausted in this window.
+
+## 2026-11-10 — D3 record items 1-2 pre-states verified (runbook fully determined)
+
+Verified 14:40Z: info.yaml line 12 is exactly `  tiles: "6x4"` (the D3 item
+1 edit target); local branch cmos5l at b86a2a7 tracking template/cmos5l
+(D3 item 2 deletion target); remotes origin (muchmirul/protocol-emulator-asic)
++ template (ttihp-verilog-template) as expected. Runbook D3 items 1-2 now
+carry verified pre-state annotations matching item 3's fast-forward note
+(commit c7d838b). All four owner decisions now have every mechanical
+precondition verified. Notion SQL allowance still exhausted (reset ~15:21Z);
+gate state last confirmed Blocked at 14:21Z.
