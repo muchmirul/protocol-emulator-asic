@@ -1601,3 +1601,11 @@ G2.03 with the note that the B64 UART RX drift is retained as evidence per
 its acceptance wording), and the evidence pointer per WP (commit 8915058).
 All four owner decisions now carry their complete execution tables in the
 runbook.
+
+## 2026-11-10 — D3 item 4 (G2.05 repo push) pre-state verified
+
+G2.05 experiment repo: single branch main at 521dc01 (494ed1e + 521dc01),
+no tags, no remote. Runbook D3 item 4 now records the verified pre-state
+and the exact commands on URL supply: git remote add origin <URL> && git
+push -u origin main. Every D3 item (1-4) now has a verified pre-state and
+determined execution.
