@@ -1407,3 +1407,22 @@ G1.01/G1.03/G1.06 contracts. Content:
 G3 preparation is now complete for all seven WPs (G3.01 matrix, G3.02 reset,
 G3.03 host protocol, G3.04 pin/timer/buffer/crossing; G3.05/06/07 mapped to
 existing patterns).
+
+## 2026-11-10 — G2 acceptance runbook drafted (v0.1)
+
+docs/g2-acceptance-runbook-v0.1-draft.md (commit c651856): the exact
+deterministic sequence for the moment the owner accepts the G2 gate —
+trigger/confirmation steps; the four owner decisions with their exact
+execution (D1 gate state = owner; D2 ADR-001 approval text for the Notion
+page; D3 record items: info.yaml tiles 6x4 -> 8x4, delete obsolete local
+cmos5l branch, push approval — work repo origin
+muchmirul/protocol-emulator-asic main is 14 commits ahead of origin/main
+(4272f9d..e5c6079 + this runbook), G2.05 repo has NO remote (owner must
+supply URL or approve local-only retention); D4 WP status sync = owner);
+post-acceptance G3 sequence (G3.01 baseline + suite from the matrix; G3.02/
+03/04 parallel per the official dependency graph with the concrete deltas:
+GAP-1/2/3 reset path, G1.03 loader + CRC16 check vector 0x29B1 + START key
+C3 3C, G3.04 suites + GAP-5 ena; G3.05 no-backdoor end-to-end; G3.06 PnR
+checkpoint pattern; G3.07 review pattern); Notion page/data-source IDs for
+determinism. Explicit non-goals: no Notion state changes, no pushes without
+approval, no G3 work before acceptance.
