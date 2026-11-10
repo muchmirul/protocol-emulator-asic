@@ -1590,3 +1590,14 @@ carry verified pre-state annotations matching item 3's fast-forward note
 (commit c7d838b). All four owner decisions now have every mechanical
 precondition verified. Notion SQL allowance still exhausted (reset ~15:21Z);
 gate state last confirmed Blocked at 14:21Z.
+
+## 2026-11-10 — D4 WP status sync table completed in the runbook
+
+Fetched all seven G2 WP pages (notion-search + page fetches; SQL allowance
+still down) and recorded their live Status properties: G2.01 Done;
+G2.02-G2.06 In progress; G2.07 Blocked. Embedded the ready-for-execution
+table in runbook D4: WP, page ID, status now, status target (all -> Done;
+G2.03 with the note that the B64 UART RX drift is retained as evidence per
+its acceptance wording), and the evidence pointer per WP (commit 8915058).
+All four owner decisions now carry their complete execution tables in the
+runbook.
