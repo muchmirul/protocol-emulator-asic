@@ -1454,3 +1454,24 @@ loader validation + command documentation; G3.05 step references the new
 test plan; G3.06 step adds the documented-corrective-decision alternative;
 G3.07 step adds the four separate status reports + known-limitations
 recording.
+
+## 2026-11-10 — Dedicated Notion documentation page "local-protocol-asic" created (owner request)
+
+Per owner instruction ("make sure all documented on a dedicated page notion
+called 'local-protocol-asic'"): created Notion page
+414c71b6-0183-81ec-95fe-d62c927da809 under the MASTER project map
+(3f8c71b6-0183-8101-840c-f744c4af3f58), title "local-protocol-asic".
+Content: single source of truth for the documented project state —
+(1) project/repos/governance; (2) stage state G0-G7 (G2 Blocked pending
+owner, G3 prep complete); (3) G2 gate package: provisional baseline
+(C128/20MHz/256B FF/no SRAM/8x4), evidence chain G2.02-G2.07, audits, the
+4 owner decisions; (4) G3 preparation: all 7 WPs with their docs, official
+schedule + dependencies, schedule-risk note (gate past 11-08 finish;
+acceptance on 11-10 preserves the schedule, each further day risks
+G3.05->G3.07); (5) verified technical invariants (host sequence, fault
+model, WAIT/LOOP, pin contract, PHASE, UART/SPI/I2C, run_ticks, G1.03
+contract incl. CRC 0x29B1 + START key C3 3C, G1.06 state codes); (6)
+integration gap register GAP-1..5; (7) work-repo documentation index;
+(8) Notion page + collection ID index; (9) current owner action. Fetched
+back and verified (all sections rendered). This page is the standing
+documentation surface and will be updated at every milestone.
