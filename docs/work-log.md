@@ -1570,3 +1570,12 @@ paths, the entry condition (G2 acceptance), the G3.02/03/04 parallelism fact
 from the official dependency graph, and pointers to the runbook, gate brief
 and the local-protocol-asic page. Notion SQL allowance still exhausted in
 this window (last gate state confirmed Blocked at 14:21Z).
+
+## 2026-11-10 — G3.06/G3.07 WP pages given their pre-gate prep notes
+
+Checked all five remaining G3 WP pages (G3.01/04/05 already carried their
+prep notes from earlier; G3.06/G3.07 did not — their docs were committed
+today in c4e2930). Posted the standard "Pre-gate preparation" note (commit,
+doc path, acceptance verbatim, plan summary) at the G3.06 and G3.07 WP page
+starts. All seven G3 WP pages now consistently point at their committed
+prep docs. Notion SQL allowance still exhausted in this window.
