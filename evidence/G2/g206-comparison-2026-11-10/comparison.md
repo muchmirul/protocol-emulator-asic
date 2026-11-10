@@ -125,7 +125,7 @@ Justification (each clause tied to evidence above):
    post-route setup/hold/cap/slew on all three corners at the 49.995 ns
    screening clock (section 3) — implementation risk is evidenced, not assumed.
 3. Cost premium is bounded: +10.0% pre-route area vs A32 (286,154 vs 259,742
-   um^2), +2.0% vs B64; post-route 34.6% core utilization is inside the
+   um^2), +8.0% vs B64 (erratum 2026-11-10: computed value for 286,154 vs 265,027 um^2); post-route 34.6% core utilization is inside the
    provisional 40% area objective (G1 approval decision 3).
 4. Worst-case protocol latency (I2C 100 kHz, 16B) is the lowest measured of the
    three (27,971 ticks vs 29,325 for A32).
@@ -173,3 +173,13 @@ Justification (each clause tied to evidence above):
   directories with native + chipsim + checker artifacts).
 - Clock/memory selection: clock-memory-selection.md (this directory).
 - Draft ADR: /home/dev/protocol-emulator-asic/docs/adr/ADR-001.md.
+
+## 6. Erratum (2026-11-10)
+
+The cost-premium figure in the selection justification originally read "+2.0%
+vs B64"; the computed value for the measured pre-route areas (286,154 vs
+265,027 um^2) is **+8.0%** and is corrected in place. No conclusion changes:
+the premium remains bounded, C128's post-route core utilization (34.6%) stays
+inside the provisional 40% objective, and C128 remains the selected candidate
+(power 3.302 mW vs B64 3.507 mW). Discovered during ADR-001 required-record
+verification (G2.07 follow-up).

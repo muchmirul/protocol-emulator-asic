@@ -1147,3 +1147,21 @@ G2.07 deliverables written (all v1.0-draft, pending G2 gate acceptance):
   (ticks=28037 tx=16) replays from the committed sources also match the
   recorded G2.05 results exactly (done=1 fault=0 reason=01 each). All three
   committed candidate experiments are verified complete and reproducible.
+
+## 2026-11-10 — ADR-001 restructured to D03 required record + comparison cost erratum
+
+- docs/adr/ADR-001.md restructured from narrative draft to the D03 required
+  record format (Notion ADR-001 page): Problem, Alternatives, Measurements,
+  Uncertainty, Chosen option, Rejected alternatives, Affected requirements,
+  Reviewer, Reopening trigger — all nine fields now explicit. Measurements
+  table cross-checked against comparison.md (power values corrected to the
+  measured 2.926 / 3.507 / 3.302 mW).
+- ERRATUM (G2.06 record): comparison.md selection justification said
+  "+2.0% vs B64" for the C128 pre-route area premium; the computed value for
+  286,154 vs 265,027 um^2 is +8.0%. Corrected in place with a dated erratum
+  section (comparison.md section 6). No conclusion changes: premium remains
+  bounded, C128 post-route core utilization (34.6%) stays inside the 40%
+  objective, C128 remains selected (power 3.302 vs 3.507 mW vs B64).
+- G2.06 and G2.07 input manifests re-hashed (comparison.md, ADR-001).
+- Discovered while verifying the ADR draft against the required record before
+  the owner's G2 gate decision.
