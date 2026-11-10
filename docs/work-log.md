@@ -1549,3 +1549,13 @@ renumbering verified (1-7); two precision fixes applied (6ded4e2) — the
 D1 "step 0 above" reference now points to section 0 step 1, and the D2
 acceptance-note template uses "<HEAD at execution>" instead of a stale
 commit range. No other defects; gate package unchanged.
+
+## 2026-11-10 — D3 push precondition verified (clean fast-forward)
+
+git fetch origin (14:24Z): origin/main = 6293e0c, unchanged since the clone
+point; local HEAD 895c55d is 27 commits ahead, 0 behind; merge-base check
+confirms a clean fast-forward. The runbook D3 push item now records this
+verified state (commit 6c8dc44). The G2.05 experiment repo still has no
+remote (owner to supply URL or approve local-only). Notion Query Data
+Source SQL quota was exhausted during this window (resets within 60
+minutes); the last confirmed gate state is Blocked as of 14:21Z.
