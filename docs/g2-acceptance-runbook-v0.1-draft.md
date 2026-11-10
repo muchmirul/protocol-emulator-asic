@@ -20,7 +20,7 @@ owner states acceptance in the session). Immediately:
 ## 1. Owner decisions to apply (4 items, in order)
 
 ### D1 — Gate acceptance (owner action; we only record it)
-Owner sets the G2 stage state. We record (step 0 above); we do not set state.
+Owner sets the G2 stage state. We record it (section 0, step 1 above); we do not set state.
 
 ### D2 — ADR-001 approval
 - Notion ADR-001 page 3f8c71b6-0183-81e5bb77c37f668f7eac: owner moves the
@@ -29,7 +29,7 @@ Owner sets the G2 stage state. We record (step 0 above); we do not set state.
 - Agent inserts at page start: "ACCEPTED (2026-11-<dd>): C128 128-bit
   descriptor engine selected as the provisional architecture baseline;
   20 MHz clock, 256 B FF image store, 16 B/16 B FF buffers, no SRAM.
-  Work repo commit <4272f9d..e5c6079>. Reopen triggers per record body."
+  Work repo commit <HEAD at execution; gate package from 4272f9d onward>. Reopen triggers per record body."
   (fill date at execution)
 
 ### D3 — Record items
