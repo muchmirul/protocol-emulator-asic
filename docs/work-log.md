@@ -1372,3 +1372,38 @@ reports; G2.07: all file entries incl. drc.magic.rpt and rtl-commit
 6293e0c). Gate-brief replay line updated to cite the 521dc01
 documentation-only follow-up. No figures, conclusions, or evidence content
 changed; all other brief claims verified accurate.
+
+## 2026-11-10 — G3.04 pin/timer/buffer/crossing analysis drafted (v0.1); GAP-5 (ena) identified
+
+Pre-gate preparation: docs/g304-pin-timer-buffer-crossing-analysis-v0.1-draft.md,
+verified against the RTL (full read of g2_ac_pins.sv this session) and the
+G1.01/G1.03/G1.06 contracts. Content:
+
+- Pin state contract verified: reset clears all pin registers (released);
+  RUN entry applies initial config atomically with a pre-RUN 0x15 policy
+  check; runtime policy veto (OE outside allow mask, driven-high open-drain)
+  fails closed before the pad; fault/STOP (running->0) HELD registers but
+  released outputs (requested_oe = running ? goe : 8'h00) — pins release on
+  fault, diagnostic state preserved.
+- Timer boundaries: 21-bit run_ticks (watchdog 2,000,000 < 2^21, no wrap
+  before fire); WAIT stable_ticks [19:6] 0..16383 with N=0 poll semantics;
+  due/limit/gate expiry at exact boundaries (Now>D, Now>=L, Now>=
+  phase_entry+gate_wait_limit); TABS 2M boundary; PHASE duration/sample_at/
+  drive_at edges.
+- Buffer behavior: TX 16B (0x16 empty, arm count 0..16, ARM count-match
+  host reject), RX 16B (0x17 full, rx_pending blocks LIT_LOAD, READ_RX
+  off-RUN nondestructive NO_DATA), begin_load clears both.
+- Crossing inventory (the "synchronization latency documented" deliverable):
+  observed_pins is combinational in the core (0 internal stages; G1.01
+  qualified conditioner — 2-stage sync + 3-sample acceptance, 750.02 ns
+  budget — belongs at the integration level); rst_n single-stage in the
+  G2.05 adapter (GAP-3); host nibble path same-domain (no crossing); serial
+  path same-domain.
+- GAP-5 (new): ena (platform selection) is tied off in the G2.05 adapter
+  (G1.03 requires outputs released + session invalid when low) — G3
+  integration must add the combinational OE mask + session invalidation.
+  Cross-referenced into the G3.02 gap list.
+
+G3 preparation is now complete for all seven WPs (G3.01 matrix, G3.02 reset,
+G3.03 host protocol, G3.04 pin/timer/buffer/crossing; G3.05/06/07 mapped to
+existing patterns).

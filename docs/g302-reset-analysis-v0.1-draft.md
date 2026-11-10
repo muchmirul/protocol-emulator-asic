@@ -85,6 +85,14 @@ G3.03 loader implements the full G1.03 protocol (analysis:
 docs/g303-host-protocol-analysis-v0.1-draft.md). The reset-state outputs of
 GAP-1/2/3 above are the hardware side of state 0x00.
 
+
+**GAP-5 — ena (platform selection) not implemented in the G2.05 adapter.**
+G1.03: "when low, outputs released and session invalid". The G2.05 adapter
+ties the ena input off (wire _unused = &{ena,1'b0}, lint workaround). The
+G3 integration RTL must add a combinational OE mask (uio_oe &= ena) and
+session invalidation on ena deassert. Recorded in the G3.04 crossing-path
+analysis (docs/g304-pin-timer-buffer-crossing-analysis-v0.1-draft.md,
+section 4) as part of the async-path inventory.
 ## 3. Positive: load/limit acceptance items already evidenced (G2.05)
 
 - Load via external interface: byte-serial host loader over the 24 chip pins,
