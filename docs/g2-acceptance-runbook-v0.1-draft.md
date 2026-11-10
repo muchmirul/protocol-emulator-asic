@@ -35,10 +35,13 @@ Owner sets the G2 stage state. We record it (section 0, step 1 above); we do not
 ### D3 — Record items
 1. **info.yaml tiles**: `tiles: "6x4"` -> `tiles: "8x4"` (the confirmed
    8x4 tile baseline; official rules confirmed 2026-11-09). Edit + commit
-   in the work repo.
+   in the work repo. Pre-state verified 2026-11-10T14:40Z: info.yaml line
+   12 is exactly `  tiles: "6x4"`.
 2. **Obsolete cmos5l branch**: delete local branch `cmos5l` (b86a2a7,
    tracked template/cmos5l) — `git branch -D cmos5l`; the template remote
    stays (used for template provenance). Commit: none needed (branch op).
+   Pre-state verified 2026-11-10T14:40Z: branch at b86a2a7 tracking
+   template/cmos5l; remotes origin + template as listed.
 3. **Push approval — work repo**: `origin` =
    https://github.com/muchmirul/protocol-emulator-asic.git; `main` is ahead
    of origin/main by all G2 evidence + gate package + G3 preparation
