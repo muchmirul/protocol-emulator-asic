@@ -40,11 +40,12 @@ Owner sets the G2 stage state. We record (step 0 above); we do not set state.
    tracked template/cmos5l) — `git branch -D cmos5l`; the template remote
    stays (used for template provenance). Commit: none needed (branch op).
 3. **Push approval — work repo**: `origin` =
-   https://github.com/muchmirul/protocol-emulator-asic.git; `main` is
-   currently 13 commits ahead of origin/main (4272f9d, 9e7eded, 3d25758,
+   https://github.com/muchmirul/protocol-emulator-asic.git; `main` is 15
+   commits ahead of origin/main at writing (4272f9d, 9e7eded, 3d25758,
    57690a8, 2d12f77, b8b6c00, 5ad7b73, 6351ec2, e3b2759, fa6e7d4, b65d48f,
-   03658dc, e5c6079, plus this runbook's commit). Push only on explicit
-   owner approval: `git push origin main`.
+   03658dc, e5c6079, c651856 runbook, f754db1 work log; confirm at
+   execution with `git rev-list --count origin/main..HEAD`). Push only on
+   explicit owner approval: `git push origin main`.
 4. **Push approval — G2.05 experiment repo**:
    /home/dev/protocol-emulator-asic-g2-physical/g205-candidates-20261110,
    commits 494ed1e + 521dc01; **no remote configured** — owner must supply
