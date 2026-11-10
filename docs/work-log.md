@@ -1283,3 +1283,30 @@ progress, G2.07 Blocked) lag the completed deliverable states and their update
 is an owner action at gate acceptance (Notion = decision authority). The
 superseded November 9 reconciliation is noted as historical. No Notion
 properties were changed by the agent.
+
+## 2026-11-10 — G3.02 reset analysis drafted (v0.1); 4 gaps vs the G1.06 reset contract identified
+
+Pre-gate preparation: docs/g302-reset-analysis-v0.1-draft.md. Verified the
+complete C128 reset path against the owner-approved G1.06 contract
+(reset-recovery.md) and the RTL:
+
+- clear_execution (synchronous) clears core execution state, store control
+  (executable_valid/loading/loaded_count/error via clear_control), TX/RX
+  buffers (also on begin_load), and pin state (gvalue=0, goe=0 all released,
+  drive_allow/open_drain/route=0). The byte store array is preserved by
+  explicit store design. G1.06's "reset validity/control, not every RAM word"
+  mapping: all six clauses satisfied (image-valid, lengths, indices, arm,
+  OEs, RAM-word policy).
+- Gaps vs G1.06: GAP-1 async OE release (core clear is synchronous; adapter
+  uio_oe is an unmasked pass-through — G1.06 requires "OE=0 asynchronously");
+  GAP-2 physical rst_n does not reach the core (adapter resets only its own
+  FSM; core state persists until host CLEAR); GAP-3 reset-release sequencing
+  (G1.06 requires 2-stage synchronizer + outputs held released through the
+  first two edges; G2.05 adapter is single-stage); GAP-4 host RESET opcode
+  (G1.06 opcode 0x00 RESET/UNSELECTED vs the G2.05 command set 0x01..0x0D —
+  G3.03 delta). Recommended resolutions in the document (adapter-level
+  combinational OE mask + core clear across reset release).
+- Positive: G3.02's load/limit acceptance items are largely already evidenced
+  from G2.05 (external byte-serial load 3/3, write_legal sequential-address
+  rule, seal_legal 16-byte boundary, start_bounds/static_bounds 0x14,
+  start_policy_bad 0x15 — all verified in RTL this session).
