@@ -1,0 +1,178 @@
+{
+ "format": "candidate-b64-experimental-v1",
+ "entry": 0,
+ "experiment": {
+  "purpose": "B64 I2C 400 kHz master, 16 bytes, 25-tick half-bit = 50 ticks/bit"
+ },
+ "rows": [
+  {
+   "kind": "SET",
+   "label": "setup",
+   "route_write": 1,
+   "route_enable": 1,
+   "route_pin": 1,
+   "route_open_drain": 1,
+   "W": 3,
+   "D": 0,
+   "O": 2,
+   "L0_write": 1,
+   "L0_value": 16,
+   "target": 1,
+   "note": "route SDA(p1) OD +OE(p1); SCL(p0) release(High); L0=16"
+  },
+  {
+   "kind": "DATA",
+   "label": "lit1",
+   "operation": "LOAD_IMMEDIATE",
+   "immediate": 128,
+   "note": "shift[7]=1"
+  },
+  {
+   "kind": "ACT",
+   "label": "idle",
+   "W": 1,
+   "D": 0,
+   "O": 0,
+   "drive": 1,
+   "lsb_first": 0,
+   "note": "SCL High(release); SDA High(release) = idle"
+  },
+  {
+   "kind": "DATA",
+   "label": "lit0",
+   "operation": "LOAD_IMMEDIATE",
+   "immediate": 0,
+   "note": "shift[7]=0"
+  },
+  {
+   "kind": "ACT",
+   "label": "start",
+   "W": 1,
+   "D": 0,
+   "O": 0,
+   "drive": 1,
+   "lsb_first": 0,
+   "note": "SDA Low while SCL High = START"
+  },
+  {
+   "kind": "ACT",
+   "label": "scl_lo0",
+   "W": 1,
+   "D": 0,
+   "O": 1,
+   "note": "SCL Low (begin bit body)"
+  },
+  {
+   "kind": "DATA",
+   "label": "l1_reload",
+   "operation": "LOAD_L1_IMMEDIATE",
+   "immediate": 8,
+   "note": "L1=8"
+  },
+  {
+   "kind": "DATA",
+   "label": "tx_load",
+   "operation": "TX_TO_SHIFT",
+   "phase_reset": 1,
+   "note": "shift<=byte"
+  },
+  {
+   "kind": "ACT",
+   "label": "sck_lo",
+   "W": 1,
+   "D": 0,
+   "O": 1,
+   "drive": 1,
+   "lsb_first": 0,
+   "due": 25,
+   "phase_reset": 1,
+   "note": "SCL Low; SDA=shift[7]"
+  },
+  {
+   "kind": "ACT",
+   "label": "sck_hi",
+   "W": 1,
+   "D": 0,
+   "O": 0,
+   "serial_mode": "SHIFT_ZERO",
+   "due": 25,
+   "phase_reset": 1,
+   "flow": "LOOP1",
+   "target": 8,
+   "note": "SCL High(release); advance; peer samples"
+  },
+  {
+   "kind": "DATA",
+   "label": "ack_lit1",
+   "operation": "LOAD_IMMEDIATE",
+   "immediate": 128,
+   "note": "SDA High for ACK"
+  },
+  {
+   "kind": "ACT",
+   "label": "ack_lo",
+   "W": 1,
+   "D": 0,
+   "O": 1,
+   "drive": 1,
+   "lsb_first": 0,
+   "note": "ACK: SCL Low; SDA release(High)"
+  },
+  {
+   "kind": "ACT",
+   "label": "ack_hi",
+   "W": 1,
+   "D": 0,
+   "O": 0,
+   "due": 25,
+   "phase_reset": 1,
+   "note": "ACK: SCL High; master samples SDA"
+  },
+  {
+   "kind": "ACT",
+   "label": "byte_loop",
+   "flow": "LOOP0",
+   "target": 6,
+   "note": "next byte"
+  },
+  {
+   "kind": "DATA",
+   "label": "stop_lit0",
+   "operation": "LOAD_IMMEDIATE",
+   "immediate": 0,
+   "note": "SDA Low"
+  },
+  {
+   "kind": "ACT",
+   "label": "stop_sclhi",
+   "W": 1,
+   "D": 0,
+   "O": 0,
+   "drive": 1,
+   "lsb_first": 0,
+   "note": "SCL High; SDA Low"
+  },
+  {
+   "kind": "DATA",
+   "label": "stop_lit1",
+   "operation": "LOAD_IMMEDIATE",
+   "immediate": 128,
+   "note": "SDA High"
+  },
+  {
+   "kind": "ACT",
+   "label": "stop",
+   "W": 1,
+   "D": 0,
+   "O": 0,
+   "drive": 1,
+   "lsb_first": 0,
+   "note": "SDA 0->1 while SCL High = STOP"
+  },
+  {
+   "kind": "TERM",
+   "reason": "COMPLETE",
+   "note": "done"
+  }
+ ]
+}

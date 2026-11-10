@@ -1,0 +1,176 @@
+{
+ "rows": [
+  {
+   "kind": "SCALAR",
+   "op": "ROUTE",
+   "pin": 1,
+   "mode": 1,
+   "active": 1,
+   "stamp": 0,
+   "next": 1,
+   "alt": 0,
+   "label": "route_mosi"
+  },
+  {
+   "kind": "SCALAR",
+   "op": "LSET",
+   "which": 1,
+   "value": 16,
+   "stamp": 0,
+   "next": 2,
+   "alt": 1,
+   "label": "init"
+  },
+  {
+   "kind": "SCALAR",
+   "op": "GPIO",
+   "pin": 3,
+   "value": 0,
+   "oe": 1,
+   "stamp": 0,
+   "next": 3,
+   "alt": 2,
+   "label": "cs_low"
+  },
+  {
+   "kind": "SCALAR",
+   "op": "TX_REQ",
+   "stamp": 0,
+   "next": 4,
+   "alt": 3,
+   "label": "txreq"
+  },
+  {
+   "kind": "SCALAR",
+   "op": "TX_LOAD",
+   "collect": 1,
+   "stamp": 0,
+   "next": 5,
+   "alt": 4,
+   "label": "txload"
+  },
+  {
+   "kind": "SCALAR",
+   "op": "DRIVE",
+   "dir": 0,
+   "stamp": 0,
+   "next": 6,
+   "alt": 5,
+   "label": "mosi_bit7"
+  },
+  {
+   "kind": "PHASE",
+   "repeat_minus_one": 7,
+   "dir": 0,
+   "input_src": 4,
+   "tail_cond": 0,
+   "tail_invert": 0,
+   "exit_pin": 0,
+   "exit_cmd": 0,
+   "phase0": {
+    "duration": 10,
+    "drive_at": 255,
+    "sample_at": 0,
+    "pin": 0,
+    "pin_cmd": 1,
+    "gate": 0,
+    "origin": 0,
+    "sample_mode": 0,
+    "stamp_gate": 0,
+    "route_cmd": 0
+   },
+   "phase1": {
+    "duration": 10,
+    "drive_at": 0,
+    "sample_at": 255,
+    "pin": 0,
+    "pin_cmd": 2,
+    "gate": 0,
+    "origin": 0,
+    "sample_mode": 0,
+    "stamp_gate": 0,
+    "route_cmd": 0
+   },
+   "next": 7,
+   "alt": 6,
+   "label": "bits"
+  },
+  {
+   "kind": "SCALAR",
+   "op": "GPIO",
+   "pin": 3,
+   "value": 1,
+   "oe": 1,
+   "stamp": 0,
+   "next": 8,
+   "alt": 7,
+   "label": "cs_high"
+  },
+  {
+   "kind": "SCALAR",
+   "op": "RX_PUSH",
+   "stamp": 0,
+   "next": 9,
+   "alt": 8,
+   "label": "rxpush"
+  },
+  {
+   "kind": "SCALAR",
+   "op": "NOP",
+   "stamp": 0,
+   "next": 10,
+   "alt": 9,
+   "label": "commit"
+  },
+  {
+   "kind": "SCALAR",
+   "op": "LOOP",
+   "which": 1,
+   "stamp": 0,
+   "next": 15,
+   "alt": 2,
+   "label": "byte_loop"
+  },
+  {
+   "kind": "SCALAR",
+   "op": "NOP",
+   "stamp": 0,
+   "next": 15,
+   "alt": 15,
+   "label": "nop1"
+  },
+  {
+   "kind": "SCALAR",
+   "op": "NOP",
+   "stamp": 0,
+   "next": 15,
+   "alt": 15,
+   "label": "nop2"
+  },
+  {
+   "kind": "SCALAR",
+   "op": "NOP",
+   "stamp": 0,
+   "next": 15,
+   "alt": 15,
+   "label": "nop3"
+  },
+  {
+   "kind": "SCALAR",
+   "op": "NOP",
+   "stamp": 0,
+   "next": 15,
+   "alt": 15,
+   "label": "nop4"
+  },
+  {
+   "kind": "SCALAR",
+   "op": "END",
+   "reason": 1,
+   "stamp": 0,
+   "next": 15,
+   "alt": 15,
+   "label": "end"
+  }
+ ]
+}

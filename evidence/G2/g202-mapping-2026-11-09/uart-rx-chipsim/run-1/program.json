@@ -1,0 +1,187 @@
+{
+ "case": "uart-rx",
+ "image_bytes": 256,
+ "rows": [
+  {
+   "op": 17,
+   "next": 1,
+   "stamp": 0,
+   "arg": 40000
+  },
+  {
+   "op": 12,
+   "next": 2,
+   "stamp": 0,
+   "arg": 32
+  },
+  {
+   "op": 20,
+   "next": 3,
+   "stamp": 0,
+   "arg": 35
+  },
+  {
+   "op": 20,
+   "next": 4,
+   "stamp": 0,
+   "arg": 5539
+  },
+  {
+   "op": 3,
+   "next": 5,
+   "stamp": 0,
+   "arg": 256
+  },
+  {
+   "op": 20,
+   "next": 6,
+   "stamp": 0,
+   "arg": 10241
+  },
+  {
+   "op": 7,
+   "next": 7,
+   "stamp": 0,
+   "arg": 19
+  },
+  {
+   "op": 20,
+   "next": 8,
+   "stamp": 0,
+   "arg": 10241
+  },
+  {
+   "op": 7,
+   "next": 9,
+   "stamp": 0,
+   "arg": 19
+  },
+  {
+   "op": 20,
+   "next": 10,
+   "stamp": 0,
+   "arg": 10241
+  },
+  {
+   "op": 7,
+   "next": 11,
+   "stamp": 0,
+   "arg": 19
+  },
+  {
+   "op": 20,
+   "next": 12,
+   "stamp": 0,
+   "arg": 10241
+  },
+  {
+   "op": 7,
+   "next": 13,
+   "stamp": 0,
+   "arg": 19
+  },
+  {
+   "op": 20,
+   "next": 14,
+   "stamp": 0,
+   "arg": 10241
+  },
+  {
+   "op": 7,
+   "next": 15,
+   "stamp": 0,
+   "arg": 19
+  },
+  {
+   "op": 20,
+   "next": 16,
+   "stamp": 0,
+   "arg": 10241
+  },
+  {
+   "op": 7,
+   "next": 17,
+   "stamp": 0,
+   "arg": 19
+  },
+  {
+   "op": 20,
+   "next": 18,
+   "stamp": 0,
+   "arg": 10241
+  },
+  {
+   "op": 7,
+   "next": 19,
+   "stamp": 0,
+   "arg": 19
+  },
+  {
+   "op": 20,
+   "next": 20,
+   "stamp": 0,
+   "arg": 10241
+  },
+  {
+   "op": 7,
+   "next": 21,
+   "stamp": 0,
+   "arg": 19
+  },
+  {
+   "op": 20,
+   "next": 22,
+   "stamp": 0,
+   "arg": 10241
+  },
+  {
+   "op": 20,
+   "next": 23,
+   "stamp": 0,
+   "arg": 67
+  },
+  {
+   "op": 8,
+   "next": 24,
+   "stamp": 0,
+   "arg": 0
+  },
+  {
+   "op": 13,
+   "next": 25,
+   "stamp": 0,
+   "arg": 4
+  },
+  {
+   "op": 21,
+   "next": 25,
+   "stamp": 0,
+   "arg": 1
+  }
+ ],
+ "peer": {
+  "start_tick": 300,
+  "period_ticks": 1740,
+  "bit_ticks": 174,
+  "bytes": [
+   0,
+   255,
+   165,
+   90,
+   15,
+   240,
+   129,
+   126,
+   60,
+   195,
+   85,
+   170,
+   1,
+   254,
+   45,
+   210
+  ],
+  "pin": 1
+ },
+ "note": "RX on uio1 (pin 1) per G1 pin contract. 26 rows. Per byte (S=peer start falling run tick): WAIT0(inv)@S+2, WAIT86(inv)@S+95, LIT@S+102, WAIT160@S+268, SHIFT D0@S+275, +174/byte (offset +14 vs center, margin 73), WAIT160 stop@S+1660, WAIT1 obs[1]==1@S+1668 (real stop check), RX_PUSH@S+1675, LOOP@S+1682. END@28089. DUT pin1 input-only (oe=0, pull-up idle); peer drives pin1 on the posedge grid. SHIFT dir=1 (LSB-first: first sample -> MSB position, final register = byte value)."
+}

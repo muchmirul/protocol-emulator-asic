@@ -679,3 +679,447 @@ Staged3939 progress/source/evidence files (332.4MiB uncompressed; Git deduplicat
 Progress commit ef94bf04e7a54ae1e3355cc56b0bdf94c098e230 (3939files) pushed to origin/main at muchmirul/protocol-emulator-asic. git ls-remote matches exact local SHA; GitHub API confirms private=true, Actions enabled=false and0 workflow runs for that commit. Working tree was clean immediately after the push. Notion G2.01 now links the commit and states the same local-artifact boundary and unchanged task/G2 acceptance.
 
 Recorded evidence/G2/github-progress-publication-2026-11-09/receipt.json and completed handoff; publishing these in a small follow-up metadata commit. Raw waveforms/runtime/input freezes/compiled simulators retained locally, not deleted. Source/package/hash preflight unchanged; no new engineering tests, workflow run, public release, G1 change or architecture selection.
+
+## 2026-11-09T07:31:05.441+00:00 — G2.02 UART TX mapping verified (modeled + simulated, candidate A)
+
+Built the first verified G2.02 baseline protocol mapping on candidate A (A32, examples/g2-connected-model/): UART 115200 8N1 TX at the nominal 20 MHz clock. Program is 39 rows / 156 bytes (TLIM, LSET loop, idle LIT/DRIVE/ROUTE prologue, then a LOOP body per byte: LIT 0x00 start, DRIVE, WAIT 139, TX_REQ, NOP, TX_LOAD, eight WAIT-153/SHIFT/DRIVE bit steps, WAIT 146, LIT 0xFF, DRIVE stop, WAIT 146, LOOP, END). Bit budget is exactly 174 ticks per bit (8.7 us) => 114,942.5 baud, -0.223 % versus 115,200, inside the +/-2 % UART standard; start-to-start is exactly 1740 ticks for every byte.
+
+Timing model pinned from 72/72 and 534/534 measured FIRE events: every row costs 7 ticks (fetch pipeline, first row at tick 7); WAIT N costs N+7 on arrival; recurrence tick(i)=tick(i-1)+7+(N_i if WAIT). Documented in evidence/G2/g202-mapping-2026-11-09/cycle-budget.md together with the image/watchdog budget (156/256 bytes; 16-byte run 27,882 ticks = 70 % of TLIM 40000).
+
+Evidence (all PASS; independent checker recomputes the FIRE schedule from program.json and center-samples the VCD with a frame-locking receiver): evidence/G2/g202-mapping-2026-11-09/uart-tx/ (2 bytes 0xA5/0x5A, 3,522 ticks) and evidence/G2/g202-mapping-2026-11-09/uart-tx-16byte/ (all 16 G1 TX-buffer corner bytes, 27,882 ticks). chipsim supporting run (chipsim hdl run, stock iverilog backend, SHA-256-pinned sources) reproduces the identical terminal state and passes the identical checker: evidence/G2/g202-mapping-2026-11-09/uart-tx-16byte-chipsim/run-2/. Packer pins image SHA-256 to the A32 sources (manifest.json); iverilog $readmemh single-word-range quirk documented (reads nothing silently; use whole-file reads). No G2 gate state change: G2.02 remains In progress (UART RX, SPI, I2C mappings and their independent checkers still open); no Notion status promotion, no ADR, no physical build.
+
+## 2026-11-09T08:15:04.350+00:00 — G2.02 UART RX mapping verified (modeled + simulated, candidate A)
+
+Second verified G2.02 baseline mapping on candidate A: UART 115200 8N1 RX, 16-byte buffer, same 20 MHz nominal clock. 26-row program (104 bytes): TLIM, LSET, then a 23-row per-byte body — WAIT 0 (pin low, start edge), WAIT 86 (start center), LIT collect, eight WAIT-160/SHIFT bit samples, WAIT 160 (stop center), WAIT 1 (stop check, framing-error fault path), RX_PUSH, LOOP, END. DUT pin0 input-only (oe=0, pull-up idle); a behavioral peer in the testbench drives 16 frames at 174 ticks/bit with start edges at run ticks 300+1740k.
+
+WAIT timing model pinned from 371/371 measured FIRE events: WAIT N>0 fires at hold+N (hold = previous fire + 7) counting only while the predicate holds; WAIT 0 is an indefinite predicate wait (TLIM-bounded) with measured edge-to-fire observation latency of 2 ticks; condition code 2..9 = observed pin, arg[5] inverts. Per byte exactly 1740 ticks, sampling offset +15 ticks vs bit center (73-tick margin), 16-byte run END @ 28,090 ticks (70 % of TLIM 40000), rx_count=16, all 16 readback bytes exact.
+
+Key datapath finding (retained as evidence): SHIFT dir=0 inserts the first sample at the MSB and bit-reverses an LSB-first byte; RX requires dir=1 (TX uses dir=1 for both DRIVE and SHIFT, bit_in=0). The 16 corner-byte vector contains 8 palindromic values that mask a reversal fault; the non-palindromic 0x01/0xFE/0x2D/0xD2/0x0F/0xF0 caught it (received 0x80/0x7F/0xB4/0x4B/0xF0/0x0F before the fix).
+
+Evidence (all PASS, independent checker recomputes the fire schedule from program.json, decodes the peer VCD waveform with a frame-locking receiver, and checks TERMINAL + 16 RXREAD lines): evidence/G2/g202-mapping-2026-11-09/uart-rx/ and chipsim supporting run evidence/G2/g202-mapping-2026-11-09/uart-rx-chipsim/run-1/ (identical terminal state and checker verdict). cycle-budget.md now covers both UART directions. G2.02 remains In progress: SPI 0-3 at 1 MHz and Standard/Fast I2C mappings with independent checkers, memory counts, and critical-path/cycle analysis are still open.
+
+## 2026-11-09T08:37:33.642+00:00 — G2.02 UART RX rebased to contract pin (uio1) + stop-check limitation found
+
+Corrected the UART RX mapping to the G1.02 baseline pin contract: UART RX = uio1 (pin 1), not pin 0 as first built. Also found and fixed a latent bug in the first RX build: the stop-bit check used condition code 9 (observed[7], an unconnected always-high pin), so it was a no-op; it now checks observed[1]==1 and is proven live by a negative test.
+
+Rebuilt and re-verified (native + chipsim, both PASS, 371/371 FIRE events, 16/16 readback bytes, END @ 28,090 ticks, identical to the pin-0 build's schedule): evidence/G2/g202-mapping-2026-11-09/uart-rx/ and evidence/G2/g202-mapping-2026-11-09/uart-rx-chipsim/run-1/.
+
+Negative test (retained as evidence, evidence/G2/g202-mapping-2026-11-09/uart-rx/stopfault-negative/): the peer drives byte 5 with a LOW stop bit. Result: TERMINAL done=0 fault=1 reason=11 (TLIM) rx_count=15 - the corrupted stop desynchronizes the receiver (the WAIT-1 stop check re-locks onto the next frame's first HIGH) and the run faults when the stream ends. Documented limitation: with the pull-up idle level and A32's WAIT primitives (no per-wait timeout; ARM 0x17 gate_wait_limit is not consumed in the candidate A fault logic), the stop check verifies bus-returns-HIGH liveness, not a full-width framing-error fault; TLIM is the final arbiter. This is a candidate A semantics gap to carry into the G2.07 architecture review. G2.02 remains In progress: SPI 0-3 at 1 MHz and Standard/Fast I2C mappings, memory counts, and critical-path/cycle analysis still open.
+
+## 2026-11-09T10:49:08.000+00:00 — G2.02 SPI mapping: mode 0 + mode 3 full-duplex verified at candidate A's maximum rate; 1 MHz baseline unreachable
+
+Built and verified the full-duplex SPI master mapping on candidate A for two of the four baseline modes (mode 0 CPOL=0/CPHA=0 and mode 3 CPOL=1/CPHA=1; modes 1/2 are mirror images of these, recorded as analysis). 46-row program, 28 ticks/SPI bit = 714,286 baud. Evidence: evidence/G2/g202-mapping-2026-11-09/spi0/, spi0-chipsim/run-1/, spi3/, spi3-chipsim/run-1/ - each with program.json, pack.py, tb, check, image.hex, native.log, trace.vcd, manifest.json; both native and chipsim runs PASS with identical verdicts (616/616 FIRE events on schedule, 16/16 peer-captured MOSI bytes == DUT TX bytes, 16/16 DUT RX readback == peer MISO bytes, TERMINAL done=1 fault=0 run_ticks=4312, 128 SCK rises on the 28-tick grid).
+
+Key result - the known A SPI timing conflict is now quantified: the 1 MHz baseline needs 20 ticks/bit, but candidate A needs 4 rows per bit (two SCK GPIO edges, SHIFT MISO sample, DRIVE MOSI update) at the 7-tick row cost = 28 ticks/bit minimum. The payload's DRIVE+SHIFT two-action row is unreachable in candidate A (drive/shift select on separate op codes), so 3 rows/bit is impossible. **Candidate A cannot meet 1 MHz SPI; 714,286 baud is its maximum full-duplex rate (-28.6 %).** Recorded as failed-mapping evidence per G2.02 acceptance.
+
+RTL findings from debugging the mapping (all verified against the sources, appended to cycle-budget.md): (1) the push-pull route overrides only the pin *value* - the route pin's OE must come from goe (a GPIO row before the ROUTE row; a GPIO write to the route pin clears route_active); (2) LSET selects the loop with arg[0], value in arg[5:1]; (3) LOOP decrements unconditionally and exits to the row's next field at count 1 - pointing next at the branch target underflows the counter (fault 0x14); (4) SHIFT bit_in sources are offset by 2 (src 2..9 = observed[0..7]), so MISO on uio2 needs src=4; (5) dir=0 on the single shift register is the only consistent full-duplex byte order (MSB-first TX and MSB-first RX storage, peer transmits MISO MSB-first).
+
+G2.02 remains In progress: Standard/Fast I2C (100/400 kHz) mapping, memory counts, and critical-path/cycle analysis still open.
+
+## 2026-11-09 — G2.02 I2C mapping: standard 100 kHz + fast 400 kHz verified, baseline rates met
+
+Built and verified the I2C master mapping on candidate A for both baseline rates (100 kHz standard, 400 kHz fast). 60-row program (240 bytes of the 256-byte image), SCL=uio0 / SDA=uio1 open-drain with pull-ups, MSB-first, 16 ACKed bytes, 5-row SCL cycle (DIRIVE, SHIFT, SCL release, WAIT, SCL low): 200 ticks/bit at 100 kHz (WAIT N=165), 50 ticks/bit at 400 kHz (WAIT N=15). Evidence: evidence/G2/g202-mapping-2026-11-09/i2c100/, i2c100-chipsim/run-1/, i2c400/, i2c400-chipsim/run-1/ - native iverilog and chipsim agree, checkers PASS (795/795 FIRE on the recomputed schedule, 16/16 peer-captured SDA bytes, PEER START/STOP, done=1 fault=0, run_ticks 29325 / 7725).
+
+RTL findings from debugging the mapping (appended to cycle-budget.md): (1) SHIFT is limited to nbit<8 - a 9th shift of one loaded byte is raw_illegal (reason 0x13); the ACK/STOP "release SDA" step therefore uses LIT 0x80 (bit7=1, resets nbit) + DIRIVE (driven=1 -> route mode 2 releases SDA) instead of a 9th SHIFT; (2) LIT/TX_LOAD require collect==0, so TX_LOAD is issued with collect=0 in a pure-TX mapping; (3) route mode 2 (open-drain) on SDA gives exactly I2C data semantics (low when 0, released-high when 1) and requires open_drain[1]=1 plus goe[1]=1 from a preceding GPIO row.
+
+G2.02 protocol coverage now: UART TX (115200) PASS, UART RX (115200) PASS + negative test, SPI modes 0/3 PASS at candidate A's 714,286-baud maximum (1 MHz baseline documented as unreachable), I2C 100/400 kHz PASS. Remaining for the card: memory counts and critical-path/cycle analysis per the G2.02 acceptance criteria.
+
+## 2026-11-09 — G2.02 outputs complete: memory counts + critical-path cycle analysis; card ready for completion review
+
+With the I2C mapping done, the remaining G2.02 card outputs were produced in evidence/G2/g202-mapping-2026-11-09/cycle-budget.md (new final section):
+
+- **Program storage:** all baseline mappings fit the 256-byte image - UART TX 39 rows/156 B (61%), UART RX 26/104 (41%), SPI 46/184 (72%), I2C 60/240 (94%). A combined multi-protocol image would be 684 B, over budget: the 128-256 B image supports one protocol mapping per image (the answer to the card's "excessive program storage" problem).
+- **Datapath memory:** 16/16 TX/RX byte buffers, one 8-bit shift register, 2x 5-bit loop counters, PC/timer/pin state as itemized; per-mapping requirement table included.
+- **Critical path:** 7 ticks/row engine step (6-tick fetch + fire); WAIT N adds N ticks. Per-bit cost: UART 174 (3 rows, WAIT-limited), SPI 28 (4 rows, engine-limited - the only unmeetable baseline: 1 MHz = 20 ticks/bit unreachable, 714,286 baud = -28.6% retained as the documented failed mapping), I2C 200/50 (5 rows, WAIT-limited, exact rates).
+
+G2.02 status: all card outputs produced (runnable baseline mappings, event traces, memory counts, critical-path/cycle analysis; pass/fail + assumptions recorded per contract; failed SPI 1 MHz mapping retained as evidence). Card is ready for completion review; status decision remains with the owner per governance. Notion G2.02 updated with the fifth and sixth progress increments.
+
+## G2.03 candidate-B (B64) baseline mapping started (2026-11-09)
+
+B64 (64-bit compound-row) engine mapped for the baseline. Engine timing model
+verified against the RTL (warm 1-tick pipeline for due>0 rows; 8-edge cold fetch
+for due=0 rows and loop/jump targets; `due` relative to phase_origin).
+
+- **UART TX 115200: PASS.** 18 rows/144 B. 16/16 CAP correct, stop=1, done=1
+  fault=0. Intra-byte 174 ticks = 115,200 baud exact. Evidence:
+  `evidence/G2/g203-mapping-2026-11-09/uart-tx/` + `uart-tx-chipsim/run-1/`
+  (native + chipsim + independent checker, all PASS).
+- **SPI mode 0: PASS.** 22 rows/176 B, full-duplex (SCK GPIO, MOSI route PP
+  MSB-first, MISO observed, CSn GPIO), unrolled 8-bit body. 16/16 CAP == TX,
+  16/16 RXREAD == peer MISO, done=1 fault=0. **Within-byte SCK = 20 ticks = 1 MHz;
+  average ~882 kHz** (byte-boundary TX-load cold-fetch +12 ticks/byte). This is the
+  key candidate-B result: it reaches the 1 MHz SPI contract on the SCK clock, versus
+  candidate A's 714,286 baud average. Evidence: `spi0/` + `spi0-chipsim/run-1/`.
+- **I2C 100 kHz: in progress.** 19 rows/152 B designed (open-drain SDA route,
+  START/STOP/ACK, 2 rows/bit, 200-tick bit period). Open issue: DUT rejects
+  (ILLEGAL 0x13, host_bad) on the first tx_we in the TB sequence; under investigation.
+
+Two B64 testbench bugs found and fixed (documented in the cycle budget): the route
+drive is gated by the routed pin's GPIO OE (MOSI floated until OE set), and
+SHIFT_INPUT lsb_first=0 stores the first-sampled bit in the MSB (peer must send MISO
+MSB-first).
+
+Cycle budget: `evidence/G2/g203-mapping-2026-11-09/cycle-budget.md`.
+Remaining G2.03: I2C (both rates), SPI modes 1-3 (same structure, phase/polarity),
+UART RX, whole-system acceptance.
+
+## G2.03 I2C 100/400 kHz completed (2026-11-09)
+
+B64 I2C master mapped and verified at both baseline rates (native + chipsim +
+independent checker, all PASS):
+
+- **100 kHz:** due=100 -> 200-tick bit period. Within-byte SCL = **100 kHz** (112 bits);
+  average ~93.3 kHz (byte-boundary TX-load/ACK cold fetch +121 ticks/byte). 16/16 CAP ==
+  TX, all ACK, done=1 fault=0. Evidence: `evidence/G2/g203-mapping-2026-11-09/i2c100/`
+  + `i2c100-chipsim/run-1/`.
+- **400 kHz:** due=25 -> 50-tick bit period. Within-byte SCL = **400 kHz** (112 bits);
+  average ~359 kHz. 16/16 CAP == TX, all ACK, done=1 fault=0. Evidence: `i2c400/`.
+
+Both meet the baseline I2C contract on the SCL clock. Testbench bug found/fixed: a
+module-scope loop counter `k` shared by the peer and host initial blocks clobbered the
+host's tx_address (DUT host_bad 0x13); giving the host its own counter fixed it.
+
+G2.03 status: UART TX (PASS), SPI mode 0 (PASS, 1 MHz within bytes), I2C 100/400 kHz
+(PASS) mapped and verified. Remaining: SPI modes 1-3 (same structure, CPOL/CPHA), full
+UART RX, whole-system acceptance. Notion G2.03 progress increment updated.
+
+## G2.03 SPI mode 3 verified + UART RX in progress (2026-11-09)
+
+- **SPI mode 3 (CPOL=1) — PASS.** 22 rows / 176 bytes. Same structure as mode 0, SCK idle
+  High. 16/16 CAP == TX, 16/16 RXREAD == peer MISO, done=1 fault=0. Within-byte 1 MHz,
+  average ~885 kHz. Evidence: `evidence/G2/g203-mapping-2026-11-09/spi3/`. Modes 1-2 are
+  the same structure with CPOL/CPHA phase/polarity (standard modes 0 and 3 verified).
+- **UART RX 115200 — in progress.** 15 rows / 120 bytes (WAIT start -> 8x SHIFT_INPUT
+  due=174 -> WAIT stop -> push). The DUT samples each bit 174 ticks apart (correct within
+  a byte) but drifts between bytes (waits ~2.3k ticks for the next start bit instead of
+  ~522), receiving 12-14 of 16 bytes and not completing. A start/stop resync issue; under
+  investigation. Not yet a PASS. Evidence: `uart-rx/`.
+
+G2.03 status: UART TX (PASS), SPI modes 0+3 (PASS, 1 MHz within bytes), I2C 100/400 kHz
+(PASS) mapped and verified. Remaining: UART RX (in progress), whole-system acceptance.
+Notion G2.03 progress increments updated (2). Global memory v6 (B64 engine pitfalls).
+
+## G2.04 candidate C (C128) started (2026-11-09)
+
+- **Candidate C (C128)** is a 128-bit descriptor engine: SCALAR opcodes (same set as A32:
+  GPIO/ROUTE/LIT_LOAD/TX_REQ/TX_LOAD/DRIVE/SHIFT/RX_PUSH/CMP/CMASK/LSET/LOOP/BRANCH/
+  TABS/TEVT/LIMITABS/LIMITEVT/TCLEAR/WAIT/END/FAULT/WCFG) plus **PHASE** (two resident
+  48-bit timed phases with drive_at/sample_at offsets) and **BYTE** fixed substeps.
+  The DUT reuses the A32 fetch/decode/payload/pin units with 16-byte rows; image budget
+  is 128 or 256 bytes (8 or 16 rows). Evidence: `evidence/G2/g204-candidate-c-2026-11-09/`.
+- **C128 host protocol** (differs from B64): `tx_we` must be issued **before** `seal`
+  (the fetch unit rejects a tx_we when not loading). Order: begin_load -> image_we ->
+  tx_we -> seal -> arm -> start. The DUT parameter `IMAGE_BYTES` defaults to 128; the
+  testbench sets `#(.IMAGE_BYTES(256))` for a 16-row program.
+- **C128 WAIT row** requires a prior LIMITABS/LIMITEVT (`dynamic_illegal=!limit_valid`);
+  a WAIT without a limit faults. UART TX mapping in progress (16-row program; iterating
+  on the WAIT timing). Not yet a PASS.
+
+G2.03 status (candidate B): UART TX, SPI 0+3, I2C 100/400 kHz all PASS (native+chipsim+
+checker). UART RX in progress (inter-byte resync drift). G2.04 (candidate C) started.
+
+## G2.04 C128 UART TX 115200 verified (2026-11-09)
+
+- **C128 UART TX 115200 8N1 MSB-first — PASS.** 16-row program / 256 B image (full
+  image). ROUTE + LIT/DRIVE start + WAIT60 + TX_REQ/TX_LOAD + **PHASE 8x174**
+  (drive shift[7] + serial shift per phase) + LIT 0x80/DRIVE stop + WAIT136 + LOOP.
+  Byte period 1816 ticks; data bits exactly 174 ticks apart (114,942.5 baud,
+  -0.228%). Native: 16/16 CAP == TX, 16/16 stop, TERMINAL done=1 fault=0 reason=01
+  tx=16 ticks=29113. Checker `check_c128_uart_tx.py` PASS (log + VCD timing).
+  Chipsim run-1: identical, ok=true.
+- **Bugs fixed during bring-up:**
+  1. Stop-bit literal `LIT 1` drives bit 7 = 0 in MSB-first; must be `0x80`.
+  2. Testbench peer assembled bytes LSB-first while the DUT transmits MSB-first
+     (byte-order mirror, same as A32/B64); peer now samples `sreg[7-k]`.
+  3. `LIMITABS` inside a loop expires at the absolute tick; `LIMITEVT` (E+arg)
+     is the loop-safe limit.
+- C128 cost model: 19 ticks/row fetch, WAIT_N occupies N+19 ticks, PHASE pair =
+  duration ticks, routed pin follows `driven` continuously (route-on = Low).
+- Evidence: `evidence/G2/g204-candidate-c-2026-11-09/uart-tx/` (+
+  `uart-tx-chipsim/run-1/`), `cycle-budget.md`.
+
+G2.04 status: UART TX PASS (native + chipsim + checker). Next: UART RX, SPI, I2C
+mappings on C128.
+
+## 2026-11-10 — G2.04 C128 UART RX 115200: PASS (native + chipsim + checker)
+
+- 16-row program: LIMITEVT / LSET / LIT_LOAD(collect) / WAIT_start(N=155) /
+  PHASE 8 pairs (174, sample 87, src=obs[0], dir=0) / WAIT_stop(N=2) /
+  RX_PUSH / NOP commit-carrier / LIT_LOAD rearm / LOOP / pad / END.
+- Result: 16/16 RXREAD == expected, TERMINAL done=1 fault=0 reason=01 rx=16
+  ticks=28083, no REJECT. Chipsim run-1 identical (ok=true).
+- Checker `check_c128_uart_rx.py` PASS (log + VCD: peer frames on 174-tick bit
+  grid, 1740-tick byte period, MSB-first data, 16 stop bits High).
+- Semantics learned (documented in cycle-budget.md): PHASE machine runs even
+  pair counts only (2×(repeat_minus_one+1) pairs; retire on P1 finish with
+  remaining==1); WAIT N ⇒ success at first_true+N; LIT_LOAD illegal while
+  collect or rx_pending_valid (needs a commit row after RX_PUSH); dir=0 shift
+  (bit-in → bit 0) with MSB-first peer stores the byte as sent.
+- First attempt faulted raw_illegal (reason 13) at tick 2126: 1-pair residual
+  PHASE row ran 2 phases, then the 8-pair row ran 16 (nbit overflow on 9th
+  shift). Fixed with the N=155 start-alignment WAIT + single 8-pair PHASE row.
+- Evidence: `evidence/G2/g204-candidate-c-2026-11-09/uart-rx/` (+
+  `uart-rx-chipsim/run-1/`), `cycle-budget.md` C128 RX section.
+
+G2.04 status: UART TX PASS, UART RX PASS. Next: SPI 0/3 @1 MHz, I2C 100/400 kHz
+on C128.
+
+## 2026-11-10 — G2.04 C128 SPI mode 0 @ 1 MHz full-duplex: PASS (native + chipsim + checker)
+
+- 16-row program: ROUTE(MOSI, arg=41) / LSET L1=16 / GPIO CSn Low / TX_REQ /
+  TX_LOAD(collect) / PHASE 16 pairs (rm1=7, dir=0, input_src=4=obs[2]=MISO;
+  P0 = SCK Low + MOSI drive, P1 = SCK High + MISO sample, 10 ticks each) /
+  GPIO CSn High / RX_PUSH / NOP commit-carrier / LOOP / 5xNOP / END.
+- Initial pin params: initial_value=0x0a, initial_oe=0x0b, drive_allow=0x0b,
+  open_drain=0. Byte period 312 ticks (7 rows x 19 + 160 PHASE); SCK 20
+  ticks/bit within CSn-Low = exactly 1 MHz (128 rising edges, CSn span 236).
+- Result: 16/16 CAP == TX, 16/16 RXREAD == MISO (0x80+k), TERMINAL done=1
+  fault=0 reason=01 ticks=5049 tx=16 rx=16, no REJECT. Chipsim run-1 identical
+  (ok=true). Checker `check_c128_spi0.py` PASS (log + VCD wire timing).
+- First run FAILED on pin_cmd encoding: pin_cmd=3 is **release** (oe=0), not
+  drive-Low — SCK floated to the pull-up and the peer saw no edges. pin_cmd
+  map (verified in RTL + trace): 0=none, 1=Low, 2=High, 3=release.
+- TB lessons (documented in cycle-budget.md): host must $fopen the +IMAGE
+  image (hardcoded-zero image loops a zeroed NOP row forever, no fault);
+  8-bit counter arithmetic with 32-bit literals yields 32-bit results
+  (miso[(fcnt-1)>>3] -> out-of-range index -> X); peer MISO must be scheduled
+  per CS window (byte 0 samples [CS, fall1..7], byte k>=1 samples
+  [fall1..fall8] because SCK is High between bytes).
+- Evidence: `evidence/G2/g204-candidate-c-2026-11-09/spi0/` (+
+  `spi0-chipsim/run-1/`), `cycle-budget.md` C128 SPI0 section.
+
+G2.04 status: UART TX PASS, UART RX PASS, SPI0 PASS. Next: SPI3, I2C 100/400
+kHz on C128.
+
+## 2026-11-10 — G2.04 C128 SPI mode 3 @ 1 MHz full-duplex: PASS (native + chipsim + checker)
+
+- 16-row program: ROUTE(MOSI, arg=41) / LSET L1=16 / GPIO CSn Low / TX_REQ /
+  TX_LOAD(collect) / **DRIVE dir=0** (MOSI = bit 7 before first SCK fall) /
+  PHASE 16 pairs (rm1=7, dir=0, src=obs[2]=MISO; P0 = SCK Low + MISO
+  sample at entry, P1 = SCK High + MOSI drive at entry; 10 ticks each) /
+  GPIO CSn High / RX_PUSH / NOP commit-carrier / LOOP / 4xNOP / END.
+- Initial pin params: initial_value=0x0b (SCK High, CPOL=1 idle),
+  initial_oe=0x0b, drive_allow=0x0b. Byte period 331 ticks (8 rows x 19 +
+  160 PHASE); SCK falls 20 ticks apart within CSn-Low (1 MHz on the wire),
+  inter-byte fall gap 191 (SCK idle High), CSn span 255.
+- Result: 16/16 CAP == TX, 16/16 RXREAD == MISO (0x80+k), TERMINAL done=1
+  fault=0 reason=01 ticks=5353 tx=16 rx=16, no REJECT. Chipsim run-1
+  ok=true, identical. Checker `check_c128_spi3.py` PASS (log + VCD: 128
+  SCK falls + 128 rises in 16 CSn-Low windows, gaps 20/191, spans 255).
+- Mode-3 deltas vs SPI0 (documented in cycle-budget.md): PHASE pair halves
+  swapped (P0 = SCK Low + sample, P1 = SCK High + drive), extra DRIVE row
+  for bit 7, initial SCK High, peer samples MOSI on falls and drives MISO on
+  rises (miso[k][7] at CSn fall, bits 8k+1..8k+7 on rises 1..7).
+- Evidence: `evidence/G2/g204-candidate-c-2026-11-09/spi3/` (+
+  `spi3-chipsim/run-1/`), `cycle-budget.md` C128 SPI3 section.
+
+G2.04 status: UART TX PASS, UART RX PASS, SPI0 PASS, SPI3 PASS. Next: I2C
+100/400 kHz on C128.
+
+## 2026-11-10 — G2.04 C128 I2C master 100/400 kHz: PASS (native + chipsim + checker)
+
+- 16-row program using the assembler's microcoded **BYTE record** (kind 2):
+  ROUTE(SDA mode 2, arg=49) / LSET L1=16 / BYTE(lit=0x80+drive, SDA
+  released) / BYTE(lit=0x00+drive, SDA Low = START) / GPIO SCL Low /
+  BYTE(TX load_kind=1 + collect + drive: TX_REQ+TX_LOAD+SDA=bit 7 in one
+  row) / PHASE rm1=7 (16 phases = 8 SCL cycles; P0 = SCL Low + SDA=bit,
+  P1 = SCL release + shift 0) / GPIO SCL Low / GPIO SCL release / GPIO SCL
+  Low (ACK cycle: peer drives ACK on the 9th fall) / RX_PUSH / LOOP
+  (commit carrier) / BYTE(lit=0x00+drive) / GPIO SCL release /
+  BYTE(lit=0x80+drive, SDA released = STOP) / END.
+- Initial pin params: initial_value=0x00, initial_oe=0x02, drive_allow=0x03,
+  open_drain=0x03 (SCL/SDA open-drain, pull-ups). SCL = Low drive/release
+  only; SDA = route mode 2 (driven=0 Low, driven=1 released).
+- Timing: 100 kHz PHASE dur=100 -> SCL period 200, byte period 1737,
+  run_ticks=27971. 400 kHz PHASE dur=25 -> SCL period 50, byte period 537,
+  run_ticks=8771.
+- Documented wire behavior: the DUT pin init drives SDA Low at run_start
+  (initial_oe[1]=1, value 0), so a compliant slave sees an empty
+  START/STOP pair before the real START (log: PEER START #1 / PEER STOP #1,
+  then the real pair). The edge-driven behavioral slave peer handles this
+  with re-START; it samples SDA on SCL rises 1..8 (MSB-first), drives ACK
+  Low on the 9th fall, releases + CAP on the 10th.
+- Result (both rates): 16/16 CAP == TX pattern, 16/16 RXREAD == 00 (DUT
+  RX pushes zero bytes; all bits shifted out), TERMINAL done=1 fault=0
+  reason=01 tx=16 rx=16, PEER OK bytes=16 starts=2 stops=2. Chipsim run-1
+  ok=true, identical. Checkers `check_c128_i2c100.py` /
+  `check_c128_i2c400.py` PASS (log + VCD: 4 SDA edges while SCL High =
+  2 START + 2 STOP; 128 data SCL-High windows (112x100t + 16x119t per-byte
+  last at 100 kHz; 25t/44t at 400 kHz); 16 ACK windows of 19t; 8 data
+  cycles per byte at 200t/50t; byte period 1737t/537t).
+- Evidence: `evidence/G2/g204-candidate-c-2026-11-09/i2c100/` (+
+  `i2c100-chipsim/run-1/`), `i2c400/` (+ `i2c400-chipsim/run-1/`),
+  `cycle-budget.md` C128 I2C sections.
+
+G2.04 status: UART TX PASS, UART RX PASS, SPI0 PASS, SPI3 PASS, I2C
+100/400 kHz PASS. C128 protocol mapping complete (5 protocols). Remaining
+G2.04 items: owner review of the mapping evidence; then G2.05-G2.07 scope
+fetch.
+
+
+2026-11-10 — G2.04 C128 I2C extended tests (G2.04 acceptance: conditional
+responses, repeated START, clock stretching, runtime input dependencies) +
+configuration storage/control overhead: PASS
+
+- Re-fetched the G2.04 Notion page: the acceptance criteria go beyond the
+  five baseline protocol mappings and require conditional responses,
+  repeated start, clock stretching, runtime input dependencies, and
+  configuration storage and control overhead. The five baseline mappings
+  (UART TX/RX, SPI0, SPI3, I2C 100/400 kHz) were already complete.
+- Assembler constraint found: C128 v0 programs are capped at 16 rows
+  ("assembly rejected: rows must be a list of 1..16 descriptors"); all
+  extended programs fit the limit by design.
+- Open-drain SDA-hold insight (documented in cycle-budget.md): after the
+  PHASE, `driven` still holds b0, so during the ACK cycle the DUT's SDA =
+  b0 (b0=1 released High, b0=0 driven Low); a literal BYTE row (0x80 +
+  drive) releases SDA to expose the peer's ACK/NACK; a STOP edge needs SDA
+  Low just before it and is masked while the peer holds the ACK.
+- Repeated START (`i2c-rs/`, 100 kHz, 15 rows): START (pin-init) -> byte
+  0x05 + ACK -> SDA High / SCL High / SDA Low (repeated START) -> byte
+  0xA4 -> STOP after the 8th bit (no ACK cycle). 3 SDA edges while SCL
+  High (S,S,P), byte period 1779t, TERMINAL done=1 fault=0 reason=01
+  ticks=3499, PEER OK bytes=2 starts=2 stops=1.
+- Clock stretching (`i2c-stretch/`, 400 kHz, 13 rows): LIMITABS(100000) +
+  WAIT(cond=SCL High, N=0) between the ACK fall and F10; the peer holds
+  SCL Low for 500 ticks on byte 0's ACK cycle. Wire: SCL-Low stretch
+  window exactly 500t, stretched ACK SCL-High 21t, TERMINAL done=1
+  fault=0 reason=01 ticks=1521 (no limit fault), PEER OK bytes=2
+  starts=1 stops=1.
+- Conditional NACK/ACK (`i2c-nack/{ack,nack}/`, 400 kHz, 15 rows, 2 runs):
+  SDA release row + CMP(cond=SDA, inv=1 -> flag = ACK) + BRANCH on the
+  flag. ACK run: STOP path, CAP 0=05, STOP, TERMINAL reason=01 ticks=676.
+  NACK run: abort path, no STOP (run ends SCL High, SDA High), TERMINAL
+  reason=02 ticks=596, in-flight byte CAPed at finish. The DUT flow
+  (rows taken, terminal reason, STOP presence, run length) depends on the
+  peer's runtime pin input.
+- All three tests: native + independent checkers
+  (`check_c128_i2c_rs.py`, `check_c128_i2c_stretch.py`,
+  `check_c128_i2c_nack_{ack,nack}.py`) + chipsim run-1 (ok=true, identical
+  results) — all PASS.
+- Configuration storage and control overhead (documented in
+  cycle-budget.md): image 128/256 B (all programs <= 16 rows = 128 B),
+  tx/rx mem 16 B each, 32 b static pin config, 14 b arm config, ~366 b DUT
+  control state + ~300 b serial-payload state, host protocol 21+N ticks.
+- Evidence: `evidence/G2/g204-candidate-c-2026-11-09/i2c-rs/` (+
+  `i2c-rs-chipsim/run-1/`), `i2c-stretch/` (+ `i2c-stretch-chipsim/run-1/`),
+  `i2c-nack/ack/` (+ `i2c-nack-ack-chipsim/run-1/`), `i2c-nack/nack/`
+  (+ `i2c-nack-nack-chipsim/run-1/`), `cycle-budget.md` extended-test and
+  configuration-overhead sections.
+
+G2.04 status: UART TX PASS, UART RX PASS, SPI0 PASS, SPI3 PASS, I2C
+100/400 kHz PASS, repeated START PASS, clock stretching PASS, conditional
+NACK/ACK PASS (both runs), configuration overhead documented. All recorded
+G2.04 acceptance items now have evidence; remaining: owner review of the
+mapping evidence, then G2.05-G2.07 (physical experiments, cost comparison
+and provisional architecture selection, architecture review) per their
+Notion scopes.
+
+## 2026-11-10 — G2.05 candidate-core synthesis: adapters verified, all 3 candidates synthesized (8x4)
+
+G2.05 "candidate-core synthesis" experiments built in the physical repo
+`/home/dev/protocol-emulator-asic-g2-physical/g205-candidates-20261110/`
+(a32/, b64/, c128/; RTL from work-repo commit 6293e0c, input-manifest.json).
+Each candidate core got a byte-serial host-loader integration adapter
+(`tt_um_g2_<cand>_256.v`) exposing the DUT host interface over the 24 chip pins
+(ui/uo byte buses + hwr/hrd strobes + 4 protocol pins + status).
+
+- Native verification (iverilog -g2012): A32 UART-TX PASS (run_ticks=3522,
+  identical to direct G2.02), B64 SPI0 PASS (run_ticks=28037), C128 I2C 400 kHz
+  PASS (run_ticks=8771, 16/16 CAP, identical to direct G2.04). Host order is
+  begin -> image -> TX -> seal -> arm -> start (TX writes require loading=1;
+  tx_we after seal is host_illegal 0x13 — this was the adapter host bug, fixed).
+- LibreLane (librelane 3.1.0.dev3 docker, ihp-sg13cmos5l, 49.995 ns screening
+  clock, 8x4 die 1724.16x710.64 um) to OpenROAD.STAPrePNR, all 3 flows 80/80
+  complete: A32 14,289 inst / 259,742 um^2 (21.2% of die); B64 13,730 inst /
+  265,027 um^2 (21.6%); C128 17,781 inst / 286,154 um^2 (23.4%). All 0 unmapped,
+  0 latches, 0 lint errors. Setup met at typ corner for all three; B64 has 11
+  setup violations at nom_slow (-3.02 ns WNS) while A32/C128 are clean on all
+  corners. Hold violations present on all three (WNS -0.32..-0.46 ns, expected;
+  same as the record-fetch-20261030 observation). C128 has 2x the fanout
+  violations of the others (476 vs 227/242) — routing pressure to watch.
+- Physical experiment on the riskiest option (C128): full PnR run
+  (runs/physical-01, run-tag g205-c128-phys-01) in flight.
+- Report: g205-candidates-20261110/report-synthesis.md; comparison CSV
+  synthesis-comparison-staprePNR.csv; artifact hashes
+  artifact-hashes-synthesis.json.
+
+## 2026-11-10 — G2.05 C128 full PnR completed (OpenROAD stages): zero DRC, clean post-route STA
+
+C128 physical-01 run (g205-c128-phys-01) reached the final step (62-magic-drc);
+OpenROAD-stage evidence captured: zero OpenROAD DRC errors (converged 14->2->0),
+post-route 26,958 std cells / 418,112 um^2 (34.6% of the 8x4 core), route
+wirelength 870,083 um, post-route setup WNS +15.58/+26.43/+32.66 ns and hold WNS
++0.990/+0.399/+0.097 ns with zero setup/hold/cap/slew violations on all three
+corners, zero power-grid violations (worst IR drop 86 mV), zero antenna
+violations. Hold repair resolved the pre-route hold violations (6,682 hold
+buffers + 8,719 timing-repair buffers added). Report:
+g205-candidates-20261110/report-synthesis.md section 4.
+
+## 2026-11-10 — G2.06 candidate comparison + provisional architecture: C128 selected (draft)
+
+G2.06 deliverables written (evidence/G2/g206-comparison-2026-11-10/ +
+docs/adr/ADR-001.md draft):
+
+- REQ-023 measured comparison of A32/B64/C128 on one common workload (6
+  baseline protocol mappings, 16-byte transfers, 20 MHz, 256B image, 16B/16B
+  buffers, 4 protocol pins) and one total-cost definition (mapped logic,
+  timing closure, capability, implementation risk, power).
+- Capability: A32 6/6 baseline (SPI 714,286 baud avg, -28.6% vs 1 MHz); B64
+  5/6 (UART RX 115200 unresolved — inter-byte drift) + 1 MHz SPI within bytes;
+  C128 6/6 + 3 extended I2C probes (repeated START, clock stretch, conditional
+  NACK/ACK) — the only runtime input-dependent flows demonstrated.
+- Cost (G2.05, 8x4, 49.995 ns): pre-route A32 259,742 / B64 265,027 / C128
+  286,154 um^2; C128 full PnR: 0 DRC, post-route 418,112 um^2 (34.6% core,
+  inside 40% objective), clean post-route setup/hold/cap/slew all corners.
+  B64 has 11 slow-corner setup violations (WNS -3.024 ns). Power 2.93/3.51/3.30
+  mW (flow vectors).
+- SELECTION (provisional, G2.07 gate): C128 as architecture; 20 MHz (50 ns)
+  release clock constrained at 49.995 ns screening, typ/slow/fast corner
+  policy; 256B FF image store + 16B/16B FF buffers, no SRAM (SRAM deferred to
+  G3+; no macro assumptions). Rejected: A32 (SPI rate below contract, no
+  extended I2C, no full PnR), B64 (UART RX incomplete, slow-corner setup
+  violations, no full PnR); both recorded as fallbacks.
+- REQ-020 qualifications: all speed claims are simulated at the internal
+  20 MHz clock; no pad-level or silicon claims; CMOS5L pad data unavailable is
+  an explicit limitation.
+- Draft ADR-001 at docs/adr/ADR-001.md (status Draft, pending G2.07 review).
+
+## 2026-11-10 — G2.07 review record + architecture spec + operation/config contract (draft baseline)
+
+G2.07 deliverables written (all v1.0-draft, pending G2 gate acceptance):
+
+- docs/g2-architecture-review-2026-11-10.md — G2 review record: reviewer =
+  dev agent, EXPLICIT SELF-REVIEW LIMITATION recorded (not independent human
+  approval/certification; G0 D07 precedent); disposition = baseline established
+  provisionally on C128 + 20 MHz + 256B FF store; 6 unresolved issues recorded
+  (B64 UART RX drift, C128 Magic DRC cross-check in flight, info.yaml 6x4->8x4
+  owner decision, B64 slow-corner setup violations, obsolete cmos5l branch,
+  pending ADR-002/003); gate remains Blocked in Notion until owner decision.
+- docs/architecture-spec-v1.0-draft.md — C128 architecture specification:
+  block structure, 128-bit row format (SCALAR/PHASE/BYTE with full bit layouts),
+  28-op set with arg encodings, phase word (48b), execution cost model (19t/row,
+  WAIT/PHASE semantics), fault/completion model, budgets/assumptions (area,
+  clock, memory, I/O, REQ-020 limitations), interfaces.
+- docs/operation-config-contract-v1.0-draft.md — versioned
+  operation/configuration contract: signal set, 9-step operation sequence
+  (begin -> image -> TX -> seal -> arm -> start -> poll, stop/clear recovery),
+  static pin configuration fields + policy rules, per-protocol parameter sets
+  from G2.04 evidence, status contract, recovery contract, versioning/
+  change control (REQ-025).
+- evidence/G2/g207-baseline-2026-11-10/input-manifest.json — sha256 of all
+  deliverables + referenced evidence (REQ-025 hash resolution).
+- G2.07 Notion increment posted; work-log entry appended.
+
+## 2026-11-10 — C128 full PnR closed: Magic DRC cross-check PASS (0 errors)
+
+- physical-01 flow completed end-to-end (exit 0): step 62-magic-drc ran the
+  final Magic drc(full) cross-check on the routed layout: "No errors found."
+  (COUNT: 0); report c128/runs/physical-01/62-magic-drc/reports/drc.magic.rpt.
+  final/ generated (def/gds/lef/nl/odb/spice/sdf/metrics).
+- G2.05 report-synthesis.md section 8 appended; artifact-hashes-synthesis.json
+  extended (magic-drc report/log + final metrics).
+- G2.07 review record: addendum closing unresolved issue 2 (Magic DRC
+  cross-check). Remaining open items: owner decisions (info.yaml tiles,
+  cmos5l branch) + recorded gaps of the rejected candidates.
+- C128 full PnR is now fully closed: zero OpenROAD DRC + clean post-route STA
+  (all corners) + 0 PDN/antenna + zero Magic DRC.

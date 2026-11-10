@@ -1,0 +1,60 @@
+# Candidate-B experimental 64-bit rows; not a timing/execution pass
+# 152 bytes; entry byte 0; CRC 59f7
+# row byte 64-bit-word       physical bytes (lowest address first) label/kind
+00 000 81030002cf000000 00 00 00 cf 02 00 03 81 setup SET
+    {"D": 0, "L0_value": 16, "L0_write": 1, "L1_value": 0, "L1_write": 0, "O": 2, "W": 3, "phase_reset": 0, "route_enable": 1, "route_open_drain": 1, "route_pin": 1, "route_write": 1, "target": 1, "wait_origin_reset": 0}
+    # route SDA(p1) OD +OE(p1); SCL(p0) release(High); L0=16
+01 008 2000000100000000 00 00 00 00 01 00 00 20 lit1 DATA
+    {"due": 0, "flow": 0, "immediate": 128, "operation": 0, "phase_reset": 0, "target": 0}
+    # shift[7]=1
+02 010 0000000010000020 20 00 00 10 00 00 00 00 idle ACT
+    {"D": 0, "O": 0, "W": 1, "drive": 1, "due": 0, "flow": 0, "input_pin": 0, "lsb_first": 0, "phase_reset": 0, "serial_mode": 0, "target": 0}
+    # SCL High(release); SDA High(release) = idle
+03 018 2000000000000000 00 00 00 00 00 00 00 20 lit0 DATA
+    {"due": 0, "flow": 0, "immediate": 0, "operation": 0, "phase_reset": 0, "target": 0}
+    # shift[7]=0
+04 020 0000000010000020 20 00 00 10 00 00 00 00 start ACT
+    {"D": 0, "O": 0, "W": 1, "drive": 1, "due": 0, "flow": 0, "input_pin": 0, "lsb_first": 0, "phase_reset": 0, "serial_mode": 0, "target": 0}
+    # SDA Low while SCL High = START
+05 028 0000000010001000 00 10 00 10 00 00 00 00 scl_lo0 ACT
+    {"D": 0, "O": 1, "W": 1, "drive": 0, "due": 0, "flow": 0, "input_pin": 0, "lsb_first": 0, "phase_reset": 0, "serial_mode": 0, "target": 0}
+    # SCL Low (begin bit body)
+06 030 2000000810000000 00 00 00 10 08 00 00 20 l1_reload DATA
+    {"due": 0, "flow": 0, "immediate": 8, "operation": 4, "phase_reset": 0, "target": 0}
+    # L1=8
+07 038 2000100200000000 00 00 00 00 02 10 00 20 tx_load DATA
+    {"due": 0, "flow": 0, "immediate": 0, "operation": 1, "phase_reset": 1, "target": 0}
+    # shift<=byte
+08 040 0003300010001020 20 10 00 10 00 30 03 00 sck_lo ACT
+    {"D": 0, "O": 1, "W": 1, "drive": 1, "due": 25, "flow": 0, "input_pin": 0, "lsb_first": 0, "phase_reset": 1, "serial_mode": 0, "target": 0}
+    # SCL Low; SDA=shift[7]
+09 048 0003368010000080 80 00 00 10 80 36 03 00 sck_hi ACT
+    {"D": 0, "O": 0, "W": 1, "drive": 0, "due": 25, "flow": 3, "input_pin": 0, "lsb_first": 0, "phase_reset": 1, "serial_mode": 2, "target": 8}
+    # SCL High(release); advance; peer samples
+10 050 2000000100000000 00 00 00 00 01 00 00 20 ack_lit1 DATA
+    {"due": 0, "flow": 0, "immediate": 128, "operation": 0, "phase_reset": 0, "target": 0}
+    # SDA High for ACK
+11 058 0000000010001020 20 10 00 10 00 00 00 00 ack_lo ACT
+    {"D": 0, "O": 1, "W": 1, "drive": 1, "due": 0, "flow": 0, "input_pin": 0, "lsb_first": 0, "phase_reset": 0, "serial_mode": 0, "target": 0}
+    # ACK: SCL Low; SDA release(High)
+12 060 0003300010000000 00 00 00 10 00 30 03 00 ack_hi ACT
+    {"D": 0, "O": 0, "W": 1, "drive": 0, "due": 25, "flow": 0, "input_pin": 0, "lsb_first": 0, "phase_reset": 1, "serial_mode": 0, "target": 0}
+    # ACK: SCL High; master samples SDA
+13 068 0000046000000000 00 00 00 00 60 04 00 00 byte_loop ACT
+    {"D": 0, "O": 0, "W": 0, "drive": 0, "due": 0, "flow": 2, "input_pin": 0, "lsb_first": 0, "phase_reset": 0, "serial_mode": 0, "target": 6}
+    # next byte
+14 070 2000000000000000 00 00 00 00 00 00 00 20 stop_lit0 DATA
+    {"due": 0, "flow": 0, "immediate": 0, "operation": 0, "phase_reset": 0, "target": 0}
+    # SDA Low
+15 078 0000000010000020 20 00 00 10 00 00 00 00 stop_sclhi ACT
+    {"D": 0, "O": 0, "W": 1, "drive": 1, "due": 0, "flow": 0, "input_pin": 0, "lsb_first": 0, "phase_reset": 0, "serial_mode": 0, "target": 0}
+    # SCL High; SDA Low
+16 080 2000000100000000 00 00 00 00 01 00 00 20 stop_lit1 DATA
+    {"due": 0, "flow": 0, "immediate": 128, "operation": 0, "phase_reset": 0, "target": 0}
+    # SDA High
+17 088 0000000010000020 20 00 00 10 00 00 00 00 stop ACT
+    {"D": 0, "O": 0, "W": 1, "drive": 1, "due": 0, "flow": 0, "input_pin": 0, "lsb_first": 0, "phase_reset": 0, "serial_mode": 0, "target": 0}
+    # SDA 0->1 while SCL High = STOP
+18 090 a010000000000000 00 00 00 00 00 00 10 a0 - TERM
+    {"fault": 0, "reason": 1}
+    # done

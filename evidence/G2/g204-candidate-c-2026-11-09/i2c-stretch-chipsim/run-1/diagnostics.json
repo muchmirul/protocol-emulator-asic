@@ -1,0 +1,39 @@
+[
+  {
+    "stage": "compile",
+    "ok": true,
+    "command": "iverilog",
+    "args": [
+      "-g2012",
+      "-s",
+      "tb",
+      "-o",
+      "/home/dev/protocol-emulator-asic/evidence/G2/g204-candidate-c-2026-11-09/i2c-stretch-chipsim/run-1/simulation.vvp",
+      "./dut/g2_record_fetch.sv",
+      "./dut/g2_ac_scalar_decode.sv",
+      "./dut/g2_ac_serial_payload.sv",
+      "./dut/g2_ac_pins.sv",
+      "./dut/g2_c128.sv",
+      "./tb_chipsim.sv"
+    ],
+    "code": 0,
+    "signal": null,
+    "reason": null,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "stage": "simulate",
+    "ok": true,
+    "command": "vvp",
+    "args": [
+      "-n",
+      "/home/dev/protocol-emulator-asic/evidence/G2/g204-candidate-c-2026-11-09/i2c-stretch-chipsim/run-1/simulation.vvp"
+    ],
+    "code": 0,
+    "signal": null,
+    "reason": null,
+    "stdout": "VCD info: dumpfile trace.vcd opened for output.\nPEER START #1\nPEER STRETCH byte=0 ticks=500\nCAP 0=05\nCAP 1=a4\nPEER STOP #1\nTERMINAL done=1 fault=0 reason=01 ticks=1521 tx=2 rx=0 peer=0\nPEER OK bytes=2 starts=1 stops=1\n./tb_chipsim.sv:75: $finish called at 87500000 (1ps)\n",
+    "stderr": ""
+  }
+]

@@ -1,0 +1,57 @@
+# Candidate-B experimental 64-bit rows; not a timing/execution pass
+# 144 bytes; entry byte 0; CRC 7a4a
+# row byte 64-bit-word       physical bytes (lowest address first) label/kind
+00 000 20000001fe000000 00 00 00 fe 01 00 00 20 idle_load DATA
+    {"due": 0, "flow": 0, "immediate": 255, "operation": 0, "phase_reset": 0, "target": 0}
+    # shift=0xFF -> idle high
+01 008 0000000000000120 20 01 00 00 00 00 00 00 idle_drive ACT
+    {"D": 0, "O": 0, "W": 0, "drive": 1, "due": 0, "flow": 0, "input_pin": 0, "lsb_first": 1, "phase_reset": 0, "serial_mode": 0, "target": 0}
+    # driven=1 (idle)
+02 010 83000000c3000000 00 00 00 c3 00 00 00 83 setup SET
+    {"D": 0, "L0_value": 16, "L0_write": 1, "L1_value": 0, "L1_write": 0, "O": 0, "W": 0, "phase_reset": 0, "route_enable": 1, "route_open_drain": 0, "route_pin": 0, "route_write": 1, "target": 3, "wait_origin_reset": 0}
+    # route pin0 push-pull (TX), L0=16; pin=idle high
+03 018 2000100000000000 00 00 00 00 00 10 00 20 start_load DATA
+    {"due": 0, "flow": 0, "immediate": 0, "operation": 0, "phase_reset": 1, "target": 0}
+    # shift=0; set phase origin
+04 020 0015d00000000120 20 01 00 00 00 d0 15 00 start_bit ACT
+    {"D": 0, "O": 0, "W": 0, "drive": 1, "due": 174, "flow": 0, "input_pin": 0, "lsb_first": 1, "phase_reset": 1, "serial_mode": 0, "target": 0}
+    # start bit (0)
+05 028 2000000200000000 00 00 00 00 02 00 00 20 tx_load DATA
+    {"due": 0, "flow": 0, "immediate": 0, "operation": 1, "phase_reset": 0, "target": 0}
+    # shift <= next TX byte
+06 030 0015d000000001a0 a0 01 00 00 00 d0 15 00 bit0 ACT
+    {"D": 0, "O": 0, "W": 0, "drive": 1, "due": 174, "flow": 0, "input_pin": 0, "lsb_first": 1, "phase_reset": 1, "serial_mode": 2, "target": 0}
+    # data bit 0 (LSB-first)
+07 038 0015d000000001a0 a0 01 00 00 00 d0 15 00 bit1 ACT
+    {"D": 0, "O": 0, "W": 0, "drive": 1, "due": 174, "flow": 0, "input_pin": 0, "lsb_first": 1, "phase_reset": 1, "serial_mode": 2, "target": 0}
+    # data bit 1 (LSB-first)
+08 040 0015d000000001a0 a0 01 00 00 00 d0 15 00 bit2 ACT
+    {"D": 0, "O": 0, "W": 0, "drive": 1, "due": 174, "flow": 0, "input_pin": 0, "lsb_first": 1, "phase_reset": 1, "serial_mode": 2, "target": 0}
+    # data bit 2 (LSB-first)
+09 048 0015d000000001a0 a0 01 00 00 00 d0 15 00 bit3 ACT
+    {"D": 0, "O": 0, "W": 0, "drive": 1, "due": 174, "flow": 0, "input_pin": 0, "lsb_first": 1, "phase_reset": 1, "serial_mode": 2, "target": 0}
+    # data bit 3 (LSB-first)
+10 050 0015d000000001a0 a0 01 00 00 00 d0 15 00 bit4 ACT
+    {"D": 0, "O": 0, "W": 0, "drive": 1, "due": 174, "flow": 0, "input_pin": 0, "lsb_first": 1, "phase_reset": 1, "serial_mode": 2, "target": 0}
+    # data bit 4 (LSB-first)
+11 058 0015d000000001a0 a0 01 00 00 00 d0 15 00 bit5 ACT
+    {"D": 0, "O": 0, "W": 0, "drive": 1, "due": 174, "flow": 0, "input_pin": 0, "lsb_first": 1, "phase_reset": 1, "serial_mode": 2, "target": 0}
+    # data bit 5 (LSB-first)
+12 060 0015d000000001a0 a0 01 00 00 00 d0 15 00 bit6 ACT
+    {"D": 0, "O": 0, "W": 0, "drive": 1, "due": 174, "flow": 0, "input_pin": 0, "lsb_first": 1, "phase_reset": 1, "serial_mode": 2, "target": 0}
+    # data bit 6 (LSB-first)
+13 068 0015d000000001a0 a0 01 00 00 00 d0 15 00 bit7 ACT
+    {"D": 0, "O": 0, "W": 0, "drive": 1, "due": 174, "flow": 0, "input_pin": 0, "lsb_first": 1, "phase_reset": 1, "serial_mode": 2, "target": 0}
+    # data bit 7 (LSB-first)
+14 070 2000000002000000 00 00 00 02 00 00 00 20 stop_load DATA
+    {"due": 0, "flow": 0, "immediate": 1, "operation": 0, "phase_reset": 0, "target": 0}
+    # shift=1 (stop=1); no phase_reset
+15 078 0015d00000000120 20 01 00 00 00 d0 15 00 stop_bit ACT
+    {"D": 0, "O": 0, "W": 0, "drive": 1, "due": 174, "flow": 0, "input_pin": 0, "lsb_first": 1, "phase_reset": 1, "serial_mode": 0, "target": 0}
+    # stop bit (1)
+16 080 0000043000000000 00 00 00 00 30 04 00 00 byte_loop ACT
+    {"D": 0, "O": 0, "W": 0, "drive": 0, "due": 0, "flow": 2, "input_pin": 0, "lsb_first": 0, "phase_reset": 0, "serial_mode": 0, "target": 3}
+    # next byte (re-load start)
+17 088 a010000000000000 00 00 00 00 00 00 10 a0 - TERM
+    {"fault": 0, "reason": 1}
+    # done

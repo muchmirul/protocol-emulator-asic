@@ -1,0 +1,131 @@
+{
+  "format": "chipsim-hdl-result",
+  "version": 1,
+  "ok": true,
+  "root": "/home/dev/protocol-emulator-asic/evidence/G2/g204-candidate-c-2026-11-09/i2c-nack-nack-chipsim/run-1",
+  "project": {
+    "format": "chipsim-hdl-project",
+    "version": 1,
+    "name": "G2.04 C128 I2C conditional NACK/ACK - nack run (chipsim supporting run)",
+    "language": "verilog",
+    "standard": "2012",
+    "sources": [
+      "dut/g2_record_fetch.sv",
+      "dut/g2_ac_scalar_decode.sv",
+      "dut/g2_ac_serial_payload.sv",
+      "dut/g2_ac_pins.sv",
+      "dut/g2_c128.sv",
+      "tb_chipsim.sv"
+    ],
+    "top": "tb",
+    "assets": [
+      "image.hex"
+    ],
+    "waveform": "trace.vcd",
+    "timeoutMs": 120000,
+    "includeDirs": [],
+    "parameters": {}
+  },
+  "sources": [
+    {
+      "file": "dut/g2_record_fetch.sv",
+      "bytes": 7256,
+      "sha256": "197b805d23d834724d05fde53a02679e79c5635fc63e7b20d31e87be57815150"
+    },
+    {
+      "file": "dut/g2_ac_scalar_decode.sv",
+      "bytes": 6488,
+      "sha256": "a7c3c95166c83d1dea9d067e2cadf1fdf7cc4369b8b5f895196ae9c62394b7e4"
+    },
+    {
+      "file": "dut/g2_ac_serial_payload.sv",
+      "bytes": 7231,
+      "sha256": "647f631c7a39e278e787f81fd95ab49093946767b72924be250293c6135acf84"
+    },
+    {
+      "file": "dut/g2_ac_pins.sv",
+      "bytes": 5006,
+      "sha256": "00c2aee19a1d8e23af1893825e36dc217cda977d7ff1d99c5d750587029d19f4"
+    },
+    {
+      "file": "dut/g2_c128.sv",
+      "bytes": 21371,
+      "sha256": "1ff81bd578b7334f0573c4c83f8de8d17367d7932b4acc80924ac247ee89a253"
+    },
+    {
+      "file": "tb_chipsim.sv",
+      "bytes": 6968,
+      "sha256": "5c4ce750368cfff51cbdb70b4f2de2feaf1a3e6898b93d69e52debda53aa7db4"
+    },
+    {
+      "file": "image.hex",
+      "bytes": 720,
+      "sha256": "928a8cb7ecbe53b0e676575fc5de16f033c89c410b18aa4a70bb6456f0de6b14"
+    }
+  ],
+  "tools": [
+    {
+      "command": "iverilog",
+      "available": true,
+      "version": "Icarus Verilog version 12.0 (stable) ()",
+      "reason": null
+    },
+    {
+      "command": "vvp",
+      "available": true,
+      "version": "Icarus Verilog runtime version 12.0 (stable) ()",
+      "reason": null
+    }
+  ],
+  "stages": [
+    {
+      "stage": "compile",
+      "ok": true,
+      "command": "iverilog",
+      "args": [
+        "-g2012",
+        "-s",
+        "tb",
+        "-o",
+        "/home/dev/protocol-emulator-asic/evidence/G2/g204-candidate-c-2026-11-09/i2c-nack-nack-chipsim/run-1/simulation.vvp",
+        "./dut/g2_record_fetch.sv",
+        "./dut/g2_ac_scalar_decode.sv",
+        "./dut/g2_ac_serial_payload.sv",
+        "./dut/g2_ac_pins.sv",
+        "./dut/g2_c128.sv",
+        "./tb_chipsim.sv"
+      ],
+      "code": 0,
+      "signal": null,
+      "reason": null,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "stage": "simulate",
+      "ok": true,
+      "command": "vvp",
+      "args": [
+        "-n",
+        "/home/dev/protocol-emulator-asic/evidence/G2/g204-candidate-c-2026-11-09/i2c-nack-nack-chipsim/run-1/simulation.vvp"
+      ],
+      "code": 0,
+      "signal": null,
+      "reason": null,
+      "stdout": "VCD info: dumpfile trace.vcd opened for output.\nPEER START #1\nTERMINAL done=1 fault=0 reason=02 ticks=596 tx=1 rx=0 peer=0\nCAP 0=05 (final)\nPEER OK-NACK bytes=1 starts=1 stops=0\n./tb_chipsim.sv:75: $finish called at 42850000 (1ps)\n",
+      "stderr": ""
+    }
+  ],
+  "error": null,
+  "artifacts": {
+    "result": "/home/dev/protocol-emulator-asic/evidence/G2/g204-candidate-c-2026-11-09/i2c-nack-nack-chipsim/run-1/result.json",
+    "diagnostics": "/home/dev/protocol-emulator-asic/evidence/G2/g204-candidate-c-2026-11-09/i2c-nack-nack-chipsim/run-1/diagnostics.json",
+    "vcd": "/home/dev/protocol-emulator-asic/evidence/G2/g204-candidate-c-2026-11-09/i2c-nack-nack-chipsim/run-1/trace.vcd",
+    "waveform": "/home/dev/protocol-emulator-asic/evidence/G2/g204-candidate-c-2026-11-09/i2c-nack-nack-chipsim/run-1/waveform.json"
+  },
+  "tui": [
+    "chipsim",
+    "--vcd",
+    "/home/dev/protocol-emulator-asic/evidence/G2/g204-candidate-c-2026-11-09/i2c-nack-nack-chipsim/run-1/waveform.json"
+  ]
+}

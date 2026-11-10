@@ -1,0 +1,462 @@
+{
+  "format": "candidate-b64-experimental-v1",
+  "status": "assembled-not-execution-or-timing-qualified",
+  "architecture_id": null,
+  "image_format_revision": null,
+  "identifier_status": "experimental encoding; no assigned G1 transport identifiers",
+  "capacity_bytes": 256,
+  "image_bytes": 144,
+  "row_count": 18,
+  "entry_row": 0,
+  "entry_byte_offset": 0,
+  "crc16_ccitt_false": "7a4a",
+  "sha256": "d55098a801daa5dc86830be59ceca1f1e0f8953b2c5f514e757ae6507231a39a",
+  "byte_order": "little-endian eight-byte rows; hex is one physical-address byte per line",
+  "labels": {
+    "idle_load": {
+      "row": 0,
+      "byte_address": 0
+    },
+    "idle_drive": {
+      "row": 1,
+      "byte_address": 8
+    },
+    "setup": {
+      "row": 2,
+      "byte_address": 16
+    },
+    "start_load": {
+      "row": 3,
+      "byte_address": 24
+    },
+    "start_bit": {
+      "row": 4,
+      "byte_address": 32
+    },
+    "tx_load": {
+      "row": 5,
+      "byte_address": 40
+    },
+    "bit0": {
+      "row": 6,
+      "byte_address": 48
+    },
+    "bit1": {
+      "row": 7,
+      "byte_address": 56
+    },
+    "bit2": {
+      "row": 8,
+      "byte_address": 64
+    },
+    "bit3": {
+      "row": 9,
+      "byte_address": 72
+    },
+    "bit4": {
+      "row": 10,
+      "byte_address": 80
+    },
+    "bit5": {
+      "row": 11,
+      "byte_address": 88
+    },
+    "bit6": {
+      "row": 12,
+      "byte_address": 96
+    },
+    "bit7": {
+      "row": 13,
+      "byte_address": 104
+    },
+    "stop_load": {
+      "row": 14,
+      "byte_address": 112
+    },
+    "stop_bit": {
+      "row": 15,
+      "byte_address": 120
+    },
+    "byte_loop": {
+      "row": 16,
+      "byte_address": 128
+    }
+  },
+  "experiment": {
+    "purpose": "B64 UART TX 115200 8N1 LSB-first, 16 bytes"
+  },
+  "pin_policy": {},
+  "rows": [
+    {
+      "row": 0,
+      "byte_address": 0,
+      "label": "idle_load",
+      "kind": "DATA",
+      "word_hex": "20000001fe000000",
+      "bytes_hex": "000000fe01000020",
+      "fields": {
+        "due": 0,
+        "phase_reset": 0,
+        "flow": 0,
+        "target": 0,
+        "operation": 0,
+        "immediate": 255
+      },
+      "note": "shift=0xFF -> idle high"
+    },
+    {
+      "row": 1,
+      "byte_address": 8,
+      "label": "idle_drive",
+      "kind": "ACT",
+      "word_hex": "0000000000000120",
+      "bytes_hex": "2001000000000000",
+      "fields": {
+        "due": 0,
+        "phase_reset": 0,
+        "flow": 0,
+        "target": 0,
+        "W": 0,
+        "D": 0,
+        "O": 0,
+        "input_pin": 0,
+        "lsb_first": 1,
+        "serial_mode": 0,
+        "drive": 1
+      },
+      "note": "driven=1 (idle)"
+    },
+    {
+      "row": 2,
+      "byte_address": 16,
+      "label": "setup",
+      "kind": "SET",
+      "word_hex": "83000000c3000000",
+      "bytes_hex": "000000c300000083",
+      "fields": {
+        "target": 3,
+        "W": 0,
+        "D": 0,
+        "O": 0,
+        "route_write": 1,
+        "route_enable": 1,
+        "route_pin": 0,
+        "route_open_drain": 0,
+        "L0_write": 1,
+        "L0_value": 16,
+        "L1_write": 0,
+        "L1_value": 0,
+        "phase_reset": 0,
+        "wait_origin_reset": 0
+      },
+      "note": "route pin0 push-pull (TX), L0=16; pin=idle high"
+    },
+    {
+      "row": 3,
+      "byte_address": 24,
+      "label": "start_load",
+      "kind": "DATA",
+      "word_hex": "2000100000000000",
+      "bytes_hex": "0000000000100020",
+      "fields": {
+        "due": 0,
+        "phase_reset": 1,
+        "flow": 0,
+        "target": 0,
+        "operation": 0,
+        "immediate": 0
+      },
+      "note": "shift=0; set phase origin"
+    },
+    {
+      "row": 4,
+      "byte_address": 32,
+      "label": "start_bit",
+      "kind": "ACT",
+      "word_hex": "0015d00000000120",
+      "bytes_hex": "2001000000d01500",
+      "fields": {
+        "due": 174,
+        "phase_reset": 1,
+        "flow": 0,
+        "target": 0,
+        "W": 0,
+        "D": 0,
+        "O": 0,
+        "input_pin": 0,
+        "lsb_first": 1,
+        "serial_mode": 0,
+        "drive": 1
+      },
+      "note": "start bit (0)"
+    },
+    {
+      "row": 5,
+      "byte_address": 40,
+      "label": "tx_load",
+      "kind": "DATA",
+      "word_hex": "2000000200000000",
+      "bytes_hex": "0000000002000020",
+      "fields": {
+        "due": 0,
+        "phase_reset": 0,
+        "flow": 0,
+        "target": 0,
+        "operation": 1,
+        "immediate": 0
+      },
+      "note": "shift <= next TX byte"
+    },
+    {
+      "row": 6,
+      "byte_address": 48,
+      "label": "bit0",
+      "kind": "ACT",
+      "word_hex": "0015d000000001a0",
+      "bytes_hex": "a001000000d01500",
+      "fields": {
+        "due": 174,
+        "phase_reset": 1,
+        "flow": 0,
+        "target": 0,
+        "W": 0,
+        "D": 0,
+        "O": 0,
+        "input_pin": 0,
+        "lsb_first": 1,
+        "serial_mode": 2,
+        "drive": 1
+      },
+      "note": "data bit 0 (LSB-first)"
+    },
+    {
+      "row": 7,
+      "byte_address": 56,
+      "label": "bit1",
+      "kind": "ACT",
+      "word_hex": "0015d000000001a0",
+      "bytes_hex": "a001000000d01500",
+      "fields": {
+        "due": 174,
+        "phase_reset": 1,
+        "flow": 0,
+        "target": 0,
+        "W": 0,
+        "D": 0,
+        "O": 0,
+        "input_pin": 0,
+        "lsb_first": 1,
+        "serial_mode": 2,
+        "drive": 1
+      },
+      "note": "data bit 1 (LSB-first)"
+    },
+    {
+      "row": 8,
+      "byte_address": 64,
+      "label": "bit2",
+      "kind": "ACT",
+      "word_hex": "0015d000000001a0",
+      "bytes_hex": "a001000000d01500",
+      "fields": {
+        "due": 174,
+        "phase_reset": 1,
+        "flow": 0,
+        "target": 0,
+        "W": 0,
+        "D": 0,
+        "O": 0,
+        "input_pin": 0,
+        "lsb_first": 1,
+        "serial_mode": 2,
+        "drive": 1
+      },
+      "note": "data bit 2 (LSB-first)"
+    },
+    {
+      "row": 9,
+      "byte_address": 72,
+      "label": "bit3",
+      "kind": "ACT",
+      "word_hex": "0015d000000001a0",
+      "bytes_hex": "a001000000d01500",
+      "fields": {
+        "due": 174,
+        "phase_reset": 1,
+        "flow": 0,
+        "target": 0,
+        "W": 0,
+        "D": 0,
+        "O": 0,
+        "input_pin": 0,
+        "lsb_first": 1,
+        "serial_mode": 2,
+        "drive": 1
+      },
+      "note": "data bit 3 (LSB-first)"
+    },
+    {
+      "row": 10,
+      "byte_address": 80,
+      "label": "bit4",
+      "kind": "ACT",
+      "word_hex": "0015d000000001a0",
+      "bytes_hex": "a001000000d01500",
+      "fields": {
+        "due": 174,
+        "phase_reset": 1,
+        "flow": 0,
+        "target": 0,
+        "W": 0,
+        "D": 0,
+        "O": 0,
+        "input_pin": 0,
+        "lsb_first": 1,
+        "serial_mode": 2,
+        "drive": 1
+      },
+      "note": "data bit 4 (LSB-first)"
+    },
+    {
+      "row": 11,
+      "byte_address": 88,
+      "label": "bit5",
+      "kind": "ACT",
+      "word_hex": "0015d000000001a0",
+      "bytes_hex": "a001000000d01500",
+      "fields": {
+        "due": 174,
+        "phase_reset": 1,
+        "flow": 0,
+        "target": 0,
+        "W": 0,
+        "D": 0,
+        "O": 0,
+        "input_pin": 0,
+        "lsb_first": 1,
+        "serial_mode": 2,
+        "drive": 1
+      },
+      "note": "data bit 5 (LSB-first)"
+    },
+    {
+      "row": 12,
+      "byte_address": 96,
+      "label": "bit6",
+      "kind": "ACT",
+      "word_hex": "0015d000000001a0",
+      "bytes_hex": "a001000000d01500",
+      "fields": {
+        "due": 174,
+        "phase_reset": 1,
+        "flow": 0,
+        "target": 0,
+        "W": 0,
+        "D": 0,
+        "O": 0,
+        "input_pin": 0,
+        "lsb_first": 1,
+        "serial_mode": 2,
+        "drive": 1
+      },
+      "note": "data bit 6 (LSB-first)"
+    },
+    {
+      "row": 13,
+      "byte_address": 104,
+      "label": "bit7",
+      "kind": "ACT",
+      "word_hex": "0015d000000001a0",
+      "bytes_hex": "a001000000d01500",
+      "fields": {
+        "due": 174,
+        "phase_reset": 1,
+        "flow": 0,
+        "target": 0,
+        "W": 0,
+        "D": 0,
+        "O": 0,
+        "input_pin": 0,
+        "lsb_first": 1,
+        "serial_mode": 2,
+        "drive": 1
+      },
+      "note": "data bit 7 (LSB-first)"
+    },
+    {
+      "row": 14,
+      "byte_address": 112,
+      "label": "stop_load",
+      "kind": "DATA",
+      "word_hex": "2000000002000000",
+      "bytes_hex": "0000000200000020",
+      "fields": {
+        "due": 0,
+        "phase_reset": 0,
+        "flow": 0,
+        "target": 0,
+        "operation": 0,
+        "immediate": 1
+      },
+      "note": "shift=1 (stop=1); no phase_reset"
+    },
+    {
+      "row": 15,
+      "byte_address": 120,
+      "label": "stop_bit",
+      "kind": "ACT",
+      "word_hex": "0015d00000000120",
+      "bytes_hex": "2001000000d01500",
+      "fields": {
+        "due": 174,
+        "phase_reset": 1,
+        "flow": 0,
+        "target": 0,
+        "W": 0,
+        "D": 0,
+        "O": 0,
+        "input_pin": 0,
+        "lsb_first": 1,
+        "serial_mode": 0,
+        "drive": 1
+      },
+      "note": "stop bit (1)"
+    },
+    {
+      "row": 16,
+      "byte_address": 128,
+      "label": "byte_loop",
+      "kind": "ACT",
+      "word_hex": "0000043000000000",
+      "bytes_hex": "0000000030040000",
+      "fields": {
+        "due": 0,
+        "phase_reset": 0,
+        "flow": 2,
+        "target": 3,
+        "W": 0,
+        "D": 0,
+        "O": 0,
+        "input_pin": 0,
+        "lsb_first": 0,
+        "serial_mode": 0,
+        "drive": 0
+      },
+      "note": "next byte (re-load start)"
+    },
+    {
+      "row": 17,
+      "byte_address": 136,
+      "label": null,
+      "kind": "TERM",
+      "word_hex": "a010000000000000",
+      "bytes_hex": "00000000000010a0",
+      "fields": {
+        "fault": 0,
+        "reason": 1
+      },
+      "note": "done"
+    }
+  ],
+  "source": "/home/dev/protocol-emulator-asic/evidence/G2/g203-mapping-2026-11-09/uart-tx/program.json"
+}

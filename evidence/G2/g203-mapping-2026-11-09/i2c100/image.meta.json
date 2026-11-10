@@ -1,0 +1,473 @@
+{
+  "format": "candidate-b64-experimental-v1",
+  "status": "assembled-not-execution-or-timing-qualified",
+  "architecture_id": null,
+  "image_format_revision": null,
+  "identifier_status": "experimental encoding; no assigned G1 transport identifiers",
+  "capacity_bytes": 256,
+  "image_bytes": 152,
+  "row_count": 19,
+  "entry_row": 0,
+  "entry_byte_offset": 0,
+  "crc16_ccitt_false": "7921",
+  "sha256": "99a18a45a23543c802d9f3b497e0c02360d72720c4a7fbc2ebd56e4f2801c865",
+  "byte_order": "little-endian eight-byte rows; hex is one physical-address byte per line",
+  "labels": {
+    "setup": {
+      "row": 0,
+      "byte_address": 0
+    },
+    "lit1": {
+      "row": 1,
+      "byte_address": 8
+    },
+    "idle": {
+      "row": 2,
+      "byte_address": 16
+    },
+    "lit0": {
+      "row": 3,
+      "byte_address": 24
+    },
+    "start": {
+      "row": 4,
+      "byte_address": 32
+    },
+    "scl_lo0": {
+      "row": 5,
+      "byte_address": 40
+    },
+    "l1_reload": {
+      "row": 6,
+      "byte_address": 48
+    },
+    "tx_load": {
+      "row": 7,
+      "byte_address": 56
+    },
+    "sck_lo": {
+      "row": 8,
+      "byte_address": 64
+    },
+    "sck_hi": {
+      "row": 9,
+      "byte_address": 72
+    },
+    "ack_lit1": {
+      "row": 10,
+      "byte_address": 80
+    },
+    "ack_lo": {
+      "row": 11,
+      "byte_address": 88
+    },
+    "ack_hi": {
+      "row": 12,
+      "byte_address": 96
+    },
+    "byte_loop": {
+      "row": 13,
+      "byte_address": 104
+    },
+    "stop_lit0": {
+      "row": 14,
+      "byte_address": 112
+    },
+    "stop_sclhi": {
+      "row": 15,
+      "byte_address": 120
+    },
+    "stop_lit1": {
+      "row": 16,
+      "byte_address": 128
+    },
+    "stop": {
+      "row": 17,
+      "byte_address": 136
+    }
+  },
+  "experiment": {
+    "purpose": "B64 I2C 100 kHz master, 16 bytes, open-drain SDA, START/STOP/ACK"
+  },
+  "pin_policy": {},
+  "rows": [
+    {
+      "row": 0,
+      "byte_address": 0,
+      "label": "setup",
+      "kind": "SET",
+      "word_hex": "81030002cf000000",
+      "bytes_hex": "000000cf02000381",
+      "fields": {
+        "target": 1,
+        "W": 3,
+        "D": 0,
+        "O": 2,
+        "route_write": 1,
+        "route_enable": 1,
+        "route_pin": 1,
+        "route_open_drain": 1,
+        "L0_write": 1,
+        "L0_value": 16,
+        "L1_write": 0,
+        "L1_value": 0,
+        "phase_reset": 0,
+        "wait_origin_reset": 0
+      },
+      "note": "route SDA(p1) OD +OE(p1); SCL(p0) release(High); L0=16"
+    },
+    {
+      "row": 1,
+      "byte_address": 8,
+      "label": "lit1",
+      "kind": "DATA",
+      "word_hex": "2000000100000000",
+      "bytes_hex": "0000000001000020",
+      "fields": {
+        "due": 0,
+        "phase_reset": 0,
+        "flow": 0,
+        "target": 0,
+        "operation": 0,
+        "immediate": 128
+      },
+      "note": "shift[7]=1"
+    },
+    {
+      "row": 2,
+      "byte_address": 16,
+      "label": "idle",
+      "kind": "ACT",
+      "word_hex": "0000000010000020",
+      "bytes_hex": "2000001000000000",
+      "fields": {
+        "due": 0,
+        "phase_reset": 0,
+        "flow": 0,
+        "target": 0,
+        "W": 1,
+        "D": 0,
+        "O": 0,
+        "input_pin": 0,
+        "lsb_first": 0,
+        "serial_mode": 0,
+        "drive": 1
+      },
+      "note": "SCL High(release); SDA High(release) = idle"
+    },
+    {
+      "row": 3,
+      "byte_address": 24,
+      "label": "lit0",
+      "kind": "DATA",
+      "word_hex": "2000000000000000",
+      "bytes_hex": "0000000000000020",
+      "fields": {
+        "due": 0,
+        "phase_reset": 0,
+        "flow": 0,
+        "target": 0,
+        "operation": 0,
+        "immediate": 0
+      },
+      "note": "shift[7]=0"
+    },
+    {
+      "row": 4,
+      "byte_address": 32,
+      "label": "start",
+      "kind": "ACT",
+      "word_hex": "0000000010000020",
+      "bytes_hex": "2000001000000000",
+      "fields": {
+        "due": 0,
+        "phase_reset": 0,
+        "flow": 0,
+        "target": 0,
+        "W": 1,
+        "D": 0,
+        "O": 0,
+        "input_pin": 0,
+        "lsb_first": 0,
+        "serial_mode": 0,
+        "drive": 1
+      },
+      "note": "SDA Low while SCL High = START"
+    },
+    {
+      "row": 5,
+      "byte_address": 40,
+      "label": "scl_lo0",
+      "kind": "ACT",
+      "word_hex": "0000000010001000",
+      "bytes_hex": "0010001000000000",
+      "fields": {
+        "due": 0,
+        "phase_reset": 0,
+        "flow": 0,
+        "target": 0,
+        "W": 1,
+        "D": 0,
+        "O": 1,
+        "input_pin": 0,
+        "lsb_first": 0,
+        "serial_mode": 0,
+        "drive": 0
+      },
+      "note": "SCL Low (begin bit body)"
+    },
+    {
+      "row": 6,
+      "byte_address": 48,
+      "label": "l1_reload",
+      "kind": "DATA",
+      "word_hex": "2000000810000000",
+      "bytes_hex": "0000001008000020",
+      "fields": {
+        "due": 0,
+        "phase_reset": 0,
+        "flow": 0,
+        "target": 0,
+        "operation": 4,
+        "immediate": 8
+      },
+      "note": "L1=8"
+    },
+    {
+      "row": 7,
+      "byte_address": 56,
+      "label": "tx_load",
+      "kind": "DATA",
+      "word_hex": "2000100200000000",
+      "bytes_hex": "0000000002100020",
+      "fields": {
+        "due": 0,
+        "phase_reset": 1,
+        "flow": 0,
+        "target": 0,
+        "operation": 1,
+        "immediate": 0
+      },
+      "note": "shift<=byte"
+    },
+    {
+      "row": 8,
+      "byte_address": 64,
+      "label": "sck_lo",
+      "kind": "ACT",
+      "word_hex": "000c900010001020",
+      "bytes_hex": "2010001000900c00",
+      "fields": {
+        "due": 100,
+        "phase_reset": 1,
+        "flow": 0,
+        "target": 0,
+        "W": 1,
+        "D": 0,
+        "O": 1,
+        "input_pin": 0,
+        "lsb_first": 0,
+        "serial_mode": 0,
+        "drive": 1
+      },
+      "note": "SCL Low; SDA=shift[7]"
+    },
+    {
+      "row": 9,
+      "byte_address": 72,
+      "label": "sck_hi",
+      "kind": "ACT",
+      "word_hex": "000c968010000080",
+      "bytes_hex": "8000001080960c00",
+      "fields": {
+        "due": 100,
+        "phase_reset": 1,
+        "flow": 3,
+        "target": 8,
+        "W": 1,
+        "D": 0,
+        "O": 0,
+        "input_pin": 0,
+        "lsb_first": 0,
+        "serial_mode": 2,
+        "drive": 0
+      },
+      "note": "SCL High(release); advance; peer samples"
+    },
+    {
+      "row": 10,
+      "byte_address": 80,
+      "label": "ack_lit1",
+      "kind": "DATA",
+      "word_hex": "2000000100000000",
+      "bytes_hex": "0000000001000020",
+      "fields": {
+        "due": 0,
+        "phase_reset": 0,
+        "flow": 0,
+        "target": 0,
+        "operation": 0,
+        "immediate": 128
+      },
+      "note": "SDA High for ACK"
+    },
+    {
+      "row": 11,
+      "byte_address": 88,
+      "label": "ack_lo",
+      "kind": "ACT",
+      "word_hex": "0000000010001020",
+      "bytes_hex": "2010001000000000",
+      "fields": {
+        "due": 0,
+        "phase_reset": 0,
+        "flow": 0,
+        "target": 0,
+        "W": 1,
+        "D": 0,
+        "O": 1,
+        "input_pin": 0,
+        "lsb_first": 0,
+        "serial_mode": 0,
+        "drive": 1
+      },
+      "note": "ACK: SCL Low; SDA release(High)"
+    },
+    {
+      "row": 12,
+      "byte_address": 96,
+      "label": "ack_hi",
+      "kind": "ACT",
+      "word_hex": "000c900010000000",
+      "bytes_hex": "0000001000900c00",
+      "fields": {
+        "due": 100,
+        "phase_reset": 1,
+        "flow": 0,
+        "target": 0,
+        "W": 1,
+        "D": 0,
+        "O": 0,
+        "input_pin": 0,
+        "lsb_first": 0,
+        "serial_mode": 0,
+        "drive": 0
+      },
+      "note": "ACK: SCL High; master samples SDA"
+    },
+    {
+      "row": 13,
+      "byte_address": 104,
+      "label": "byte_loop",
+      "kind": "ACT",
+      "word_hex": "0000046000000000",
+      "bytes_hex": "0000000060040000",
+      "fields": {
+        "due": 0,
+        "phase_reset": 0,
+        "flow": 2,
+        "target": 6,
+        "W": 0,
+        "D": 0,
+        "O": 0,
+        "input_pin": 0,
+        "lsb_first": 0,
+        "serial_mode": 0,
+        "drive": 0
+      },
+      "note": "next byte"
+    },
+    {
+      "row": 14,
+      "byte_address": 112,
+      "label": "stop_lit0",
+      "kind": "DATA",
+      "word_hex": "2000000000000000",
+      "bytes_hex": "0000000000000020",
+      "fields": {
+        "due": 0,
+        "phase_reset": 0,
+        "flow": 0,
+        "target": 0,
+        "operation": 0,
+        "immediate": 0
+      },
+      "note": "SDA Low"
+    },
+    {
+      "row": 15,
+      "byte_address": 120,
+      "label": "stop_sclhi",
+      "kind": "ACT",
+      "word_hex": "0000000010000020",
+      "bytes_hex": "2000001000000000",
+      "fields": {
+        "due": 0,
+        "phase_reset": 0,
+        "flow": 0,
+        "target": 0,
+        "W": 1,
+        "D": 0,
+        "O": 0,
+        "input_pin": 0,
+        "lsb_first": 0,
+        "serial_mode": 0,
+        "drive": 1
+      },
+      "note": "SCL High; SDA Low"
+    },
+    {
+      "row": 16,
+      "byte_address": 128,
+      "label": "stop_lit1",
+      "kind": "DATA",
+      "word_hex": "2000000100000000",
+      "bytes_hex": "0000000001000020",
+      "fields": {
+        "due": 0,
+        "phase_reset": 0,
+        "flow": 0,
+        "target": 0,
+        "operation": 0,
+        "immediate": 128
+      },
+      "note": "SDA High"
+    },
+    {
+      "row": 17,
+      "byte_address": 136,
+      "label": "stop",
+      "kind": "ACT",
+      "word_hex": "0000000010000020",
+      "bytes_hex": "2000001000000000",
+      "fields": {
+        "due": 0,
+        "phase_reset": 0,
+        "flow": 0,
+        "target": 0,
+        "W": 1,
+        "D": 0,
+        "O": 0,
+        "input_pin": 0,
+        "lsb_first": 0,
+        "serial_mode": 0,
+        "drive": 1
+      },
+      "note": "SDA 0->1 while SCL High = STOP"
+    },
+    {
+      "row": 18,
+      "byte_address": 144,
+      "label": null,
+      "kind": "TERM",
+      "word_hex": "a010000000000000",
+      "bytes_hex": "00000000000010a0",
+      "fields": {
+        "fault": 0,
+        "reason": 1
+      },
+      "note": "done"
+    }
+  ],
+  "source": "/home/dev/protocol-emulator-asic/evidence/G2/g203-mapping-2026-11-09/i2c100/program.json"
+}

@@ -1,0 +1,576 @@
+{
+  "format": "candidate-b64-experimental-v1",
+  "status": "assembled-not-execution-or-timing-qualified",
+  "architecture_id": null,
+  "image_format_revision": null,
+  "identifier_status": "experimental encoding; no assigned G1 transport identifiers",
+  "capacity_bytes": 256,
+  "image_bytes": 176,
+  "row_count": 22,
+  "entry_row": 0,
+  "entry_byte_offset": 0,
+  "crc16_ccitt_false": "3dc8",
+  "sha256": "947061fe332d3cd08beeb49abf7865afdab36669e8b1a3087055ace6f0648d95",
+  "byte_order": "little-endian eight-byte rows; hex is one physical-address byte per line",
+  "labels": {
+    "setup": {
+      "row": 0,
+      "byte_address": 0
+    },
+    "tx_load": {
+      "row": 1,
+      "byte_address": 8
+    },
+    "sck_lo0": {
+      "row": 2,
+      "byte_address": 16
+    },
+    "sck_hi0": {
+      "row": 3,
+      "byte_address": 24
+    },
+    "sck_lo1": {
+      "row": 4,
+      "byte_address": 32
+    },
+    "sck_hi1": {
+      "row": 5,
+      "byte_address": 40
+    },
+    "sck_lo2": {
+      "row": 6,
+      "byte_address": 48
+    },
+    "sck_hi2": {
+      "row": 7,
+      "byte_address": 56
+    },
+    "sck_lo3": {
+      "row": 8,
+      "byte_address": 64
+    },
+    "sck_hi3": {
+      "row": 9,
+      "byte_address": 72
+    },
+    "sck_lo4": {
+      "row": 10,
+      "byte_address": 80
+    },
+    "sck_hi4": {
+      "row": 11,
+      "byte_address": 88
+    },
+    "sck_lo5": {
+      "row": 12,
+      "byte_address": 96
+    },
+    "sck_hi5": {
+      "row": 13,
+      "byte_address": 104
+    },
+    "sck_lo6": {
+      "row": 14,
+      "byte_address": 112
+    },
+    "sck_hi6": {
+      "row": 15,
+      "byte_address": 120
+    },
+    "sck_lo7": {
+      "row": 16,
+      "byte_address": 128
+    },
+    "sck_hi7": {
+      "row": 17,
+      "byte_address": 136
+    },
+    "rx_push": {
+      "row": 18,
+      "byte_address": 144
+    },
+    "byte_loop": {
+      "row": 19,
+      "byte_address": 152
+    },
+    "csn_high": {
+      "row": 20,
+      "byte_address": 160
+    }
+  },
+  "experiment": {
+    "purpose": "B64 SPI mode-3 (CPOL=1) full-duplex master, 16 bytes, ~1 MHz"
+  },
+  "pin_policy": {},
+  "rows": [
+    {
+      "row": 0,
+      "byte_address": 0,
+      "label": "setup",
+      "kind": "SET",
+      "word_hex": "810a000acb000000",
+      "bytes_hex": "000000cb0a000a81",
+      "fields": {
+        "target": 1,
+        "W": 10,
+        "D": 0,
+        "O": 10,
+        "route_write": 1,
+        "route_enable": 1,
+        "route_pin": 1,
+        "route_open_drain": 0,
+        "L0_write": 1,
+        "L0_value": 16,
+        "L1_write": 0,
+        "L1_value": 0,
+        "phase_reset": 0,
+        "wait_origin_reset": 0
+      },
+      "note": "route MOSI(p1) PP+OE; SCK(p0) release(HIGH idle); CSn(p3) low; L0=16"
+    },
+    {
+      "row": 1,
+      "byte_address": 8,
+      "label": "tx_load",
+      "kind": "DATA",
+      "word_hex": "2000100200000000",
+      "bytes_hex": "0000000002100020",
+      "fields": {
+        "due": 0,
+        "phase_reset": 1,
+        "flow": 0,
+        "target": 0,
+        "operation": 1,
+        "immediate": 0
+      },
+      "note": "shift<=byte; reset phase"
+    },
+    {
+      "row": 2,
+      "byte_address": 16,
+      "label": "sck_lo0",
+      "kind": "ACT",
+      "word_hex": "0001500010001020",
+      "bytes_hex": "2010001000500100",
+      "fields": {
+        "due": 10,
+        "phase_reset": 1,
+        "flow": 0,
+        "target": 0,
+        "W": 1,
+        "D": 0,
+        "O": 1,
+        "input_pin": 0,
+        "lsb_first": 0,
+        "serial_mode": 0,
+        "drive": 1
+      },
+      "note": "bit0 SCK fall; DRIVE MOSI"
+    },
+    {
+      "row": 3,
+      "byte_address": 24,
+      "label": "sck_hi0",
+      "kind": "ACT",
+      "word_hex": "0001500010000440",
+      "bytes_hex": "4004001000500100",
+      "fields": {
+        "due": 10,
+        "phase_reset": 1,
+        "flow": 0,
+        "target": 0,
+        "W": 1,
+        "D": 0,
+        "O": 0,
+        "input_pin": 2,
+        "lsb_first": 0,
+        "serial_mode": 1,
+        "drive": 0
+      },
+      "note": "bit0 SCK rise; SHIFT MISO"
+    },
+    {
+      "row": 4,
+      "byte_address": 32,
+      "label": "sck_lo1",
+      "kind": "ACT",
+      "word_hex": "0001500010001020",
+      "bytes_hex": "2010001000500100",
+      "fields": {
+        "due": 10,
+        "phase_reset": 1,
+        "flow": 0,
+        "target": 0,
+        "W": 1,
+        "D": 0,
+        "O": 1,
+        "input_pin": 0,
+        "lsb_first": 0,
+        "serial_mode": 0,
+        "drive": 1
+      },
+      "note": "bit1 SCK fall; DRIVE MOSI"
+    },
+    {
+      "row": 5,
+      "byte_address": 40,
+      "label": "sck_hi1",
+      "kind": "ACT",
+      "word_hex": "0001500010000440",
+      "bytes_hex": "4004001000500100",
+      "fields": {
+        "due": 10,
+        "phase_reset": 1,
+        "flow": 0,
+        "target": 0,
+        "W": 1,
+        "D": 0,
+        "O": 0,
+        "input_pin": 2,
+        "lsb_first": 0,
+        "serial_mode": 1,
+        "drive": 0
+      },
+      "note": "bit1 SCK rise; SHIFT MISO"
+    },
+    {
+      "row": 6,
+      "byte_address": 48,
+      "label": "sck_lo2",
+      "kind": "ACT",
+      "word_hex": "0001500010001020",
+      "bytes_hex": "2010001000500100",
+      "fields": {
+        "due": 10,
+        "phase_reset": 1,
+        "flow": 0,
+        "target": 0,
+        "W": 1,
+        "D": 0,
+        "O": 1,
+        "input_pin": 0,
+        "lsb_first": 0,
+        "serial_mode": 0,
+        "drive": 1
+      },
+      "note": "bit2 SCK fall; DRIVE MOSI"
+    },
+    {
+      "row": 7,
+      "byte_address": 56,
+      "label": "sck_hi2",
+      "kind": "ACT",
+      "word_hex": "0001500010000440",
+      "bytes_hex": "4004001000500100",
+      "fields": {
+        "due": 10,
+        "phase_reset": 1,
+        "flow": 0,
+        "target": 0,
+        "W": 1,
+        "D": 0,
+        "O": 0,
+        "input_pin": 2,
+        "lsb_first": 0,
+        "serial_mode": 1,
+        "drive": 0
+      },
+      "note": "bit2 SCK rise; SHIFT MISO"
+    },
+    {
+      "row": 8,
+      "byte_address": 64,
+      "label": "sck_lo3",
+      "kind": "ACT",
+      "word_hex": "0001500010001020",
+      "bytes_hex": "2010001000500100",
+      "fields": {
+        "due": 10,
+        "phase_reset": 1,
+        "flow": 0,
+        "target": 0,
+        "W": 1,
+        "D": 0,
+        "O": 1,
+        "input_pin": 0,
+        "lsb_first": 0,
+        "serial_mode": 0,
+        "drive": 1
+      },
+      "note": "bit3 SCK fall; DRIVE MOSI"
+    },
+    {
+      "row": 9,
+      "byte_address": 72,
+      "label": "sck_hi3",
+      "kind": "ACT",
+      "word_hex": "0001500010000440",
+      "bytes_hex": "4004001000500100",
+      "fields": {
+        "due": 10,
+        "phase_reset": 1,
+        "flow": 0,
+        "target": 0,
+        "W": 1,
+        "D": 0,
+        "O": 0,
+        "input_pin": 2,
+        "lsb_first": 0,
+        "serial_mode": 1,
+        "drive": 0
+      },
+      "note": "bit3 SCK rise; SHIFT MISO"
+    },
+    {
+      "row": 10,
+      "byte_address": 80,
+      "label": "sck_lo4",
+      "kind": "ACT",
+      "word_hex": "0001500010001020",
+      "bytes_hex": "2010001000500100",
+      "fields": {
+        "due": 10,
+        "phase_reset": 1,
+        "flow": 0,
+        "target": 0,
+        "W": 1,
+        "D": 0,
+        "O": 1,
+        "input_pin": 0,
+        "lsb_first": 0,
+        "serial_mode": 0,
+        "drive": 1
+      },
+      "note": "bit4 SCK fall; DRIVE MOSI"
+    },
+    {
+      "row": 11,
+      "byte_address": 88,
+      "label": "sck_hi4",
+      "kind": "ACT",
+      "word_hex": "0001500010000440",
+      "bytes_hex": "4004001000500100",
+      "fields": {
+        "due": 10,
+        "phase_reset": 1,
+        "flow": 0,
+        "target": 0,
+        "W": 1,
+        "D": 0,
+        "O": 0,
+        "input_pin": 2,
+        "lsb_first": 0,
+        "serial_mode": 1,
+        "drive": 0
+      },
+      "note": "bit4 SCK rise; SHIFT MISO"
+    },
+    {
+      "row": 12,
+      "byte_address": 96,
+      "label": "sck_lo5",
+      "kind": "ACT",
+      "word_hex": "0001500010001020",
+      "bytes_hex": "2010001000500100",
+      "fields": {
+        "due": 10,
+        "phase_reset": 1,
+        "flow": 0,
+        "target": 0,
+        "W": 1,
+        "D": 0,
+        "O": 1,
+        "input_pin": 0,
+        "lsb_first": 0,
+        "serial_mode": 0,
+        "drive": 1
+      },
+      "note": "bit5 SCK fall; DRIVE MOSI"
+    },
+    {
+      "row": 13,
+      "byte_address": 104,
+      "label": "sck_hi5",
+      "kind": "ACT",
+      "word_hex": "0001500010000440",
+      "bytes_hex": "4004001000500100",
+      "fields": {
+        "due": 10,
+        "phase_reset": 1,
+        "flow": 0,
+        "target": 0,
+        "W": 1,
+        "D": 0,
+        "O": 0,
+        "input_pin": 2,
+        "lsb_first": 0,
+        "serial_mode": 1,
+        "drive": 0
+      },
+      "note": "bit5 SCK rise; SHIFT MISO"
+    },
+    {
+      "row": 14,
+      "byte_address": 112,
+      "label": "sck_lo6",
+      "kind": "ACT",
+      "word_hex": "0001500010001020",
+      "bytes_hex": "2010001000500100",
+      "fields": {
+        "due": 10,
+        "phase_reset": 1,
+        "flow": 0,
+        "target": 0,
+        "W": 1,
+        "D": 0,
+        "O": 1,
+        "input_pin": 0,
+        "lsb_first": 0,
+        "serial_mode": 0,
+        "drive": 1
+      },
+      "note": "bit6 SCK fall; DRIVE MOSI"
+    },
+    {
+      "row": 15,
+      "byte_address": 120,
+      "label": "sck_hi6",
+      "kind": "ACT",
+      "word_hex": "0001500010000440",
+      "bytes_hex": "4004001000500100",
+      "fields": {
+        "due": 10,
+        "phase_reset": 1,
+        "flow": 0,
+        "target": 0,
+        "W": 1,
+        "D": 0,
+        "O": 0,
+        "input_pin": 2,
+        "lsb_first": 0,
+        "serial_mode": 1,
+        "drive": 0
+      },
+      "note": "bit6 SCK rise; SHIFT MISO"
+    },
+    {
+      "row": 16,
+      "byte_address": 128,
+      "label": "sck_lo7",
+      "kind": "ACT",
+      "word_hex": "0001500010001020",
+      "bytes_hex": "2010001000500100",
+      "fields": {
+        "due": 10,
+        "phase_reset": 1,
+        "flow": 0,
+        "target": 0,
+        "W": 1,
+        "D": 0,
+        "O": 1,
+        "input_pin": 0,
+        "lsb_first": 0,
+        "serial_mode": 0,
+        "drive": 1
+      },
+      "note": "bit7 SCK fall; DRIVE MOSI"
+    },
+    {
+      "row": 17,
+      "byte_address": 136,
+      "label": "sck_hi7",
+      "kind": "ACT",
+      "word_hex": "0001500010000440",
+      "bytes_hex": "4004001000500100",
+      "fields": {
+        "due": 10,
+        "phase_reset": 1,
+        "flow": 0,
+        "target": 0,
+        "W": 1,
+        "D": 0,
+        "O": 0,
+        "input_pin": 2,
+        "lsb_first": 0,
+        "serial_mode": 1,
+        "drive": 0
+      },
+      "note": "bit7 SCK rise; SHIFT MISO"
+    },
+    {
+      "row": 18,
+      "byte_address": 144,
+      "label": "rx_push",
+      "kind": "DATA",
+      "word_hex": "2000000400000000",
+      "bytes_hex": "0000000004000020",
+      "fields": {
+        "due": 0,
+        "phase_reset": 0,
+        "flow": 0,
+        "target": 0,
+        "operation": 2,
+        "immediate": 0
+      },
+      "note": "push received byte"
+    },
+    {
+      "row": 19,
+      "byte_address": 152,
+      "label": "byte_loop",
+      "kind": "ACT",
+      "word_hex": "0000041000000000",
+      "bytes_hex": "0000000010040000",
+      "fields": {
+        "due": 0,
+        "phase_reset": 0,
+        "flow": 2,
+        "target": 1,
+        "W": 0,
+        "D": 0,
+        "O": 0,
+        "input_pin": 0,
+        "lsb_first": 0,
+        "serial_mode": 0,
+        "drive": 0
+      },
+      "note": "next byte"
+    },
+    {
+      "row": 20,
+      "byte_address": 160,
+      "label": "csn_high",
+      "kind": "ACT",
+      "word_hex": "0000000080808000",
+      "bytes_hex": "0080808000000000",
+      "fields": {
+        "due": 0,
+        "phase_reset": 0,
+        "flow": 0,
+        "target": 0,
+        "W": 8,
+        "D": 8,
+        "O": 8,
+        "input_pin": 0,
+        "lsb_first": 0,
+        "serial_mode": 0,
+        "drive": 0
+      },
+      "note": "CSn high (SCK stays High idle)"
+    },
+    {
+      "row": 21,
+      "byte_address": 168,
+      "label": null,
+      "kind": "TERM",
+      "word_hex": "a010000000000000",
+      "bytes_hex": "00000000000010a0",
+      "fields": {
+        "fault": 0,
+        "reason": 1
+      },
+      "note": "done"
+    }
+  ],
+  "source": "/home/dev/protocol-emulator-asic/evidence/G2/g203-mapping-2026-11-09/spi3/program.json"
+}

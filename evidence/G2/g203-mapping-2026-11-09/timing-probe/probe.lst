@@ -1,0 +1,23 @@
+# Candidate-B experimental 64-bit rows; not a timing/execution pass
+# 56 bytes; entry byte 0; CRC 4cfc
+# row byte 64-bit-word       physical bytes (lowest address first) label/kind
+00 000 0000100010101000 00 10 10 10 00 10 00 00 p0 ACT
+    {"D": 1, "O": 1, "W": 1, "drive": 0, "due": 0, "flow": 0, "input_pin": 0, "lsb_first": 0, "phase_reset": 1, "serial_mode": 0, "target": 0}
+    # fire at run start, sets phase origin
+01 008 0001500010101000 00 10 10 10 00 50 01 00 p1 ACT
+    {"D": 1, "O": 1, "W": 1, "drive": 0, "due": 10, "flow": 0, "input_pin": 0, "lsb_first": 0, "phase_reset": 1, "serial_mode": 0, "target": 0}
+    # +10
+02 010 0002900010101000 00 10 10 10 00 90 02 00 p2 ACT
+    {"D": 1, "O": 1, "W": 1, "drive": 0, "due": 20, "flow": 0, "input_pin": 0, "lsb_first": 0, "phase_reset": 1, "serial_mode": 0, "target": 0}
+    # +20
+03 018 0001500010101000 00 10 10 10 00 50 01 00 p3 ACT
+    {"D": 1, "O": 1, "W": 1, "drive": 0, "due": 10, "flow": 0, "input_pin": 0, "lsb_first": 0, "phase_reset": 1, "serial_mode": 0, "target": 0}
+    # +10 (relative to p2)
+04 020 0000000010101000 00 10 10 10 00 00 00 00 p4 ACT
+    {"D": 1, "O": 1, "W": 1, "drive": 0, "due": 0, "flow": 0, "input_pin": 0, "lsb_first": 0, "phase_reset": 0, "serial_mode": 0, "target": 0}
+    # immediate, no phase_reset
+05 028 0000000010101000 00 10 10 10 00 00 00 00 p5 ACT
+    {"D": 1, "O": 1, "W": 1, "drive": 0, "due": 0, "flow": 0, "input_pin": 0, "lsb_first": 0, "phase_reset": 0, "serial_mode": 0, "target": 0}
+    # immediate
+06 030 a010000000000000 00 00 00 00 00 00 10 a0 - TERM
+    {"fault": 0, "reason": 1}

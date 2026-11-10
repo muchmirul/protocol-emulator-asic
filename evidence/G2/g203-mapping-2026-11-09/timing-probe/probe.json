@@ -1,0 +1,71 @@
+{
+ "format": "candidate-b64-experimental-v1",
+ "entry": 0,
+ "experiment": {
+  "purpose": "B64 due/phase_origin timing probe"
+ },
+ "rows": [
+  {
+   "kind": "ACT",
+   "label": "p0",
+   "W": 1,
+   "D": 1,
+   "O": 1,
+   "due": 0,
+   "phase_reset": 1,
+   "note": "fire at run start, sets phase origin"
+  },
+  {
+   "kind": "ACT",
+   "label": "p1",
+   "W": 1,
+   "D": 1,
+   "O": 1,
+   "due": 10,
+   "phase_reset": 1,
+   "note": "+10"
+  },
+  {
+   "kind": "ACT",
+   "label": "p2",
+   "W": 1,
+   "D": 1,
+   "O": 1,
+   "due": 20,
+   "phase_reset": 1,
+   "note": "+20"
+  },
+  {
+   "kind": "ACT",
+   "label": "p3",
+   "W": 1,
+   "D": 1,
+   "O": 1,
+   "due": 10,
+   "phase_reset": 1,
+   "note": "+10 (relative to p2)"
+  },
+  {
+   "kind": "ACT",
+   "label": "p4",
+   "W": 1,
+   "D": 1,
+   "O": 1,
+   "due": 0,
+   "note": "immediate, no phase_reset"
+  },
+  {
+   "kind": "ACT",
+   "label": "p5",
+   "W": 1,
+   "D": 1,
+   "O": 1,
+   "due": 0,
+   "note": "immediate"
+  },
+  {
+   "kind": "TERM",
+   "reason": "COMPLETE"
+  }
+ ]
+}

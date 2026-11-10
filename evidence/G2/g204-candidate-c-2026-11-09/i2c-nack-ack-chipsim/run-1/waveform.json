@@ -1,0 +1,238 @@
+{
+  "format": "chipsim-waveform",
+  "version": 1,
+  "timescale": {
+    "magnitude": "1",
+    "unit": "ps"
+  },
+  "signals": [
+    {
+      "id": "tb.raw_pins",
+      "width": 8,
+      "type": "wire",
+      "code": "!",
+      "range": "[7:0]"
+    }
+  ],
+  "events": [
+    {
+      "time": "0",
+      "changes": {
+        "tb.raw_pins": "XXXXXXXX"
+      }
+    },
+    {
+      "time": "25000",
+      "changes": {
+        "tb.raw_pins": "11111111"
+      }
+    },
+    {
+      "time": "13025000",
+      "changes": {
+        "tb.raw_pins": "11111101"
+      }
+    },
+    {
+      "time": "14925000",
+      "changes": {
+        "tb.raw_pins": "11111100"
+      }
+    },
+    {
+      "time": "18275000",
+      "changes": {
+        "tb.raw_pins": "11111101"
+      }
+    },
+    {
+      "time": "19525000",
+      "changes": {
+        "tb.raw_pins": "11111100"
+      }
+    },
+    {
+      "time": "20775000",
+      "changes": {
+        "tb.raw_pins": "11111101"
+      }
+    },
+    {
+      "time": "22025000",
+      "changes": {
+        "tb.raw_pins": "11111100"
+      }
+    },
+    {
+      "time": "23275000",
+      "changes": {
+        "tb.raw_pins": "11111101"
+      }
+    },
+    {
+      "time": "24525000",
+      "changes": {
+        "tb.raw_pins": "11111100"
+      }
+    },
+    {
+      "time": "25775000",
+      "changes": {
+        "tb.raw_pins": "11111101"
+      }
+    },
+    {
+      "time": "27025000",
+      "changes": {
+        "tb.raw_pins": "11111100"
+      }
+    },
+    {
+      "time": "28275000",
+      "changes": {
+        "tb.raw_pins": "11111101"
+      }
+    },
+    {
+      "time": "29525000",
+      "changes": {
+        "tb.raw_pins": "11111110"
+      }
+    },
+    {
+      "time": "30775000",
+      "changes": {
+        "tb.raw_pins": "11111111"
+      }
+    },
+    {
+      "time": "32025000",
+      "changes": {
+        "tb.raw_pins": "11111100"
+      }
+    },
+    {
+      "time": "33275000",
+      "changes": {
+        "tb.raw_pins": "11111101"
+      }
+    },
+    {
+      "time": "34525000",
+      "changes": {
+        "tb.raw_pins": "11111110"
+      }
+    },
+    {
+      "time": "35775000",
+      "changes": {
+        "tb.raw_pins": "11111111"
+      }
+    },
+    {
+      "time": "37975000",
+      "changes": {
+        "tb.raw_pins": "11111100"
+      }
+    },
+    {
+      "time": "39975000",
+      "changes": {
+        "tb.raw_pins": "11111101"
+      }
+    },
+    {
+      "time": "42825000",
+      "changes": {
+        "tb.raw_pins": "11111110"
+      }
+    },
+    {
+      "time": "43825000",
+      "changes": {
+        "tb.raw_pins": "11111100"
+      }
+    },
+    {
+      "time": "44825000",
+      "changes": {
+        "tb.raw_pins": "11111101"
+      }
+    },
+    {
+      "time": "45825000",
+      "changes": {
+        "tb.raw_pins": "11111111"
+      }
+    },
+    {
+      "time": "46850000",
+      "changes": {}
+    }
+  ],
+  "origin": {
+    "name": "G2.04 C128 I2C conditional NACK/ACK - ack run (chipsim supporting run)",
+    "sha256": "9181fa8e768cfee8ef32cd3e900652dd2f1f1d641af5a58333885bfc3f928e4e",
+    "project": {
+      "format": "chipsim-hdl-project",
+      "version": 1,
+      "name": "G2.04 C128 I2C conditional NACK/ACK - ack run (chipsim supporting run)",
+      "language": "verilog",
+      "standard": "2012",
+      "sources": [
+        "dut/g2_record_fetch.sv",
+        "dut/g2_ac_scalar_decode.sv",
+        "dut/g2_ac_serial_payload.sv",
+        "dut/g2_ac_pins.sv",
+        "dut/g2_c128.sv",
+        "tb_chipsim.sv"
+      ],
+      "top": "tb",
+      "assets": [
+        "image.hex"
+      ],
+      "waveform": "trace.vcd",
+      "timeoutMs": 120000,
+      "includeDirs": [],
+      "parameters": {}
+    },
+    "sources": [
+      {
+        "file": "dut/g2_record_fetch.sv",
+        "bytes": 7256,
+        "sha256": "197b805d23d834724d05fde53a02679e79c5635fc63e7b20d31e87be57815150"
+      },
+      {
+        "file": "dut/g2_ac_scalar_decode.sv",
+        "bytes": 6488,
+        "sha256": "a7c3c95166c83d1dea9d067e2cadf1fdf7cc4369b8b5f895196ae9c62394b7e4"
+      },
+      {
+        "file": "dut/g2_ac_serial_payload.sv",
+        "bytes": 7231,
+        "sha256": "647f631c7a39e278e787f81fd95ab49093946767b72924be250293c6135acf84"
+      },
+      {
+        "file": "dut/g2_ac_pins.sv",
+        "bytes": 5006,
+        "sha256": "00c2aee19a1d8e23af1893825e36dc217cda977d7ff1d99c5d750587029d19f4"
+      },
+      {
+        "file": "dut/g2_c128.sv",
+        "bytes": 21371,
+        "sha256": "1ff81bd578b7334f0573c4c83f8de8d17367d7932b4acc80924ac247ee89a253"
+      },
+      {
+        "file": "tb_chipsim.sv",
+        "bytes": 6967,
+        "sha256": "cc75eb6dd4152d28889db4433e91e126f50decaf08b2bb2c428d7630e2ce76e7"
+      },
+      {
+        "file": "image.hex",
+        "bytes": 720,
+        "sha256": "928a8cb7ecbe53b0e676575fc5de16f033c89c410b18aa4a70bb6456f0de6b14"
+      }
+    ]
+  },
+  "semantics": "Final dumped values per timestamp; waveform replay does not execute HDL or retain delta-cycle/source-step history."
+}

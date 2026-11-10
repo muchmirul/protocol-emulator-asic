@@ -1,0 +1,66 @@
+{
+  "format": "candidate-b64-experimental-v1",
+  "status": "assembled-not-execution-or-timing-qualified",
+  "architecture_id": null,
+  "image_format_revision": null,
+  "identifier_status": "experimental encoding; no assigned G1 transport identifiers",
+  "capacity_bytes": 256,
+  "image_bytes": 16,
+  "row_count": 2,
+  "entry_row": 0,
+  "entry_byte_offset": 0,
+  "crc16_ccitt_false": "1105",
+  "sha256": "1a112ef8d0d012aa1571bdfc54bf9a91e064660c6469b7bdbbf1acbbc4166117",
+  "byte_order": "little-endian eight-byte rows; hex is one physical-address byte per line",
+  "labels": {
+    "setup": {
+      "row": 0,
+      "byte_address": 0
+    }
+  },
+  "experiment": {
+    "purpose": "minimal I2C probe"
+  },
+  "pin_policy": {},
+  "rows": [
+    {
+      "row": 0,
+      "byte_address": 0,
+      "label": "setup",
+      "kind": "SET",
+      "word_hex": "81030002cf000000",
+      "bytes_hex": "000000cf02000381",
+      "fields": {
+        "target": 1,
+        "W": 3,
+        "D": 0,
+        "O": 2,
+        "route_write": 1,
+        "route_enable": 1,
+        "route_pin": 1,
+        "route_open_drain": 1,
+        "L0_write": 1,
+        "L0_value": 16,
+        "L1_write": 0,
+        "L1_value": 0,
+        "phase_reset": 0,
+        "wait_origin_reset": 0
+      },
+      "note": ""
+    },
+    {
+      "row": 1,
+      "byte_address": 8,
+      "label": null,
+      "kind": "TERM",
+      "word_hex": "a010000000000000",
+      "bytes_hex": "00000000000010a0",
+      "fields": {
+        "fault": 0,
+        "reason": 1
+      },
+      "note": "done"
+    }
+  ],
+  "source": "/home/dev/protocol-emulator-asic/evidence/G2/g203-mapping-2026-11-09/i2c100/prog_min.json"
+}

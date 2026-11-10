@@ -1,0 +1,254 @@
+{
+ "schema": "g202-a32-uart-tx-program-v1",
+ "case": "uart-tx-2byte",
+ "note": "A32 full-baseline UART TX mapping, 8N1 LSB-first, exact 174-tick bit interval at nominal 50ns clock (114942.5 baud, -0.228% vs 115200). Row cost model: 7 ticks/row (fetch pipeline) + N for WAIT N. Spans: start=NS+35, data=ND+21, D7->stop=ND+21, stop->start=NT+28, NS=139 ND=153 NT=146 => every bit exactly 174 ticks, start-to-start exactly 1740, symmetric start falling edges (both at a DRIVE row after LIT 0x00). Final stop bit = NT+7+7 = 160 ticks then pin released high (END). Loop supports up to 16 bytes via LSET loop0.",
+ "clock_ps": 50000,
+ "bit_ticks": 174,
+ "image_bytes": 256,
+ "entry_row": 0,
+ "tx_bytes": [
+  165,
+  90
+ ],
+ "initial_value": 1,
+ "initial_oe": 1,
+ "drive_allow": 1,
+ "open_drain": 0,
+ "tx_pin": 0,
+ "rows": [
+  {
+   "op": 17,
+   "next": 1,
+   "stamp": 0,
+   "arg": 40000
+  },
+  {
+   "op": 12,
+   "next": 2,
+   "stamp": 0,
+   "arg": 4
+  },
+  {
+   "op": 3,
+   "next": 3,
+   "stamp": 0,
+   "arg": 1
+  },
+  {
+   "op": 6,
+   "next": 4,
+   "stamp": 0,
+   "arg": 1
+  },
+  {
+   "op": 2,
+   "next": 5,
+   "stamp": 0,
+   "arg": 40
+  },
+  {
+   "op": 3,
+   "next": 6,
+   "stamp": 0,
+   "arg": 0
+  },
+  {
+   "op": 6,
+   "next": 7,
+   "stamp": 0,
+   "arg": 1
+  },
+  {
+   "op": 20,
+   "next": 8,
+   "stamp": 0,
+   "arg": 8897
+  },
+  {
+   "op": 4,
+   "next": 9,
+   "stamp": 0,
+   "arg": 0
+  },
+  {
+   "op": 0,
+   "next": 10,
+   "stamp": 0,
+   "arg": 0
+  },
+  {
+   "op": 5,
+   "next": 11,
+   "stamp": 0,
+   "arg": 0
+  },
+  {
+   "op": 6,
+   "next": 12,
+   "stamp": 0,
+   "arg": 1
+  },
+  {
+   "op": 20,
+   "next": 13,
+   "stamp": 0,
+   "arg": 9793
+  },
+  {
+   "op": 7,
+   "next": 14,
+   "stamp": 0,
+   "arg": 16
+  },
+  {
+   "op": 6,
+   "next": 15,
+   "stamp": 0,
+   "arg": 1
+  },
+  {
+   "op": 20,
+   "next": 16,
+   "stamp": 0,
+   "arg": 9793
+  },
+  {
+   "op": 7,
+   "next": 17,
+   "stamp": 0,
+   "arg": 16
+  },
+  {
+   "op": 6,
+   "next": 18,
+   "stamp": 0,
+   "arg": 1
+  },
+  {
+   "op": 20,
+   "next": 19,
+   "stamp": 0,
+   "arg": 9793
+  },
+  {
+   "op": 7,
+   "next": 20,
+   "stamp": 0,
+   "arg": 16
+  },
+  {
+   "op": 6,
+   "next": 21,
+   "stamp": 0,
+   "arg": 1
+  },
+  {
+   "op": 20,
+   "next": 22,
+   "stamp": 0,
+   "arg": 9793
+  },
+  {
+   "op": 7,
+   "next": 23,
+   "stamp": 0,
+   "arg": 16
+  },
+  {
+   "op": 6,
+   "next": 24,
+   "stamp": 0,
+   "arg": 1
+  },
+  {
+   "op": 20,
+   "next": 25,
+   "stamp": 0,
+   "arg": 9793
+  },
+  {
+   "op": 7,
+   "next": 26,
+   "stamp": 0,
+   "arg": 16
+  },
+  {
+   "op": 6,
+   "next": 27,
+   "stamp": 0,
+   "arg": 1
+  },
+  {
+   "op": 20,
+   "next": 28,
+   "stamp": 0,
+   "arg": 9793
+  },
+  {
+   "op": 7,
+   "next": 29,
+   "stamp": 0,
+   "arg": 16
+  },
+  {
+   "op": 6,
+   "next": 30,
+   "stamp": 0,
+   "arg": 1
+  },
+  {
+   "op": 20,
+   "next": 31,
+   "stamp": 0,
+   "arg": 9793
+  },
+  {
+   "op": 7,
+   "next": 32,
+   "stamp": 0,
+   "arg": 16
+  },
+  {
+   "op": 6,
+   "next": 33,
+   "stamp": 0,
+   "arg": 1
+  },
+  {
+   "op": 20,
+   "next": 34,
+   "stamp": 0,
+   "arg": 9793
+  },
+  {
+   "op": 3,
+   "next": 35,
+   "stamp": 0,
+   "arg": 255
+  },
+  {
+   "op": 6,
+   "next": 36,
+   "stamp": 0,
+   "arg": 1
+  },
+  {
+   "op": 20,
+   "next": 37,
+   "stamp": 0,
+   "arg": 9345
+  },
+  {
+   "op": 13,
+   "next": 38,
+   "stamp": 0,
+   "arg": 10
+  },
+  {
+   "op": 21,
+   "next": 38,
+   "stamp": 0,
+   "arg": 1
+  }
+ ]
+}

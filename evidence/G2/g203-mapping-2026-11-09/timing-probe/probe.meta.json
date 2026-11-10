@@ -1,0 +1,193 @@
+{
+  "format": "candidate-b64-experimental-v1",
+  "status": "assembled-not-execution-or-timing-qualified",
+  "architecture_id": null,
+  "image_format_revision": null,
+  "identifier_status": "experimental encoding; no assigned G1 transport identifiers",
+  "capacity_bytes": 256,
+  "image_bytes": 56,
+  "row_count": 7,
+  "entry_row": 0,
+  "entry_byte_offset": 0,
+  "crc16_ccitt_false": "4cfc",
+  "sha256": "501681172926b64b5da68859c6afe3e11bebd7c26615f5375ae9a9adaa507388",
+  "byte_order": "little-endian eight-byte rows; hex is one physical-address byte per line",
+  "labels": {
+    "p0": {
+      "row": 0,
+      "byte_address": 0
+    },
+    "p1": {
+      "row": 1,
+      "byte_address": 8
+    },
+    "p2": {
+      "row": 2,
+      "byte_address": 16
+    },
+    "p3": {
+      "row": 3,
+      "byte_address": 24
+    },
+    "p4": {
+      "row": 4,
+      "byte_address": 32
+    },
+    "p5": {
+      "row": 5,
+      "byte_address": 40
+    }
+  },
+  "experiment": {
+    "purpose": "B64 due/phase_origin timing probe"
+  },
+  "pin_policy": {},
+  "rows": [
+    {
+      "row": 0,
+      "byte_address": 0,
+      "label": "p0",
+      "kind": "ACT",
+      "word_hex": "0000100010101000",
+      "bytes_hex": "0010101000100000",
+      "fields": {
+        "due": 0,
+        "phase_reset": 1,
+        "flow": 0,
+        "target": 0,
+        "W": 1,
+        "D": 1,
+        "O": 1,
+        "input_pin": 0,
+        "lsb_first": 0,
+        "serial_mode": 0,
+        "drive": 0
+      },
+      "note": "fire at run start, sets phase origin"
+    },
+    {
+      "row": 1,
+      "byte_address": 8,
+      "label": "p1",
+      "kind": "ACT",
+      "word_hex": "0001500010101000",
+      "bytes_hex": "0010101000500100",
+      "fields": {
+        "due": 10,
+        "phase_reset": 1,
+        "flow": 0,
+        "target": 0,
+        "W": 1,
+        "D": 1,
+        "O": 1,
+        "input_pin": 0,
+        "lsb_first": 0,
+        "serial_mode": 0,
+        "drive": 0
+      },
+      "note": "+10"
+    },
+    {
+      "row": 2,
+      "byte_address": 16,
+      "label": "p2",
+      "kind": "ACT",
+      "word_hex": "0002900010101000",
+      "bytes_hex": "0010101000900200",
+      "fields": {
+        "due": 20,
+        "phase_reset": 1,
+        "flow": 0,
+        "target": 0,
+        "W": 1,
+        "D": 1,
+        "O": 1,
+        "input_pin": 0,
+        "lsb_first": 0,
+        "serial_mode": 0,
+        "drive": 0
+      },
+      "note": "+20"
+    },
+    {
+      "row": 3,
+      "byte_address": 24,
+      "label": "p3",
+      "kind": "ACT",
+      "word_hex": "0001500010101000",
+      "bytes_hex": "0010101000500100",
+      "fields": {
+        "due": 10,
+        "phase_reset": 1,
+        "flow": 0,
+        "target": 0,
+        "W": 1,
+        "D": 1,
+        "O": 1,
+        "input_pin": 0,
+        "lsb_first": 0,
+        "serial_mode": 0,
+        "drive": 0
+      },
+      "note": "+10 (relative to p2)"
+    },
+    {
+      "row": 4,
+      "byte_address": 32,
+      "label": "p4",
+      "kind": "ACT",
+      "word_hex": "0000000010101000",
+      "bytes_hex": "0010101000000000",
+      "fields": {
+        "due": 0,
+        "phase_reset": 0,
+        "flow": 0,
+        "target": 0,
+        "W": 1,
+        "D": 1,
+        "O": 1,
+        "input_pin": 0,
+        "lsb_first": 0,
+        "serial_mode": 0,
+        "drive": 0
+      },
+      "note": "immediate, no phase_reset"
+    },
+    {
+      "row": 5,
+      "byte_address": 40,
+      "label": "p5",
+      "kind": "ACT",
+      "word_hex": "0000000010101000",
+      "bytes_hex": "0010101000000000",
+      "fields": {
+        "due": 0,
+        "phase_reset": 0,
+        "flow": 0,
+        "target": 0,
+        "W": 1,
+        "D": 1,
+        "O": 1,
+        "input_pin": 0,
+        "lsb_first": 0,
+        "serial_mode": 0,
+        "drive": 0
+      },
+      "note": "immediate"
+    },
+    {
+      "row": 6,
+      "byte_address": 48,
+      "label": null,
+      "kind": "TERM",
+      "word_hex": "a010000000000000",
+      "bytes_hex": "00000000000010a0",
+      "fields": {
+        "fault": 0,
+        "reason": 1
+      },
+      "note": ""
+    }
+  ],
+  "source": "/home/dev/protocol-emulator-asic/evidence/G2/g203-mapping-2026-11-09/timing-probe/probe.json"
+}

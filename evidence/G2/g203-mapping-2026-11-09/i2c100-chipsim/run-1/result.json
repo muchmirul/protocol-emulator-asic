@@ -1,0 +1,110 @@
+{
+  "format": "chipsim-hdl-result",
+  "version": 1,
+  "ok": true,
+  "root": "/home/dev/protocol-emulator-asic/evidence/G2/g203-mapping-2026-11-09/i2c100-chipsim/run-1",
+  "project": {
+    "format": "chipsim-hdl-project",
+    "version": 1,
+    "name": "G2.03 B64 I2C 100 kHz (chipsim supporting run)",
+    "language": "verilog",
+    "standard": "2012",
+    "sources": [
+      "dut/g2_serial_slice.sv",
+      "dut/g2_b64.sv",
+      "tb_b64_i2c100_chipsim.sv"
+    ],
+    "top": "tb",
+    "assets": [
+      "image.hex"
+    ],
+    "waveform": "trace.vcd",
+    "timeoutMs": 120000,
+    "includeDirs": [],
+    "parameters": {}
+  },
+  "sources": [
+    {
+      "file": "dut/g2_serial_slice.sv",
+      "bytes": 1245,
+      "sha256": "1d51a3d3ff154882e80fc77fd682ff99ae617122d9d66facdb94ef70aa5cc1f4"
+    },
+    {
+      "file": "dut/g2_b64.sv",
+      "bytes": 16048,
+      "sha256": "fc9e90d4717e9437d1753fec85fd23cc405ac95f131355300d7a0ebff5b5a6af"
+    },
+    {
+      "file": "tb_b64_i2c100_chipsim.sv",
+      "bytes": 4907,
+      "sha256": "b49d512e814177f3710b5c792c8a3ea7d05ef2c423526b5ef5f5c2c6ccecaa5e"
+    },
+    {
+      "file": "image.hex",
+      "bytes": 456,
+      "sha256": "efd7d69503c98ff962f84625225dc135a7b5f98c86eaa33a659d877caade6524"
+    }
+  ],
+  "tools": [
+    {
+      "command": "iverilog",
+      "available": true,
+      "version": "Icarus Verilog version 12.0 (stable) ()",
+      "reason": null
+    },
+    {
+      "command": "vvp",
+      "available": true,
+      "version": "Icarus Verilog runtime version 12.0 (stable) ()",
+      "reason": null
+    }
+  ],
+  "stages": [
+    {
+      "stage": "compile",
+      "ok": true,
+      "command": "iverilog",
+      "args": [
+        "-g2012",
+        "-s",
+        "tb",
+        "-o",
+        "/home/dev/protocol-emulator-asic/evidence/G2/g203-mapping-2026-11-09/i2c100-chipsim/run-1/simulation.vvp",
+        "./dut/g2_serial_slice.sv",
+        "./dut/g2_b64.sv",
+        "./tb_b64_i2c100_chipsim.sv"
+      ],
+      "code": 0,
+      "signal": null,
+      "reason": null,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "stage": "simulate",
+      "ok": true,
+      "command": "vvp",
+      "args": [
+        "-n",
+        "/home/dev/protocol-emulator-asic/evidence/G2/g203-mapping-2026-11-09/i2c100-chipsim/run-1/simulation.vvp"
+      ],
+      "code": 0,
+      "signal": null,
+      "reason": null,
+      "stdout": "VCD info: dumpfile trace.vcd opened for output.\nACT 10 pc=0 kind=4 scl=1 sda=1 driven=0\nPEER START\nACT 19 pc=1 kind=1 scl=1 sda=0 driven=0\nACT 28 pc=2 kind=0 scl=1 sda=0 driven=0\nPEER STOP\nACT 37 pc=3 kind=1 scl=1 sda=1 driven=1\nACT 46 pc=4 kind=0 scl=1 sda=1 driven=1\nPEER START\nACT 55 pc=5 kind=0 scl=1 sda=0 driven=0\nACT 64 pc=6 kind=1 scl=0 sda=0 driven=0\nACT 75 pc=7 kind=1 scl=0 sda=0 driven=0\nACT 175 pc=8 kind=0 scl=0 sda=0 driven=0\nACT 275 pc=9 kind=0 scl=0 sda=0 driven=0\nACT 375 pc=8 kind=0 scl=1 sda=0 driven=0\nACT 475 pc=9 kind=0 scl=0 sda=0 driven=0\nACT 575 pc=8 kind=0 scl=1 sda=0 driven=0\nACT 675 pc=9 kind=0 scl=0 sda=0 driven=0\nACT 775 pc=8 kind=0 scl=1 sda=0 driven=0\nACT 875 pc=9 kind=0 scl=0 sda=0 driven=0\nACT 975 pc=8 kind=0 scl=1 sda=0 driven=0\nACT 1075 pc=9 kind=0 scl=0 sda=0 driven=0\nACT 1175 pc=8 kind=0 scl=1 sda=0 driven=0\nACT 1275 pc=9 kind=0 scl=0 sda=0 driven=0\nACT 1375 pc=8 kind=0 scl=1 sda=0 driven=0\nACT 1475 pc=9 kind=0 scl=0 sda=0 driven=0\nACT 1575 pc=8 kind=0 scl=1 sda=0 driven=0\nACT 1675 pc=9 kind=0 scl=0 sda=0 driven=0\nACT 1676 pc=10 kind=1 scl=1 sda=0 driven=0\nACT 1685 pc=11 kind=0 scl=1 sda=0 driven=0\nACT 1775 pc=12 kind=0 scl=0 sda=1 driven=1\nACT 1776 pc=13 kind=0 scl=1 sda=1 driven=1\nCAP 0=00 ack=1\nACT 1785 pc=6 kind=1 scl=1 sda=1 driven=1\nACT 1796 pc=7 kind=1 scl=1 sda=1 driven=1\nACT 1896 pc=8 kind=0 scl=1 sda=1 driven=1\nACT 1996 pc=9 kind=0 scl=0 sda=1 driven=1\nACT 2096 pc=8 kind=0 scl=1 sda=1 driven=1\nACT 2196 pc=9 kind=0 scl=0 sda=1 driven=1\nACT 2296 pc=8 kind=0 scl=1 sda=1 driven=1\nACT 2396 pc=9 kind=0 scl=0 sda=1 driven=1\nACT 2496 pc=8 kind=0 scl=1 sda=1 driven=1\nACT 2596 pc=9 kind=0 scl=0 sda=1 driven=1\nACT 2696 pc=8 kind=0 scl=1 sda=1 driven=1\nACT 2796 pc=9 kind=0 scl=0 sda=1 driven=1\nACT 2896 pc=8 kind=0 scl=1 sda=1 driven=1\nACT 2996 pc=9 kind=0 scl=0 sda=1 driven=1\nACT 3096 pc=8 kind=0 scl=1 sda=1 driven=1\nACT 3196 pc=9 kind=0 scl=0 sda=1 driven=1\nACT 3296 pc=8 kind=0 scl=1 sda=1 driven=1\nACT 3396 pc=9 kind=0 scl=0 sda=1 driven=1\nACT 3397 pc=10 kind=1 scl=1 sda=1 driven=1\nACT 3406 pc=11 kind=0 scl=1 sda=1 driven=1\nACT 3496 pc=12 kind=0 scl=0 sda=1 driven=1\nCAP 1=ff ack=1\nACT 3497 pc=13 kind=0 scl=1 sda=1 driven=1\nACT 3506 pc=6 kind=1 scl=1 sda=1 driven=1\nACT 3517 pc=7 kind=1 scl=1 sda=1 driven=1\nACT 3617 pc=8 kind=0 scl=1 sda=1 driven=1\nACT 3717 pc=9 kind=0 scl=0 sda=1 driven=1\nACT 3817 pc=8 kind=0 scl=1 sda=1 driven=1\nACT 3917 pc=9 kind=0 scl=0 sda=0 driven=0\nACT 4017 pc=8 kind=0 scl=1 sda=0 driven=0\nACT 4117 pc=9 kind=0 scl=0 sda=1 driven=1\nACT 4217 pc=8 kind=0 scl=1 sda=1 driven=1\nACT 4317 pc=9 kind=0 scl=0 sda=0 driven=0\nACT 4417 pc=8 kind=0 scl=1 sda=0 driven=0\nACT 4517 pc=9 kind=0 scl=0 sda=0 driven=0\nACT 4617 pc=8 kind=0 scl=1 sda=0 driven=0\nACT 4717 pc=9 kind=0 scl=0 sda=1 driven=1\nACT 4817 pc=8 kind=0 scl=1 sda=1 driven=1\nACT 4917 pc=9 kind=0 scl=0 sda=0 driven=0\nACT 5017 pc=8 kind=0 scl=1 sda=0 driven=0\nACT 5117 pc=9 kind=0 scl=0 sda=1 driven=1\nACT 5118 pc=10 kind=1 scl=1 sda=1 driven=1\nACT 5127 pc=11 kind=0 scl=1 sda=1 driven=1\nACT 5217 pc=12 kind=0 scl=0 sda=1 driven=1\nACT 5218 pc=13 kind=0 scl=1 sda=1 driven=1\nCAP 2=a5 ack=1\nACT 5227 pc=6 kind=1 scl=1 sda=1 driven=1\nACT 5238 pc=7 kind=1 scl=1 sda=1 driven=1\nACT 5338 pc=8 kind=0 scl=1 sda=1 driven=1\nACT 5438 pc=9 kind=0 scl=0 sda=0 driven=0\nACT 5538 pc=8 kind=0 scl=1 sda=0 driven=0\nACT 5638 pc=9 kind=0 scl=0 sda=1 driven=1\nACT 5738 pc=8 kind=0 scl=1 sda=1 driven=1\nACT 5838 pc=9 kind=0 scl=0 sda=0 driven=0\nACT 5938 pc=8 kind=0 scl=1 sda=0 driven=0\nACT 6038 pc=9 kind=0 scl=0 sda=1 driven=1\nACT 6138 pc=8 kind=0 scl=1 sda=1 driven=1\nACT 6238 pc=9 kind=0 scl=0 sda=1 driven=1\nACT 6338 pc=8 kind=0 scl=1 sda=1 driven=1\nACT 6438 pc=9 kind=0 scl=0 sda=0 driven=0\nACT 6538 pc=8 kind=0 scl=1 sda=0 driven=0\nACT 6638 pc=9 kind=0 scl=0 sda=1 driven=1\nACT 6738 pc=8 kind=0 scl=1 sda=1 driven=1\nACT 6838 pc=9 kind=0 scl=0 sda=0 driven=0\nACT 6839 pc=10 kind=1 scl=1 sda=0 driven=0\nACT 6848 pc=11 kind=0 scl=1 sda=0 driven=0\nACT 6938 pc=12 kind=0 scl=0 sda=1 driven=1\nCAP 3=5a ack=1\nACT 6939 pc=13 kind=0 scl=1 sda=1 driven=1\nACT 6948 pc=6 kind=1 scl=1 sda=1 driven=1\nACT 6959 pc=7 kind=1 scl=1 sda=1 driven=1\nACT 7059 pc=8 kind=0 scl=1 sda=1 driven=1\nACT 7159 pc=9 kind=0 scl=0 sda=0 driven=0\nACT 7259 pc=8 kind=0 scl=1 sda=0 driven=0\nACT 7359 pc=9 kind=0 scl=0 sda=0 driven=0\nACT 7459 pc=8 kind=0 scl=1 sda=0 driven=0\nACT 7559 pc=9 kind=0 scl=0 sda=0 driven=0\nACT 7659 pc=8 kind=0 scl=1 sda=0 driven=0\nACT 7759 pc=9 kind=0 scl=0 sda=0 driven=0\nACT 7859 pc=8 kind=0 scl=1 sda=0 driven=0\nACT 7959 pc=9 kind=0 scl=0 sda=1 driven=1\nACT 8059 pc=8 kind=0 scl=1 sda=1 driven=1\nACT 8159 pc=9 kind=0 scl=0 sda=1 driven=1\nACT 8259 pc=8 kind=0 scl=1 sda=1 driven=1\nACT 8359 pc=9 kind=0 scl=0 sda=1 driven=1\nACT 8459 pc=8 kind=0 scl=1 sda=1 driven=1\nACT 8559 pc=9 kind=0 scl=0 sda=1 driven=1\nACT 8560 pc=10 kind=1 scl=1 sda=1 driven=1\nACT 8569 pc=11 kind=0 scl=1 sda=1 driven=1\nACT 8659 pc=12 kind=0 scl=0 sda=1 driven=1\nACT 8660 pc=13 kind=0 scl=1 sda=1 driven=1\nCAP 4=0f ack=1\nACT 8669 pc=6 kind=1 scl=1 sda=1 driven=1\nACT 8680 pc=7 kind=1 scl=1 sda=1 driven=1\nACT 8780 pc=8 kind=0 scl=1 sda=1 driven=1\nACT 8880 pc=9 kind=0 scl=0 sda=1 driven=1\nACT 8980 pc=8 kind=0 scl=1 sda=1 driven=1\nACT 9080 pc=9 kind=0 scl=0 sda=1 driven=1\nACT 9180 pc=8 kind=0 scl=1 sda=1 driven=1\nACT 9280 pc=9 kind=0 scl=0 sda=1 driven=1\nACT 9380 pc=8 kind=0 scl=1 sda=1 driven=1\nACT 9480 pc=9 kind=0 scl=0 sda=1 driven=1\nACT 9580 pc=8 kind=0 scl=1 sda=1 driven=1\nACT 9680 pc=9 kind=0 scl=0 sda=0 driven=0\nACT 9780 pc=8 kind=0 scl=1 sda=0 driven=0\nACT 9880 pc=9 kind=0 scl=0 sda=0 driven=0\nACT 9980 pc=8 kind=0 scl=1 sda=0 driven=0\nACT 10080 pc=9 kind=0 scl=0 sda=0 driven=0\nACT 10180 pc=8 kind=0 scl=1 sda=0 driven=0\nACT 10280 pc=9 kind=0 scl=0 sda=0 driven=0\nACT 10281 pc=10 kind=1 scl=1 sda=0 driven=0\nACT 10290 pc=11 kind=0 scl=1 sda=0 driven=0\nACT 10380 pc=12 kind=0 scl=0 sda=1 driven=1\nCAP 5=f0 ack=1\nACT 10381 pc=13 kind=0 scl=1 sda=1 driven=1\nACT 10390 pc=6 kind=1 scl=1 sda=1 driven=1\nACT 10401 pc=7 kind=1 scl=1 sda=1 driven=1\nACT 10501 pc=8 kind=0 scl=1 sda=1 driven=1\nACT 10601 pc=9 kind=0 scl=0 sda=1 driven=1\nACT 10701 pc=8 kind=0 scl=1 sda=1 driven=1\nACT 10801 pc=9 kind=0 scl=0 sda=0 driven=0\nACT 10901 pc=8 kind=0 scl=1 sda=0 driven=0\nACT 11001 pc=9 kind=0 scl=0 sda=0 driven=0\nACT 11101 pc=8 kind=0 scl=1 sda=0 driven=0\nACT 11201 pc=9 kind=0 scl=0 sda=0 driven=0\nACT 11301 pc=8 kind=0 scl=1 sda=0 driven=0\nACT 11401 pc=9 kind=0 scl=0 sda=0 driven=0\nACT 11501 pc=8 kind=0 scl=1 sda=0 driven=0\nACT 11601 pc=9 kind=0 scl=0 sda=0 driven=0\nACT 11701 pc=8 kind=0 scl=1 sda=0 driven=0\nACT 11801 pc=9 kind=0 scl=0 sda=0 driven=0\nACT 11901 pc=8 kind=0 scl=1 sda=0 driven=0\nACT 12001 pc=9 kind=0 scl=0 sda=1 driven=1\nACT 12002 pc=10 kind=1 scl=1 sda=1 driven=1\nACT 12011 pc=11 kind=0 scl=1 sda=1 driven=1\nACT 12101 pc=12 kind=0 scl=0 sda=1 driven=1\nACT 12102 pc=13 kind=0 scl=1 sda=1 driven=1\nCAP 6=81 ack=1\nACT 12111 pc=6 kind=1 scl=1 sda=1 driven=1\nACT 12122 pc=7 kind=1 scl=1 sda=1 driven=1\nACT 12222 pc=8 kind=0 scl=1 sda=1 driven=1\nACT 12322 pc=9 kind=0 scl=0 sda=0 driven=0\nACT 12422 pc=8 kind=0 scl=1 sda=0 driven=0\nACT 12522 pc=9 kind=0 scl=0 sda=1 driven=1\nACT 12622 pc=8 kind=0 scl=1 sda=1 driven=1\nACT 12722 pc=9 kind=0 scl=0 sda=1 driven=1\nACT 12822 pc=8 kind=0 scl=1 sda=1 driven=1\nACT 12922 pc=9 kind=0 scl=0 sda=1 driven=1\nACT 13022 pc=8 kind=0 scl=1 sda=1 driven=1\nACT 13122 pc=9 kind=0 scl=0 sda=1 driven=1\nACT 13222 pc=8 kind=0 scl=1 sda=1 driven=1\nACT 13322 pc=9 kind=0 scl=0 sda=1 driven=1\nACT 13422 pc=8 kind=0 scl=1 sda=1 driven=1\nACT 13522 pc=9 kind=0 scl=0 sda=1 driven=1\nACT 13622 pc=8 kind=0 scl=1 sda=1 driven=1\nACT 13722 pc=9 kind=0 scl=0 sda=0 driven=0\nACT 13723 pc=10 kind=1 scl=1 sda=0 driven=0\nACT 13732 pc=11 kind=0 scl=1 sda=0 driven=0\nACT 13822 pc=12 kind=0 scl=0 sda=1 driven=1\nCAP 7=7e ack=1\nACT 13823 pc=13 kind=0 scl=1 sda=1 driven=1\nACT 13832 pc=6 kind=1 scl=1 sda=1 driven=1\nACT 13843 pc=7 kind=1 scl=1 sda=1 driven=1\nACT 13943 pc=8 kind=0 scl=1 sda=1 driven=1\nACT 14043 pc=9 kind=0 scl=0 sda=0 driven=0\nACT 14143 pc=8 kind=0 scl=1 sda=0 driven=0\nACT 14243 pc=9 kind=0 scl=0 sda=0 driven=0\nACT 14343 pc=8 kind=0 scl=1 sda=0 driven=0\nACT 14443 pc=9 kind=0 scl=0 sda=1 driven=1\nACT 14543 pc=8 kind=0 scl=1 sda=1 driven=1\nACT 14643 pc=9 kind=0 scl=0 sda=1 driven=1\nACT 14743 pc=8 kind=0 scl=1 sda=1 driven=1\nACT 14843 pc=9 kind=0 scl=0 sda=1 driven=1\nACT 14943 pc=8 kind=0 scl=1 sda=1 driven=1\nACT 15043 pc=9 kind=0 scl=0 sda=1 driven=1\nACT 15143 pc=8 kind=0 scl=1 sda=1 driven=1\nACT 15243 pc=9 kind=0 scl=0 sda=0 driven=0\nACT 15343 pc=8 kind=0 scl=1 sda=0 driven=0\nACT 15443 pc=9 kind=0 scl=0 sda=0 driven=0\nACT 15444 pc=10 kind=1 scl=1 sda=0 driven=0\nACT 15453 pc=11 kind=0 scl=1 sda=0 driven=0\nACT 15543 pc=12 kind=0 scl=0 sda=1 driven=1\nACT 15544 pc=13 kind=0 scl=1 sda=1 driven=1\nCAP 8=3c ack=1\nACT 15553 pc=6 kind=1 scl=1 sda=1 driven=1\nACT 15564 pc=7 kind=1 scl=1 sda=1 driven=1\nACT 15664 pc=8 kind=0 scl=1 sda=1 driven=1\nACT 15764 pc=9 kind=0 scl=0 sda=1 driven=1\nACT 15864 pc=8 kind=0 scl=1 sda=1 driven=1\nACT 15964 pc=9 kind=0 scl=0 sda=1 driven=1\nACT 16064 pc=8 kind=0 scl=1 sda=1 driven=1\nACT 16164 pc=9 kind=0 scl=0 sda=0 driven=0\nACT 16264 pc=8 kind=0 scl=1 sda=0 driven=0\nACT 16364 pc=9 kind=0 scl=0 sda=0 driven=0\nACT 16464 pc=8 kind=0 scl=1 sda=0 driven=0\nACT 16564 pc=9 kind=0 scl=0 sda=0 driven=0\nACT 16664 pc=8 kind=0 scl=1 sda=0 driven=0\nACT 16764 pc=9 kind=0 scl=0 sda=0 driven=0\nACT 16864 pc=8 kind=0 scl=1 sda=0 driven=0\nACT 16964 pc=9 kind=0 scl=0 sda=1 driven=1\nACT 17064 pc=8 kind=0 scl=1 sda=1 driven=1\nACT 17164 pc=9 kind=0 scl=0 sda=1 driven=1\nACT 17165 pc=10 kind=1 scl=1 sda=1 driven=1\nACT 17174 pc=11 kind=0 scl=1 sda=1 driven=1\nACT 17264 pc=12 kind=0 scl=0 sda=1 driven=1\nCAP 9=c3 ack=1\nACT 17265 pc=13 kind=0 scl=1 sda=1 driven=1\nACT 17274 pc=6 kind=1 scl=1 sda=1 driven=1\nACT 17285 pc=7 kind=1 scl=1 sda=1 driven=1\nACT 17385 pc=8 kind=0 scl=1 sda=1 driven=1\nACT 17485 pc=9 kind=0 scl=0 sda=0 driven=0\nACT 17585 pc=8 kind=0 scl=1 sda=0 driven=0\nACT 17685 pc=9 kind=0 scl=0 sda=1 driven=1\nACT 17785 pc=8 kind=0 scl=1 sda=1 driven=1\nACT 17885 pc=9 kind=0 scl=0 sda=0 driven=0\nACT 17985 pc=8 kind=0 scl=1 sda=0 driven=0\nACT 18085 pc=9 kind=0 scl=0 sda=1 driven=1\nACT 18185 pc=8 kind=0 scl=1 sda=1 driven=1\nACT 18285 pc=9 kind=0 scl=0 sda=0 driven=0\nACT 18385 pc=8 kind=0 scl=1 sda=0 driven=0\nACT 18485 pc=9 kind=0 scl=0 sda=1 driven=1\nACT 18585 pc=8 kind=0 scl=1 sda=1 driven=1\nACT 18685 pc=9 kind=0 scl=0 sda=0 driven=0\nACT 18785 pc=8 kind=0 scl=1 sda=0 driven=0\nACT 18885 pc=9 kind=0 scl=0 sda=1 driven=1\nACT 18886 pc=10 kind=1 scl=1 sda=1 driven=1\nACT 18895 pc=11 kind=0 scl=1 sda=1 driven=1\nACT 18985 pc=12 kind=0 scl=0 sda=1 driven=1\nACT 18986 pc=13 kind=0 scl=1 sda=1 driven=1\nCAP 10=55 ack=1\nACT 18995 pc=6 kind=1 scl=1 sda=1 driven=1\nACT 19006 pc=7 kind=1 scl=1 sda=1 driven=1\nACT 19106 pc=8 kind=0 scl=1 sda=1 driven=1\nACT 19206 pc=9 kind=0 scl=0 sda=1 driven=1\nACT 19306 pc=8 kind=0 scl=1 sda=1 driven=1\nACT 19406 pc=9 kind=0 scl=0 sda=0 driven=0\nACT 19506 pc=8 kind=0 scl=1 sda=0 driven=0\nACT 19606 pc=9 kind=0 scl=0 sda=1 driven=1\nACT 19706 pc=8 kind=0 scl=1 sda=1 driven=1\nACT 19806 pc=9 kind=0 scl=0 sda=0 driven=0\nACT 19906 pc=8 kind=0 scl=1 sda=0 driven=0\nACT 20006 pc=9 kind=0 scl=0 sda=1 driven=1\nACT 20106 pc=8 kind=0 scl=1 sda=1 driven=1\nACT 20206 pc=9 kind=0 scl=0 sda=0 driven=0\nACT 20306 pc=8 kind=0 scl=1 sda=0 driven=0\nACT 20406 pc=9 kind=0 scl=0 sda=1 driven=1\nACT 20506 pc=8 kind=0 scl=1 sda=1 driven=1\nACT 20606 pc=9 kind=0 scl=0 sda=0 driven=0\nACT 20607 pc=10 kind=1 scl=1 sda=0 driven=0\nACT 20616 pc=11 kind=0 scl=1 sda=0 driven=0\nACT 20706 pc=12 kind=0 scl=0 sda=1 driven=1\nCAP 11=aa ack=1\nACT 20707 pc=13 kind=0 scl=1 sda=1 driven=1\nACT 20716 pc=6 kind=1 scl=1 sda=1 driven=1\nACT 20727 pc=7 kind=1 scl=1 sda=1 driven=1\nACT 20827 pc=8 kind=0 scl=1 sda=1 driven=1\nACT 20927 pc=9 kind=0 scl=0 sda=0 driven=0\nACT 21027 pc=8 kind=0 scl=1 sda=0 driven=0\nACT 21127 pc=9 kind=0 scl=0 sda=0 driven=0\nACT 21227 pc=8 kind=0 scl=1 sda=0 driven=0\nACT 21327 pc=9 kind=0 scl=0 sda=0 driven=0\nACT 21427 pc=8 kind=0 scl=1 sda=0 driven=0\nACT 21527 pc=9 kind=0 scl=0 sda=0 driven=0\nACT 21627 pc=8 kind=0 scl=1 sda=0 driven=0\nACT 21727 pc=9 kind=0 scl=0 sda=0 driven=0\nACT 21827 pc=8 kind=0 scl=1 sda=0 driven=0\nACT 21927 pc=9 kind=0 scl=0 sda=0 driven=0\nACT 22027 pc=8 kind=0 scl=1 sda=0 driven=0\nACT 22127 pc=9 kind=0 scl=0 sda=0 driven=0\nACT 22227 pc=8 kind=0 scl=1 sda=0 driven=0\nACT 22327 pc=9 kind=0 scl=0 sda=1 driven=1\nACT 22328 pc=10 kind=1 scl=1 sda=1 driven=1\nACT 22337 pc=11 kind=0 scl=1 sda=1 driven=1\nACT 22427 pc=12 kind=0 scl=0 sda=1 driven=1\nACT 22428 pc=13 kind=0 scl=1 sda=1 driven=1\nCAP 12=01 ack=1\nACT 22437 pc=6 kind=1 scl=1 sda=1 driven=1\nACT 22448 pc=7 kind=1 scl=1 sda=1 driven=1\nACT 22548 pc=8 kind=0 scl=1 sda=1 driven=1\nACT 22648 pc=9 kind=0 scl=0 sda=1 driven=1\nACT 22748 pc=8 kind=0 scl=1 sda=1 driven=1\nACT 22848 pc=9 kind=0 scl=0 sda=1 driven=1\nACT 22948 pc=8 kind=0 scl=1 sda=1 driven=1\nACT 23048 pc=9 kind=0 scl=0 sda=1 driven=1\nACT 23148 pc=8 kind=0 scl=1 sda=1 driven=1\nACT 23248 pc=9 kind=0 scl=0 sda=1 driven=1\nACT 23348 pc=8 kind=0 scl=1 sda=1 driven=1\nACT 23448 pc=9 kind=0 scl=0 sda=1 driven=1\nACT 23548 pc=8 kind=0 scl=1 sda=1 driven=1\nACT 23648 pc=9 kind=0 scl=0 sda=1 driven=1\nACT 23748 pc=8 kind=0 scl=1 sda=1 driven=1\nACT 23848 pc=9 kind=0 scl=0 sda=1 driven=1\nACT 23948 pc=8 kind=0 scl=1 sda=1 driven=1\nACT 24048 pc=9 kind=0 scl=0 sda=0 driven=0\nACT 24049 pc=10 kind=1 scl=1 sda=0 driven=0\nACT 24058 pc=11 kind=0 scl=1 sda=0 driven=0\nACT 24148 pc=12 kind=0 scl=0 sda=1 driven=1\nCAP 13=fe ack=1\nACT 24149 pc=13 kind=0 scl=1 sda=1 driven=1\nACT 24158 pc=6 kind=1 scl=1 sda=1 driven=1\nACT 24169 pc=7 kind=1 scl=1 sda=1 driven=1\nACT 24269 pc=8 kind=0 scl=1 sda=1 driven=1\nACT 24369 pc=9 kind=0 scl=0 sda=0 driven=0\nACT 24469 pc=8 kind=0 scl=1 sda=0 driven=0\nACT 24569 pc=9 kind=0 scl=0 sda=0 driven=0\nACT 24669 pc=8 kind=0 scl=1 sda=0 driven=0\nACT 24769 pc=9 kind=0 scl=0 sda=1 driven=1\nACT 24869 pc=8 kind=0 scl=1 sda=1 driven=1\nACT 24969 pc=9 kind=0 scl=0 sda=0 driven=0\nACT 25069 pc=8 kind=0 scl=1 sda=0 driven=0\nACT 25169 pc=9 kind=0 scl=0 sda=1 driven=1\nACT 25269 pc=8 kind=0 scl=1 sda=1 driven=1\nACT 25369 pc=9 kind=0 scl=0 sda=1 driven=1\nACT 25469 pc=8 kind=0 scl=1 sda=1 driven=1\nACT 25569 pc=9 kind=0 scl=0 sda=0 driven=0\nACT 25669 pc=8 kind=0 scl=1 sda=0 driven=0\nACT 25769 pc=9 kind=0 scl=0 sda=1 driven=1\nACT 25770 pc=10 kind=1 scl=1 sda=1 driven=1\nACT 25779 pc=11 kind=0 scl=1 sda=1 driven=1\nACT 25869 pc=12 kind=0 scl=0 sda=1 driven=1\nACT 25870 pc=13 kind=0 scl=1 sda=1 driven=1\nCAP 14=2d ack=1\nACT 25879 pc=6 kind=1 scl=1 sda=1 driven=1\nACT 25890 pc=7 kind=1 scl=1 sda=1 driven=1\nACT 25990 pc=8 kind=0 scl=1 sda=1 driven=1\nACT 26090 pc=9 kind=0 scl=0 sda=1 driven=1\nACT 26190 pc=8 kind=0 scl=1 sda=1 driven=1\nACT 26290 pc=9 kind=0 scl=0 sda=1 driven=1\nACT 26390 pc=8 kind=0 scl=1 sda=1 driven=1\nACT 26490 pc=9 kind=0 scl=0 sda=0 driven=0\nACT 26590 pc=8 kind=0 scl=1 sda=0 driven=0\nACT 26690 pc=9 kind=0 scl=0 sda=1 driven=1\nACT 26790 pc=8 kind=0 scl=1 sda=1 driven=1\nACT 26890 pc=9 kind=0 scl=0 sda=0 driven=0\nACT 26990 pc=8 kind=0 scl=1 sda=0 driven=0\nACT 27090 pc=9 kind=0 scl=0 sda=0 driven=0\nACT 27190 pc=8 kind=0 scl=1 sda=0 driven=0\nACT 27290 pc=9 kind=0 scl=0 sda=1 driven=1\nACT 27390 pc=8 kind=0 scl=1 sda=1 driven=1\nACT 27490 pc=9 kind=0 scl=0 sda=0 driven=0\nACT 27491 pc=10 kind=1 scl=1 sda=0 driven=0\nACT 27500 pc=11 kind=0 scl=1 sda=0 driven=0\nACT 27590 pc=12 kind=0 scl=0 sda=1 driven=1\nCAP 15=d2 ack=1\nACT 27591 pc=13 kind=0 scl=1 sda=1 driven=1\nACT 27600 pc=14 kind=1 scl=1 sda=1 driven=1\nACT 27609 pc=15 kind=0 scl=1 sda=1 driven=1\nPEER START\nACT 27618 pc=16 kind=1 scl=1 sda=0 driven=0\nACT 27627 pc=17 kind=0 scl=1 sda=0 driven=0\nPEER STOP\nACT 27636 pc=18 kind=5 scl=1 sda=1 driven=1\nTERMINAL done=1 fault=0 reason=01 ticks=27636 tx=16 rx=0\n./tb_b64_i2c100_chipsim.sv:70: $finish called at 1390476000 (1ps)\n",
+      "stderr": ""
+    }
+  ],
+  "error": null,
+  "artifacts": {
+    "result": "/home/dev/protocol-emulator-asic/evidence/G2/g203-mapping-2026-11-09/i2c100-chipsim/run-1/result.json",
+    "diagnostics": "/home/dev/protocol-emulator-asic/evidence/G2/g203-mapping-2026-11-09/i2c100-chipsim/run-1/diagnostics.json",
+    "vcd": "/home/dev/protocol-emulator-asic/evidence/G2/g203-mapping-2026-11-09/i2c100-chipsim/run-1/trace.vcd",
+    "waveform": "/home/dev/protocol-emulator-asic/evidence/G2/g203-mapping-2026-11-09/i2c100-chipsim/run-1/waveform.json"
+  },
+  "tui": [
+    "chipsim",
+    "--vcd",
+    "/home/dev/protocol-emulator-asic/evidence/G2/g203-mapping-2026-11-09/i2c100-chipsim/run-1/waveform.json"
+  ]
+}

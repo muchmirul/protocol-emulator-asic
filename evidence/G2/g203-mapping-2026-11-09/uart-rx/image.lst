@@ -1,0 +1,48 @@
+# Candidate-B experimental 64-bit rows; not a timing/execution pass
+# 120 bytes; entry byte 0; CRC ed84
+# row byte 64-bit-word       physical bytes (lowest address first) label/kind
+00 000 8100000003000000 00 00 00 03 00 00 00 81 setup SET
+    {"D": 0, "L0_value": 16, "L0_write": 1, "L1_value": 0, "L1_write": 0, "O": 0, "W": 0, "phase_reset": 0, "route_enable": 0, "route_open_drain": 0, "route_pin": 0, "route_write": 0, "target": 1, "wait_origin_reset": 0}
+    # L0=16 bytes
+01 008 40c3500000004004 04 40 00 00 00 50 c3 40 wait_start WAIT
+    {"M": 1, "X": 0, "expiry_reason": 0, "reference": 0, "stable_ticks": 0, "success_target": 2, "timeout": 200000}
+    # wait RX Low (start bit)
+02 010 2000000000000000 00 00 00 00 00 00 00 20 clear DATA
+    {"due": 0, "flow": 0, "immediate": 0, "operation": 0, "phase_reset": 0, "target": 0}
+    # clear shift reg
+03 018 0020b00000000040 40 00 00 00 00 b0 20 00 bit0 ACT
+    {"D": 0, "O": 0, "W": 0, "drive": 0, "due": 261, "flow": 0, "input_pin": 0, "lsb_first": 0, "phase_reset": 1, "serial_mode": 1, "target": 0}
+    # sample RX bit0 (LSB-first)
+04 020 0015d00000000040 40 00 00 00 00 d0 15 00 bit1 ACT
+    {"D": 0, "O": 0, "W": 0, "drive": 0, "due": 174, "flow": 0, "input_pin": 0, "lsb_first": 0, "phase_reset": 1, "serial_mode": 1, "target": 0}
+    # sample RX bit1 (LSB-first)
+05 028 0015d00000000040 40 00 00 00 00 d0 15 00 bit2 ACT
+    {"D": 0, "O": 0, "W": 0, "drive": 0, "due": 174, "flow": 0, "input_pin": 0, "lsb_first": 0, "phase_reset": 1, "serial_mode": 1, "target": 0}
+    # sample RX bit2 (LSB-first)
+06 030 0015d00000000040 40 00 00 00 00 d0 15 00 bit3 ACT
+    {"D": 0, "O": 0, "W": 0, "drive": 0, "due": 174, "flow": 0, "input_pin": 0, "lsb_first": 0, "phase_reset": 1, "serial_mode": 1, "target": 0}
+    # sample RX bit3 (LSB-first)
+07 038 0015d00000000040 40 00 00 00 00 d0 15 00 bit4 ACT
+    {"D": 0, "O": 0, "W": 0, "drive": 0, "due": 174, "flow": 0, "input_pin": 0, "lsb_first": 0, "phase_reset": 1, "serial_mode": 1, "target": 0}
+    # sample RX bit4 (LSB-first)
+08 040 0015d00000000040 40 00 00 00 00 d0 15 00 bit5 ACT
+    {"D": 0, "O": 0, "W": 0, "drive": 0, "due": 174, "flow": 0, "input_pin": 0, "lsb_first": 0, "phase_reset": 1, "serial_mode": 1, "target": 0}
+    # sample RX bit5 (LSB-first)
+09 048 0015d00000000040 40 00 00 00 00 d0 15 00 bit6 ACT
+    {"D": 0, "O": 0, "W": 0, "drive": 0, "due": 174, "flow": 0, "input_pin": 0, "lsb_first": 0, "phase_reset": 1, "serial_mode": 1, "target": 0}
+    # sample RX bit6 (LSB-first)
+10 050 0015d00000000040 40 00 00 00 00 d0 15 00 bit7 ACT
+    {"D": 0, "O": 0, "W": 0, "drive": 0, "due": 174, "flow": 0, "input_pin": 0, "lsb_first": 0, "phase_reset": 1, "serial_mode": 1, "target": 0}
+    # sample RX bit7 (LSB-first)
+11 058 40c3500000004058 58 40 00 00 00 50 c3 40 wait_stop WAIT
+    {"M": 1, "X": 1, "expiry_reason": 0, "reference": 0, "stable_ticks": 0, "success_target": 12, "timeout": 200000}
+    # wait RX High (stop bit)
+12 060 2000000400000000 00 00 00 00 04 00 00 20 rx_push DATA
+    {"due": 0, "flow": 0, "immediate": 0, "operation": 2, "phase_reset": 0, "target": 0}
+    # push received byte
+13 068 0000041000000000 00 00 00 00 10 04 00 00 byte_loop ACT
+    {"D": 0, "O": 0, "W": 0, "drive": 0, "due": 0, "flow": 2, "input_pin": 0, "lsb_first": 0, "phase_reset": 0, "serial_mode": 0, "target": 1}
+    # next byte
+14 070 a010000000000000 00 00 00 00 00 00 10 a0 - TERM
+    {"fault": 0, "reason": 1}
+    # done
