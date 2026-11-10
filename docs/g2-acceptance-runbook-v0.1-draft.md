@@ -59,14 +59,21 @@ carries the owner action item noting this.
 
 1. **Apply D3 record items** (info.yaml 8x4, cmos5l branch delete) and
    commit; push per D3.3/D3.4 if approved.
-2. **Baselined G3.01**: promote
+2. **Finalize ADR-002 / ADR-003** (drafts committed: docs/adr/ADR-002.md
+   "Baseline protocol operating cases", docs/adr/ADR-003.md "Memory, clock
+   and tile configuration", both D03 9-field format): owner review; on
+   approval the agent inserts the acceptance note at the Notion ADR-002 /
+   ADR-003 page starts and the owner moves the records off "Proposed".
+   These fix the operating case and the memory/clock/tile configuration
+   that G3.05/G3.06 run against.
+3. **Baselined G3.01**: promote
    docs/g301-operation-test-matrix-v0.1-draft.md to the G3.01 baseline
    (v1.0-baseline commit on WP start), then build the operation test suite
    from it using the G2 C128 assets (assembler
    examples/g2-connected-model/candidate-c/assemble.py, TB harness, chipsim
    hdl flow). G3.01 acceptance: the suite covers every matrix row and
    passes on the committed RTL.
-3. **After G3.01 — G3.02 / G3.03 / G3.04 (parallelizable per the official
+4. **After G3.01 — G3.02 / G3.03 / G3.04 (parallelizable per the official
    dependency graph; each depends only on G3.01)**:
    - **G3.02 reset-safe storage and loader hardware** (acceptance: load
      through external interface; length/address/entry limits checked;
@@ -93,7 +100,7 @@ carries the owner action item noting this.
      latency documented): unit suites per the G3.04 analysis (pin
      reset/fault states, timer boundaries, buffer empty/full), crossing
      inventory baselined, ena handling implemented (GAP-5).
-4. **G3.05 integrate reset-load-run UART transmission (no backdoor)** —
+5. **G3.05 integrate reset-load-run UART transmission (no backdoor)** —
    execute the test plan docs/g305-end-to-end-test-plan-v0.1-draft.md
    (scenarios S1..S10: reset state + DISCOVER; golden
    load-commit-start-execute-status with 16-byte UART transmission and
@@ -102,14 +109,14 @@ carries the owner action item noting this.
    timeout). Acceptance: reset-load-commit-start-execute-status works via
    external interface; checker verifies framing and timing; no testbench
    backdoor memory initialization.
-5. **G3.06 run integrated implementation checkpoint** (acceptance:
+6. **G3.06 run integrated implementation checkpoint** (acceptance:
    complete design remains within the qualified allocation and clock
    assumptions, or a documented corrective decision reopens architecture;
    no unsupported area/clock claim): synthesis + PnR of the G3-integrated
    design at 8x4 (pattern: G2.05 c128 full PnR — zero DRC, 418,112 um^2,
    clean STA, Magic DRC 0); if out of allocation, draft the corrective
    ADR that reopens architecture (owner decision).
-6. **G3.07 review the programmable implementation** (acceptance: stage
+7. **G3.07 review the programmable implementation** (acceptance: stage
    checklist reviewed; hardware, software, verification and physical
    status reported separately; known limitations and required changes
    recorded): G2.07 review pattern (self-review recorded, not human
@@ -134,7 +141,7 @@ carries the owner action item noting this.
   muchmirul/protocol-emulator-asic); G2.05 experiment repo
   /home/dev/protocol-emulator-asic-g2-physical/g205-candidates-20261110
   (no remote).
-- Key docs: g2-gate-decision-brief.md, change-record.md,
+- Key docs: g2-gate-decision-brief.md, change-record.md, docs/adr/ADR-001.md, docs/adr/ADR-002.md, docs/adr/ADR-003.md,
   architecture-spec-v1.0-draft.md, operation-config-contract-v1.0-draft.md,
   g301/g302/g303/g304 v0.1-draft analysis docs, interfaces.md (G1.03),
   reset-recovery.md (G1.06).
