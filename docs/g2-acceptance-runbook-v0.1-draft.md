@@ -45,6 +45,10 @@ Owner sets the G2 stage state. We record it (section 0, step 1 above); we do not
    commits (range 4272f9d..cdb28fb at writing; confirm the exact set at
    execution with `git log --oneline origin/main..HEAD`). Push only on
    explicit owner approval: `git push origin main`.
+   Verified 2026-11-10T14:24Z (git fetch): origin/main = 6293e0c
+   (unchanged since clone), HEAD 895c55d is 27 commits ahead, 0
+   behind — a clean fast-forward; re-verify at execution if the
+   window is long.
 4. **Push approval — G2.05 experiment repo**:
    /home/dev/protocol-emulator-asic-g2-physical/g205-candidates-20261110,
    commits 494ed1e + 521dc01; **no remote configured** — owner must supply
