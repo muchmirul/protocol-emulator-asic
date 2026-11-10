@@ -68,28 +68,52 @@ carries the owner action item noting this.
    passes on the committed RTL.
 3. **After G3.01 — G3.02 / G3.03 / G3.04 (parallelizable per the official
    dependency graph; each depends only on G3.01)**:
-   - G3.02 reset path: implement the G1.06-compliant reset path in the
-     integration RTL — 2-stage rst_n release, async OE release on fault/stop
-     (GAP-1), rst_n reach into the core (GAP-2), release sequencing with
-     outputs held through the first two edges (GAP-3) — + tests.
-   - G3.03 G1.03 host loader: frame parser, CRC16 engine (init 0xFFFF,
-     poly 0x1021, check "123456789" -> 0x29B1), 9-opcode state machine,
-     16/256/512-cycle response budgets, DISCOVER constants, START key C3 3C
-     + START_PENDING, host-gap timeout 65536; remove the G2.05
-     uio[4:7] host multiplexing (G1.03 pin map is normative); programming
-     tool for the full begin_load -> image_we -> tx_we -> seal -> arm ->
-     start path.
-   - G3.04 pin/timer/buffer/crossing: unit suites per the G3.04 analysis
-     (pin reset/fault states, timer boundaries, buffer empty/full),
-     crossing inventory baselined, ena handling implemented (GAP-5).
-4. **G3.05 end-to-end (no backdoor)**: full G1.03 host path load -> seal ->
-   arm -> start -> run -> read, no $readmemh / backdoor memory init;
-   pattern: G2.05 end-to-end TB reworked onto the G1.03 loader.
-5. **G3.06 physical checkpoint**: synthesis + PnR of the G3-integrated
-   design at 8x4; pattern: G2.05 c128 full PnR (zero DRC, 418,112 um^2,
-   clean STA, Magic DRC 0).
-6. **G3.07 stage review**: G2.07 review pattern (self-review recorded, not
-   human certification — G0 precedent).
+   - **G3.02 reset-safe storage and loader hardware** (acceptance: load
+     through external interface; length/address/entry limits checked;
+     incomplete images cannot start; reset clears validity; pin usage
+     matches the contract): integrate the C128 image store (256 B) + TX/RX
+     buffers with the G1.03 load path (BEGIN_IMAGE/WRITE_IMAGE/COMMIT with
+     arch/version/length/entry/CRC checks); implement the G1.06 reset path
+     (2-stage rst_n release, async OE release GAP-1, rst_n reach GAP-2,
+     release sequencing GAP-3, reset clears seal/commit validity) + tests.
+   - **G3.03 programming tools and host loader** (acceptance: golden
+     encodings and error cases pass; format version and byte order
+     explicit; generated image accepted by the real loader model; commands
+     documented): G1.03 loader RTL — frame parser, CRC16 engine (init
+     0xFFFF, poly 0x1021, check "123456789" -> 0x29B1), 9-opcode state
+     machine, 16/256/512-cycle response budgets, DISCOVER constants, START
+     key C3 3C + START_PENDING, host-gap timeout 65536; remove the G2.05
+     uio[4:7] host multiplexing (G1.03 pin map is normative); assembler
+     golden encodings + documented format version/byte order + command
+     documentation; generated images validated against the real loader
+     model.
+   - **G3.04 pin, timer, buffer and crossing paths** (acceptance: reset
+     and fault pin states checked; timer boundaries and buffer empty/full
+     behavior match specification; asynchronous paths and synchronization
+     latency documented): unit suites per the G3.04 analysis (pin
+     reset/fault states, timer boundaries, buffer empty/full), crossing
+     inventory baselined, ena handling implemented (GAP-5).
+4. **G3.05 integrate reset-load-run UART transmission (no backdoor)** —
+   execute the test plan docs/g305-end-to-end-test-plan-v0.1-draft.md
+   (scenarios S1..S10: reset state + DISCOVER; golden
+   load-commit-start-execute-status with 16-byte UART transmission and
+   framing/timing checks; BAD_CRC; incomplete-image start; bad START key;
+   BUSY_RUN; reset mid-run; fault mid-run; ena deassert; host-gap
+   timeout). Acceptance: reset-load-commit-start-execute-status works via
+   external interface; checker verifies framing and timing; no testbench
+   backdoor memory initialization.
+5. **G3.06 run integrated implementation checkpoint** (acceptance:
+   complete design remains within the qualified allocation and clock
+   assumptions, or a documented corrective decision reopens architecture;
+   no unsupported area/clock claim): synthesis + PnR of the G3-integrated
+   design at 8x4 (pattern: G2.05 c128 full PnR — zero DRC, 418,112 um^2,
+   clean STA, Magic DRC 0); if out of allocation, draft the corrective
+   ADR that reopens architecture (owner decision).
+6. **G3.07 review the programmable implementation** (acceptance: stage
+   checklist reviewed; hardware, software, verification and physical
+   status reported separately; known limitations and required changes
+   recorded): G2.07 review pattern (self-review recorded, not human
+   certification — G0 precedent) with the four separate status reports.
 
 ## 3. Reference IDs (for determinism)
 
