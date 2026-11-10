@@ -1426,3 +1426,31 @@ C3 3C, G3.04 suites + GAP-5 ena; G3.05 no-backdoor end-to-end; G3.06 PnR
 checkpoint pattern; G3.07 review pattern); Notion page/data-source IDs for
 determinism. Explicit non-goals: no Notion state changes, no pushes without
 approval, no G3 work before acceptance.
+
+## 2026-11-10 — G3.05 end-to-end test plan drafted (v0.1); runbook aligned with official G3 acceptance criteria
+
+docs/g305-end-to-end-test-plan-v0.1-draft.md (commit pending in this
+entry's commit): test plan for G3.05 "Integrate reset-load-run UART
+transmission" (deps G3.02/03/04). Acceptance verbatim: reset-load-commit-
+start-execute-status works via external interface; checker verifies framing
+and timing; no testbench backdoor memory initialization. Plan: DUT = C128
+core + G3.03 G1.03 loader + G3.02 reset-safe storage + G3.04 paths; TB =
+G1.03 nibble host model (frame builder + CRC16 + response-budget
+enforcement) + UART bit-level peer (174-tick bit period, 114,942.5 baud,
+-0.228%) + framing/timing/state/pin checkers; scenarios S1..S10 (power-up
+reset + DISCOVER; golden flow with 16-byte UART transmission; BAD_CRC;
+incomplete-image start; bad START key; BUSY_RUN; reset mid-run; fault
+mid-run with ALERT + RECOVER; ena deassert (GAP-5); host-gap timeout
+65536); no-backdoor static check ($readmemh/initial/force grep recorded in
+report); reuse of G2.05 DUT/assembler/peer/run flow; evidence layout
+evidence/G3/g305-end-to-end-<date>/.
+
+Runbook alignment (commit ae8aef0): G3.02 step now covers the official
+acceptance (load through external interface; length/address/entry limits;
+incomplete images cannot start; reset clears validity; pin usage matches
+contract) with the reset-path gaps as part of it; G3.03 step adds golden
+encodings + explicit format version/byte order + generated-image-vs-real-
+loader validation + command documentation; G3.05 step references the new
+test plan; G3.06 step adds the documented-corrective-decision alternative;
+G3.07 step adds the four separate status reports + known-limitations
+recording.
