@@ -1268,3 +1268,18 @@ gate-expiry trigger, 0x13 gains the dynamic_illegal breakdown and due expiry);
 G2.07 input manifest re-hashed. Matrix is a draft — baselined when G3.01
 starts; two open items (same-tick WAIT success vs limit expiry; gate expiry
 with an active WAIT) are pinned by their tests.
+
+## 2026-11-10 — project-progress.md reconciled to current state (Notion WP status sync noted)
+
+docs/project-progress.md was stale (reconciled 2026-11-09, before the G2.02-G2.07
+completion burst): it still showed G2.02-04/05/06 as in-progress and G2.07 as
+blocked-on-mappings. Reconciled against live Notion (stage gates + work
+packages queried 2026-11-10) and the repo evidence: all seven G2 WPs now show
+their completed states with evidence pointers; the G2 stage summary reflects
+"Blocked in Notion, presented for owner acceptance" with the provisional
+baseline and the decision-brief pointer. Also recorded a status-sync note: the
+Notion WP Status properties (G2.01 In progress, G2.02-04 Backlog, G2.05/06 In
+progress, G2.07 Blocked) lag the completed deliverable states and their update
+is an owner action at gate acceptance (Notion = decision authority). The
+superseded November 9 reconciliation is noted as historical. No Notion
+properties were changed by the agent.
