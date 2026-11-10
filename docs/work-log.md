@@ -1197,3 +1197,19 @@ invalidated — the measured results stand):
 
 operation-config-contract-v1.0-draft.md: reason line aligned to the spec
 section 7 table. G2.07 input manifest re-hashed.
+
+## 2026-11-10 — G2 gate decision brief (docs/g2-gate-decision-brief.md)
+
+Final gate-package artifact for the owner's acceptance: maps each G2 stage
+page exit criterion (three-candidate comparison; chosen candidate supports
+baseline in the model; critical structures have implementation evidence) to
+its evidence path, lists all five stage outputs with evidence, records the
+two-pass audit trail (ADR-001 required-record + erratum; spec vs RTL
+verification with 7 corrections; committed-state replay 3/3), the three
+owner decisions requested (gate acceptance, ADR-001 approval, record
+updates: info.yaml 8x4, cmos5l branch, push approval), the consequence of
+acceptance (G3 start, ADR-002/003 unblock), and the non-blocking open items
+(B64 UART RX drift, A32 SPI negative, self-review limitation, simulated-level
+speed claims). All figures cross-checked against comparison.md,
+report-synthesis.md, and the Notion stage page before writing. Posted to the
+Notion G2 stage page.
