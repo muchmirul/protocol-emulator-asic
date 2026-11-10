@@ -86,8 +86,11 @@ per-mapping tables.)
 
 - running: 1 between start acceptance and END/stop/fault.
 - done/fault: mutually exclusive terminal flags; both 0 while running.
-- reason: 0x01 normal END; 0x02 stop; 0x11 WAIT limit; 0x12/0x13
-  data/host fault; 0x18 programmed FAULT.
+- reason: completion = END argument (0x01 normal, 0x02 stop); faults use
+  the minimum-hex-code table of the architecture spec section 7 (0x10
+  watchdog, 0x11/0x12 WAIT limit, 0x13 illegal family, 0x14 boundary,
+  0x15 policy, 0x16/0x17 data fault, 0x18 programmed); 0x03 = aborted by
+  new begin_load.
 - run_ticks: 21-bit, relative to start acceptance (resets to 0 there).
 - consumed_tx: bytes consumed from tx_mem; rx_count: bytes in rx_mem.
 - reject_now/fire: debug mirrors of the current reject/fire events.

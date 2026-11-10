@@ -1165,3 +1165,35 @@ G2.07 deliverables written (all v1.0-draft, pending G2 gate acceptance):
 - G2.06 and G2.07 input manifests re-hashed (comparison.md, ADR-001).
 - Discovered while verifying the ADR draft against the required record before
   the owner's G2 gate decision.
+
+## 2026-11-10 — Architecture spec verified line-by-line against RTL/assembler; 7 corrections
+
+G2.07 follow-up: docs/architecture-spec-v1.0-draft.md cross-checked field by
+field against assemble.py (OPS, PHASE_HEADER_FIELDS, PHASE_FIELDS, BYTE_FIELDS,
+_pack offset=LSB) and the RTL (g2_ac_scalar_decode condition/branch logic,
+g2_c128 reason-code assignments, LSET/LOOP counter logic) plus the i2c100
+baseline program. Corrections (all pre-baseline draft fixes; no evidence
+invalidated — the measured results stand):
+
+1. PHASE header layout: repeat_minus_one = [115:112] (not [112:109]);
+   tail_cond = [106:102] (not [102:98]); two bogus "reserved" rows removed
+   (header bits 115:96 fully allocated).
+2. WAIT arg: stable_ticks = [19:6] (not [18:6]).
+3. Condition code table corrected: 0=false, 1=true (was swapped); codes 11-18
+   added (loop0==0, loop1==0, TX-not-empty, RX-not-full, (observed&cmask)==
+   cvalue, loop0==1, loop1==1, byte-collected); SHIFT src select documented.
+4. Fault model rewritten with the verified reason table: final reason =
+   minimum hex code among active conditions; 0x10 watchdog, 0x11/0x12 WAIT
+   limit, 0x13 illegal family, 0x14 boundary, 0x15 policy, 0x16 TX-empty,
+   0x17 RX-full, 0x18 programmed FAULT; 0x03 = aborted by new begin_load.
+   (Previously: "0x12/0x13 data/host fault" — wrong.)
+5. LOOP semantics: C128 branch_row = the row's ALT pointer (C_SCALAR=1 path);
+   counter>1 -> alt (loop-back), counter==1 -> next (exit). Confirmed by the
+   i2c100 program (row 11: next=12, alt=5 loops to row 5).
+6. kind field: values 3..15 illegal (the "bit 125 must be 0" note was wrong
+   for BYTE=2).
+7. Host cost formula: 21+N negedges with the 16-byte TX arm (K included),
+   not 21+N+K.
+
+operation-config-contract-v1.0-draft.md: reason line aligned to the spec
+section 7 table. G2.07 input manifest re-hashed.

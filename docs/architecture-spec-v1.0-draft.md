@@ -54,7 +54,7 @@ Common header:
 
 | bits | field | meaning |
 |---|---|---|
-| 127:124 | kind | 0=SCALAR, 1=PHASE, 2=BYTE (bit 125 must be 0) |
+| 127:124 | kind | 0=SCALAR, 1=PHASE, 2=BYTE (values 3..15 illegal) |
 | 123:120 | next | fall-through successor row (4-bit, 0..15) |
 | 119:116 | alt | alternate successor (BRANCH true / LOOP exit) |
 
@@ -70,17 +70,18 @@ PHASE rows (kind=1):
 
 | bits | field |
 |---|---|
-| 115:116 | reserved 0 |
-| 112:109 | repeat_minus_one (4-bit; total phases = 2*(repeat_minus_one+1); even pairs P0/P1 only) |
+| 115:112 | repeat_minus_one (4-bit; total phases = 2*(repeat_minus_one+1); even pairs P0/P1 only) |
 | 111 | dir (0: bit_in -> shift bit 0; 1: bit_in -> shift bit 7) |
 | 110:107 | input_src (shift bit select for capture) |
-| 106:103 | reserved |
-| 102:98 | tail_cond (condition checked after last phase; 0..18) |
+| 106:102 | tail_cond (condition code checked after last phase; 0..18) |
 | 101 | tail_invert |
-| 100:98 | exit_pin (3-bit) — note: assembler field (offset 98, width 3) |
+| 100:98 | exit_pin (3-bit) |
 | 97:96 | exit_cmd (2-bit pin command applied on exit) |
 | 95:48 | phase0 (48-bit, section 5) |
 | 47:0 | phase1 (48-bit, section 5) |
+
+(Header = bits 115:96, fully allocated; unallocated bits in any row are 0 —
+the assembler emits 0 for every unlisted field.)
 
 Execution: P0 then P1 alternating; phase entry = previous row commit + 19 ticks
 (first pair) then contiguous; a phase drives its pin_cmd at entry + drive_at,
@@ -122,21 +123,38 @@ A BYTE row's alt must equal next.
 | CMP | 0x0A | cond[4:0] (0..18), invert[5] |
 | CMASK | 0x0B | mask[7:0], value[15:8] (no masked-zero bits) |
 | LSET | 0x0C | which[0], value[5:1] (1..16) |
-| LOOP | 0x0D | which[0] (L0/L1; exit to alt when counter==1) |
+| LOOP | 0x0D | which[0] (L0/L1; decrements counter; counter>1 -> branch to this row's alt (loop-back), counter==1 -> next (exit)) |
 | BRANCH | 0x0E | cond[4:0], invert[5] (true -> alt) |
 | TABS | 0x0F | tick[19:0] (stamp=0) |
 | TEVT | 0x10 | offset[19:0] (stamp=0) |
 | LIMITABS | 0x11 | tick[19:0] (stamp=0; must be > Now at fire) |
 | LIMITEVT | 0x12 | offset[19:0] (stamp=0) |
 | TCLEAR | 0x13 | clear_due[0], clear_limit[1] (nonzero) |
-| WAIT | 0x14 | cond[4:0], invert[5], stable_ticks[18:6] |
+| WAIT | 0x14 | cond[4:0], invert[5], stable_ticks[19:6] |
 | END | 0x15 | reason[7:0] (0x01 normal, 0x02 stop) |
 | FAULT | 0x16 | reason[7:0] (0x11/0x12/0x13/0x18) |
 | WCFG | 0x17 | busy_reason[0], gate_wait_limit[19:1] |
 
-Condition codes (cond 0..18): 0=true, 1=false, 2=observed[0], 3=observed[1],
-4..9=observed[2..7], 10=flag F, higher codes per G2.01 semantics.
-`condition_value = condition ^ invert`.
+Condition codes (cond 0..18, from the scalar decode):
+
+| code | value |
+|---|---|
+| 0 | false |
+| 1 | true |
+| 2..9 | observed[0..7] |
+| 10 | flag F |
+| 11 | loop0 == 0 |
+| 12 | loop1 == 0 |
+| 13 | tx_consumed < tx_initialized (TX not empty) |
+| 14 | rx_count < rx_capacity (RX not full) |
+| 15 | (observed & cmask) == cvalue |
+| 16 | loop0 == 1 |
+| 17 | loop1 == 1 |
+| 18 | (nbit == 8) && collect (byte collected) |
+
+`condition_value = condition ^ invert` (invert = arg[5] for CMP/BRANCH/WAIT).
+SHIFT src select (arg[3:0]): 0 -> 0, 1 -> 1, 2..9 -> observed[0..7],
+10 -> flag F; other codes are illegal (decode to x).
 
 ## 5. Phase word (48 bits)
 
@@ -160,21 +178,45 @@ Condition codes (cond 0..18): 0=true, 1=false, 2=observed[0], 3=observed[1],
 - WAIT (cond true at first fire t, N=stable_ticks): success at t+N (commit),
   next row at t+N+19; N=0 = indefinite (requires valid limit, else
   dynamic_illegal, reason 0x11 family).
-- PHASE row (8 pairs, duration d): 8*d ticks of phase activity; row entry =
-  previous commit + 19; retire at end of last P1.
+- PHASE row (2*(repeat_minus_one+1) phases, per-phase duration d): phase-activity ticks as programmed (baseline I2C programs use 8 pairs); row entry = previous commit + 19; row retires at the end of the last P1.
 - Host protocol (one-time, outside run_ticks): begin_load -> N x image_we ->
-  K x tx_we -> seal -> arm -> start = 21+N+K negedges (measured 21+N with the
-  16-byte TX arm: 128B image = 149 ticks, 256B = 277 ticks).
+  K x tx_we -> seal -> arm -> start; measured 21+N negedges with the
+  16-byte TX arm (K included): 128B image = 149 ticks, 256B = 277 ticks.
 - run_ticks: 21-bit counter relative to start acceptance.
 
 ## 7. Fault and completion model
 
-- reason codes: 0x01 normal END, 0x02 stop-requested END, 0x11 WAIT limit
-  expiry, 0x12/0x13 programmed/data faults (incl. 0x13 host_illegal family),
-  0x18 programmed FAULT.
-- Faults freeze execution, hold done=0, fault=1, reason=<code>; outputs
-  release per G1 recovery semantics; recovery requires clear_execution +
-  reload (G1 approval decision 5).
+Completion (done=1, fault=0), reason = END op argument:
+
+| reason | meaning |
+|---|---|
+| 0x01 | normal END |
+| 0x02 | stop-requested END |
+
+Faults (fault=1, done=0). The final reason is the **minimum hex code among
+all active fault conditions** (ascending-priority assignment in the RTL);
+the run watchdog (0x10) is the minimum and overrides all others:
+
+| reason | class | triggered by |
+|---|---|---|
+| 0x10 | run watchdog | run_ticks >= 2,000,000 |
+| 0x11 | WAIT limit | WAIT expired, no busy reason |
+| 0x12 | WAIT limit | WAIT expired with busy reason (gate_wait_limit) |
+| 0x13 | illegal family | host_illegal (multi-command cycle, command while running, rx_re while running, start/arm after fault or 0x03 state), static_illegal (op arg outside allowed mask / extra_illegal), dynamic_illegal, data_illegal (TX/RX op in invalid state), pin_illegal, WAIT with due_valid, phase_missed (phase gate not met by due) |
+| 0x14 | boundary | start_bounds, static_bounds (target row beyond committed image), fetch reject while running |
+| 0x15 | policy | pin_policy (drive beyond allow / High drive on open-drain), start_policy_bad (start without sealed image or arm) |
+| 0x16 | data fault | TX operation with empty TX FIFO |
+| 0x17 | data fault | RX operation with full RX FIFO |
+| 0x18 | programmed | FAULT op (assembler also permits 0x11/0x12/0x13 as FAULT args) |
+
+Abort (neither done nor fault): reason 0x03 is set when begin_load is
+accepted during execution or after a clean completion (state reset marker);
+start/arm is then rejected as host_illegal (0x13) until the new load
+sequence completes.
+
+- Faults freeze execution; outputs release per the G1 recovery semantics;
+  recovery requires clear_execution + full reload (G1 approval decision 5);
+  rx_mem contents remain readable (host software marks them partial).
 - done=1, fault=0, reason in {0x01,0x02} marks a completed run.
 
 ## 8. Budgets and assumptions (explicit)
