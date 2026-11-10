@@ -1,5 +1,37 @@
 # Baseline change record
 
+## 2026-11-10 — G2 provisional baseline (pending owner acceptance)
+
+G2.06/G2.07 selected **C128** (128-bit descriptor engine) as the provisional
+baseline: 20 MHz (49.995 ns screening constraint), 256-byte FF image store +
+16B/16B FF TX/RX buffers, no SRAM. Draft ADR-001 at docs/adr/ADR-001.md;
+review record docs/g2-architecture-review-2026-11-10.md (self-review
+limitation recorded per REQ-026). The G2 gate remains **Blocked** in Notion
+pending owner acceptance; until then this baseline is provisional and the G3
+work packages stay gated.
+
+**Rule drift (external, rechecked 2026-11-09):** the official challenge rules
+confirm **8x4** tiles; the G0.01 baseline was pinned at 6x4. All G2.05
+physical evidence was produced at 8x4 (die 1724.16 x 710.64 um). The work
+repo `info.yaml` tiles field is still "6x4" — owner decision needed to change
+the project record. 6x4 physical results (e.g. record-fetch-20261030
+standalone 256B FF store 192,704 um^2) remain historical evidence only and
+underpin no current claim.
+
+**Corrections during this period (pre-baseline; no measured evidence
+invalidated):** ADR-001 cost erratum (premium vs B64 corrected +2.0% ->
++8.0%, computed from measured 286,154 vs 265,027 um^2); power values
+corrected (A32 2.926 / B64 3.507 / C128 3.302 mW); architecture spec
+verified field-by-field against the assembler and RTL with seven draft
+corrections (PHASE header layout, WAIT arg, condition-code table, fault
+model, LOOP target, kind range, host-cost formula).
+
+Affected requirements: REQ-017 (qualified tile/memory — provisional pending
+owner), REQ-020 (speed claims at the simulated level; on-pad/silicon claims
+explicitly not made), REQ-023 (measured comparison — done), REQ-025 (change
+control — this entry), REQ-026 (evidence-based review — done with recorded
+self-review limitation).
+
 ## 2026-10-16 — G1 owner approval with temporary targets
 
 Owner completed the short questionnaire and answered "ok approve" to the final

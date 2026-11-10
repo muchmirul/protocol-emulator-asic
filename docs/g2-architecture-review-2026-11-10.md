@@ -57,13 +57,12 @@ memory/clock assumptions explicit; blockers resolved or gate remains blocked"):
   artifact-hashes-synthesis.json, input-manifest.json}; per-candidate
   runs/synth-01/final/metrics.csv; c128/runs/physical-01
   (47-checker-trdrc state_out.json, 55-openroad-stapostpnr/summary.rpt).
-- G2.04: evidence/G2/g204-candidate-c-2026-11-09/ (cycle-budget.md + 10
-  protocol evidence directories, each native + chipsim + checker).
+- G2.04: evidence/G2/g204-candidate-c-2026-11-09/ (cycle-budget.md + 9 protocol evidence directories, each with native + chipsim + checker runs; the NACK probe carries ACK and NACK variant runs).
 - G2.02/G2.03: evidence/G2/g202-mapping-2026-11-09/,
   evidence/G2/g203-mapping-2026-11-09/ (A32/B64 baseline evidence incl. the
   A32 SPI rate negative result and the B64 UART RX open issue).
 - G2.01: evidence/G2/g201-completion-2026-11-09/ (semantics/harness basis).
-- RTL: work repo commit 6293e0c (examples/g2-connected-model/...).
+- RTL: work repo commit 6293e0c (examples/g2-connected-model/...; the RTL is unchanged through HEAD b8b6c00).
 
 ## 4. Unresolved issues (recorded; none block the provisional baseline)
 

@@ -1213,3 +1213,24 @@ acceptance (G3 start, ADR-002/003 unblock), and the non-blocking open items
 speed claims). All figures cross-checked against comparison.md,
 report-synthesis.md, and the Notion stage page before writing. Posted to the
 Notion G2 stage page.
+
+## 2026-11-10 — REQ-025 gap closed: change record extended to the G2 period; review record precision fixes
+
+Audit of remaining gate artifacts (change-record.md, clock-memory-selection.md,
+g2-architecture-review-2026-11-10.md). Findings and fixes:
+
+1. docs/change-record.md (the baseline change record) ended at 2026-10-16 —
+   the entire G2 period was missing. Added the missing top entry: "2026-11-10
+   — G2 provisional baseline (pending owner acceptance)" recording the C128
+   selection, the 2026-11-09 official rule recheck (8x4 tiles; info.yaml
+   still 6x4 pending owner), the erratum/power corrections, and the seven
+   pre-baseline spec corrections, with affected requirements (REQ-017/020/023/
+   025/026). REQ-025 change control now covers the current provisional state.
+2. Review record section 3 precision fixes: G2.04 evidence index miscount
+   (10 -> 9 protocol evidence directories; NACK probe carries ACK and NACK
+   variant runs); RTL provenance line clarified (commit 6293e0c content
+   unchanged through HEAD b8b6c00 — verified with git diff). G2.07 input
+   manifest re-hashed (review record is a hashed input).
+3. clock-memory-selection.md audited: all figures consistent with
+   comparison.md, report-synthesis.md, and the G1 approval decisions; no
+   changes needed.
