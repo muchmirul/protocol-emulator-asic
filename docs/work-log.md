@@ -1536,3 +1536,16 @@ and configuration that G3.05/G3.06 run against.
   change stays owner action).
 Commit c4e2930. All seven G3 WPs now have committed pre-gate prep docs; the
 post-acceptance sequence is fully specified end-to-end.
+
+## 2026-11-10 — Validation pass over this session's new documents (clean, 2 runbook fixes)
+
+Mechanical QA over ADR-002, ADR-003, g306 plan, g307 checklist: single H1,
+balanced fences, table column consistency, all nine D03 fields present in
+both ADRs, and every quoted figure traced to source evidence (tick counts
+29113/28083/8771 and the capability table in g206 comparison.md; die area
+1724.16 x 710.64 in the G2.05 physical run DIE_AREA; 174-tick bit period /
+114,942.5 baud / -0.228% in the G2.04 cycle budget). Runbook: section 2
+renumbering verified (1-7); two precision fixes applied (6ded4e2) — the
+D1 "step 0 above" reference now points to section 0 step 1, and the D2
+acceptance-note template uses "<HEAD at execution>" instead of a stale
+commit range. No other defects; gate package unchanged.
