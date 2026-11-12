@@ -1,0 +1,76 @@
+{
+ "name": "g302-rst-clear-midrun-reload",
+ "rows": [
+  {
+   "kind": "SCALAR",
+   "op": "NOP",
+   "stamp": 0,
+   "next": 1,
+   "alt": 1
+  },
+  {
+   "kind": "SCALAR",
+   "op": "NOP",
+   "stamp": 0,
+   "next": 2,
+   "alt": 2
+  },
+  {
+   "kind": "SCALAR",
+   "op": "NOP",
+   "stamp": 0,
+   "next": 3,
+   "alt": 3
+  },
+  {
+   "kind": "SCALAR",
+   "op": "END",
+   "stamp": 0,
+   "next": 3,
+   "alt": 3,
+   "reason": 1
+  }
+ ],
+ "host_events": [
+  {
+   "at": 50,
+   "action": "clear",
+   "probe": 1
+  }
+ ],
+ "f3tb": {
+  "bound": 150,
+  "post_run": 1,
+  "post_bound": 500,
+  "post_script": [
+   {
+    "op": "begin_load"
+   },
+   {
+    "op": "image_we",
+    "n": 64
+   },
+   {
+    "op": "seal"
+   },
+   {
+    "op": "arm"
+   },
+   {
+    "op": "start"
+   }
+  ]
+ },
+ "expect": {
+  "done": 1,
+  "fault": 0,
+  "reason": "0x01",
+  "ticks_max": 200,
+  "probe": {
+   "done": 0,
+   "fault": 0,
+   "running": 0,
+   "reason": "0x00"
+  }
+ }
+}

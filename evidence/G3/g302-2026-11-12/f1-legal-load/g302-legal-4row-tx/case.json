@@ -1,0 +1,46 @@
+{
+ "name": "g302-legal-4row-tx",
+ "rows": [
+  {
+   "kind": "SCALAR",
+   "op": "NOP",
+   "stamp": 0,
+   "next": 1,
+   "alt": 1
+  },
+  {
+   "kind": "SCALAR",
+   "op": "TX_REQ",
+   "stamp": 0,
+   "next": 2,
+   "alt": 2
+  },
+  {
+   "kind": "SCALAR",
+   "op": "TX_LOAD",
+   "stamp": 0,
+   "next": 3,
+   "alt": 3,
+   "collect": 0
+  },
+  {
+   "kind": "SCALAR",
+   "op": "END",
+   "stamp": 0,
+   "next": 3,
+   "alt": 3,
+   "reason": 1
+  }
+ ],
+ "tx_count": 1,
+ "tx_pattern": [
+  119
+ ],
+ "expect": {
+  "done": 1,
+  "fault": 0,
+  "reason": "0x01",
+  "tx": 1,
+  "ticks_max": 150
+ }
+}

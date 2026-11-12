@@ -1,0 +1,37 @@
+{
+ "name": "g302-len-arm-rxcap-17",
+ "rows": [
+  {
+   "kind": "SCALAR",
+   "op": "END",
+   "stamp": 0,
+   "next": 0,
+   "alt": 0,
+   "reason": 1
+  }
+ ],
+ "rx_capacity": 17,
+ "host_script": [
+  {
+   "op": "clear"
+  },
+  {
+   "op": "begin_load"
+  },
+  {
+   "op": "image_we",
+   "n": 16
+  },
+  {
+   "op": "seal"
+  },
+  {
+   "op": "arm"
+  }
+ ],
+ "expect": {
+  "done": 0,
+  "fault": 1,
+  "reason": "0x13"
+ }
+}

@@ -1,0 +1,38 @@
+{
+ "name": "g302-len-txwe-17th",
+ "rows": [
+  {
+   "kind": "SCALAR",
+   "op": "END",
+   "stamp": 0,
+   "next": 0,
+   "alt": 0,
+   "reason": 1
+  }
+ ],
+ "host_script": [
+  {
+   "op": "clear"
+  },
+  {
+   "op": "begin_load"
+  },
+  {
+   "op": "image_we",
+   "n": 16
+  },
+  {
+   "op": "tx_we",
+   "n": 16
+  },
+  {
+   "op": "tx_we",
+   "n": 1
+  }
+ ],
+ "expect": {
+  "done": 0,
+  "fault": 1,
+  "reason": "0x13"
+ }
+}

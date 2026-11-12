@@ -1,0 +1,41 @@
+{
+ "name": "g302-pin-od-apply-runentry",
+ "rows": [
+  {
+   "kind": "SCALAR",
+   "op": "LIMITABS",
+   "stamp": 0,
+   "next": 1,
+   "alt": 1,
+   "tick": 500
+  },
+  {
+   "kind": "SCALAR",
+   "op": "WAIT",
+   "stamp": 0,
+   "next": 2,
+   "alt": 2,
+   "cond": 2,
+   "invert": 1,
+   "stable_ticks": 0
+  },
+  {
+   "kind": "SCALAR",
+   "op": "END",
+   "stamp": 0,
+   "next": 2,
+   "alt": 2,
+   "reason": 1
+  }
+ ],
+ "initial_value": 0,
+ "initial_oe": 1,
+ "drive_allow": 255,
+ "open_drain": 1,
+ "expect": {
+  "done": 1,
+  "fault": 0,
+  "reason": "0x01",
+  "ticks_max": 150
+ }
+}

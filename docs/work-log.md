@@ -1659,3 +1659,23 @@ repo. Also recorded: owner wants chipsim used as a tool where it helps
 stages to use it where applicable).
 Files changed: docs/g3-execution-context.md (repo line), docs/work-log.md
 (this entry). Constants changed: none.
+
+## 2026-11-12 — G3.02 CLOSED: 36/36 reset-safe storage/loader cases pass
+
+G3.02 (reset-safe storage and loader) is complete. 36 focused cases in 5
+families all pass against g2_c128 #(.IMAGE_BYTES(256)) via the external
+host interface only (no backdoor): f1-legal-load 4/4, f2-length-limits
+12/12, f3-incomplete-start 8/8, f4-reset-validity 6/6, f5-pin-policy 6/6.
+Parent independently re-verified: all 36 verdict.json agree with the
+per-family summary.json (pass==total) and with the acceptance-clause
+coverage table in docs/g302-results-v1.0.md (promoted from draft after
+verification). Harness: shared G3.01 harness extended in place (bounded
+image_we{n} reads + image_we_at{addr,data} step); DUT frozen copies
+unchanged. Evidence: evidence/G3/g302-2026-11-12/ (case specs, images,
+TBs, VCDs, logs, verdicts, summaries, manifest.sha256 — 195 entries).
+Note: the G3.02 worker generation was lost twice to provider connection
+errors; the PROGRESS.md durability rule preserved the full 36-case run
+and the close-out worker completed verification + results + manifest.
+Files changed: docs/g302-results-v1.0.md (promoted), evidence/G3/g302-2026-11-12/
+(full evidence), .gitignore (vvp exclusions), docs/work-log.md (this entry).
+Constants changed: none.

@@ -1,0 +1,40 @@
+{
+ "name": "g302-len-entry-beyond",
+ "rows": [
+  {
+   "kind": "SCALAR",
+   "op": "NOP",
+   "stamp": 0,
+   "next": 1,
+   "alt": 1
+  },
+  {
+   "kind": "SCALAR",
+   "op": "NOP",
+   "stamp": 0,
+   "next": 2,
+   "alt": 2
+  },
+  {
+   "kind": "SCALAR",
+   "op": "NOP",
+   "stamp": 0,
+   "next": 3,
+   "alt": 3
+  },
+  {
+   "kind": "SCALAR",
+   "op": "END",
+   "stamp": 0,
+   "next": 3,
+   "alt": 3,
+   "reason": 1
+  }
+ ],
+ "entry_row": 4,
+ "expect": {
+  "done": 0,
+  "fault": 1,
+  "reason": "0x14"
+ }
+}

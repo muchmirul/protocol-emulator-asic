@@ -1,0 +1,84 @@
+{
+ "name": "g302-inc-beginload-recovery",
+ "rows": [
+  {
+   "kind": "SCALAR",
+   "op": "NOP",
+   "stamp": 0,
+   "next": 1,
+   "alt": 1
+  },
+  {
+   "kind": "SCALAR",
+   "op": "NOP",
+   "stamp": 0,
+   "next": 2,
+   "alt": 2
+  },
+  {
+   "kind": "SCALAR",
+   "op": "NOP",
+   "stamp": 0,
+   "next": 3,
+   "alt": 3
+  },
+  {
+   "kind": "SCALAR",
+   "op": "END",
+   "stamp": 0,
+   "next": 3,
+   "alt": 3,
+   "reason": 1
+  }
+ ],
+ "host_script": [
+  {
+   "op": "clear"
+  },
+  {
+   "op": "begin_load"
+  },
+  {
+   "op": "image_we",
+   "n": 32
+  },
+  {
+   "op": "seal"
+  },
+  {
+   "op": "arm"
+  },
+  {
+   "op": "start"
+  }
+ ],
+ "f3tb": {
+  "bound": 200,
+  "post_run": 1,
+  "post_bound": 500,
+  "post_script": [
+   {
+    "op": "begin_load"
+   },
+   {
+    "op": "image_we",
+    "n": 64
+   },
+   {
+    "op": "seal"
+   },
+   {
+    "op": "arm"
+   },
+   {
+    "op": "start"
+   }
+  ]
+ },
+ "expect": {
+  "done": 1,
+  "fault": 0,
+  "reason": "0x01",
+  "ticks_max": 200
+ }
+}
