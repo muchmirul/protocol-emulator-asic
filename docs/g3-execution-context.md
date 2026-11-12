@@ -7,9 +7,11 @@ starting a WP; the per-WP prep docs in docs/ carry the WP-specific analysis.
 
 ## Repo and governance
 
-- Work repo: /home/dev/protocol-emulator-asic (this repo). Git = artifact
-  authority; Notion = decision authority. Workers never run git; the parent
-  verifies and commits.
+- Work repo: /home/dev/protocol-emulator-asic-qwen (this repo — owner
+  instruction 2026-11-12: ALL G3-G7 session work happens here). The owner's
+  main repo /home/dev/protocol-emulator-asic is reference-only this session;
+  do not modify it. Git = artifact authority; Notion = decision authority.
+  Workers never run git; the parent verifies and commits.
 - Evidence layout: evidence/G3/<wp>-<date>/ per WP. One test = one case
   directory with case.json spec, image files, tb.sv, trace.vcd, native.log,
   verdict.json. Family-level summary.json + summary.md via run_dir.py.

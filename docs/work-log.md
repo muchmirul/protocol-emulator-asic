@@ -1644,3 +1644,18 @@ Files changed: docs/g301-results-v1.0.md (new),
 evidence/G3/g301-2026-11-10/manifest.sha256 (new), docs/work-log.md (this
 entry). Constants changed: none. Next permitted action: Notion G3.01 page
 update + local-protocol-asic progress note, then G3.02/03/04 start.
+
+## 2026-11-12 — Session work repo switched to protocol-emulator-asic-qwen
+
+Owner instruction (in session): do all remaining work (G3 through G7) in
+/home/dev/protocol-emulator-asic-qwen; the owner's main repo
+/home/dev/protocol-emulator-asic is retained as reference and is not to be
+modified this session. Executed: qwen repo fast-forwarded 6293e0c ->
+e33d52c (43 commits: G2 gate acceptance, G3.01 baseline matrix, shared
+harness, 176/176 case families, results + manifest, shared context doc);
+context doc repo line updated; G3.02/03/04 workers re-pointed at the qwen
+repo. Also recorded: owner wants chipsim used as a tool where it helps
+(G2 evidence already includes chipsim runs; G3.05 end-to-end and later
+stages to use it where applicable).
+Files changed: docs/g3-execution-context.md (repo line), docs/work-log.md
+(this entry). Constants changed: none.
