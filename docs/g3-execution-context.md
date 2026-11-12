@@ -54,7 +54,7 @@ starting a WP; the per-WP prep docs in docs/ carry the WP-specific analysis.
   arm_rx_capacity <= 16; arm_tx_count <= 16.
 - start_accept = start && !running && !host_illegal && !start_bounds &&
   !start_policy_bad && !stop && !clear_execution. start_bounds:
-  entry_row*16+16 > loaded_count -> 0x14. start without seal/arm -> 0x15.
+  entry_row*16+16 > loaded_count -> 0x14. start without seal/arm -> 0x13 (host_illegal: start && (!executable_valid || !armed)); 0x15 is the pre-RUN pin policy only (corrected 2026-11-12 per G3.02 worker + RTL; G3.01 f3-config-start-no-arm/-before-seal pin 0x13).
 
 ## Row encoding (128-bit rows, 16 bytes little-endian)
 
