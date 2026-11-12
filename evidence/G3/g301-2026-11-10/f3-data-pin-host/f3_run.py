@@ -1,0 +1,128 @@
+#!/usr/bin/env python3
+"""F3 local pipeline runner (family-local; common harness is unmodified).
+
+Same flow as common/run_case.py (assemble -> gen tb -> compile -> run ->
+check), but generates the TB with f3_tb.py (bounded total-negedge loop,
+PROBE lines, post-event host scripts) for cases the common harness cannot
+express (mid-run host STOP / clear_execution, post-done host commands).
+
+Usage: f3_run.py CASE.json [OUTDIR]
+Extra expect fields: "probe" = {"done":0/1,"fault":0/1,"reason":"0xNN",
+"running":0/1} checked against the first PROBE line.
+"""
+import json, os, re, subprocess, sys, hashlib
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+COMMON = HERE.parent / "common"
+REPO = COMMON.parents[3]
+ASSEMBLER = REPO / "examples/g2-connected-model/candidate-c/assemble.py"
+DUT = sorted(str(p) for p in (COMMON / "dut").glob("*.sv"))
+
+def sha256(p):
+    return hashlib.sha256(Path(p).read_bytes()).hexdigest()
+
+def fail(outdir, name, why, detail=""):
+    v = {"case": name, "pass": False, "error": why, "detail": detail, "runner": "f3_run.py"}
+    (outdir / "verdict.json").write_text(json.dumps(v, indent=1))
+    print(f"FAIL {name}: {why} {detail[:200]}")
+    sys.exit(1)
+
+def main():
+    spec = json.load(open(sys.argv[1]))
+    name = spec.get("name", Path(sys.argv[1]).stem)
+    outdir = (Path(sys.argv[2]) if len(sys.argv) > 2 else Path(sys.argv[1]).parent / name).resolve()
+    outdir.mkdir(parents=True, exist_ok=True)
+    (outdir / "case.json").write_text(json.dumps(spec, indent=1))
+
+    # 1. image (assembler_reject not used by this runner)
+    for stale in outdir.glob("image.*"):
+        stale.unlink()
+    if spec.get("image_bytes") is not None:
+        (outdir / "image.hex").write_text("\n".join(f"{b:02x}" for b in spec["image_bytes"]) + "\n")
+    else:
+        (outdir / "program.json").write_text(json.dumps({"rows": spec["rows"]}, indent=1))
+        r = subprocess.run([sys.executable, str(ASSEMBLER), str(outdir / "program.json"),
+                            "--capacity", "256", "--output-prefix", str(outdir / "image")],
+                           capture_output=True, text=True)
+        if r.returncode != 0:
+            fail(outdir, name, "assembler error", (r.stderr or r.stdout).strip()[-400:])
+
+    # 2. tb (F3 generator)
+    r = subprocess.run([sys.executable, str(HERE / "f3_tb.py"), str(outdir / "case.json"), str(outdir / "tb.sv")],
+                       capture_output=True, text=True)
+    if r.returncode != 0:
+        fail(outdir, name, "f3_tb error", (r.stderr or r.stdout).strip()[-400:])
+
+    # 3. compile
+    r = subprocess.run(["iverilog", "-g2012", "-s", "tb", "-o", str(outdir / "sim.vvp"), *DUT, str(outdir / "tb.sv")],
+                       capture_output=True, text=True, cwd=str(outdir))
+    if r.returncode != 0:
+        fail(outdir, name, "iverilog error", (r.stderr or r.stdout).strip()[-400:])
+
+    # 4. run
+    r = subprocess.run(["vvp", "sim.vvp", f"+IMAGE=image.hex"], capture_output=True, text=True,
+                       cwd=str(outdir), timeout=900)
+    log = outdir / "native.log"
+    log.write_text(r.stdout + ("\n[stderr]\n" + r.stderr if r.stderr else ""))
+    if r.returncode != 0:
+        fail(outdir, name, "vvp exit %d (see native.log)" % r.returncode, r.stdout.strip()[-300:])
+
+    # 5. check
+    m = re.search(r"TERMINAL done=(\d) fault=(\d) reason=([0-9a-f]{2}) ticks=(\d+) tx=(\d+) rx=(\d+)", r.stdout)
+    if not m:
+        fail(outdir, name, "no TERMINAL line in native.log")
+    act = {"done": int(m.group(1)), "fault": int(m.group(2)), "reason": int(m.group(3), 16),
+           "ticks": int(m.group(4)), "tx": int(m.group(5)), "rx": int(m.group(6))}
+    caps = [int(x, 16) for x in re.findall(r"CAP \d+=([0-9a-f]{2})", r.stdout)]
+    rxdata = [int(x, 16) for x in re.findall(r"RXREAD \d+=([0-9a-f]{2}) valid=\d", r.stdout)]
+    pm = re.search(r"PROBE done=(\d) fault=(\d) reason=([0-9a-f]{2}) running=(\d) tx=(\d+) rx=(\d+)", r.stdout)
+    probe = {"done": int(pm.group(1)), "fault": int(pm.group(2)), "reason": int(pm.group(3), 16),
+             "running": int(pm.group(4)), "tx": int(pm.group(5)), "rx": int(pm.group(6))} if pm else None
+
+    exp = spec.get("expect", {})
+    problems = []
+    def chk(d, key, want, got):
+        if want is not None and want != got:
+            problems.append(f"{d}{key}: want {want} got {got}")
+    chk("", "done", exp.get("done"), act["done"])
+    chk("", "fault", exp.get("fault"), act["fault"])
+    if "reason" in exp:
+        want = exp["reason"]
+        wants = [want] if isinstance(want, str) else want
+        if act["reason"] not in [int(w, 16) for w in wants]:
+            problems.append(f"reason: want {wants} got {act['reason']:02x}")
+    chk("", "tx", exp.get("tx"), act["tx"])
+    chk("", "rx", exp.get("rx"), act["rx"])
+    if "ticks" in exp and act["ticks"] != exp["ticks"]:
+        problems.append(f"ticks: want {exp['ticks']} got {act['ticks']}")
+    if "ticks_max" in exp and act["ticks"] > exp["ticks_max"]:
+        problems.append(f"ticks_max: want <= {exp['ticks_max']} got {act['ticks']}")
+    if probe is not None:
+        chk("probe.", "done", (exp.get("probe") or {}).get("done"), probe["done"])
+        chk("probe.", "fault", (exp.get("probe") or {}).get("fault"), probe["fault"])
+        if exp.get("probe", {}).get("reason") is not None:
+            if probe["reason"] != int(exp["probe"]["reason"], 16):
+                problems.append(f"probe.reason: want {exp['probe']['reason']} got {probe['reason']:02x}")
+        chk("probe.", "running", (exp.get("probe") or {}).get("running"), probe["running"])
+    elif "probe" in exp:
+        problems.append("probe: expected a PROBE line but none was printed")
+    if "caps" in exp and caps != exp["caps"]:
+        problems.append(f"caps: want {exp['caps']} got {caps}")
+    if "caps_count" in exp and len(caps) != exp["caps_count"]:
+        problems.append(f"caps_count: want {exp['caps_count']} got {len(caps)}")
+    if "rxdata" in exp and rxdata != exp["rxdata"]:
+        problems.append(f"rxdata: want {exp['rxdata']} got {rxdata}")
+
+    v = {"case": name, "pass": not problems, "actual": act, "probe": probe,
+         "caps": caps, "rxdata": rxdata, "problems": problems, "runner": "f3_run.py",
+         "evidence": {"native.log": sha256(log), "trace.vcd": sha256(outdir / "trace.vcd") if (outdir / "trace.vcd").exists() else None,
+                      "image.hex": sha256(outdir / "image.hex")}}
+    (outdir / "verdict.json").write_text(json.dumps(v, indent=1))
+    if problems:
+        print(f"FAIL {name}: " + "; ".join(problems))
+        sys.exit(1)
+    print(f"PASS {name}: {act}" + (f" probe={probe}" if probe else ""))
+
+if __name__ == "__main__":
+    main()

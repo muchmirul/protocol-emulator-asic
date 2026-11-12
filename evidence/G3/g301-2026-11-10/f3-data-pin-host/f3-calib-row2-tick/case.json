@@ -1,0 +1,40 @@
+{
+ "name": "f3-calib-row2-tick",
+ "rows": [
+  {
+   "kind": "SCALAR",
+   "op": "NOP",
+   "stamp": 0,
+   "next": 1,
+   "alt": 0
+  },
+  {
+   "kind": "SCALAR",
+   "op": "NOP",
+   "stamp": 0,
+   "next": 2,
+   "alt": 1
+  },
+  {
+   "kind": "SCALAR",
+   "op": "FAULT",
+   "stamp": 0,
+   "next": 0,
+   "alt": 0,
+   "reason": 24
+  },
+  {
+   "kind": "SCALAR",
+   "op": "END",
+   "stamp": 0,
+   "next": 3,
+   "alt": 3,
+   "reason": 1
+  }
+ ],
+ "expect": {
+  "done": 0,
+  "fault": 1,
+  "reason": "0x18"
+ }
+}

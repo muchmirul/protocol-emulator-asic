@@ -1,0 +1,44 @@
+{
+ "name": "f3-config-stop-midrun",
+ "rows": [
+  {
+   "kind": "SCALAR",
+   "op": "LIMITABS",
+   "stamp": 0,
+   "next": 1,
+   "alt": 1,
+   "tick": 5000
+  },
+  {
+   "kind": "SCALAR",
+   "op": "WAIT",
+   "stamp": 0,
+   "next": 1,
+   "alt": 1,
+   "cond": 0,
+   "invert": 0,
+   "stable_ticks": 0
+  }
+ ],
+ "host_events": [
+  {
+   "at": 50,
+   "action": "stop",
+   "probe": 1
+  }
+ ],
+ "f3tb": {
+  "bound": 100
+ },
+ "expect": {
+  "done": 0,
+  "fault": 0,
+  "reason": "0x03",
+  "probe": {
+   "done": 0,
+   "fault": 0,
+   "reason": "0x03",
+   "running": 0
+  }
+ }
+}

@@ -1,0 +1,36 @@
+{
+ "name": "f3-simul-wait-limit-control",
+ "rows": [
+  {
+   "kind": "SCALAR",
+   "op": "LIMITABS",
+   "stamp": 0,
+   "next": 1,
+   "alt": 1,
+   "tick": 100
+  },
+  {
+   "kind": "SCALAR",
+   "op": "WAIT",
+   "stamp": 0,
+   "next": 2,
+   "alt": 2,
+   "cond": 1,
+   "invert": 0,
+   "stable_ticks": 0
+  },
+  {
+   "kind": "SCALAR",
+   "op": "END",
+   "stamp": 0,
+   "next": 2,
+   "alt": 2,
+   "reason": 1
+  }
+ ],
+ "expect": {
+  "done": 1,
+  "fault": 0,
+  "reason": "0x01"
+ }
+}

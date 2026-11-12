@@ -1,0 +1,35 @@
+{
+ "name": "f2-tevt-off65535",
+ "expect": {
+  "done": 1,
+  "fault": 0,
+  "reason": "0x01",
+  "ticks_max": 66000
+ },
+ "rows": [
+  {
+   "kind": "SCALAR",
+   "op": "NOP",
+   "next": 1,
+   "alt": 0,
+   "stamp": 1
+  },
+  {
+   "kind": "SCALAR",
+   "op": "TEVT",
+   "next": 2,
+   "alt": 1,
+   "offset": 65535,
+   "stamp": 0
+  },
+  {
+   "kind": "SCALAR",
+   "op": "END",
+   "next": 2,
+   "alt": 2,
+   "reason": 1,
+   "stamp": 0
+  }
+ ],
+ "ticks_bound": 66000
+}

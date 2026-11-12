@@ -1,0 +1,141 @@
+{
+ "name": "f3-rxpush-full-17th",
+ "rows": [
+  {
+   "kind": "SCALAR",
+   "op": "LSET",
+   "stamp": 0,
+   "next": 1,
+   "alt": 1,
+   "which": 0,
+   "value": 16
+  },
+  {
+   "kind": "SCALAR",
+   "op": "LIT_LOAD",
+   "stamp": 0,
+   "next": 2,
+   "alt": 2,
+   "literal": 255,
+   "collect": 1
+  },
+  {
+   "kind": "PHASE",
+   "repeat_minus_one": 3,
+   "dir": 0,
+   "input_src": 0,
+   "tail_cond": 0,
+   "tail_invert": 0,
+   "exit_pin": 0,
+   "exit_cmd": 0,
+   "phase0": {
+    "duration": 1,
+    "drive_at": 255,
+    "sample_at": 0,
+    "pin": 0,
+    "pin_cmd": 0,
+    "gate": 0,
+    "origin": 0,
+    "sample_mode": 1,
+    "stamp_gate": 0,
+    "route_cmd": 0
+   },
+   "phase1": {
+    "duration": 1,
+    "drive_at": 255,
+    "sample_at": 0,
+    "pin": 0,
+    "pin_cmd": 0,
+    "gate": 0,
+    "origin": 0,
+    "sample_mode": 1,
+    "stamp_gate": 0,
+    "route_cmd": 0
+   },
+   "next": 3,
+   "alt": 3
+  },
+  {
+   "kind": "SCALAR",
+   "op": "RX_PUSH",
+   "stamp": 0,
+   "next": 4,
+   "alt": 4
+  },
+  {
+   "kind": "SCALAR",
+   "op": "LOOP",
+   "stamp": 0,
+   "next": 5,
+   "alt": 1,
+   "which": 0
+  },
+  {
+   "kind": "SCALAR",
+   "op": "LIT_LOAD",
+   "stamp": 0,
+   "next": 6,
+   "alt": 6,
+   "literal": 255,
+   "collect": 1
+  },
+  {
+   "kind": "PHASE",
+   "repeat_minus_one": 3,
+   "dir": 0,
+   "input_src": 0,
+   "tail_cond": 0,
+   "tail_invert": 0,
+   "exit_pin": 0,
+   "exit_cmd": 0,
+   "phase0": {
+    "duration": 1,
+    "drive_at": 255,
+    "sample_at": 0,
+    "pin": 0,
+    "pin_cmd": 0,
+    "gate": 0,
+    "origin": 0,
+    "sample_mode": 1,
+    "stamp_gate": 0,
+    "route_cmd": 0
+   },
+   "phase1": {
+    "duration": 1,
+    "drive_at": 255,
+    "sample_at": 0,
+    "pin": 0,
+    "pin_cmd": 0,
+    "gate": 0,
+    "origin": 0,
+    "sample_mode": 1,
+    "stamp_gate": 0,
+    "route_cmd": 0
+   },
+   "next": 7,
+   "alt": 7
+  },
+  {
+   "kind": "SCALAR",
+   "op": "RX_PUSH",
+   "stamp": 0,
+   "next": 8,
+   "alt": 8
+  },
+  {
+   "kind": "SCALAR",
+   "op": "END",
+   "stamp": 0,
+   "next": 8,
+   "alt": 8,
+   "reason": 1
+  }
+ ],
+ "rx_capacity": 16,
+ "expect": {
+  "done": 0,
+  "fault": 1,
+  "reason": "0x17",
+  "rx": 16
+ }
+}

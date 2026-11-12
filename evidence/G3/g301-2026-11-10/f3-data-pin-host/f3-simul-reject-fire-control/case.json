@@ -1,0 +1,33 @@
+{
+ "name": "f3-simul-reject-fire-control",
+ "rows": [
+  {
+   "kind": "SCALAR",
+   "op": "LIMITABS",
+   "stamp": 0,
+   "next": 1,
+   "alt": 1,
+   "tick": 100
+  },
+  {
+   "kind": "SCALAR",
+   "op": "NOP",
+   "stamp": 0,
+   "next": 2,
+   "alt": 2
+  },
+  {
+   "kind": "SCALAR",
+   "op": "END",
+   "stamp": 0,
+   "next": 2,
+   "alt": 2,
+   "reason": 1
+  }
+ ],
+ "expect": {
+  "done": 1,
+  "fault": 0,
+  "reason": "0x01"
+ }
+}

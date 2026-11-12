@@ -1,0 +1,115 @@
+{
+ "name": "f3-byte-pushrx-legal",
+ "rows": [
+  {
+   "kind": "SCALAR",
+   "op": "LIT_LOAD",
+   "stamp": 0,
+   "next": 1,
+   "alt": 1,
+   "literal": 255,
+   "collect": 1
+  },
+  {
+   "kind": "SCALAR",
+   "op": "SHIFT",
+   "stamp": 0,
+   "next": 2,
+   "alt": 2,
+   "src": 0,
+   "dir": 0
+  },
+  {
+   "kind": "SCALAR",
+   "op": "SHIFT",
+   "stamp": 0,
+   "next": 3,
+   "alt": 3,
+   "src": 0,
+   "dir": 0
+  },
+  {
+   "kind": "SCALAR",
+   "op": "SHIFT",
+   "stamp": 0,
+   "next": 4,
+   "alt": 4,
+   "src": 0,
+   "dir": 0
+  },
+  {
+   "kind": "SCALAR",
+   "op": "SHIFT",
+   "stamp": 0,
+   "next": 5,
+   "alt": 5,
+   "src": 0,
+   "dir": 0
+  },
+  {
+   "kind": "SCALAR",
+   "op": "SHIFT",
+   "stamp": 0,
+   "next": 6,
+   "alt": 6,
+   "src": 0,
+   "dir": 0
+  },
+  {
+   "kind": "SCALAR",
+   "op": "SHIFT",
+   "stamp": 0,
+   "next": 7,
+   "alt": 7,
+   "src": 0,
+   "dir": 0
+  },
+  {
+   "kind": "SCALAR",
+   "op": "SHIFT",
+   "stamp": 0,
+   "next": 8,
+   "alt": 8,
+   "src": 0,
+   "dir": 0
+  },
+  {
+   "kind": "SCALAR",
+   "op": "SHIFT",
+   "stamp": 0,
+   "next": 9,
+   "alt": 9,
+   "src": 0,
+   "dir": 0
+  },
+  {
+   "kind": "BYTE",
+   "push_rx": 1,
+   "load_kind": 0,
+   "collect": 0,
+   "drive_after": 0,
+   "dir": 0,
+   "literal": 0,
+   "next": 10,
+   "alt": 10
+  },
+  {
+   "kind": "SCALAR",
+   "op": "END",
+   "stamp": 0,
+   "next": 10,
+   "alt": 10,
+   "reason": 1
+  }
+ ],
+ "rx_read": 1,
+ "expect": {
+  "done": 1,
+  "fault": 0,
+  "reason": "0x01",
+  "rx": 1,
+  "rxdata": [
+   0
+  ]
+ }
+}

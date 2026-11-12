@@ -85,8 +85,19 @@ def main():
     m = re.search(r"TERMINAL done=(\d) fault=(\d) reason=([0-9a-f]{2}) ticks=(\d+) tx=(\d+) rx=(\d+)", r.stdout)
     if not m:
         fail(outdir, name, "no TERMINAL line in native.log")
-    act = {"done": int(m.group(1)), "fault": int(m.group(2)), "reason": int(m.group(3), 16),
-           "ticks": int(m.group(4)), "tx": int(m.group(5)), "rx": int(m.group(6))}
+    def parse_term(line):
+        mm = re.match(r"done=(\d) fault=(\d) reason=([0-9a-f]{2}) ticks=(\d+) tx=(\d+) rx=(\d+)", line)
+        return {"done": int(mm.group(1)), "fault": int(mm.group(2)), "reason": int(mm.group(3), 16),
+                "ticks": int(mm.group(4)), "tx": int(mm.group(5)), "rx": int(mm.group(6))}
+    act = parse_term(m.group(0)[len("TERMINAL "):])
+    m2 = re.search(r"TERMINAL2 done=.*", r.stdout)
+    if m2:
+        act_first = parse_term(m2.group(0)[len("TERMINAL2 "):])
+        act = parse_term(m2.group(0)[len("TERMINAL2 "):])
+    probes = []
+    for pm in re.finditer(r"PROBE \d+ done=(\d) fault=(\d) reason=([0-9a-f]{2}) running=(\d)", r.stdout):
+        probes.append({"done": int(pm.group(1)), "fault": int(pm.group(2)),
+                       "reason": int(pm.group(3), 16), "running": int(pm.group(4))})
     caps = [int(x, 16) for x in re.findall(r"CAP \d+=([0-9a-f]{2})", r.stdout)]
     rxdata = [int(x, 16) for x in re.findall(r"RXREAD \d+=([0-9a-f]{2}) valid=\d", r.stdout)]
     pstarts = len(re.findall(r"PEER START", r.stdout))
@@ -107,6 +118,20 @@ def main():
             problems.append(f"reason: want {wants} got {act['reason']:02x}")
     chk("tx", exp.get("tx"), act["tx"])
     chk("rx", exp.get("rx"), act["rx"])
+    pexp = exp.get("probe")
+    pexps = [pexp] if isinstance(pexp, dict) else pexp
+    if pexps:
+        if len(probes) < len(pexps):
+            problems.append(f"probe: want {len(pexps)} got {len(probes)}")
+        else:
+            for pe, pa in zip(pexps, probes):
+                for key in ("done", "fault", "running"):
+                    if key in pe and pe[key] != pa[key]:
+                        problems.append(f"probe[{key}]: want {pe[key]} got {pa[key]}")
+                if "reason" in pe:
+                    want_r = int(pe["reason"], 16) if isinstance(pe["reason"], str) else int(pe["reason"])
+                    if want_r != pa["reason"]:
+                        problems.append(f"probe[reason]: want {want_r:02x} got {pa['reason']:02x}")
     if "ticks" in exp and act["ticks"] != exp["ticks"]:
         problems.append(f"ticks: want {exp['ticks']} got {act['ticks']}")
     if "ticks_max" in exp and act["ticks"] > exp["ticks_max"]:
@@ -122,7 +147,7 @@ def main():
     if "peer_stops" in exp and pstops != exp["peer_stops"]:
         problems.append(f"peer_stops: want {exp['peer_stops']} got {pstops}")
 
-    v = {"case": name, "pass": not problems, "actual": act,
+    v = {"case": name, "pass": not problems, "actual": act, "probes": probes,
          "caps": caps, "rxdata": rxdata, "peer_starts": pstarts, "peer_stops": pstops,
          "problems": problems,
          "evidence": {"native.log": sha256(log), "trace.vcd": sha256(outdir / "trace.vcd") if (outdir / "trace.vcd").exists() else None,

@@ -80,6 +80,12 @@ PEER_BLOCK = """
 
 def main():
     spec = json.load(open(sys.argv[1]))
+    # normalize legacy f3tb block
+    f3tb = spec.get("f3tb") or {}
+    if f3tb:
+        spec.setdefault("ticks_bound", f3tb.get("bound", spec.get("ticks_bound")))
+        spec.setdefault("post_script", f3tb.get("post_script", []))
+        spec.setdefault("post_bound", f3tb.get("post_bound", 500))
     rows = spec.get("rows")
     img = spec.get("image_bytes")
     assert rows is not None or img is not None, "rows or image_bytes required"
@@ -92,15 +98,33 @@ def main():
     has_peer = spec.get("peer") == "i2c100"
     rx_read = spec.get("rx_read", 0)
     bound = spec.get("ticks_bound", 20000)
+    probes = spec.get("probe", [])
+    if isinstance(probes, dict):
+        probes = [probes]
+    post_script = spec.get("post_script", [])
+    post_bound = spec.get("post_bound", 500)
+    probe_lines = [f"   if(wt=={pv['at']} && !pvfired{k}) begin pvfired{k}=1; $display(\"PROBE %0d done=%b fault=%b reason=%02x running=%b\",wt,done,fault,reason,running); end" for k, pv in enumerate(probes)]
+    probe_decls = " ".join(f"reg pvfired{k}=0;" for k in range(len(probes)))
+    post_steps = "\n".join(render_step(st) for st in post_script)
+    post_block = f"""  t2=0; wt2=0;
+  while(!(done||fault) && wt2<{post_bound}) begin
+   @(negedge clk); wt2=wt2+1;
+   if(running) t2=t2+1;
+  end
+  $display("TERMINAL2 done=%b fault=%b reason=%02x ticks=%0d tx=%0d rx=%0d",done,fault,reason,run_ticks,consumed_tx,rx_count);
+""" if post_script else ""
     entry = spec.get("entry_row", 0)
     rxcap = spec.get("rx_capacity", 16)
 
     steps = "\n".join(render_step(st) for st in script)
 
     ev_lines = []
+    sig_map = {"clear": "clear_execution", "begin_load": "begin_load", "seal": "seal",
+               "arm": "arm", "start": "start", "stop": "stop"}
     for k, ev in enumerate(events):
-        act = ev["action"]
-        ev_lines.append(f"   if(t=={ev['at']} && !evfired{k}) begin evfired{k}=1; {act}=1; @(negedge clk); {act}=0; end")
+        act = sig_map[ev["action"]]
+        probe = f" $display(\"PROBE {k} done=%b fault=%b reason=%02x running=%b\",done,fault,reason,running);" if ev.get("probe") else ""
+        ev_lines.append(f"   if(t=={ev['at']} && !evfired{k}) begin evfired{k}=1; {act}=1; @(negedge clk); {act}=0;{probe} end")
     tb_lines = []
     for k, ev in enumerate(tbevents):
         tb_lines.append(f"   if(t=={ev['at']} && !tbfired{k}) begin tbfired{k}=1; tb_oe[{ev['pin']}]={ev.get('oe',1)}; tb_value[{ev['pin']}]={ev.get('value',0)}; end")
@@ -148,9 +172,10 @@ module tb;
  .pin_value(pin_value),.pin_oe(pin_oe),.running(running),.done(done),.fault(fault),.reason(reason),
  .consumed_tx(consumed_tx),.rx_count(rx_count),.run_ticks(run_ticks),.fire(fire),.reject_now(reject_now));
  reg [7:0] txpat[0:15];
- integer i,k,n,t,fd,capidx; string IMAGE; reg [7:0] byte_value;
+ integer i,k,n,t,t2,wt,wt2,fd,capidx; string IMAGE; reg [7:0] byte_value;
  {evfired_decl}
  {tbfired_decl}
+ {probe_decls}
  initial begin
   {'; '.join(f"txpat[{i}]={hx(b)}" for i,b in enumerate(tpat))};
   if(!$value$plusargs("IMAGE=%s",IMAGE))$fatal(1,"IMAGE required");
@@ -158,15 +183,17 @@ module tb;
   capidx=0;
   clear_execution=1;@(negedge clk);clear_execution=0;
 {steps}
-  t=0;
-  while(!(done||fault) && t<{bound}) begin
+  t=0; wt=0;
+  while(!(done||fault) && wt<{bound}) begin
 {chr(10).join(ev_lines) if ev_lines else "   ;"}
 {chr(10).join(tb_lines) if tb_lines else "   ;"}
-   @(negedge clk);
+{chr(10).join(probe_lines) if probe_lines else "   ;"}
+   @(negedge clk); wt=wt+1;
    if(running) t=t+1;
   end
   $display("TERMINAL done=%b fault=%b reason=%02x ticks=%0d tx=%0d rx=%0d",done,fault,reason,run_ticks,consumed_tx,rx_count);
-{rx_block}{peer_line}  $finish;
+{post_steps}
+{post_block}{rx_block}{peer_line}  $finish;
  end
 {PEER_BLOCK if has_peer else ""}
 endmodule

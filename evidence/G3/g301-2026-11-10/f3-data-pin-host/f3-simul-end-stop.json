@@ -1,0 +1,41 @@
+{
+ "name": "f3-simul-end-stop",
+ "rows": [
+  {
+   "kind": "SCALAR",
+   "op": "NOP",
+   "stamp": 0,
+   "next": 1,
+   "alt": 0
+  },
+  {
+   "kind": "SCALAR",
+   "op": "END",
+   "stamp": 0,
+   "next": 1,
+   "alt": 1,
+   "reason": 1
+  }
+ ],
+ "host_events": [
+  {
+   "at": 37,
+   "action": "stop",
+   "probe": 1
+  }
+ ],
+ "f3tb": {
+  "bound": 100
+ },
+ "expect": {
+  "done": 0,
+  "fault": 0,
+  "reason": "0x03",
+  "probe": {
+   "done": 0,
+   "fault": 0,
+   "reason": "0x03",
+   "running": 0
+  }
+ }
+}

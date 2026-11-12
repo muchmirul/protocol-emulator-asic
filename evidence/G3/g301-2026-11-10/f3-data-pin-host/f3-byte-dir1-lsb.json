@@ -1,0 +1,61 @@
+{
+ "name": "f3-byte-dir1-lsb",
+ "rows": [
+  {
+   "kind": "SCALAR",
+   "op": "LIMITABS",
+   "stamp": 0,
+   "next": 1,
+   "alt": 1,
+   "tick": 4000
+  },
+  {
+   "kind": "SCALAR",
+   "op": "ROUTE",
+   "stamp": 0,
+   "next": 2,
+   "alt": 2,
+   "pin": 0,
+   "mode": 1,
+   "active": 1
+  },
+  {
+   "kind": "BYTE",
+   "push_rx": 0,
+   "load_kind": 2,
+   "collect": 0,
+   "drive_after": 1,
+   "dir": 1,
+   "literal": 128,
+   "next": 3,
+   "alt": 3
+  },
+  {
+   "kind": "SCALAR",
+   "op": "WAIT",
+   "stamp": 0,
+   "next": 4,
+   "alt": 4,
+   "cond": 2,
+   "invert": 1,
+   "stable_ticks": 0
+  },
+  {
+   "kind": "SCALAR",
+   "op": "END",
+   "stamp": 0,
+   "next": 4,
+   "alt": 4,
+   "reason": 1
+  }
+ ],
+ "initial_value": 0,
+ "initial_oe": 1,
+ "drive_allow": 255,
+ "open_drain": 0,
+ "expect": {
+  "done": 1,
+  "fault": 0,
+  "reason": "0x01"
+ }
+}

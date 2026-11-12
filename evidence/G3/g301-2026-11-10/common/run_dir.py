@@ -10,7 +10,7 @@ from pathlib import Path
 
 def main():
     casedir = Path(sys.argv[1]).resolve()
-    cases = sorted(casedir.glob("*.json"))
+    cases = sorted(p for p in casedir.glob("*.json") if p.name != "summary.json")
     results = []
     for c in cases:
         r = subprocess.run([sys.executable, str(Path(__file__).resolve().parent / "run_case.py"), str(c)],

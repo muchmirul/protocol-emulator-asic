@@ -1,0 +1,45 @@
+{
+ "name": "f2-wait-obs",
+ "tb_events": [
+  {
+   "at": 45,
+   "pin": 7,
+   "value": 1,
+   "oe": 1
+  }
+ ],
+ "expect": {
+  "done": 1,
+  "fault": 0,
+  "reason": "0x01",
+  "ticks_max": 200
+ },
+ "rows": [
+  {
+   "kind": "SCALAR",
+   "op": "LIMITABS",
+   "next": 1,
+   "alt": 0,
+   "tick": 500,
+   "stamp": 0
+  },
+  {
+   "kind": "SCALAR",
+   "op": "WAIT",
+   "next": 2,
+   "alt": 1,
+   "cond": 9,
+   "invert": 0,
+   "stable_ticks": 0,
+   "stamp": 0
+  },
+  {
+   "kind": "SCALAR",
+   "op": "END",
+   "next": 2,
+   "alt": 2,
+   "reason": 1,
+   "stamp": 0
+  }
+ ]
+}

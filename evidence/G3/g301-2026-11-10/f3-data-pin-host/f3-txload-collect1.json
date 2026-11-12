@@ -1,0 +1,38 @@
+{
+ "name": "f3-txload-collect1",
+ "rows": [
+  {
+   "kind": "SCALAR",
+   "op": "TX_REQ",
+   "stamp": 0,
+   "next": 1,
+   "alt": 1
+  },
+  {
+   "kind": "SCALAR",
+   "op": "TX_LOAD",
+   "stamp": 0,
+   "next": 2,
+   "alt": 2,
+   "collect": 1
+  },
+  {
+   "kind": "SCALAR",
+   "op": "END",
+   "stamp": 0,
+   "next": 2,
+   "alt": 2,
+   "reason": 1
+  }
+ ],
+ "tx_count": 1,
+ "tx_pattern": [
+  171
+ ],
+ "expect": {
+  "done": 1,
+  "fault": 0,
+  "reason": "0x01",
+  "tx": 1
+ }
+}

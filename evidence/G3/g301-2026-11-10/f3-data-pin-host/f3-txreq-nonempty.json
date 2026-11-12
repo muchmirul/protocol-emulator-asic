@@ -1,0 +1,78 @@
+{
+ "name": "f3-txreq-nonempty",
+ "rows": [
+  {
+   "kind": "SCALAR",
+   "op": "LIMITABS",
+   "stamp": 0,
+   "next": 1,
+   "alt": 1,
+   "tick": 4000
+  },
+  {
+   "kind": "SCALAR",
+   "op": "ROUTE",
+   "stamp": 0,
+   "next": 2,
+   "alt": 2,
+   "pin": 0,
+   "mode": 1,
+   "active": 1
+  },
+  {
+   "kind": "SCALAR",
+   "op": "TX_REQ",
+   "stamp": 0,
+   "next": 3,
+   "alt": 3
+  },
+  {
+   "kind": "SCALAR",
+   "op": "TX_LOAD",
+   "stamp": 0,
+   "next": 4,
+   "alt": 4,
+   "collect": 0
+  },
+  {
+   "kind": "SCALAR",
+   "op": "DRIVE",
+   "stamp": 0,
+   "next": 5,
+   "alt": 5,
+   "dir": 0
+  },
+  {
+   "kind": "SCALAR",
+   "op": "WAIT",
+   "stamp": 0,
+   "next": 6,
+   "alt": 6,
+   "cond": 2,
+   "invert": 0,
+   "stable_ticks": 0
+  },
+  {
+   "kind": "SCALAR",
+   "op": "END",
+   "stamp": 0,
+   "next": 6,
+   "alt": 6,
+   "reason": 1
+  }
+ ],
+ "tx_count": 1,
+ "tx_pattern": [
+  128
+ ],
+ "initial_value": 0,
+ "initial_oe": 1,
+ "drive_allow": 255,
+ "open_drain": 0,
+ "expect": {
+  "done": 1,
+  "fault": 0,
+  "reason": "0x01",
+  "tx": 1
+ }
+}
