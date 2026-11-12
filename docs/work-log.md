@@ -1623,3 +1623,24 @@ URL (D3.4); Notion acceptance notes inserted on the G2 stage page and
 the three ADR pages; G2 WP status sync table ready for the owner's
 Notion UI (D4). G3.01 starts from the committed operation test
 matrix (v0.1-draft -> v1.0-baseline on WP start).
+
+## 2026-11-12 — G3.01 complete: 176/176 family cases pass, results committed
+
+G3.01 (execution state and operation semantics) executed to closure against
+the v1.0-baseline operation test matrix. All three case families pass in
+full: f1-ops 60/60 (all 28 scalar ops, legal/boundary/invalid),
+f2-flow-timer 53/53 (control flow, TABS/TEVT/LIMIT/TCLEAR/WAIT, gates,
+watchdog 2M), f3-data-pin-host 63/63 (TX/RX/BYTE rows, pins/routes/policy,
+host transitions, simultaneous effects). Shared harness extended in place
+(wall-tick wait loop, host-event probes, TERMINAL2 post-run checks);
+iverilog -Wall syntax pass exit 0 at this commit. Both section-9 open items
+resolved and recorded (same-tick WAIT success + limit expiry: fault wins
+0x11/0x12 by busy_reason; gate expiry refined 0x11/0x12, phase_missed
+preempts). Evidence: evidence/G3/g301-2026-11-10/ (per-case traces +
+verdicts, family summaries, manifest.sha256 over 894 files). Results doc:
+docs/g301-results-v1.0.md. Commits: ed4ccc5 (families + harness), this
+commit (results + manifest + matrix open-item closure note pending).
+Files changed: docs/g301-results-v1.0.md (new),
+evidence/G3/g301-2026-11-10/manifest.sha256 (new), docs/work-log.md (this
+entry). Constants changed: none. Next permitted action: Notion G3.01 page
+update + local-protocol-asic progress note, then G3.02/03/04 start.
