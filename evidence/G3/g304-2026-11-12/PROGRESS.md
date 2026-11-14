@@ -25,3 +25,4 @@
 - 2026-11-14: docs/g304-results-v1.0-draft.md + manifest.sha256 (330 entries,
   sha256sum -c 330/330 OK) written. G3.04 ready for parent commit + v1.0
   promotion at stage close.
+- 2026-11-14 (close-out worker, final): independent p08 verification closed (stimulus decode via frozen RTL gpio_pin=arg[2:0]/value=arg[3]/oe=arg[4] -> gvalue=0x0f, goe=0xff; probe@rt=170 observed 0x0f/0xff/0x0f; VCD raw_pins 0xFF->0xEF->0xCF->0x8F->0x0F->release all consistent; DUT correct, case expect was the bug). p08 spec fix + g304-gen.py fix + pins re-run (9/9) + results doc + manifest were applied by parent inline (05:17-06:46). Re-generated manifest.sha256 to cover parent's 07:00 PROGRESS append (330 entries, sha256sum -c verified). G3.04 close-out complete.
