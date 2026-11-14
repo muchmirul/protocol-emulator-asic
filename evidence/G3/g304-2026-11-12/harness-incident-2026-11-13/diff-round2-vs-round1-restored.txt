@@ -1,0 +1,42 @@
+--- harness-incident-2026-11-13/round2-gen_tb.py	2026-11-13 18:41:11.224289777 +0700
++++ common/gen_tb.py	2026-11-14 02:44:02.365782710 +0700
+@@ -51,8 +51,6 @@
+     if op == "set_config":
+         return (f"  initial_value={hx16(st.get('value',0))};initial_oe={hx16(st.get('oe',0))};"
+                 f"drive_allow={hx16(st.get('allow',0))};open_drain={hx16(st.get('od',0))};")
+-    if op == "set_entry":
+-        return f"  entry_row={int(st['row'])};"
+     if op == "image_we":
+         return """  fd=$fopen(IMAGE,"r");if(!fd)$fatal(1,"cannot open image");n=0;
+   while(!$feof(fd))begin
+--- harness-incident-2026-11-13/round2-run_case.py	2026-11-13 20:04:26.343394396 +0700
++++ common/run_case.py	2026-11-14 02:44:02.366746749 +0700
+@@ -127,28 +127,6 @@
+             problems.append(f"reason: want {wants} got {act['reason']:02x}")
+     chk("tx", exp.get("tx"), act["tx"])
+     chk("rx", exp.get("rx"), act["rx"])
+-    # pin/state expectations embedded in the top-level probe list (VCD-based
+-    # pin checks: each probe entry may carry pin_value/pin_oe/raw and/or
+-    # done/fault/running/reason expectations for that instant)
+-    emb = spec.get("probe")
+-    emb = emb if isinstance(emb, list) else ([emb] if emb else [])
+-    if emb:
+-        if len(probes) < len(emb):
+-            problems.append(f"probe: want {len(emb)} got {len(probes)}")
+-        for pe, pa in zip(emb, probes):
+-            for key in ("done", "fault", "running"):
+-                if key in pe and pe[key] != pa[key]:
+-                    problems.append(f"probe[{key}]: want {pe[key]} got {pa[key]}")
+-            if "reason" in pe:
+-                want_r = int(pe["reason"], 16) if isinstance(pe["reason"], str) else int(pe["reason"])
+-                if want_r != pa["reason"]:
+-                    problems.append(f"probe[reason]: want {want_r:02x} got {pa['reason']:02x}")
+-            for key in ("pin_value", "pin_oe", "raw"):
+-                if key in pe:
+-                    want_v = int(pe[key], 16) if isinstance(pe[key], str) else int(pe[key])
+-                    if want_v != pa.get(key):
+-                        got = pa.get(key)
+-                        problems.append(f"probe[{key}]: want {want_v:02x} got {None if got is None else format(got, '02x')}")
+     pexp = exp.get("probe")
+     pexps = [pexp] if isinstance(pexp, dict) else pexp
+     if pexps:

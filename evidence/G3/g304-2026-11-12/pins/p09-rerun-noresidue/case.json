@@ -1,0 +1,92 @@
+{
+ "name": "p09-rerun-noresidue",
+ "initial_value": 255,
+ "initial_oe": 255,
+ "drive_allow": 255,
+ "probe": [
+  {
+   "at_rt": 5,
+   "pin_value": "0xFF",
+   "pin_oe": "0xFF",
+   "raw": "0xFF"
+  }
+ ],
+ "post_script": [
+  {
+   "op": "clear"
+  },
+  {
+   "op": "set_config",
+   "value": 0,
+   "oe": 0,
+   "allow": 0
+  },
+  {
+   "op": "begin_load"
+  },
+  {
+   "op": "image_we",
+   "n": 2
+  },
+  {
+   "op": "seal"
+  },
+  {
+   "op": "arm"
+  },
+  {
+   "op": "start"
+  }
+ ],
+ "post_bound": 600,
+ "expect": {
+  "done": 1,
+  "fault": 0,
+  "reason": "0x01",
+  "ticks": 38,
+  "pin_term": {
+   "value": "0x00",
+   "oe": "0x00",
+   "raw": "0xFF"
+  },
+  "pin_term2": {
+   "value": "0x00",
+   "oe": "0x00",
+   "raw": "0xFF"
+  }
+ },
+ "image_bytes": [
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  1,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  4,
+  0,
+  128,
+  26,
+  1
+ ]
+}

@@ -1,0 +1,49 @@
+{
+ "case": "p08-gpio-mixed-fault",
+ "pass": false,
+ "actual": {
+  "done": 0,
+  "fault": 1,
+  "reason": 24,
+  "ticks": 171,
+  "tx": 0,
+  "rx": 0
+ },
+ "probes": [
+  {
+   "done": 0,
+   "fault": 0,
+   "reason": 0,
+   "running": 1,
+   "pin_value": 15,
+   "pin_oe": 255,
+   "raw": 15
+  }
+ ],
+ "pinstates": {
+  "pre": {
+   "value": 0,
+   "oe": 0,
+   "raw": 255
+  },
+  "term": {
+   "value": 0,
+   "oe": 0,
+   "raw": 255
+  }
+ },
+ "caps": [],
+ "rxdata": [],
+ "peer_starts": 0,
+ "peer_stops": 0,
+ "problems": [
+  "probe: want 2 got 1",
+  "probe[pin_oe]: want 0f got ff",
+  "probe[raw]: want ff got 0f"
+ ],
+ "evidence": {
+  "native.log": "b1258a22019d570e2d4bf0e3e388e688b799b2a730cd791b3a7c9e496b73e4cf",
+  "trace.vcd": "b2128ce699dc3825b25a59670d68ad01c15be38e56b843b7bd153a2b486dca96",
+  "image.hex": "ff862f7b42f30b5abb1a3b8254529093bc5f4a98d015d0017ce019f568788f31"
+ }
+}

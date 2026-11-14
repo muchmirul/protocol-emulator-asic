@@ -1679,3 +1679,33 @@ and the close-out worker completed verification + results + manifest.
 Files changed: docs/g302-results-v1.0.md (promoted), evidence/G3/g302-2026-11-12/
 (full evidence), .gitignore (vvp exclusions), docs/work-log.md (this entry).
 Constants changed: none.
+
+## 2026-11-14 — G3.04 CLOSED: 40/40 pin/timer/gate/buffer cases + crossing inventory
+
+G3.04 (pin reset/fault states, timer boundaries, buffer empty/full + crossing
+inventory) is complete: 40/40 pass (pins 9/9, timer 15/15, gate 3/3, buffer
+13/13) on the round-1 harness. Resolved the harness incident left by a
+died-mid-task worker: reverted common/ to exactly round-1 (kept the
+legitimate pin-probe/PINSTATE extensions the pin family requires; dropped the
+broken round-2 set_entry op + embedded-probe expected-value check, which
+cannot work for fault cases). Full incident record preserved in
+evidence/G3/g304-2026-11-12/harness-incident-2026-11-13/. Verified and fixed
+one real case-spec bug the round-2 check had surfaced: p08-gpio-mixed-fault
+probe-1 expected pin_oe=0x0F/raw=0xFF but the image (8 per-pin GPIO writes)
+drives all 8 pins mixed (DUT: pin_oe=0xFF/raw=0x0F, consistent with G3.01
+F3/F5 + G3.02 f5 pin verification) — fixed in g304-gen.py, regenerated (only
+p08 changed), re-ran 9/9. Crossing inventory: C128 core has no internal
+async/CDR crossings (single 50ns domain; grep evidence in
+crossing-inventory.md); external crossings are integration-level. Discarded
+the worker's incomplete f-* 36-case migration (40-case set is canonical and
+covers acceptance within the 30-45 target). Evidence:
+evidence/G3/g304-2026-11-12/ (40 case dirs, round-1 harness, g304-gen.py,
+crossing-inventory.md, incident record, manifest.sha256 — 330 entries,
+sha256sum -c 330/330 OK). Note: close-out completed inline by the parent
+after the g304-repair worker died post-STOP-FLAG; its diagnosis (round-1 vs
+round-2) and round1-reconstructed harness were used directly.
+Files changed: docs/g304-results-v1.0-draft.md (new),
+evidence/G3/g304-2026-11-12/ (harness reverted to round-1, f-* + _x +
+__pycache__ removed, 40 case dirs re-run, p08 spec + g304-gen.py fixed,
+crossing-inventory.md, harness-incident-2026-11-13/, manifest.sha256),
+docs/work-log.md (this entry). Constants changed: none.

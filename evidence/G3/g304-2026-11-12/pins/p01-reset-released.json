@@ -1,0 +1,79 @@
+{
+ "name": "p01-reset-released",
+ "initial_value": 255,
+ "initial_oe": 255,
+ "drive_allow": 255,
+ "host_script": [
+  {
+   "op": "clear"
+  },
+  {
+   "op": "begin_load"
+  },
+  {
+   "op": "image_we",
+   "n": 2
+  },
+  {
+   "op": "seal"
+  },
+  {
+   "op": "set_config",
+   "value": 255,
+   "oe": 255,
+   "allow": 255
+  },
+  {
+   "op": "arm"
+  }
+ ],
+ "ticks_bound": 300,
+ "expect": {
+  "done": 0,
+  "fault": 0,
+  "pin_pre": {
+   "value": "0x00",
+   "oe": "0x00",
+   "raw": "0xFF"
+  },
+  "pin_term": {
+   "value": "0x00",
+   "oe": "0x00",
+   "raw": "0xFF"
+  }
+ },
+ "image_bytes": [
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  1,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  4,
+  0,
+  128,
+  26,
+  1
+ ]
+}

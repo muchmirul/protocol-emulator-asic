@@ -1,0 +1,124 @@
+--- evidence/G3/g301-2026-11-10/common/gen_tb.py	2026-11-12 13:24:48.565807002 +0700
++++ evidence/G3/g304-2026-11-12/common/gen_tb.py	2026-11-14 02:44:02.365782710 +0700
+@@ -16,6 +16,11 @@
+                            dual_image_tx (one cycle), stop, begin_abort, clear_abort
+   host_events  : [{"at": tick, "action": "stop"|"begin_load"|"clear"}]  (during run)
+   tb_events    : [{"at": tick, "pin": 0-7, "value": 0/1, "oe": 0/1, "until": tick|0}]
++  probe        : [{"at": wt_tick} or {"at_rt": run_ticks value}] -> prints done/fault/
++                 reason/running plus pin_value/pin_oe/raw_pins at that instant
++  (host_script step "set_config" {value,oe,allow,od} reprograms the initial_*
++   host-port registers before a later start; PINSTATE pre/term/term2 lines
++   report pin_value/pin_oe/raw after clear, after each terminal)
+   peer         : "i2c100" | null
+   rx_read      : count of RX bytes to read back after terminal (default 0)
+   ticks_bound  : wait-loop bound in ticks (default 20000)
+@@ -37,8 +42,15 @@
+     s += [{"op": "seal"}, {"op": "arm"}, {"op": "start"}]
+     return s
+ 
++def hx16(v):
++    v = int(v, 16) if isinstance(v, str) else int(v)
++    return "8'h%02x" % (v & 0xff)
++
+ def render_step(st):
+     op = st["op"]
++    if op == "set_config":
++        return (f"  initial_value={hx16(st.get('value',0))};initial_oe={hx16(st.get('oe',0))};"
++                f"drive_allow={hx16(st.get('allow',0))};open_drain={hx16(st.get('od',0))};")
+     if op == "image_we":
+         return """  fd=$fopen(IMAGE,"r");if(!fd)$fatal(1,"cannot open image");n=0;
+   while(!$feof(fd))begin
+@@ -103,7 +115,9 @@
+         probes = [probes]
+     post_script = spec.get("post_script", [])
+     post_bound = spec.get("post_bound", 500)
+-    probe_lines = [f"   if(wt=={pv['at']} && !pvfired{k}) begin pvfired{k}=1; $display(\"PROBE %0d done=%b fault=%b reason=%02x running=%b\",wt,done,fault,reason,running); end" for k, pv in enumerate(probes)]
++    def probe_cond(pv):
++        return f"run_ticks=={pv['at_rt']}" if "at_rt" in pv else f"wt=={pv['at']}"
++    probe_lines = [f"   if({probe_cond(pv)} && !pvfired{k}) begin pvfired{k}=1; $display(\"PROBE %0d done=%b fault=%b reason=%02x running=%b value=%h oe=%h raw=%b\",wt,done,fault,reason,running,pin_value,pin_oe,raw_pins); end" for k, pv in enumerate(probes)]
+     probe_decls = " ".join(f"reg pvfired{k}=0;" for k in range(len(probes)))
+     post_steps = "\n".join(render_step(st) for st in post_script)
+     post_block = f"""  t2=0; wt2=0;
+@@ -112,6 +126,7 @@
+    if(running) t2=t2+1;
+   end
+   $display("TERMINAL2 done=%b fault=%b reason=%02x ticks=%0d tx=%0d rx=%0d",done,fault,reason,run_ticks,consumed_tx,rx_count);
++  $display("PINSTATE term2 value=%h oe=%h raw=%b",pin_value,pin_oe,raw_pins);
+ """ if post_script else ""
+     entry = spec.get("entry_row", 0)
+     rxcap = spec.get("rx_capacity", 16)
+@@ -182,6 +197,7 @@
+   $dumpfile("trace.vcd");$dumpvars(0,tb.raw_pins);
+   capidx=0;
+   clear_execution=1;@(negedge clk);clear_execution=0;
++  $display("PINSTATE pre value=%h oe=%h raw=%b",pin_value,pin_oe,raw_pins);
+ {steps}
+   t=0; wt=0;
+   while(!(done||fault) && wt<{bound}) begin
+@@ -192,6 +208,7 @@
+    if(running) t=t+1;
+   end
+   $display("TERMINAL done=%b fault=%b reason=%02x ticks=%0d tx=%0d rx=%0d",done,fault,reason,run_ticks,consumed_tx,rx_count);
++  $display("PINSTATE term value=%h oe=%h raw=%b",pin_value,pin_oe,raw_pins);
+ {post_steps}
+ {post_block}{rx_block}{peer_line}  $finish;
+  end
+--- evidence/G3/g301-2026-11-10/common/run_case.py	2026-11-12 13:24:48.565807002 +0700
++++ evidence/G3/g304-2026-11-12/common/run_case.py	2026-11-14 02:44:02.366746749 +0700
+@@ -95,9 +95,18 @@
+         act_first = parse_term(m2.group(0)[len("TERMINAL2 "):])
+         act = parse_term(m2.group(0)[len("TERMINAL2 "):])
+     probes = []
+-    for pm in re.finditer(r"PROBE \d+ done=(\d) fault=(\d) reason=([0-9a-f]{2}) running=(\d)", r.stdout):
+-        probes.append({"done": int(pm.group(1)), "fault": int(pm.group(2)),
+-                       "reason": int(pm.group(3), 16), "running": int(pm.group(4))})
++    for pm in re.finditer(r"PROBE \d+ done=(\d) fault=(\d) reason=([0-9a-f]{2}) running=(\d)"
++                          r"(?: value=([0-9a-f]{2}) oe=([0-9a-f]{2}) raw=([01]{8}))?", r.stdout):
++        d = {"done": int(pm.group(1)), "fault": int(pm.group(2)),
++             "reason": int(pm.group(3), 16), "running": int(pm.group(4))}
++        if pm.group(5) is not None:
++            d["pin_value"] = int(pm.group(5), 16); d["pin_oe"] = int(pm.group(6), 16)
++            d["raw"] = int(pm.group(7), 2)
++        probes.append(d)
++    pinstates = {}
++    for pm in re.finditer(r"PINSTATE (\w+) value=([0-9a-f]{2}) oe=([0-9a-f]{2}) raw=([01]{8})", r.stdout):
++        pinstates[pm.group(1)] = {"value": int(pm.group(2), 16), "oe": int(pm.group(3), 16),
++                                  "raw": int(pm.group(4), 2)}
+     caps = [int(x, 16) for x in re.findall(r"CAP \d+=([0-9a-f]{2})", r.stdout)]
+     rxdata = [int(x, 16) for x in re.findall(r"RXREAD \d+=([0-9a-f]{2}) valid=\d", r.stdout)]
+     pstarts = len(re.findall(r"PEER START", r.stdout))
+@@ -132,6 +141,12 @@
+                     want_r = int(pe["reason"], 16) if isinstance(pe["reason"], str) else int(pe["reason"])
+                     if want_r != pa["reason"]:
+                         problems.append(f"probe[reason]: want {want_r:02x} got {pa['reason']:02x}")
++                for key in ("pin_value", "pin_oe", "raw"):
++                    if key in pe:
++                        want_v = int(pe[key], 16) if isinstance(pe[key], str) else int(pe[key])
++                        if want_v != pa.get(key):
++                            got = pa.get(key)
++                            problems.append(f"probe[{key}]: want {want_v:02x} got {None if got is None else format(got, '02x')}")
+     if "ticks" in exp and act["ticks"] != exp["ticks"]:
+         problems.append(f"ticks: want {exp['ticks']} got {act['ticks']}")
+     if "ticks_max" in exp and act["ticks"] > exp["ticks_max"]:
+@@ -146,8 +161,20 @@
+         problems.append(f"peer_starts: want {exp['peer_starts']} got {pstarts}")
+     if "peer_stops" in exp and pstops != exp["peer_stops"]:
+         problems.append(f"peer_stops: want {exp['peer_stops']} got {pstops}")
++    for tag in ("pre", "term", "term2"):
++        pe = exp.get("pin_" + tag)
++        if pe:
++            pa = pinstates.get(tag)
++            if pa is None:
++                problems.append(f"pin_{tag}: no PINSTATE line in native.log")
++                continue
++            for key in ("value", "oe", "raw"):
++                if key in pe:
++                    want_v = int(pe[key], 16) if isinstance(pe[key], str) else int(pe[key])
++                    if want_v != pa[key]:
++                        problems.append(f"pin_{tag}[{key}]: want {want_v:02x} got {pa[key]:02x}")
+ 
+-    v = {"case": name, "pass": not problems, "actual": act, "probes": probes,
++    v = {"case": name, "pass": not problems, "actual": act, "probes": probes, "pinstates": pinstates,
+          "caps": caps, "rxdata": rxdata, "peer_starts": pstarts, "peer_stops": pstops,
+          "problems": problems,
+          "evidence": {"native.log": sha256(log), "trace.vcd": sha256(outdir / "trace.vcd") if (outdir / "trace.vcd").exists() else None,
