@@ -109,3 +109,26 @@
   CORROBORATION CONCLUDED: chipsim's own iverilog compiled+ran RTL+TB to $finish with all in-TB assertions
   passing. Citable evidence: tool.log under
   .chipsim/candidates/3f807ddd-.../project/.chipsim/design/jobs/{eeabca96-...,aa85b366-...}/work/*/tool.log.
+
+## G3.03 CLOSED (2026-11-15, parent) — 19/19
+- [x] STAT result layout root-caused: bit-packed from bit 0 (fields not byte-aligned).
+      Confirmed by (a) per-field single-bit Verilog probe compiled with iverilog and
+      (b) exact source concat decoded programmatically. Earlier "mismatches" were
+      manual %h misparses (leading-zero trim + hand byte grouping), NOT DUT faults.
+- [x] common/build_cases.py::stat_result() rewritten to the bit-packed layout
+      (46-hex-digit 23-byte dispvec form); p08 STAT now expects arx=16 (RECOVER
+      preserves armed_rx), e06 post-RECOVER STAT keeps sticky_reason=7 (sticky
+      flag clears, sr latches until reset), e07 COMMIT status 8 (S_IMGCRCE),
+      p04 READ_RX result padded to dispvec width.
+- [x] Full 19-case suite: 19/19 PASS, 101 frames, 0 CRC failures.
+      p01 38t, p02 114t, p03 5884t tx=4, p04 3015t rx=1 (0xFF), e10 stop reason 03.
+- [x] tools/README.md written (assembler assemble/validate CLI, image format v1
+      table, golden set, selftest, loader harness re-run commands).
+- [x] tools/selftest.py: all green (8 goldens byte-stable + validated + CRC params).
+- [x] docs/g303-results-v1.0-draft.md written (acceptance coverage, tick model,
+      STAT layout, B1-B14 + TB + case-spec fix logs, chipsim corroboration, index).
+- [x] manifest.sha256: 196 entries, sha256sum -c clean (excludes sim.vvp,
+      __pycache__, manifest itself).
+- NEXT (parent): verify + commit G3.03 close in work repo; then G3.05
+  (no-backdoor end-to-end, chipsim corroboration), G3.06 PnR checkpoint,
+  G3.07 stage review.

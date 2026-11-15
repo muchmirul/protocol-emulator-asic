@@ -1,12 +1,12 @@
 {
  "case": "p03-tx-loop",
- "pass": false,
+ "pass": true,
  "actual": {
-  "done": 0,
+  "done": 1,
   "fault": 0,
-  "reason": 0,
-  "ticks": 0,
-  "tx": 0,
+  "reason": 1,
+  "ticks": 5884,
+  "tx": 4,
   "rx": 0
  },
  "frames": [
@@ -19,91 +19,78 @@
   },
   {
    "f": 1,
-   "status": 3,
+   "status": 0,
    "len": 0,
    "result": "0000000000000000000000000000000000000000000000",
    "crcok": 1
   },
   {
    "f": 2,
-   "status": 3,
+   "status": 0,
    "len": 0,
    "result": "0000000000000000000000000000000000000000000000",
    "crcok": 1
   },
   {
    "f": 3,
-   "status": 3,
+   "status": 0,
    "len": 0,
    "result": "0000000000000000000000000000000000000000000000",
    "crcok": 1
   },
   {
    "f": 4,
-   "status": 3,
+   "status": 0,
    "len": 0,
    "result": "0000000000000000000000000000000000000000000000",
    "crcok": 1
   },
   {
    "f": 5,
-   "status": 3,
+   "status": 0,
    "len": 0,
    "result": "0000000000000000000000000000000000000000000000",
    "crcok": 1
   },
   {
    "f": 6,
-   "status": 3,
+   "status": 0,
    "len": 0,
    "result": "0000000000000000000000000000000000000000000000",
    "crcok": 1
   },
   {
    "f": 7,
-   "status": 3,
+   "status": 0,
    "len": 0,
    "result": "0000000000000000000000000000000000000000000000",
    "crcok": 1
   },
   {
    "f": 8,
-   "status": 3,
+   "status": 0,
    "len": 0,
    "result": "0000000000000000000000000000000000000000000000",
    "crcok": 1
   },
   {
    "f": 9,
-   "status": 3,
+   "status": 0,
    "len": 0,
    "result": "0000000000000000000000000000000000000000000000",
    "crcok": 1
   },
   {
    "f": 10,
-   "status": 3,
+   "status": 0,
    "len": 0,
    "result": "0000000000000000000000000000000000000000000000",
    "crcok": 1
   }
  ],
- "problems": [
-  "FRAME[1].status: want 00 got 03",
-  "FRAME[2].status: want 00 got 03",
-  "FRAME[3].status: want 00 got 03",
-  "FRAME[4].status: want 00 got 03",
-  "FRAME[5].status: want 00 got 03",
-  "FRAME[6].status: want 00 got 03",
-  "FRAME[7].status: want 00 got 03",
-  "FRAME[8].status: want 00 got 03",
-  "FRAME[9].status: want 00 got 03",
-  "FRAME[10].status: want 00 got 03",
-  "terminal.done: want 1 got 0",
-  "terminal.tx: want 4 got 0"
- ],
+ "problems": [],
  "evidence": {
-  "native.log": "393147cd702fe2100c1df971e8e6216a78e55662cb2f4de15b599d818c847d93",
-  "trace.vcd": "eb90c819be243375c52632c0a901bee311bc375e478c7633d4259be75e09b778"
+  "native.log": "cba074e1e8446e6cb41c4f785cf75176a6f697de601544f1fafe19124bfe0534",
+  "trace.vcd": "811e46ca694dad42f6245cb339b0cadb53594e94ffa078a3a95c7f2f7bf8eae6"
  }
 }

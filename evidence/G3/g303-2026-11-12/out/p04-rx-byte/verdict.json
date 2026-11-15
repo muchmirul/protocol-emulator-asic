@@ -1,13 +1,13 @@
 {
  "case": "p04-rx-byte",
- "pass": false,
+ "pass": true,
  "actual": {
-  "done": 0,
+  "done": 1,
   "fault": 0,
-  "reason": 0,
-  "ticks": 0,
+  "reason": 1,
+  "ticks": 3015,
   "tx": 0,
-  "rx": 0
+  "rx": 1
  },
  "frames": [
   {
@@ -19,141 +19,120 @@
   },
   {
    "f": 1,
-   "status": 3,
+   "status": 0,
    "len": 0,
    "result": "0000000000000000000000000000000000000000000000",
    "crcok": 1
   },
   {
    "f": 2,
-   "status": 3,
+   "status": 0,
    "len": 0,
    "result": "0000000000000000000000000000000000000000000000",
    "crcok": 1
   },
   {
    "f": 3,
-   "status": 3,
+   "status": 0,
    "len": 0,
    "result": "0000000000000000000000000000000000000000000000",
    "crcok": 1
   },
   {
    "f": 4,
-   "status": 3,
+   "status": 0,
    "len": 0,
    "result": "0000000000000000000000000000000000000000000000",
    "crcok": 1
   },
   {
    "f": 5,
-   "status": 3,
+   "status": 0,
    "len": 0,
    "result": "0000000000000000000000000000000000000000000000",
    "crcok": 1
   },
   {
    "f": 6,
-   "status": 3,
+   "status": 0,
    "len": 0,
    "result": "0000000000000000000000000000000000000000000000",
    "crcok": 1
   },
   {
    "f": 7,
-   "status": 3,
+   "status": 0,
    "len": 0,
    "result": "0000000000000000000000000000000000000000000000",
    "crcok": 1
   },
   {
    "f": 8,
-   "status": 3,
+   "status": 0,
    "len": 0,
    "result": "0000000000000000000000000000000000000000000000",
    "crcok": 1
   },
   {
    "f": 9,
-   "status": 3,
+   "status": 0,
    "len": 0,
    "result": "0000000000000000000000000000000000000000000000",
    "crcok": 1
   },
   {
    "f": 10,
-   "status": 3,
+   "status": 0,
    "len": 0,
    "result": "0000000000000000000000000000000000000000000000",
    "crcok": 1
   },
   {
    "f": 11,
-   "status": 3,
+   "status": 0,
    "len": 0,
    "result": "0000000000000000000000000000000000000000000000",
    "crcok": 1
   },
   {
    "f": 12,
-   "status": 3,
+   "status": 0,
    "len": 0,
    "result": "0000000000000000000000000000000000000000000000",
    "crcok": 1
   },
   {
    "f": 13,
-   "status": 3,
+   "status": 0,
    "len": 0,
    "result": "0000000000000000000000000000000000000000000000",
    "crcok": 1
   },
   {
    "f": 14,
-   "status": 3,
+   "status": 0,
    "len": 0,
    "result": "0000000000000000000000000000000000000000000000",
    "crcok": 1
   },
   {
    "f": 15,
-   "status": 3,
+   "status": 0,
    "len": 0,
    "result": "0000000000000000000000000000000000000000000000",
    "crcok": 1
   },
   {
    "f": 16,
-   "status": 3,
-   "len": 0,
-   "result": "0000000000000000000000000000000000000000000000",
-   "crcok": 0
+   "status": 0,
+   "len": 1,
+   "result": "ff00000000000000000000000000000000000000000000",
+   "crcok": 1
   }
  ],
- "problems": [
-  "frame count: want 18 got 17",
-  "FRAME[1].status: want 00 got 03",
-  "FRAME[2].status: want 00 got 03",
-  "FRAME[3].status: want 00 got 03",
-  "FRAME[4].status: want 00 got 03",
-  "FRAME[5].status: want 00 got 03",
-  "FRAME[6].status: want 00 got 03",
-  "FRAME[7].status: want 00 got 03",
-  "FRAME[8].status: want 00 got 03",
-  "FRAME[9].status: want 00 got 03",
-  "FRAME[10].status: want 00 got 03",
-  "FRAME[11].status: want 00 got 03",
-  "FRAME[12].status: want 00 got 03",
-  "FRAME[13].status: want 00 got 03",
-  "FRAME[14].status: want 00 got 03",
-  "FRAME[15].status: want 00 got 03",
-  "FRAME[16] crcok=0",
-  "FRAME[16].status: want 00 got 03",
-  "terminal.done: want 1 got 0",
-  "terminal.rx: want 1 got 0"
- ],
+ "problems": [],
  "evidence": {
-  "native.log": "f320c610b445820923f7d6a0a253e04ddde89de47633c6bba78183526f609b3b",
-  "trace.vcd": "a4503d0e5b11f1b3c2640d3e4383ca4f04957959c0c5fb10c04e2fbcf2cb7aef"
+  "native.log": "05f20344f88643822ec392885cf9f5477548b2df0394aa7ab68957852ae37853",
+  "trace.vcd": "4b1a132644a5d14bba16b4710fae68a125ed6e28825198c4b6cccb1ca854c159"
  }
 }

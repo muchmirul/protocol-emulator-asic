@@ -1,6 +1,6 @@
 {
  "case": "p05-disc-stat",
- "pass": false,
+ "pass": true,
  "actual": {
   "done": 0,
   "fault": 0,
@@ -19,19 +19,15 @@
   },
   {
    "f": 1,
-   "status": 3,
-   "len": 0,
-   "result": "0000000000000000000000000000000000000000000000",
+   "status": 0,
+   "len": 16,
+   "result": "0100000000000000000000000000000000000000000000",
    "crcok": 1
   }
  ],
- "problems": [
-  "FRAME[1].status: want 00 got 03",
-  "FRAME[1].len: want 16 got 0",
-  "FRAME[1].result: want 00000000000000000000000000000001 got 0000000000000000000000000000000000000000000000"
- ],
+ "problems": [],
  "evidence": {
-  "native.log": "b1b4343eeddfc23ddd1944f7ac2c3bd5f4d7261af9ed08f68f1fd9bba0afd6c1",
-  "trace.vcd": "2b57da3f7c99735453ead90a1d7dee3cfc0850aaaddd3c4750fe76401c113f98"
+  "native.log": "c20f9c5de391828a2de41ba0bc3926595ad79dbf9ecd9f91702abdfb59405ad4",
+  "trace.vcd": "22262893f831b5911089d4ba502042c128ac167255ac69d2d4769986821f5a58"
  }
 }

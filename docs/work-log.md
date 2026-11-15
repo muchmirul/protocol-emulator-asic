@@ -1709,3 +1709,37 @@ evidence/G3/g304-2026-11-12/ (harness reverted to round-1, f-* + _x +
 __pycache__ removed, 40 case dirs re-run, p08 spec + g304-gen.py fixed,
 crossing-inventory.md, harness-incident-2026-11-13/, manifest.sha256),
 docs/work-log.md (this entry). Constants changed: none.
+
+## 2026-11-15 — G3.03 CLOSED: 19/19 golden/proto/error cases + tools + nibble loader
+
+G3.03 (programming tools and host loader) is complete: 19/19 cases pass
+(101 frames, 0 CRC failures) — 4 golden pairs (nop-end 38t, loop 114t,
+tx-loop 5884t tx=4, rx-byte 3015t rx=1), 4 protocol (DISC 23-byte signature
++ STAT envelope, BEGIN-only, load-ready, recover-after-run), 11 error
+(status codes 02/03/04/05/06/07/08/0C + STOP reason 03 + sticky gating).
+tools/selftest.py all green (8 goldens byte-stable, validated, CRC16 check
+vector 0x29B1). Acceptance coverage (Notion G3.03): golden encodings and
+error cases pass (clause 1); format version v1 + little-endian byte order
+explicit in assembler docstring, tools/README.md and per-golden meta.json
+(clause 2); every golden image loaded through the real G1.03 nibble-host
+loader RTL and executed to terminal (clause 3); assembler/validate/selftest/
+runner commands documented (clause 4). DUT: rtl/g303_nibble_host.sv with
+B1-B14 fixes (B14 = per-frame request CRC reset per G1.03; chipsim job
+b250149f independently reproduced the pre-B14 S_BADCRC failure). Root-caused
+the last 5 case failures as expected-value bugs, not DUT faults: the STAT
+result region is bit-packed from bit 0 (fields not byte-aligned) — confirmed
+by a per-field single-bit Verilog probe and by decoding the exact source
+concat; RECOVER preserves armed_rx and latches sticky_reason (sticky flag
+clears); READ_RX results print on the 23-byte dispvec width. Tick model:
+19 running ticks per row (16-cycle fetch + action + consume + pipeline),
+done = 19 x retired actions (p01 38, p02 114, p03 5884, p04 3015).
+Chipsim corroboration (candidate 3f807ddd): p01 with in-TB assertions
+SIM PASSED to $finish on chipsim's own iverilog (jobs eeabca96/aa85b366;
+job-level "failed" = optional hdl-debug capture step, workbench limitation).
+No-backdoor loading across the whole suite (G3 rule). Evidence:
+evidence/G3/g303-2026-11-12/ (RTL, tools, 8 goldens x 8 artifacts, 19 case
+specs + out/ verdicts, manifest.sha256 — 196 entries, sha256sum -c OK).
+Files changed: docs/g303-results-v1.0-draft.md (new),
+evidence/G3/g303-2026-11-12/ (build_cases.py stat_result rewrite + 5 case
+fixes, out/ re-run, tools/README.md, PROGRESS.md, manifest.sha256),
+docs/work-log.md (this entry). Constants changed: none.

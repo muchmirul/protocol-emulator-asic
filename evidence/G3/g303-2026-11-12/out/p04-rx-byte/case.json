@@ -378,20 +378,19 @@
     "status": 0
    },
    {
-    "status": 0
-   },
-   {
     "status": 0,
     "len": 1,
-    "result": "ff"
+    "result": "ff00000000000000000000000000000000000000000000"
    }
   ],
   "terminal": {
    "done": 1,
    "fault": 0,
+   "reason": 1,
+   "ticks": 3015,
    "tx": 0,
    "rx": 1
   }
  },
- "note": "golden rx-byte; pin0 pulled high -> collected 0xFF; wait done; READ_RX(0,1)"
+ "note": "golden rx-byte: collects 0xFF from pin0 (pullup, OE off); waits done (3015 ticks, verified deterministic); then READ_RX(0,1) returns byte"
 }

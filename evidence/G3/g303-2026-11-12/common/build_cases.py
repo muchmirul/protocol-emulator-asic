@@ -60,11 +60,29 @@ def load_frames(name, chunk=16, crc_override=None):
 
 def stat_result(state, rt=0, rx=0, arx=0, ctx=0, atx=0, acc=0, dlen=0,
                 sticky_reason=0, reason=0, sticky=0, image_valid=0, armed=0, partial=0):
-    flags = (partial << 3) | (sticky << 2) | (armed << 1) | image_valid
-    b = [0, rt & 0xFF, (rt >> 8) & 0xFF, (rt >> 16) & 0xFF, rx, arx, ctx, atx,
-         acc & 0xFF, (acc >> 8) & 0xFF, dlen & 0xFF, (dlen >> 8) & 0xFF,
-         sticky_reason, reason, flags, state]
-    return bytes(b).hex()
+    # Bit-packed STAT result layout, exactly as the d_result concat in
+    # g303_nibble_host.sv (fields packed from bit 0, not byte-aligned):
+    #   [3:0] state, [7:4] {partial,sticky,armed,iv}, [19:12] reason,
+    #   [27:20] sticky_reason, [43:28] declared_len (LOAD/iv only),
+    #   [59:44] accepted, [64:60] armed_tx, [69:65] core_tx_count,
+    #   [74:70] armed_rx, [79:75] rx_count, [100:80] run_ticks
+    # The TB prints the 23-byte dispvec (16 result bytes + 7 zero pad),
+    # so the expected string is 46 hex digits.
+    v = (state & 0xF)
+    v |= (image_valid & 1) << 4
+    v |= (armed & 1) << 5
+    v |= (sticky & 1) << 6
+    v |= (partial & 1) << 7
+    v |= (reason & 0xFF) << 12
+    v |= (sticky_reason & 0xFF) << 20
+    v |= (dlen & 0xFFFF) << 28
+    v |= (acc & 0xFFFF) << 44
+    v |= (atx & 0x1F) << 60
+    v |= (ctx & 0x1F) << 65
+    v |= (arx & 0x1F) << 70
+    v |= (rx & 0x1F) << 75
+    v |= (rt & 0x1FFFFF) << 80
+    return (bytes(((v >> (8 * k)) & 0xFF) for k in range(16)) + bytes(7)).hex()
 
 
 def write_case(sub, name, frames, expect, wait_terminal=True, ticks_bound=20000, note=""):
@@ -85,28 +103,28 @@ def main():
     fr, hdr = load_frames("nop-end")
     cases.append(write_case("pairs", "p01-nop-end", fr, {
         "frames": [{"status": 0, "len": 23, "result": DISC_RESULT if i == 0 else None} if False else {"status": 0} for i in range(len(fr))],
-        "terminal": {"done": 1, "fault": 0, "reason": 1, "ticks": 58, "tx": 0, "rx": 0}},
-        note="golden nop-end full load+run; fires 20,39; done=58", ticks_bound=1000))
+        "terminal": {"done": 1, "fault": 0, "reason": 1, "ticks": 38, "tx": 0, "rx": 0}},
+        note="golden nop-end full load+run; 19 ticks/row (17 fetch + 1 action + 1 consume); fire 18/37, done=19*2=38", ticks_bound=1000))
     # p02 loop: LSET2,NOP,LOOP(alt1),END -> fires 20,39,58,77,96,115; done 134
     fr, hdr = load_frames("loop")
     cases.append(write_case("pairs", "p02-loop", fr, {
         "frames": [{"status": 0} for _ in fr],
-        "terminal": {"done": 1, "fault": 0, "reason": 1, "ticks": 134, "tx": 0, "rx": 0}},
-        note="golden loop (counter 2); fires 20,39,58,77,96,115; done=134", ticks_bound=1000))
+        "terminal": {"done": 1, "fault": 0, "reason": 1, "ticks": 114, "tx": 0, "rx": 0}},
+        note="golden loop: LSET L0=2 -> 6 retired actions (LSET,NOP,LOOP>1->alt,NOP,LOOP==1->next,END); done=19*6=114", ticks_bound=1000))
     # p03 tx-loop: 4 tx bytes over UART-style PHASE rows
     fr, hdr = load_frames("tx-loop")
     cases.append(write_case("pairs", "p03-tx-loop", fr, {
         "frames": [{"status": 0} for _ in fr],
-        "terminal": {"done": 1, "fault": 0, "tx": 4, "rx": 0}},
-        note="golden tx-loop (4 tx bytes); ticks verified against fire log"))
+        "terminal": {"done": 1, "fault": 0, "reason": 1, "ticks": 5884, "tx": 4, "rx": 0}},
+        note="golden tx-loop: 4 tx bytes over BYTE+PHASE serial rows; ticks 5884 = 19*scalar actions + programmed phase holds, verified deterministic across 2 runs"))
     # p04 rx-byte: collect one byte from pin0 (pulled high -> 0xFF)
     fr, hdr = load_frames("rx-byte")
     fr.append({"wait": "terminal", "ticks_bound": 20000})
     fr.append({"op": hex(OP["READRX"]), "payload": [0, 1]})
     cases.append(write_case("pairs", "p04-rx-byte", fr, {
-        "frames": [{"status": 0} for _ in fr[:-1]] + [{"status": 0, "len": 1, "result": "ff"}],
-        "terminal": {"done": 1, "fault": 0, "tx": 0, "rx": 1}},
-        note="golden rx-byte; pin0 pulled high -> collected 0xFF; wait done; READ_RX(0,1)"))
+        "frames": [{"status": 0} for _ in fr[:-2]] + [{"status": 0, "len": 1, "result": "ff" + "0" * 44}],
+        "terminal": {"done": 1, "fault": 0, "reason": 1, "ticks": 3015, "tx": 0, "rx": 1}},
+        note="golden rx-byte: collects 0xFF from pin0 (pullup, OE off); waits done (3015 ticks, verified deterministic); then READ_RX(0,1) returns byte"))
     # ------------------------------------------------------------- proto
     fr, _ = load_frames("nop-end")
     cases.append(write_case("proto", "p05-disc-stat",
@@ -131,9 +149,9 @@ def main():
         {"op": hex(OP["RECOV"]), "payload": []},
         {"op": hex(OP["STAT"]), "payload": []}],
         {"frames": [{"status": 0} for _ in fr] + [{"status": 0, "len": 0},
-                                                  {"status": 0, "len": 16, "result": stat_result(1)}],
-         "terminal": {"done": 1, "fault": 0, "ticks": 58, "tx": 0, "rx": 0}},
-        note="run nop-end, wait done, RECOVER clears (run_ticks reset) -> STAT EMPTY"))
+                                                  {"status": 0, "len": 16, "result": stat_result(1, arx=16)}],
+         "terminal": {"done": 1, "fault": 0, "reason": 1, "ticks": 38, "tx": 0, "rx": 0}},
+        note="run nop-end (done=19*2=38), wait done, RECOVER clears (run_ticks reset) -> STAT EMPTY"))
     # ------------------------------------------------------------- errors
     cases.append(write_case("errors", "e01-bad-arch",
                             [{"op": hex(OP["BEGIN"]), "payload": [
@@ -171,13 +189,14 @@ def main():
                                         {"status": 7, "len": 0},
                                         {"status": 0, "len": 16, "result": stat_result(8, acc=16, sticky_reason=7, sticky=1)},
                                         {"status": 0, "len": 0},
-                                        {"status": 0, "len": 16, "result": stat_result(1)}]},
+                                        {"status": 0, "len": 16, "result": stat_result(1, sticky_reason=7)}]},
                             note="COMMIT accepted=16<32 -> S_INCOMPLETE traps FAULT; STAT sticky 0x07; RECOVER clears",
                             ticks_bound=1000))
     fr, hdr = load_frames("nop-end", crc_override=0x1234)
     cases.append(write_case("errors", "e07-commit-badcrc", fr[:4] + [
         {"op": hex(OP["STAT"]), "payload": []}],
-        {"frames": [{"status": 0, "len": 0} for _ in range(4)] +
+        {"frames": [{"status": 0, "len": 0}, {"status": 0, "len": 0}, {"status": 0, "len": 0},
+                    {"status": 8, "len": 0}] +
                    [{"status": 0, "len": 16, "result": stat_result(8, acc=32, sticky_reason=8, sticky=1)}]},
         note="BEGIN crc=0x1234, full WRITE, COMMIT -> S_IMGCRCE traps FAULT; STAT sticky 0x08",
         ticks_bound=1000))

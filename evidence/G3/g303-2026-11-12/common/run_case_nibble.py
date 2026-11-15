@@ -59,11 +59,12 @@ def main():
     out = r.stdout
 
     problems = []
+    frame_entries = [f for f in spec["frames"] if "wait" not in f]
     frames = re.findall(r"FRAME (\d+) status=([0-9a-f]{2}) len=([0-9a-f]{2}) result=([0-9a-f]*) crcok=(\d)", out)
     got = [{"f": int(m[0]), "status": int(m[1], 16), "len": int(m[2], 16),
             "result": m[3], "crcok": int(m[4])} for m in frames]
-    if len(got) != len(spec["frames"]):
-        problems.append(f"frame count: want {len(spec['frames'])} got {len(got)}")
+    if len(got) != len(frame_entries):
+        problems.append(f"frame count: want {len(frame_entries)} got {len(got)}")
     expf = spec.get("expect", {}).get("frames", [])
     for i, g in enumerate(got):
         if g["crcok"] != 1:

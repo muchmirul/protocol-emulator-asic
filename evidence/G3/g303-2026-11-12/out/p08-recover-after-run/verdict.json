@@ -1,11 +1,11 @@
 {
  "case": "p08-recover-after-run",
- "pass": false,
+ "pass": true,
  "actual": {
-  "done": 0,
+  "done": 1,
   "fault": 0,
-  "reason": 0,
-  "ticks": 0,
+  "reason": 1,
+  "ticks": 38,
   "tx": 0,
   "rx": 0
  },
@@ -19,70 +19,57 @@
   },
   {
    "f": 1,
-   "status": 3,
+   "status": 0,
    "len": 0,
    "result": "0000000000000000000000000000000000000000000000",
    "crcok": 1
   },
   {
    "f": 2,
-   "status": 3,
+   "status": 0,
    "len": 0,
    "result": "0000000000000000000000000000000000000000000000",
    "crcok": 1
   },
   {
    "f": 3,
-   "status": 3,
+   "status": 0,
    "len": 0,
    "result": "0000000000000000000000000000000000000000000000",
    "crcok": 1
   },
   {
    "f": 4,
-   "status": 3,
+   "status": 0,
    "len": 0,
    "result": "0000000000000000000000000000000000000000000000",
    "crcok": 1
   },
   {
    "f": 5,
-   "status": 3,
+   "status": 0,
    "len": 0,
    "result": "0000000000000000000000000000000000000000000000",
    "crcok": 1
   },
   {
    "f": 6,
-   "status": 3,
+   "status": 0,
    "len": 0,
    "result": "0000000000000000000000000000000000000000000000",
    "crcok": 1
   },
   {
    "f": 7,
-   "status": 3,
-   "len": 0,
-   "result": "0000000000000000000000000000000000000000000000",
+   "status": 0,
+   "len": 16,
+   "result": "0100000000000000000400000000000000000000000000",
    "crcok": 1
   }
  ],
- "problems": [
-  "frame count: want 9 got 8",
-  "FRAME[1].status: want 00 got 03",
-  "FRAME[2].status: want 00 got 03",
-  "FRAME[3].status: want 00 got 03",
-  "FRAME[4].status: want 00 got 03",
-  "FRAME[5].status: want 00 got 03",
-  "FRAME[6].status: want 00 got 03",
-  "FRAME[7].status: want 00 got 03",
-  "FRAME[7].len: want 16 got 0",
-  "FRAME[7].result: want 00000000000000000000000000000001 got 0000000000000000000000000000000000000000000000",
-  "terminal.done: want 1 got 0",
-  "terminal.ticks: want 58 got 0"
- ],
+ "problems": [],
  "evidence": {
-  "native.log": "44654682b74073e1c44c7a5eb75c571a3b1126ba577dbd39c8fddefeb27c4a43",
-  "trace.vcd": "a8182d0d1ddb75a071de6784463e8115c64ec86717f4d0239b6f228f52d8494b"
+  "native.log": "69e06e26bd0a38de91baea4791b0b064102cb3364b4d9f2fd3a46f12dd736cc3",
+  "trace.vcd": "d8dfbd2a1fa08b55c6de4cbe1fc873091dd34e2eb47c26b94f2c34ed41225c07"
  }
 }

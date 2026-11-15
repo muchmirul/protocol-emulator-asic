@@ -1,6 +1,6 @@
 {
  "case": "e09-arm-tx-mismatch",
- "pass": false,
+ "pass": true,
  "actual": {
   "done": 0,
   "fault": 0,
@@ -19,41 +19,36 @@
   },
   {
    "f": 1,
-   "status": 3,
+   "status": 0,
    "len": 0,
    "result": "0000000000000000000000000000000000000000000000",
    "crcok": 1
   },
   {
    "f": 2,
-   "status": 3,
+   "status": 0,
    "len": 0,
    "result": "0000000000000000000000000000000000000000000000",
    "crcok": 1
   },
   {
    "f": 3,
-   "status": 3,
+   "status": 0,
    "len": 0,
    "result": "0000000000000000000000000000000000000000000000",
    "crcok": 1
   },
   {
    "f": 4,
-   "status": 3,
+   "status": 2,
    "len": 0,
    "result": "0000000000000000000000000000000000000000000000",
    "crcok": 1
   }
  ],
- "problems": [
-  "FRAME[1].status: want 00 got 03",
-  "FRAME[2].status: want 00 got 03",
-  "FRAME[3].status: want 00 got 03",
-  "FRAME[4].status: want 02 got 03"
- ],
+ "problems": [],
  "evidence": {
-  "native.log": "0849547aceccd9c43c9fc7d7bae466afe75cf340ff189d26811aa02394db8987",
-  "trace.vcd": "d9a5e9253c066c745002b291c448c458e202741529fa5a50f3fbac68c934a775"
+  "native.log": "9ddc0a1127640ee8bb78459e9d5d903ccf4eec17b7bcf770ba5c7b151fcbb22e",
+  "trace.vcd": "2668ad62ffcf1ebc41b3fc8dc4519e5f1bc9dbeb3951622c6b54278da6d56985"
  }
 }
