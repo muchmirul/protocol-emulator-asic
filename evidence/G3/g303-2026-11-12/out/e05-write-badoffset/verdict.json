@@ -1,0 +1,35 @@
+{
+ "case": "e05-write-badoffset",
+ "pass": false,
+ "actual": {
+  "done": 0,
+  "fault": 0,
+  "reason": 0,
+  "ticks": 0,
+  "tx": 0,
+  "rx": 0
+ },
+ "frames": [
+  {
+   "f": 0,
+   "status": 0,
+   "len": 0,
+   "result": "0000000000000000000000000000000000000000000000",
+   "crcok": 1
+  },
+  {
+   "f": 1,
+   "status": 3,
+   "len": 0,
+   "result": "0000000000000000000000000000000000000000000000",
+   "crcok": 1
+  }
+ ],
+ "problems": [
+  "FRAME[1].status: want 05 got 03"
+ ],
+ "evidence": {
+  "native.log": "7558d4b20e86131f7960fdfaf87e17577201ccab179604359b016e2360fe8415",
+  "trace.vcd": "e7d167bbcbac1564938719b3eefbb8076a226ca87ec58f46840e79cacb90f620"
+ }
+}

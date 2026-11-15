@@ -1,0 +1,71 @@
+{
+ "case": "e06-commit-incomplete",
+ "pass": false,
+ "actual": {
+  "done": 0,
+  "fault": 0,
+  "reason": 0,
+  "ticks": 0,
+  "tx": 0,
+  "rx": 0
+ },
+ "frames": [
+  {
+   "f": 0,
+   "status": 0,
+   "len": 0,
+   "result": "0000000000000000000000000000000000000000000000",
+   "crcok": 1
+  },
+  {
+   "f": 1,
+   "status": 3,
+   "len": 0,
+   "result": "0000000000000000000000000000000000000000000000",
+   "crcok": 1
+  },
+  {
+   "f": 2,
+   "status": 3,
+   "len": 0,
+   "result": "0000000000000000000000000000000000000000000000",
+   "crcok": 1
+  },
+  {
+   "f": 3,
+   "status": 3,
+   "len": 0,
+   "result": "0000000000000000000000000000000000000000000000",
+   "crcok": 1
+  },
+  {
+   "f": 4,
+   "status": 3,
+   "len": 0,
+   "result": "0000000000000000000000000000000000000000000000",
+   "crcok": 1
+  },
+  {
+   "f": 5,
+   "status": 3,
+   "len": 0,
+   "result": "0000000000000000000000000000000000000000000000",
+   "crcok": 1
+  }
+ ],
+ "problems": [
+  "FRAME[1].status: want 00 got 03",
+  "FRAME[2].status: want 07 got 03",
+  "FRAME[3].status: want 00 got 03",
+  "FRAME[3].len: want 16 got 0",
+  "FRAME[3].result: want 00000000000000001000000007000408 got 0000000000000000000000000000000000000000000000",
+  "FRAME[4].status: want 00 got 03",
+  "FRAME[5].status: want 00 got 03",
+  "FRAME[5].len: want 16 got 0",
+  "FRAME[5].result: want 00000000000000000000000000000001 got 0000000000000000000000000000000000000000000000"
+ ],
+ "evidence": {
+  "native.log": "5028da175df9b27f021f97fc629800393b3a428233e80fe10009efce08e13272",
+  "trace.vcd": "abee4cd8d8d0b926946d0dba7ae9ec33a0954a4b3e965b86bf717f67e532e5de"
+ }
+}

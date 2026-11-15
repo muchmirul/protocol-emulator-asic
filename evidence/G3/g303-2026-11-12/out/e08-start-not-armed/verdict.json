@@ -1,0 +1,59 @@
+{
+ "case": "e08-start-not-armed",
+ "pass": false,
+ "actual": {
+  "done": 0,
+  "fault": 0,
+  "reason": 0,
+  "ticks": 0,
+  "tx": 0,
+  "rx": 0
+ },
+ "frames": [
+  {
+   "f": 0,
+   "status": 0,
+   "len": 0,
+   "result": "0000000000000000000000000000000000000000000000",
+   "crcok": 1
+  },
+  {
+   "f": 1,
+   "status": 3,
+   "len": 0,
+   "result": "0000000000000000000000000000000000000000000000",
+   "crcok": 1
+  },
+  {
+   "f": 2,
+   "status": 3,
+   "len": 0,
+   "result": "0000000000000000000000000000000000000000000000",
+   "crcok": 1
+  },
+  {
+   "f": 3,
+   "status": 3,
+   "len": 0,
+   "result": "0000000000000000000000000000000000000000000000",
+   "crcok": 1
+  },
+  {
+   "f": 4,
+   "status": 3,
+   "len": 0,
+   "result": "0000000000000000000000000000000000000000000000",
+   "crcok": 1
+  }
+ ],
+ "problems": [
+  "FRAME[1].status: want 00 got 03",
+  "FRAME[2].status: want 00 got 03",
+  "FRAME[3].status: want 00 got 03",
+  "FRAME[4].status: want 0c got 03"
+ ],
+ "evidence": {
+  "native.log": "c113ff055710e6916eda3f5e00fe61dfc00e4a8757f21072bb3d896ceb68e645",
+  "trace.vcd": "5956abcadff77677313e97ad986a424056e626678b266f160daddfc2dc3e082f"
+ }
+}

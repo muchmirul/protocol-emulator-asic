@@ -1,0 +1,88 @@
+{
+ "case": "p08-recover-after-run",
+ "pass": false,
+ "actual": {
+  "done": 0,
+  "fault": 0,
+  "reason": 0,
+  "ticks": 0,
+  "tx": 0,
+  "rx": 0
+ },
+ "frames": [
+  {
+   "f": 0,
+   "status": 0,
+   "len": 0,
+   "result": "0000000000000000000000000000000000000000000000",
+   "crcok": 1
+  },
+  {
+   "f": 1,
+   "status": 3,
+   "len": 0,
+   "result": "0000000000000000000000000000000000000000000000",
+   "crcok": 1
+  },
+  {
+   "f": 2,
+   "status": 3,
+   "len": 0,
+   "result": "0000000000000000000000000000000000000000000000",
+   "crcok": 1
+  },
+  {
+   "f": 3,
+   "status": 3,
+   "len": 0,
+   "result": "0000000000000000000000000000000000000000000000",
+   "crcok": 1
+  },
+  {
+   "f": 4,
+   "status": 3,
+   "len": 0,
+   "result": "0000000000000000000000000000000000000000000000",
+   "crcok": 1
+  },
+  {
+   "f": 5,
+   "status": 3,
+   "len": 0,
+   "result": "0000000000000000000000000000000000000000000000",
+   "crcok": 1
+  },
+  {
+   "f": 6,
+   "status": 3,
+   "len": 0,
+   "result": "0000000000000000000000000000000000000000000000",
+   "crcok": 1
+  },
+  {
+   "f": 7,
+   "status": 3,
+   "len": 0,
+   "result": "0000000000000000000000000000000000000000000000",
+   "crcok": 1
+  }
+ ],
+ "problems": [
+  "frame count: want 9 got 8",
+  "FRAME[1].status: want 00 got 03",
+  "FRAME[2].status: want 00 got 03",
+  "FRAME[3].status: want 00 got 03",
+  "FRAME[4].status: want 00 got 03",
+  "FRAME[5].status: want 00 got 03",
+  "FRAME[6].status: want 00 got 03",
+  "FRAME[7].status: want 00 got 03",
+  "FRAME[7].len: want 16 got 0",
+  "FRAME[7].result: want 00000000000000000000000000000001 got 0000000000000000000000000000000000000000000000",
+  "terminal.done: want 1 got 0",
+  "terminal.ticks: want 58 got 0"
+ ],
+ "evidence": {
+  "native.log": "44654682b74073e1c44c7a5eb75c571a3b1126ba577dbd39c8fddefeb27c4a43",
+  "trace.vcd": "a8182d0d1ddb75a071de6784463e8115c64ec86717f4d0239b6f228f52d8494b"
+ }
+}

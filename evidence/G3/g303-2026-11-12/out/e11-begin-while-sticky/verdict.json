@@ -1,0 +1,59 @@
+{
+ "case": "e11-begin-while-sticky",
+ "pass": false,
+ "actual": {
+  "done": 0,
+  "fault": 0,
+  "reason": 0,
+  "ticks": 0,
+  "tx": 0,
+  "rx": 0
+ },
+ "frames": [
+  {
+   "f": 0,
+   "status": 0,
+   "len": 0,
+   "result": "0000000000000000000000000000000000000000000000",
+   "crcok": 1
+  },
+  {
+   "f": 1,
+   "status": 3,
+   "len": 0,
+   "result": "0000000000000000000000000000000000000000000000",
+   "crcok": 1
+  },
+  {
+   "f": 2,
+   "status": 3,
+   "len": 0,
+   "result": "0000000000000000000000000000000000000000000000",
+   "crcok": 1
+  },
+  {
+   "f": 3,
+   "status": 3,
+   "len": 0,
+   "result": "0000000000000000000000000000000000000000000000",
+   "crcok": 1
+  },
+  {
+   "f": 4,
+   "status": 3,
+   "len": 0,
+   "result": "0000000000000000000000000000000000000000000000",
+   "crcok": 1
+  }
+ ],
+ "problems": [
+  "FRAME[1].status: want 00 got 03",
+  "FRAME[2].status: want 07 got 03",
+  "FRAME[3].status: want 04 got 03",
+  "FRAME[4].status: want 00 got 03"
+ ],
+ "evidence": {
+  "native.log": "89102c286ce917ee6b7d7337d3d04f5b50b1a5f91c4ea905dd37a7a54a4a7d13",
+  "trace.vcd": "1d905a006e2007f267fcaa7e420fc9ae58a0c4c8b7abfb360d922c97951ce5fa"
+ }
+}

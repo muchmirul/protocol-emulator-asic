@@ -1,0 +1,37 @@
+{
+ "case": "p05-disc-stat",
+ "pass": false,
+ "actual": {
+  "done": 0,
+  "fault": 0,
+  "reason": 0,
+  "ticks": 0,
+  "tx": 0,
+  "rx": 0
+ },
+ "frames": [
+  {
+   "f": 0,
+   "status": 0,
+   "len": 23,
+   "result": "0128c101000110101800d0310180841e00f05500000100",
+   "crcok": 1
+  },
+  {
+   "f": 1,
+   "status": 3,
+   "len": 0,
+   "result": "0000000000000000000000000000000000000000000000",
+   "crcok": 1
+  }
+ ],
+ "problems": [
+  "FRAME[1].status: want 00 got 03",
+  "FRAME[1].len: want 16 got 0",
+  "FRAME[1].result: want 00000000000000000000000000000001 got 0000000000000000000000000000000000000000000000"
+ ],
+ "evidence": {
+  "native.log": "b1b4343eeddfc23ddd1944f7ac2c3bd5f4d7261af9ed08f68f1fd9bba0afd6c1",
+  "trace.vcd": "2b57da3f7c99735453ead90a1d7dee3cfc0850aaaddd3c4750fe76401c113f98"
+ }
+}

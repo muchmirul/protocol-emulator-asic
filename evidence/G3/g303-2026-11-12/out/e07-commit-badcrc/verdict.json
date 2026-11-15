@@ -1,0 +1,61 @@
+{
+ "case": "e07-commit-badcrc",
+ "pass": false,
+ "actual": {
+  "done": 0,
+  "fault": 0,
+  "reason": 0,
+  "ticks": 0,
+  "tx": 0,
+  "rx": 0
+ },
+ "frames": [
+  {
+   "f": 0,
+   "status": 0,
+   "len": 0,
+   "result": "0000000000000000000000000000000000000000000000",
+   "crcok": 1
+  },
+  {
+   "f": 1,
+   "status": 3,
+   "len": 0,
+   "result": "0000000000000000000000000000000000000000000000",
+   "crcok": 1
+  },
+  {
+   "f": 2,
+   "status": 3,
+   "len": 0,
+   "result": "0000000000000000000000000000000000000000000000",
+   "crcok": 1
+  },
+  {
+   "f": 3,
+   "status": 3,
+   "len": 0,
+   "result": "0000000000000000000000000000000000000000000000",
+   "crcok": 1
+  },
+  {
+   "f": 4,
+   "status": 3,
+   "len": 0,
+   "result": "0000000000000000000000000000000000000000000000",
+   "crcok": 1
+  }
+ ],
+ "problems": [
+  "FRAME[1].status: want 00 got 03",
+  "FRAME[2].status: want 00 got 03",
+  "FRAME[3].status: want 00 got 03",
+  "FRAME[4].status: want 00 got 03",
+  "FRAME[4].len: want 16 got 0",
+  "FRAME[4].result: want 00000000000000002000000008000408 got 0000000000000000000000000000000000000000000000"
+ ],
+ "evidence": {
+  "native.log": "f50bf214efa92f9fcc46bfb1448b1ad232167cbe02325ba32a072eb68676db85",
+  "trace.vcd": "5acc1f06830f070c95b5c7d32365cdb2ce034b372f12cf76f2bb5abcc233701d"
+ }
+}

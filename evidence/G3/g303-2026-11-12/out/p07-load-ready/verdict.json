@@ -1,0 +1,51 @@
+{
+ "case": "p07-load-ready",
+ "pass": false,
+ "actual": {
+  "done": 0,
+  "fault": 0,
+  "reason": 0,
+  "ticks": 0,
+  "tx": 0,
+  "rx": 0
+ },
+ "frames": [
+  {
+   "f": 0,
+   "status": 0,
+   "len": 0,
+   "result": "0000000000000000000000000000000000000000000000",
+   "crcok": 1
+  },
+  {
+   "f": 1,
+   "status": 3,
+   "len": 0,
+   "result": "0000000000000000000000000000000000000000000000",
+   "crcok": 1
+  },
+  {
+   "f": 2,
+   "status": 3,
+   "len": 0,
+   "result": "0000000000000000000000000000000000000000000000",
+   "crcok": 1
+  },
+  {
+   "f": 3,
+   "status": 3,
+   "len": 0,
+   "result": "0000000000000000000000000000000000000000000000",
+   "crcok": 1
+  }
+ ],
+ "problems": [
+  "FRAME[1].status: want 00 got 03",
+  "FRAME[2].status: want 00 got 03",
+  "FRAME[3].status: want 00 got 03"
+ ],
+ "evidence": {
+  "native.log": "13051bd7b15cb18b77a05725df53dd248e96e8e9550a3f9cfee25fccd84c60a7",
+  "trace.vcd": "4610879f47b40b1f0f683f948d0dfc393d0cbfcc81479bf03f596d0fc0d54dcd"
+ }
+}

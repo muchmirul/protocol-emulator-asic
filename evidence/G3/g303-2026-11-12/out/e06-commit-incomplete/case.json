@@ -1,0 +1,95 @@
+{
+ "name": "e06-commit-incomplete",
+ "frames": [
+  {
+   "op": "0x10",
+   "payload": [
+    40,
+    193,
+    1,
+    32,
+    0,
+    0,
+    0,
+    107,
+    175,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "op": "0x11",
+   "payload": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "op": "0x12",
+   "payload": []
+  },
+  {
+   "op": "0x1",
+   "payload": []
+  },
+  {
+   "op": "0x2",
+   "payload": []
+  },
+  {
+   "op": "0x1",
+   "payload": []
+  }
+ ],
+ "wait_terminal": true,
+ "ticks_bound": 1000,
+ "expect": {
+  "frames": [
+   {
+    "status": 0,
+    "len": 0
+   },
+   {
+    "status": 0,
+    "len": 0
+   },
+   {
+    "status": 7,
+    "len": 0
+   },
+   {
+    "status": 0,
+    "len": 16,
+    "result": "00000000000000001000000007000408"
+   },
+   {
+    "status": 0,
+    "len": 0
+   },
+   {
+    "status": 0,
+    "len": 16,
+    "result": "00000000000000000000000000000001"
+   }
+  ]
+ },
+ "note": "COMMIT accepted=16<32 -> S_INCOMPLETE traps FAULT; STAT sticky 0x07; RECOVER clears"
+}
