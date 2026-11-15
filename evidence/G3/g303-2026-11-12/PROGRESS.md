@@ -94,3 +94,18 @@
   (g303-nibble-host-corroboration), job df1a0ddd-fd2e-4108-b362-9f26f3ad5c1b — p01 with in-TB assertions,
   chipsim's own iverilog at /home/dev/.local/share/chipsim-debug-tools/iverilog.
 - [ ] run logs: /tmp/g303-run-all{,2,3}.log (transient); canonical per-case logs under out/<case>/native.log.
+
+## chipsim corroboration result (2026-11-15)
+- Candidate 3f807ddd-4186-4a72-8c26-324e68082808 (g303-nibble-host-corroboration), p01-nop-end with in-TB
+  assertions, chipsim's own iverilog (/home/dev/.local/share/chipsim-debug-tools/iverilog).
+- Job history: df1a0ddd FAIL compile ($dumpvars(0,tb) after rename); 3be5b4c9 FAIL assertion (stale ticks=58);
+  b250149f FAIL assertion (run used PRE-B14 RTL: frames 1+ S_BADCRC, done=0 — independently corroborates B14
+  diagnosis); eeabca96 SIM PASSED (6/6 frames crcok=1, TERMINAL done=1 fault=0 reason=01 ticks=38,
+  G303-ASSERT-OK, $finish) but job marked failed on optional hdl-debug output extractor
+  ("process event lacks an elaborated process" — workbench limitation, not a sim failure).
+- Job aa85b366 (hdl-debug output removed, requiredChecks=simulate:simulation): SIM PASSED again
+  (same ASSERT-OK); job state still "failed" solely on the adapter's built-in optional HDL-debug capture
+  step ("process event lacks an elaborate process" — workbench limitation on this TB, not a sim/DUT issue).
+  CORROBORATION CONCLUDED: chipsim's own iverilog compiled+ran RTL+TB to $finish with all in-TB assertions
+  passing. Citable evidence: tool.log under
+  .chipsim/candidates/3f807ddd-.../project/.chipsim/design/jobs/{eeabca96-...,aa85b366-...}/work/*/tool.log.
