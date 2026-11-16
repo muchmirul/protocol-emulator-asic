@@ -1877,3 +1877,21 @@ docs/work-log.md (this entry). Constants changed: none.
   (flag-exit pattern); DUT TX drive grid constants (start 155 t, data k
   at S+155+174k, stop S+1547+19, byte0 stop S+1642, byte0->byte1 1873 t,
   period 1816 t).
+
+## 2026-11-17 — G4.02 SPI modes 0–3: 8/8 acceptance scenarios PASS on B16 (4 mode programs + independent peripheral model)
+
+- evidence/G4/g402-spi-2026-11-16/: four C128 SPI-mode programs (16 rows each,
+  assembled via the G3.03 assembler, round-trip validated) + per-mode BEGIN pin
+  envelopes; mode0 image is byte-identical to the G2.04 spi0 reference (the proven
+  reference configuration is SPI mode 0 itself). mode2 adds a per-byte SCK-restore
+  GPIO row (16-row cap absorbed by trimming one NOP filler).
+- Harness: generated-TB SPI slave peer (per-CS-window, mode-parameterized
+  drive/sample edges), G3.05/G4.01 nibble-master host driver, log-grammar checker,
+  plus an independent state-machine VCD wire decoder (per-mode sample edge).
+- Results: 8/8 PASS (modes 0–3 x 16-byte TXPAT16/0x80–0x8f full-duplex; modes 0–3
+  x all-256 bytes both directions over 16 reprogram runs each, per-run READRX).
+  1448 frames, 0 CRC failures. Per-run ticks: 5049 (modes 0/1/3), 5353 (mode2 =
+  5049 + 16x19 restore-row). Independent VCD decode: per-window SCK edge counts,
+  SCK idle levels, MOSI bytes and MISO bits all match for all 8 scenarios.
+- DUT disposition: no bugs; B16 unchanged as G4 baseline. Report + manifest (88
+  entries, verified) in the evidence dir. Next: G4.03 (SPI3).

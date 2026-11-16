@@ -1,0 +1,747 @@
+// auto-generated G4.02 SPI TB for s1-mode0-16
+`timescale 1ns/1ps
+module tb;
+ reg clk=0; always #25 clk=~clk;
+ reg rst_n=0;
+ reg ena=1;
+ reg [3:0] hnib=0; reg hvalid=0, rready=0, hstop=0;
+ wire [7:0] uo; wire hready=uo[4]; wire rvalid=uo[5]; wire [3:0] rnib=uo[3:0];
+ wire alert=uo[7];
+ reg [7:0] pin_value, pin_oe;
+ reg [7:0] peer_val=8'h00, peer_oe=8'h00;   // external pin driver (peer drives MISO=uio2)
+ reg [7:0] observed_pins_g=8'h00;   // posedge-sampled pad observation
+ wire running, done, fault; wire [7:0] reason;
+ wire [4:0] consumed_tx, rx_count; wire [20:0] run_ticks;
+ wire [7:0] raw_pins;   // released pad = 1'b1 (pulled up)
+ genvar g;
+ generate for(g=0;g<8;g=g+1) begin: lines
+  assign raw_pins[g] = pin_oe[g] ? pin_value[g] : (peer_oe[g] ? peer_val[g] : 1'b1);
+ end endgenerate
+ always @(posedge clk) observed_pins_g<=raw_pins;
+ g303_nibble_host #(.IMAGE_BYTES(256)) dut(
+  .clk(clk), .rst_n(rst_n), .ena(ena),
+  .ui_in({1'b0, hstop, rready, hvalid, hnib}),
+  .uo_out(uo), .pin_value(pin_value), .pin_oe(pin_oe), .observed_pins(observed_pins_g),
+  .running(running), .done(done), .fault(fault), .reason(reason),
+  .consumed_tx(consumed_tx), .rx_count(rx_count), .run_ticks(run_ticks));
+ integer f, b, t, wt, bg, rflag, k, bi, pwait;
+ reg [7:0] byt;
+ reg [223:0] fr;
+ reg [7:0] rb0, rb1, rb2, byt2, byt3;
+ reg [7:0] resb [0:23];
+ reg [247:0] crcvec;
+ reg [15:0] rcrc, blim;
+ function [15:0] crc16f; input [247:0] data; input [4:0] nb; integer i, bb; reg [15:0] cc; begin
+  cc=16'hFFFF; for(i=0;i<nb;i=i+1) for(bb=7;bb>=0;bb=bb-1) cc=(cc[15]^data[8*i+bb])?(cc<<1)^16'h1021:(cc<<1); crc16f=cc; end endfunction
+ task send_nib(input [3:0] n); integer gg; begin
+  gg=0; while(!hready) begin @(negedge clk); gg=gg+1; if(gg>200000) $fatal(1,"send_nib: no hready"); end
+  hnib=n; hvalid=1;
+  @(posedge clk); hvalid=0;
+ end endtask
+ reg [7:0] rbyte_out;
+ task recv_byte; integer gg; reg [3:0] lo, hi; begin
+  gg=0; @(negedge clk);
+  while(!rvalid) begin @(negedge clk); gg=gg+1; if(gg>600000) $fatal(1,"recv: no rvalid"); end
+  lo=rnib; rready=1'b1; @(posedge clk); rready=1'b0;
+  gg=0; @(negedge clk);
+  while(!rvalid) begin @(negedge clk); gg=gg+1; if(gg>600000) $fatal(1,"recv: no rvalid2"); end
+  hi=rnib; rready=1'b1; @(posedge clk); rready=1'b0;
+  rbyte_out={hi,lo};
+ end endtask
+ always @(negedge clk) begin
+  if(running) begin if(!rflag) begin rflag=1; $display("RUNSTART tick=%0d", $time/50); end end
+  else rflag=0;
+ end
+reg peerd_spi = 1'b0;
+ reg [223:0] fdata [0:23];
+ initial begin
+  fdata[0]=224'h00000f1d000000000000000000000000000000000000000000000000;
+  fdata[1]=224'h100d28c1010001000000680b000b0a74740000000000000000000000;
+  fdata[2]=224'h111200000000000000000000000000a40000010168b4000000000000;
+  fdata[3]=224'h1112100000000000000000000000008400001602a4e4000000000000;
+  fdata[4]=224'h1112200000000000000000000000004c008020035956000000000000;
+  fdata[5]=224'h11123000000000000000000000000000000032044910000000000000;
+  fdata[6]=224'h1112400000000000000000000000000400804205d246000000000000;
+  fdata[7]=224'h11125000001000ff0a000008ff000a0000205716e723000000000000;
+  fdata[8]=224'h1112600000000000000000000000006c008060073ae8000000000000;
+  fdata[9]=224'h1112700000000000000000000000000000007408308d000000000000;
+  fdata[10]=224'h1112800000000000000000000000000000008009b459000000000000;
+  fdata[11]=224'h111290000000000000000000000000040080260f09ce000000000000;
+  fdata[12]=224'h1112a0000000000000000000000000000000a00f4bca000000000000;
+  fdata[13]=224'h1112b0000000000000000000000000000000b00fc73b000000000000;
+  fdata[14]=224'h1112c0000000000000000000000000000000c00f21cf000000000000;
+  fdata[15]=224'h1112d0000000000000000000000000000000d00fad3e000000000000;
+  fdata[16]=224'h1112e0000000000000000000000000000000e00f183c000000000000;
+  fdata[17]=224'h1112f0000000000000000000000000040080fa0f0390000000000000;
+  fdata[18]=224'h12001e78000000000000000000000000000000000000000000000000;
+  fdata[19]=224'h2012101000ffa55a0ff0817e3cc355aa01fe2dd2bfe2000000000000;
+  fdata[20]=224'h2102c33c821f00000000000000000000000000000000000000000000;
+  fdata[21]=224'h01003e2e000000000000000000000000000000000000000000000000;
+  fdata[22]=224'h22020010b72200000000000000000000000000000000000000000000;
+  fdata[23]=224'h7f006805000000000000000000000000000000000000000000000000;
+ end
+ reg [5:0] fcnt [0:23];
+ initial begin
+  fcnt[0]=4;
+  fcnt[1]=17;
+  fcnt[2]=22;
+  fcnt[3]=22;
+  fcnt[4]=22;
+  fcnt[5]=22;
+  fcnt[6]=22;
+  fcnt[7]=22;
+  fcnt[8]=22;
+  fcnt[9]=22;
+  fcnt[10]=22;
+  fcnt[11]=22;
+  fcnt[12]=22;
+  fcnt[13]=22;
+  fcnt[14]=22;
+  fcnt[15]=22;
+  fcnt[16]=22;
+  fcnt[17]=22;
+  fcnt[18]=4;
+  fcnt[19]=22;
+  fcnt[20]=6;
+  fcnt[21]=4;
+  fcnt[22]=6;
+  fcnt[23]=4;
+ end
+ initial begin
+  $dumpfile("/home/dev/protocol-emulator-asic-qwen/evidence/G4/g402-spi-2026-11-16/out/s1-mode0-16/trace.vcd"); $dumpvars(1, tb.raw_pins, tb.pin_value, tb.pin_oe, tb.peer_oe, tb.peer_val, tb.observed_pins_g, tb.uo, tb.hready, tb.rvalid, tb.rnib, tb.hnib, tb.hvalid, tb.alert, tb.reason, tb.consumed_tx, tb.rx_count, tb.sreg, tb.sbit_r, tb.gbyte, tb.dcnt, tb.fallc, tb.risec, tb.capidx, tb.gap_q, tb.peer_val, tb.peer_oe);
+  rst_n=0; repeat(8) @(negedge clk); rst_n=1; repeat(4) @(negedge clk);
+  hvalid=0; rready=0; hstop=0; hnib=0; ena=1; rflag=0;
+  // pin_value/pin_oe are DUT outputs — never assigned procedurally (iverilog quirk)
+  peer_oe=8'h00; peer_val=8'h00;
+  begin : fr0
+   b=0; while(b<fcnt[0]) begin
+    fr=fdata[0] >> (8*(27-b));
+    byt=fr[7:0];
+    send_nib(byt[3:0]);
+    send_nib(byt[7:4]);
+    b=b+1;
+   end
+   blim=16;
+   bg=0; @(negedge clk);
+   while(!rvalid && bg<blim+64) begin @(negedge clk); bg=bg+1; end
+   $display("BUDGET 0 cyc=%0d lim=%0d ok=%b", bg, blim, (bg<=blim));
+   recv_byte; rb0=rbyte_out;
+   recv_byte; rb1=rbyte_out;
+   recv_byte; rb2=rbyte_out;
+   for(b=0;b<24;b=b+1) resb[b]=8'h00;
+   for(b=0;b<rb1;b=b+1) begin recv_byte; resb[b]=rbyte_out; end
+   recv_byte; byt2=rbyte_out;
+   recv_byte; byt3=rbyte_out;
+   crcvec = {32'h0, resb[22],resb[21],resb[20],resb[19],resb[18],resb[17],resb[16],resb[15],resb[14],resb[13],resb[12],resb[11],resb[10],resb[9],resb[8],resb[7],resb[6],resb[5],resb[4],resb[3],resb[2],resb[1],resb[0], rb2, rb1, rb0};
+   rcrc = crc16f(crcvec, 3'd3+rb1[4:0]);
+   $display("FRAME 0 status=%02x len=%02x result=%02x%02x%02x%02x%02x%02x%02x%02x%02x%02x%02x%02x%02x%02x%02x%02x%02x%02x%02x%02x%02x%02x%02x crcok=%b", rb2, rb1, resb[0], resb[1], resb[2], resb[3], resb[4], resb[5], resb[6], resb[7], resb[8], resb[9], resb[10], resb[11], resb[12], resb[13], resb[14], resb[15], resb[16], resb[17], resb[18], resb[19], resb[20], resb[21], resb[22], (rcrc[7:0]==byt2 && rcrc[15:8]==byt3));
+  end
+  begin : fr1
+   b=0; while(b<fcnt[1]) begin
+    fr=fdata[1] >> (8*(27-b));
+    byt=fr[7:0];
+    send_nib(byt[3:0]);
+    send_nib(byt[7:4]);
+    b=b+1;
+   end
+   blim=16;
+   bg=0; @(negedge clk);
+   while(!rvalid && bg<blim+64) begin @(negedge clk); bg=bg+1; end
+   $display("BUDGET 1 cyc=%0d lim=%0d ok=%b", bg, blim, (bg<=blim));
+   recv_byte; rb0=rbyte_out;
+   recv_byte; rb1=rbyte_out;
+   recv_byte; rb2=rbyte_out;
+   for(b=0;b<24;b=b+1) resb[b]=8'h00;
+   for(b=0;b<rb1;b=b+1) begin recv_byte; resb[b]=rbyte_out; end
+   recv_byte; byt2=rbyte_out;
+   recv_byte; byt3=rbyte_out;
+   crcvec = {32'h0, resb[22],resb[21],resb[20],resb[19],resb[18],resb[17],resb[16],resb[15],resb[14],resb[13],resb[12],resb[11],resb[10],resb[9],resb[8],resb[7],resb[6],resb[5],resb[4],resb[3],resb[2],resb[1],resb[0], rb2, rb1, rb0};
+   rcrc = crc16f(crcvec, 3'd3+rb1[4:0]);
+   $display("FRAME 1 status=%02x len=%02x result=%02x%02x%02x%02x%02x%02x%02x%02x%02x%02x%02x%02x%02x%02x%02x%02x%02x%02x%02x%02x%02x%02x%02x crcok=%b", rb2, rb1, resb[0], resb[1], resb[2], resb[3], resb[4], resb[5], resb[6], resb[7], resb[8], resb[9], resb[10], resb[11], resb[12], resb[13], resb[14], resb[15], resb[16], resb[17], resb[18], resb[19], resb[20], resb[21], resb[22], (rcrc[7:0]==byt2 && rcrc[15:8]==byt3));
+  end
+  begin : fr2
+   b=0; while(b<fcnt[2]) begin
+    fr=fdata[2] >> (8*(27-b));
+    byt=fr[7:0];
+    send_nib(byt[3:0]);
+    send_nib(byt[7:4]);
+    b=b+1;
+   end
+   blim=256;
+   bg=0; @(negedge clk);
+   while(!rvalid && bg<blim+64) begin @(negedge clk); bg=bg+1; end
+   $display("BUDGET 2 cyc=%0d lim=%0d ok=%b", bg, blim, (bg<=blim));
+   recv_byte; rb0=rbyte_out;
+   recv_byte; rb1=rbyte_out;
+   recv_byte; rb2=rbyte_out;
+   for(b=0;b<24;b=b+1) resb[b]=8'h00;
+   for(b=0;b<rb1;b=b+1) begin recv_byte; resb[b]=rbyte_out; end
+   recv_byte; byt2=rbyte_out;
+   recv_byte; byt3=rbyte_out;
+   crcvec = {32'h0, resb[22],resb[21],resb[20],resb[19],resb[18],resb[17],resb[16],resb[15],resb[14],resb[13],resb[12],resb[11],resb[10],resb[9],resb[8],resb[7],resb[6],resb[5],resb[4],resb[3],resb[2],resb[1],resb[0], rb2, rb1, rb0};
+   rcrc = crc16f(crcvec, 3'd3+rb1[4:0]);
+   $display("FRAME 2 status=%02x len=%02x result=%02x%02x%02x%02x%02x%02x%02x%02x%02x%02x%02x%02x%02x%02x%02x%02x%02x%02x%02x%02x%02x%02x%02x crcok=%b", rb2, rb1, resb[0], resb[1], resb[2], resb[3], resb[4], resb[5], resb[6], resb[7], resb[8], resb[9], resb[10], resb[11], resb[12], resb[13], resb[14], resb[15], resb[16], resb[17], resb[18], resb[19], resb[20], resb[21], resb[22], (rcrc[7:0]==byt2 && rcrc[15:8]==byt3));
+  end
+  begin : fr3
+   b=0; while(b<fcnt[3]) begin
+    fr=fdata[3] >> (8*(27-b));
+    byt=fr[7:0];
+    send_nib(byt[3:0]);
+    send_nib(byt[7:4]);
+    b=b+1;
+   end
+   blim=256;
+   bg=0; @(negedge clk);
+   while(!rvalid && bg<blim+64) begin @(negedge clk); bg=bg+1; end
+   $display("BUDGET 3 cyc=%0d lim=%0d ok=%b", bg, blim, (bg<=blim));
+   recv_byte; rb0=rbyte_out;
+   recv_byte; rb1=rbyte_out;
+   recv_byte; rb2=rbyte_out;
+   for(b=0;b<24;b=b+1) resb[b]=8'h00;
+   for(b=0;b<rb1;b=b+1) begin recv_byte; resb[b]=rbyte_out; end
+   recv_byte; byt2=rbyte_out;
+   recv_byte; byt3=rbyte_out;
+   crcvec = {32'h0, resb[22],resb[21],resb[20],resb[19],resb[18],resb[17],resb[16],resb[15],resb[14],resb[13],resb[12],resb[11],resb[10],resb[9],resb[8],resb[7],resb[6],resb[5],resb[4],resb[3],resb[2],resb[1],resb[0], rb2, rb1, rb0};
+   rcrc = crc16f(crcvec, 3'd3+rb1[4:0]);
+   $display("FRAME 3 status=%02x len=%02x result=%02x%02x%02x%02x%02x%02x%02x%02x%02x%02x%02x%02x%02x%02x%02x%02x%02x%02x%02x%02x%02x%02x%02x crcok=%b", rb2, rb1, resb[0], resb[1], resb[2], resb[3], resb[4], resb[5], resb[6], resb[7], resb[8], resb[9], resb[10], resb[11], resb[12], resb[13], resb[14], resb[15], resb[16], resb[17], resb[18], resb[19], resb[20], resb[21], resb[22], (rcrc[7:0]==byt2 && rcrc[15:8]==byt3));
+  end
+  begin : fr4
+   b=0; while(b<fcnt[4]) begin
+    fr=fdata[4] >> (8*(27-b));
+    byt=fr[7:0];
+    send_nib(byt[3:0]);
+    send_nib(byt[7:4]);
+    b=b+1;
+   end
+   blim=256;
+   bg=0; @(negedge clk);
+   while(!rvalid && bg<blim+64) begin @(negedge clk); bg=bg+1; end
+   $display("BUDGET 4 cyc=%0d lim=%0d ok=%b", bg, blim, (bg<=blim));
+   recv_byte; rb0=rbyte_out;
+   recv_byte; rb1=rbyte_out;
+   recv_byte; rb2=rbyte_out;
+   for(b=0;b<24;b=b+1) resb[b]=8'h00;
+   for(b=0;b<rb1;b=b+1) begin recv_byte; resb[b]=rbyte_out; end
+   recv_byte; byt2=rbyte_out;
+   recv_byte; byt3=rbyte_out;
+   crcvec = {32'h0, resb[22],resb[21],resb[20],resb[19],resb[18],resb[17],resb[16],resb[15],resb[14],resb[13],resb[12],resb[11],resb[10],resb[9],resb[8],resb[7],resb[6],resb[5],resb[4],resb[3],resb[2],resb[1],resb[0], rb2, rb1, rb0};
+   rcrc = crc16f(crcvec, 3'd3+rb1[4:0]);
+   $display("FRAME 4 status=%02x len=%02x result=%02x%02x%02x%02x%02x%02x%02x%02x%02x%02x%02x%02x%02x%02x%02x%02x%02x%02x%02x%02x%02x%02x%02x crcok=%b", rb2, rb1, resb[0], resb[1], resb[2], resb[3], resb[4], resb[5], resb[6], resb[7], resb[8], resb[9], resb[10], resb[11], resb[12], resb[13], resb[14], resb[15], resb[16], resb[17], resb[18], resb[19], resb[20], resb[21], resb[22], (rcrc[7:0]==byt2 && rcrc[15:8]==byt3));
+  end
+  begin : fr5
+   b=0; while(b<fcnt[5]) begin
+    fr=fdata[5] >> (8*(27-b));
+    byt=fr[7:0];
+    send_nib(byt[3:0]);
+    send_nib(byt[7:4]);
+    b=b+1;
+   end
+   blim=256;
+   bg=0; @(negedge clk);
+   while(!rvalid && bg<blim+64) begin @(negedge clk); bg=bg+1; end
+   $display("BUDGET 5 cyc=%0d lim=%0d ok=%b", bg, blim, (bg<=blim));
+   recv_byte; rb0=rbyte_out;
+   recv_byte; rb1=rbyte_out;
+   recv_byte; rb2=rbyte_out;
+   for(b=0;b<24;b=b+1) resb[b]=8'h00;
+   for(b=0;b<rb1;b=b+1) begin recv_byte; resb[b]=rbyte_out; end
+   recv_byte; byt2=rbyte_out;
+   recv_byte; byt3=rbyte_out;
+   crcvec = {32'h0, resb[22],resb[21],resb[20],resb[19],resb[18],resb[17],resb[16],resb[15],resb[14],resb[13],resb[12],resb[11],resb[10],resb[9],resb[8],resb[7],resb[6],resb[5],resb[4],resb[3],resb[2],resb[1],resb[0], rb2, rb1, rb0};
+   rcrc = crc16f(crcvec, 3'd3+rb1[4:0]);
+   $display("FRAME 5 status=%02x len=%02x result=%02x%02x%02x%02x%02x%02x%02x%02x%02x%02x%02x%02x%02x%02x%02x%02x%02x%02x%02x%02x%02x%02x%02x crcok=%b", rb2, rb1, resb[0], resb[1], resb[2], resb[3], resb[4], resb[5], resb[6], resb[7], resb[8], resb[9], resb[10], resb[11], resb[12], resb[13], resb[14], resb[15], resb[16], resb[17], resb[18], resb[19], resb[20], resb[21], resb[22], (rcrc[7:0]==byt2 && rcrc[15:8]==byt3));
+  end
+  begin : fr6
+   b=0; while(b<fcnt[6]) begin
+    fr=fdata[6] >> (8*(27-b));
+    byt=fr[7:0];
+    send_nib(byt[3:0]);
+    send_nib(byt[7:4]);
+    b=b+1;
+   end
+   blim=256;
+   bg=0; @(negedge clk);
+   while(!rvalid && bg<blim+64) begin @(negedge clk); bg=bg+1; end
+   $display("BUDGET 6 cyc=%0d lim=%0d ok=%b", bg, blim, (bg<=blim));
+   recv_byte; rb0=rbyte_out;
+   recv_byte; rb1=rbyte_out;
+   recv_byte; rb2=rbyte_out;
+   for(b=0;b<24;b=b+1) resb[b]=8'h00;
+   for(b=0;b<rb1;b=b+1) begin recv_byte; resb[b]=rbyte_out; end
+   recv_byte; byt2=rbyte_out;
+   recv_byte; byt3=rbyte_out;
+   crcvec = {32'h0, resb[22],resb[21],resb[20],resb[19],resb[18],resb[17],resb[16],resb[15],resb[14],resb[13],resb[12],resb[11],resb[10],resb[9],resb[8],resb[7],resb[6],resb[5],resb[4],resb[3],resb[2],resb[1],resb[0], rb2, rb1, rb0};
+   rcrc = crc16f(crcvec, 3'd3+rb1[4:0]);
+   $display("FRAME 6 status=%02x len=%02x result=%02x%02x%02x%02x%02x%02x%02x%02x%02x%02x%02x%02x%02x%02x%02x%02x%02x%02x%02x%02x%02x%02x%02x crcok=%b", rb2, rb1, resb[0], resb[1], resb[2], resb[3], resb[4], resb[5], resb[6], resb[7], resb[8], resb[9], resb[10], resb[11], resb[12], resb[13], resb[14], resb[15], resb[16], resb[17], resb[18], resb[19], resb[20], resb[21], resb[22], (rcrc[7:0]==byt2 && rcrc[15:8]==byt3));
+  end
+  begin : fr7
+   b=0; while(b<fcnt[7]) begin
+    fr=fdata[7] >> (8*(27-b));
+    byt=fr[7:0];
+    send_nib(byt[3:0]);
+    send_nib(byt[7:4]);
+    b=b+1;
+   end
+   blim=256;
+   bg=0; @(negedge clk);
+   while(!rvalid && bg<blim+64) begin @(negedge clk); bg=bg+1; end
+   $display("BUDGET 7 cyc=%0d lim=%0d ok=%b", bg, blim, (bg<=blim));
+   recv_byte; rb0=rbyte_out;
+   recv_byte; rb1=rbyte_out;
+   recv_byte; rb2=rbyte_out;
+   for(b=0;b<24;b=b+1) resb[b]=8'h00;
+   for(b=0;b<rb1;b=b+1) begin recv_byte; resb[b]=rbyte_out; end
+   recv_byte; byt2=rbyte_out;
+   recv_byte; byt3=rbyte_out;
+   crcvec = {32'h0, resb[22],resb[21],resb[20],resb[19],resb[18],resb[17],resb[16],resb[15],resb[14],resb[13],resb[12],resb[11],resb[10],resb[9],resb[8],resb[7],resb[6],resb[5],resb[4],resb[3],resb[2],resb[1],resb[0], rb2, rb1, rb0};
+   rcrc = crc16f(crcvec, 3'd3+rb1[4:0]);
+   $display("FRAME 7 status=%02x len=%02x result=%02x%02x%02x%02x%02x%02x%02x%02x%02x%02x%02x%02x%02x%02x%02x%02x%02x%02x%02x%02x%02x%02x%02x crcok=%b", rb2, rb1, resb[0], resb[1], resb[2], resb[3], resb[4], resb[5], resb[6], resb[7], resb[8], resb[9], resb[10], resb[11], resb[12], resb[13], resb[14], resb[15], resb[16], resb[17], resb[18], resb[19], resb[20], resb[21], resb[22], (rcrc[7:0]==byt2 && rcrc[15:8]==byt3));
+  end
+  begin : fr8
+   b=0; while(b<fcnt[8]) begin
+    fr=fdata[8] >> (8*(27-b));
+    byt=fr[7:0];
+    send_nib(byt[3:0]);
+    send_nib(byt[7:4]);
+    b=b+1;
+   end
+   blim=256;
+   bg=0; @(negedge clk);
+   while(!rvalid && bg<blim+64) begin @(negedge clk); bg=bg+1; end
+   $display("BUDGET 8 cyc=%0d lim=%0d ok=%b", bg, blim, (bg<=blim));
+   recv_byte; rb0=rbyte_out;
+   recv_byte; rb1=rbyte_out;
+   recv_byte; rb2=rbyte_out;
+   for(b=0;b<24;b=b+1) resb[b]=8'h00;
+   for(b=0;b<rb1;b=b+1) begin recv_byte; resb[b]=rbyte_out; end
+   recv_byte; byt2=rbyte_out;
+   recv_byte; byt3=rbyte_out;
+   crcvec = {32'h0, resb[22],resb[21],resb[20],resb[19],resb[18],resb[17],resb[16],resb[15],resb[14],resb[13],resb[12],resb[11],resb[10],resb[9],resb[8],resb[7],resb[6],resb[5],resb[4],resb[3],resb[2],resb[1],resb[0], rb2, rb1, rb0};
+   rcrc = crc16f(crcvec, 3'd3+rb1[4:0]);
+   $display("FRAME 8 status=%02x len=%02x result=%02x%02x%02x%02x%02x%02x%02x%02x%02x%02x%02x%02x%02x%02x%02x%02x%02x%02x%02x%02x%02x%02x%02x crcok=%b", rb2, rb1, resb[0], resb[1], resb[2], resb[3], resb[4], resb[5], resb[6], resb[7], resb[8], resb[9], resb[10], resb[11], resb[12], resb[13], resb[14], resb[15], resb[16], resb[17], resb[18], resb[19], resb[20], resb[21], resb[22], (rcrc[7:0]==byt2 && rcrc[15:8]==byt3));
+  end
+  begin : fr9
+   b=0; while(b<fcnt[9]) begin
+    fr=fdata[9] >> (8*(27-b));
+    byt=fr[7:0];
+    send_nib(byt[3:0]);
+    send_nib(byt[7:4]);
+    b=b+1;
+   end
+   blim=256;
+   bg=0; @(negedge clk);
+   while(!rvalid && bg<blim+64) begin @(negedge clk); bg=bg+1; end
+   $display("BUDGET 9 cyc=%0d lim=%0d ok=%b", bg, blim, (bg<=blim));
+   recv_byte; rb0=rbyte_out;
+   recv_byte; rb1=rbyte_out;
+   recv_byte; rb2=rbyte_out;
+   for(b=0;b<24;b=b+1) resb[b]=8'h00;
+   for(b=0;b<rb1;b=b+1) begin recv_byte; resb[b]=rbyte_out; end
+   recv_byte; byt2=rbyte_out;
+   recv_byte; byt3=rbyte_out;
+   crcvec = {32'h0, resb[22],resb[21],resb[20],resb[19],resb[18],resb[17],resb[16],resb[15],resb[14],resb[13],resb[12],resb[11],resb[10],resb[9],resb[8],resb[7],resb[6],resb[5],resb[4],resb[3],resb[2],resb[1],resb[0], rb2, rb1, rb0};
+   rcrc = crc16f(crcvec, 3'd3+rb1[4:0]);
+   $display("FRAME 9 status=%02x len=%02x result=%02x%02x%02x%02x%02x%02x%02x%02x%02x%02x%02x%02x%02x%02x%02x%02x%02x%02x%02x%02x%02x%02x%02x crcok=%b", rb2, rb1, resb[0], resb[1], resb[2], resb[3], resb[4], resb[5], resb[6], resb[7], resb[8], resb[9], resb[10], resb[11], resb[12], resb[13], resb[14], resb[15], resb[16], resb[17], resb[18], resb[19], resb[20], resb[21], resb[22], (rcrc[7:0]==byt2 && rcrc[15:8]==byt3));
+  end
+  begin : fr10
+   b=0; while(b<fcnt[10]) begin
+    fr=fdata[10] >> (8*(27-b));
+    byt=fr[7:0];
+    send_nib(byt[3:0]);
+    send_nib(byt[7:4]);
+    b=b+1;
+   end
+   blim=256;
+   bg=0; @(negedge clk);
+   while(!rvalid && bg<blim+64) begin @(negedge clk); bg=bg+1; end
+   $display("BUDGET 10 cyc=%0d lim=%0d ok=%b", bg, blim, (bg<=blim));
+   recv_byte; rb0=rbyte_out;
+   recv_byte; rb1=rbyte_out;
+   recv_byte; rb2=rbyte_out;
+   for(b=0;b<24;b=b+1) resb[b]=8'h00;
+   for(b=0;b<rb1;b=b+1) begin recv_byte; resb[b]=rbyte_out; end
+   recv_byte; byt2=rbyte_out;
+   recv_byte; byt3=rbyte_out;
+   crcvec = {32'h0, resb[22],resb[21],resb[20],resb[19],resb[18],resb[17],resb[16],resb[15],resb[14],resb[13],resb[12],resb[11],resb[10],resb[9],resb[8],resb[7],resb[6],resb[5],resb[4],resb[3],resb[2],resb[1],resb[0], rb2, rb1, rb0};
+   rcrc = crc16f(crcvec, 3'd3+rb1[4:0]);
+   $display("FRAME 10 status=%02x len=%02x result=%02x%02x%02x%02x%02x%02x%02x%02x%02x%02x%02x%02x%02x%02x%02x%02x%02x%02x%02x%02x%02x%02x%02x crcok=%b", rb2, rb1, resb[0], resb[1], resb[2], resb[3], resb[4], resb[5], resb[6], resb[7], resb[8], resb[9], resb[10], resb[11], resb[12], resb[13], resb[14], resb[15], resb[16], resb[17], resb[18], resb[19], resb[20], resb[21], resb[22], (rcrc[7:0]==byt2 && rcrc[15:8]==byt3));
+  end
+  begin : fr11
+   b=0; while(b<fcnt[11]) begin
+    fr=fdata[11] >> (8*(27-b));
+    byt=fr[7:0];
+    send_nib(byt[3:0]);
+    send_nib(byt[7:4]);
+    b=b+1;
+   end
+   blim=256;
+   bg=0; @(negedge clk);
+   while(!rvalid && bg<blim+64) begin @(negedge clk); bg=bg+1; end
+   $display("BUDGET 11 cyc=%0d lim=%0d ok=%b", bg, blim, (bg<=blim));
+   recv_byte; rb0=rbyte_out;
+   recv_byte; rb1=rbyte_out;
+   recv_byte; rb2=rbyte_out;
+   for(b=0;b<24;b=b+1) resb[b]=8'h00;
+   for(b=0;b<rb1;b=b+1) begin recv_byte; resb[b]=rbyte_out; end
+   recv_byte; byt2=rbyte_out;
+   recv_byte; byt3=rbyte_out;
+   crcvec = {32'h0, resb[22],resb[21],resb[20],resb[19],resb[18],resb[17],resb[16],resb[15],resb[14],resb[13],resb[12],resb[11],resb[10],resb[9],resb[8],resb[7],resb[6],resb[5],resb[4],resb[3],resb[2],resb[1],resb[0], rb2, rb1, rb0};
+   rcrc = crc16f(crcvec, 3'd3+rb1[4:0]);
+   $display("FRAME 11 status=%02x len=%02x result=%02x%02x%02x%02x%02x%02x%02x%02x%02x%02x%02x%02x%02x%02x%02x%02x%02x%02x%02x%02x%02x%02x%02x crcok=%b", rb2, rb1, resb[0], resb[1], resb[2], resb[3], resb[4], resb[5], resb[6], resb[7], resb[8], resb[9], resb[10], resb[11], resb[12], resb[13], resb[14], resb[15], resb[16], resb[17], resb[18], resb[19], resb[20], resb[21], resb[22], (rcrc[7:0]==byt2 && rcrc[15:8]==byt3));
+  end
+  begin : fr12
+   b=0; while(b<fcnt[12]) begin
+    fr=fdata[12] >> (8*(27-b));
+    byt=fr[7:0];
+    send_nib(byt[3:0]);
+    send_nib(byt[7:4]);
+    b=b+1;
+   end
+   blim=256;
+   bg=0; @(negedge clk);
+   while(!rvalid && bg<blim+64) begin @(negedge clk); bg=bg+1; end
+   $display("BUDGET 12 cyc=%0d lim=%0d ok=%b", bg, blim, (bg<=blim));
+   recv_byte; rb0=rbyte_out;
+   recv_byte; rb1=rbyte_out;
+   recv_byte; rb2=rbyte_out;
+   for(b=0;b<24;b=b+1) resb[b]=8'h00;
+   for(b=0;b<rb1;b=b+1) begin recv_byte; resb[b]=rbyte_out; end
+   recv_byte; byt2=rbyte_out;
+   recv_byte; byt3=rbyte_out;
+   crcvec = {32'h0, resb[22],resb[21],resb[20],resb[19],resb[18],resb[17],resb[16],resb[15],resb[14],resb[13],resb[12],resb[11],resb[10],resb[9],resb[8],resb[7],resb[6],resb[5],resb[4],resb[3],resb[2],resb[1],resb[0], rb2, rb1, rb0};
+   rcrc = crc16f(crcvec, 3'd3+rb1[4:0]);
+   $display("FRAME 12 status=%02x len=%02x result=%02x%02x%02x%02x%02x%02x%02x%02x%02x%02x%02x%02x%02x%02x%02x%02x%02x%02x%02x%02x%02x%02x%02x crcok=%b", rb2, rb1, resb[0], resb[1], resb[2], resb[3], resb[4], resb[5], resb[6], resb[7], resb[8], resb[9], resb[10], resb[11], resb[12], resb[13], resb[14], resb[15], resb[16], resb[17], resb[18], resb[19], resb[20], resb[21], resb[22], (rcrc[7:0]==byt2 && rcrc[15:8]==byt3));
+  end
+  begin : fr13
+   b=0; while(b<fcnt[13]) begin
+    fr=fdata[13] >> (8*(27-b));
+    byt=fr[7:0];
+    send_nib(byt[3:0]);
+    send_nib(byt[7:4]);
+    b=b+1;
+   end
+   blim=256;
+   bg=0; @(negedge clk);
+   while(!rvalid && bg<blim+64) begin @(negedge clk); bg=bg+1; end
+   $display("BUDGET 13 cyc=%0d lim=%0d ok=%b", bg, blim, (bg<=blim));
+   recv_byte; rb0=rbyte_out;
+   recv_byte; rb1=rbyte_out;
+   recv_byte; rb2=rbyte_out;
+   for(b=0;b<24;b=b+1) resb[b]=8'h00;
+   for(b=0;b<rb1;b=b+1) begin recv_byte; resb[b]=rbyte_out; end
+   recv_byte; byt2=rbyte_out;
+   recv_byte; byt3=rbyte_out;
+   crcvec = {32'h0, resb[22],resb[21],resb[20],resb[19],resb[18],resb[17],resb[16],resb[15],resb[14],resb[13],resb[12],resb[11],resb[10],resb[9],resb[8],resb[7],resb[6],resb[5],resb[4],resb[3],resb[2],resb[1],resb[0], rb2, rb1, rb0};
+   rcrc = crc16f(crcvec, 3'd3+rb1[4:0]);
+   $display("FRAME 13 status=%02x len=%02x result=%02x%02x%02x%02x%02x%02x%02x%02x%02x%02x%02x%02x%02x%02x%02x%02x%02x%02x%02x%02x%02x%02x%02x crcok=%b", rb2, rb1, resb[0], resb[1], resb[2], resb[3], resb[4], resb[5], resb[6], resb[7], resb[8], resb[9], resb[10], resb[11], resb[12], resb[13], resb[14], resb[15], resb[16], resb[17], resb[18], resb[19], resb[20], resb[21], resb[22], (rcrc[7:0]==byt2 && rcrc[15:8]==byt3));
+  end
+  begin : fr14
+   b=0; while(b<fcnt[14]) begin
+    fr=fdata[14] >> (8*(27-b));
+    byt=fr[7:0];
+    send_nib(byt[3:0]);
+    send_nib(byt[7:4]);
+    b=b+1;
+   end
+   blim=256;
+   bg=0; @(negedge clk);
+   while(!rvalid && bg<blim+64) begin @(negedge clk); bg=bg+1; end
+   $display("BUDGET 14 cyc=%0d lim=%0d ok=%b", bg, blim, (bg<=blim));
+   recv_byte; rb0=rbyte_out;
+   recv_byte; rb1=rbyte_out;
+   recv_byte; rb2=rbyte_out;
+   for(b=0;b<24;b=b+1) resb[b]=8'h00;
+   for(b=0;b<rb1;b=b+1) begin recv_byte; resb[b]=rbyte_out; end
+   recv_byte; byt2=rbyte_out;
+   recv_byte; byt3=rbyte_out;
+   crcvec = {32'h0, resb[22],resb[21],resb[20],resb[19],resb[18],resb[17],resb[16],resb[15],resb[14],resb[13],resb[12],resb[11],resb[10],resb[9],resb[8],resb[7],resb[6],resb[5],resb[4],resb[3],resb[2],resb[1],resb[0], rb2, rb1, rb0};
+   rcrc = crc16f(crcvec, 3'd3+rb1[4:0]);
+   $display("FRAME 14 status=%02x len=%02x result=%02x%02x%02x%02x%02x%02x%02x%02x%02x%02x%02x%02x%02x%02x%02x%02x%02x%02x%02x%02x%02x%02x%02x crcok=%b", rb2, rb1, resb[0], resb[1], resb[2], resb[3], resb[4], resb[5], resb[6], resb[7], resb[8], resb[9], resb[10], resb[11], resb[12], resb[13], resb[14], resb[15], resb[16], resb[17], resb[18], resb[19], resb[20], resb[21], resb[22], (rcrc[7:0]==byt2 && rcrc[15:8]==byt3));
+  end
+  begin : fr15
+   b=0; while(b<fcnt[15]) begin
+    fr=fdata[15] >> (8*(27-b));
+    byt=fr[7:0];
+    send_nib(byt[3:0]);
+    send_nib(byt[7:4]);
+    b=b+1;
+   end
+   blim=256;
+   bg=0; @(negedge clk);
+   while(!rvalid && bg<blim+64) begin @(negedge clk); bg=bg+1; end
+   $display("BUDGET 15 cyc=%0d lim=%0d ok=%b", bg, blim, (bg<=blim));
+   recv_byte; rb0=rbyte_out;
+   recv_byte; rb1=rbyte_out;
+   recv_byte; rb2=rbyte_out;
+   for(b=0;b<24;b=b+1) resb[b]=8'h00;
+   for(b=0;b<rb1;b=b+1) begin recv_byte; resb[b]=rbyte_out; end
+   recv_byte; byt2=rbyte_out;
+   recv_byte; byt3=rbyte_out;
+   crcvec = {32'h0, resb[22],resb[21],resb[20],resb[19],resb[18],resb[17],resb[16],resb[15],resb[14],resb[13],resb[12],resb[11],resb[10],resb[9],resb[8],resb[7],resb[6],resb[5],resb[4],resb[3],resb[2],resb[1],resb[0], rb2, rb1, rb0};
+   rcrc = crc16f(crcvec, 3'd3+rb1[4:0]);
+   $display("FRAME 15 status=%02x len=%02x result=%02x%02x%02x%02x%02x%02x%02x%02x%02x%02x%02x%02x%02x%02x%02x%02x%02x%02x%02x%02x%02x%02x%02x crcok=%b", rb2, rb1, resb[0], resb[1], resb[2], resb[3], resb[4], resb[5], resb[6], resb[7], resb[8], resb[9], resb[10], resb[11], resb[12], resb[13], resb[14], resb[15], resb[16], resb[17], resb[18], resb[19], resb[20], resb[21], resb[22], (rcrc[7:0]==byt2 && rcrc[15:8]==byt3));
+  end
+  begin : fr16
+   b=0; while(b<fcnt[16]) begin
+    fr=fdata[16] >> (8*(27-b));
+    byt=fr[7:0];
+    send_nib(byt[3:0]);
+    send_nib(byt[7:4]);
+    b=b+1;
+   end
+   blim=256;
+   bg=0; @(negedge clk);
+   while(!rvalid && bg<blim+64) begin @(negedge clk); bg=bg+1; end
+   $display("BUDGET 16 cyc=%0d lim=%0d ok=%b", bg, blim, (bg<=blim));
+   recv_byte; rb0=rbyte_out;
+   recv_byte; rb1=rbyte_out;
+   recv_byte; rb2=rbyte_out;
+   for(b=0;b<24;b=b+1) resb[b]=8'h00;
+   for(b=0;b<rb1;b=b+1) begin recv_byte; resb[b]=rbyte_out; end
+   recv_byte; byt2=rbyte_out;
+   recv_byte; byt3=rbyte_out;
+   crcvec = {32'h0, resb[22],resb[21],resb[20],resb[19],resb[18],resb[17],resb[16],resb[15],resb[14],resb[13],resb[12],resb[11],resb[10],resb[9],resb[8],resb[7],resb[6],resb[5],resb[4],resb[3],resb[2],resb[1],resb[0], rb2, rb1, rb0};
+   rcrc = crc16f(crcvec, 3'd3+rb1[4:0]);
+   $display("FRAME 16 status=%02x len=%02x result=%02x%02x%02x%02x%02x%02x%02x%02x%02x%02x%02x%02x%02x%02x%02x%02x%02x%02x%02x%02x%02x%02x%02x crcok=%b", rb2, rb1, resb[0], resb[1], resb[2], resb[3], resb[4], resb[5], resb[6], resb[7], resb[8], resb[9], resb[10], resb[11], resb[12], resb[13], resb[14], resb[15], resb[16], resb[17], resb[18], resb[19], resb[20], resb[21], resb[22], (rcrc[7:0]==byt2 && rcrc[15:8]==byt3));
+  end
+  begin : fr17
+   b=0; while(b<fcnt[17]) begin
+    fr=fdata[17] >> (8*(27-b));
+    byt=fr[7:0];
+    send_nib(byt[3:0]);
+    send_nib(byt[7:4]);
+    b=b+1;
+   end
+   blim=256;
+   bg=0; @(negedge clk);
+   while(!rvalid && bg<blim+64) begin @(negedge clk); bg=bg+1; end
+   $display("BUDGET 17 cyc=%0d lim=%0d ok=%b", bg, blim, (bg<=blim));
+   recv_byte; rb0=rbyte_out;
+   recv_byte; rb1=rbyte_out;
+   recv_byte; rb2=rbyte_out;
+   for(b=0;b<24;b=b+1) resb[b]=8'h00;
+   for(b=0;b<rb1;b=b+1) begin recv_byte; resb[b]=rbyte_out; end
+   recv_byte; byt2=rbyte_out;
+   recv_byte; byt3=rbyte_out;
+   crcvec = {32'h0, resb[22],resb[21],resb[20],resb[19],resb[18],resb[17],resb[16],resb[15],resb[14],resb[13],resb[12],resb[11],resb[10],resb[9],resb[8],resb[7],resb[6],resb[5],resb[4],resb[3],resb[2],resb[1],resb[0], rb2, rb1, rb0};
+   rcrc = crc16f(crcvec, 3'd3+rb1[4:0]);
+   $display("FRAME 17 status=%02x len=%02x result=%02x%02x%02x%02x%02x%02x%02x%02x%02x%02x%02x%02x%02x%02x%02x%02x%02x%02x%02x%02x%02x%02x%02x crcok=%b", rb2, rb1, resb[0], resb[1], resb[2], resb[3], resb[4], resb[5], resb[6], resb[7], resb[8], resb[9], resb[10], resb[11], resb[12], resb[13], resb[14], resb[15], resb[16], resb[17], resb[18], resb[19], resb[20], resb[21], resb[22], (rcrc[7:0]==byt2 && rcrc[15:8]==byt3));
+  end
+  begin : fr18
+   b=0; while(b<fcnt[18]) begin
+    fr=fdata[18] >> (8*(27-b));
+    byt=fr[7:0];
+    send_nib(byt[3:0]);
+    send_nib(byt[7:4]);
+    b=b+1;
+   end
+   blim=512;
+   bg=0; @(negedge clk);
+   while(!rvalid && bg<blim+64) begin @(negedge clk); bg=bg+1; end
+   $display("BUDGET 18 cyc=%0d lim=%0d ok=%b", bg, blim, (bg<=blim));
+   recv_byte; rb0=rbyte_out;
+   recv_byte; rb1=rbyte_out;
+   recv_byte; rb2=rbyte_out;
+   for(b=0;b<24;b=b+1) resb[b]=8'h00;
+   for(b=0;b<rb1;b=b+1) begin recv_byte; resb[b]=rbyte_out; end
+   recv_byte; byt2=rbyte_out;
+   recv_byte; byt3=rbyte_out;
+   crcvec = {32'h0, resb[22],resb[21],resb[20],resb[19],resb[18],resb[17],resb[16],resb[15],resb[14],resb[13],resb[12],resb[11],resb[10],resb[9],resb[8],resb[7],resb[6],resb[5],resb[4],resb[3],resb[2],resb[1],resb[0], rb2, rb1, rb0};
+   rcrc = crc16f(crcvec, 3'd3+rb1[4:0]);
+   $display("FRAME 18 status=%02x len=%02x result=%02x%02x%02x%02x%02x%02x%02x%02x%02x%02x%02x%02x%02x%02x%02x%02x%02x%02x%02x%02x%02x%02x%02x crcok=%b", rb2, rb1, resb[0], resb[1], resb[2], resb[3], resb[4], resb[5], resb[6], resb[7], resb[8], resb[9], resb[10], resb[11], resb[12], resb[13], resb[14], resb[15], resb[16], resb[17], resb[18], resb[19], resb[20], resb[21], resb[22], (rcrc[7:0]==byt2 && rcrc[15:8]==byt3));
+  end
+  begin : fr19
+   b=0; while(b<fcnt[19]) begin
+    fr=fdata[19] >> (8*(27-b));
+    byt=fr[7:0];
+    send_nib(byt[3:0]);
+    send_nib(byt[7:4]);
+    b=b+1;
+   end
+   blim=16;
+   bg=0; @(negedge clk);
+   while(!rvalid && bg<blim+64) begin @(negedge clk); bg=bg+1; end
+   $display("BUDGET 19 cyc=%0d lim=%0d ok=%b", bg, blim, (bg<=blim));
+   recv_byte; rb0=rbyte_out;
+   recv_byte; rb1=rbyte_out;
+   recv_byte; rb2=rbyte_out;
+   for(b=0;b<24;b=b+1) resb[b]=8'h00;
+   for(b=0;b<rb1;b=b+1) begin recv_byte; resb[b]=rbyte_out; end
+   recv_byte; byt2=rbyte_out;
+   recv_byte; byt3=rbyte_out;
+   crcvec = {32'h0, resb[22],resb[21],resb[20],resb[19],resb[18],resb[17],resb[16],resb[15],resb[14],resb[13],resb[12],resb[11],resb[10],resb[9],resb[8],resb[7],resb[6],resb[5],resb[4],resb[3],resb[2],resb[1],resb[0], rb2, rb1, rb0};
+   rcrc = crc16f(crcvec, 3'd3+rb1[4:0]);
+   $display("FRAME 19 status=%02x len=%02x result=%02x%02x%02x%02x%02x%02x%02x%02x%02x%02x%02x%02x%02x%02x%02x%02x%02x%02x%02x%02x%02x%02x%02x crcok=%b", rb2, rb1, resb[0], resb[1], resb[2], resb[3], resb[4], resb[5], resb[6], resb[7], resb[8], resb[9], resb[10], resb[11], resb[12], resb[13], resb[14], resb[15], resb[16], resb[17], resb[18], resb[19], resb[20], resb[21], resb[22], (rcrc[7:0]==byt2 && rcrc[15:8]==byt3));
+  end
+  begin : fr20
+   b=0; while(b<fcnt[20]) begin
+    fr=fdata[20] >> (8*(27-b));
+    byt=fr[7:0];
+    send_nib(byt[3:0]);
+    send_nib(byt[7:4]);
+    b=b+1;
+   end
+   blim=16;
+   bg=0; @(negedge clk);
+   while(!rvalid && bg<blim+64) begin @(negedge clk); bg=bg+1; end
+   $display("BUDGET 20 cyc=%0d lim=%0d ok=%b", bg, blim, (bg<=blim));
+   recv_byte; rb0=rbyte_out;
+   recv_byte; rb1=rbyte_out;
+   recv_byte; rb2=rbyte_out;
+   for(b=0;b<24;b=b+1) resb[b]=8'h00;
+   for(b=0;b<rb1;b=b+1) begin recv_byte; resb[b]=rbyte_out; end
+   recv_byte; byt2=rbyte_out;
+   recv_byte; byt3=rbyte_out;
+   crcvec = {32'h0, resb[22],resb[21],resb[20],resb[19],resb[18],resb[17],resb[16],resb[15],resb[14],resb[13],resb[12],resb[11],resb[10],resb[9],resb[8],resb[7],resb[6],resb[5],resb[4],resb[3],resb[2],resb[1],resb[0], rb2, rb1, rb0};
+   rcrc = crc16f(crcvec, 3'd3+rb1[4:0]);
+   $display("FRAME 20 status=%02x len=%02x result=%02x%02x%02x%02x%02x%02x%02x%02x%02x%02x%02x%02x%02x%02x%02x%02x%02x%02x%02x%02x%02x%02x%02x crcok=%b", rb2, rb1, resb[0], resb[1], resb[2], resb[3], resb[4], resb[5], resb[6], resb[7], resb[8], resb[9], resb[10], resb[11], resb[12], resb[13], resb[14], resb[15], resb[16], resb[17], resb[18], resb[19], resb[20], resb[21], resb[22], (rcrc[7:0]==byt2 && rcrc[15:8]==byt3));
+  end
+  begin : w_run
+   t=0; wt=0;
+   while(!((done||fault)) && wt<80000) begin
+    @(negedge clk); wt=wt+1; if(running) t=t+1;
+   end
+   $display("WAITEND run wt=%0d running=%b done=%b fault=%b ticks=%0d tx=%0d rx=%0d reason=%02x", wt, running, done, fault, run_ticks, consumed_tx, rx_count, reason);
+  end
+  begin : fr21
+   b=0; while(b<fcnt[21]) begin
+    fr=fdata[21] >> (8*(27-b));
+    byt=fr[7:0];
+    send_nib(byt[3:0]);
+    send_nib(byt[7:4]);
+    b=b+1;
+   end
+   blim=16;
+   bg=0; @(negedge clk);
+   while(!rvalid && bg<blim+64) begin @(negedge clk); bg=bg+1; end
+   $display("BUDGET 21 cyc=%0d lim=%0d ok=%b", bg, blim, (bg<=blim));
+   recv_byte; rb0=rbyte_out;
+   recv_byte; rb1=rbyte_out;
+   recv_byte; rb2=rbyte_out;
+   for(b=0;b<24;b=b+1) resb[b]=8'h00;
+   for(b=0;b<rb1;b=b+1) begin recv_byte; resb[b]=rbyte_out; end
+   recv_byte; byt2=rbyte_out;
+   recv_byte; byt3=rbyte_out;
+   crcvec = {32'h0, resb[22],resb[21],resb[20],resb[19],resb[18],resb[17],resb[16],resb[15],resb[14],resb[13],resb[12],resb[11],resb[10],resb[9],resb[8],resb[7],resb[6],resb[5],resb[4],resb[3],resb[2],resb[1],resb[0], rb2, rb1, rb0};
+   rcrc = crc16f(crcvec, 3'd3+rb1[4:0]);
+   $display("FRAME 21 status=%02x len=%02x result=%02x%02x%02x%02x%02x%02x%02x%02x%02x%02x%02x%02x%02x%02x%02x%02x%02x%02x%02x%02x%02x%02x%02x crcok=%b", rb2, rb1, resb[0], resb[1], resb[2], resb[3], resb[4], resb[5], resb[6], resb[7], resb[8], resb[9], resb[10], resb[11], resb[12], resb[13], resb[14], resb[15], resb[16], resb[17], resb[18], resb[19], resb[20], resb[21], resb[22], (rcrc[7:0]==byt2 && rcrc[15:8]==byt3));
+  end
+  begin : fr22
+   b=0; while(b<fcnt[22]) begin
+    fr=fdata[22] >> (8*(27-b));
+    byt=fr[7:0];
+    send_nib(byt[3:0]);
+    send_nib(byt[7:4]);
+    b=b+1;
+   end
+   blim=16;
+   bg=0; @(negedge clk);
+   while(!rvalid && bg<blim+64) begin @(negedge clk); bg=bg+1; end
+   $display("BUDGET 22 cyc=%0d lim=%0d ok=%b", bg, blim, (bg<=blim));
+   recv_byte; rb0=rbyte_out;
+   recv_byte; rb1=rbyte_out;
+   recv_byte; rb2=rbyte_out;
+   for(b=0;b<24;b=b+1) resb[b]=8'h00;
+   for(b=0;b<rb1;b=b+1) begin recv_byte; resb[b]=rbyte_out; end
+   recv_byte; byt2=rbyte_out;
+   recv_byte; byt3=rbyte_out;
+   crcvec = {32'h0, resb[22],resb[21],resb[20],resb[19],resb[18],resb[17],resb[16],resb[15],resb[14],resb[13],resb[12],resb[11],resb[10],resb[9],resb[8],resb[7],resb[6],resb[5],resb[4],resb[3],resb[2],resb[1],resb[0], rb2, rb1, rb0};
+   rcrc = crc16f(crcvec, 3'd3+rb1[4:0]);
+   $display("FRAME 22 status=%02x len=%02x result=%02x%02x%02x%02x%02x%02x%02x%02x%02x%02x%02x%02x%02x%02x%02x%02x%02x%02x%02x%02x%02x%02x%02x crcok=%b", rb2, rb1, resb[0], resb[1], resb[2], resb[3], resb[4], resb[5], resb[6], resb[7], resb[8], resb[9], resb[10], resb[11], resb[12], resb[13], resb[14], resb[15], resb[16], resb[17], resb[18], resb[19], resb[20], resb[21], resb[22], (rcrc[7:0]==byt2 && rcrc[15:8]==byt3));
+  end
+  begin : fr23
+   b=0; while(b<fcnt[23]) begin
+    fr=fdata[23] >> (8*(27-b));
+    byt=fr[7:0];
+    send_nib(byt[3:0]);
+    send_nib(byt[7:4]);
+    b=b+1;
+   end
+   blim=16;
+   bg=0; @(negedge clk);
+   while(!rvalid && bg<blim+64) begin @(negedge clk); bg=bg+1; end
+   $display("BUDGET 23 cyc=%0d lim=%0d ok=%b", bg, blim, (bg<=blim));
+   recv_byte; rb0=rbyte_out;
+   recv_byte; rb1=rbyte_out;
+   recv_byte; rb2=rbyte_out;
+   for(b=0;b<24;b=b+1) resb[b]=8'h00;
+   for(b=0;b<rb1;b=b+1) begin recv_byte; resb[b]=rbyte_out; end
+   recv_byte; byt2=rbyte_out;
+   recv_byte; byt3=rbyte_out;
+   crcvec = {32'h0, resb[22],resb[21],resb[20],resb[19],resb[18],resb[17],resb[16],resb[15],resb[14],resb[13],resb[12],resb[11],resb[10],resb[9],resb[8],resb[7],resb[6],resb[5],resb[4],resb[3],resb[2],resb[1],resb[0], rb2, rb1, rb0};
+   rcrc = crc16f(crcvec, 3'd3+rb1[4:0]);
+   $display("FRAME 23 status=%02x len=%02x result=%02x%02x%02x%02x%02x%02x%02x%02x%02x%02x%02x%02x%02x%02x%02x%02x%02x%02x%02x%02x%02x%02x%02x crcok=%b", rb2, rb1, resb[0], resb[1], resb[2], resb[3], resb[4], resb[5], resb[6], resb[7], resb[8], resb[9], resb[10], resb[11], resb[12], resb[13], resb[14], resb[15], resb[16], resb[17], resb[18], resb[19], resb[20], resb[21], resb[22], (rcrc[7:0]==byt2 && rcrc[15:8]==byt3));
+  end
+  @(negedge clk);
+  $display("PIN post-stop oe=%02x val=%02x raw=%b run=%b alert=%b hrdy=%b rval=%b", pin_oe, pin_value, raw_pins, running, alert, hready, rvalid);
+  pwait=0; while(peerd_spi !== 1'b1 && pwait<60000) begin @(negedge clk); pwait=pwait+1; end
+  @(negedge clk);
+  $finish;
+ end
+ // SPI slave peer: mode 0 (drive MISO at fall, sample MOSI at rise)
+ reg [7:0] miso_arr [0:15];
+ initial begin
+  miso_arr[0]=8'h80;
+  miso_arr[1]=8'h81;
+  miso_arr[2]=8'h82;
+  miso_arr[3]=8'h83;
+  miso_arr[4]=8'h84;
+  miso_arr[5]=8'h85;
+  miso_arr[6]=8'h86;
+  miso_arr[7]=8'h87;
+  miso_arr[8]=8'h88;
+  miso_arr[9]=8'h89;
+  miso_arr[10]=8'h8a;
+  miso_arr[11]=8'h8b;
+  miso_arr[12]=8'h8c;
+  miso_arr[13]=8'h8d;
+  miso_arr[14]=8'h8e;
+  miso_arr[15]=8'h8f;
+ end
+ reg [8:0] gbyte=0; reg [4:0] dcnt=0; reg [7:0] sreg=0; reg [3:0] sbit_r=0;
+ reg cs_low=0, cs_prev=1, gap_q=1; integer fallc, risec, capidx;
+ initial begin fallc=0; risec=0; capidx=0; end
+ always @(raw_pins[3]) begin
+  if(raw_pins[3]===1'b0) begin
+   if(cs_prev) begin
+    cs_low=1; sbit_r=0; fallc=0; risec=0;
+    gap_q=raw_pins[0];
+    peer_oe[2]=1'b1;   // peer owns the MISO pad for the window (mode1 has no CS-fall drive)
+    peer_val[2]=miso_arr[gbyte][7];
+    $display("DRV spi=%0d b=%b", gbyte*8, miso_arr[gbyte][7]);
+    dcnt = gap_q ? 5'd8 : 5'd7;   // mode0: SCK Low at CS-fall = run start (bit0 pre-driven, not re-driven)
+   end
+   cs_prev=1'b0;
+  end else if(raw_pins[3]===1'b1) begin
+   if(!cs_prev) begin
+    cs_low=0; peer_oe[2]=1'b0;
+    $display("SBYTE spi run=%0d falls=%0d rises=%0d end_sck=%b gap_sck=%b", gbyte, fallc, risec, raw_pins[0], gap_q);
+    gbyte=gbyte+1;
+   end
+   cs_prev=1'b1;
+  end
+ end
+ always @(raw_pins[0]) begin
+  if(cs_low) begin
+   if(raw_pins[0]===1'b1) begin risec=risec+1;
+   end else begin fallc=fallc+1;
+    if(dcnt>5'd0) begin
+     peer_val[2]=miso_arr[gbyte][dcnt-1];
+     $display("DRV spi=%0d b=%b", gbyte*8+(8-dcnt), miso_arr[gbyte][dcnt-1]);
+     dcnt=dcnt-1;
+    end
+   end
+   if(raw_pins[0]===1'b1) begin
+    sreg={sreg[6:0], raw_pins[1]};
+    sbit_r=sbit_r+1;
+    if(sbit_r==4'd8) begin
+     sbit_r=0; $display("CAP spi=%0d sr=%02x", capidx, sreg); capidx=capidx+1;
+     if(capidx==16) begin
+      $display("SPIPEERDONE spi bytes=16");
+      peerd_spi=1'b1;
+     end
+    end
+   end
+  end
+ end
+endmodule
