@@ -1843,3 +1843,37 @@ docs/work-log.md (this entry). Constants changed: none.
   SRAM/pad scoping, no architecture change).
 - Disposition: G3 stage review PASS (self-review, recorded limitation,
   G0 D07 pattern). Gate state change remains an owner action (Notion).
+
+## 2026-11-16 — G4.01 UART TX/RX: 10/10 acceptance scenarios PASS on B16 (harness + evidence)
+
+- evidence/G4/g401-uart-2026-11-16/: generated-TB harness (tb/gen_tb_g401.py,
+  build_g401.py, run_g401.py, check_g401.py) around the real B16 DUT with an
+  external UART peer (passive capture / active drive, 8N1 MSB-first, 174-t
+  grid, multi-run, bad-stop, persistent-break, flag-gate options).
+- Acceptance matrix (10 scenarios, all PASS): g1 base TX 16/16 (ticks=29113
+  tx=16, matches G2.04); g2 adjacent RX 16/16 (1740-t adjacent frames,
+  READRX readback); g3/g4 all-256-byte TX/RX (16 reprogram runs each,
+  256/256 captured/read back = 0..255 in order); g5a-d clock mismatch
+  (+/-0.57%: 175/173-t peer grids, both signs, both directions, 16/16);
+  g6 framing error (stop=0 byte + persistent Low break: DUT retains
+  rx=2, faults on the 200000-t limit at exactly RUNSTART+200000, reason
+  0x11 [limit-expiry code, g2_c128.sv:358-360], done=0, no auto-resync;
+  RECOVER + fresh run 16/16); g7 reset interruption (rst_n pulse mid-TX
+  after 5 clean bytes, pins released, host back to EMPTY via shared
+  reset, reload + re-run 16/16).
+- 886 frames, 0 CRC failures across the matrix.
+- Independent verification: state-machine VCD wire decode (independent of
+  the TB peers) — g1 16/16 == TXPAT16, g2 16/16 with all 15 inter-start
+  gaps = 1740, g3 256/256 == 0..255, g5a/g5c 16/16 (DUT grid intact under
+  peer skew), g6 bad stop + 194654-t Low run ending at the limit tick.
+- New golden: tools/goldens/uart_rx_fastlimit (G2.04 uart_rx with row0
+  LIMITEVT 1048574 -> 200000, assembler round-trip validated, only row0
+  differs) for the bounded framing-error test.
+- report.md (results v1.0) + manifest.sha256 (100 entries, sha256sum -c
+  OK) + PROGRESS.md. No DUT bugs found; B16 stands as the G4 baseline.
+- Harness/toolchain notes (also in the global toolchain-quirks memory):
+  iverilog 12 $dumpvars(1,<list>) does not record 1-bit signals (status
+  evidenced by TB log lines, same signals); no `break` statement
+  (flag-exit pattern); DUT TX drive grid constants (start 155 t, data k
+  at S+155+174k, stop S+1547+19, byte0 stop S+1642, byte0->byte1 1873 t,
+  period 1816 t).
