@@ -161,9 +161,13 @@ module g303_nibble_host #(parameter integer IMAGE_BYTES=256)(
   reg [15:0] c;
   begin
    c = 16'hFFFF;
-   for(i = 0; i < nbytes; i = i + 1) begin
-    for(b = 7; b >= 0; b = b - 1) begin
-     c = (c[15] ^ data[8*i + b]) ? (c << 1) ^ 16'h1021 : (c << 1);
+   // B15: constant loop bound (yosys proc pass); gate on nbytes so
+   // bytes >= nbytes are skipped — behavior identical to the old bound.
+   for(i = 0; i < 31; i = i + 1) begin
+    if (i < nbytes) begin
+     for(b = 7; b >= 0; b = b - 1) begin
+      c = (c[15] ^ data[8*i + b]) ? (c << 1) ^ 16'h1021 : (c << 1);
+     end
     end
    end
    crc16 = c;
@@ -177,9 +181,11 @@ module g303_nibble_host #(parameter integer IMAGE_BYTES=256)(
   reg [15:0] c;
   begin
    c = init;
-   for(i = 0; i < nbytes; i = i + 1) begin
-    for(b = 7; b >= 0; b = b - 1) begin
-     c = (c[15] ^ data[8*i + b]) ? (c << 1) ^ 16'h1021 : (c << 1);
+   for(i = 0; i < 31; i = i + 1) begin
+    if (i < nbytes) begin
+     for(b = 7; b >= 0; b = b - 1) begin
+      c = (c[15] ^ data[8*i + b]) ? (c << 1) ^ 16'h1021 : (c << 1);
+     end
     end
    end
    crc16_ext = c;

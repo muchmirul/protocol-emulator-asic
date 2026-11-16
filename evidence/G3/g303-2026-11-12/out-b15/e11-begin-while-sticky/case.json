@@ -1,0 +1,99 @@
+{
+ "name": "e11-begin-while-sticky",
+ "frames": [
+  {
+   "op": "0x10",
+   "payload": [
+    40,
+    193,
+    1,
+    32,
+    0,
+    0,
+    0,
+    107,
+    175,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "op": "0x11",
+   "payload": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "op": "0x12",
+   "payload": []
+  },
+  {
+   "op": "0x10",
+   "payload": [
+    40,
+    193,
+    1,
+    32,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "op": "0x2",
+   "payload": []
+  }
+ ],
+ "wait_terminal": true,
+ "ticks_bound": 1000,
+ "expect": {
+  "frames": [
+   {
+    "status": 0,
+    "len": 0
+   },
+   {
+    "status": 0,
+    "len": 0
+   },
+   {
+    "status": 7,
+    "len": 0
+   },
+   {
+    "status": 4,
+    "len": 0
+   },
+   {
+    "status": 0,
+    "len": 0
+   }
+  ]
+ },
+ "note": "BEGIN after FAULT(sticky) -> S_BADSTATE; RECOVER clears"
+}

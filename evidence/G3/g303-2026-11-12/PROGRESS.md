@@ -132,3 +132,14 @@
 - NEXT (parent): verify + commit G3.03 close in work repo; then G3.05
   (no-backdoor end-to-end, chipsim corroboration), G3.06 PnR checkpoint,
   G3.07 stage review.
+
+## 2026-11-15 — B15 synthesis-compat fix (G3.06 unblock) + re-verification
+
+- B15: `crc16`/`crc16_ext` for-loop bound made constant (i < 31, byte
+  gating `if (i < nbytes)`); yosys proc pass rejects non-constant
+  procedural for-loop bounds (first G3.06 LibreLane run failed at
+  Yosys.JsonHeader on this). Behavior-identical.
+- Re-verification: full 19-case suite against B15 RTL: 19/19 PASS
+  (out-b15/ per-case verdicts; same terminal values as the 2026-11-14
+  close run).
+- B15 RTL now the frozen copy used by G3.05 (e2e TB) and G3.06 (PnR).

@@ -1743,3 +1743,43 @@ Files changed: docs/g303-results-v1.0-draft.md (new),
 evidence/G3/g303-2026-11-12/ (build_cases.py stat_result rewrite + 5 case
 fixes, out/ re-run, tools/README.md, PROGRESS.md, manifest.sha256),
 docs/work-log.md (this entry). Constants changed: none.
+
+## 2026-11-15 — G3.06 integrated checkpoint run complete (MET with corrective decisions CD-1/CD-2); G3.03 B15; G3.05 in flight
+
+- G3.03 B15: `crc16`/`crc16_ext` for-loop bound made constant (i < 31,
+  byte gating) — yosys proc pass rejects non-constant procedural
+  for-loop bounds (first G3.06 flow failed at Yosys.JsonHeader).
+  Behavior-identical; full 19-case suite re-verified 19/19 PASS
+  (evidence/G3/g303-2026-11-12/out-b15/). G3.03 results doc + PROGRESS
+  updated (fix log B1-B15).
+- G3.05: end-to-end suite worker running (scenarios S1-S10 per plan).
+  Worker probes so far: (P1) uart-max16 golden has an EMPTY tx list —
+  S2 stimulus corrected to the G2.04 verified 16-byte UART TX program
+  (documented in worker PROGRESS); (P2) G3.03 BEGIN envelope used
+  pin policy 0/0/0/0 (OE never enabled on the pad — G3.03 cases only
+  checked taps); (P3) LATENT DUT BUG: READ_RX rejection responses
+  (NO_DATA/RANGE/BAD_STATE) carry a zeroed CRC — G1.03 requires a valid
+  response CRC; parent-confirmed by independent probe (status 0x0F
+  correct, wire CRC 0x0000 vs expected 0xEE8F). Pending parent decision
+  on fix (B16 candidate) — G3.05 DUT stays frozen meanwhile.
+- G3.06: flow project built (tt_um_g3_c128_256 top, G1.03 ui/uo/uio map,
+  8x4, 20002000 Hz, LibreLane 3.1.0.dev3 pinned image d109140b — same
+  flow identity as G2.05 physical-01). CLI lessons: 3.1.0.dev3 has no
+  --run-dir/--force-run-dir (use --run-tag + --overwrite), run dir
+  follows config-file dir, --manual-pdk required for ihp-sg13cmos5l.
+  phys-01: 72/72 steps, 0 flow errors. Results: DRC 0 (route 204->0,
+  magic 0), LVS 0, antenna 0, power-grid 0; setup WNS +27.76/+18.90/
+  +3.62 ns and hold WNS +0.145/+0.457/+1.022 ns (fast/typ/slow), 0
+  setup/hold/cap violations; slew 7 (nom_slow only); stdcell 54,534 /
+  835,306 um^2 = 69.1% of core (G2.05 C128-only: 34.6%); power 8.42 mW;
+  wirelength 1,969,575 um. Pass criteria: 1b (40% provisional
+  objective) NOT MET, 2c (zero slew) NOT MET minor; 1a/2a/2b/3/4 MET.
+  Corrective decisions recorded (checkpoint-report.md s.3): CD-1 retire
+  the provisional 40% objective — 8x4 allocation fit (DRC-clean,
+  converged) is the binding criterion and is met; no architecture
+  reopen (ADR-001/003 unchanged); 69.1% recorded as integrated G3
+  baseline. CD-2 accept slew note — G4 physical-optimization target,
+  no constraint relaxation. Evidence:
+  evidence/G3/g306-integrated-checkpoint-2026-11-15/ (manifest, reports,
+  manifest.sha256 clean; run dir 2.8 GB local-only in the physical
+  directory).

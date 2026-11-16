@@ -164,6 +164,11 @@ RTL (`rtl/g303_nibble_host.sv`), B1-B14 (core RTL untouched):
   per G1.03 (was chained across frames -> S_BADCRC on every frame after the
   first). Chipsim job b250149f (pre-B14 RTL) independently reproduced the
   S_BADCRC failure, corroborating the diagnosis.
+- B15 crc16/crc16_ext loop bound made constant (`for(i = 0; i < 31; ...)`
+  with `if (i < nbytes)` byte gating): the yosys proc pass rejects
+  non-constant procedural for-loop bounds, which blocked G3.06 synthesis.
+  Behavior-identical (bytes >= nbytes were already skipped); full 19-case
+  suite re-verified 19/19 PASS after the change.
 
 Testbench (common/gen_tb_nibble_clean.py canonical; run_case_nibble.py
 rewritten for FRAME/TERMINAL):
@@ -203,7 +208,7 @@ capture step (workbench limitation). Evidence:
 
 ## 8. Evidence index
 
-- `rtl/g303_nibble_host.sv` — nibble-host loader RTL (B1-B14).
+- `rtl/g303_nibble_host.sv` — nibble-host loader RTL (B1-B15).
 - `tools/assembler.py`, `tools/selftest.py`, `tools/README.md`,
   `tools/goldens/` (8 goldens x 8 artifacts).
 - `common/build_cases.py`, `common/gen_tb_nibble_clean.py` (canonical),
