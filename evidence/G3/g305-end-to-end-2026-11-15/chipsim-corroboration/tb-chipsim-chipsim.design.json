@@ -1,0 +1,41 @@
+{
+ "format": "chipsim-design",
+ "version": 1,
+ "id": "g305-e2e-s02-corroboration",
+ "name": "G3.05 end-to-end S2 golden flow corroboration (B16 RTL)",
+ "engineering": {
+  "roles": {
+   "hardware": [
+    "g303_nibble_host.sv",
+    "g2_c128.sv",
+    "g2_record_fetch.sv",
+    "g2_ac_serial_payload.sv",
+    "g2_ac_pins.sv",
+    "g2_ac_scalar_decode.sv"
+   ],
+   "tests": [
+    "g305_s02_tb.sv"
+   ]
+  }
+ },
+ "tasks": {
+  "simulate": {
+   "adapter": "hdl",
+   "options": {
+    "project": "sim.project.json",
+    "debug": false
+   },
+   "outputs": []
+  }
+ },
+ "targets": {
+  "simulation": {
+   "tasks": [
+    "simulate"
+   ],
+   "requiredChecks": [
+    "simulate:simulation"
+   ]
+  }
+ }
+}

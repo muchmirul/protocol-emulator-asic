@@ -1,0 +1,291 @@
+{
+ "name": "s05-wrong-start-key",
+ "desc": "START with wrong key [C3 3D] -> 0x0D BAD_KEY: state unchanged (READY, armed, iv=1), sticky latched; after RECOVER the flow retries with the correct key and completes (nop-end, 38 ticks)",
+ "items": [
+  {
+   "type": "frame",
+   "op": 0,
+   "payload": []
+  },
+  {
+   "type": "frame",
+   "op": 16,
+   "payload": [
+    40,
+    193,
+    1,
+    32,
+    0,
+    0,
+    0,
+    107,
+    175,
+    1,
+    0,
+    1,
+    1
+   ]
+  },
+  {
+   "type": "frame",
+   "op": 17,
+   "payload": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1
+   ]
+  },
+  {
+   "type": "frame",
+   "op": 17,
+   "payload": [
+    16,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    4,
+    0,
+    128,
+    26,
+    1
+   ]
+  },
+  {
+   "type": "frame",
+   "op": 18,
+   "payload": []
+  },
+  {
+   "type": "frame",
+   "op": 32,
+   "payload": [
+    0,
+    16
+   ]
+  },
+  {
+   "type": "frame",
+   "op": 33,
+   "payload": [
+    195,
+    61
+   ]
+  },
+  {
+   "type": "frame",
+   "op": 1,
+   "payload": []
+  },
+  {
+   "type": "frame",
+   "op": 2,
+   "payload": []
+  },
+  {
+   "type": "frame",
+   "op": 16,
+   "payload": [
+    40,
+    193,
+    1,
+    32,
+    0,
+    0,
+    0,
+    107,
+    175,
+    1,
+    0,
+    1,
+    1
+   ]
+  },
+  {
+   "type": "frame",
+   "op": 17,
+   "payload": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1
+   ]
+  },
+  {
+   "type": "frame",
+   "op": 17,
+   "payload": [
+    16,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    4,
+    0,
+    128,
+    26,
+    1
+   ]
+  },
+  {
+   "type": "frame",
+   "op": 18,
+   "payload": []
+  },
+  {
+   "type": "frame",
+   "op": 32,
+   "payload": [
+    0,
+    16
+   ]
+  },
+  {
+   "type": "frame",
+   "op": 33,
+   "payload": [
+    195,
+    60
+   ]
+  },
+  {
+   "type": "wait_terminal",
+   "label": "run",
+   "bound": 2000
+  }
+ ],
+ "expect": {
+  "frames": [
+   {
+    "status": 0,
+    "len": 23,
+    "result": "0128c101000110101800d0310180841e00f05500000100"
+   },
+   {
+    "status": 0,
+    "len": 0
+   },
+   {
+    "status": 0,
+    "len": 0
+   },
+   {
+    "status": 0,
+    "len": 0
+   },
+   {
+    "status": 0,
+    "len": 0
+   },
+   {
+    "status": 0,
+    "len": 0
+   },
+   {
+    "status": 13,
+    "len": 0
+   },
+   {
+    "status": 0,
+    "len": 16,
+    "result_fields": {
+     "state": 3,
+     "iv": 1,
+     "armed": 1,
+     "sticky": 1,
+     "partial": 0,
+     "reason": 0,
+     "sticky_reason": 13,
+     "dlen": 32,
+     "acc": 32,
+     "atx": 0,
+     "ctx": 0,
+     "arx": 16,
+     "rx": 0
+    }
+   },
+   {
+    "status": 0,
+    "len": 0
+   },
+   {
+    "status": 0,
+    "len": 0
+   },
+   {
+    "status": 0,
+    "len": 0
+   },
+   {
+    "status": 0,
+    "len": 0
+   },
+   {
+    "status": 0,
+    "len": 0
+   },
+   {
+    "status": 0,
+    "len": 0
+   },
+   {
+    "status": 0,
+    "len": 0
+   }
+  ],
+  "terminal": {
+   "done": 1,
+   "fault": 0,
+   "reason": 1,
+   "ticks": 38,
+   "tx": 0,
+   "rx": 0
+  },
+  "runstarts": 1
+ }
+}

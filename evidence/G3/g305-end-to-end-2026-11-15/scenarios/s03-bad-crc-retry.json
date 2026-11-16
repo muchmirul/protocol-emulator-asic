@@ -1,0 +1,210 @@
+{
+ "name": "s03-bad-crc-retry",
+ "desc": "corrupted WRITE_IMAGE -> 0x03 BAD_CRC: state unchanged (LOAD, accepted=0), sticky latched; after RECOVER the full flow retries and completes (nop-end, 38 ticks)",
+ "items": [
+  {
+   "type": "frame",
+   "op": 0,
+   "payload": []
+  },
+  {
+   "type": "frame",
+   "op": 16,
+   "payload": [
+    40,
+    193,
+    1,
+    32,
+    0,
+    0,
+    0,
+    107,
+    175,
+    1,
+    0,
+    1,
+    1
+   ]
+  },
+  {
+   "type": "raw",
+   "hex": "11120000000000000000000000000000000000001b34"
+  },
+  {
+   "type": "frame",
+   "op": 1,
+   "payload": []
+  },
+  {
+   "type": "frame",
+   "op": 2,
+   "payload": []
+  },
+  {
+   "type": "frame",
+   "op": 16,
+   "payload": [
+    40,
+    193,
+    1,
+    32,
+    0,
+    0,
+    0,
+    107,
+    175,
+    1,
+    0,
+    1,
+    1
+   ]
+  },
+  {
+   "type": "frame",
+   "op": 17,
+   "payload": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1
+   ]
+  },
+  {
+   "type": "frame",
+   "op": 17,
+   "payload": [
+    16,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    4,
+    0,
+    128,
+    26,
+    1
+   ]
+  },
+  {
+   "type": "frame",
+   "op": 18,
+   "payload": []
+  },
+  {
+   "type": "frame",
+   "op": 32,
+   "payload": [
+    0,
+    16
+   ]
+  },
+  {
+   "type": "frame",
+   "op": 33,
+   "payload": [
+    195,
+    60
+   ]
+  },
+  {
+   "type": "wait_terminal",
+   "label": "run",
+   "bound": 2000
+  }
+ ],
+ "expect": {
+  "frames": [
+   {
+    "status": 0,
+    "len": 23,
+    "result": "0128c101000110101800d0310180841e00f05500000100"
+   },
+   {
+    "status": 0,
+    "len": 0
+   },
+   {
+    "status": 3,
+    "len": 0
+   },
+   {
+    "status": 0,
+    "len": 16,
+    "result_fields": {
+     "state": 2,
+     "iv": 0,
+     "armed": 0,
+     "sticky": 1,
+     "partial": 0,
+     "reason": 0,
+     "sticky_reason": 3,
+     "dlen": 32,
+     "acc": 0,
+     "atx": 0,
+     "ctx": 0,
+     "arx": 0,
+     "rx": 0
+    }
+   },
+   {
+    "status": 0,
+    "len": 0
+   },
+   {
+    "status": 0,
+    "len": 0
+   },
+   {
+    "status": 0,
+    "len": 0
+   },
+   {
+    "status": 0,
+    "len": 0
+   },
+   {
+    "status": 0,
+    "len": 0
+   },
+   {
+    "status": 0,
+    "len": 0
+   },
+   {
+    "status": 0,
+    "len": 0
+   }
+  ],
+  "terminal": {
+   "done": 1,
+   "fault": 0,
+   "reason": 1,
+   "ticks": 38,
+   "tx": 0,
+   "rx": 0
+  },
+  "runstarts": 1
+ }
+}

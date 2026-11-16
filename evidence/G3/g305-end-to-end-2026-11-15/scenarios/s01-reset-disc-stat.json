@@ -1,0 +1,60 @@
+{
+ "name": "s01-reset-disc-stat",
+ "desc": "reset release: pins released (OE=0, pullup High), host ready; DISCOVER -> OK + constants; STATUS -> EMPTY",
+ "items": [
+  {
+   "type": "pin_probe",
+   "label": "post-reset"
+  },
+  {
+   "type": "frame",
+   "op": 0,
+   "payload": []
+  },
+  {
+   "type": "frame",
+   "op": 1,
+   "payload": []
+  }
+ ],
+ "expect": {
+  "frames": [
+   {
+    "status": 0,
+    "len": 23,
+    "result": "0128c101000110101800d0310180841e00f05500000100"
+   },
+   {
+    "status": 0,
+    "len": 16,
+    "result_fields": {
+     "state": 1,
+     "iv": 0,
+     "armed": 0,
+     "sticky": 0,
+     "partial": 0,
+     "reason": 0,
+     "sticky_reason": 0,
+     "dlen": 0,
+     "acc": 0,
+     "atx": 0,
+     "ctx": 0,
+     "arx": 0,
+     "rx": 0
+    }
+   }
+  ],
+  "pins": {
+   "post-reset": {
+    "oe": "00",
+    "val": "00",
+    "raw": "11111111",
+    "run": 0,
+    "alert": 0,
+    "hrdy": 1,
+    "rval": 0
+   }
+  },
+  "runstarts": 0
+ }
+}

@@ -1,0 +1,134 @@
+{
+  "format": "chipsim-hdl-result",
+  "version": 1,
+  "ok": true,
+  "root": "/home/dev/chipsim-projects/mcp-workbench/.chipsim/candidates/4a8c10a0-0262-4001-a61b-3b74dcb25fde/project/.chipsim/design/jobs/1310fdd1-46b8-4320-a9bd-eeb5e88c1b1f/work/f4b8ee1c-3df1-48b3-be0a-a41b8d75c4c8/out",
+  "project": {
+    "format": "chipsim-hdl-project",
+    "version": 1,
+    "name": "G3.05 S2 golden flow (e2e, B16 RTL)",
+    "language": "verilog",
+    "standard": "2012",
+    "sources": [
+      "g303_nibble_host.sv",
+      "g2_c128.sv",
+      "g2_record_fetch.sv",
+      "g2_ac_serial_payload.sv",
+      "g2_ac_pins.sv",
+      "g2_ac_scalar_decode.sv",
+      "g305_s02_tb.sv"
+    ],
+    "top": "tb",
+    "waveform": "trace.vcd",
+    "timeoutMs": 120000,
+    "includeDirs": [],
+    "assets": [],
+    "parameters": {}
+  },
+  "sources": [
+    {
+      "file": "g303_nibble_host.sv",
+      "bytes": 26104,
+      "sha256": "08699ef5ec52b9192d9b3da9f13fe00f08bf3d60eacb3bcf41b2b0d986cf2535"
+    },
+    {
+      "file": "g2_c128.sv",
+      "bytes": 21371,
+      "sha256": "1ff81bd578b7334f0573c4c83f8de8d17367d7932b4acc80924ac247ee89a253"
+    },
+    {
+      "file": "g2_record_fetch.sv",
+      "bytes": 7256,
+      "sha256": "197b805d23d834724d05fde53a02679e79c5635fc63e7b20d31e87be57815150"
+    },
+    {
+      "file": "g2_ac_serial_payload.sv",
+      "bytes": 7231,
+      "sha256": "647f631c7a39e278e787f81fd95ab49093946767b72924be250293c6135acf84"
+    },
+    {
+      "file": "g2_ac_pins.sv",
+      "bytes": 5006,
+      "sha256": "00c2aee19a1d8e23af1893825e36dc217cda977d7ff1d99c5d750587029d19f4"
+    },
+    {
+      "file": "g2_ac_scalar_decode.sv",
+      "bytes": 6488,
+      "sha256": "a7c3c95166c83d1dea9d067e2cadf1fdf7cc4369b8b5f895196ae9c62394b7e4"
+    },
+    {
+      "file": "g305_s02_tb.sv",
+      "bytes": 41669,
+      "sha256": "0ca8a7c5dafeb2b1da4ec7787e497d77c4e6268b531aca160700dd471acfd101"
+    }
+  ],
+  "tools": [
+    {
+      "command": "iverilog",
+      "available": true,
+      "version": "Icarus Verilog version 12.0 (stable) ()",
+      "reason": null
+    },
+    {
+      "command": "vvp",
+      "available": true,
+      "version": "Icarus Verilog runtime version 12.0 (stable) ()",
+      "reason": null
+    }
+  ],
+  "stages": [
+    {
+      "stage": "compile",
+      "ok": true,
+      "command": "iverilog",
+      "args": [
+        "-g2012",
+        "-s",
+        "tb",
+        "-o",
+        "/home/dev/chipsim-projects/mcp-workbench/.chipsim/candidates/4a8c10a0-0262-4001-a61b-3b74dcb25fde/project/.chipsim/design/jobs/1310fdd1-46b8-4320-a9bd-eeb5e88c1b1f/work/f4b8ee1c-3df1-48b3-be0a-a41b8d75c4c8/out/simulation.vvp",
+        "./g303_nibble_host.sv",
+        "./g2_c128.sv",
+        "./g2_record_fetch.sv",
+        "./g2_ac_serial_payload.sv",
+        "./g2_ac_pins.sv",
+        "./g2_ac_scalar_decode.sv",
+        "./g305_s02_tb.sv"
+      ],
+      "code": 0,
+      "signal": null,
+      "reason": null,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "stage": "simulate",
+      "ok": true,
+      "command": "vvp",
+      "args": [
+        "-n",
+        "/home/dev/chipsim-projects/mcp-workbench/.chipsim/candidates/4a8c10a0-0262-4001-a61b-3b74dcb25fde/project/.chipsim/design/jobs/1310fdd1-46b8-4320-a9bd-eeb5e88c1b1f/work/f4b8ee1c-3df1-48b3-be0a-a41b8d75c4c8/out/simulation.vvp"
+      ],
+      "code": 0,
+      "signal": null,
+      "reason": null,
+      "stdout": "VCD info: dumpfile trace.vcd opened for output.\nBUDGET 0 cyc=0 lim=16 ok=1\nFRAME 0 status=00 len=17 result=0128c101000110101800d0310180841e00f05500000100 crcok=1\nBUDGET 1 cyc=0 lim=16 ok=1\nFRAME 1 status=00 len=00 result=0000000000000000000000000000000000000000000000 crcok=1\nBUDGET 2 cyc=0 lim=256 ok=1\nFRAME 2 status=00 len=00 result=0000000000000000000000000000000000000000000000 crcok=1\nBUDGET 3 cyc=0 lim=256 ok=1\nFRAME 3 status=00 len=00 result=0000000000000000000000000000000000000000000000 crcok=1\nBUDGET 4 cyc=0 lim=256 ok=1\nFRAME 4 status=00 len=00 result=0000000000000000000000000000000000000000000000 crcok=1\nBUDGET 5 cyc=0 lim=256 ok=1\nFRAME 5 status=00 len=00 result=0000000000000000000000000000000000000000000000 crcok=1\nBUDGET 6 cyc=0 lim=256 ok=1\nFRAME 6 status=00 len=00 result=0000000000000000000000000000000000000000000000 crcok=1\nBUDGET 7 cyc=0 lim=256 ok=1\nFRAME 7 status=00 len=00 result=0000000000000000000000000000000000000000000000 crcok=1\nBUDGET 8 cyc=0 lim=256 ok=1\nFRAME 8 status=00 len=00 result=0000000000000000000000000000000000000000000000 crcok=1\nBUDGET 9 cyc=0 lim=256 ok=1\nFRAME 9 status=00 len=00 result=0000000000000000000000000000000000000000000000 crcok=1\nBUDGET 10 cyc=0 lim=256 ok=1\nFRAME 10 status=00 len=00 result=0000000000000000000000000000000000000000000000 crcok=1\nBUDGET 11 cyc=0 lim=256 ok=1\nFRAME 11 status=00 len=00 result=0000000000000000000000000000000000000000000000 crcok=1\nBUDGET 12 cyc=0 lim=256 ok=1\nFRAME 12 status=00 len=00 result=0000000000000000000000000000000000000000000000 crcok=1\nBUDGET 13 cyc=0 lim=256 ok=1\nFRAME 13 status=00 len=00 result=0000000000000000000000000000000000000000000000 crcok=1\nBUDGET 14 cyc=0 lim=256 ok=1\nFRAME 14 status=00 len=00 result=0000000000000000000000000000000000000000000000 crcok=1\nBUDGET 15 cyc=0 lim=256 ok=1\nFRAME 15 status=00 len=00 result=0000000000000000000000000000000000000000000000 crcok=1\nBUDGET 16 cyc=0 lim=256 ok=1\nFRAME 16 status=00 len=00 result=0000000000000000000000000000000000000000000000 crcok=1\nBUDGET 17 cyc=0 lim=256 ok=1\nFRAME 17 status=00 len=00 result=0000000000000000000000000000000000000000000000 crcok=1\nBUDGET 18 cyc=0 lim=512 ok=1\nFRAME 18 status=00 len=00 result=0000000000000000000000000000000000000000000000 crcok=1\nBUDGET 19 cyc=0 lim=16 ok=1\nFRAME 19 status=00 len=00 result=0000000000000000000000000000000000000000000000 crcok=1\nBUDGET 20 cyc=0 lim=16 ok=1\nFRAME 20 status=00 len=00 result=0000000000000000000000000000000000000000000000 crcok=1\nRUNSTART tick=1238\nWAITEND run wt=29115 running=0 done=1 fault=0 ticks=29113 tx=16 rx=0 reason=01\nPIN post-done oe=00 val=00 raw=11111111 run=0 alert=0 hrdy=1 rval=0\nBUDGET 21 cyc=0 lim=16 ok=1\nFRAME 21 status=00 len=10 result=1610000010001000210439020000000000000000000000 crcok=1\nBUDGET 22 cyc=0 lim=16 ok=1\nFRAME 22 status=0f len=00 result=0000000000000000000000000000000000000000000000 crcok=1\nBUDGET 23 cyc=0 lim=16 ok=1\nFRAME 23 status=00 len=00 result=0000000000000000000000000000000000000000000000 crcok=1\nPIN post-stop oe=00 val=00 raw=11111111 run=0 alert=0 hrdy=1 rval=0\n./g305_s02_tb.sv:707: $finish called at 1522250000 (1ps)\n",
+      "stderr": ""
+    }
+  ],
+  "simulation": {
+    "ok": true
+  },
+  "error": null,
+  "artifacts": {
+    "result": "/home/dev/chipsim-projects/mcp-workbench/.chipsim/candidates/4a8c10a0-0262-4001-a61b-3b74dcb25fde/project/.chipsim/design/jobs/1310fdd1-46b8-4320-a9bd-eeb5e88c1b1f/work/f4b8ee1c-3df1-48b3-be0a-a41b8d75c4c8/out/result.json",
+    "diagnostics": "/home/dev/chipsim-projects/mcp-workbench/.chipsim/candidates/4a8c10a0-0262-4001-a61b-3b74dcb25fde/project/.chipsim/design/jobs/1310fdd1-46b8-4320-a9bd-eeb5e88c1b1f/work/f4b8ee1c-3df1-48b3-be0a-a41b8d75c4c8/out/diagnostics.json",
+    "vcd": "/home/dev/chipsim-projects/mcp-workbench/.chipsim/candidates/4a8c10a0-0262-4001-a61b-3b74dcb25fde/project/.chipsim/design/jobs/1310fdd1-46b8-4320-a9bd-eeb5e88c1b1f/work/f4b8ee1c-3df1-48b3-be0a-a41b8d75c4c8/out/trace.vcd",
+    "waveform": "/home/dev/chipsim-projects/mcp-workbench/.chipsim/candidates/4a8c10a0-0262-4001-a61b-3b74dcb25fde/project/.chipsim/design/jobs/1310fdd1-46b8-4320-a9bd-eeb5e88c1b1f/work/f4b8ee1c-3df1-48b3-be0a-a41b8d75c4c8/out/waveform.json"
+  },
+  "tui": [
+    "chipsim",
+    "--vcd",
+    "/home/dev/chipsim-projects/mcp-workbench/.chipsim/candidates/4a8c10a0-0262-4001-a61b-3b74dcb25fde/project/.chipsim/design/jobs/1310fdd1-46b8-4320-a9bd-eeb5e88c1b1f/work/f4b8ee1c-3df1-48b3-be0a-a41b8d75c4c8/out/waveform.json"
+  ]
+}

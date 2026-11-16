@@ -1,0 +1,246 @@
+{
+ "name": "s04-incomplete-cannot-start",
+ "desc": "phase A: START in LOAD (16/32 accepted) -> 0x04 BAD_STATE, no execution, sticky latched; RECOVER. phase B: fresh BEGIN + WRITE, COMMIT with 16/32 accepted -> 0x07 INCOMPLETE traps FAULT (sticky 0x07); RECOVER -> EMPTY",
+ "items": [
+  {
+   "type": "frame",
+   "op": 0,
+   "payload": []
+  },
+  {
+   "type": "frame",
+   "op": 16,
+   "payload": [
+    40,
+    193,
+    1,
+    32,
+    0,
+    0,
+    0,
+    107,
+    175,
+    1,
+    0,
+    1,
+    1
+   ]
+  },
+  {
+   "type": "frame",
+   "op": 17,
+   "payload": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1
+   ]
+  },
+  {
+   "type": "frame",
+   "op": 33,
+   "payload": [
+    195,
+    60
+   ]
+  },
+  {
+   "type": "frame",
+   "op": 1,
+   "payload": []
+  },
+  {
+   "type": "frame",
+   "op": 2,
+   "payload": []
+  },
+  {
+   "type": "frame",
+   "op": 16,
+   "payload": [
+    40,
+    193,
+    1,
+    32,
+    0,
+    0,
+    0,
+    107,
+    175,
+    1,
+    0,
+    1,
+    1
+   ]
+  },
+  {
+   "type": "frame",
+   "op": 17,
+   "payload": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1
+   ]
+  },
+  {
+   "type": "frame",
+   "op": 18,
+   "payload": []
+  },
+  {
+   "type": "frame",
+   "op": 1,
+   "payload": []
+  },
+  {
+   "type": "frame",
+   "op": 2,
+   "payload": []
+  },
+  {
+   "type": "frame",
+   "op": 1,
+   "payload": []
+  },
+  {
+   "type": "pin_probe",
+   "label": "end"
+  }
+ ],
+ "expect": {
+  "frames": [
+   {
+    "status": 0,
+    "len": 23,
+    "result": "0128c101000110101800d0310180841e00f05500000100"
+   },
+   {
+    "status": 0,
+    "len": 0
+   },
+   {
+    "status": 0,
+    "len": 0
+   },
+   {
+    "status": 4,
+    "len": 0
+   },
+   {
+    "status": 0,
+    "len": 16,
+    "result_fields": {
+     "state": 2,
+     "iv": 0,
+     "armed": 0,
+     "sticky": 1,
+     "partial": 0,
+     "reason": 0,
+     "sticky_reason": 4,
+     "dlen": 32,
+     "acc": 16,
+     "atx": 0,
+     "ctx": 0,
+     "arx": 0,
+     "rx": 0
+    }
+   },
+   {
+    "status": 0,
+    "len": 0
+   },
+   {
+    "status": 0,
+    "len": 0
+   },
+   {
+    "status": 0,
+    "len": 0
+   },
+   {
+    "status": 7,
+    "len": 0
+   },
+   {
+    "status": 0,
+    "len": 16,
+    "result_fields": {
+     "state": 8,
+     "iv": 0,
+     "armed": 0,
+     "sticky": 1,
+     "partial": 0,
+     "reason": 0,
+     "sticky_reason": 7,
+     "dlen": 0,
+     "acc": 16,
+     "atx": 0,
+     "ctx": 0,
+     "arx": 0,
+     "rx": 0
+    }
+   },
+   {
+    "status": 0,
+    "len": 0
+   },
+   {
+    "status": 0,
+    "len": 16,
+    "result_fields": {
+     "state": 1,
+     "iv": 0,
+     "armed": 0,
+     "sticky": 0,
+     "partial": 0,
+     "reason": 0,
+     "sticky_reason": 7,
+     "dlen": 0,
+     "acc": 0,
+     "atx": 0,
+     "ctx": 0,
+     "arx": 0,
+     "rx": 0
+    }
+   }
+  ],
+  "pins": {
+   "end": {
+    "oe": "00",
+    "raw": "11111111",
+    "run": 0,
+    "alert": 0
+   }
+  },
+  "runstarts": 0
+ }
+}

@@ -1,0 +1,115 @@
+{
+ "name": "s10-link-timeout",
+ "desc": "partial frame (1 STAT nibble) then idle: after 65536 no-progress edges the link blocks (H_READY=0, R_VALID=0, ALERT=1); physical STOP unblocks and puts the host in STOPPED (core reason 0x03); a clean 70000-tick idle with no partial frame does NOT re-block; DISC/STAT stay OK",
+ "items": [
+  {
+   "type": "frame",
+   "op": 0,
+   "payload": []
+  },
+  {
+   "type": "nibble",
+   "value": 1
+  },
+  {
+   "type": "wait_link_blocked",
+   "bound": 70000
+  },
+  {
+   "type": "stop_pulse",
+   "cycles": 2
+  },
+  {
+   "type": "frame",
+   "op": 0,
+   "payload": []
+  },
+  {
+   "type": "frame",
+   "op": 1,
+   "payload": []
+  },
+  {
+   "type": "wait_ticks",
+   "n": 70000,
+   "label": "idle"
+  },
+  {
+   "type": "frame",
+   "op": 0,
+   "payload": []
+  },
+  {
+   "type": "frame",
+   "op": 1,
+   "payload": []
+  }
+ ],
+ "expect": {
+  "frames": [
+   {
+    "status": 0,
+    "len": 23,
+    "result": "0128c101000110101800d0310180841e00f05500000100"
+   },
+   {
+    "status": 0,
+    "len": 23,
+    "result": "0128c101000110101800d0310180841e00f05500000100"
+   },
+   {
+    "status": 0,
+    "len": 16,
+    "result_fields": {
+     "state": 7,
+     "iv": 0,
+     "armed": 0,
+     "sticky": 0,
+     "partial": 0,
+     "reason": 3,
+     "sticky_reason": 0,
+     "dlen": 0,
+     "acc": 0,
+     "atx": 0,
+     "ctx": 0,
+     "arx": 0,
+     "rx": 0
+    }
+   },
+   {
+    "status": 0,
+    "len": 23,
+    "result": "0128c101000110101800d0310180841e00f05500000100"
+   },
+   {
+    "status": 0,
+    "len": 16,
+    "result_fields": {
+     "state": 7,
+     "iv": 0,
+     "armed": 0,
+     "sticky": 0,
+     "partial": 0,
+     "reason": 3,
+     "sticky_reason": 0,
+     "dlen": 0,
+     "acc": 0,
+     "atx": 0,
+     "ctx": 0,
+     "arx": 0,
+     "rx": 0
+    }
+   }
+  ],
+  "link_blocked": {
+   "hrdy": 0,
+   "rval": 0,
+   "alert": 1,
+   "wt": [
+    65536,
+    65536
+   ]
+  },
+  "runstarts": 0
+ }
+}

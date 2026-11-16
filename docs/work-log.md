@@ -1783,3 +1783,39 @@ docs/work-log.md (this entry). Constants changed: none.
   evidence/G3/g306-integrated-checkpoint-2026-11-15/ (manifest, reports,
   manifest.sha256 clean; run dir 2.8 GB local-only in the physical
   directory).
+
+## 2026-11-16 — G3.05 CLOSED: 10/10 end-to-end scenarios pass (B16 DUT), parent-verified + chipsim corroboration
+
+- B16 (commit ba572ee, recorded in the G3.03 entry): READ_RX rejection
+  responses now carry a valid response CRC (one-condition change in the
+  resp_ram write gate); G3.03 suite 20/20 incl. the new p01rx-reject
+  case; G3.05 DUT re-frozen at B16 (host sha 08699ef5ec52b919...).
+- G3.05 (evidence/G3/g305-end-to-end-2026-11-15/): S1-S10 all PASS on
+  the B16 DUT, 171 frames, every frame CRC-checked, all response
+  budgets met. S2 golden flow: reset -> DISC -> BEGIN -> 16x WRITE ->
+  COMMIT -> ARM(16B) -> START -> 16/16 UART bytes on pin0 (8N1
+  MSB-first, G2.04 grid: 174-tick bit, 1816 period) -> done
+  ticks=29113 -> STAT -> READ_RX 0x0F (crcok=1, B16) -> STOP releases
+  pins. Error paths: 0x03 (bad CRC), 0x04 (START in LOAD), 0x07
+  (fault), 0x0D (wrong key), 0x0B (busy), 0x16 (TX empty, ALERT, no
+  partial byte), link-timeout 65536-tick boundary, ena deassert,
+  reset-mid-run. Report: report.md (incl. s.7 findings P1-P4 + s.10
+  corroboration), no-backdoor grep record (s.6, clean).
+- Parent verification (independent of the worker): manifest 100/100
+  sha256sum -c clean; full-suite re-run green (10/10, 171 frames);
+  frozen RTL hashes identical to the G3.03 B16 copy (host + 5 core);
+  independent no-backdoor scan clean; independent VCD UART decode of
+  the S2 pin0 waveform (own decoder) = 16/16 expected bytes.
+- chipsim corroboration (owner strategy: chipsim where it helps): S2
+  run under chipsim-managed Icarus 12.0 (candidate
+  4a8c10a0-0262-4001-a61b-3b74dcb25fde, job
+  1310fdd1-46b8-4320-a9bd-eeb5e88c1b1f, requestId g305-s02-corrob-07)
+  completed clean: 24/24 frames crcok=1, identical WAITEND/terminal
+  state, independent decode of the job VCD 16/16 MATCH. Workbench
+  limit sequence documented (chipsim-corroboration/notes.md): debug
+  capture fails on TBs with tasks/initial; waveform-only mode has 512
+  signal / per-signal sample caps; windowed $dumpon/$dumpoff without
+  run_ticks is the working config.
+- G3.06 Notion page updated with the checkpoint result + CD-1/CD-2 +
+  owner sign-off routing (append-only content; record-property state
+  changes remain owner UI actions).
