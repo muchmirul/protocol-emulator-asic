@@ -1,7 +1,8 @@
 # G3.07 — Stage review checklist (v0.1 pre-gate draft)
 
-Status: **Pre-gate planning draft** (2026-11-10). To be baselined when G3.07
-starts (dependencies: G3.05, G3.06). WP acceptance (Notion, G3.07): "Stage
+Status: **Executed 2026-11-16 — see docs/g307-stage-review-record-v1.0.md**
+(pre-gate planning draft 2026-11-10; baselined when G3.07 started,
+dependencies G3.05/G3.06 satisfied). WP acceptance (Notion, G3.07): "Stage
 checklist reviewed; hardware, software, verification and physical status
 reported separately; known limitations and required changes recorded."
 

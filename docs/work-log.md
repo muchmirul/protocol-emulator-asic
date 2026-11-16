@@ -1819,3 +1819,27 @@ docs/work-log.md (this entry). Constants changed: none.
 - G3.06 Notion page updated with the checkpoint result + CD-1/CD-2 +
   owner sign-off routing (append-only content; record-property state
   changes remain owner UI actions).
+
+## 2026-11-16 — G3.07 executed: stage review record v1.0 (G3 stage review PASS, with recorded limitations + CD-1/CD-2)
+
+- docs/g307-stage-review-record-v1.0.md: stage checklist reviewed (G3.01
+  176/176 met; G3.02 36/36 met; G3.03 19/19→20/20 met with note [B16];
+  G3.04 40/40 met; G3.05 10/10 met; G3.06 met with corrective decisions
+  CD-1/CD-2 recorded); four separate status reports (hardware: B16
+  frozen RTL identity across G3.03/G3.05/G3.06 copies, reset-safe
+  storage, pin contract, GAP-1..5 resolved; software: assembler v1,
+  G1.03 programming path, goldens incl. uart16-arm, command docs;
+  verification: G3.01/G3.04/G3.05 execution, checker independence,
+  chipsim corroboration G3.03+G3.05, no-backdoor records; physical:
+  G3.06 checkpoint — 0 DRC/LVS, STA closed all corners, 69.1% util
+  [CD-1], 7 nom_slow slew [CD-2], evidence-level labels).
+- Implementation revision + interface compatibility record (s.7): B16
+  revision (host 08699ef5... + 5 core hashes), G1.03 nibble/pin/image
+  format v1/toolchain identity compatibility.
+- Known limitations register (s.9, 9 standing items) + required changes
+  record (s.10): CD-1/CD-2 owner sign-off, RSK-001..012 Open / ADR-001..
+  003 Proposed (register query 2026-11-16), WP status sync (owner UI),
+  G4 prerequisites (slew reduction, optional B16 checkpoint re-run,
+  SRAM/pad scoping, no architecture change).
+- Disposition: G3 stage review PASS (self-review, recorded limitation,
+  G0 D07 pattern). Gate state change remains an owner action (Notion).
