@@ -1,0 +1,61 @@
+{
+ "name": "e05-write-badoffset",
+ "frames": [
+  {
+   "op": "0x10",
+   "payload": [
+    40,
+    193,
+    1,
+    32,
+    0,
+    0,
+    0,
+    107,
+    175,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "op": "0x11",
+   "payload": [
+    16,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  }
+ ],
+ "wait_terminal": true,
+ "ticks_bound": 1000,
+ "expect": {
+  "frames": [
+   {
+    "status": 0,
+    "len": 0
+   },
+   {
+    "status": 5,
+    "len": 0
+   }
+  ]
+ },
+ "note": "WRITE off=16 with accepted=0 -> S_RANGE"
+}

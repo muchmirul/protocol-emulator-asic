@@ -1,0 +1,19 @@
+{
+ "name": "e03-bad-crc",
+ "frames": [
+  {
+   "raw": "00000e1d"
+  }
+ ],
+ "wait_terminal": true,
+ "ticks_bound": 1000,
+ "expect": {
+  "frames": [
+   {
+    "status": 3,
+    "len": 0
+   }
+  ]
+ },
+ "note": "DISC with corrupted CRC_LO -> S_BADCRC"
+}

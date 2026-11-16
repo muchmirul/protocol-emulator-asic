@@ -499,7 +499,10 @@ module g303_nibble_host #(parameter integer IMAGE_BYTES=256)(
       resp_active <= 1; resp_nib_phase <= 0; rbyte <= 5'd0;
       resp_len <= d_len; resp_is_start <= d_resp_start;
       for(j3 = 0; j3 < 30; j3 = j3 + 1) resp_ram[j3] <= d_body[8*j3 +: 8];
-      if(f_opcode != OP_READRX) begin
+      // B16: READ_RX rejection responses (A_NONE) must carry the valid
+      // d_crc per G1.03; only the A_READ success path defers the CRC
+      // bytes to the action engine (rvec_crc over the read data).
+      if(f_opcode != OP_READRX || d_action != A_READ) begin
        resp_ram[3 + d_len] <= d_crc[7:0];
        resp_ram[4 + d_len] <= d_crc[15:8];
       end

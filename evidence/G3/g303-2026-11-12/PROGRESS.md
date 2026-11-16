@@ -143,3 +143,20 @@
   (out-b15/ per-case verdicts; same terminal values as the 2026-11-14
   close run).
 - B15 RTL now the frozen copy used by G3.05 (e2e TB) and G3.06 (PnR).
+
+## 2026-11-15 — B16 READ_RX rejection CRC fix (found by G3.05 probe) + re-verification
+
+- B16: dispatch response-CRC write condition
+  `f_opcode != OP_READRX` -> `f_opcode != OP_READRX || d_action != A_READ`.
+  READ_RX rejection responses (NO_DATA/RANGE/BAD_STATE, A_NONE) carried
+  zeroed CRC bytes — G1.03 protocol violation (valid response CRC
+  required on every response). A_READ success path unchanged (action
+  engine writes rvec_crc).
+- Probe case p01rx-reject added to cases/pairs/ (p01 nop-end load + run,
+  then READ_RX(0,1) with rx_count=0 -> NO_DATA 0x0F; pre-B16: wire CRC
+  0x0000, expected 0xEE8F = crc16({0xA2,0x00,0x0F})).
+- Re-verification: full suite (19 original + p01rx-reject) 20/20 PASS
+  (out-b16/), all frames crcok=1.
+- B16 RTL now the frozen copy for G3.05/G3.06. NOTE: G3.06 phys-01 PnR
+  ran on B15 (pre-B16); B16 is a one-condition change (few gates on the
+  response-RAM write) — recorded as a checkpoint note, results stand.

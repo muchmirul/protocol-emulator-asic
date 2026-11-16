@@ -1,0 +1,38 @@
+{
+ "name": "p05-disc-stat",
+ "frames": [
+  {
+   "op": "0x0",
+   "payload": []
+  },
+  {
+   "op": "0x1",
+   "payload": []
+  }
+ ],
+ "wait_terminal": true,
+ "ticks_bound": 500,
+ "expect": {
+  "frames": [
+   {
+    "status": 0,
+    "len": 23,
+    "result": "0128c101000110101800d0310180841e00f05500000100"
+   },
+   {
+    "status": 0,
+    "len": 16,
+    "result": "0100000000000000000000000000000000000000000000"
+   }
+  ],
+  "terminal": {
+   "done": 0,
+   "fault": 0,
+   "reason": 0,
+   "ticks": 0,
+   "tx": 0,
+   "rx": 0
+  }
+ },
+ "note": "DISC advertises C128/20002000Hz; STAT EMPTY"
+}

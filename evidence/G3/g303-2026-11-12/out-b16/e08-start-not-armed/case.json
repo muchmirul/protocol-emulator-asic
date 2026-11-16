@@ -1,0 +1,107 @@
+{
+ "name": "e08-start-not-armed",
+ "frames": [
+  {
+   "op": "0x10",
+   "payload": [
+    40,
+    193,
+    1,
+    32,
+    0,
+    0,
+    0,
+    107,
+    175,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "op": "0x11",
+   "payload": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1
+   ]
+  },
+  {
+   "op": "0x11",
+   "payload": [
+    16,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    4,
+    0,
+    128,
+    26,
+    1
+   ]
+  },
+  {
+   "op": "0x12",
+   "payload": []
+  },
+  {
+   "op": "0x21",
+   "payload": [
+    195,
+    60
+   ]
+  }
+ ],
+ "wait_terminal": true,
+ "ticks_bound": 1000,
+ "expect": {
+  "frames": [
+   {
+    "status": 0,
+    "len": 0
+   },
+   {
+    "status": 0,
+    "len": 0
+   },
+   {
+    "status": 0,
+    "len": 0
+   },
+   {
+    "status": 0,
+    "len": 0
+   },
+   {
+    "status": 12,
+    "len": 0
+   }
+  ]
+ },
+ "note": "START without ARM -> S_NOTARMED"
+}

@@ -167,8 +167,17 @@ RTL (`rtl/g303_nibble_host.sv`), B1-B14 (core RTL untouched):
 - B15 crc16/crc16_ext loop bound made constant (`for(i = 0; i < 31; ...)`
   with `if (i < nbytes)` byte gating): the yosys proc pass rejects
   non-constant procedural for-loop bounds, which blocked G3.06 synthesis.
-  Behavior-identical (bytes >= nbytes were already skipped); full 19-case
-  suite re-verified 19/19 PASS after the change.
+  Behavior-identical (bytes >= nbytes were already skipped); full suite
+  re-verified PASS after the change.
+- B16 READ_RX rejection responses now carry the valid `d_crc` (dispatch
+  condition `f_opcode != OP_READRX || d_action != A_READ`): the
+  rejection paths (NO_DATA/RANGE/BAD_STATE, action A_NONE) previously
+  left the response CRC bytes zeroed — a G1.03 protocol violation found
+  by the G3.05 e2e probe (p01rx-reject: status 0x0F correct, wire CRC
+  0x0000 vs expected 0xEE8F). The A_READ success path is unchanged
+  (action engine still writes rvec_crc over the read data). New case
+  `p01rx-reject` added to the suite (READ_RX after done, rx_count=0 ->
+  NO_DATA 0x0F, crcok=1).
 
 Testbench (common/gen_tb_nibble_clean.py canonical; run_case_nibble.py
 rewritten for FRAME/TERMINAL):
@@ -208,7 +217,7 @@ capture step (workbench limitation). Evidence:
 
 ## 8. Evidence index
 
-- `rtl/g303_nibble_host.sv` — nibble-host loader RTL (B1-B15).
+- `rtl/g303_nibble_host.sv` — nibble-host loader RTL (B1-B16).
 - `tools/assembler.py`, `tools/selftest.py`, `tools/README.md`,
   `tools/goldens/` (8 goldens x 8 artifacts).
 - `common/build_cases.py`, `common/gen_tb_nibble_clean.py` (canonical),

@@ -1,0 +1,105 @@
+{
+ "name": "e07-commit-badcrc",
+ "frames": [
+  {
+   "op": "0x10",
+   "payload": [
+    40,
+    193,
+    1,
+    32,
+    0,
+    0,
+    0,
+    52,
+    18,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "op": "0x11",
+   "payload": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1
+   ]
+  },
+  {
+   "op": "0x11",
+   "payload": [
+    16,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    4,
+    0,
+    128,
+    26,
+    1
+   ]
+  },
+  {
+   "op": "0x12",
+   "payload": []
+  },
+  {
+   "op": "0x1",
+   "payload": []
+  }
+ ],
+ "wait_terminal": true,
+ "ticks_bound": 1000,
+ "expect": {
+  "frames": [
+   {
+    "status": 0,
+    "len": 0
+   },
+   {
+    "status": 0,
+    "len": 0
+   },
+   {
+    "status": 0,
+    "len": 0
+   },
+   {
+    "status": 8,
+    "len": 0
+   },
+   {
+    "status": 0,
+    "len": 16,
+    "result": "4800800000000200000000000000000000000000000000"
+   }
+  ]
+ },
+ "note": "BEGIN crc=0x1234, full WRITE, COMMIT -> S_IMGCRCE traps FAULT; STAT sticky 0x08"
+}
