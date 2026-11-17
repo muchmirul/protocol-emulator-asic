@@ -1,0 +1,8 @@
+{
+ "source": "G4.03 new read program (not in G2.04 references); built from the same C128 primitives as the G2.04 I2C references (ROUTE/LSET/BYTE/GPIO/PHASE/RX_PUSH/LOOP/END)",
+ "semantics": "16-byte I2C read: DUT samples SDA on SCL rises (PHASE sample_mode=3, input_src=3 -> observed[1]); RX_PUSH per byte; DUT NACKs each byte (SDA High at the 9th SCL rise); STOP via SDA Low -> SCL High -> SDA release",
+ "duration_ticks": 25,
+ "scl_khz": 400,
+ "rows": 16,
+ "assembler": "G3.03 assembler (G4 toolchain), capacity 256"
+}

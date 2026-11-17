@@ -1895,3 +1895,25 @@ docs/work-log.md (this entry). Constants changed: none.
   SCK idle levels, MOSI bytes and MISO bits all match for all 8 scenarios.
 - DUT disposition: no bugs; B16 unchanged as G4 baseline. Report + manifest (88
   entries, verified) in the evidence dir. Next: G4.03 (SPI3).
+
+## 2026-11-17 — G4.03 I2C 100/400 kHz: 10/10 acceptance scenarios PASS on B16 (read + write programs, target model, timing checker, recovery test)
+
+- evidence/G4/g403-i2c-2026-11-17/: six G2.04 reference I2C programs (byte-identical
+  round-trips: i2c100, i2c400, i2crs, i2cstretch, i2cnk, i2cack) plus two NEW read
+  programs (i2c100r/i2c400r, 16 rows each). Read-program engineering: a BYTE load row
+  before the PHASE arms shift_valid/collect (RX_PUSH guard), PHASE sample_mode=0
+  (capture+shift), and phase0 drive_at=255 — a phase0 with drive_at<255 performs a
+  serial SDA drive (driven<=shift[7]) at p0 entry, which corrupts the released NACK
+  line in reads. Per byte the wire sees 9 SCL falls / 9 rises (8 data + NACK slot).
+- Harness: generated-TB open-drain wired-AND pin model (SDA/SCL can only pull Low),
+  I2C target peer (write: CAP + ACK/NACK response + one-shot stretch; read: drives
+  TXPAT16 MSB-first, samples its NACKs), log-grammar checker, independent VCD wire
+  decoder (per-byte SCL High window durations, START/STOP counts, pin release).
+- Results: 10/10 PASS. 234 frames, 0 CRC failures. Reference-exact ticks: s1=27971
+  (= G2.04 i2c100), s5=3499 (= G2.04 i2c-rs), s10 run2=27971. s7/s10-run1: stretch
+  beyond LIMITABS -> fault 0x11 at exactly tick 100000, alert sticky until RECOVER.
+  s8/s9: 16-byte reads, READRX readback = TXPAT16 byte-exact.
+- DUT disposition: no DUT bugs; B16 unchanged as the G4 baseline. All development
+  failures were harness/program-design bugs (documented in report.md §7).
+- report.md v1.0 + manifest.sha256 (verified) + PROGRESS.md in the evidence dir.
+  Next: G4.04.
