@@ -1,5 +1,13 @@
 # Current project context
 
+## Current qwen work — G4.04 closure audit (2026-11-17)
+
+Active workspace: `/home/dev/protocol-emulator-asic-qwen` (separate from the reference-only owner repository).
+User objective: continue G1–G7 using Notion steps and ChipSim where useful; always save progress locally and in Notion and push completed changes.
+G2 accepted; G3 review complete with recorded limitations. G4.01 UART (7909dc3), G4.02 SPI (8246329), G4.03 I2C (aa928c5) committed. G4.04 current six scenarios pass on B16, but closure audit found builder drift, unchecked pin probes and missing reset coverage. Correcting before final report/commit. Evidence: `evidence/G4/g404-switching-2026-11-17/`.
+Notion G4.04 updated with in-flight results and audit limits. No Git remote is configured here: remote URL required before push; do not reuse the owner's repository remote or publish publicly.
+Next: audit fixes, re-run, commit, Notion final report; G4.05 onward. G5–G7 NOT complete. Earlier inherited context below is historical, not current stage status.
+
 Last reconciled: 2026-11-09T04:06:36.603723+00:00 (UTC); private progress publication verified.
 Read this file first when starting or resuming work in this directory.
 This is a local navigation and handoff summary, not an engineering approval or
@@ -711,3 +719,12 @@ V2delta14182174/30635+MD7f02f1cd/3148 and semantic03b6c6bf/16556+MDc45e7b90/6275
 
 ### G2.01 FIRST ORDINARY FAILURE — GLOBAL_STOP_NO_RETRY — 2026-11-08 14:55Z
 Bothexactbootstrapreviewscompleted;7fe56020executedONCEretainingexisting41_driver/invocation. Separateonceauditconstructorcreatedc5ece8a4/1466522(2037frozen145reviews39rows). BothindependentactualauditreadonlyMESSAGEassessmentscompletedbeforeseparatefirstPROCESSrelease. Row1a32-input-prefix-0grant466a389aCONSUMED; fixture/assembly/compile/simulationexit0, independent-checkexit1/outerexit1. CheckeracceptedFALSE/89301checks/10errors(9WAITresidentfireeligibility+finitefireeligibilityset), rootcausePENDINGnotDUTpass. SAMEdriverfinish_readyONCElatchedfailedTRUE; preserveordinarySTOP5ce0626c/467. NOretry/newdriver/grantreuse/later38ordinary/Chip/WD31/extra2nativeWD. Remaining40grantclaimattemptoutputsetsabsentpassiveobservation; no lateraudits. AvailableVCD/logs/checker/manifest/claim/parentoutputswholefailedtreehashedpostfailureinparent-existing41-first-ordinary-failure-retention-v1.json; observationnotvalidatedcompletestate/hermeticproof. Solecheckerowner+independentreviewerread-onlydiagnosisactive; no source/RTL/constantschanged. NotionGLOBALSTOPreadbackverified. G2.01Inprogress/completionBLOCKED, goalINCOMPLETE.
+
+## 2026-11-17T10:10:10+00:00 — Reporting objective and corrected G4 state
+
+Owner's active objective is to record ALL G1-through-current progression in local repository and Notion, with each harness refinement/compaction logged too. Local-only was clarified: no remote push required, no missing-remote blocker. See AGENTS.md clarifications and docs/session-events.md.
+
+G4.04 selected matrix re-run 6/6 PASS (578 frames / 31 pin probes / 1 partial-load reset / 23 runs). Work package stays OPEN: omitted i2cnk/i2cack switching programs and sparse STATUS tick transmission need review. See report-v1.1-audit.md, not draft closure claims. Current engineering G4.05–07 and G5–G7 remain unfinished. Historical G3 self-review is not owner acceptance; integrity limitations are being reported, not hidden.
+
+Retrospective report bundle: evidence/tracking/g1-to-g4-history-2026-11-17/.
+Notion report: https://www.notion.so/41bc71b6018381559afaf8749d4242bf .

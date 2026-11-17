@@ -1917,3 +1917,71 @@ docs/work-log.md (this entry). Constants changed: none.
   failures were harness/program-design bugs (documented in report.md §7).
 - report.md v1.0 + manifest.sha256 (verified) + PROGRESS.md in the evidence dir.
   Next: G4.04.
+
+## 2026-11-17 — G4.04 protocol switching & exceptional integration: 6/6 acceptance scenarios PASS on B16 (forward/reverse sweeps, 13-segment full baseline, invalid requests, interrupted loads, busy-run)
+
+- evidence/G4/g404-switching-2026-11-17/: same B16 DUT as G4.01-03 (sha256
+  08699ef5ec52b919...); harness with per-pin OD/PP switching pin model (generate
+  block; iverilog function-in-assign X worked around) and three gated peer families
+  (UART/SPI/I2C); item vocabulary incl. corrupt_crc, pin_probe, peer_on/off, pinmode.
+- Acceptance per card (identical HW revision runs each program; stop/load/reset
+  transitions establish pin states; invalid requests and interrupted loads recover
+  without unintended execution): s1 UART->SPI0->I2C, s2 reverse, s3 all 13 baseline
+  segments in one sim (stretch-TO FAULT 0x11 -> RECOVER mid-sweep), s4 invalid
+  requests (BAD_CRC 0x03, BAD_OP 0x01, 3x BAD_STATE, bad-key START 0x0D; RECOVER;
+  clean re-load + valid run), s5 interrupted loads (partial+STOP replace;
+  partial+COMMIT -> INCOMPLETE 0x07 -> FAULT -> RECOVER; then valid run passes),
+  s6 busy-run (mid-run ARM -> BUSYRUN 0x0B sticky; DISC/STAT accepted during RUN;
+  READRX after STOP; second SPI run).
+- Results: 6/6 PASS. 574 frames, 0 CRC failures, 23 run terminals (22 DONE + 1
+  designed FAULT). 22/22 completed runs reference-exact (29113/28084/5049/5353/
+  27971/8771/3499/1521/27654/8454). 11 pin probes: oe=00 raw=11111111 run=0 hrdy=1,
+  alert matches sticky context.
+- DUT disposition: no DUT bugs; B16 unchanged. Development findings (report.md §7):
+  iverilog function-in-assign X (generate-block workaround), peer-enable ordering,
+  rx gap=0 reference match, sticky semantics (all non-OK statuses incl. BUSYRUN set
+  sticky; STOP/RECOVER clear; READRX rejected while sticky), corrupt_crc item.
+- report.md v1.0 + manifest.sha256 + PROGRESS.md in the evidence dir.
+
+## 2026-11-17T10:02:29+00:00 — Append-only reporting preference and G4.04 audit checkpoint
+
+- Owner requires progress to be appended in both the local repository and Notion so the full progression stays visible. Preserve prior progress reports, failures and decisions; explain corrections in new dated entries rather than replacing history.
+- Original G4.04 six-scenario run: 574 frames, zero response CRC failures, 23 terminal runs (22 DONE and one designed stretch fault). This is the pre-audit result, not proof of the strengthened suite.
+- Closure audit found that the draft report overstated reset coverage and pin checks, and the builder did not reproduce the tested scenario files. Those claims are superseded by this entry: reset coverage is being added, all declared pin probes are now checked, and missing READRX results no longer silently skip. No DUT RTL or timing constants changed.
+- Authoritative B16 STATUS packing is nibble-aligned, not byte-aligned. STATUS transmits three sparse 5-bit tick slices, not the whole 21-bit counter. Full reference timing checks use WAITEND signals.
+- Independent audit and builder synchronization are in progress. Next: complete fixes, re-run all scenarios, append actual audited results, create manifest and local commit, then append the commit/report to Notion.
+- Publication: no Git remote is configured in `/home/dev/protocol-emulator-asic-qwen`. Push remains blocked pending an authorized private remote URL; no remote success is claimed.
+- Notion tracker: https://www.notion.so/3f8c71b601838120a7ebc80f2a478f50 . G5–G7 remain unfinished.
+
+## 2026-11-17T10:02:59+00:00 — Owner reporting rule installed in AGENTS.md
+
+- Added mandatory append-only progress reporting to `AGENTS.md` for every agent in this repository: dated reports in `docs/work-log.md` and the relevant Notion task/stage, preserved history, explicit corrections, evidence/results/blockers/next steps, checkpoint commits and verified private pushes.
+- Source/current summaries can be edited normally; historical reports must not be replaced. Missing remote or tracker access must be recorded, not treated as success.
+- Current publication blocker unchanged: this work repository has no remote configured. No DUT RTL, numerical constants or engineering acceptance changed by this rule.
+
+### 2026-11-17T10:03:38+00:00 — Reporting rule committed
+
+- Repository rule: `AGENTS.md` → **Owner rule — append-only progress reporting**.
+- Local commit: `f7814cc` (`docs: require append-only repo and Notion progress reports`).
+- Notion rule report appended successfully. Push was not attempted: this repository has no remote configured. An authorized private remote URL is required.
+- G4.04 audit work continues separately; no gate acceptance is implied by this documentation commit.
+
+## 2026-11-17T10:05:21+00:00 — Owner clarification: repo means local
+
+- Owner clarified that the requested repository is the local repository, not GitHub. Local artifacts/reports/commits and Notion append-only reports are the required tracking destinations.
+- Added this clarification to `AGENTS.md`; it supersedes the earlier push requirement. Missing remote is not a blocker. No remote publication is authorized or needed for this reporting task.
+- Active reporting scope: retrospectively account for every G1 through current G4 work package, preserving chronological entries, failed attempts, corrections, actual evidence, and any missing or unverified history. G4.04 remains under closure audit until fresh checks finish.
+
+## 2026-11-17T10:06:55+00:00 — Harness refinement and compaction tracking required
+
+- Owner now requires every observed harness refinement and session compaction recorded in the local repository and Notion, alongside engineering progress. Rule appended to `AGENTS.md`.
+- New local event journal: `docs/session-events.md`; detailed safe event history under `evidence/tracking/g1-to-g4-history-2026-11-17/`.
+- Record requests separately from completed outcomes; append on automatic notice or resumption and reconcile missed exposed events before continuing. No external automatic hook is installed or claimed.
+- Retrospective session-event audit started alongside the G1/G2/G3 history audits. Hidden reasoning/raw transcripts/credentials will not be published. Missing timestamps/history will be explicitly marked unknown.
+
+## 2026-11-17T10:08:37+00:00 — Strengthened G4.04 rerun passes; acceptance remains reopened
+
+- Fresh native rerun of all six corrected specs: 6/6 PASS; 578 host response frames, zero CRC failures, 23 run starts/terminals, 31 asserted pin probes, one actual partial-load reset (s5). Added four frames to original s5; native tests and 4 checker-mutation tests pass. Builder reproduces all six tested JSONs semantically.
+- Audit found additional acceptance gaps: the 13-segment selection omits G4.03 `i2cnk` and `i2cack`, so it is not yet an all-baseline-program switching proof. B16 STATUS transmits only tick slices [4:0], [12:8], [20:16], not the full counter; no hardware fix was made. Full WAITEND timing evidence is distinct from the wire interface.
+- Therefore G4.04 is **not closed** despite the selected matrix passing. Earlier draft “CLOSED/no defects/all baseline” claims are superseded by this dated entry. Manifest and any extension/review remain pending. No DUT or timing constants changed.
+- Current owner request prioritizes full G1-through-current progress reporting and harness-event history in local repo and Notion; no G4.05 engineering starts during this reporting work.
