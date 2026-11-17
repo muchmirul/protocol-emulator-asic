@@ -1442,3 +1442,9 @@ The enclosing tool block failed an assertion before these call sites. They are n
 - G4.04 audit findings #1 and #2 closed at evidence level: B17 host (full 21-bit run_ticks at STATUS d_result[100:80]; B16 preserved; core untouched) + s3 13->15 segments (i2cack 676 / i2cnk 596 reference-exact) + new wire-level STATUS ticks cross-check (24/24). Fresh matrix 6/6 PASS (620 frames, 25 runs, 33 pin probes, 0 CRC failures); selftest 3 valid + 4 rejected mutations.
 - Records: local commit `fa3534c`; report page section "G4.04 CLOSED (evidence level) — 2026-11-17"; G4.04 card annotation appended; `evidence/G4/g404-switching-2026-11-17/work-report-b17.md`; manifest regenerated (176 entries, verified).
 - Boundary preserved: simulation evidence only; G3 owner acceptance and CD-1/CD-2 sign-off remain not evidenced; G3.06 physical provenance remains B15. Next per scope plan: G4.05 budget reconciliation.
+
+### 2026-11-17T19:58:14+00:00 — Worker failure observed (g5-g7-scoping "unreachable"; no work loss)
+
+- The harness reported child g5-g7-scoping failed ("Child worker unreachable") after its work had completed.
+- Verification: all deliverables were already written and committed in `1415c2c` (scope-plan.md 55,251 bytes; scope-plan.json parses, 4 stages / 24 WP ids; sources/ 47 files); the worker's final answer was received in full (WP ids, recommended order, top 3 risks).
+- Disposition: second infrastructure failure of this turn at session termination (same pattern as g404-b17-closure, whose termination 401 was noted earlier). No work loss, no evidence inconsistency. Failed child removed from the roster.
