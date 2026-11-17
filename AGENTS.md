@@ -57,3 +57,35 @@ Notion. This applies to every agent working in this repository.
   later. Do not invent a remote or silently use the reference-only owner's repo.
 - Notion remains the decision/tracking authority; Git remains the artifact
   authority. Publication does not itself pass an engineering stage gate.
+
+### Owner clarification — local repository only
+
+The owner clarified that “repo” means this **local repository**. For progress
+tracking, save artifacts and reports here, commit local checkpoints, and append
+matching reports in Notion. A remote/GitHub push is **not required**, and an
+unconfigured remote is **not a blocker**. This clarification supersedes the push
+requirement in the earlier owner rule above. Do not publish remotely unless the
+owner gives a new explicit instruction.
+
+### Harness refinements and session compactions
+
+Track each observed harness refinement and session compaction in both the local
+repository and Notion, not only engineering milestones.
+
+- Before requesting refinement or compaction, append its purpose and current
+  checkpoint. After a result/notification is visible, append its actual outcome,
+  changed harness entries or retained handoff, limitations and next action.
+  Distinguish a requested event from a completed event.
+- On resumption after compaction, inspect the saved event log and exposed session
+  events; append any unrecorded event before continuing engineering work. Do the
+  same for automatic refinement/compaction notices at the first opportunity.
+- Use `docs/session-events.md` as the append-only local event journal and link
+  relevant detailed records under `evidence/tracking/`. Append the matching
+  event report to the current Notion task or project progress page. Include
+  stable event identifiers/source references to avoid duplicate publication.
+- Record a safe summary and provenance, not raw transcripts, credentials or
+  hidden reasoning. Preserve previous entries and corrections. Do not claim
+  an event or tracker write succeeded without observed evidence.
+- If an event is not exposed to the agent or a destination is unavailable,
+  record that limitation and reconcile when possible. This is an agent workflow
+  rule, not a claim that an external automatic hook has been installed.
