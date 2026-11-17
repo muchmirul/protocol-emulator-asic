@@ -1035,7 +1035,23 @@
    "payload": []
   }
  ],
+ "peers": [
+  {
+   "type": "tx_capture",
+   "pin": 0,
+   "count": 16,
+   "label": "uart_tx"
+  }
+ ],
  "expect": {
+  "pins": {
+   "p_badcrc": {
+    "alert": 1
+   },
+   "p_ooo": {
+    "alert": 1
+   }
+  },
   "frames": {
    "2": 3,
    "4": 1,
@@ -1080,22 +1096,6 @@
     "peer": "uart_tx",
     "kind": "uart_tx16"
    }
-  ],
-  "pins": {
-   "p_badcrc": {
-    "alert": 1
-   },
-   "p_ooo": {
-    "alert": 1
-   }
-  }
- },
- "peers": [
-  {
-   "type": "tx_capture",
-   "pin": 0,
-   "count": 16,
-   "label": "uart_tx"
-  }
- ]
+  ]
+ }
 }

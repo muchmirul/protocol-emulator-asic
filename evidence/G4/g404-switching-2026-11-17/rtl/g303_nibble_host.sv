@@ -260,7 +260,9 @@ module g303_nibble_host #(parameter integer IMAGE_BYTES=256)(
      if(f_len != 5'd0) d_status = S_BADLEN;
      else begin
       d_len = 5'd16;
-      d_result = {8'h00, run_ticks[20:16], run_ticks[12:8], run_ticks[4:0],
+      // B17: full 21-bit run_ticks contiguous at [100:80] (G1 interfaces.md
+      // STATUS [13:16] = elapsed_RUN_cycles; G3.03 results v1.0 sec.5).
+      d_result = {8'h00, run_ticks,
                   rx_count, armed_rx, consumed_tx, armed_tx,
                   accepted[15:8], accepted[7:0],
                   (state == ST_LOAD || image_valid) ? declared_len[15:8] : 8'h00,

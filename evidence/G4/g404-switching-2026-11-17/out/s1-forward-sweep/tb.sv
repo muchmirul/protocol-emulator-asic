@@ -208,7 +208,7 @@ module tb;
   fcnt[69]=4;
  end
  initial begin
-  $dumpfile("/home/dev/protocol-emulator-asic-qwen/evidence/G4/g404-switching-2026-11-17/out/s1-forward-sweep/trace.vcd"); $dumpvars(1, tb.raw_pins, tb.pin_value, tb.pin_oe, tb.peer_oe, tb.peer_val, tb.observed_pins_g, tb.uo, tb.hready, tb.rvalid, tb.rnib, tb.hnib, tb.hvalid, tb.alert, tb.pin_od_mode, tb.rst_n, tb.ena);
+  $dumpfile("out/s1-forward-sweep/trace.vcd"); $dumpvars(1, tb.raw_pins, tb.pin_value, tb.pin_oe, tb.peer_oe, tb.peer_val, tb.observed_pins_g, tb.uo, tb.hready, tb.rvalid, tb.rnib, tb.hnib, tb.hvalid, tb.alert, tb.pin_od_mode, tb.rst_n, tb.ena);
   rst_n=0; repeat(8) @(negedge clk); rst_n=1; repeat(4) @(negedge clk);
   hvalid=0; rready=0; hstop=0; hnib=0; ena=1; rflag=0;
   // pin_value/pin_oe are DUT outputs - never assigned procedurally (iverilog quirk)

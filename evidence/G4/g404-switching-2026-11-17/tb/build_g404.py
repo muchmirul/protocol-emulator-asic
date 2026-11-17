@@ -40,6 +40,7 @@ Reference run ticks (identical DUT + programs, G4.01/02/03 evidence):
   I2C w100 = 27971, w400 = 8771 (tx=16 rx=16); rs = 3499 (tx=2 rx=0)
   stretch-ok = 1521 (tx=2 rx=0); stretch-to = 100000 fault 0x11 (tx=1 rx=0)
   I2C r100 = 27654, r400 = 8454 (tx=0 rx=16)
+  i2cack = 676 (tx=1 rx=0, reason 01); i2cnk = 596 (tx=1 rx=0, reason 02)
 """
 import json
 import sys
@@ -80,12 +81,15 @@ KIND_TERM = {
     "i2c_stretch_to": {"done": 0, "fault": 1, "ticks": 100000, "tx": 1, "rx": 0, "reason": "11"},
     "i2c_r16_100": {"done": 1, "fault": 0, "ticks": 27654, "tx": 0, "rx": 16, "reason": "01"},
     "i2c_r16_400": {"done": 1, "fault": 0, "ticks": 8454, "tx": 0, "rx": 16, "reason": "01"},
+    "i2cack":      {"done": 1, "fault": 0, "ticks": 676, "tx": 1, "rx": 0, "reason": "01"},
+    "i2cnk":       {"done": 1, "fault": 0, "ticks": 596, "tx": 1, "rx": 0, "reason": "02"},
 }
 KIND_CAP = {
     "uart_tx16": TXPAT16, "spi0_16": TXPAT16, "spi1_16": TXPAT16,
     "spi2_16": TXPAT16, "spi3_16": TXPAT16,
     "i2c_w16_100": TXPAT16, "i2c_w16_400": TXPAT16,
     "i2c_rs": [0x05, 0xA4], "i2c_stretch_ok": [0x05, 0xA4],
+    "i2cack": [0x05], "i2cnk": [0x05],
 }
 KIND_READS = {
     "uart_rx16": TXPAT16, "spi0_16": MISO16, "spi1_16": MISO16,
@@ -100,6 +104,7 @@ KIND_ARM = {
     "i2c_w16_100": (TXPAT16, 16), "i2c_w16_400": (TXPAT16, 16),
     "i2c_rs": ([0x05, 0xA4], 0), "i2c_stretch_ok": ([0x05, 0xA4], 0),
     "i2c_stretch_to": ([0x05, 0xA4], 0),
+    "i2cack": ([0x05], 0), "i2cnk": ([0x05], 0),
     "i2c_r16_100": ((), 16), "i2c_r16_400": ((), 16),
 }
 
@@ -211,6 +216,7 @@ def build_all(out):
     i2c400w = img_bytes("i2c400w", "img")
     i2crs = img_bytes("i2crs", "img")
     i2cst = img_bytes("i2cstretch", "img")
+    i2cnack = img_bytes("i2cnackack", "img")
     i2c100r = img_bytes("i2c100r", "img")
     i2c400r = img_bytes("i2c400r", "img")
 
@@ -282,13 +288,15 @@ def build_all(out):
     b.frame(OP["RECOVER"])
     b.add({"type": "pin_probe", "label": "p_sto_recover"})
     b.status(state=0x1, flags=0x00)
+    b.seg("i2cack", i2cnack, ENV_I2C, "i2cack", "i2cack", OD_I2C)
+    b.seg("i2cnk", i2cnack, ENV_I2C, "i2cnk", "i2cnk", OD_I2C)
     b.seg("i2c_r100", i2c100r, ENV_I2C, "i2c_r100", "i2c_r16_100", OD_I2C)
     b.seg("i2c_r400", i2c400r, ENV_I2C, "i2c_r400", "i2c_r16_400", OD_I2C)
     specs["s3-full-baseline"] = {
         "name": "s3-full-baseline",
-        "desc": "All 13 baseline programs (G4.01/02/03) in one sim on one DUT; "
-                "stretch-to fault (0x11) -> RECOVER mid-sweep; STATUS + pin "
-                "probe at every transition",
+        "desc": "All 15 baseline programs (G4.01/02/03, incl. G4.03 i2cack/"
+                "i2cnk) in one sim on one DUT; stretch-to fault (0x11) -> "
+                "RECOVER mid-sweep; STATUS + pin probe at every transition",
         "items": b.items,
         "peers": [
             {"type": "tx_capture", "pin": 0, "count": 16, "label": "uart_tx"},
@@ -305,6 +313,8 @@ def build_all(out):
              "stretch_byte": 0, "stretch_ticks": 500, "label": "i2c_st"},
             {"type": "i2c_target", "mode": "write", "resp": [0, 0],
              "stretch_byte": 0, "stretch_ticks": 200000, "label": "i2c_sto"},
+            {"type": "i2c_target", "mode": "write", "resp": [0], "label": "i2cack"},
+            {"type": "i2c_target", "mode": "write", "resp": [1], "label": "i2cnk"},
             {"type": "i2c_target", "mode": "read", "data": TXPAT16, "label": "i2c_r100"},
             {"type": "i2c_target", "mode": "read", "data": TXPAT16, "label": "i2c_r400"}],
         "expect": {"pins": {"p_sto_fault": {"alert": 1}}, "status_frames": b.status_frames,
@@ -320,6 +330,8 @@ def build_all(out):
                        {"label": "run_i2c_rs", "peer": "i2c_rs", "kind": "i2c_rs"},
                        {"label": "run_i2c_st", "peer": "i2c_st", "kind": "i2c_stretch_ok"},
                        {"label": "run_i2c_sto", "peer": "i2c_sto", "kind": "i2c_stretch_to"},
+                       {"label": "run_i2cack", "peer": "i2cack", "kind": "i2cack"},
+                       {"label": "run_i2cnk", "peer": "i2cnk", "kind": "i2cnk"},
                        {"label": "run_i2c_r100", "peer": "i2c_r100", "kind": "i2c_r16_100"},
                        {"label": "run_i2c_r400", "peer": "i2c_r400", "kind": "i2c_r16_400"}]},
         "timeout_s": 2400}

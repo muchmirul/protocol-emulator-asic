@@ -1,0 +1,1032 @@
+{
+ "meta": {
+  "title": "G4.05-G4.07, G5, G6, G7 execution scope plan",
+  "date": "2026-11-17",
+  "repo": "/home/dev/protocol-emulator-asic-qwen",
+  "prepared_by": "g5-g7-scoping worker (read-only planning; Notion fetches read-only)",
+  "sources_dir": "evidence/tracking/g5-g7-scoping-2026-11-17/sources/",
+  "baseline": {
+   "implementation": "C128 descriptor engine (ADR-001); 256 B / 16-row FF image; TX16/RX16 FF buffers; no SRAM; 20 MHz +/-100 ppm; 8x4 tiles (ADR-003)",
+   "host_revision": "B16 is G4.01-04 baseline; B17 in flight (G4.04 closure: contiguous 21-bit run_ticks at [100:80] per G3.03 results v1.0 sec.5 + interfaces.md [13:16])",
+   "physical_baseline": "G3.06 checkpoint: 0 DRC/LVS, setup/hold clean 3 corners, 69.1% core utilization (B15 provenance; CD-1 retired 40% objective, binding = 8x4 fit)",
+   "cost_model": "19 ticks/row fetch; WAIT_N = N+19 ticks; PHASE = programmed durations + 19 t entry; host load one-time outside run_ticks (21+N+K negedges; 256 B = 277 t); run_ticks 21-bit",
+   "contract_constants": {
+    "response_budget_cycles": {
+     "default": 16,
+     "write_image": 256,
+     "commit": 512
+    },
+    "host_no_progress": 65536,
+    "run_watchdog": 2000000,
+    "short_wait_scl": 22000,
+    "image_cap_bytes": 256,
+    "image_cap_rows": 16,
+    "tx_buf": 16,
+    "rx_buf": 16,
+    "host_request_staging": 24,
+    "host_response_snapshot": 24
+   }
+  },
+  "notion_fetch_note": "All Status=Backlog / State=Planned properties are owner-managed planning state, not actuals; dates are Asia/Jakarta planning targets, not booked availability."
+ },
+ "stages": [
+  {
+   "stage": "G4",
+   "name": "Baseline protocols and feature freeze",
+   "order": 4,
+   "exit_criteria_verbatim": "Baseline contracts pass; program memory fits; physical checkpoint remains viable; hardware/interface revision frozen for held-out protocol test.",
+   "wps": [
+    {
+     "wp": "G4.05",
+     "title": "Reconcile timing, memory and host budgets",
+     "track": "Architecture",
+     "priority": "P0 Baseline",
+     "estimate_h": 4,
+     "gate_critical": true,
+     "deps": [
+      "G4.04"
+     ],
+     "planned_dates": {
+      "start": "2026-12-04",
+      "finish": "2026-12-04"
+     },
+     "acceptance_verbatim": "Program/configuration storage fits; every critical interval accounts for branches, synchronization, memory and stalls; finite transfer/service assumptions match tests.",
+     "output_verbatim": "Per-workload execution/storage table and model-to-pin-trace reconciliation.",
+     "deliverables": [
+      "evidence/G4/g405-budgets-2026-MM-DD/execution-table.md+json (15 programs, per-row decomposition vs 19-ticks/row model)",
+      "evidence/G4/g405-budgets-2026-MM-DD/storage-table.md+json (image 256B/16-row cap, TX16/RX16, staging 24/24)",
+      "evidence/G4/g405-budgets-2026-MM-DD/reconciliation.md + per-program recon-<prog>.json (model-to-pin-trace)",
+      "evidence/G4/g405-budgets-2026-MM-DD/response-budgets.md (16/256/512 cycles per opcode from host logs)",
+      "report.md, manifest.sha256, PROGRESS.md; docs/work-log.md entry; Notion G4.05 actuals"
+     ],
+     "measured_reference_ticks": [
+      {
+       "program": "UART TX 115200 16B",
+       "image": "256B/16 rows",
+       "ticks": 29113,
+       "source": "G4.01 g1/g3"
+      },
+      {
+       "program": "UART RX 115200 16B",
+       "image": "256B/16 rows",
+       "ticks": 28084,
+       "source": "G4.01 g2/g4"
+      },
+      {
+       "program": "SPI mode0 1 MHz 16B",
+       "image": "256B/16 rows",
+       "ticks": 5049,
+       "source": "G4.02 s1/s5"
+      },
+      {
+       "program": "SPI mode1 1 MHz 16B",
+       "image": "256B/16 rows",
+       "ticks": 5049,
+       "source": "G4.02 s2/s6"
+      },
+      {
+       "program": "SPI mode2 1 MHz 16B",
+       "image": "256B/16 rows",
+       "ticks": 5353,
+       "source": "G4.02 s3/s7 (5049 + 16x19 SCK-restore rows)"
+      },
+      {
+       "program": "SPI mode3 1 MHz 16B",
+       "image": "256B/16 rows",
+       "ticks": 5049,
+       "source": "G4.02 s4/s8"
+      },
+      {
+       "program": "I2C write 100 kHz 16B",
+       "image": "256B/16 rows",
+       "ticks": 27971,
+       "source": "G4.03 s1/s10-run2"
+      },
+      {
+       "program": "I2C write 400 kHz 16B",
+       "image": "256B/16 rows",
+       "ticks": 8771,
+       "source": "G4.03 s2"
+      },
+      {
+       "program": "I2C repeated start",
+       "image": "240B/15 rows",
+       "ticks": 3499,
+       "source": "G4.03 s5"
+      },
+      {
+       "program": "I2C stretch-ok",
+       "image": "208B/13 rows",
+       "ticks": 1521,
+       "source": "G4.03 s6"
+      },
+      {
+       "program": "I2C stretch-timeout",
+       "image": "208B/13 rows",
+       "ticks": 100000,
+       "reason": "0x11 WAIT limit (by-design fault)",
+       "source": "G4.03 s7/s10-run1"
+      },
+      {
+       "program": "I2C read 100 kHz 16B",
+       "image": "256B/16 rows",
+       "ticks": 27654,
+       "source": "G4.03 s8"
+      },
+      {
+       "program": "I2C read 400 kHz 16B",
+       "image": "256B/16 rows",
+       "ticks": 8454,
+       "source": "G4.03 s9"
+      },
+      {
+       "program": "I2C ack-branch",
+       "image": "240B/15 rows",
+       "ticks": 676,
+       "reason": "0x01",
+       "source": "G4.03 s4"
+      },
+      {
+       "program": "I2C nack-branch",
+       "image": "240B/15 rows",
+       "ticks": 596,
+       "reason": "0x02",
+       "source": "G4.03 s3"
+      }
+     ],
+     "risks": [
+      "B16-measured ticks must be re-verified against B17 rerun logs before freeze (host-only change; expected unchanged)",
+      "16-row cap and 16B buffers are at 0 slack for 9 programs - any program growth fails the cap"
+     ],
+     "entry_checks": [
+      "G4.04 closed (B17 rerun 6/6, 15-segment s3, report final, commit, Notion)",
+      "B17 host hash known",
+      "G4.01-03 reports + manifests present"
+     ],
+     "exit_checks": [
+      "15-program execution table reconciles per-row to measured ticks",
+      "storage table vs all caps",
+      "response budgets verified per frame",
+      "watchdog/short-wait/host-gap headroom documented",
+      "report + manifest + work-log + Notion"
+     ]
+    },
+    {
+     "wp": "G4.06",
+     "title": "Harden the complete baseline design",
+     "track": "Physical",
+     "priority": "P0 Baseline",
+     "estimate_h": 4,
+     "gate_critical": true,
+     "deps": [
+      "G4.05"
+     ],
+     "planned_dates": {
+      "start": "2026-12-05",
+      "finish": "2026-12-05"
+     },
+     "acceptance_verbatim": "All actual memories, loader and pin logic included; allocation/clock feasibility checked; deviations reopen the relevant decision rather than being omitted.",
+     "output_verbatim": "Complete-baseline official-flow checkpoint and updated physical metrics.",
+     "deliverables": [
+      "local run dir /home/dev/protocol-emulator-asic-g3-physical/g406-hardening-<date>/c128/ (LibreLane 3.1.0.dev3 d109140b, 8x4, 49.995 ns, 3 corners; G3.06 pattern)",
+      "evidence/G4/g406-hardening-2026-MM-DD/{checkpoint-report.md, input-manifest.json, reports/}",
+      "metrics delta vs G3.06 (B15, 69.1%) and G2.05 (C128-only, 34.6%)",
+      "corrective decision records for any deviation (D07; CD-1/CD-2 analogues); docs/change-record.md entry"
+     ],
+     "risks": [
+      "physical provenance is B15; B17 host change may shift PnR (hold-buffer growth seen in G3.06: +12,276 hold buffers)",
+      "checkpoint is not sign-off (card body) - G6.02 re-runs PnR"
+     ],
+     "entry_checks": [
+      "G4.05 exit green",
+      "B17 hash frozen for this run",
+      "G3.06 flow inputs still valid"
+     ],
+     "exit_checks": [
+      "official-flow run complete, zero flow errors",
+      "DRC/LVS zero; setup/hold closed or deviation dispositioned",
+      "metrics deltas written with hashes",
+      "report + manifest + work-log + Notion"
+     ]
+    },
+    {
+     "wp": "G4.07",
+     "title": "Review baseline and freeze hardware",
+     "track": "Release",
+     "priority": "P0 Baseline",
+     "estimate_h": 2,
+     "gate_critical": true,
+     "deps": [
+      "G4.06"
+     ],
+     "planned_dates": {
+      "start": "2026-12-06",
+      "finish": "2026-12-06"
+     },
+     "acceptance_verbatim": "Baseline acceptance results reviewed; exact RTL, synthesis parameters, mapped hardware and loader/interface hashes frozen before selecting the held-out previously unimplemented protocol distinct from UART/SPI/I2C; residual bugs and change rules documented.",
+     "output_verbatim": "G4 review record and immutable hardware/interface/configuration tag.",
+     "freeze_hash_set": [
+      "RTL: g2_c128.sv, g2_record_fetch.sv, g2_ac_serial_payload.sv, g2_ac_pins.sv, g2_ac_scalar_decode.sv (G4.01 sec.8 hashes) + B17 g303_nibble_host.sv + G3.02 loader + G3.04 pin/timer/buffer + top tt_um_g3_c128_256",
+      "synthesis params: LibreLane 3.1.0.dev3 d109140b, ihp-sg13cmos5l PDK/deck/action, 8x4 die 1724.16x710.64 um, 49.995 ns screening clock, corners typ/slow/fast, uncertainty 0.5 ns",
+      "mapped hardware: G4.06 run outputs (netlist, GDS, LEF, constraints, metrics, DRC/LVS/STA/precheck hashes)",
+      "loader/interface: B17 host, operation-config-contract v1.0-draft, interfaces.md (G1.03) revision, DISCOVER/STATUS wire revision 1 constants, STAT [100:80] run_ticks layout",
+      "programs: 15 baseline images sha256 (G2.04 goldens + G4.03 read programs)"
+     ],
+     "tag": "baseline-hw-v0.1 (G4 stage planned output: 'a feature-freeze tag such as baseline-hw-v0.1')",
+     "held_out_rules": [
+      "selection postdates frozen RTL/synthesis-param/mapped-hardware/loader-interface hashes (G5.05, REQ-024)",
+      "previously unimplemented protocol distinct from UART/SPI/I2C (G4.07, REQ-002/REQ-024)",
+      "not a UART/SPI/I2C rate/mode/length variation; no host offload of claimed timed behavior (G5.05 failure checks)",
+      "mapped via generic loaded operations through the same loader; independent data/pin-timing checker on identical frozen hashes (REQ-024 pass)",
+      "hardware change => preserve failed attempt, re-freeze, select a different unimplemented protocol (G5.05, G5 stage exit review)",
+      "candidate protocols suggested by docs: NONE (USB/Ethernet are deferred stretch, REQ-028); selection is an owner decision"
+     ],
+     "deliverables": [
+      "docs/g407-stage-review-record-v1.0.md (D07 template; G3.07 pattern)",
+      "evidence/G4/g407-freeze-2026-MM-DD/{freeze-manifest.json, review-record.md, manifest.sha256}",
+      "git tag baseline-hw-v0.1 (parent/owner action)"
+     ],
+     "risks": [
+      "freeze must use B17 + G4.06 outputs; quoting B15/B16 numbers invalidates the freeze",
+      "held-out selection cannot happen at G4.07 (must postdate) - owner decision timing"
+     ],
+     "entry_checks": [
+      "G4.05 + G4.06 exit green",
+      "G4.01-04 reports committed",
+      "B17 hash + G4.06 mapped-hardware hashes available"
+     ],
+     "exit_checks": [
+      "D07 review vs G4 exit criteria (6 checklist items)",
+      "freeze manifest with 5-part hash set",
+      "tag created",
+      "residual bugs + change rules documented",
+      "held-out NOT selected"
+     ]
+    }
+   ]
+  },
+  {
+   "stage": "G5",
+   "name": "Verification closure and flexibility",
+   "order": 5,
+   "planned_dates": {
+    "start": "2026-12-07",
+    "finish": "2026-12-20"
+   },
+   "entry_verbatim": "G4 baseline passes and hardware tag is fixed. Verification planning and checker construction began earlier; this stage performs closure.",
+   "exit_criteria_verbatim": "Every Must requirement has passing or explicitly qualified evidence; no unresolved release-blocking bugs; extra protocol uses unchanged hardware.",
+   "planned_outputs_verbatim": "docs/verification-report.md, requirement coverage matrix, reproducible random seeds, formal property results with assumptions, CDC/reset audit, bug log, held-out protocol program and frozen-hardware comparison.",
+   "wps": [
+    {
+     "wp": "G5.01",
+     "title": "Run adversarial and seeded regressions",
+     "track": "Verification",
+     "priority": "P0 Baseline",
+     "estimate_h": 6,
+     "gate_critical": true,
+     "deps": [
+      "G4.07"
+     ],
+     "planned_dates": {
+      "start": "2026-12-07",
+      "finish": "2026-12-09"
+     },
+     "acceptance_verbatim": "Approved scope covers reset during activity, input phases, host delays, buffer boundaries and malformed requests; failures produce retained seeds and waveforms.",
+     "output_verbatim": "Directed/stress/seeded-random regression results and reproducible defect traces.",
+     "deliverables": [
+      "evidence/G5/g501-regression-2026-MM-DD/{scenarios/, out/, seeds.json, report.md, manifest.sha256}",
+      "seeded plan: 10 seeds (0..9) x 100 finite transfers per applicable case (verification-plan)"
+     ],
+     "risks": [
+      "scope creep on 'approved scope' - pin scenario list before generation"
+     ],
+     "entry_checks": [
+      "baseline-hw-v0.1 tag exists"
+     ],
+     "exit_checks": [
+      "directed+stress+seeded results",
+      "retained seeds+waveforms for failures",
+      "every result pins HW/program revision"
+     ]
+    },
+    {
+     "wp": "G5.02",
+     "title": "Analyze critical safety invariants formally",
+     "track": "Verification",
+     "priority": "P1 Assurance",
+     "estimate_h": 4,
+     "gate_critical": false,
+     "deps": [
+      "G5.01"
+     ],
+     "planned_dates": {
+      "start": "2026-12-10",
+      "finish": "2026-12-10"
+     },
+     "acceptance_verbatim": "Program-valid gating, state/storage bounds and reset-safe controls assessed; bounded, unbounded, failed and unknown results distinguished; assumptions and vacuity checks reviewed.",
+     "output_verbatim": "Targeted properties, assumptions, proof/check configurations and classified results.",
+     "deliverables": [
+      "evidence/G5/g502-formal-2026-MM-DD/{properties.sv (P-VALID/P-BOUNDS/P-OE/P-STATE/P-STOP), configs/, results/, report.md}"
+     ],
+     "risks": [
+      "no formal tool established in this project; likely recorded-unsupported/inconclusive result (acceptable per card body)"
+     ],
+     "entry_checks": [
+      "G5.01 exit"
+     ],
+     "exit_checks": [
+      "properties configured",
+      "results classified or unsupported recorded + alternative plan"
+     ]
+    },
+    {
+     "wp": "G5.03",
+     "title": "Audit response bounds and clock/reset crossings",
+     "track": "Verification",
+     "priority": "P0 Baseline",
+     "estimate_h": 5,
+     "gate_critical": true,
+     "deps": [
+      "G5.01"
+     ],
+     "planned_dates": {
+      "start": "2026-12-11",
+      "finish": "2026-12-12"
+     },
+     "acceptance_verbatim": "Every claimed deadline has a valid bounded path under explicit environment assumptions; crossing schemes reviewed; external pad uncertainty not replaced by internal timing results.",
+     "output_verbatim": "Worst-case path arguments, crossing inventory and qualified timing-claim table.",
+     "deliverables": [
+      "evidence/G5/g503-cdc-2026-MM-DD/{crossing-inventory.md (G3.04 pattern), timing-claims.md, report.md}",
+      "deadlines to qualify: 16/256/512-c budgets, 65,536 host-gap, 2,000,000 watchdog, 22,000 SCL wait, UART 12 ms, SPI 0.35 ms, I2C 52.8 ms"
+     ],
+     "risks": [
+      "metastability not provable by simulation phase sweeps (card body) - claims stay qualified (REQ-020)"
+     ],
+     "entry_checks": [
+      "G5.01 exit"
+     ],
+     "exit_checks": [
+      "worst-case path arguments per deadline",
+      "crossing inventory reviewed",
+      "qualified timing-claim table"
+     ]
+    },
+    {
+     "wp": "G5.04",
+     "title": "Test checker sensitivity and review coverage holes",
+     "track": "Verification",
+     "priority": "P0 Baseline",
+     "estimate_h": 4,
+     "gate_critical": true,
+     "deps": [
+      "G5.01"
+     ],
+     "planned_dates": {
+      "start": "2026-12-13",
+      "finish": "2026-12-14"
+     },
+     "acceptance_verbatim": "Intentional timing, branch, data or loader-valid faults cause relevant tests to fail; excluded/unreachable cases have justification; required scenarios are not silently untested.",
+     "output_verbatim": "Fault-injection results, coverage-gap review and updated independent checks.",
+     "deliverables": [
+      "evidence/G5/g504-sensitivity-2026-MM-DD/{mutants/<name>.patch, out/, coverage-gaps.md, report.md} (G0.04/G4.04 selftest mutation idiom)"
+     ],
+     "risks": [
+      "shared model/RTL blind spots - mutations must target independent checkers too"
+     ],
+     "entry_checks": [
+      "G5.01 exit"
+     ],
+     "exit_checks": [
+      "each mutation class caught by relevant tests",
+      "mutants restored + patches/results retained",
+      "coverage-gap justifications"
+     ]
+    },
+    {
+     "wp": "G5.05",
+     "title": "Implement a held-out protocol on frozen hardware",
+     "track": "Software",
+     "priority": "P0 Baseline",
+     "estimate_h": 6,
+     "gate_critical": true,
+     "deps": [
+      "G4.07",
+      "G5.04"
+     ],
+     "planned_dates": {
+      "start": "2026-12-15",
+      "finish": "2026-12-17"
+     },
+     "acceptance_verbatim": "Protocol selection postdates frozen RTL, synthesis-parameter, mapped-hardware and loader/interface hashes; a generic loaded program meets its declared finite resource/electrical/worst-case timing contract using an independent data/pin-timing checker. A UART/SPI/I2C rate/mode/length variation or host offload of the claimed timed behavior is not sufficient. Preserve failed attempts; if hardware changes, re-freeze and select a different unimplemented protocol.",
+     "output_verbatim": "Post-freeze case-selection record, new program/configuration, independent checker and timing results.",
+     "deliverables": [
+      "evidence/G5/g505-heldout-2026-MM-DD/{selection-record.md, programs/<name>/, checker/, out/, report.md} (verification-plan: evidence/G5/<run>/heldout-selection-and-results)"
+     ],
+     "risks": [
+      "owner decision postdating freeze; no doc-suggested candidate; blocks G5.06/G5.07 if not made",
+      "any hardware change triggers re-freeze + different protocol"
+     ],
+     "entry_checks": [
+      "freeze hashes (step 3 exit)",
+      "G5.04 exit",
+      "owner selection recorded with timestamp > freeze timestamp"
+     ],
+     "exit_checks": [
+      "program on frozen hashes passes independent data/pin-timing checker",
+      "selection/program/checker hashes recorded",
+      "failed attempts preserved if any"
+     ]
+    },
+    {
+     "wp": "G5.06",
+     "title": "Close blocking defects and reconcile evidence",
+     "track": "Verification",
+     "priority": "P0 Baseline",
+     "estimate_h": 3,
+     "gate_critical": true,
+     "deps": [
+      "G5.02",
+      "G5.03",
+      "G5.04",
+      "G5.05"
+     ],
+     "planned_dates": {
+      "start": "2026-12-18",
+      "finish": "2026-12-19"
+     },
+     "acceptance_verbatim": "Every approved Must requirement covered by appropriate evidence; no release-blocking defects; changed hardware/programs trigger affected regressions and revalidation.",
+     "output_verbatim": "Requirement-to-result matrix, bug dispositions and verification report draft.",
+     "deliverables": [
+      "docs/verification-report.md (stage planned output)",
+      "evidence/G5/g506-closure-2026-MM-DD/{req-matrix.md (REQ-001..028), bug-log.md, report.md}"
+     ],
+     "risks": [
+      "stale results after late fixes (card problem) - changed HW/programs must retrigger affected regressions"
+     ],
+     "entry_checks": [
+      "G5.02-G5.05 exits"
+     ],
+     "exit_checks": [
+      "REQ matrix fully covered",
+      "no release-blocking defects",
+      "revalidation recorded",
+      "verification-report draft"
+     ]
+    },
+    {
+     "wp": "G5.07",
+     "title": "Review verification closure",
+     "track": "Release",
+     "priority": "P0 Baseline",
+     "estimate_h": 2,
+     "gate_critical": true,
+     "deps": [
+      "G5.06"
+     ],
+     "planned_dates": {
+      "start": "2026-12-20",
+      "finish": "2026-12-20"
+     },
+     "acceptance_verbatim": "Required evidence reviewed; held-out result checked against freeze; unknown/conditional results disclosed; exact versions handed to physical closure.",
+     "output_verbatim": "G5 review record, verification baseline and list of qualified claims.",
+     "deliverables": [
+      "docs/g507-stage-review-record-v1.0.md (D07 template; G3.07 pattern)",
+      "evidence/G5/g507-review-2026-MM-DD/"
+     ],
+     "risks": [
+      "gate may remain blocked (card body); AI review != independent human sign-off (REQ-026)"
+     ],
+     "entry_checks": [
+      "G5.06 exit"
+     ],
+     "exit_checks": [
+      "D07 review vs G5 exit criteria (6 items)",
+      "held-out checked against freeze",
+      "qualified-claims list",
+      "exact versions handed to G6"
+     ]
+    }
+   ],
+   "stage_risks": [
+    "held-out protocol selection (owner) blocks the stage; no candidate suggested by docs",
+    "B16->B17 tick re-verification (expectation: unchanged)",
+    "G3.06 physical provenance B15 - G6 must build from B17/G4.06 revision",
+    "formal tooling absent (G5.02 P1, recorded result acceptable)",
+    "independent human review required before physical release (REQ-026)"
+   ]
+  },
+  {
+   "stage": "G6",
+   "name": "Physical closure and release candidate",
+   "order": 6,
+   "planned_dates": {
+    "start": "2026-12-21",
+    "finish": "2027-01-03"
+   },
+   "entry_verbatim": "G5 release-blocking logic bugs closed. Baseline physical checkpoint already exists. Late bug fixes require regression and renewed implementation checks.",
+   "exit_criteria_verbatim": "Required flow and precheck pass; all intended paths constrained; no unreviewed required timing failures; release evidence matches one commit.",
+   "planned_outputs_verbatim": "Pinned physical configuration; clock/input/output constraints; mapped netlist; layout; extraction/timing reports; DRC/LVS and precheck results as supported/required by the official flow; gate-level tests; exceptions log; release-candidate manifest.",
+   "wps": [
+    {
+     "wp": "G6.01",
+     "title": "Audit final implementation constraints",
+     "track": "Physical",
+     "priority": "P0 Baseline",
+     "estimate_h": 3,
+     "gate_critical": true,
+     "deps": [
+      "G5.07"
+     ],
+     "planned_dates": {
+      "start": "2026-12-21",
+      "finish": "2026-12-21"
+     },
+     "acceptance_verbatim": "All intended paths constrained; clock uncertainty and I/O assumptions explicit; false/multicycle exceptions justified; unsupported pad assumptions remain qualified.",
+     "output_verbatim": "Reviewed clock, I/O, corner, crossing and exception inventory.",
+     "deliverables": [
+      "evidence/G6/g601-constraints-2026-MM-DD/{constraint-inventory.md, sdc/, report.md} (base: G3.06 constraints + G5.03 qualified claims)"
+     ],
+     "risks": [
+      "hidden real paths to improve slack forbidden (card body)"
+     ],
+     "entry_checks": [
+      "G5.07 exit"
+     ],
+     "exit_checks": [
+      "constraint inventory complete; pad assumptions qualified"
+     ]
+    },
+    {
+     "wp": "G6.02",
+     "title": "Run release-candidate place and route",
+     "track": "Physical",
+     "priority": "P0 Baseline",
+     "estimate_h": 6,
+     "gate_critical": true,
+     "deps": [
+      "G6.01"
+     ],
+     "planned_dates": {
+      "start": "2026-12-22",
+      "finish": "2026-12-24"
+     },
+     "acceptance_verbatim": "Correct CMOS5L/template/configuration used; complete memory/control/pin logic included; run is reproducible from recorded inputs; failures retained and resolved.",
+     "output_verbatim": "Official-flow placed/routed release candidate, extraction outputs and implementation logs.",
+     "deliverables": [
+      "local run dir (G3.06 pattern)",
+      "evidence/G6/g602-pnr-2026-MM-DD/{input-manifest.json, reports/, report.md}",
+      "REQ-001 artifact: evidence/G6/<run>/manifest-and-official-reports"
+     ],
+     "risks": [
+      "first release PnR on B17 revision; peak mem/runtime excluded from estimate (card body)"
+     ],
+     "entry_checks": [
+      "G6.01 exit"
+     ],
+     "exit_checks": [
+      "PnR complete; reproducible; peak mem/runtime/log hashes recorded"
+     ]
+    },
+    {
+     "wp": "G6.03",
+     "title": "Close setup and hold timing",
+     "track": "Physical",
+     "priority": "P0 Baseline",
+     "estimate_h": 4,
+     "gate_critical": true,
+     "deps": [
+      "G6.02"
+     ],
+     "planned_dates": {
+      "start": "2026-12-25",
+      "finish": "2026-12-26"
+     },
+     "acceptance_verbatim": "Required timing checks pass in supported required corners; no unconstrained intended path; clock/rate changes propagate to protocol revalidation; pad-dependent claims remain explicit.",
+     "output_verbatim": "Post-route timing reports, repaired implementation if needed and reviewed exception list.",
+     "deliverables": [
+      "evidence/G6/g603-timing-2026-MM-DD/{sta-reports/, exceptions.md}"
+     ],
+     "risks": [
+      "clock/rate change triggers cycle-budget + protocol revalidation (largest G6 rework path)"
+     ],
+     "entry_checks": [
+      "G6.02 exit"
+     ],
+     "exit_checks": [
+      "setup/hold closed on supported corners",
+      "no unconstrained intended path",
+      "revalidation propagated if clock changed"
+     ]
+    },
+    {
+     "wp": "G6.04",
+     "title": "Complete physical checks and precheck",
+     "track": "Physical",
+     "priority": "P0 Baseline",
+     "estimate_h": 4,
+     "gate_critical": true,
+     "deps": [
+      "G6.03"
+     ],
+     "planned_dates": {
+      "start": "2026-12-27",
+      "finish": "2026-12-28"
+     },
+     "acceptance_verbatim": "All official mandatory checks pass for the release layout; memory views and power connections agree; warnings and unsupported analyses are identified.",
+     "output_verbatim": "Required DRC/LVS/connectivity/precheck results and macro integration review.",
+     "deliverables": [
+      "run reports + evidence/G6/g604-precheck-2026-MM-DD/{drc/, lvs/, prechecks/}"
+     ],
+     "risks": [
+      "waiver cannot replace required Tiny Tapeout precheck (card body)"
+     ],
+     "entry_checks": [
+      "G6.03 exit"
+     ],
+     "exit_checks": [
+      "all official mandatory checks + precheck pass",
+      "memory views/power agree",
+      "warnings identified"
+     ]
+    },
+    {
+     "wp": "G6.05",
+     "title": "Validate the mapped netlist",
+     "track": "Verification",
+     "priority": "P0 Baseline",
+     "estimate_h": 4,
+     "gate_critical": true,
+     "deps": [
+      "G6.04"
+     ],
+     "planned_dates": {
+      "start": "2026-12-29",
+      "finish": "2026-12-30"
+     },
+     "acceptance_verbatim": "Reset-load-run and baseline pin checks pass on the mapped netlist; specify whether timing annotation/equivalence checking was used and supported; unsupported checks are disclosed.",
+     "output_verbatim": "Supported gate-level tests and an explicit RTL/netlist equivalence verification disposition.",
+     "deliverables": [
+      "evidence/G6/g605-gate-level-2026-MM-DD/{gate-tb/, out/, equivalence-disposition.md} (official template gate-level route; D06)"
+     ],
+     "risks": [
+      "no formal-equivalence or timing-annotated claim unless actually performed (card body)"
+     ],
+     "entry_checks": [
+      "G6.04 exit"
+     ],
+     "exit_checks": [
+      "gate-level reset-load-run + baseline pin checks pass",
+      "equivalence/timing-annotation disposition explicit"
+     ]
+    },
+    {
+     "wp": "G6.06",
+     "title": "Assemble signoff reports and release manifest",
+     "track": "Release",
+     "priority": "P0 Baseline",
+     "estimate_h": 3,
+     "gate_critical": true,
+     "deps": [
+      "G6.05"
+     ],
+     "planned_dates": {
+      "start": "2026-12-31",
+      "finish": "2027-01-02"
+     },
+     "acceptance_verbatim": "Hashes match all release artifacts; required reports located; estimated/simulated/post-route/measured quantities distinguished; unresolved limitations explicit.",
+     "output_verbatim": "Matched RTL/program/tool/configuration manifest, performance table and physical signoff package.",
+     "deliverables": [
+      "evidence/G6/g606-release-manifest-2026-MM-DD/{release-manifest.json, performance-table.md, signoff-package/}"
+     ],
+     "risks": [
+      "reports from different revisions cannot support one release claim (card problem)"
+     ],
+     "entry_checks": [
+      "G6.05 exit"
+     ],
+     "exit_checks": [
+      "manifest hashes match all artifacts",
+      "est/sim/post-route/measured distinguished",
+      "limitations explicit"
+     ]
+    },
+    {
+     "wp": "G6.07",
+     "title": "Review the physical release candidate",
+     "track": "Release",
+     "priority": "P0 Baseline",
+     "estimate_h": 2,
+     "gate_critical": true,
+     "deps": [
+      "G6.06"
+     ],
+     "planned_dates": {
+      "start": "2027-01-03",
+      "finish": "2027-01-03"
+     },
+     "acceptance_verbatim": "Stage checklist and mandatory implementation checks pass; reviewer/limitations recorded; exact candidate and evidence handed to G7; no manufactured-silicon claim.",
+     "output_verbatim": "G6 review record and release-candidate tag.",
+     "deliverables": [
+      "docs/g607-stage-review-record-v1.0.md (D07)",
+      "evidence/G6/g607-review-2026-MM-DD/",
+      "release-candidate git tag (parent/owner action)"
+     ],
+     "risks": [
+      "any later change re-triggers affected verification + implementation checks (card body)"
+     ],
+     "entry_checks": [
+      "G6.06 exit"
+     ],
+     "exit_checks": [
+      "D07 review vs G6 exit criteria (6 items)",
+      "RC tag",
+      "no manufactured-silicon claim stated"
+     ]
+    }
+   ],
+   "stage_risks": [
+    "B15->B17 provenance shift: 69.1% baseline predates B17; G6.02 is first release PnR on final revision",
+    "~31% utilization headroom; G5 late HW fix (re-freeze) reopens G6.02-05",
+    "clock/rate change propagation is the largest rework path",
+    "only official-flow-supported checks may be claimed",
+    "machine runtime excluded from estimates (2.8 GB run dirs, long PnR)"
+   ]
+  },
+  {
+   "stage": "G7",
+   "name": "Submission and contingency",
+   "order": 7,
+   "planned_dates": {
+    "start": "2027-01-04",
+    "finish": "2027-01-18"
+   },
+   "entry_verbatim": "G6 passing release candidate. User reviews public content and license before publishing; do not expose private email contents, credentials or unrelated project notes.",
+   "exit_criteria_verbatim": "Submission delivered and receipt stored; public artifact links work; reports and programs reference the frozen release; exceptions disclosed.",
+   "dates_verbatim": "Planned internal submission: 2027-01-11. Contingency: 2027-01-12 to 2027-01-18. Organizer deadline: 2027-01-18. The organizer's exact cutoff time/time zone is not stated in the retrieved FAQ; do not assume Jakarta midnight.",
+   "wps": [
+    {
+     "wp": "G7.01",
+     "title": "Complete architecture and user documentation",
+     "track": "Release",
+     "priority": "P0 Baseline",
+     "estimate_h": 3,
+     "gate_critical": true,
+     "deps": [
+      "G6.07"
+     ],
+     "planned_dates": {
+      "start": "2027-01-04",
+      "finish": "2027-01-05"
+     },
+     "acceptance_verbatim": "Documented instructions match the release; all claimed modes/rates identify evidence and assumptions; architecture rationale and limitations included.",
+     "output_verbatim": "Release README, architecture/operation reference, tool/example guide and verification write-up.",
+     "deliverables": [
+      "README.md (replace G0.03 counter description)",
+      "docs/ architecture + operation references (promote v1.0-drafts)",
+      "tool/example guide",
+      "verification write-up (from docs/verification-report.md)"
+     ],
+     "risks": [
+      "docs currently draft with historical G0 content; must match release exactly"
+     ],
+     "entry_checks": [
+      "G6.07 exit"
+     ],
+     "exit_checks": [
+      "all four doc artifacts match release"
+     ]
+    },
+    {
+     "wp": "G7.02",
+     "title": "Review licensing, provenance, privacy and AI use",
+     "track": "Release",
+     "priority": "P0 Baseline",
+     "estimate_h": 2,
+     "gate_critical": true,
+     "deps": [
+      "G7.01"
+     ],
+     "planned_dates": {
+      "start": "2027-01-06",
+      "finish": "2027-01-06"
+     },
+     "acceptance_verbatim": "Dependencies and IP terms recorded; AI assistance accurately described; no credentials/private email content or unrelated private files in the intended public release.",
+     "output_verbatim": "Reviewed license/notices, source provenance and AI-use disclosure.",
+     "deliverables": [
+      "evidence/G7/<release>/provenance-review/ (REQ-027)",
+      "license/notices files",
+      "AI-use disclosure"
+     ],
+     "risks": [
+      "local history contains agent/session material; public release likely needs clean tree",
+      "owner must review actual public artifact set before visibility change (card body)"
+     ],
+     "entry_checks": [
+      "G7.01 exit"
+     ],
+     "exit_checks": [
+      "license/provenance/AI inventory",
+      "no private material",
+      "owner reviewed"
+     ]
+    },
+    {
+     "wp": "G7.03",
+     "title": "Reproduce a clean release checkout",
+     "track": "Verification",
+     "priority": "P0 Baseline",
+     "estimate_h": 3,
+     "gate_critical": true,
+     "deps": [
+      "G7.02"
+     ],
+     "planned_dates": {
+      "start": "2027-01-07",
+      "finish": "2027-01-08"
+     },
+     "acceptance_verbatim": "Generate images, run examples/tests and invoke physical build from documented inputs; artifact versions match manifest; missing dependencies or manual edits resolved.",
+     "output_verbatim": "Clean-checkout reproduction log and corrected release instructions.",
+     "deliverables": [
+      "evidence/G7/<release>/clean-checkout-repro/"
+     ],
+     "risks": [
+      "unrecorded local state (card problem) - clean environment required"
+     ],
+     "entry_checks": [
+      "G7.02 exit"
+     ],
+     "exit_checks": [
+      "clean checkout reproduces examples + build",
+      "versions match manifest"
+     ]
+    },
+    {
+     "wp": "G7.04",
+     "title": "Prepare board interfaces and silicon bring-up plan",
+     "track": "Release",
+     "priority": "P0 Baseline",
+     "estimate_h": 2,
+     "gate_critical": true,
+     "deps": [
+      "G7.01"
+     ],
+     "planned_dates": {
+      "start": "2027-01-09",
+      "finish": "2027-01-09"
+     },
+     "acceptance_verbatim": "Board voltage/pins/components explicit; smallest test precedes full protocols; instruments/settings and evidence fields specified; no fabrication or delivery date promised.",
+     "output_verbatim": "Pinout, external-parts list, reset/load procedure and measurement plan.",
+     "deliverables": [
+      "docs/bringup-plan.md (D08)",
+      "evidence/G7/<release>/bringup/",
+      "external parts per interfaces.md sec.7 (I2C 2.2k pulls @3.3V, UART TX/SPI CS_n weak pulls)"
+     ],
+     "risks": [
+      "plan is documentation only; silicon validation only if hardware supplied (card body)"
+     ],
+     "entry_checks": [
+      "G7.01 exit"
+     ],
+     "exit_checks": [
+      "pinout/BOM/procedure/plan complete",
+      "no dates promised"
+     ]
+    },
+    {
+     "wp": "G7.05",
+     "title": "Review current rules and submission readiness",
+     "track": "Release",
+     "priority": "P0 Baseline",
+     "estimate_h": 2,
+     "gate_critical": true,
+     "deps": [
+      "G7.03",
+      "G7.04"
+     ],
+     "planned_dates": {
+      "start": "2027-01-10",
+      "finish": "2027-01-10"
+     },
+     "acceptance_verbatim": "All required repository contents, public-release review and passing build evidence present; official deadline/time zone/form rechecked; exact release identified.",
+     "output_verbatim": "Submission-readiness review, current official form/cutoff record and approved release selection.",
+     "deliverables": [
+      "evidence/G7/<release>/submission-readiness/"
+     ],
+     "risks": [
+      "deadline 2027-01-18 with unknown timezone/cutoff (card body: do not assume Jakarta midnight)"
+     ],
+     "entry_checks": [
+      "G7.03 + G7.04 exits"
+     ],
+     "exit_checks": [
+      "readiness review passed",
+      "form/cutoff rechecked from official sources",
+      "exact release identified"
+     ]
+    },
+    {
+     "wp": "G7.06",
+     "title": "Submit the approved public release",
+     "track": "Release",
+     "priority": "P0 Baseline",
+     "estimate_h": 1,
+     "gate_critical": true,
+     "deps": [
+      "G7.05"
+     ],
+     "planned_dates": {
+      "start": "2027-01-11",
+      "finish": "2027-01-11"
+     },
+     "acceptance_verbatim": "Actual submission confirmation identifies repository and release commit; public links work; receipt and timestamp retained before official cutoff.",
+     "output_verbatim": "Approved public release, completed official submission and stored receipt.",
+     "deliverables": [
+      "evidence/G7/<release>/receipt/ (submission receipt + commit + timestamp)"
+     ],
+     "risks": [
+      "NO Git remote configured in work repo; owner approval + official route required (card body); REQ-005/REQ-007 Must"
+     ],
+     "entry_checks": [
+      "G7.05 exit",
+      "owner approval",
+      "official submission route available"
+     ],
+     "exit_checks": [
+      "submission delivered",
+      "receipt + commit + timestamp stored before cutoff"
+     ]
+    },
+    {
+     "wp": "G7.07",
+     "title": "Reserved recovery and contingency window",
+     "track": "Release",
+     "priority": "P1 Assurance",
+     "estimate_h": 0,
+     "gate_critical": false,
+     "deps": [
+      "G7.06 attempted; activate earlier if the internal submission fails"
+     ],
+     "planned_dates": {
+      "start": "2027-01-12",
+      "finish": "2027-01-18"
+     },
+     "acceptance_verbatim": "Activate only for an actual failure or authorized non-functional repair; record effort and revalidation; no new features; if unused record Not activated rather than invented work.",
+     "output_verbatim": "Conditional recovery record and preserved final submission artifact set.",
+     "deliverables": [
+      "conditional recovery record (if activated)",
+      "preserved original submitted manifest"
+     ],
+     "risks": [
+      "unscheduled contingency, not a zero-cost estimate (card body)"
+     ],
+     "entry_checks": [
+      "actual failure or authorized non-functional repair"
+     ],
+     "exit_checks": [
+      "recovery recorded + revalidated",
+      "or 'Not activated' recorded"
+     ]
+    }
+   ],
+   "stage_risks": [
+    "no submission route yet (no remote; owner approval) - G7.06 owner-gated",
+    "deadline ambiguity: 2027-01-18, cutoff hour/timezone unknown; internal target 2027-01-11",
+    "release-tree hygiene: full local history contains agent/session material (G7.02 precedes any visibility change)",
+    "documentation drift: README still describes G0.03 counter"
+   ]
+  }
+ ],
+ "order": {
+  "official_basis": "Notion DB 'Dependency IDs' + stage 'Order' (4->5->6->7); P0 paths fully linear except noted parallelisms",
+  "sequence": [
+   "G4.04 (closing: B17 + i2cack/i2cnk) -> G4.05 -> G4.06 -> G4.07 (freeze baseline-hw-v0.1; held-out NOT selected)",
+   "G5.01 -> {G5.02, G5.03, G5.04 parallel} -> G5.05 (after G5.04; owner selects held-out post-freeze) -> G5.06 -> G5.07",
+   "G6.01 -> G6.02 -> G6.03 -> G6.04 -> G6.05 -> G6.06 -> G6.07 (RC tag)",
+   "G7.01 -> {G7.02, G7.04 parallel} -> G7.03 (after G7.02) -> G7.05 (after G7.03+G7.04) -> G7.06 -> G7.07 (conditional)"
+  ],
+  "parallelisms": [
+   [
+    "G5.02",
+    "G5.03",
+    "G5.04"
+   ],
+   [
+    "G7.02",
+    "G7.04"
+   ]
+  ]
+ },
+ "top_risks": [
+  "G3.06 physical provenance is B15 (not B16/B17): G4.06/G6.02 must re-establish fit on the final B17 revision; the 69.1% utilization baseline predates the freeze and must not be quoted as frozen-revision metric",
+  "held-out protocol (G5.05, P0 gate-critical) requires an owner selection postdating the G4.07 freeze; docs suggest no candidate (USB/Ethernet are deferred stretch, REQ-028) - blocks G5.06/G5.07 closure if not made",
+  "submission gate: no Git remote in work repo, G7.02 owner review of public artifact set, organizer deadline 2027-01-18 with unknown cutoff/timezone (internal target 2027-01-11); plus G3 owner acceptance + CD-1/CD-2 sign-off not evidenced (REQ-026 human review before physical release)"
+ ],
+ "limitations": [
+  "held-out protocol selection is an owner decision; no doc-suggested candidate",
+  "Notion Status/State/Owner/Reviewer are owner-managed UI properties (planning state, not actuals)",
+  "Start/Finish dates are Asia/Jakarta planning targets, not booked availability; organizer cutoff hour/timezone unknown",
+  "all tick/PASS evidence is iverilog simulation at 20 MHz (B16; B17 pending) - no pad/board/silicon measurements (REQ-020)",
+  "G4.04 closure in flight with another worker; G4.05 entry depends on it; G4.04 evidence dir untouched",
+  "Notion raw responses captured 2026-11-17T12:0x-12:2x UTC under sources/; re-fetch if owner edits cards before execution"
+ ]
+}

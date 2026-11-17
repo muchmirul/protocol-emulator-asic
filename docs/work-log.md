@@ -2030,3 +2030,12 @@ Local entry points: `evidence/tracking/g1-to-g4-history-2026-11-17/README.md`, `
 **Continuing requirement:** append each newly exposed refinement/compaction at request/outcome/resumption in the local journal and this Notion report. Fixed-prefix counts exclude inaccessible prior/child sessions and later events. No external automatic hook is installed. Unknowns are not silently treated as successes.
 
 **Engineering not complete:** G4.04 remains OPEN despite selected 6/6 PASS; G4.05–07/G5–G7 unfinished. G3 owner acceptance/CD-1/CD-2 sign-off not evidenced; physical provenance is B15 rather than B16. No DUT RTL or accepted numerical constants changed in the reporting audit. Source-preservation whitespace diagnostics were disclosed, not called a passing diff check.
+
+## 2026-11-17T11:19:49+00:00 — G4.04 closure work started (B17 + full 8-program I2C baseline sweep)
+
+- Goal reloaded: pursue the project through G7 (active goal b899d5a1).
+- Root cause confirmed for G4.04 audit finding #2: G1 contract docs/interfaces.md requires STATUS [13:16] = elapsed_RUN_cycles (4B) and G3.03 results v1.0 sec.5 documents run_ticks (21) contiguous at [100:80]; B14-B16 RTL packed three 5-bit slices at [84:80]/[89:85]/[94:90], dropping counter bits [7:5] and [15:13]. Fix = host revision B17 (OP_STAT concat only; core untouched).
+- Audit finding #1: s3 sweep omitted 2 of 8 G4.03 I2C programs (i2cack/i2cnk, G2.04 reference image, 1 TX byte 0x05). Reference terminals verified on B16 in G4.03 runs: i2cack done=1 reason=01 ticks=676 (STOP); i2cnk done=1 reason=02 ticks=596 (no STOP).
+- Worker g404-b17-closure: preserve B16 to history/, B17 host fix, goldens i2cnackack copied byte-identical, builder s3 -> 15 segments, checker B17 decode + STATUS-ticks wire cross-check, selftest update, full 6-scenario rerun, work-report-b17.md.
+- Worker g5-g7-scoping (parallel, read-only): Notion G4.05-G4.07/G5/G6/G7 cards + repo reuse inventory -> scope-plan.md/json under evidence/tracking/g5-g7-scoping-2026-11-17/.
+- No git, no Notion writes by workers. Parent commits and publishes. G4.04 stays OPEN until parent verifies results.

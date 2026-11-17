@@ -94,8 +94,9 @@ def frame_indices(spec, op=None):
 
 
 def decode_status(resb):
-    """Decode B16 STATUS. ticks reconstructs only transmitted slices [4:0],
-    [12:8], [20:16]; omitted counter bits cannot be recovered from STATUS.
+    """Decode B17 STATUS. run_ticks is the full contiguous 21-bit counter at
+    d_result[100:80]: resb[10]=ticks[7:0], resb[11]=ticks[15:8],
+    resb[12]&0x1F=ticks[20:16]. No counter bits are omitted.
     """
     state   = resb[0] & 0x0F
     flags   = ((resb[1] & 0x0F) << 4) | (resb[0] >> 4)
@@ -107,7 +108,7 @@ def decode_status(resb):
     ctx     = (resb[8] >> 1) & 0x1F
     arx     = ((resb[9] & 0x07) << 2) | ((resb[8] >> 6) & 0x03)
     rx      = (resb[9] >> 3) & 0x1F
-    ticks   = (((resb[11] >> 2) & 0x1F) << 16) | ((((resb[11] & 0x03) << 3) | ((resb[10] >> 5) & 0x07)) << 8) | (resb[10] & 0x1F)
+    ticks   = ((resb[12] & 0x1F) << 16) | (resb[11] << 8) | resb[10]
     return dict(state=state, flags=flags, reason=reason, sreason=sreason, dlen=dlen, acc=acc,
                 atx=atx, ctx=ctx, arx=arx, rx=rx, ticks=ticks)
 
@@ -146,10 +147,10 @@ def check(spec, outdir):
     if reset_actual != reset_expected:
         errs.append("reset witnesses: missing or unexpected")
 
-    # --- STATUS snapshots: nibble-packed d_result (verified 2026-11-17 against DUT resp_ram)
+    # --- STATUS snapshots: d_result packing (B17, verified against DUT resp_ram)
     # d_result bit layout (LSB first): state[3:0] @0, flags @4, reason @12, sreason @20,
     # dlen_lo @28, dlen_hi @36, acc_lo @44, acc_hi @52, atx(5) @60, ctx(5) @65, arx(5) @70,
-    # rx(5) @75, t_lo(5) @80, t_mid(5) @85, t_hi(5) @90
+    # rx(5) @75, run_ticks[20:0] @80 (contiguous, B17)
     for idx, want in sorted(exp.get("status_frames", {}).items()):
         idx = int(idx)
         fr = next((f for f in log["frames"] if f["i"] == idx), None)
@@ -162,6 +163,46 @@ def check(spec, outdir):
         if (d["state"], d["flags"]) != (want["state"], want["flags"]):
             errs.append(f"status frame {idx}: state={d['state']:02x} flags={d['flags']:02x} "
                         f"expected state={want['state']:02x} flags={want['flags']:02x}")
+
+    # --- B17 wire cross-check: STATUS-after-STOP ticks == KIND_TERM ticks.
+    # For each segment: its wait_terminal, then the next STOP frame before the
+    # following wait_terminal, then the next STATUS frame after that STOP.
+    # run_ticks freezes at run end, so the decoded counter must equal the
+    # reference ticks (end-to-end validation of the B17 [100:80] packing).
+    wt_positions = [p for p, it in enumerate(spec["items"]) if it["type"] == "wait_terminal"]
+    frame_idx_at = {}
+    _fi = 0
+    for p, it in enumerate(spec["items"]):
+        if it["type"] == "frame":
+            frame_idx_at[p] = _fi
+            _fi += 1
+    for seg in exp.get("segments", []):
+        label, kind = seg["label"], seg["kind"]
+        wt_pos = next((p for p in wt_positions
+                       if spec["items"][p].get("label") == label), None)
+        if wt_pos is None:
+            errs.append(f"segment {label}: wait_terminal missing"); continue
+        next_wt = min([p for p in wt_positions if p > wt_pos], default=len(spec["items"]))
+        stop_pos = next((p for p in range(wt_pos + 1, next_wt)
+                         if spec["items"][p]["type"] == "frame"
+                         and spec["items"][p]["op"] == bb.OP["STOP"]), None)
+        if stop_pos is None:
+            continue  # fault terminal: no host STOP in this segment
+        stat_pos = next((p for p in range(stop_pos + 1, next_wt)
+                         if spec["items"][p]["type"] == "frame"
+                         and spec["items"][p]["op"] == bb.OP["STAT"]), None)
+        if stat_pos is None:
+            errs.append(f"segment {label}: no STATUS frame after STOP"); continue
+        sfi = frame_idx_at[stat_pos]
+        fr = next((f for f in log["frames"] if f["i"] == sfi), None)
+        if fr is None:
+            errs.append(f"segment {label}: STATUS frame {sfi} missing"); continue
+        d = decode_status(fr["result"])
+        if d["state"] != 0x7:
+            errs.append(f"segment {label}: terminal STATUS state={d['state']:02x} expected=07")
+        want_t = bb.KIND_TERM[kind]["ticks"]
+        if d["ticks"] != want_t:
+            errs.append(f"segment {label}: STATUS ticks={d['ticks']} expected={want_t} (B17 wire check)")
 
     # --- segments: terminals, caps, reads
     we_by = {w["label"]: w for w in log["waitends"]}
