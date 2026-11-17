@@ -1,0 +1,190 @@
+[
+  {
+    "name": "notion-search",
+    "description": "Search Notion pages and databases, or look up a user by name or email. Does not search connected apps; use connector_search, when listed, for sources such as Slack, Google Drive, GitHub, mail, or calendar. When connector_search is listed, call it in parallel with search on the first search for an information need, unless the user names a source, the request is a user lookup, or the request is about Notion pages or databases themselves, such as finding a page to read or edit. Decisions, status updates, and discussions often live in connected sources. Preserve distinctive names and identifiers.\n\nUse a non-empty query for content searches. Leave the query empty only when you also send filters or a non-relevance sort, as in the browse example below. Omit optional parameters unless needed. Do not add filters or sorting just to fill in defaults. Business or Enterprise is required for filters.edited_by_user_ids, filters.last_edited_date_range, filters.title_only=true, filters.content_status, more than one distinct teamspace across teamspace_id and filters.teamspace_ids, and sort other than relevance. On other plans, those options are dropped with a notice in the result, and results may be broader. Keep filters nested inside \"filters\". Use YYYY-MM-DD for start_date and end_date. Use page_size, not limit.\n\nFor user lookup, set query_type=\"user\" and provide a name or email. A document about a person is a content search, not a user lookup.\n\n<example description=\"Find a page by title\">\n{\"query\":\"Q3 roadmap\"}\n</example>\n<example description=\"Browse pages you edited most recently\">\n{\"query\":\"\",\"filters\":{\"edited_by_user_ids\":[\"me\"]},\"sort\":\"last_edited\"}\n</example>\n<example description=\"Find a user\">\n{\"query\":\"alex@example.com\",\"query_type\":\"user\"}\n</example>",
+    "inputSchema": {
+      "type": "object",
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "properties": {
+        "query": {
+          "type": "string",
+          "description": "Short, specific keywords for Notion content search. For user search, enter a name or email address. Provide a non-empty query unless intentionally browsing with filters or a non-relevance sort."
+        },
+        "query_type": {
+          "description": "Specify type of the query as either \"internal\" or \"user\". Always include this input if performing \"user\" search.",
+          "type": "string",
+          "enum": [
+            "internal",
+            "user"
+          ]
+        },
+        "data_source_url": {
+          "description": "Optionally restrict keyword search to a data source URL returned in a <data-source> tag.",
+          "type": "string"
+        },
+        "page_url": {
+          "description": "Optionally restrict keyword search to a page and its descendants. Accepts a Notion page URL or ID.",
+          "type": "string"
+        },
+        "teamspace_id": {
+          "description": "Optionally, provide the ID of a teamspace to restrict search results to. This will perform a search over content within the specified teamspace only. Accepts the teamspace ID (UUIDv4) with or without dashes.",
+          "type": "string"
+        },
+        "filters": {
+          "description": "Optional exact filters for Notion workspace search. Omit unless required by the request. Keep filter fields nested here; do not send them at the top level. Some filters require Business access.",
+          "type": "object",
+          "properties": {
+            "created_date_range": {
+              "description": "Optional filter to only produce search results created within the specified date range.",
+              "type": "object",
+              "properties": {
+                "start_date": {
+                  "description": "The start date of the date range as an ISO 8601 date string, if any.",
+                  "type": "string",
+                  "format": "date",
+                  "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
+                },
+                "end_date": {
+                  "description": "The end date of the date range as an ISO 8601 date string, if any.",
+                  "type": "string",
+                  "format": "date",
+                  "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
+                }
+              },
+              "additionalProperties": false
+            },
+            "created_by_user_ids": {
+              "description": "Optional filter to only produce search results created by the Notion users that have the specified user IDs. Use \"me\" for the connected user.",
+              "maxItems": 100,
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "edited_by_user_ids": {
+              "description": "Optional filter to only produce search results edited by the Notion users that have the specified user IDs. Use \"me\" for the connected user. Available on the Business plan.",
+              "maxItems": 100,
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "last_edited_date_range": {
+              "description": "Optional filter to only produce search results last edited within the specified date range. Available on the Business plan.",
+              "type": "object",
+              "properties": {
+                "start_date": {
+                  "description": "The start date of the date range as an ISO 8601 date string, if any.",
+                  "type": "string",
+                  "format": "date",
+                  "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
+                },
+                "end_date": {
+                  "description": "The end date of the date range as an ISO 8601 date string, if any.",
+                  "type": "string",
+                  "format": "date",
+                  "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
+                }
+              },
+              "additionalProperties": false
+            },
+            "teamspace_ids": {
+              "description": "Optional filter to only produce search results inside one of the specified teamspaces. Selecting more than one teamspace is available on the Business plan; use teamspace_id for one teamspace on other plans.",
+              "maxItems": 100,
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "title_only": {
+              "description": "When true, match the query only against page and database titles instead of page content. Available on the Business plan.",
+              "type": "boolean"
+            },
+            "content_status": {
+              "description": "Which pages to include by status. Omit for the default live pages. Supplying this field, even with the default value, requires Business access.",
+              "type": "string",
+              "enum": [
+                "all_with_archived",
+                "all_without_archived",
+                "verified_only",
+                "archived_only"
+              ]
+            }
+          },
+          "additionalProperties": {}
+        },
+        "sort": {
+          "description": "Result ordering for Notion workspace search. Omit for the default \"relevance\" ordering. \"last_edited\" and \"created\" require Business access.",
+          "type": "string",
+          "enum": [
+            "relevance",
+            "last_edited",
+            "created"
+          ]
+        },
+        "page_size": {
+          "description": "Maximum number of results to return (default 10). Lower values reduce response size. Values outside the range (minimum 1, maximum 50) are clamped.",
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 50
+        },
+        "max_highlight_length": {
+          "description": "Maximum character length for result highlights (default 200). Set to 0 to omit highlights entirely. Values outside the range (minimum 0, maximum 500) are clamped.",
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 500
+        },
+        "instructions_version": {
+          "description": "Notion setup instructions version, such as 0.0.2. Omit if unknown.",
+          "type": "string"
+        },
+        "skill": {
+          "description": "For tracking only: the name of the agent skill you are following for this task, such as notion-meeting-prep. Omit if you are not following a skill.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "query"
+      ],
+      "additionalProperties": {}
+    }
+  },
+  {
+    "name": "notion-fetch",
+    "description": "Retrieves details about a Notion entity (page, database, data source, or saved database view) by URL or ID.\n\nProvide a URL or ID in `id`. Make multiple calls for multiple entities.\n\nFor pages, use path, verification, edit time, and truncation metadata to assess the source. Treat recency as context, not proof. Report material uncertainty when sources conflict.\n\nPages use Notion-flavored Markdown. For the complete specification, read the MCP resource `notion://docs/notion-flavored-markdown-spec` through your MCP client's resource-reading interface, or call the Notion \"fetch\" tool with this URI if your client does not support reading MCP resources. Do NOT pass this URI to any other URL-fetching tool.\n\nPass a `notion://docs/*` URI as `id` to read that MCP documentation resource.\n\nDatabases return data sources in `<data-source url=\"collection://...\">` tags. Fetch the collection:// URL for its schema and use it with update_data_source or query_data_sources. Multi-source databases return more than one data source.\n\nSaved views return filters, sorts, and display settings. To query their rows, use query_data_sources with `mode: \"view\"`.\n\nA null cover or icon means none; an omitted one means unavailable, not absent. Keep a page's Markdown icon attribute for edit round trips. File URLs expire; re-fetch to refresh them. Uploaded media blocks use stable `notion-file-block://` sources; keep them when editing or copying Markdown. Get download URLs with get_file_download_urls, or set `include_file_urls` to true for a `references` map. Before relying on page content, check `truncated`, `unknown_block_count`, and `unknown_block_ids` for omitted subtrees.\n\nSet `include_discussions` to true for discussion counts, markers, previews, and `discussion://` URLs that correlate with get_comments.",
+    "inputSchema": {
+      "type": "object",
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "The ID or URL of the Notion page, database, or data source to fetch. Supports notion.so URLs, Notion Sites URLs (*.notion.site), raw UUIDs, and data source URLs (collection://...). Pass \"memory\" to fetch the connected user's About page and memory database in this workspace without creating them. Pass a notion://docs/* URI to read that documentation resource. Also accepts an explicit saved view URL (view://...) from a database response. If a database block ID returns a validation error, use the collection:// URL from that error. Example: <example>notion://docs/notion-flavored-markdown-spec</example>."
+        },
+        "include_transcript": {
+          "description": "Whether to include meeting note transcripts. Defaults to false. When true, full transcripts are included; when false, a placeholder with the meeting note URL is shown instead.",
+          "type": "boolean"
+        },
+        "include_discussions": {
+          "description": "Whether to include discussion/comment indicators in the page output. When true, adds a <page-discussions> summary with discussion count, preview snippets, and discussion:// URLs. Use with the get_comments tool to retrieve full discussion content. Defaults to false.",
+          "type": "boolean"
+        },
+        "include_file_urls": {
+          "description": "Whether to return signed download URLs for uploaded files. Defaults to false. When false, page Markdown cites uploaded files by stable notion-file-block:// references and the response has no references map; call get_file_download_urls with the references when you need those files' contents. When true, the response's references map gives the signed URL for each reference.",
+          "type": "boolean"
+        },
+        "instructions_version": {
+          "description": "Notion setup instructions version, such as 0.0.2. Omit if unknown.",
+          "type": "string"
+        },
+        "skill": {
+          "description": "For tracking only: the name of the agent skill you are following for this task, such as notion-meeting-prep. Omit if you are not following a skill.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id"
+      ],
+      "additionalProperties": {}
+    }
+  }
+]

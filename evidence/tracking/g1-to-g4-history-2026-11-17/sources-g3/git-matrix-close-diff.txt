@@ -1,0 +1,30 @@
+commit d3787418a2e3733310b62b0f1ce73c8384589d9f
+Author: GitHub Copilot <copilot@github.com>
+Date:   Thu Nov 12 12:47:27 2026 +0700
+
+    G3.01 close-out: results v1.0 (176/176), SHA-256 manifest (894 files), matrix open items resolved, work log [skip ci]
+
+diff --git a/docs/g301-operation-test-matrix-v1.0-baseline.md b/docs/g301-operation-test-matrix-v1.0-baseline.md
+index b27e82b..bbd3392 100644
+--- a/docs/g301-operation-test-matrix-v1.0-baseline.md
++++ b/docs/g301-operation-test-matrix-v1.0-baseline.md
+@@ -178,3 +178,19 @@ Open items to pin down at G3.01 start (each resolved by its test, outcome
+ recorded in the matrix revision): the same-tick WAIT-success/limit-expiry
+ priority (section 7); gate-expiry reason when a WAIT is also active (0x11 vs
+ 0x12 interplay with busy reason).
++
++## Close-out note (2026-11-12, G3.01 complete)
++
++Section 9 open items resolved by their tests (full coverage:
++docs/g301-results-v1.0.md; evidence: evidence/G3/g301-2026-11-10/):
++
++1. Same-tick WAIT success + limit expiry: reject_now blocks fire — the
++   fault wins (0x11 without WCFG busy, 0x12 with busy_reason=1). Legal
++   pattern is WAIT -> TCLEAR -> continue (f2-wait-legal-pattern).
++2. Gate expiry with a WAIT active: refined to 0x11 (busy_reason=0) / 0x12
++   (busy_reason=1) per the minimum-code fault model; phase_missed (gate not
++   recognized within the phase duration) preempts gate_expired (0x13).
++
++Result: 176/176 family cases pass (f1 60/60, f2 53/53, f3 63/63); lint
++exit 0. This note closes the matrix for G3.01; it remains the baseline
++record.

@@ -1,0 +1,1430 @@
+{
+  "schema_version": "1.0",
+  "report_date": "2026-11-17",
+  "captured_at_utc": "2026-11-17T10:12:12.982275+00:00",
+  "repository": "/home/dev/protocol-emulator-asic-qwen",
+  "head_observed": "36a85aabdd2a18be2ca87f76dc4e3e7ae49d3cf4",
+  "scope": "Append-only G1 documentation/evidence history for parent G1-through-G4 report. No new engineering acceptance. Active local repository only; historical owner-repo path strings retained as source context, no owner repository edited.",
+  "audit_actions": {
+    "notion_writes": false,
+    "git_writes": false,
+    "design_tests_run": false,
+    "constants_changed": [],
+    "existing_history_or_evidence_edited": false
+  },
+  "inventory": {
+    "confirmed_by": "Live G1 stage Tasks relation has exactly seven pages; G1 search and all seven live cards agree.",
+    "work_package_ids": [
+      "G1.01",
+      "G1.02",
+      "G1.03",
+      "G1.04",
+      "G1.05",
+      "G1.06",
+      "G1.07"
+    ],
+    "search_response": "sources-g1/notion-search-G1.json",
+    "stage_page_response": "sources-g1/G1-notion-raw-response.json"
+  },
+  "stage": {
+    "id": "G1",
+    "title": "G1 — Requirements and protocol contracts",
+    "notion_page_id": "3f8c71b6-0183-813f-8f19-d0e1dd20e397",
+    "notion_url": "https://app.notion.com/p/3f8c71b60183813f8f19d0e1dd20e397?pvs=204",
+    "live_properties": {
+      "Code": "G1",
+      "Evidence": "https://app.notion.com/p/3f8c71b601838184bd7ee889555e06d6",
+      "Exit criteria": "Mandatory scope measurable; target speeds distinguished from rules; every Must requirement mapped to a test or analysis.",
+      "Order": 1,
+      "Output": "Reviewed system requirements, workload contracts, pin/host boundary and verification plan.",
+      "Owner": [
+        "user://39bd872b-594c-81e0-964f-0002fcb402bc"
+      ],
+      "Problem": "What exactly counts as protocol support, useful flexibility and an acceptable submission?",
+      "Stage": "G1 — Requirements and protocol contracts",
+      "State": "Passed",
+      "Tasks": [
+        "https://app.notion.com/p/3f8c71b601838158a5eccd8d8297b5d1",
+        "https://app.notion.com/p/3f8c71b6018381eea3b5cfa5c7c1f573",
+        "https://app.notion.com/p/3f8c71b60183819a9e32e948f7ab0f4b",
+        "https://app.notion.com/p/3f8c71b6018381d19a89f113bc6b4ad4",
+        "https://app.notion.com/p/3f8c71b6018381f4bab9d6f1b270ecc3",
+        "https://app.notion.com/p/3f8c71b6018381e19e11effc144a9cdc",
+        "https://app.notion.com/p/3f8c71b601838184bd7ee889555e06d6"
+      ],
+      "date:Finish:is_datetime": 0,
+      "date:Finish:start": "2026-10-25",
+      "date:Review:is_datetime": 0,
+      "date:Review:start": "2026-10-25",
+      "date:Start:is_datetime": 0,
+      "date:Start:start": "2026-10-15",
+      "url": "https://app.notion.com/p/3f8c71b60183813f8f19d0e1dd20e397"
+    },
+    "page_last_edited_at": "2026-10-30T10:02:01.355Z",
+    "page_verification_metadata": {
+      "state": "unverified"
+    },
+    "actual_owner_approval_date": "2026-10-16",
+    "status_interpretation": "Passed as provisional specification baseline only; current owner decision supersedes retained pending-review prose.",
+    "schedule_warning": "Start 2026-10-15, Finish/Review 2026-10-25 are retained schedule fields, not actual acceptance dates; live content explicitly says schedule fields retained.",
+    "source_path": "sources-g1/G1-notion-raw-response.json"
+  },
+  "authority_and_limitations": {
+    "owner_acceptance": "Owner accepted G1 on 2026-10-16 only as a provisional specification baseline for G2 comparison. G1.01 had separate scope approval on 2026-10-15. Approval is not hardware verification, independent human certification, hardware/interface freeze, or public-release permission.",
+    "self_review": "Prime Agent document self-review plus separate read-only AI source/technical reviews. R1–R9 and held-STOP partial-RX wording closed at specification level. No agreed outside human reviewer or generated-test human-review closure evidenced by G1.",
+    "test_evidence": "Stored results only: G1.01 9/9 structural checks; revision 1.0 27/27 document/arithmetic/preservation checks; revision 1.1 12/12 corrected document/readback/preservation checks. No G1 protocol simulation, formal proof, synthesis, route, precheck, ChipSim job, pad or silicon measurement. Not rerun in this documentation audit.",
+    "current_status_limit": "Live G1 cards remain Done and stage Passed for specification/review deliverables. G1 matrices and approval readback record all 28 design verification states Not run at their October capture. These historical states and live G1 prose are not a fresh audit of later G2–G4 execution; those later results must be read from their own stage reports.",
+    "freeze": "No hardware/interface freeze or held-out protocol selection occurred in G1. Revision 1.1 requires selection of a previously unimplemented protocol distinct from UART/SPI/I2C only after G4 hardware/interface freeze (RTL, synthesis parameters, mapped hardware and loader/interface hashes), with independent data/pin timing checks and final V24 closure at G5. A failed hardware-changing attempt requires preservation, re-freeze and selection of a different unimplemented protocol.",
+    "source_limits": "G1.01 reused the same-day G0 public announcement snapshot. Revision 1.0 fetched public announcement/vendor references. Original private October 10 FAQ was not reread by G1 workers. Revision 1.1 read later MASTER/D09 source-review records, not the private email itself; no private mailbox content copied. G1 does not authenticate current release rules, final form/cutoff, or pads.",
+    "later_baseline": "docs/change-record.md records later owner acceptance on 2026-11-10 of C128, 20 MHz, 256B FF image + 16B/16B FF TX/RX, no SRAM, 8x4. Git commit 7c7e1993f3110683ea5c5186261945334c9e4e95 evidences that later record. This supersedes the historical G1 6x4 and architecture-undecided context; it is not a new G1 engineering result or a revalidation of G2 acceptance."
+  },
+  "assumptions": [
+    "Historical results are recorded evidence, not newly rerun; validators write historical outputs and therefore were not executed.",
+    "Dates are used only when explicit in source prose/run record or Git log. No task completion inferred from titles, scheduled Start/Finish fields, page edit dates or status alone.",
+    "The November 10 baseline summary is included only from existing change record/Git history to prevent presenting G1 6x4/undecided architecture as current. Parent owns later-stage detailed audit."
+  ],
+  "source_freshness": {
+    "notion_retrieved_during_audit_utc": "2026-11-17T10:12:12.982275+00:00",
+    "notion_page_last_edited_range": "2026-10-30T10:02:01.355Z to 2026-10-30T10:03:23.757Z",
+    "meaning": "Live read of unchanged pages, not evidence the activities occurred on edit timestamps. All eight page verification metadata values are unverified.",
+    "truncation": "Fetch returned page text ending with schema; no truncated/unknown_block_count/unknown_block_ids fields reported. No external attachments or private FAQ contents downloaded in this audit."
+  },
+  "commits": [
+    {
+      "id": "606f60e96d4b3008a1b0130a540fc6216d996f38",
+      "author_date": "2026-10-15T21:05:04+07:00",
+      "title": "docs: prepare G1.01 requirements classification for review",
+      "scope": "G1.01 review snapshot; approval recorded separately in live card"
+    },
+    {
+      "id": "8efdccdf64bfc7c5a9056a0f3e21fa7d680ef632",
+      "author_date": "2026-10-16T10:47:19+07:00",
+      "title": "docs: prepare G1 specifications and review package for owner approval",
+      "scope": "Revision 1.0 G1.02–G1.07 specification/review; pending owner approval at capture"
+    },
+    {
+      "id": "40dad9bb6e0e167574ab56b977725e6207d26c3b",
+      "author_date": "2026-10-16T18:03:29+07:00",
+      "title": "docs: correct G1 new-protocol and submission acceptance",
+      "scope": "Revision 1.1 acceptance correction; not itself gate approval"
+    },
+    {
+      "id": "8c6c4b8af6b7873207b591cd9059d3e01b3618d6",
+      "author_date": "2026-10-16T19:07:33+07:00",
+      "title": "docs: record owner approval of provisional G1 baseline",
+      "scope": "Owner approval addendum; G2 comparison authorized"
+    },
+    {
+      "id": "7c7e1993f3110683ea5c5186261945334c9e4e95",
+      "author_date": "2026-11-10T22:40:50+07:00",
+      "title": "G2 gate accepted by owner: ADR-001/002/003 accepted, info.yaml tiles 8x4, cmos5l branch deleted, acceptance recorded [skip ci]",
+      "scope": "Later-stage owner baseline; listed solely to qualify historical G1 6x4/undecided-architecture statements"
+    }
+  ],
+  "git_reads": [
+    {
+      "command": "git rev-parse HEAD",
+      "exit_code": 0,
+      "output": "sources-g1/git-01.txt"
+    },
+    {
+      "command": "git log --all --date=iso-strict --format=\"%H%x09%aI%x09%cI%x09%s\" -- docs/g1-approval.md docs/g1-correction.md docs/g1-decisions.md docs/g1-owner-report.md docs/g1-review.md docs/requirements.md docs/workloads.md docs/interfaces.md docs/resource-budgets.md docs/verification-plan.md docs/reset-recovery.md evidence/G1",
+      "exit_code": 0,
+      "output": "sources-g1/git-02.txt"
+    },
+    {
+      "command": "git show --no-patch --format=fuller 606f60e96d4b3008a1b0130a540fc6216d996f38 8efdccdf64bfc7c5a9056a0f3e21fa7d680ef632 40dad9bb6e0e167574ab56b977725e6207d26c3b 8c6c4b8af6b7873207b591cd9059d3e01b3618d6",
+      "exit_code": 0,
+      "output": "sources-g1/git-03.txt"
+    },
+    {
+      "command": "git log --all --date=iso-strict --format=\"%H%x09%aI%x09%s\" -- docs/change-record.md",
+      "exit_code": 0,
+      "output": "sources-g1/git-04.txt"
+    }
+  ],
+  "local_source_manifest": "sources-g1/local-source-manifest.json",
+  "work_packages": [
+    {
+      "id": "G1.01",
+      "title": "Baseline requirements and scope classes",
+      "notion_page_id": "3f8c71b6-0183-8158-a5ec-cd8d8297b5d1",
+      "notion_url": "https://app.notion.com/p/3f8c71b601838158a5eccd8d8297b5d1?pvs=204",
+      "notion_source_path": "sources-g1/G1.01-notion-raw-response.json",
+      "notion_page_last_edited_at": "2026-10-30T10:03:15.980Z",
+      "notion_verification_metadata": {
+        "state": "unverified"
+      },
+      "live_notion_properties": {
+        "Acceptance": "Every entry has a basis and priority; UART/SPI/I2C target rates are explicitly project choices; stretch work deferred unless approved.",
+        "Dependency IDs": "G0.01",
+        "Estimate h": 3,
+        "Evidence": "https://app.notion.com/p/3f8c71b601838158a5eccd8d8297b5d1",
+        "Gate critical": "__YES__",
+        "Output": "Reviewed requirement classification and initial scope/exclusions.",
+        "Owner": [
+          "user://39bd872b-594c-81e0-964f-0002fcb402bc"
+        ],
+        "Priority": "P0 Baseline",
+        "Problem": "Competition obligations, engineering targets and optional features can be confused.",
+        "Requirements": [
+          "https://app.notion.com/p/3f8c71b6018381b09fe7cb543ce35bb7",
+          "https://app.notion.com/p/3f8c71b601838196aedee29ceb6a9892",
+          "https://app.notion.com/p/3f8c71b60183818c9737e507a73cfbe8"
+        ],
+        "Stage": [
+          "https://app.notion.com/p/3f8c71b60183813f8f19d0e1dd20e397"
+        ],
+        "Status": "Done",
+        "Task": "G1.01 — Baseline requirements and scope classes",
+        "Task ID": "G1.01",
+        "Track": "Requirements",
+        "date:Finish:is_datetime": 0,
+        "date:Finish:start": "2026-10-16",
+        "date:Start:is_datetime": 0,
+        "date:Start:start": "2026-10-15",
+        "url": "https://app.notion.com/p/3f8c71b601838158a5eccd8d8297b5d1"
+      },
+      "stale_or_schedule_properties": {
+        "start": "2026-10-15",
+        "finish": "2026-10-16",
+        "interpretation": "Retained schedule, not evidence of actual start/completion; actual owner scope approval 2026-10-15 for G1.01 and provisional G1 approval 2026-10-16. Status Done is accurate only for specification/review deliverable, not design verification.",
+        "retained_pending_review_prose": "Historical draft/correction text superseded in approval disposition by current owner decision; do not silently rewrite."
+      },
+      "prior_progression": [
+        {
+          "date": "2026-10-15",
+          "date_basis": "Date explicit in source prose/run record; Git timestamp separately recorded when supplied",
+          "event": "Review draft prepared and locally committed; 28-row classification and 9 structural checks; owner approval still pending in snapshot.",
+          "kind": "self_review",
+          "commit": "606f60e96d4b3008a1b0130a540fc6216d996f38",
+          "evidence_paths": [
+            "docs/requirements.md",
+            "evidence/G1/g101-2026-10-15/document-checks.json"
+          ]
+        },
+        {
+          "date": "2026-10-15",
+          "date_basis": "Date explicit in source prose/run record; Git timestamp separately recorded when supplied",
+          "event": "Owner explicitly accepted classification/scope: “ok, approve, whats next step?”; G1.01 Done. Date and reply evidenced in live card, not a separate local approval commit.",
+          "kind": "owner_acceptance",
+          "commit": null,
+          "evidence_paths": [
+            "evidence/tracking/g1-to-g4-history-2026-11-17/sources-g1/G1.01-notion-raw-response.json"
+          ]
+        },
+        {
+          "date": "2026-10-16",
+          "date_basis": "Date explicit in source prose/run record; Git timestamp separately recorded when supplied",
+          "event": "User-requested revision 1.1 acceptance correction: genuinely new protocol distinct from UART/SPI/I2C after hardware/interface freeze; V02 linked to V24 final G5 closure; team/entry and one-entry-per-team release checks. No numeric/design constant or hardware changes; G1.01 remains Done, other G1 tasks still Review at correction capture.",
+          "kind": "acceptance_plan_correction",
+          "commit": "40dad9bb6e0e167574ab56b977725e6207d26c3b",
+          "evidence_paths": [
+            "docs/g1-correction.md",
+            "evidence/G1/correction-2026-10-16/correction-validation.json",
+            "evidence/G1/correction-2026-10-16/run-record.json"
+          ]
+        },
+        {
+          "date": "2026-10-16",
+          "date_basis": "Date explicit in source prose/run record; Git timestamp separately recorded when supplied",
+          "event": "Owner final “ok approve”: approve provisional G1 baseline and proceed to G2 comparison; G1.01 remains Done, G1.02–G1.07 Done for specification/review deliverables and G1 Passed with conditions. Owner decision date explicit; approval record committed at 19:07:33+07:00.",
+          "kind": "owner_acceptance",
+          "commit": "8c6c4b8af6b7873207b591cd9059d3e01b3618d6",
+          "evidence_paths": [
+            "docs/g1-approval.md",
+            "evidence/G1/approval-2026-10-16/approval-checks.json",
+            "evidence/G1/approval-2026-10-16/notion-readback.json"
+          ]
+        },
+        {
+          "date": "2026-10-30",
+          "date_basis": "Date explicit in live G1 stage model-first annotation; task card carries corresponding undated method notice. Not a new completion date.",
+          "event": "Live page retains current-design-method/model-first annotation. It preserves existing completion evidence and approval, and explicitly does not retroactively validate that evidence.",
+          "kind": "method_annotation",
+          "commit": null,
+          "evidence_paths": [
+            "evidence/tracking/g1-to-g4-history-2026-11-17/sources-g1/G1.01-notion-raw-response.json",
+            "evidence/tracking/g1-to-g4-history-2026-11-17/sources-g1/G1-notion-raw-response.json"
+          ]
+        },
+        {
+          "date": "2026-11-17",
+          "date_basis": "Date explicit in source prose/run record; Git timestamp separately recorded when supplied",
+          "event": "Documentation-only history audit fetched live card, read historical evidence and read-only Git history. No design tests, git writes, Notion writes, engineering acceptance or numerical changes.",
+          "kind": "documentation_audit",
+          "commit": null,
+          "evidence_paths": [
+            "evidence/tracking/g1-to-g4-history-2026-11-17/sources-g1/G1.01-notion-raw-response.json",
+            "evidence/tracking/g1-to-g4-history-2026-11-17/sources-g1/git-02.txt"
+          ]
+        }
+      ],
+      "actual_current_evidence_and_status": {
+        "deliverable_result": "Classified all 28 requirements: 9 Competition, 6 Project target, 12 Engineering control, 1 Stretch; priorities 26 Must, 1 Should, 1 Could. Preserved UART 8N1 TX/RX 115200, SPI controller modes 0–3 1MHz, I2C 7-bit controller 100/400kHz, one active protocol, at least three architecture candidates and deferred stretch. Rates are project choices, not organizer mandates or measured achievements.",
+        "notion_status": "Done",
+        "owner_acceptance": {
+          "date": "2026-10-15",
+          "scope": "Owner accepted G1 on 2026-10-16 only as a provisional specification baseline for G2 comparison. G1.01 had separate scope approval on 2026-10-15. Approval is not hardware verification, independent human certification, hardware/interface freeze, or public-release permission.",
+          "evidence": [
+            "docs/g1-approval.md",
+            "evidence/G1/approval-2026-10-16/approval-checks.json",
+            "evidence/G1/approval-2026-10-16/notion-readback.json",
+            "sources-g1/G1.01-notion-raw-response.json"
+          ]
+        },
+        "self_review": "Prime Agent document self-review plus separate read-only AI source/technical reviews. R1–R9 and held-STOP partial-RX wording closed at specification level. No agreed outside human reviewer or generated-test human-review closure evidenced by G1.",
+        "actual_test_evidence": {
+          "at_g1_capture": "Stored results only: G1.01 9/9 structural checks; revision 1.0 27/27 document/arithmetic/preservation checks; revision 1.1 12/12 corrected document/readback/preservation checks. No G1 protocol simulation, formal proof, synthesis, route, precheck, ChipSim job, pad or silicon measurement. Not rerun in this documentation audit.",
+          "historical_design_verification_status": "All 28 Not run in approval readback and G1 matrices at capture; later-stage evidence not re-audited here.",
+          "evidence_paths": [
+            "evidence/G1/g101-2026-10-15/document-checks.json",
+            "evidence/G1/specification-2026-10-16/document-validation.json",
+            "evidence/G1/correction-2026-10-16/correction-validation.json",
+            "evidence/G1/approval-2026-10-16/approval-checks.json"
+          ]
+        },
+        "limitations": [
+          "Original approved snapshot allowed an additional protocol OR materially different baseline case; revision 1.1 supersedes that weaker alternative without rewriting snapshot 606f60e. Requirement priority/approval/verification are distinct.",
+          "Original FAQ/source and 6x4/pad limits are historical; later rule/allocation changes are not retroactive verification."
+        ]
+      },
+      "artifact_paths": [
+        {
+          "repo_relative_path": "docs/requirements.md",
+          "absolute_path": "/home/dev/protocol-emulator-asic-qwen/docs/requirements.md",
+          "report_copy_path": "sources-g1/local/docs/requirements.md",
+          "exists_at_audit": true
+        },
+        {
+          "repo_relative_path": "evidence/G1/g101-2026-10-15/classification-snapshot.json",
+          "absolute_path": "/home/dev/protocol-emulator-asic-qwen/evidence/G1/g101-2026-10-15/classification-snapshot.json",
+          "report_copy_path": "sources-g1/local/evidence/G1/g101-2026-10-15/classification-snapshot.json",
+          "exists_at_audit": true
+        },
+        {
+          "repo_relative_path": "evidence/G1/g101-2026-10-15/document-checks.json",
+          "absolute_path": "/home/dev/protocol-emulator-asic-qwen/evidence/G1/g101-2026-10-15/document-checks.json",
+          "report_copy_path": "sources-g1/local/evidence/G1/g101-2026-10-15/document-checks.json",
+          "exists_at_audit": true
+        },
+        {
+          "repo_relative_path": "evidence/G1/g101-2026-10-15/source-tool-audit.md",
+          "absolute_path": "/home/dev/protocol-emulator-asic-qwen/evidence/G1/g101-2026-10-15/source-tool-audit.md",
+          "report_copy_path": "sources-g1/local/evidence/G1/g101-2026-10-15/source-tool-audit.md",
+          "exists_at_audit": true
+        },
+        {
+          "repo_relative_path": "evidence/G1/g101-2026-10-15/sha256-manifest.json",
+          "absolute_path": "/home/dev/protocol-emulator-asic-qwen/evidence/G1/g101-2026-10-15/sha256-manifest.json",
+          "report_copy_path": "sources-g1/local/evidence/G1/g101-2026-10-15/sha256-manifest.json",
+          "exists_at_audit": true
+        },
+        {
+          "repo_relative_path": "docs/g1-correction.md",
+          "absolute_path": "/home/dev/protocol-emulator-asic-qwen/docs/g1-correction.md",
+          "report_copy_path": "sources-g1/local/docs/g1-correction.md",
+          "exists_at_audit": true
+        }
+      ],
+      "next_or_blocked": [
+        "Keep revision 1.1 genuinely-new-protocol acceptance and deferred stretch boundary in later evidence; do not use the older OR alternative to close V24.",
+        "No G1.01 documentation blocker remains evidenced; implementation and source/release qualification belong to later stages."
+      ],
+      "freeze_and_approval_qualifications": "No hardware/interface freeze or held-out protocol selection occurred in G1. Revision 1.1 requires selection of a previously unimplemented protocol distinct from UART/SPI/I2C only after G4 hardware/interface freeze (RTL, synthesis parameters, mapped hardware and loader/interface hashes), with independent data/pin timing checks and final V24 closure at G5. A failed hardware-changing attempt requires preservation, re-freeze and selection of a different unimplemented protocol."
+    },
+    {
+      "id": "G1.02",
+      "title": "Extract protocol timing and environment contracts",
+      "notion_page_id": "3f8c71b6-0183-81ee-a3b5-cfa5c7c1f573",
+      "notion_url": "https://app.notion.com/p/3f8c71b6018381eea3b5cfa5c7c1f573?pvs=204",
+      "notion_source_path": "sources-g1/G1.02-notion-raw-response.json",
+      "notion_page_last_edited_at": "2026-10-30T10:03:17.032Z",
+      "notion_verification_metadata": {
+        "state": "unverified"
+      },
+      "live_notion_properties": {
+        "Acceptance": "Specify pulse/setup/hold/response limits, UART tolerance, SPI external-device timing and I2C stretching/pull-ups; close timing TBDs needed for architecture.",
+        "Dependency IDs": "G1.01",
+        "Estimate h": 4,
+        "Evidence": "https://app.notion.com/p/3f8c71b601838184bd7ee889555e06d6",
+        "Gate critical": "__YES__",
+        "Output": "Versioned UART, SPI and I2C operating-case tables with source sections.",
+        "Owner": [
+          "user://39bd872b-594c-81e0-964f-0002fcb402bc"
+        ],
+        "Priority": "P0 Baseline",
+        "Problem": "A named protocol and bit rate do not define the required pin timing.",
+        "Requirements": [
+          "https://app.notion.com/p/3f8c71b6018381ca91d8d46a58e843a5",
+          "https://app.notion.com/p/3f8c71b6018381ed9880e8d9caa9cb2c",
+          "https://app.notion.com/p/3f8c71b6018381579a13fbd91aeb194b",
+          "https://app.notion.com/p/3f8c71b6018381a1a03df49cc025cda9"
+        ],
+        "Stage": [
+          "https://app.notion.com/p/3f8c71b60183813f8f19d0e1dd20e397"
+        ],
+        "Status": "Done",
+        "Task": "G1.02 — Extract protocol timing and environment contracts",
+        "Task ID": "G1.02",
+        "Track": "Requirements",
+        "date:Finish:is_datetime": 0,
+        "date:Finish:start": "2026-10-20",
+        "date:Start:is_datetime": 0,
+        "date:Start:start": "2026-10-17",
+        "url": "https://app.notion.com/p/3f8c71b6018381eea3b5cfa5c7c1f573"
+      },
+      "stale_or_schedule_properties": {
+        "start": "2026-10-17",
+        "finish": "2026-10-20",
+        "interpretation": "Retained schedule, not evidence of actual start/completion; actual owner scope approval 2026-10-15 for G1.01 and provisional G1 approval 2026-10-16. Status Done is accurate only for specification/review deliverable, not design verification.",
+        "retained_pending_review_prose": "Historical draft/correction text superseded in approval disposition by current owner decision; do not silently rewrite."
+      },
+      "prior_progression": [
+        {
+          "date": "2026-10-16",
+          "date_basis": "Date explicit in source prose/run record; Git timestamp separately recorded when supplied",
+          "event": "Defined bounded UART TX/RX, four SPI modes and Standard/Fast I2C wire/environment contracts from primary sources. UART tolerance/jitter and phase budget; TI MSP430FR2433 SPI peer with inverse UCCKPH mapping, 1MHz within-byte clock and 10–11us byte gaps; I2C 7-bit write/read/combined, ACK/NACK/repeated start, open-drain/pull-ups, 1ms per-stretch and 50ms aggregate limits. Finite 1–16 data bytes, combined I2C total ≤16. Revision 1.0 delivered for owner review; G1.02–G1.07 Review, not yet accepted.",
+          "kind": "specification_deliverable",
+          "commit": "8efdccdf64bfc7c5a9056a0f3e21fa7d680ef632",
+          "evidence_paths": [
+            "docs/workloads.md",
+            "evidence/G1/specification-2026-10-16/document-validation.json",
+            "evidence/G1/specification-2026-10-16/run-record.json",
+            "evidence/G1/specification-2026-10-16/notion-publication-readback.json"
+          ]
+        },
+        {
+          "date": "2026-10-16",
+          "date_basis": "Date explicit in source prose/run record; Git timestamp separately recorded when supplied",
+          "event": "User-requested revision 1.1 acceptance correction: genuinely new protocol distinct from UART/SPI/I2C after hardware/interface freeze; V02 linked to V24 final G5 closure; team/entry and one-entry-per-team release checks. No numeric/design constant or hardware changes; G1.01 remains Done, other G1 tasks still Review at correction capture.",
+          "kind": "acceptance_plan_correction",
+          "commit": "40dad9bb6e0e167574ab56b977725e6207d26c3b",
+          "evidence_paths": [
+            "docs/g1-correction.md",
+            "evidence/G1/correction-2026-10-16/correction-validation.json",
+            "evidence/G1/correction-2026-10-16/run-record.json"
+          ]
+        },
+        {
+          "date": "2026-10-16",
+          "date_basis": "Date explicit in source prose/run record; Git timestamp separately recorded when supplied",
+          "event": "Owner final “ok approve”: approve provisional G1 baseline and proceed to G2 comparison; G1.01 remains Done, G1.02–G1.07 Done for specification/review deliverables and G1 Passed with conditions. Owner decision date explicit; approval record committed at 19:07:33+07:00.",
+          "kind": "owner_acceptance",
+          "commit": "8c6c4b8af6b7873207b591cd9059d3e01b3618d6",
+          "evidence_paths": [
+            "docs/g1-approval.md",
+            "evidence/G1/approval-2026-10-16/approval-checks.json",
+            "evidence/G1/approval-2026-10-16/notion-readback.json"
+          ]
+        },
+        {
+          "date": "2026-10-30",
+          "date_basis": "Date explicit in live G1 stage model-first annotation; task card carries corresponding undated method notice. Not a new completion date.",
+          "event": "Live page retains current-design-method/model-first annotation. It preserves existing completion evidence and approval, and explicitly does not retroactively validate that evidence.",
+          "kind": "method_annotation",
+          "commit": null,
+          "evidence_paths": [
+            "evidence/tracking/g1-to-g4-history-2026-11-17/sources-g1/G1.02-notion-raw-response.json",
+            "evidence/tracking/g1-to-g4-history-2026-11-17/sources-g1/G1-notion-raw-response.json"
+          ]
+        },
+        {
+          "date": "2026-11-17",
+          "date_basis": "Date explicit in source prose/run record; Git timestamp separately recorded when supplied",
+          "event": "Documentation-only history audit fetched live card, read historical evidence and read-only Git history. No design tests, git writes, Notion writes, engineering acceptance or numerical changes.",
+          "kind": "documentation_audit",
+          "commit": null,
+          "evidence_paths": [
+            "evidence/tracking/g1-to-g4-history-2026-11-17/sources-g1/G1.02-notion-raw-response.json",
+            "evidence/tracking/g1-to-g4-history-2026-11-17/sources-g1/git-02.txt"
+          ]
+        }
+      ],
+      "actual_current_evidence_and_status": {
+        "deliverable_result": "Defined bounded UART TX/RX, four SPI modes and Standard/Fast I2C wire/environment contracts from primary sources. UART tolerance/jitter and phase budget; TI MSP430FR2433 SPI peer with inverse UCCKPH mapping, 1MHz within-byte clock and 10–11us byte gaps; I2C 7-bit write/read/combined, ACK/NACK/repeated start, open-drain/pull-ups, 1ms per-stretch and 50ms aggregate limits. Finite 1–16 data bytes, combined I2C total ≤16.",
+        "notion_status": "Done",
+        "owner_acceptance": {
+          "date": "2026-10-16",
+          "scope": "Owner accepted G1 on 2026-10-16 only as a provisional specification baseline for G2 comparison. G1.01 had separate scope approval on 2026-10-15. Approval is not hardware verification, independent human certification, hardware/interface freeze, or public-release permission.",
+          "evidence": [
+            "docs/g1-approval.md",
+            "evidence/G1/approval-2026-10-16/approval-checks.json",
+            "evidence/G1/approval-2026-10-16/notion-readback.json",
+            "sources-g1/G1.02-notion-raw-response.json"
+          ]
+        },
+        "self_review": "Prime Agent document self-review plus separate read-only AI source/technical reviews. R1–R9 and held-STOP partial-RX wording closed at specification level. No agreed outside human reviewer or generated-test human-review closure evidenced by G1.",
+        "actual_test_evidence": {
+          "at_g1_capture": "Stored results only: G1.01 9/9 structural checks; revision 1.0 27/27 document/arithmetic/preservation checks; revision 1.1 12/12 corrected document/readback/preservation checks. No G1 protocol simulation, formal proof, synthesis, route, precheck, ChipSim job, pad or silicon measurement. Not rerun in this documentation audit.",
+          "historical_design_verification_status": "All 28 Not run in approval readback and G1 matrices at capture; later-stage evidence not re-audited here.",
+          "evidence_paths": [
+            "evidence/G1/specification-2026-10-16/document-validation.json",
+            "evidence/G1/correction-2026-10-16/correction-validation.json",
+            "evidence/G1/approval-2026-10-16/approval-checks.json"
+          ]
+        },
+        "limitations": [
+          "Timing arithmetic is conditional budgeting, not an implemented schedule, pad qualification or universal compatibility. I2C target rates are 95–100kHz / 380–400kHz, not an exact 400.000kHz guarantee.",
+          "Fast-I2C input-latency compensation across corners remains a G2 proof/rejection obligation. SPI 1MHz is within-byte, not sustained payload throughput. Selected peer firmware/readiness and board still need qualification."
+        ]
+      },
+      "artifact_paths": [
+        {
+          "repo_relative_path": "docs/workloads.md",
+          "absolute_path": "/home/dev/protocol-emulator-asic-qwen/docs/workloads.md",
+          "report_copy_path": "sources-g1/local/docs/workloads.md",
+          "exists_at_audit": true
+        },
+        {
+          "repo_relative_path": "evidence/G1/specification-2026-10-16/protocol-source-manifest.json",
+          "absolute_path": "/home/dev/protocol-emulator-asic-qwen/evidence/G1/specification-2026-10-16/protocol-source-manifest.json",
+          "report_copy_path": "sources-g1/local/evidence/G1/specification-2026-10-16/protocol-source-manifest.json",
+          "exists_at_audit": true
+        },
+        {
+          "repo_relative_path": "evidence/G1/specification-2026-10-16/protocol-source-retrieval-failures.json",
+          "absolute_path": "/home/dev/protocol-emulator-asic-qwen/evidence/G1/specification-2026-10-16/protocol-source-retrieval-failures.json",
+          "report_copy_path": "sources-g1/local/evidence/G1/specification-2026-10-16/protocol-source-retrieval-failures.json",
+          "exists_at_audit": true
+        },
+        {
+          "repo_relative_path": "evidence/G1/specification-2026-10-16/timing-values.json",
+          "absolute_path": "/home/dev/protocol-emulator-asic-qwen/evidence/G1/specification-2026-10-16/timing-values.json",
+          "report_copy_path": "sources-g1/local/evidence/G1/specification-2026-10-16/timing-values.json",
+          "exists_at_audit": true
+        },
+        {
+          "repo_relative_path": "evidence/G1/specification-2026-10-16/document-validation.json",
+          "absolute_path": "/home/dev/protocol-emulator-asic-qwen/evidence/G1/specification-2026-10-16/document-validation.json",
+          "report_copy_path": "sources-g1/local/evidence/G1/specification-2026-10-16/document-validation.json",
+          "exists_at_audit": true
+        }
+      ],
+      "next_or_blocked": [
+        "Later mappings must prove worst-case observation/output latency, jitter and scheduling against the accepted contracts; obtain pad/board/peer data before unconditional external-speed claims.",
+        "No G1.02 specification approval blocker remains; physical/implementation obligations are not closed by this audit."
+      ],
+      "freeze_and_approval_qualifications": "No hardware/interface freeze or held-out protocol selection occurred in G1. Revision 1.1 requires selection of a previously unimplemented protocol distinct from UART/SPI/I2C only after G4 hardware/interface freeze (RTL, synthesis parameters, mapped hardware and loader/interface hashes), with independent data/pin timing checks and final V24 closure at G5. A failed hardware-changing attempt requires preservation, re-freeze and selection of a different unimplemented protocol."
+    },
+    {
+      "id": "G1.03",
+      "title": "Specify host, pins and external components",
+      "notion_page_id": "3f8c71b6-0183-819a-9e32-e948f7ab0f4b",
+      "notion_url": "https://app.notion.com/p/3f8c71b60183819a9e32e948f7ab0f4b?pvs=204",
+      "notion_source_path": "sources-g1/G1.03-notion-raw-response.json",
+      "notion_page_last_edited_at": "2026-10-30T10:03:18.907Z",
+      "notion_verification_metadata": {
+        "state": "unverified"
+      },
+      "live_notion_properties": {
+        "Acceptance": "All pins allocated within budget; loader and execution behavior compatible; external parts and finite-transfer/service limits documented.",
+        "Dependency IDs": "G1.01",
+        "Estimate h": 3,
+        "Evidence": "https://app.notion.com/p/3f8c71b601838184bd7ee889555e06d6",
+        "Gate critical": "__YES__",
+        "Output": "System boundary, complete pin map and host-service contract.",
+        "Owner": [
+          "user://39bd872b-594c-81e0-964f-0002fcb402bc"
+        ],
+        "Priority": "P0 Baseline",
+        "Problem": "Programming traffic and external circuitry consume resources omitted from a core-only design.",
+        "Requirements": [
+          "https://app.notion.com/p/3f8c71b6018381949532c9c9240c00cf",
+          "https://app.notion.com/p/3f8c71b6018381ecb77de515089c1c30",
+          "https://app.notion.com/p/3f8c71b601838160b465c7183ff5d187"
+        ],
+        "Stage": [
+          "https://app.notion.com/p/3f8c71b60183813f8f19d0e1dd20e397"
+        ],
+        "Status": "Done",
+        "Task": "G1.03 — Specify host, pins and external components",
+        "Task ID": "G1.03",
+        "Track": "Requirements",
+        "date:Finish:is_datetime": 0,
+        "date:Finish:start": "2026-10-20",
+        "date:Start:is_datetime": 0,
+        "date:Start:start": "2026-10-19",
+        "url": "https://app.notion.com/p/3f8c71b60183819a9e32e948f7ab0f4b"
+      },
+      "stale_or_schedule_properties": {
+        "start": "2026-10-19",
+        "finish": "2026-10-20",
+        "interpretation": "Retained schedule, not evidence of actual start/completion; actual owner scope approval 2026-10-15 for G1.01 and provisional G1 approval 2026-10-16. Status Done is accurate only for specification/review deliverable, not design verification.",
+        "retained_pending_review_prose": "Historical draft/correction text superseded in approval disposition by current owner decision; do not silently rewrite."
+      },
+      "prior_progression": [
+        {
+          "date": "2026-10-16",
+          "date_basis": "Date explicit in source prose/run record; Git timestamp separately recorded when supplied",
+          "event": "Allocated 8 input/8 output/8 bidirectional pins plus clk/reset; dedicated synchronous 4-bit ready/valid host uses input/output buses and leaves all eight bidirectional pins generic for protocols. Defined CRC16 frames, generic BEGIN/WRITE/COMMIT/discovery, image/config masks, physical STOP, finite preload–run–read and TX16/RX16. No protocol-specific dispatcher or ISA selected at G1. Revision 1.0 delivered for owner review; G1.02–G1.07 Review, not yet accepted.",
+          "kind": "specification_deliverable",
+          "commit": "8efdccdf64bfc7c5a9056a0f3e21fa7d680ef632",
+          "evidence_paths": [
+            "docs/interfaces.md",
+            "evidence/G1/specification-2026-10-16/document-validation.json",
+            "evidence/G1/specification-2026-10-16/run-record.json",
+            "evidence/G1/specification-2026-10-16/notion-publication-readback.json"
+          ]
+        },
+        {
+          "date": "2026-10-16",
+          "date_basis": "Date explicit in source prose/run record; Git timestamp separately recorded when supplied",
+          "event": "User-requested revision 1.1 acceptance correction: genuinely new protocol distinct from UART/SPI/I2C after hardware/interface freeze; V02 linked to V24 final G5 closure; team/entry and one-entry-per-team release checks. No numeric/design constant or hardware changes; G1.01 remains Done, other G1 tasks still Review at correction capture.",
+          "kind": "acceptance_plan_correction",
+          "commit": "40dad9bb6e0e167574ab56b977725e6207d26c3b",
+          "evidence_paths": [
+            "docs/g1-correction.md",
+            "evidence/G1/correction-2026-10-16/correction-validation.json",
+            "evidence/G1/correction-2026-10-16/run-record.json"
+          ]
+        },
+        {
+          "date": "2026-10-16",
+          "date_basis": "Date explicit in source prose/run record; Git timestamp separately recorded when supplied",
+          "event": "Owner final “ok approve”: approve provisional G1 baseline and proceed to G2 comparison; G1.01 remains Done, G1.02–G1.07 Done for specification/review deliverables and G1 Passed with conditions. Owner decision date explicit; approval record committed at 19:07:33+07:00.",
+          "kind": "owner_acceptance",
+          "commit": "8c6c4b8af6b7873207b591cd9059d3e01b3618d6",
+          "evidence_paths": [
+            "docs/g1-approval.md",
+            "evidence/G1/approval-2026-10-16/approval-checks.json",
+            "evidence/G1/approval-2026-10-16/notion-readback.json"
+          ]
+        },
+        {
+          "date": "2026-10-30",
+          "date_basis": "Date explicit in live G1 stage model-first annotation; task card carries corresponding undated method notice. Not a new completion date.",
+          "event": "Live page retains current-design-method/model-first annotation. It preserves existing completion evidence and approval, and explicitly does not retroactively validate that evidence.",
+          "kind": "method_annotation",
+          "commit": null,
+          "evidence_paths": [
+            "evidence/tracking/g1-to-g4-history-2026-11-17/sources-g1/G1.03-notion-raw-response.json",
+            "evidence/tracking/g1-to-g4-history-2026-11-17/sources-g1/G1-notion-raw-response.json"
+          ]
+        },
+        {
+          "date": "2026-11-17",
+          "date_basis": "Date explicit in source prose/run record; Git timestamp separately recorded when supplied",
+          "event": "Documentation-only history audit fetched live card, read historical evidence and read-only Git history. No design tests, git writes, Notion writes, engineering acceptance or numerical changes.",
+          "kind": "documentation_audit",
+          "commit": null,
+          "evidence_paths": [
+            "evidence/tracking/g1-to-g4-history-2026-11-17/sources-g1/G1.03-notion-raw-response.json",
+            "evidence/tracking/g1-to-g4-history-2026-11-17/sources-g1/git-02.txt"
+          ]
+        }
+      ],
+      "actual_current_evidence_and_status": {
+        "deliverable_result": "Allocated 8 input/8 output/8 bidirectional pins plus clk/reset; dedicated synchronous 4-bit ready/valid host uses input/output buses and leaves all eight bidirectional pins generic for protocols. Defined CRC16 frames, generic BEGIN/WRITE/COMMIT/discovery, image/config masks, physical STOP, finite preload–run–read and TX16/RX16. No protocol-specific dispatcher or ISA selected at G1.",
+        "notion_status": "Done",
+        "owner_acceptance": {
+          "date": "2026-10-16",
+          "scope": "Owner accepted G1 on 2026-10-16 only as a provisional specification baseline for G2 comparison. G1.01 had separate scope approval on 2026-10-15. Approval is not hardware verification, independent human certification, hardware/interface freeze, or public-release permission.",
+          "evidence": [
+            "docs/g1-approval.md",
+            "evidence/G1/approval-2026-10-16/approval-checks.json",
+            "evidence/G1/approval-2026-10-16/notion-readback.json",
+            "sources-g1/G1.03-notion-raw-response.json"
+          ]
+        },
+        "self_review": "Prime Agent document self-review plus separate read-only AI source/technical reviews. R1–R9 and held-STOP partial-RX wording closed at specification level. No agreed outside human reviewer or generated-test human-review closure evidenced by G1.",
+        "actual_test_evidence": {
+          "at_g1_capture": "Stored results only: G1.01 9/9 structural checks; revision 1.0 27/27 document/arithmetic/preservation checks; revision 1.1 12/12 corrected document/readback/preservation checks. No G1 protocol simulation, formal proof, synthesis, route, precheck, ChipSim job, pad or silicon measurement. Not rerun in this documentation audit.",
+          "historical_design_verification_status": "All 28 Not run in approval readback and G1 matrices at capture; later-stage evidence not re-audited here.",
+          "evidence_paths": [
+            "evidence/G1/specification-2026-10-16/document-validation.json",
+            "evidence/G1/correction-2026-10-16/correction-validation.json",
+            "evidence/G1/approval-2026-10-16/approval-checks.json"
+          ]
+        },
+        "limitations": [
+          "This is a loader/host specification, not executed hardware or driver evidence. CRC16 addresses accidental corruption, not security or program liveness.",
+          "Local MCU/FPGA adapter owns bounded handshakes; an unscheduled PC and runtime refills are not part of the baseline. Exact electrical values remain conditional."
+        ]
+      },
+      "artifact_paths": [
+        {
+          "repo_relative_path": "docs/interfaces.md",
+          "absolute_path": "/home/dev/protocol-emulator-asic-qwen/docs/interfaces.md",
+          "report_copy_path": "sources-g1/local/docs/interfaces.md",
+          "exists_at_audit": true
+        },
+        {
+          "repo_relative_path": "docs/reset-recovery.md",
+          "absolute_path": "/home/dev/protocol-emulator-asic-qwen/docs/reset-recovery.md",
+          "report_copy_path": "sources-g1/local/docs/reset-recovery.md",
+          "exists_at_audit": true
+        },
+        {
+          "repo_relative_path": "evidence/G1/specification-2026-10-16/document-validation.json",
+          "absolute_path": "/home/dev/protocol-emulator-asic-qwen/evidence/G1/specification-2026-10-16/document-validation.json",
+          "report_copy_path": "sources-g1/local/evidence/G1/specification-2026-10-16/document-validation.json",
+          "exists_at_audit": true
+        },
+        {
+          "repo_relative_path": "evidence/G1/specification-2026-10-16/integration-review-closure.md",
+          "absolute_path": "/home/dev/protocol-emulator-asic-qwen/evidence/G1/specification-2026-10-16/integration-review-closure.md",
+          "report_copy_path": "sources-g1/local/evidence/G1/specification-2026-10-16/integration-review-closure.md",
+          "exists_at_audit": true
+        }
+      ],
+      "next_or_blocked": [
+        "Later implementation must test valid/invalid image commits, pin allocation, host pauses/backpressure, partial responses and STOP/reset behavior.",
+        "Preserve generic loader/hardware invariance for the future held-out protocol. No G1.03 document blocker remains."
+      ],
+      "freeze_and_approval_qualifications": "No hardware/interface freeze or held-out protocol selection occurred in G1. Revision 1.1 requires selection of a previously unimplemented protocol distinct from UART/SPI/I2C only after G4 hardware/interface freeze (RTL, synthesis parameters, mapped hardware and loader/interface hashes), with independent data/pin timing checks and final V24 closure at G5. A failed hardware-changing attempt requires preservation, re-freeze and selection of a different unimplemented protocol."
+    },
+    {
+      "id": "G1.04",
+      "title": "Set resource budgets and resolve architecture blockers",
+      "notion_page_id": "3f8c71b6-0183-81d1-9a89-f113bc6b4ad4",
+      "notion_url": "https://app.notion.com/p/3f8c71b6018381d19a89f113bc6b4ad4?pvs=204",
+      "notion_source_path": "sources-g1/G1.04-notion-raw-response.json",
+      "notion_page_last_edited_at": "2026-10-30T10:03:20.048Z",
+      "notion_verification_metadata": {
+        "state": "unverified"
+      },
+      "live_notion_properties": {
+        "Acceptance": "Declare memory exploration limits and timing targets; do not invent achieved clock or pad numbers; assign each blocking unknown a resolution path.",
+        "Dependency IDs": "G1.02, G1.03, G0.06",
+        "Estimate h": 3,
+        "Evidence": "https://app.notion.com/p/3f8c71b601838184bd7ee889555e06d6",
+        "Gate critical": "__YES__",
+        "Output": "Resource/assumptions table and prioritized TBD/risk list.",
+        "Owner": [
+          "user://39bd872b-594c-81e0-964f-0002fcb402bc"
+        ],
+        "Priority": "P0 Baseline",
+        "Problem": "Unbounded memory, clock and external-latency assumptions can invalidate every candidate.",
+        "Requirements": [
+          "https://app.notion.com/p/3f8c71b6018381f79f2efe65694da989",
+          "https://app.notion.com/p/3f8c71b601838157981ad507a0bf0996",
+          "https://app.notion.com/p/3f8c71b601838146a464cd4fbd2da9d7"
+        ],
+        "Stage": [
+          "https://app.notion.com/p/3f8c71b60183813f8f19d0e1dd20e397"
+        ],
+        "Status": "Done",
+        "Task": "G1.04 — Set resource budgets and resolve architecture blockers",
+        "Task ID": "G1.04",
+        "Track": "Architecture",
+        "date:Finish:is_datetime": 0,
+        "date:Finish:start": "2026-10-21",
+        "date:Start:is_datetime": 0,
+        "date:Start:start": "2026-10-21",
+        "url": "https://app.notion.com/p/3f8c71b6018381d19a89f113bc6b4ad4"
+      },
+      "stale_or_schedule_properties": {
+        "start": "2026-10-21",
+        "finish": "2026-10-21",
+        "interpretation": "Retained schedule, not evidence of actual start/completion; actual owner scope approval 2026-10-15 for G1.01 and provisional G1 approval 2026-10-16. Status Done is accurate only for specification/review deliverable, not design verification.",
+        "retained_pending_review_prose": "Historical draft/correction text superseded in approval disposition by current owner decision; do not silently rewrite."
+      },
+      "prior_progression": [
+        {
+          "date": "2026-10-16",
+          "date_basis": "Date explicit in source prose/run record; Git timestamp separately recorded when supplied",
+          "event": "Set provisional fair-comparison envelope: 20MHz ±100ppm; image exploration 128–256B (transport max 256B); TX16/RX16; up to 24B request + 24B response staging; finite register/timer accounting; 2,000,000-cycle run watchdog, 65,536-cycle host timeout, 22,000-cycle SCL wait. Initial total standard-cell objective ≤40% of usable area after reservations; whole-system costs include loading, memory, buffers, CDC and safety. Scoped external risks and owners instead of pretending them resolved. Revision 1.0 delivered for owner review; G1.02–G1.07 Review, not yet accepted.",
+          "kind": "specification_deliverable",
+          "commit": "8efdccdf64bfc7c5a9056a0f3e21fa7d680ef632",
+          "evidence_paths": [
+            "docs/resource-budgets.md",
+            "evidence/G1/specification-2026-10-16/document-validation.json",
+            "evidence/G1/specification-2026-10-16/run-record.json",
+            "evidence/G1/specification-2026-10-16/notion-publication-readback.json"
+          ]
+        },
+        {
+          "date": "2026-10-16",
+          "date_basis": "Date explicit in source prose/run record; Git timestamp separately recorded when supplied",
+          "event": "User-requested revision 1.1 acceptance correction: genuinely new protocol distinct from UART/SPI/I2C after hardware/interface freeze; V02 linked to V24 final G5 closure; team/entry and one-entry-per-team release checks. No numeric/design constant or hardware changes; G1.01 remains Done, other G1 tasks still Review at correction capture.",
+          "kind": "acceptance_plan_correction",
+          "commit": "40dad9bb6e0e167574ab56b977725e6207d26c3b",
+          "evidence_paths": [
+            "docs/g1-correction.md",
+            "evidence/G1/correction-2026-10-16/correction-validation.json",
+            "evidence/G1/correction-2026-10-16/run-record.json"
+          ]
+        },
+        {
+          "date": "2026-10-16",
+          "date_basis": "Date explicit in source prose/run record; Git timestamp separately recorded when supplied",
+          "event": "Owner final “ok approve”: approve provisional G1 baseline and proceed to G2 comparison; G1.01 remains Done, G1.02–G1.07 Done for specification/review deliverables and G1 Passed with conditions. Owner decision date explicit; approval record committed at 19:07:33+07:00.",
+          "kind": "owner_acceptance",
+          "commit": "8c6c4b8af6b7873207b591cd9059d3e01b3618d6",
+          "evidence_paths": [
+            "docs/g1-approval.md",
+            "evidence/G1/approval-2026-10-16/approval-checks.json",
+            "evidence/G1/approval-2026-10-16/notion-readback.json"
+          ]
+        },
+        {
+          "date": "2026-10-30",
+          "date_basis": "Date explicit in live G1 stage model-first annotation; task card carries corresponding undated method notice. Not a new completion date.",
+          "event": "Live page retains current-design-method/model-first annotation. It preserves existing completion evidence and approval, and explicitly does not retroactively validate that evidence.",
+          "kind": "method_annotation",
+          "commit": null,
+          "evidence_paths": [
+            "evidence/tracking/g1-to-g4-history-2026-11-17/sources-g1/G1.04-notion-raw-response.json",
+            "evidence/tracking/g1-to-g4-history-2026-11-17/sources-g1/G1-notion-raw-response.json"
+          ]
+        },
+        {
+          "date": "2026-11-17",
+          "date_basis": "Date explicit in source prose/run record; Git timestamp separately recorded when supplied",
+          "event": "Documentation-only history audit fetched live card, read historical evidence and read-only Git history. No design tests, git writes, Notion writes, engineering acceptance or numerical changes.",
+          "kind": "documentation_audit",
+          "commit": null,
+          "evidence_paths": [
+            "evidence/tracking/g1-to-g4-history-2026-11-17/sources-g1/G1.04-notion-raw-response.json",
+            "evidence/tracking/g1-to-g4-history-2026-11-17/sources-g1/git-02.txt"
+          ]
+        }
+      ],
+      "actual_current_evidence_and_status": {
+        "deliverable_result": "Set provisional fair-comparison envelope: 20MHz ±100ppm; image exploration 128–256B (transport max 256B); TX16/RX16; up to 24B request + 24B response staging; finite register/timer accounting; 2,000,000-cycle run watchdog, 65,536-cycle host timeout, 22,000-cycle SCL wait. Initial total standard-cell objective ≤40% of usable area after reservations; whole-system costs include loading, memory, buffers, CDC and safety. Scoped external risks and owners instead of pretending them resolved.",
+        "notion_status": "Done",
+        "owner_acceptance": {
+          "date": "2026-10-16",
+          "scope": "Owner accepted G1 on 2026-10-16 only as a provisional specification baseline for G2 comparison. G1.01 had separate scope approval on 2026-10-15. Approval is not hardware verification, independent human certification, hardware/interface freeze, or public-release permission.",
+          "evidence": [
+            "docs/g1-approval.md",
+            "evidence/G1/approval-2026-10-16/approval-checks.json",
+            "evidence/G1/approval-2026-10-16/notion-readback.json",
+            "sources-g1/G1.04-notion-raw-response.json"
+          ]
+        },
+        "self_review": "Prime Agent document self-review plus separate read-only AI source/technical reviews. R1–R9 and held-STOP partial-RX wording closed at specification level. No agreed outside human reviewer or generated-test human-review closure evidenced by G1.",
+        "actual_test_evidence": {
+          "at_g1_capture": "Stored results only: G1.01 9/9 structural checks; revision 1.0 27/27 document/arithmetic/preservation checks; revision 1.1 12/12 corrected document/readback/preservation checks. No G1 protocol simulation, formal proof, synthesis, route, precheck, ChipSim job, pad or silicon measurement. Not rerun in this documentation audit.",
+          "historical_design_verification_status": "All 28 Not run in approval readback and G1 matrices at capture; later-stage evidence not re-audited here.",
+          "evidence_paths": [
+            "evidence/G1/specification-2026-10-16/document-validation.json",
+            "evidence/G1/correction-2026-10-16/correction-validation.json",
+            "evidence/G1/approval-2026-10-16/approval-checks.json"
+          ]
+        },
+        "limitations": [
+          "Owner specifically qualified 20MHz, 128–256B, 16B buffers and 40% as temporary exploration targets, not permanent limits, achieved capacity, organizer limits or grounds to reject a useful candidate solely to preserve an unsupported estimate. A mismatch requires recorded review, not silent relaxation or a false pass.",
+          "G0 counter physical geometry and 1130.37um² cell area do not prove protocol-core fit/Fmax. Optional SRAM views are availability evidence, not macro qualification.",
+          "G1 6x4 geometry/allocation and architecture-undecided statements are historical; later owner-approved G2 baseline records 8x4/C128/FF storage on 2026-11-10."
+        ]
+      },
+      "artifact_paths": [
+        {
+          "repo_relative_path": "docs/resource-budgets.md",
+          "absolute_path": "/home/dev/protocol-emulator-asic-qwen/docs/resource-budgets.md",
+          "report_copy_path": "sources-g1/local/docs/resource-budgets.md",
+          "exists_at_audit": true
+        },
+        {
+          "repo_relative_path": "evidence/G1/specification-2026-10-16/project-bounds.json",
+          "absolute_path": "/home/dev/protocol-emulator-asic-qwen/evidence/G1/specification-2026-10-16/project-bounds.json",
+          "report_copy_path": "sources-g1/local/evidence/G1/specification-2026-10-16/project-bounds.json",
+          "exists_at_audit": true
+        },
+        {
+          "repo_relative_path": "evidence/G1/specification-2026-10-16/resource-calculations.json",
+          "absolute_path": "/home/dev/protocol-emulator-asic-qwen/evidence/G1/specification-2026-10-16/resource-calculations.json",
+          "report_copy_path": "sources-g1/local/evidence/G1/specification-2026-10-16/resource-calculations.json",
+          "exists_at_audit": true
+        },
+        {
+          "repo_relative_path": "evidence/G1/specification-2026-10-16/resource-source-audit.md",
+          "absolute_path": "/home/dev/protocol-emulator-asic-qwen/evidence/G1/specification-2026-10-16/resource-source-audit.md",
+          "report_copy_path": "sources-g1/local/evidence/G1/specification-2026-10-16/resource-source-audit.md",
+          "exists_at_audit": true
+        },
+        {
+          "repo_relative_path": "evidence/G1/specification-2026-10-16/sram-availability-only.json",
+          "absolute_path": "/home/dev/protocol-emulator-asic-qwen/evidence/G1/specification-2026-10-16/sram-availability-only.json",
+          "report_copy_path": "sources-g1/local/evidence/G1/specification-2026-10-16/sram-availability-only.json",
+          "exists_at_audit": true
+        },
+        {
+          "repo_relative_path": "docs/change-record.md",
+          "absolute_path": "/home/dev/protocol-emulator-asic-qwen/docs/change-record.md",
+          "report_copy_path": "sources-g1/local/docs/change-record.md",
+          "exists_at_audit": true
+        }
+      ],
+      "next_or_blocked": [
+        "Use later accepted G2 baseline for current implementation context, preserving old 6x4 evidence as historical. Continue whole-system physical/clock/memory/electrical qualification at its proper stages.",
+        "No G1.04 document blocker remains; numerical feasibility and physical closure were not proved by G1."
+      ],
+      "freeze_and_approval_qualifications": "No hardware/interface freeze or held-out protocol selection occurred in G1. Revision 1.1 requires selection of a previously unimplemented protocol distinct from UART/SPI/I2C only after G4 hardware/interface freeze (RTL, synthesis parameters, mapped hardware and loader/interface hashes), with independent data/pin timing checks and final V24 closure at G5. A failed hardware-changing attempt requires preservation, re-freeze and selection of a different unimplemented protocol."
+    },
+    {
+      "id": "G1.05",
+      "title": "Map requirements to verification obligations",
+      "notion_page_id": "3f8c71b6-0183-81f4-bab9-d6f1b270ecc3",
+      "notion_url": "https://app.notion.com/p/3f8c71b6018381f4bab9d6f1b270ecc3?pvs=204",
+      "notion_source_path": "sources-g1/G1.05-notion-raw-response.json",
+      "notion_page_last_edited_at": "2026-10-30T10:03:21.553Z",
+      "notion_verification_metadata": {
+        "state": "unverified"
+      },
+      "live_notion_properties": {
+        "Acceptance": "Every Must requirement has planned evidence, environment assumptions and acceptance criterion; formal targets and coverage exclusions are explicit.",
+        "Dependency IDs": "G1.04",
+        "Estimate h": 3,
+        "Evidence": "https://app.notion.com/p/3f8c71b601838184bd7ee889555e06d6",
+        "Gate critical": "__YES__",
+        "Output": "Verification plan with test/property IDs and independent-checker responsibilities.",
+        "Owner": [
+          "user://39bd872b-594c-81e0-964f-0002fcb402bc"
+        ],
+        "Priority": "P0 Baseline",
+        "Problem": "Features could be implemented without a measurable acceptance test.",
+        "Requirements": [
+          "https://app.notion.com/p/3f8c71b6018381f98ccbddf1be00009e",
+          "https://app.notion.com/p/3f8c71b601838154a85acdedbe315462"
+        ],
+        "Stage": [
+          "https://app.notion.com/p/3f8c71b60183813f8f19d0e1dd20e397"
+        ],
+        "Status": "Done",
+        "Task": "G1.05 — Map requirements to verification obligations",
+        "Task ID": "G1.05",
+        "Track": "Verification",
+        "date:Finish:is_datetime": 0,
+        "date:Finish:start": "2026-10-23",
+        "date:Start:is_datetime": 0,
+        "date:Start:start": "2026-10-22",
+        "url": "https://app.notion.com/p/3f8c71b6018381f4bab9d6f1b270ecc3"
+      },
+      "stale_or_schedule_properties": {
+        "start": "2026-10-22",
+        "finish": "2026-10-23",
+        "interpretation": "Retained schedule, not evidence of actual start/completion; actual owner scope approval 2026-10-15 for G1.01 and provisional G1 approval 2026-10-16. Status Done is accurate only for specification/review deliverable, not design verification.",
+        "retained_pending_review_prose": "Historical draft/correction text superseded in approval disposition by current owner decision; do not silently rewrite."
+      },
+      "prior_progression": [
+        {
+          "date": "2026-10-16",
+          "date_basis": "Date explicit in source prose/run record; Git timestamp separately recorded when supplied",
+          "event": "Mapped all 28 requirements including all 26 Must to method, environment, pass/fail/negative checks, test/property IDs and planned artifact paths. Separated architectural semantic model from contract-derived independent pin monitors. Planned directed corners, all byte values, reset/host/fault coverage, 10 seeded regressions ×100 applicable finite transfers, and Should formal targets P-VALID/P-BOUNDS/P-OE/P-STATE/P-STOP. Revision 1.1 tightened V02/V24 and submission V05/V07. Revision 1.0 delivered for owner review; G1.02–G1.07 Review, not yet accepted.",
+          "kind": "specification_deliverable",
+          "commit": "8efdccdf64bfc7c5a9056a0f3e21fa7d680ef632",
+          "evidence_paths": [
+            "docs/verification-plan.md",
+            "evidence/G1/specification-2026-10-16/document-validation.json",
+            "evidence/G1/specification-2026-10-16/run-record.json",
+            "evidence/G1/specification-2026-10-16/notion-publication-readback.json"
+          ]
+        },
+        {
+          "date": "2026-10-16",
+          "date_basis": "Date explicit in source prose/run record; Git timestamp separately recorded when supplied",
+          "event": "User-requested revision 1.1 acceptance correction: genuinely new protocol distinct from UART/SPI/I2C after hardware/interface freeze; V02 linked to V24 final G5 closure; team/entry and one-entry-per-team release checks. No numeric/design constant or hardware changes; G1.01 remains Done, other G1 tasks still Review at correction capture.",
+          "kind": "acceptance_plan_correction",
+          "commit": "40dad9bb6e0e167574ab56b977725e6207d26c3b",
+          "evidence_paths": [
+            "docs/g1-correction.md",
+            "evidence/G1/correction-2026-10-16/correction-validation.json",
+            "evidence/G1/correction-2026-10-16/run-record.json"
+          ]
+        },
+        {
+          "date": "2026-10-16",
+          "date_basis": "Date explicit in source prose/run record; Git timestamp separately recorded when supplied",
+          "event": "Owner final “ok approve”: approve provisional G1 baseline and proceed to G2 comparison; G1.01 remains Done, G1.02–G1.07 Done for specification/review deliverables and G1 Passed with conditions. Owner decision date explicit; approval record committed at 19:07:33+07:00.",
+          "kind": "owner_acceptance",
+          "commit": "8c6c4b8af6b7873207b591cd9059d3e01b3618d6",
+          "evidence_paths": [
+            "docs/g1-approval.md",
+            "evidence/G1/approval-2026-10-16/approval-checks.json",
+            "evidence/G1/approval-2026-10-16/notion-readback.json"
+          ]
+        },
+        {
+          "date": "2026-10-30",
+          "date_basis": "Date explicit in live G1 stage model-first annotation; task card carries corresponding undated method notice. Not a new completion date.",
+          "event": "Live page retains current-design-method/model-first annotation. It preserves existing completion evidence and approval, and explicitly does not retroactively validate that evidence.",
+          "kind": "method_annotation",
+          "commit": null,
+          "evidence_paths": [
+            "evidence/tracking/g1-to-g4-history-2026-11-17/sources-g1/G1.05-notion-raw-response.json",
+            "evidence/tracking/g1-to-g4-history-2026-11-17/sources-g1/G1-notion-raw-response.json"
+          ]
+        },
+        {
+          "date": "2026-11-17",
+          "date_basis": "Date explicit in source prose/run record; Git timestamp separately recorded when supplied",
+          "event": "Documentation-only history audit fetched live card, read historical evidence and read-only Git history. No design tests, git writes, Notion writes, engineering acceptance or numerical changes.",
+          "kind": "documentation_audit",
+          "commit": null,
+          "evidence_paths": [
+            "evidence/tracking/g1-to-g4-history-2026-11-17/sources-g1/G1.05-notion-raw-response.json",
+            "evidence/tracking/g1-to-g4-history-2026-11-17/sources-g1/git-02.txt"
+          ]
+        }
+      ],
+      "actual_current_evidence_and_status": {
+        "deliverable_result": "Mapped all 28 requirements including all 26 Must to method, environment, pass/fail/negative checks, test/property IDs and planned artifact paths. Separated architectural semantic model from contract-derived independent pin monitors. Planned directed corners, all byte values, reset/host/fault coverage, 10 seeded regressions ×100 applicable finite transfers, and Should formal targets P-VALID/P-BOUNDS/P-OE/P-STATE/P-STOP. Revision 1.1 tightened V02/V24 and submission V05/V07.",
+        "notion_status": "Done",
+        "owner_acceptance": {
+          "date": "2026-10-16",
+          "scope": "Owner accepted G1 on 2026-10-16 only as a provisional specification baseline for G2 comparison. G1.01 had separate scope approval on 2026-10-15. Approval is not hardware verification, independent human certification, hardware/interface freeze, or public-release permission.",
+          "evidence": [
+            "docs/g1-approval.md",
+            "evidence/G1/approval-2026-10-16/approval-checks.json",
+            "evidence/G1/approval-2026-10-16/notion-readback.json",
+            "sources-g1/G1.05-notion-raw-response.json"
+          ]
+        },
+        "self_review": "Prime Agent document self-review plus separate read-only AI source/technical reviews. R1–R9 and held-STOP partial-RX wording closed at specification level. No agreed outside human reviewer or generated-test human-review closure evidenced by G1.",
+        "actual_test_evidence": {
+          "at_g1_capture": "Stored results only: G1.01 9/9 structural checks; revision 1.0 27/27 document/arithmetic/preservation checks; revision 1.1 12/12 corrected document/readback/preservation checks. No G1 protocol simulation, formal proof, synthesis, route, precheck, ChipSim job, pad or silicon measurement. Not rerun in this documentation audit.",
+          "historical_design_verification_status": "All 28 Not run in approval readback and G1 matrices at capture; later-stage evidence not re-audited here.",
+          "evidence_paths": [
+            "evidence/G1/specification-2026-10-16/document-validation.json",
+            "evidence/G1/correction-2026-10-16/correction-validation.json",
+            "evidence/G1/approval-2026-10-16/approval-checks.json"
+          ]
+        },
+        "limitations": [
+          "A complete plan and planned seed count are not tests run or coverage achieved. G1 matrices/approval readback retain all 28 Not run states at capture; later G2–G4 results must be audited separately.",
+          "Revision 1.1 changed only REQ-002/005/007/024 acceptance; classifications, priorities and verification states preserved. First validator diagnostic retained four whitespace/range-glyph differences; narrow normalization led to 12/12, not a hardware fix.",
+          "Separate AI review is not human review; REQ-027 generated-code-test human review remains a release obligation."
+        ]
+      },
+      "artifact_paths": [
+        {
+          "repo_relative_path": "docs/verification-plan.md",
+          "absolute_path": "/home/dev/protocol-emulator-asic-qwen/docs/verification-plan.md",
+          "report_copy_path": "sources-g1/local/docs/verification-plan.md",
+          "exists_at_audit": true
+        },
+        {
+          "repo_relative_path": "evidence/G1/specification-2026-10-16/verification-matrix.json",
+          "absolute_path": "/home/dev/protocol-emulator-asic-qwen/evidence/G1/specification-2026-10-16/verification-matrix.json",
+          "report_copy_path": "sources-g1/local/evidence/G1/specification-2026-10-16/verification-matrix.json",
+          "exists_at_audit": true
+        },
+        {
+          "repo_relative_path": "evidence/G1/correction-2026-10-16/verification-matrix.json",
+          "absolute_path": "/home/dev/protocol-emulator-asic-qwen/evidence/G1/correction-2026-10-16/verification-matrix.json",
+          "report_copy_path": "sources-g1/local/evidence/G1/correction-2026-10-16/verification-matrix.json",
+          "exists_at_audit": true
+        },
+        {
+          "repo_relative_path": "evidence/G1/correction-2026-10-16/correction-validation.json",
+          "absolute_path": "/home/dev/protocol-emulator-asic-qwen/evidence/G1/correction-2026-10-16/correction-validation.json",
+          "report_copy_path": "sources-g1/local/evidence/G1/correction-2026-10-16/correction-validation.json",
+          "exists_at_audit": true
+        },
+        {
+          "repo_relative_path": "evidence/G1/correction-2026-10-16/correction-validation-initial.json",
+          "absolute_path": "/home/dev/protocol-emulator-asic-qwen/evidence/G1/correction-2026-10-16/correction-validation-initial.json",
+          "report_copy_path": "sources-g1/local/evidence/G1/correction-2026-10-16/correction-validation-initial.json",
+          "exists_at_audit": true
+        },
+        {
+          "repo_relative_path": "evidence/G1/correction-2026-10-16/independent-ai-review.md",
+          "absolute_path": "/home/dev/protocol-emulator-asic-qwen/evidence/G1/correction-2026-10-16/independent-ai-review.md",
+          "report_copy_path": "sources-g1/local/evidence/G1/correction-2026-10-16/independent-ai-review.md",
+          "exists_at_audit": true
+        },
+        {
+          "repo_relative_path": "evidence/G1/approval-2026-10-16/design-verification-readback.json",
+          "absolute_path": "/home/dev/protocol-emulator-asic-qwen/evidence/G1/approval-2026-10-16/design-verification-readback.json",
+          "report_copy_path": "sources-g1/local/evidence/G1/approval-2026-10-16/design-verification-readback.json",
+          "exists_at_audit": true
+        }
+      ],
+      "next_or_blocked": [
+        "Execute and trace independent checks in later stages; keep negative/unknown results and disclose checker coupling, exclusions and missing tools.",
+        "After actual freeze, select a genuinely new protocol and close V24 at G5; record team/entry identity and one-entry-per-team checks at G7. No new protocol was selected in G1."
+      ],
+      "freeze_and_approval_qualifications": "No hardware/interface freeze or held-out protocol selection occurred in G1. Revision 1.1 requires selection of a previously unimplemented protocol distinct from UART/SPI/I2C only after G4 hardware/interface freeze (RTL, synthesis parameters, mapped hardware and loader/interface hashes), with independent data/pin timing checks and final V24 closure at G5. A failed hardware-changing attempt requires preservation, re-freeze and selection of a different unimplemented protocol."
+    },
+    {
+      "id": "G1.06",
+      "title": "Define reset, invalid requests and recovery",
+      "notion_page_id": "3f8c71b6-0183-81e1-9e11-effc144a9cdc",
+      "notion_url": "https://app.notion.com/p/3f8c71b6018381e19e11effc144a9cdc?pvs=204",
+      "notion_source_path": "sources-g1/G1.06-notion-raw-response.json",
+      "notion_page_last_edited_at": "2026-10-30T10:03:22.590Z",
+      "notion_verification_metadata": {
+        "state": "unverified"
+      },
+      "live_notion_properties": {
+        "Acceptance": "Reset/load/run/stop/fault states have defined output enables and status; incomplete images cannot run; timeout and recovery policies testable.",
+        "Dependency IDs": "G1.03",
+        "Estimate h": 2,
+        "Evidence": "https://app.notion.com/p/3f8c71b601838184bd7ee889555e06d6",
+        "Gate critical": "__YES__",
+        "Output": "State-transition and fault-response specification.",
+        "Owner": [
+          "user://39bd872b-594c-81e0-964f-0002fcb402bc"
+        ],
+        "Priority": "P0 Baseline",
+        "Problem": "Undefined startup and faults can produce unintended pin activity or unknown execution.",
+        "Requirements": [
+          "https://app.notion.com/p/3f8c71b6018381e58549cf46b5867718",
+          "https://app.notion.com/p/3f8c71b60183815a8f33d3abfcf9167c",
+          "https://app.notion.com/p/3f8c71b60183815381a6db8c3c6b5594"
+        ],
+        "Stage": [
+          "https://app.notion.com/p/3f8c71b60183813f8f19d0e1dd20e397"
+        ],
+        "Status": "Done",
+        "Task": "G1.06 — Define reset, invalid requests and recovery",
+        "Task ID": "G1.06",
+        "Track": "Requirements",
+        "date:Finish:is_datetime": 0,
+        "date:Finish:start": "2026-10-24",
+        "date:Start:is_datetime": 0,
+        "date:Start:start": "2026-10-24",
+        "url": "https://app.notion.com/p/3f8c71b6018381e19e11effc144a9cdc"
+      },
+      "stale_or_schedule_properties": {
+        "start": "2026-10-24",
+        "finish": "2026-10-24",
+        "interpretation": "Retained schedule, not evidence of actual start/completion; actual owner scope approval 2026-10-15 for G1.01 and provisional G1 approval 2026-10-16. Status Done is accurate only for specification/review deliverable, not design verification.",
+        "retained_pending_review_prose": "Historical draft/correction text superseded in approval disposition by current owner decision; do not silently rewrite."
+      },
+      "prior_progression": [
+        {
+          "date": "2026-10-16",
+          "date_basis": "Date explicit in source prose/run record; Git timestamp separately recorded when supplied",
+          "event": "Defined reset/load/run/stop/fault lifecycle, image-valid/initialized-range gating, safe output enables, malformed-command versus semantic faults, priorities and tie-breaking, partial-result rules, independent physical STOP/watchdog and reload/recovery. Reset control/validity rather than all RAM words. STOP or severe faults invalidate execution; preserve only complete received bytes and mark interrupted results partial. Do not automatically drive high to clear an I2C bus. Revision 1.0 delivered for owner review; G1.02–G1.07 Review, not yet accepted.",
+          "kind": "specification_deliverable",
+          "commit": "8efdccdf64bfc7c5a9056a0f3e21fa7d680ef632",
+          "evidence_paths": [
+            "docs/reset-recovery.md",
+            "evidence/G1/specification-2026-10-16/document-validation.json",
+            "evidence/G1/specification-2026-10-16/run-record.json",
+            "evidence/G1/specification-2026-10-16/notion-publication-readback.json"
+          ]
+        },
+        {
+          "date": "2026-10-16",
+          "date_basis": "Date explicit in source prose/run record; Git timestamp separately recorded when supplied",
+          "event": "User-requested revision 1.1 acceptance correction: genuinely new protocol distinct from UART/SPI/I2C after hardware/interface freeze; V02 linked to V24 final G5 closure; team/entry and one-entry-per-team release checks. No numeric/design constant or hardware changes; G1.01 remains Done, other G1 tasks still Review at correction capture.",
+          "kind": "acceptance_plan_correction",
+          "commit": "40dad9bb6e0e167574ab56b977725e6207d26c3b",
+          "evidence_paths": [
+            "docs/g1-correction.md",
+            "evidence/G1/correction-2026-10-16/correction-validation.json",
+            "evidence/G1/correction-2026-10-16/run-record.json"
+          ]
+        },
+        {
+          "date": "2026-10-16",
+          "date_basis": "Date explicit in source prose/run record; Git timestamp separately recorded when supplied",
+          "event": "Owner final “ok approve”: approve provisional G1 baseline and proceed to G2 comparison; G1.01 remains Done, G1.02–G1.07 Done for specification/review deliverables and G1 Passed with conditions. Owner decision date explicit; approval record committed at 19:07:33+07:00.",
+          "kind": "owner_acceptance",
+          "commit": "8c6c4b8af6b7873207b591cd9059d3e01b3618d6",
+          "evidence_paths": [
+            "docs/g1-approval.md",
+            "evidence/G1/approval-2026-10-16/approval-checks.json",
+            "evidence/G1/approval-2026-10-16/notion-readback.json"
+          ]
+        },
+        {
+          "date": "2026-10-30",
+          "date_basis": "Date explicit in live G1 stage model-first annotation; task card carries corresponding undated method notice. Not a new completion date.",
+          "event": "Live page retains current-design-method/model-first annotation. It preserves existing completion evidence and approval, and explicitly does not retroactively validate that evidence.",
+          "kind": "method_annotation",
+          "commit": null,
+          "evidence_paths": [
+            "evidence/tracking/g1-to-g4-history-2026-11-17/sources-g1/G1.06-notion-raw-response.json",
+            "evidence/tracking/g1-to-g4-history-2026-11-17/sources-g1/G1-notion-raw-response.json"
+          ]
+        },
+        {
+          "date": "2026-11-17",
+          "date_basis": "Date explicit in source prose/run record; Git timestamp separately recorded when supplied",
+          "event": "Documentation-only history audit fetched live card, read historical evidence and read-only Git history. No design tests, git writes, Notion writes, engineering acceptance or numerical changes.",
+          "kind": "documentation_audit",
+          "commit": null,
+          "evidence_paths": [
+            "evidence/tracking/g1-to-g4-history-2026-11-17/sources-g1/G1.06-notion-raw-response.json",
+            "evidence/tracking/g1-to-g4-history-2026-11-17/sources-g1/git-02.txt"
+          ]
+        }
+      ],
+      "actual_current_evidence_and_status": {
+        "deliverable_result": "Defined reset/load/run/stop/fault lifecycle, image-valid/initialized-range gating, safe output enables, malformed-command versus semantic faults, priorities and tie-breaking, partial-result rules, independent physical STOP/watchdog and reload/recovery. Reset control/validity rather than all RAM words. STOP or severe faults invalidate execution; preserve only complete received bytes and mark interrupted results partial. Do not automatically drive high to clear an I2C bus.",
+        "notion_status": "Done",
+        "owner_acceptance": {
+          "date": "2026-10-16",
+          "scope": "Owner accepted G1 on 2026-10-16 only as a provisional specification baseline for G2 comparison. G1.01 had separate scope approval on 2026-10-15. Approval is not hardware verification, independent human certification, hardware/interface freeze, or public-release permission.",
+          "evidence": [
+            "docs/g1-approval.md",
+            "evidence/G1/approval-2026-10-16/approval-checks.json",
+            "evidence/G1/approval-2026-10-16/notion-readback.json",
+            "sources-g1/G1.06-notion-raw-response.json"
+          ]
+        },
+        "self_review": "Prime Agent document self-review plus separate read-only AI source/technical reviews. R1–R9 and held-STOP partial-RX wording closed at specification level. No agreed outside human reviewer or generated-test human-review closure evidenced by G1.",
+        "actual_test_evidence": {
+          "at_g1_capture": "Stored results only: G1.01 9/9 structural checks; revision 1.0 27/27 document/arithmetic/preservation checks; revision 1.1 12/12 corrected document/readback/preservation checks. No G1 protocol simulation, formal proof, synthesis, route, precheck, ChipSim job, pad or silicon measurement. Not rerun in this documentation audit.",
+          "historical_design_verification_status": "All 28 Not run in approval readback and G1 matrices at capture; later-stage evidence not re-audited here.",
+          "evidence_paths": [
+            "evidence/G1/specification-2026-10-16/document-validation.json",
+            "evidence/G1/correction-2026-10-16/correction-validation.json",
+            "evidence/G1/approval-2026-10-16/approval-checks.json"
+          ]
+        },
+        "limitations": [
+          "Specification consistency is not a simulated safety proof or physical reaction-time guarantee. STOP/synchronous timers require clock; clock loss needs asynchronous reset/selection isolation.",
+          "Emergency release need not finish a legal protocol waveform; SPI peer can need reset/reinitialization and external devices can need board recovery. Current numerical timeouts are provisional."
+        ]
+      },
+      "artifact_paths": [
+        {
+          "repo_relative_path": "docs/reset-recovery.md",
+          "absolute_path": "/home/dev/protocol-emulator-asic-qwen/docs/reset-recovery.md",
+          "report_copy_path": "sources-g1/local/docs/reset-recovery.md",
+          "exists_at_audit": true
+        },
+        {
+          "repo_relative_path": "docs/interfaces.md",
+          "absolute_path": "/home/dev/protocol-emulator-asic-qwen/docs/interfaces.md",
+          "report_copy_path": "sources-g1/local/docs/interfaces.md",
+          "exists_at_audit": true
+        },
+        {
+          "repo_relative_path": "evidence/G1/specification-2026-10-16/integration-review-findings.md",
+          "absolute_path": "/home/dev/protocol-emulator-asic-qwen/evidence/G1/specification-2026-10-16/integration-review-findings.md",
+          "report_copy_path": "sources-g1/local/evidence/G1/specification-2026-10-16/integration-review-findings.md",
+          "exists_at_audit": true
+        },
+        {
+          "repo_relative_path": "evidence/G1/specification-2026-10-16/integration-review-closure.md",
+          "absolute_path": "/home/dev/protocol-emulator-asic-qwen/evidence/G1/specification-2026-10-16/integration-review-closure.md",
+          "report_copy_path": "sources-g1/local/evidence/G1/specification-2026-10-16/integration-review-closure.md",
+          "exists_at_audit": true
+        },
+        {
+          "repo_relative_path": "evidence/G1/specification-2026-10-16/document-validation.json",
+          "absolute_path": "/home/dev/protocol-emulator-asic-qwen/evidence/G1/specification-2026-10-16/document-validation.json",
+          "report_copy_path": "sources-g1/local/evidence/G1/specification-2026-10-16/document-validation.json",
+          "exists_at_audit": true
+        }
+      ],
+      "next_or_blocked": [
+        "Later tests must exercise each lifecycle/fault path, output safe states, initialized ranges, illegal operations and timeouts with partial RX preserved.",
+        "Use clock-loss/reset isolation and external-device recovery assumptions explicitly. No G1.06 specification approval blocker remains."
+      ],
+      "freeze_and_approval_qualifications": "No hardware/interface freeze or held-out protocol selection occurred in G1. Revision 1.1 requires selection of a previously unimplemented protocol distinct from UART/SPI/I2C only after G4 hardware/interface freeze (RTL, synthesis parameters, mapped hardware and loader/interface hashes), with independent data/pin timing checks and final V24 closure at G5. A failed hardware-changing attempt requires preservation, re-freeze and selection of a different unimplemented protocol."
+    },
+    {
+      "id": "G1.07",
+      "title": "Conduct system requirements review",
+      "notion_page_id": "3f8c71b6-0183-8184-bd7e-e889555e06d6",
+      "notion_url": "https://app.notion.com/p/3f8c71b601838184bd7ee889555e06d6?pvs=204",
+      "notion_source_path": "sources-g1/G1.07-notion-raw-response.json",
+      "notion_page_last_edited_at": "2026-10-30T10:03:23.757Z",
+      "notion_verification_metadata": {
+        "state": "unverified"
+      },
+      "live_notion_properties": {
+        "Acceptance": "No architecture-blocking requirement TBD; workload boundaries and tests approved; open external risks scoped; no implementation/verification result falsely marked complete.",
+        "Dependency IDs": "G0.07, G1.02, G1.03, G1.04, G1.05, G1.06",
+        "Estimate h": 2,
+        "Evidence": "https://app.notion.com/p/3f8c71b601838184bd7ee889555e06d6",
+        "Gate critical": "__YES__",
+        "Output": "G1 review record and requirement baseline revision.",
+        "Owner": [
+          "user://39bd872b-594c-81e0-964f-0002fcb402bc"
+        ],
+        "Priority": "P0 Baseline",
+        "Problem": "Architecture exploration needs an approved and internally consistent baseline.",
+        "Requirements": [
+          "https://app.notion.com/p/3f8c71b601838182a613efd92c749c2b",
+          "https://app.notion.com/p/3f8c71b6018381f98ccbddf1be00009e"
+        ],
+        "Stage": [
+          "https://app.notion.com/p/3f8c71b60183813f8f19d0e1dd20e397"
+        ],
+        "Status": "Done",
+        "Task": "G1.07 — Conduct system requirements review",
+        "Task ID": "G1.07",
+        "Track": "Release",
+        "date:Finish:is_datetime": 0,
+        "date:Finish:start": "2026-10-25",
+        "date:Start:is_datetime": 0,
+        "date:Start:start": "2026-10-25",
+        "url": "https://app.notion.com/p/3f8c71b601838184bd7ee889555e06d6"
+      },
+      "stale_or_schedule_properties": {
+        "start": "2026-10-25",
+        "finish": "2026-10-25",
+        "interpretation": "Retained schedule, not evidence of actual start/completion; actual owner scope approval 2026-10-15 for G1.01 and provisional G1 approval 2026-10-16. Status Done is accurate only for specification/review deliverable, not design verification.",
+        "retained_pending_review_prose": "Historical draft/correction text superseded in approval disposition by current owner decision; do not silently rewrite."
+      },
+      "prior_progression": [
+        {
+          "date": "2026-10-16",
+          "date_basis": "Date explicit in source prose/run record; Git timestamp separately recorded when supplied",
+          "event": "Completed cross-document/source/numeric/pin/storage/fault/coverage review, per-step owner report and explicit approval request. Separate AI review first requested R1–R9 revisions; targeted rereview closed contract/report issues plus held-STOP partial-RX wording. Revision 1.1 fixed two acceptance-plan gaps and preserved the original package. Owner final “ok approve” accepted provisional G1 and G2 comparison; record committed separately. Revision 1.0 delivered for owner review; G1.02–G1.07 Review, not yet accepted.",
+          "kind": "specification_deliverable",
+          "commit": "8efdccdf64bfc7c5a9056a0f3e21fa7d680ef632",
+          "evidence_paths": [
+            "docs/g1-review.md",
+            "evidence/G1/specification-2026-10-16/document-validation.json",
+            "evidence/G1/specification-2026-10-16/run-record.json",
+            "evidence/G1/specification-2026-10-16/notion-publication-readback.json"
+          ]
+        },
+        {
+          "date": "2026-10-16",
+          "date_basis": "Date explicit in source prose/run record; Git timestamp separately recorded when supplied",
+          "event": "AI integration review requested correction of R1–R9; targeted review closed them and held-STOP partial-RX at specification/report level. Not human certification or execution evidence.",
+          "kind": "ai_review",
+          "commit": "8efdccdf64bfc7c5a9056a0f3e21fa7d680ef632",
+          "evidence_paths": [
+            "evidence/G1/specification-2026-10-16/integration-review-findings.md",
+            "evidence/G1/specification-2026-10-16/integration-review-closure.md"
+          ]
+        },
+        {
+          "date": "2026-10-16",
+          "date_basis": "Date explicit in source prose/run record; Git timestamp separately recorded when supplied",
+          "event": "User-requested revision 1.1 acceptance correction: genuinely new protocol distinct from UART/SPI/I2C after hardware/interface freeze; V02 linked to V24 final G5 closure; team/entry and one-entry-per-team release checks. No numeric/design constant or hardware changes; G1.01 remains Done, other G1 tasks still Review at correction capture.",
+          "kind": "acceptance_plan_correction",
+          "commit": "40dad9bb6e0e167574ab56b977725e6207d26c3b",
+          "evidence_paths": [
+            "docs/g1-correction.md",
+            "evidence/G1/correction-2026-10-16/correction-validation.json",
+            "evidence/G1/correction-2026-10-16/run-record.json"
+          ]
+        },
+        {
+          "date": "2026-10-16",
+          "date_basis": "Date explicit in source prose/run record; Git timestamp separately recorded when supplied",
+          "event": "Owner final “ok approve”: approve provisional G1 baseline and proceed to G2 comparison; G1.01 remains Done, G1.02–G1.07 Done for specification/review deliverables and G1 Passed with conditions. Owner decision date explicit; approval record committed at 19:07:33+07:00.",
+          "kind": "owner_acceptance",
+          "commit": "8c6c4b8af6b7873207b591cd9059d3e01b3618d6",
+          "evidence_paths": [
+            "docs/g1-approval.md",
+            "evidence/G1/approval-2026-10-16/approval-checks.json",
+            "evidence/G1/approval-2026-10-16/notion-readback.json"
+          ]
+        },
+        {
+          "date": "2026-10-30",
+          "date_basis": "Date explicit in live G1 stage model-first annotation; task card carries corresponding undated method notice. Not a new completion date.",
+          "event": "Live page retains current-design-method/model-first annotation. It preserves existing completion evidence and approval, and explicitly does not retroactively validate that evidence.",
+          "kind": "method_annotation",
+          "commit": null,
+          "evidence_paths": [
+            "evidence/tracking/g1-to-g4-history-2026-11-17/sources-g1/G1.07-notion-raw-response.json",
+            "evidence/tracking/g1-to-g4-history-2026-11-17/sources-g1/G1-notion-raw-response.json"
+          ]
+        },
+        {
+          "date": "2026-11-17",
+          "date_basis": "Date explicit in source prose/run record; Git timestamp separately recorded when supplied",
+          "event": "Documentation-only history audit fetched live card, read historical evidence and read-only Git history. No design tests, git writes, Notion writes, engineering acceptance or numerical changes.",
+          "kind": "documentation_audit",
+          "commit": null,
+          "evidence_paths": [
+            "evidence/tracking/g1-to-g4-history-2026-11-17/sources-g1/G1.07-notion-raw-response.json",
+            "evidence/tracking/g1-to-g4-history-2026-11-17/sources-g1/git-02.txt"
+          ]
+        }
+      ],
+      "actual_current_evidence_and_status": {
+        "deliverable_result": "Completed cross-document/source/numeric/pin/storage/fault/coverage review, per-step owner report and explicit approval request. Separate AI review first requested R1–R9 revisions; targeted rereview closed contract/report issues plus held-STOP partial-RX wording. Revision 1.1 fixed two acceptance-plan gaps and preserved the original package. Owner final “ok approve” accepted provisional G1 and G2 comparison; record committed separately.",
+        "notion_status": "Done",
+        "owner_acceptance": {
+          "date": "2026-10-16",
+          "scope": "Owner accepted G1 on 2026-10-16 only as a provisional specification baseline for G2 comparison. G1.01 had separate scope approval on 2026-10-15. Approval is not hardware verification, independent human certification, hardware/interface freeze, or public-release permission.",
+          "evidence": [
+            "docs/g1-approval.md",
+            "evidence/G1/approval-2026-10-16/approval-checks.json",
+            "evidence/G1/approval-2026-10-16/notion-readback.json",
+            "sources-g1/G1.07-notion-raw-response.json"
+          ]
+        },
+        "self_review": "Prime Agent document self-review plus separate read-only AI source/technical reviews. R1–R9 and held-STOP partial-RX wording closed at specification level. No agreed outside human reviewer or generated-test human-review closure evidenced by G1.",
+        "actual_test_evidence": {
+          "at_g1_capture": "Stored results only: G1.01 9/9 structural checks; revision 1.0 27/27 document/arithmetic/preservation checks; revision 1.1 12/12 corrected document/readback/preservation checks. No G1 protocol simulation, formal proof, synthesis, route, precheck, ChipSim job, pad or silicon measurement. Not rerun in this documentation audit.",
+          "historical_design_verification_status": "All 28 Not run in approval readback and G1 matrices at capture; later-stage evidence not re-audited here.",
+          "evidence_paths": [
+            "evidence/G1/specification-2026-10-16/document-validation.json",
+            "evidence/G1/correction-2026-10-16/correction-validation.json",
+            "evidence/G1/approval-2026-10-16/approval-checks.json"
+          ]
+        },
+        "limitations": [
+          "Gate is Passed only as a provisional specification baseline. Owner approval is not architecture selection, hardware/interface freeze, verification, independent human certification or permission for release.",
+          "Historical pending-approval text remains intentionally below authoritative approval addenda. Historical manifests bind recorded revisions, not approval-annotated current docs.",
+          "Packaging retains upstream whitespace exceptions in three raw source files; authored-file checks passed. No external-speed, program-fit or physical-closure claim follows."
+        ]
+      },
+      "artifact_paths": [
+        {
+          "repo_relative_path": "docs/g1-review.md",
+          "absolute_path": "/home/dev/protocol-emulator-asic-qwen/docs/g1-review.md",
+          "report_copy_path": "sources-g1/local/docs/g1-review.md",
+          "exists_at_audit": true
+        },
+        {
+          "repo_relative_path": "docs/g1-owner-report.md",
+          "absolute_path": "/home/dev/protocol-emulator-asic-qwen/docs/g1-owner-report.md",
+          "report_copy_path": "sources-g1/local/docs/g1-owner-report.md",
+          "exists_at_audit": true
+        },
+        {
+          "repo_relative_path": "docs/g1-decisions.md",
+          "absolute_path": "/home/dev/protocol-emulator-asic-qwen/docs/g1-decisions.md",
+          "report_copy_path": "sources-g1/local/docs/g1-decisions.md",
+          "exists_at_audit": true
+        },
+        {
+          "repo_relative_path": "docs/g1-correction.md",
+          "absolute_path": "/home/dev/protocol-emulator-asic-qwen/docs/g1-correction.md",
+          "report_copy_path": "sources-g1/local/docs/g1-correction.md",
+          "exists_at_audit": true
+        },
+        {
+          "repo_relative_path": "docs/g1-approval.md",
+          "absolute_path": "/home/dev/protocol-emulator-asic-qwen/docs/g1-approval.md",
+          "report_copy_path": "sources-g1/local/docs/g1-approval.md",
+          "exists_at_audit": true
+        },
+        {
+          "repo_relative_path": "evidence/G1/specification-2026-10-16/integration-review-findings.md",
+          "absolute_path": "/home/dev/protocol-emulator-asic-qwen/evidence/G1/specification-2026-10-16/integration-review-findings.md",
+          "report_copy_path": "sources-g1/local/evidence/G1/specification-2026-10-16/integration-review-findings.md",
+          "exists_at_audit": true
+        },
+        {
+          "repo_relative_path": "evidence/G1/specification-2026-10-16/integration-review-closure.md",
+          "absolute_path": "/home/dev/protocol-emulator-asic-qwen/evidence/G1/specification-2026-10-16/integration-review-closure.md",
+          "report_copy_path": "sources-g1/local/evidence/G1/specification-2026-10-16/integration-review-closure.md",
+          "exists_at_audit": true
+        },
+        {
+          "repo_relative_path": "evidence/G1/specification-2026-10-16/packaging-checks.md",
+          "absolute_path": "/home/dev/protocol-emulator-asic-qwen/evidence/G1/specification-2026-10-16/packaging-checks.md",
+          "report_copy_path": "sources-g1/local/evidence/G1/specification-2026-10-16/packaging-checks.md",
+          "exists_at_audit": true
+        },
+        {
+          "repo_relative_path": "evidence/G1/correction-2026-10-16/packaging-closure.json",
+          "absolute_path": "/home/dev/protocol-emulator-asic-qwen/evidence/G1/correction-2026-10-16/packaging-closure.json",
+          "report_copy_path": "sources-g1/local/evidence/G1/correction-2026-10-16/packaging-closure.json",
+          "exists_at_audit": true
+        },
+        {
+          "repo_relative_path": "evidence/G1/approval-2026-10-16/approval-checks.json",
+          "absolute_path": "/home/dev/protocol-emulator-asic-qwen/evidence/G1/approval-2026-10-16/approval-checks.json",
+          "report_copy_path": "sources-g1/local/evidence/G1/approval-2026-10-16/approval-checks.json",
+          "exists_at_audit": true
+        }
+      ],
+      "next_or_blocked": [
+        "Carry revision 1.1 plus approval qualifications into later stages; return material changes to owner before hardware freeze.",
+        "This audit does not reopen or re-accept G1. Later-stage acceptance, independent human review and final physical/release proof remain separate."
+      ],
+      "freeze_and_approval_qualifications": "No hardware/interface freeze or held-out protocol selection occurred in G1. Revision 1.1 requires selection of a previously unimplemented protocol distinct from UART/SPI/I2C only after G4 hardware/interface freeze (RTL, synthesis parameters, mapped hardware and loader/interface hashes), with independent data/pin timing checks and final V24 closure at G5. A failed hardware-changing attempt requires preservation, re-freeze and selection of a different unimplemented protocol."
+    }
+  ]
+}

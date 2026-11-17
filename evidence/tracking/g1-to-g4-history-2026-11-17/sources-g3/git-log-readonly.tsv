@@ -1,0 +1,148 @@
+f7814cc349eb88550edc1827f894f6632be5b94a	2026-11-17T17:02:59+07:00	docs: require append-only repo and Notion progress reports
+aa928c567c0f059f591f499507efd2233bbd04bb	2026-11-17T12:11:56+07:00	G4.03 I2C 100/400 kHz: 10/10 acceptance scenarios PASS on B16
+8246329608cdf47d35d4b3663a401a7682b3d8cf	2026-11-17T04:04:24+07:00	G4.02 SPI modes 0-3: 8/8 acceptance scenarios PASS on B16 (4 C128 mode programs + independent SPI slave peripheral model + VCD wire decode)
+7909dc3ffbc5b3eb6e0b66bde25300596841d858	2026-11-17T01:56:46+07:00	G4.01 UART TX/RX: 10/10 acceptance scenarios PASS on B16 (generated-TB harness + external UART peer)
+c48521a633ed8db9c6950442ef6d7257d3c1158e	2026-11-16T23:20:39+07:00	G3.07 stage review record v1.0: G3 stage review PASS (self-review, recorded limitation) — checklist G3.01 176/176, G3.02 36/36, G3.03 20/20 (B16 note), G3.04 40/40, G3.05 10/10, G3.06 met with CD-1/CD-2; four separate status reports (hardware/software/verification/physical); B16 implementation revision + interface compatibility record; limitations register (9) + required changes (CD sign-off, RSK/ADR state, G4 prerequisites)
+eb3e4fcf9492401766c35f20c847f92b108006cf	2026-11-16T23:10:13+07:00	G3.05 CLOSED: 10/10 end-to-end scenarios PASS on B16 DUT (171 frames, all CRC-checked, budgets met); parent-verified (manifest 100/100, independent re-run, RTL hash identity, no-backdoor scan, independent VCD UART decode 16/16) + chipsim corroboration (S2 on managed Icarus 12.0, job completed clean, VCD decode 16/16); work-log + .gitignore (G3.05 vvp)
+ba572ee4c32a32384bdc07397a6ff5f9607c6fe3	2026-11-16T12:54:52+07:00	G3.03 B16: READ_RX rejection responses carry valid CRC (G1.03 fix found by G3.05 probe); suite now 20/20 incl. p01rx-reject; G3.06 checkpoint note: B16 post-dates phys-01 run (one-condition change, results stand)
+a02d9177531a11156d9b245a3abbb03dd8d13a60	2026-11-16T10:48:53+07:00	G3.06 checkpoint: integrated 8x4 PnR (0 DRC/LVS, STA closed all corners, 69.1% util) with corrective decisions CD-1/CD-2; G3.03 B15 constant CRC loop bound (19/19 re-verified); P3 probe: READ_RX rejection responses carry zeroed CRC (fix pending)
+c7d26094ef485cb11007d86fc2f6179cdfcb9ad2	2026-11-15T15:25:20+07:00	G3.03 closed: 19/19 golden/proto/error cases through the real G1.03 nibble-host loader; tools + selftest green; STAT layout + tick expectations fixed (case-spec bugs, DUT verified correct); results + manifest
+89a86fd18ac12cc53aa89c45a9bbee9561efeeb5	2026-11-15T12:59:49+07:00	G3.03 WIP: record chipsim corroboration result (sim+assertions pass on chipsim iverilog; job-level fail = optional hdl-debug capture step) [skip ci]
+06fcc06d20e0c818db6f08cb03e082d01eeb0d80	2026-11-15T12:53:16+07:00	G3.03 WIP checkpoint: nibble-host RTL (B1-B14 incl. per-frame request CRC), clean-gen FRAME/TERMINAL TB + runner, 19 loader/proto/error cases, 14MB out/ (vvp excluded), PROGRESS.md state log [skip ci]
+8796188cc805683d22159d457eafd6b3d8d89f80	2026-11-14T10:44:35+07:00	g304: refresh manifest.sha256 for PROGRESS.md append (330/330 sha256sum -c OK); add final close-out progress line
+f887baf957e4f6c7715d58607e3998e28beb5d92	2026-11-14T07:01:00+07:00	G3.04 closed: 40/40 pin/timer/gate/buffer cases on round-1 harness; harness-incident revert + p08 spec fix; crossing inventory (none internal); results + manifest
+6fedb69a984e1355bdb0ac8c629ba550af66bad1	2026-11-13T06:57:39+07:00	G3.02 follow-up: correct start-without-seal/arm code 0x15 -> 0x13 (host_illegal) in shared context doc
+6194a09b1be1690ce68b2a6b5ff9ec55a61f4d9d	2026-11-13T06:27:15+07:00	G3.02 closed: 36/36 reset-safe storage/loader cases pass (5 families); results v1.0 + manifest + work log
+bab32f378a853eea0ab39624d998aed4f587ecc8	2026-11-12T13:27:04+07:00	G3: session work repo is protocol-emulator-asic-qwen (owner instruction); fast-forwarded to G3.01 close-out [skip ci]
+e33d52ceab6d43f38e913f2f2f091b8e99a22c70	2026-11-12T12:52:50+07:00	G3 shared execution context (verified C128 facts, harness usage, G1.03/G1.06 contracts)
+d3787418a2e3733310b62b0f1ce73c8384589d9f	2026-11-12T12:47:27+07:00	G3.01 close-out: results v1.0 (176/176), SHA-256 manifest (894 files), matrix open items resolved, work log [skip ci]
+ed4ccc53843f6ba78bddb0177bed518666c7c799	2026-11-12T12:40:37+07:00	G3.01: F1/F2/F3 case families 176/176 pass (harness: wall-tick wait loop, host-event probe, TERMINAL2 post-run) [skip ci]
+37b0eaa0b3af79f85552f6eace045feebe57835f	2026-11-11T08:59:10+07:00	G3.01: generic C128 op-test harness (gen_tb/run_case/run_dir) + 3/3 smoke pass [skip ci]
+33d7a993880b2fa20911196c400fce3337001069	2026-11-10T22:45:11+07:00	G3.01 start: operation test matrix promoted to v1.0-baseline (G2 gate accepted in session) [skip ci]
+7c7e1993f3110683ea5c5186261945334c9e4e95	2026-11-10T22:40:50+07:00	G2 gate accepted by owner: ADR-001/002/003 accepted, info.yaml tiles 8x4, cmos5l branch deleted, acceptance recorded [skip ci]
+660b28c41abed1a7f6da25ca59decbfe7798ae4c	2026-11-10T21:48:19+07:00	Work log: D3 item 4 pre-state verified [skip ci]
+66ae7aaba12c4d677f9ee7c4583df8bfadf2b598	2026-11-10T21:48:19+07:00	Runbook D3 item 4: record G2.05 repo branch pre-state and exact push commands [skip ci]
+e6b5ec22b99aff7342e799c8c485b00a2d51102a	2026-11-10T21:46:31+07:00	Work log: D4 WP status sync table completed [skip ci]
+8915058fdd67504fb094a3f615450231f64f24cb	2026-11-10T21:46:15+07:00	Runbook D4: per-WP status sync table (current->target + evidence) ready for owner execution [skip ci]
+b8fa675fd36ae7eaa2c7805846abc717a34164b7	2026-11-10T21:41:52+07:00	Work log: D3 items 1-2 pre-states verified [skip ci]
+c7d838bc01ebf5b236a0435c8a67373fd0b96427	2026-11-10T21:41:34+07:00	Runbook D3: record verified pre-states for info.yaml and cmos5l items [skip ci]
+f423d3875135838b6a837ba6039100837b53f360	2026-11-10T21:34:05+07:00	Work log: G3.06/G3.07 WP prep notes posted; all 7 WP pages consistent [skip ci]
+85ed0699741b65f8937461e5cda44f5d49c03b74	2026-11-10T21:31:13+07:00	Work log: G3 stage page prep-complete record posted [skip ci]
+f6f2aaaffa3e44dd5773c59c2a81da594bff5766	2026-11-10T21:26:23+07:00	Work log: D3 fast-forward push precondition verified [skip ci]
+6c8dc449c195d81cd1ee8f4c9d740ca3a1870946	2026-11-10T21:26:04+07:00	Runbook D3: record verified fast-forward push state (origin 6293e0c, HEAD 895c55d, 27 ahead) [skip ci]
+895c55de450efe1e22c7e953fb984e97d0ada9aa	2026-11-10T21:23:29+07:00	Work log: validation pass over new session documents [skip ci]
+6ded4e28e85c5d3a0c882366ba213ea37acdea90	2026-11-10T21:23:08+07:00	Runbook precision: trigger-step reference and D2 commit-range placeholder [skip ci]
+c2e0e1838692b203de305a99e5b0a02a1027baef	2026-11-10T21:19:02+07:00	Work log: G3.06/G3.07 pre-gate plans [skip ci]
+c4e293042f351fab1cf5f19b0670435f7ddd8894	2026-11-10T21:18:36+07:00	Draft G3.06 integrated checkpoint plan and G3.07 stage review checklist (pre-gate) [skip ci]
+cc7460027715b956221ce6d7e6172d56553e674d	2026-11-10T21:07:51+07:00	Work log: ADR-002/ADR-003 drafted [skip ci]
+fb68554f82dc0a6bf375caf72f9e1d31f5400d33	2026-11-10T21:06:47+07:00	Draft ADR-002 (baseline protocol operating cases) and ADR-003 (memory/clock/tile configuration) in D03 format; runbook: ADR-002/003 finalization step after gate acceptance [skip ci]
+8752721e74bded141978f7d178fef5234d3c11b0	2026-11-10T20:54:13+07:00	Work log: RSK-012 gate-delay schedule risk recorded in Notion risk register [skip ci]
+9b65a181c604d2b7f21592ea7a1b43266e7459bf	2026-11-10T20:46:46+07:00	Work log: dedicated Notion page local-protocol-asic created (owner request) [skip ci]
+45a0a3aa7421ea228505910982e3441d0def320a	2026-11-10T20:31:49+07:00	Draft G3.05 end-to-end test plan (S1..S10, no-backdoor, UART framing/timing checker) + work log [skip ci]
+ae8aef0720b54150db6ffad37db21cae80b09da6	2026-11-10T20:31:07+07:00	Runbook: align G3.02-G3.07 steps with the official Notion acceptance criteria (loader storage hardware, golden encodings, G3.05 test plan ref, corrective-decision path, separate status reports) [skip ci]
+a2330bd850b91d1555037183d508728bb34f9e87	2026-11-10T20:15:27+07:00	Runbook: make unpushed-commit range robust (range + verify command, no stale count) [skip ci]
+cdb28fbd254dfc6171709fbb5055e13f0e61d227	2026-11-10T20:15:03+07:00	Runbook: correct unpushed-commit count to 15 (4272f9d..f754db1) [skip ci]
+f754db1232ae23c028b611bcd64e324abad31af2	2026-11-10T20:14:34+07:00	Work log: G2 acceptance runbook [skip ci]
+c65185660b09913455006666e37577a49d185e4f	2026-11-10T20:14:10+07:00	Add G2 acceptance runbook: deterministic post-acceptance sequence (owner decisions D1-D4, G3 kickoff order, reference IDs) [skip ci]
+e5c60797061775ac2e5080e2265166cfc194cc77	2026-11-10T19:56:17+07:00	Draft G3.04 pin/timer/buffer/crossing analysis: pin fault-state contract, timer/buffer boundaries, crossing inventory; new GAP-5 (ena tied off) [skip ci]
+03658dc27ecf1e20660815857f65e330522abfe9	2026-11-10T19:44:57+07:00	Gate-brief line-by-line audit: fix erratum/report section numbering; restructure + re-hash G2.06 manifest; re-hash stale G2.07 entries [skip ci]
+b65d48f628e45487f54b317714b2d6d0ca46f9ee	2026-11-10T19:19:45+07:00	Draft G3.03 host-protocol analysis: G1.03 frame/CRC/opcode/status contract vs G2.05 adapter; G2.05->G1.03 command map; correct GAP-4 (state code, not opcode) [skip ci]
+fa6e7d434df58c3c63f7542e66315eabb2ff9b15	2026-11-10T18:57:52+07:00	Draft G3.02 reset analysis: clear_execution coverage verified vs G1.06; 4 gaps (async OE, rst_n reach, release sequencing, RESET opcode) with resolutions [skip ci]
+e3b27599cfe2715ca97d4f2e1dea9b0676dcb79d	2026-11-10T18:44:58+07:00	Reconcile project-progress.md to 2026-11-10 state; note Notion WP status sync as owner action [skip ci]
+6351ec21413714f1e31fe7622fd651c096a8985b	2026-11-10T18:36:26+07:00	Draft G3.01 operation test matrix (28 ops, legality, timers, data path, transitions, simultaneous effects); spec WAIT/fault refinements [skip ci]
+5ad7b73471fcb65ce63c61ae9ef1dc9dce5cd385	2026-11-10T18:18:30+07:00	Close REQ-025 gap: change record G2 provisional baseline entry; review record precision fixes; manifest re-hashed [skip ci]
+b8b6c00dcaf929393cc2d30879c9e90a07be702c	2026-11-10T18:07:34+07:00	Add G2 gate decision brief: exit criteria + stage outputs mapped to evidence, audit trail, owner decision list [skip ci]
+2d12f7795b8411afc8d99648005ef039cd418beb	2026-11-10T17:52:07+07:00	Verify architecture spec against RTL; correct PHASE header, condition table, fault model, LOOP, kind, host cost [skip ci]
+57690a88adb8e8169daccf06065c321cf64b6a6b	2026-11-10T17:32:51+07:00	Restructure ADR-001 to D03 required record; correct G2.06 cost erratum (+8.0% vs B64) [skip ci]
+3d25758faac02e36a702d58d058882936a7a895e	2026-11-10T17:23:12+07:00	Record G2.05 3/3 committed-state replays PASS [skip ci]
+9e7eded701d03adffc4f78c3c1d3ae1ca5a402d6	2026-11-10T17:21:39+07:00	Record G2.05 version control and committed-state replay PASS [skip ci]
+4272f9df95e1b28847fa9910956b16a5ff7834af	2026-11-10T17:13:38+07:00	Record G2.02-G2.07 evidence and v1.0-draft architecture baseline [skip ci]
+6293e0c62d765cb3e23dec10a1d1c9627d6ad3be	2026-11-09T11:06:36+07:00	Record verified private progress publication [skip ci]
+ef94bf04e7a54ae1e3355cc56b0bdf94c098e230	2026-11-09T11:05:18+07:00	Record G2.01 completion and synchronized project progress [skip ci]
+255aadd48d79e19b321ffbb46d87ee97fa6cbbcb	2026-11-06T20:07:55+07:00	Record private upload receipt and latest implementation handoff
+0c45c6015b7e0634b7a110013e65be27e0987101	2026-11-06T20:06:26+07:00	Preserve independent candidate work and qualified evidence for private backup
+c70c2a13521b76e66ff77bf9e6772ffb92f8a738	2026-10-18T23:36:59+07:00	Record independent workflow boundary and archive separation
+8c6c4b8af6b7873207b591cd9059d3e01b3618d6	2026-10-16T19:07:33+07:00	docs: record owner approval of provisional G1 baseline
+40dad9bb6e0e167574ab56b977725e6207d26c3b	2026-10-16T18:03:29+07:00	docs: correct G1 new-protocol and submission acceptance
+8efdccdf64bfc7c5a9056a0f3e21fa7d680ef632	2026-10-16T10:47:19+07:00	docs: prepare G1 specifications and review package for owner approval
+606f60e96d4b3008a1b0130a540fc6216d996f38	2026-10-15T21:05:04+07:00	docs: prepare G1.01 requirements classification for review
+22a48af30bd49d0a8e2df69513fc41fc02070a2c	2026-10-15T17:06:23+07:00	Record final G0 audit and verified Notion completion
+c6fb0d7e123df1009b1fb9c3f2a10a6b35c2d232	2026-10-15T17:04:26+07:00	Complete G0 counter physical flow allocation freeze and scoped review
+74cac27aa46454d5d90199e374f2d46a01731985	2026-10-15T16:42:46+07:00	Require archived ChipSim run evidence and verify reviewed fast checks
+444211551b5e7beff9f00d0c883c87362dcabe5c	2026-10-15T16:39:16+07:00	Retain G0.04 positive and fault waveforms
+0afa352673052598115f73f2f32a5e33d796ae56	2026-10-15T16:38:35+07:00	Add G0.04 fast local syntax lint and smoke checks
+6f22d96445b39cd1219c078c23bcadcef41b12ae	2026-10-15T15:49:28+07:00	Add combined ChipSim RTL debugger review for G0.03
+ea6bef3c259a4eb57e44de327f400bcf120c30c5	2026-10-15T15:09:41+07:00	Save G0.03 independent-agent evidence review
+4ffb3991be58e31a14d24c3b353f4410f4f058cf	2026-10-15T15:09:07+07:00	Implement G0.03 counter smoke test and prove output-error detection
+5e89f8d901f9ebc04b1df63a231e69cb744c60b9	2026-10-15T14:53:28+07:00	Record user-selected protocolsim GitHub tracking repository
+83444285bb930543532f71a27ccffad0bcde13dd	2026-10-15T14:45:53+07:00	Connect adder regression to ChipSim and save passing integration run
+101de33b959ff845677012139b4cdd58c35dbc32	2026-10-14T20:34:36+07:00	Record 9-of-9 precheck pass for renamed js-challenge fixture
+1acfce5883e1ec8ebac9d769d623c3ff3145f1f4	2026-10-14T20:15:15+07:00	Preserve precheck missing-LEF failure and record retry
+012d8d62fc7f5d745a93f08ef19c898a147e22ff	2026-10-14T20:00:08+07:00	Record passing renamed CMOS5L build, precheck pending
+b36aba03d232604a704d0462afcd78e90a69d2eb	2026-10-14T19:18:32+07:00	Clarify cocotb compile-time banner versus Python runtime
+138941d35f4423a836f4781c8be532a5710e36f7	2026-10-14T19:16:04+07:00	Document js-challenge fixture metadata and scaffold provenance
+d95851ee5f20f44612c9c3e0b4551e6c30bbaa7b	2026-10-14T18:53:53+07:00	Name project js-challenge and set unique RTL top
+bd174fbacffe385be12522f3f2c542f66119dca7	2026-10-14T18:11:36+07:00	Record completed CMOS5L physical smoke-test reports
+3b6d619a5c1b3cdcd0207e81cd0d86f3047b8e35	2026-10-14T17:57:58+07:00	Record CMOS5L precheck pass and repair PDK shared files
+4183ecf2005b1d443c9bd1d3e1fa89430f3c5036	2026-10-14T17:15:22+07:00	Recheck G0.01 baseline and remove ripgrep setup dependency
+5f213c410c175e00bda1aa7b921851531e87cd03	2026-10-13T19:13:10+07:00	Establish G0.01 CMOS5L development baseline and evidence
+b86a2a781484bcab7ba522dc5de540086695a430	2026-06-24T21:44:01+02:00	chore: switch from ihp-sg13g2 to ihp-sg13cmos5l
+b087b0ad3b7e39d4678c3d441ecfcf9ed926ec01	2026-03-14T13:53:47+02:00	chore: upgrade GitHub Actions to Node.js 24 compatible versions
+55ff247e2342f8d49e431fa7880ff263762b85fa	2025-12-01T09:41:28+02:00	fix(config): remove sg13g2_sdfbbp_1 from excluded cell list
+efc96c72091ec5a5298ba741cdc6b41c1ef0f8f8	2025-11-24T15:34:52+02:00	fix: use librelane dev version for the current IHP shuttle
+df572cfce17ffc586fb3389043199c6325c2120b	2025-11-24T15:22:10+02:00	chore: update tags for TTIHP26a
+f51c4660f96fb306c5164825018a9b733af2e538	2025-11-17T13:09:11+02:00	test: use FST waveform format by default
+80f07eecee5ed77a52c00585d97786ebf3897307	2025-10-28T11:54:21+02:00	test: generate tb.vcd waveform file by default
+01d2fe85b0f38b9fc6e9bf530f1b207c047be54c	2025-10-27T08:43:58+02:00	chore(devcontainer): upgrade verible
+c1f7bd6578c0c1d9e80bb81823fad07ec195ecff	2025-10-27T08:40:27+02:00	chore(devcontainer): update base image to ubuntu 24.04
+2f2baf47b4ee535061b0561ce965d91612884758	2025-09-24T15:08:43+03:00	docs: bluesky account link
+533815e5cd28abb2b28a02b88e358c0fb9aaea64	2025-09-23T15:37:45+03:00	chore(test): cocotb 2.0.0
+2385a698500c7a2b50682ca9b95a401f9166d1e4	2025-09-18T15:18:57+03:00	fix: remove "RT_MAX_LAYER" from config.json
+e5158a1726fb97047bacc9ba10fa333bf219a341	2025-08-23T17:50:06+02:00	feat: allow testbench to produce custom outputs
+8e1d4c526af4f4e6cbab1c846b1b290ddbabe9ce	2025-09-08T17:55:08+03:00	feat: use librelane
+976b8dfab95b81b045c67d5fd213b6c77591bc20	2025-04-16T08:40:03+03:00	ci(gds): add pdk parameter for precheck action
+c45f11f43f4a56f5fdf6834ef5a6b8386df979f9	2025-04-14T09:36:32+03:00	fix(tb): remove VPWR/VGND ports
+e53468ae994c3f85e6f0e0eae120af21ee672097	2025-04-13T13:18:10+03:00	chore: update tags for ttihp25b
+a4c493a417b7ebc1c1aa1f0b106385a2c434edfc	2025-03-09T13:05:21+02:00	chore: adapt for IHP shuttle
+42f6d37b8bb7b7033cecb0180b4c01b6f4c2838a	2025-02-28T21:53:34+02:00	docs: explain the purpose of the pinout section in info.yaml
+8dfe8c1f97f73b510983db89f16baf3461389077	2024-12-16T13:50:32+02:00	test: upgrade cocotb and pytest
+9d7e4c8ec572b47e299553666f072c6dec9f9d08	2024-12-05T03:53:28+01:00	fix(test): add SRC_DIR to GL test include path
+507709429dc622fe3d5a1770e948c71eae9ed7b4	2024-11-13T14:56:11+02:00	chore: update tags for tt10
+99c75c9c188f4dec60aec47ada36a1b2fade0e1a	2024-11-10T12:38:36-08:00	docs: mention Surfer as an alternative to GTKWave (#13)
+26e4dc92880a85de42235b543cbfe8478c6d2f8d	2024-11-06T21:17:58+02:00	fix: use DECAP_CELL / FILL_CELL settings from PDK
+66c22d92797fe538b081aa1c9d3a5bd9b60e9a0c	2024-11-06T09:36:29+02:00	fix: restrict decap/fill cells to solve poly density issue
+47dd2cf10355907a3b0e2f4af3dc9897a8a3fc1c	2024-10-22T09:45:40-05:00	feat(devcontainer): add gtkwave (#6)
+0ed3d61b90375ab3eeb65b373592f90982c9804f	2024-09-30T13:08:29+02:00	feat: pin CI image to ubuntu-24.04 for reproducibility
+f18965ea1a5acfffc85be2600208500f7dc6dcb4	2024-09-27T11:32:39+00:00	fix(devcontainer): PDK installed to the wrong location
+0e839edec213a01413d17bfc17869ce93b3b2361	2024-09-27T12:09:48+03:00	chore: upgrade cocotb to 1.9.1
+873527aa61d955632f7eb24a739b891c3b7572bb	2024-09-22T12:51:29+03:00	fix(devcontainer): creation fails in codespaces
+4ee21ee2193699922c68929224723996397a1f61	2024-09-21T23:34:22-07:00	fix(devcontainer): apple silicon support (#5)
+6ed1d58c90393f7b12d996370f50e4c2cb9c5487	2024-09-21T20:22:24+03:00	feat: add "surfer" VCD viewer to dev container
+bc864edc989847d17a3c156d7ba7db3988b8152a	2024-09-20T22:18:25+03:00	Merge pull request #4 from urish/main
+0e9ebb99d9069f5a01458935f125565adca7091c	2024-09-20T20:16:23+03:00	chore: devcontainer setup
+0dbde29dcd77f4dc4b3e828f982f52da59345e45	2024-09-20T15:54:46+03:00	Merge pull request #3 from htfab/main
+130263bca03219b4f0ce2de6bddd5401af55cd6e	2024-09-20T04:59:04+02:00	fix: VPWR & VGND need to support continuous assignment
+80de54e67befc3bd74897cfe2671f7ac449813d2	2024-09-20T08:22:54+02:00	fix: rename or remove deprecated config variables
+60dc9b84b490792b532e9ce5119bddca5cf747bf	2024-09-06T22:42:06+03:00	chore: update tags for tt09
+ebe0a26745f90711aee80f000b00cd875979dbd8	2024-06-26T20:40:06+03:00	ci(fpga): disable the fpga workflow by default
+7ae2fbf561b3d8d3d126ac83dde59e2a5652925e	2024-06-13T17:16:57+02:00	chore: update pytest version
+5b33e872311c1244496e8345041ca0ef9817df72	2024-06-12T20:37:04+02:00	docs: update url for local hardening doc
+be99b922c1db243e698a4affc8953bc7bb3747e3	2024-06-12T20:27:07+02:00	style: remove trailing whitespace
+b40a02f16ec1c9f98e4df20af0564ff4c375c50f	2024-06-10T10:10:53+02:00	fix: keep power strip density in parity with openlane1
+acd4f5d00298258b3d273d9ac3fae6c344abc690	2024-06-06T22:53:34+03:00	docs: remind to update the test Makefile in info.yaml
+5b78e4a67a9e4e1bc9e031e0f5ba009276d067f2	2024-06-06T02:30:34+02:00	fix(test): typo result.xml -> results.xml
+50d6f182d191cb2934d8df5307e4b9e17305ab5b	2024-06-04T18:56:28+02:00	feat: change config.tcl to config.json
+91914b3cfa30cd69a97a4bfe3751fa9b8aabeaba	2024-06-02T11:57:44+03:00	fix: openlane2 generated broken lef
+0785cc70c80d95cc476af582b79954a54d5a1bb9	2024-06-02T11:45:29+03:00	refactor: migrate user_config.tcl -> user_config.json
+dffb6e663e4856fcd19a5a4ccd9dd042cea4d99b	2024-06-01T22:20:49+03:00	feat: switch to openlane2 by default
+ffa42983d3223161ec19150d5c35da38b050a117	2024-06-01T22:20:22+03:00	chore: update tags for tt08
+b906f3d3d78d1223ca366dcab2839d201765fa14	2024-05-30T17:14:27+03:00	test: change default testbench license to Apache-2.0
+2c112d64920d761194497d8c8925b04f2a8a8ccc	2024-05-27T12:38:30+02:00	suppress warning for unused inputs
+7a4440cecd32c42f93bd9f55560e60ca6b4ce271	2024-05-12T23:01:09+03:00	docs: twitter account link
+67f5971f2bded5b6ba1909dd443671000a7cf7a4	2024-05-02T11:40:58+03:00	ci(fpga): experimental FPGA bitstream action
+622963628dd8a3d7fa5c6792d91f02ba39b85f8f	2024-04-28T20:25:35+02:00	Update README.md
+4bc03dd376c74c3e95ff1b0432a583ba5f089cdb	2024-04-22T09:47:38+03:00	docs: explain the "ena" pin better
+da3fd6ae18df85f810256caebe499fb12b2c8317	2024-04-20T22:42:51+03:00	docs: link to explain about custom clock config
+3bb2b5b21192a77f44151806d722d07c82787591	2024-04-20T22:39:07+03:00	fix: disable "MAGIC_DEF_LABELS" in config.tcl
+53c0d2333931c1437da6b13a95b3af40285f5fad	2024-04-19T20:05:31+02:00	Update README.md
+3d8eb83288a948061f3e3ebd308b5577c30ac3ef	2024-04-19T20:46:57+03:00	TT07 Verilog Project Template

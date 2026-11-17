@@ -1,0 +1,221 @@
+{
+  "created_utc": "2026-11-09T02:50:11.389370+00:00",
+  "scope": "G2.01 finite deliverable review; not global requirement closure",
+  "G201_complete": true,
+  "G2_state": "Blocked",
+  "requirements": [
+    {
+      "requirement": "All24scalar class names",
+      "G201_disposition": "Selected finite scope verified; broader limits retained",
+      "selected_scope": "Reached independent expected action/retire paths plus dedicated programmedFAULT veto. A optionalcase12 source retained; main11+current-source reuse also supplies four names.",
+      "remaining_limits": "Not24ordinary retirements. Source presence, C microcommands and skippedFAULT do not count; no all operand/condition/encoding exhaustiveness.",
+      "evidence": [
+        "operation-coverage-audit-v1.json",
+        "qualified-reuse-audit.json"
+      ]
+    },
+    {
+      "requirement": "Serialized fetch cold/last legal row and registered fill",
+      "G201_disposition": "Selected finite scope verified; broader limits retained",
+      "selected_scope": "A cold7/gap7 and C cold19/gap19; selected128/256 capacity last entries, OLD complete row and no same-edge finalfill/action.",
+      "remaining_limits": "Cold fillers are never executed; no all address, isolation or array erasure proof.",
+      "evidence": [
+        "A-finite-results.json",
+        "C-finite-results.json"
+      ]
+    },
+    {
+      "requirement": "OLD scalar endpoint/data/condition/branch/loop",
+      "G201_disposition": "Selected finite scope verified; broader limits retained",
+      "selected_scope": "Two finite branch paths, mask/CMP, repeatedSHIFT/LOOP, standaloneA/C old endpointTX/DRIVE/ROUTE.",
+      "remaining_limits": "A DRIVE+SHIFT not simultaneous member operation; no all sources/directions/pins/condition products.",
+      "evidence": [
+        "operation-coverage-audit-v1.json"
+      ]
+    },
+    {
+      "requirement": "WAIT continuous qualification false reset/STAMP",
+      "G201_disposition": "Selected finite scope verified; broader limits retained",
+      "selected_scope": "WAIT first true count0, N later true, interrupted interval reset and first/retry STAMP at selected fixed input times.",
+      "remaining_limits": "Source WAIT completion selected; WAIT+due illegal and actual stable-success/expiry tie not established by these A/C cases.",
+      "evidence": [
+        "A-finite-results.json",
+        "C-finite-results.json"
+      ]
+    },
+    {
+      "requirement": "Due/limit/WCFG scalar timing representatives",
+      "G201_disposition": "Selected finite scope verified; broader limits retained",
+      "selected_scope": "TABS/TEVT/LIMITABS/LIMITEVT/TCLEAR/WCFG selected future/exact due and updates.",
+      "remaining_limits": "No missed-due-atD+1 scalar no-row/action case, all bypass classes or due-veto combinations credited.",
+      "evidence": [
+        "A-finite-results.json",
+        "C-finite-results.json"
+      ]
+    },
+    {
+      "requirement": "Scalar missed due atD+1 no ready/action",
+      "G201_disposition": "Deferred; remains unverified",
+      "selected_scope": "Requirement remains named and pending; not silently replaced by positive exactdue or PHASE ORIGIN0 miss.",
+      "remaining_limits": "A/C dedicated selected case absent in this finite package; older narrow/current results need exact identities and separate adoption if reused.",
+      "evidence": []
+    },
+    {
+      "requirement": "WAIT with active due is illegal",
+      "G201_disposition": "Deferred; remains unverified",
+      "selected_scope": "WAITdue requirement retained as a gap.",
+      "remaining_limits": "No dedicated A/C selected WAITdue veto proof; positive WAIT without due and timingcontrols do not close it.",
+      "evidence": []
+    },
+    {
+      "requirement": "Actual WAIT stable-success and expiry sameedge",
+      "G201_disposition": "Deferred; remains unverified",
+      "selected_scope": "PHASE gate/expiry tie is selected separately.",
+      "remaining_limits": "A/C scalar WAIT stable-success/expiry tie not proved by PHASE gate tie or ordinary WAIT source.",
+      "evidence": []
+    },
+    {
+      "requirement": "Early static13 and target bounds14",
+      "G201_disposition": "Selected finite scope verified; broader limits retained",
+      "selected_scope": "Known full held invalid encoding faults before due; A NEXT and C untakenALT outside committed image pure14 after legal assembly/publicbytepatch.",
+      "remaining_limits": "No all encoding/target legality. Static13 source NOP is patched invalid, not NOPretirement; END/BRANCH bounds candidates veto, never ordinary coverage.",
+      "evidence": [
+        "A-finite-results.json",
+        "C-finite-results.json"
+      ]
+    },
+    {
+      "requirement": "Multiple simultaneous faults min numeric and STOPpriority",
+      "G201_disposition": "Selected finite scope verified; broader limits retained",
+      "selected_scope": "STOP priority against RUNrx_re plus pendingRXcommit; PHASE expiry beats gate in one case.",
+      "remaining_limits": "No broad simultaneous13+14 rawfact, all10..18 reason combinations, TXautomaticresponse or every conflict pairing proof.",
+      "evidence": [
+        "A-finite-results.json",
+        "C-finite-results.json"
+      ]
+    },
+    {
+      "requirement": "RXsnapshot commit prefix publication and cancellation",
+      "G201_disposition": "Selected finite scope verified; broader limits retained",
+      "selected_scope": "Earlier committedFF prefix retained, S snapshot/S+1 commit, pendingbyte veto and terminal/offRUN read composition.",
+      "remaining_limits": "Terminal rowENDunreached; no exhaustive lifetime matrix, all automatic stages or later begin_load prefix invalidation proof.",
+      "evidence": [
+        "A-finite-results.json",
+        "C-finite-results.json"
+      ]
+    },
+    {
+      "requirement": "TX/RX lifetime negative matrix and pending-stage cancels",
+      "G201_disposition": "Deferred; remains unverified",
+      "selected_scope": "Selected positiveTX and RXveto do not imply whole negative matrix.",
+      "remaining_limits": "Missing/duplicateTX, ninthshift, collectoverwrite, cancel eachBYTEstage and every simultaneousautomaticTXresponse remain unproved as a set.",
+      "evidence": []
+    },
+    {
+      "requirement": "C PHASE ORIGIN0/1 resident repeat tail",
+      "G201_disposition": "Selected finite scope verified; broader limits retained",
+      "selected_scope": "Source ORIGIN0 earliestmiss/equality/disabledend, ORIGIN1 recognizedG+offset0, repeat16 and oldtail/F, routeconflict/OD representative.",
+      "remaining_limits": "NegativePHASE ENDunreached; repeat16 FAULTrow2unreached. Not standalone scalarTX/DRIVE proof or all pair/offset/repeat/pin products.",
+      "evidence": [
+        "C-finite-results.json"
+      ]
+    },
+    {
+      "requirement": "C BYTE fixed pipeline and selected modes",
+      "G201_disposition": "Selected finite scope verified; broader limits retained",
+      "selected_scope": "Fixed PUSH/TX/request/response/load/optionaldrive/retire stages and selected pin/payload values.",
+      "remaining_limits": "BYTE microcommands never count standalone scalaropcode; not everyBYTEguard/payload/cancellation stage.",
+      "evidence": [
+        "C-finite-results.json"
+      ]
+    },
+    {
+      "requirement": "Actual2M watchdog and terminal cancellation",
+      "G201_disposition": "Selected finite scope verified; broader limits retained",
+      "selected_scope": "Unchanged true2000000 RUN limit/calendar with sparse independentlandmarks/fullVCD plus native everyOLD-RUN source/receipt.",
+      "remaining_limits": "Frozenv4 Python unconditionalstatic literals contradict invalidheld rawdecode; erratumd98639. NEWwatchdogv6 prep/review pending including hostrawSTARTpost disposition. No native-ready claim; no shortened substitute.",
+      "evidence": [
+        "watchdog-A-v10-result.json",
+        "watchdog-C-v10-result.json",
+        "watchdog-A-safety-result.json",
+        "watchdog-C-safety-result.json"
+      ]
+    },
+    {
+      "requirement": "tightF1 initialclear and clearPOST",
+      "G201_disposition": "Selected finite scope verified; broader limits retained",
+      "selected_scope": "Only first synchronousclear PRErunningX exemption; everyclearPOST fivezero in correctedfamilies.",
+      "remaining_limits": "Resident/strictsmoke lack complete tightF1; cannot claim allfamilies firstPRE1/Z/laterhiddenRUN rejection or global clear reason0 coverage.",
+      "evidence": [
+        "startup-audit-result.json"
+      ]
+    },
+    {
+      "requirement": "Lifecycle reload/ARM extents/recovery reset isolation",
+      "G201_disposition": "Deferred; remains unverified",
+      "selected_scope": "Normal publicload/seal/ARM/START and terminaltail selected.",
+      "remaining_limits": "No complete acceptedbegin_load invalidation vs illegalhost prefixpreserve, ARMextentnegative/rearm/clockloss/asyncreset/isolation/recovery proof.",
+      "evidence": []
+    },
+    {
+      "requirement": "Pin lifetime PP/OD policy route peer low X/Z subclock",
+      "G201_disposition": "Selected finite scope verified; broader limits retained",
+      "selected_scope": "Selected actualPP transitions, C OD/routeoldendpoint and terminalrelease; callback tuples retained.",
+      "remaining_limits": "Not full peerheldlow afterownrelease, ODhigh/forbiddenOE, detach/reattach, X/Z/nativecontention/subclockmatrix. Syntheticrawcorruption is checker sensitivity, not nativestimulus.",
+      "evidence": [
+        "C-finite-results.json",
+        "chipsim-linked-result.json"
+      ]
+    },
+    {
+      "requirement": "Rawcallbacks/VCD/4state retention",
+      "G201_disposition": "Selected finite scope verified; broader limits retained",
+      "selected_scope": "All rawimmediatecallbacks including same-time intermediate tuples; VCDjoins and finaltuple per timestamp governs resolution/mask.",
+      "remaining_limits": "Delta/sourcecausality not inferred; no X/Zto0; no nativecapture pass before exactoutputs and separate review.",
+      "evidence": [
+        "A-finite-results.json",
+        "C-finite-results.json",
+        "completion-evidence-audit-v1.json"
+      ]
+    },
+    {
+      "requirement": "Complete UART RX/SPI/I2C and framed host baseline",
+      "G201_disposition": "Deferred; remains unverified",
+      "selected_scope": "Explicitly outside this finite G2.01 source package.",
+      "remaining_limits": "No fullprotocol/mode/length/error/framing/CRC/COMMIT/recovery or wholechipacceptance.",
+      "evidence": []
+    },
+    {
+      "requirement": "ChipSim combinedsource+waveform capture",
+      "G201_disposition": "Selected finite scope verified; broader limits retained",
+      "selected_scope": "Combined debugger sourceandwaveforms preferred; fixed512 limit, no filtering/features/constants changes.",
+      "remaining_limits": "NEW capture must preserve exact elaborate/source/trace identities and separate reviewer receipt; absent here.",
+      "evidence": [
+        "chipsim-linked-result.json"
+      ]
+    },
+    {
+      "requirement": "Cost/provenance/physical claims",
+      "G201_disposition": "Selected finite scope verified; broader limits retained",
+      "selected_scope": "Exact source/tool/command/outputbinds; all8 commoncostcategories with unknownsnull and no mappedareaclaim.",
+      "remaining_limits": "Declaredstatecounts are not comparablewhole-system/physicalranking; no synthesis/formal/PPA/CDC/pad/silicon/G2.01/humanacceptance.",
+      "evidence": [
+        "completion-evidence-audit-v1.json",
+        "../../../examples/g2-evaluation-harness/validated-g201/costs/A32.json",
+        "../../../examples/g2-evaluation-harness/validated-g201/costs/B64.json",
+        "../../../examples/g2-evaluation-harness/validated-g201/costs/C128.json"
+      ]
+    },
+    {
+      "requirement": "B40class retained exact-source evidence",
+      "G201_disposition": "Qualified exact-source reuse verified",
+      "selected_scope": "B P20/H32/E25/S13 keep branch-specific source/fixture/profile/count qualification; 40 named class rows retained, no rerun and no summed attempt count.",
+      "remaining_limits": "No conversion into A/C closure or physical/protocol/all-three acceptance.",
+      "evidence": [
+        "qualified-reuse-audit.json"
+      ]
+    }
+  ],
+  "source_ledger": "/home/dev/.prime/agent/session-artifacts/01a1b0e1-8858-74ef-b715-fd2c29aeab60/g201-completion-20261107T142102Z/independent-coverage-ledger-v2.json",
+  "global_requirements_closed": []
+}

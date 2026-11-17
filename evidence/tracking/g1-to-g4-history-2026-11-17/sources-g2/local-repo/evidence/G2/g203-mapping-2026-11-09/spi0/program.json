@@ -1,0 +1,256 @@
+{
+ "format": "candidate-b64-experimental-v1",
+ "entry": 0,
+ "experiment": {
+  "purpose": "B64 SPI mode-0 full-duplex master, 16 bytes, unrolled 8-bit body, ~1 MHz"
+ },
+ "rows": [
+  {
+   "kind": "SET",
+   "label": "setup",
+   "route_write": 1,
+   "route_enable": 1,
+   "route_pin": 1,
+   "W": 10,
+   "D": 0,
+   "O": 10,
+   "L0_write": 1,
+   "L0_value": 16,
+   "target": 1,
+   "note": "route MOSI(p1) PP + OE(p1); CSn low(p3); L0=16"
+  },
+  {
+   "kind": "DATA",
+   "label": "tx_load",
+   "operation": "TX_TO_SHIFT",
+   "phase_reset": 1,
+   "note": "shift<=byte; reset phase"
+  },
+  {
+   "kind": "ACT",
+   "label": "sck_lo0",
+   "W": 1,
+   "D": 0,
+   "O": 1,
+   "drive": 1,
+   "lsb_first": 0,
+   "due": 10,
+   "phase_reset": 1,
+   "note": "bit0 SCK low; DRIVE MOSI"
+  },
+  {
+   "kind": "ACT",
+   "label": "sck_hi0",
+   "W": 1,
+   "D": 1,
+   "O": 1,
+   "serial_mode": "SHIFT_INPUT",
+   "input_pin": 2,
+   "lsb_first": 0,
+   "due": 10,
+   "phase_reset": 1,
+   "note": "bit0 SCK high; SHIFT MISO"
+  },
+  {
+   "kind": "ACT",
+   "label": "sck_lo1",
+   "W": 1,
+   "D": 0,
+   "O": 1,
+   "drive": 1,
+   "lsb_first": 0,
+   "due": 10,
+   "phase_reset": 1,
+   "note": "bit1 SCK low; DRIVE MOSI"
+  },
+  {
+   "kind": "ACT",
+   "label": "sck_hi1",
+   "W": 1,
+   "D": 1,
+   "O": 1,
+   "serial_mode": "SHIFT_INPUT",
+   "input_pin": 2,
+   "lsb_first": 0,
+   "due": 10,
+   "phase_reset": 1,
+   "note": "bit1 SCK high; SHIFT MISO"
+  },
+  {
+   "kind": "ACT",
+   "label": "sck_lo2",
+   "W": 1,
+   "D": 0,
+   "O": 1,
+   "drive": 1,
+   "lsb_first": 0,
+   "due": 10,
+   "phase_reset": 1,
+   "note": "bit2 SCK low; DRIVE MOSI"
+  },
+  {
+   "kind": "ACT",
+   "label": "sck_hi2",
+   "W": 1,
+   "D": 1,
+   "O": 1,
+   "serial_mode": "SHIFT_INPUT",
+   "input_pin": 2,
+   "lsb_first": 0,
+   "due": 10,
+   "phase_reset": 1,
+   "note": "bit2 SCK high; SHIFT MISO"
+  },
+  {
+   "kind": "ACT",
+   "label": "sck_lo3",
+   "W": 1,
+   "D": 0,
+   "O": 1,
+   "drive": 1,
+   "lsb_first": 0,
+   "due": 10,
+   "phase_reset": 1,
+   "note": "bit3 SCK low; DRIVE MOSI"
+  },
+  {
+   "kind": "ACT",
+   "label": "sck_hi3",
+   "W": 1,
+   "D": 1,
+   "O": 1,
+   "serial_mode": "SHIFT_INPUT",
+   "input_pin": 2,
+   "lsb_first": 0,
+   "due": 10,
+   "phase_reset": 1,
+   "note": "bit3 SCK high; SHIFT MISO"
+  },
+  {
+   "kind": "ACT",
+   "label": "sck_lo4",
+   "W": 1,
+   "D": 0,
+   "O": 1,
+   "drive": 1,
+   "lsb_first": 0,
+   "due": 10,
+   "phase_reset": 1,
+   "note": "bit4 SCK low; DRIVE MOSI"
+  },
+  {
+   "kind": "ACT",
+   "label": "sck_hi4",
+   "W": 1,
+   "D": 1,
+   "O": 1,
+   "serial_mode": "SHIFT_INPUT",
+   "input_pin": 2,
+   "lsb_first": 0,
+   "due": 10,
+   "phase_reset": 1,
+   "note": "bit4 SCK high; SHIFT MISO"
+  },
+  {
+   "kind": "ACT",
+   "label": "sck_lo5",
+   "W": 1,
+   "D": 0,
+   "O": 1,
+   "drive": 1,
+   "lsb_first": 0,
+   "due": 10,
+   "phase_reset": 1,
+   "note": "bit5 SCK low; DRIVE MOSI"
+  },
+  {
+   "kind": "ACT",
+   "label": "sck_hi5",
+   "W": 1,
+   "D": 1,
+   "O": 1,
+   "serial_mode": "SHIFT_INPUT",
+   "input_pin": 2,
+   "lsb_first": 0,
+   "due": 10,
+   "phase_reset": 1,
+   "note": "bit5 SCK high; SHIFT MISO"
+  },
+  {
+   "kind": "ACT",
+   "label": "sck_lo6",
+   "W": 1,
+   "D": 0,
+   "O": 1,
+   "drive": 1,
+   "lsb_first": 0,
+   "due": 10,
+   "phase_reset": 1,
+   "note": "bit6 SCK low; DRIVE MOSI"
+  },
+  {
+   "kind": "ACT",
+   "label": "sck_hi6",
+   "W": 1,
+   "D": 1,
+   "O": 1,
+   "serial_mode": "SHIFT_INPUT",
+   "input_pin": 2,
+   "lsb_first": 0,
+   "due": 10,
+   "phase_reset": 1,
+   "note": "bit6 SCK high; SHIFT MISO"
+  },
+  {
+   "kind": "ACT",
+   "label": "sck_lo7",
+   "W": 1,
+   "D": 0,
+   "O": 1,
+   "drive": 1,
+   "lsb_first": 0,
+   "due": 10,
+   "phase_reset": 1,
+   "note": "bit7 SCK low; DRIVE MOSI"
+  },
+  {
+   "kind": "ACT",
+   "label": "sck_hi7",
+   "W": 1,
+   "D": 1,
+   "O": 1,
+   "serial_mode": "SHIFT_INPUT",
+   "input_pin": 2,
+   "lsb_first": 0,
+   "due": 10,
+   "phase_reset": 1,
+   "note": "bit7 SCK high; SHIFT MISO"
+  },
+  {
+   "kind": "DATA",
+   "label": "rx_push",
+   "operation": "SHIFT_TO_RX",
+   "note": "push received byte"
+  },
+  {
+   "kind": "ACT",
+   "label": "byte_loop",
+   "flow": "LOOP0",
+   "target": 1,
+   "note": "next byte"
+  },
+  {
+   "kind": "ACT",
+   "label": "csn_high",
+   "W": 8,
+   "D": 8,
+   "O": 8,
+   "note": "CSn high"
+  },
+  {
+   "kind": "TERM",
+   "reason": "COMPLETE",
+   "note": "done"
+  }
+ ]
+}

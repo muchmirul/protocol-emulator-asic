@@ -728,3 +728,21 @@ G4.04 selected matrix re-run 6/6 PASS (578 frames / 31 pin probes / 1 partial-lo
 
 Retrospective report bundle: evidence/tracking/g1-to-g4-history-2026-11-17/.
 Notion report: https://www.notion.so/41bc71b6018381559afaf8749d4242bf .
+
+## 2026-11-17T10:26:43+00:00 — G1-through-current reporting audit verified
+
+Detailed append-only retrospective reports now cover 28 G1–G4 WPs in local
+`evidence/tracking/g1-to-g4-history-2026-11-17/` and linked Notion report
+https://www.notion.so/41bc71b6018381559afaf8749d4242bf . 105 source log headings,
+nine task progress journals, 30 completed refinement runs / 41 compactions /
+2 failures / 3 requests, and a separate 68-successful-manual-edit appendix are
+preserved with provenance and readbacks. Every card links its stage history.
+No remote push required. Final local commit verification is the remaining
+report-delivery action, not a stage acceptance.
+
+No post-cutoff structured event found during final reconciliation; future exposed
+events must still be logged at request/outcome/resumption per AGENTS.md and
+`docs/session-events.md`. No external automatic hook installed. G3 owner acceptance
+and CD-1/CD-2 sign-off not evidenced; physical provenance still B15, not B16.
+G4.04 selected suite passes but card remains OPEN; .05–07/G5–G7 unfinished.
+Read current history corrections before resuming engineering.

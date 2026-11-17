@@ -1,0 +1,276 @@
+Here is the result of "fetch" for the Page with URL https://app.notion.com/p/3f8c71b60183816898a8dad3876e1550 as of 2026-11-10T15:42:40.336Z:
+<page url="https://app.notion.com/p/3f8c71b60183816898a8dad3876e1550">
+<ancestor-path>
+<parent-data-source url="collection://b6c2b9c5-6ecd-4f98-bde1-7b8905ef8a76" name="Stage Gates and Milestones"/>
+<ancestor-2-database url="https://app.notion.com/p/da35983c527c4706915f27745c847113" title="Stage Gates and Milestones"/>
+<ancestor-3-page url="https://app.notion.com/p/3f8c71b601838010ae3ef3553fc58c54" title="Development Framework"/>
+<ancestor-4-page url="https://app.notion.com/p/3e2c71b601838115a9b3d4a8e4f0e326" title="Jane Street ASIC Challenge — Protocol-Emulator Curriculum & Exercises"/>
+<ancestor-5-page url="https://app.notion.com/p/3adc71b6018381edb10ae32704e37393" title="self note"/>
+</ancestor-path>
+<properties>
+{"Code":"G2","Evidence":"https://app.notion.com/p/3f8c71b60183814089b5f88f87d82319","Exit criteria":"At least three bounded candidates compared; chosen candidate supports baseline in the model; critical structures have implementation evidence.","Order":2,"Output":"Candidate models, mapped programs, cycle budgets, memory feasibility builds and architecture decision record.","Owner":["user://39bd872b-594c-81e0-964f-0002fcb402bc"],"Problem":"Which architecture and workload mappings satisfy the contracts with acceptable total physical cost?","Stage":"G2 — Architecture exploration and selection","State":"Blocked","Tasks":["https://app.notion.com/p/3f8c71b60183814089b5f88f87d82319","https://app.notion.com/p/3f8c71b6018381848e04f4454f44ef9b","https://app.notion.com/p/3f8c71b60183814ea013e8219e0cf7d3","https://app.notion.com/p/3f8c71b6018381ce8f30c864e1a7149e","https://app.notion.com/p/3f8c71b6018381908a7becf2812f5bf2","https://app.notion.com/p/3f8c71b6018381e3889fd0ccdb663d23","https://app.notion.com/p/3f8c71b6018381958356e710552341ba"],"date:Finish:is_datetime":0,"date:Finish:start":"2026-11-08","date:Review:is_datetime":0,"date:Review:start":"2026-11-08","date:Start:is_datetime":0,"date:Start:start":"2026-10-26","url":"https://app.notion.com/p/3f8c71b60183816898a8dad3876e1550"}
+</properties>
+<iconMetadata>null</iconMetadata>
+<content>
+<b>G2 gate ACCEPTED (2026-11-10, owner in session, \~15:55Z)</b>: provisional baseline confirmed — C128 128-bit descriptor engine, 20 MHz (49.995 ns), 256 B FF image store + 16 B/16 B FF TX/RX buffers, no SRAM, 8x4 tiles. ADR-001/002/003 approved (acceptance notes inserted on each ADR page; owner moves the ADR record properties off "NOT SELECTED"/"Proposed" in the Notion UI). Record items done: info.yaml tiles 6x4 -> 8x4; obsolete local cmos5l branch deleted; work repo pushed to origin 6293e0c..7c7e199 (fast-forward, owner-approved); G2.05 experiment repo retained local-only (no remote URL supplied). G2 WP status sync (owner, Notion UI): set G2.02-G2.07 Status = Done (table with page IDs and evidence pointers: work repo docs/[g2-acceptance-runbook-v0.1-draft.md](http://g2-acceptance-runbook-v0.1-draft.md) section D4). G3 unblocked — G3.01 starts from the committed operation test matrix.
+
+<b>Acceptance runbook ready (2026-11-10, commits c651856/f754db1/cdb28fb/a2330bd)</b>: docs/[g2-acceptance-runbook-v0.1-draft.md](http://g2-acceptance-runbook-v0.1-draft.md) in the work repo defines the exact deterministic sequence for the moment G2 is accepted — the four owner decisions with their execution (D1 gate state is owner-only; D2 ADR-001 approval text for page 3f8c71b6-0183-81e5bb77c37f668f7eac; D3 record items: info.yaml tiles 6x4 -> 8x4, delete obsolete local cmos5l branch, push approval — work repo origin muchmirul/protocol-emulator-asic main is ahead by all G2 evidence + gate package + G3 prep commits, G2.05 experiment repo has NO remote so the owner must supply a URL or approve local-only retention; D4 WP status sync is owner-only); then the G3 kickoff in order (G3.01 baseline + suite from the committed matrix; G3.02/03/04 parallel per the official dependency graph with concrete deltas; G3.05 no-backdoor end-to-end; G3.06 PnR checkpoint; G3.07 review pattern). The runbook explicitly makes no Notion state changes and pushes nothing without approval; it exists in the repo so it survives context compaction. No action is taken until owner acceptance.
+
+<b>Gate-brief line-by-line audit complete (2026-11-10, commits 03658dc + G2.05 521dc01)</b>: every evidence path, figure and claim in the decision brief was verified against the repo (evidence dirs, cycle budgets, five cost axes, REQ-020 section, PnR figures, ADR-001 erratum state, replay ticks). Four defects found and fixed, no figures or conclusions changed: (1) [comparison.md](http://comparison.md) erratum section misnumbered 6 (duplicate) -> 8; (2) [report-synthesis.md](http://report-synthesis.md) Magic-DRC section misnumbered 8 after section 5 -> 6 (documentation-only commit 521dc01); (3) G2.06 manifest restructured — stale pre-erratum files.\* entries replaced, duplicated top-level re-hash keys removed, g205\_report/g205\_artifact\_hashes re-hashed (magic-drc artifacts were appended post-generation); (4) G2.07 baseline manifest stale entries re-hashed. Both manifests now fully re-verified hash-by-hash against disk (G2.06 11/11, G2.07 all entries). The brief's replay line cites the follow-up commit. All other brief claims verified accurate.
+
+<b>Owner action for gate acceptance — WP status sync (2026-11-10, commit e3b2759)</b>: the work-package Status properties lag the completed deliverable states (G2.01 In progress, G2.02-04 Backlog, G2.05/06 In progress, G2.07 Blocked, while all seven WPs' deliverables are complete and evidenced). Marking them Review/Done is part of the gate acceptance (Notion = decision authority; the agent has not changed Notion properties). The repo progress mirror (docs/[project-progress.md](http://project-progress.md)) is now reconciled to the 2026-11-10 state and records this discrepancy. Everything else stands as posted: gate decision brief, audit trail, and the three record items (info.yaml 6x4 -> 8x4, cmos5l branch, push approval).
+
+<b>REQ-025 gap closed (commit 5ad7b73)</b>: the baseline change record (docs/[change-record.md](http://change-record.md)) ended at 2026-10-16 — the entire G2 period was missing. Added the "2026-11-10 — G2 provisional baseline (pending owner acceptance)" entry: C128 selection, the 2026-11-09 official rule recheck (8x4 tiles; info.yaml still 6x4 pending owner), the erratum/power corrections, and the seven pre-baseline spec corrections, with affected requirements (REQ-017/020/023/025/026). Also: review record section 3 precision fixes (G2.04 directory count 10 -> 9; RTL provenance verified unchanged through HEAD) with the G2.07 manifest re-hashed; [clock-memory-selection.md](http://clock-memory-selection.md) audited clean. The gate decision brief and all other gate artifacts are unchanged in substance; owner decisions pending as listed.
+
+<b>G2 gate decision brief (repo: docs/</b>[<b>g2-gate-decision-brief.md</b>](http://g2-gate-decision-brief.md)<b>, commit b8b6c00) — one-page view of the gate evidence</b>
+
+Exit criteria (this page) vs evidence: (1) three bounded candidates compared — G2.06 comparison on one common workload (6 baseline + 3 extended probes) and five cost axes (REQ-023); (2) chosen candidate supports baseline in the model — C128 6/6 + 3/3 PASS (native + chipsim + checkers) with the baseline specified in the v1.0-draft architecture spec and operation/configuration contract; (3) critical structures have implementation evidence — G2.05: 3/3 synthesized at 8x4 (0/0/0), C128 full PnR closed (zero OpenROAD DRC, 418,112 um\^2 = 34.6% core, clean post-route STA all corners, 0 PDN/antenna, Magic DRC COUNT 0).
+
+All five stage outputs (candidate models, mapped programs, cycle budgets, memory feasibility builds, architecture decision record) are evidenced — pointers in the brief. Audit trail: two independent passes on 2026-11-10 (ADR-001 D03 required record + cost erratum; spec verified field-by-field vs assembler/RTL with 7 pre-baseline corrections; committed-state replay 3/3 exact).
+
+Decision requested: (1) accept G2 with the provisional baseline (C128, 20 MHz, 256B FF store, 16B/16B FF buffers, no SRAM); (2) approve ADR-001 and move the Notion ADR-001 page off "NOT SELECTED"; (3) record the open items (info.yaml 6x4 -> 8x4; obsolete cmos5l branch; push approval for 4272f9d + follow-ups and G2.05 repo 494ed1e). On acceptance: G3 starts (G3.01 first), ADR-002/003 unblock. Non-blocking open items unchanged (B64 UART RX drift, A32 SPI negative, self-review limitation, simulated-level speed claims).
+
+<b>Correction to the G2 stage summary above (2026-11-10)</b>: the C128 Magic DRC cross-check is now <b>closed</b> — step 62 of physical-01 completed (flow exit 0) with <b>"No errors found" (COUNT: 0)</b>. C128 full PnR is fully closed (zero OpenROAD DRC + clean post-route STA all corners + 0 PDN/antenna + zero Magic DRC; [report-synthesis.md](http://report-synthesis.md) section 8). The open items for the owner decision are unchanged: (a) accept the G2 gate with the provisional baseline (self-review limitation recorded), (b) info.yaml tiles 6x4 -> 8x4, (c) obsolete cmos5l branch references.
+
+<b>G2 stage summary — all five stage outputs now have evidence; gate presented for owner acceptance (2026-11-10)</b>
+
+G2 (Architecture exploration and selection) output items, with current evidence:
+
+1. <b>Candidate models</b> — G2.01: three executable bounded models (A32/B64/C128) with the validated harness (evidence/G2/g201-completion-2026-11-09/).
+2. <b>Mapped programs</b> — G2.02 (A32), G2.03 (B64), G2.04 (C128): baseline protocol mappings per candidate; C128 6/6 baseline + 3 extended I2C probes PASS (native + chipsim + independent checkers); A32 SPI 714,286 baud negative result and B64 UART RX open issue retained as recorded evidence.
+3. <b>Cycle budgets</b> — [cycle-budget.md](http://cycle-budget.md) in each of g202-mapping-2026-11-09/, g203-mapping-2026-11-09/, g204-candidate-c-2026-11-09/ (measured cost models + per-protocol timing grids + C128 configuration storage/control overhead).
+4. <b>Memory feasibility builds</b> — G2.05 (protocol-emulator-asic-g2-physical/g205-candidates-20261110/): all three candidate cores synthesized at 8x4 (0 unmapped/latches/lint errors; pre-route 259,742 / 265,027 / 286,154 um\^2); C128 full PnR: zero OpenROAD DRC, post-route 418,112 um\^2 (34.6% core, inside the 40% objective), clean post-route setup/hold/cap/slew on all corners; 256B FF store + 16B/16B FF buffers, no SRAM (no SRAM checks apply); Magic DRC cross-check still executing (record-fetch precedent stopped at the same step; OpenROAD-stage evidence complete).
+5. <b>Architecture decision record</b> — G2.06 measured comparison (REQ-023) + provisional selection C128 / 20 MHz / 256B FF store (evidence/G2/g206-comparison-2026-11-10/, draft ADR-001); G2.07 review record with explicit self-review limitation (REQ-026) + architecture specification v1.0-draft + versioned operation/configuration contract v1.0-draft (docs/[g2-architecture-review-2026-11-10.md](http://g2-architecture-review-2026-11-10.md), docs/[architecture-spec-v1.0-draft.md](http://architecture-spec-v1.0-draft.md), docs/[operation-config-contract-v1.0-draft.md](http://operation-config-contract-v1.0-draft.md), evidence/G2/g207-baseline-2026-11-10/input-manifest.json).
+
+Open items for the owner decision: (a) accept the G2 gate with the provisional baseline above (self-review limitation recorded — not human certification); (b) info.yaml tiles field still 6x4 after the 2026-11-09 official 8x4 recheck (change the project record or confirm the exception); (c) obsolete cmos5l branch references (delete or retain). Recorded non-blocking evidence gaps: B64 UART RX drift, B64 11 slow-corner setup violations (both on the rejected candidate), C128 Magic DRC cross-check in flight.
+
+After gate acceptance: G3 (per the development framework), starting from the v1.0-draft baseline; ADR-002/003 follow subsequent decisions.
+
+## Current G2.01 completion checkpoint — <date start="2026-11-09" />
+
+<mention url="https://app.notion.com/p/3f8c71b60183814089b5f88f87d82319">G2.01 — Define candidate semantics and evaluation harness</mention> is <b>Done within its agreed finite scope</b> following the owner restart and evidence review. All three bounded SystemVerilog candidates are executable and tested: A10/C29 short cases plus actual2M watchdogs for each, qualified current-source A scalar reuse and separately retained B evidence. Direct accepted-consumption/startup checks, valid linked ChipSim witness, operation coverage and final provenance audit pass. Local evidence/report: <code>evidence/G2/g201-completion-2026-11-09/completion-report.md</code>; reusable harness: <code>examples/g2-evaluation-harness/validated-g201/</code>.
+
+<b>G2 remains Blocked/unpassed.</b> Full mappings/cycle budgets and known A SPI/C Fast-I2C conflicts remain in G2.02–.04, implementation/whole-system feasibility in G2.05, comparison in G2.06 and architecture review/selection in G2.07. Full host/reset/conditioning/pads/physical qualification and global REQ-023/016/002 are unverified. The active ASIC top remains the G0 counter. No winner, final ISA, G1 numerical change or complete-chip pass follows.
+
+This supersedes earlier current-progress wording only. Historical decisions, failed attempts and qualified evidence are retained. The final review is current-agent evidence review using independently authored checkers; it is not independent human certification.
+
+## Implementation source cross-check — <date start="2026-11-06" />
+
+Checked the actual files in <code>/home/dev/protocol-emulator-asic</code>, not only the reports. <b>The active ASIC top is still the G0 counter</b> (<code>src/project.v:19–30</code>); <code>info.yaml</code>, <code>src/user_config.json</code>, <code>test/Makefile</code> and the root ChipSim regression select <code>project.v</code>, not an A/B/C emulator.
+
+Separate executable SystemVerilog models exist at:
+
+- A: <code>examples/g2-connected-model/candidate-a/runtime/g2_a32.sv</code> — sequential finite32-bit record consumer.
+- B: <code>examples/g2-connected-model/candidate-b/g2_b64.sv</code> — finite active/lookahead64-bit controls and shared concurrent serial/GPIO path.
+- C: <code>examples/g2-connected-model/candidate-c/runtime/g2_c128.sv</code> — finite128-bit descriptor consumer, including implemented PHASE/BYTE logic. Presence is not accepted coverage.
+
+Current A/B/C source hashes match the versions named in retained final test evidence. All12 A/C completed manifest hashes and54 current/frozen RTL bindings (9distinct source/testbench paths) matched. B’s14 artifact identity entries,7 November3 current/snapshot inputs and later B-class core/serial/assembler identities also match. Hash agreement establishes identity, not a new execution or correctness pass.
+
+B has nine protocol mapping stems: four one-byte SPI, four finite multibyte SPI and one-byte UART TX. Multibyte images are not a pin-test pass; UART RX and all I2C mappings remain absent. A/C limited fresh scalar/safety witnesses do not accept their full operation/composition/protocol behavior. Shared fetch/payload/pin/scalar modules and paired-state/pin-callback observers are real source, but complete G1 host/framing/CRC/COMMIT/recovery, asynchronous reset/isolation, conditioning/pads and whole-chip integration remain unqualified.
+
+Conclusion: current partial statuses remain supported; no task or gate is promoted. G2.01–G2.06 In progress, G2.07 Blocked, G2 Blocked/unpassed. Local check: <code>docs/g2-implementation-check-2026-11-06.md</code>. Read/hash-only inspection; no test/checker/build/physical execution, source repair or numerical constant change. Existing A/C HOLD and raw-consume metadata qualification remain unchanged.
+
+## Existing physical artifacts — later than the October report cutoff — <date start="2026-11-06" />
+
+Read-only inspection found later artifacts from the unchanged isolated 256B FF image/fetch experiment at <code>/home/dev/protocol-emulator-asic-g2-physical/record-fetch-20261030/ff256/runs/physical-01/</code>. This supplements, and does not rewrite, the October report cutoff.
+
+- <code>44-openroad-detailedrouting/state_out.json</code> and <code>or_metrics_out.json</code>: route checker reports zero DRC errors; standard-cell area <b>276349 µm²</b>. Route-checker clear is not signoff DRC.
+- <code>55-openroad-stapostpnr/summary.rpt</code> and <code>state_out.json</code>: completed post-route extracted three-corner STA reports worst setup <b>+33.2401 ns</b>, hold <b>+0.1053 ns</b>, and zero listed setup/hold/capacitance/slew violations. These results use the existing experimental constraints and isolated block/adapter, not a qualified whole-chip clock or pad interface.
+- Available evidence reaches <code>62-magic-drc</code>, whose log is empty and has no completed <code>state_out.json</code>. No completed Magic DRC/LVS/precheck, final flow success or full physical qualification is established.
+
+No command was rerun or launched. G2.05 remains partial In progress; architecture selection and G2 acceptance remain blocked. Current G2.01 execution limits and HOLD are unchanged.
+
+## Kanban progress reconciliation — <date start="2026-11-06" />
+
+The Stage Kanban now reflects partial local implementation rather than Backlog-only cards. Status means work performed, not acceptance or permission to bypass dependencies.
+
+| Work package | Status | Evidence scope / remaining blocker |
+| --- | --- | --- |
+| G2.01 | In progress | Shared semantics/harness, B semantic witnesses and limited A/C loaded tests exist. All-three acceptance remains incomplete; A/C postrun HOLD and raw-intent/checker qualification remain. |
+| G2.02 — A | In progress | Limited corrected loaded scalar/safety tests; complete baseline mapping and composition unaccepted; analytical SPI conflict retained. |
+| G2.03 — B | In progress | Bounded SPI/UART mappings and broader semantic witnesses; full baseline, host/reset/conditioning and feasible total cost not established. |
+| G2.04 — C | In progress | Limited corrected scalar/safety tests; PHASE/BYTE/full conditional mappings unaccepted; Fast-I2C conflict retained. |
+| G2.05 | In progress | Actual storage/fetch synthesis and intermediate physical experiment evidence; no full-candidate or final timing/physical qualification. |
+| G2.06 | In progress | Bounded comparison/search report delivered; no selected architecture, qualified clock/memory or accepted ADR. |
+| G2.07 | Blocked | Upstream acceptance, selection and architecture baseline review incomplete. |
+
+<b>G2 State: Blocked, not Passed or In review.</b> The gate schema has no In progress option. Blocked records the unresolved acceptance/selection evidence and current A/C HOLD; it does not erase completed partial work. No exit-review checkbox is marked complete.
+
+Detailed current progress and retained failures: <mention url="https://app.notion.com/p/3f8c71b60183814089b5f88f87d82319">G2.01 — Define candidate semantics and evaluation harness</mention>. Local sources: <code>/home/dev/protocol-emulator-asic/</code>, <code>docs/g2-search-report-2026-10-30.md</code>, and <code>evidence/G2/g201-option2-execution-2026-11-04/README.md</code> with <code>index.json</code>. Read-only reconciliation matched all 24 indexed report-copy SHA-256 identities. This is provenance checking, not a rerun or independent acceptance certification.
+
+The October search report and older pending-question/analytical-only wording are historical cutoffs; the latest G2.01 addendum governs present finite execution and qualifications. Current A/C grants are empty under postrun HOLD. Nothing here authorizes a test, checker/expectation repair or semantic change. No new hardware/test/build/physical run, G1 numerical change, deadline change, requirement/Output/Acceptance change or architecture selection. Unknown whole-system and physical costs remain unknown, not zero.
+
+## Owner decision — all three models executable and tested before G2.01 closes — <date start="2026-11-03" />
+
+Owner selected <b>option 2</b>: keep G2.01 open until A, B and C are all executable and tested. Governing exact question/answer and limits: <mention url="https://app.notion.com/p/3fdc71b601838188b94dd4a0235247f6">All Theses — Core Convictions and Development Rules</mention>.
+
+The definitions-plus-B64-only completion boundary is rejected. Continue separate A sequential/B concurrent-I/O/C configurable timers-shifters+sequencer branches with shared requirements and independent evaluation. Make the proposed finite models executable, integrate real traces and test memory/stall/pin/old-state/conflict/safety behavior in each; report failed constraints and whole-system cost unknowns honestly. Ask before material semantic changes. No hidden schedule repair, free ports or new architecture winner.
+
+Existing full mappings/feasibility/comparison work packages and reset implementation review remain separately gated; their acceptance is not waived or claimed complete. Earlier pending-completion-question wording is superseded. G2.01 remains In progress, G2 unpassed, properties/Output/Acceptance/REQ-023/G1 unchanged. Existing B64 evidence and all failed/invalid capture attempts remain preserved.
+
+## Owner decision — retain A/B/C branches — <date start="2026-11-03" />
+
+The owner retained <b>A sequential / B concurrent-I/O / C configurable timer-shifter + sequencer</b>, with the process continuing in distinct approach branches. Governing decision and exact original statement: <mention url="https://app.notion.com/p/3fdc71b601838188b94dd4a0235247f6">All Theses — Core Convictions and Development Rules</mention>.
+
+G2.01 supplies common contracts/semantics/evaluation rules and branch-specific bounded definitions. Candidate work proceeds as A → G2.02, B → G2.03, C → G2.04. Keep models, loaded mappings, traces, timing, total support costs, failed mappings and unknowns attributable to their branches. G2.05 feasibility evidence retains that attribution; G2.06 compares and G2.07 reviews a supported architecture decision. Shared components are not free or automatically equivalent. No winner is selected now; this is not three final-chip implementation/fabrication approval.
+
+Earlier unresolved-family/count wording is superseded for retaining the three approaches, not for exact member approval or G2.01 completion. The definitions+harness versus A/C-execution G2.01 completion boundary still needs the owner's answer. G2.01 remains In progress and G2 unpassed; properties/acceptance/dependencies/G1/reset implementation gate are unchanged. This update records a process decision only; no new design run or implementation.
+
+## Current model-first application — <date start="2026-10-30" />
+
+Design and compare bounded fixed connected chip models before selecting their circuit implementation. G2.01 defines state/connection/control/event semantics and the common checks; G2.02–G2.04 map loaded workloads on candidate models; G2.05 tests modeled critical logic/storage feasibility; G2.06–G2.07 compare total costs and review a model-based architecture decision. Candidate labels/count remain unresolved as already recorded; no CPU/ISA or archived design is inherited. The completed protocol-similarity study supplies connection requirements, not the selected shared model.
+
+Governing rule: <mention url="https://app.notion.com/p/3fdc71b601838188b94dd4a0235247f6">All Theses — Core Convictions and Development Rules</mention>. All task cards in this stage follow that rule with their existing acceptance. This method update does not change gate/task properties, numerical contracts, completion evidence or approval state.
+
+## Governing theses for current G2 work
+
+<b>Current method decision — </b><b><date start="2026-10-20" /></b><b>:</b> owner selects HDL-first SystemVerilog executable models for G2.01. This supersedes earlier pending-method wording, not the gate criteria or architecture decision. The three-candidate plan is under owner discussion and is not resolved by choosing the modeling method. Details: <mention url="https://app.notion.com/p/3f8c71b60183814089b5f88f87d82319">G2.01 — Define candidate semantics and evaluation harness</mention>. No new implementation/verification result or acceptance pass.
+
+<mention url="https://app.notion.com/p/3fdc71b601838188b94dd4a0235247f6">All Theses — Core Convictions and Development Rules</mention>
+
+Apply the owner-adopted model-first rules before each G2 step with approved G1 contracts and task acceptance. The protocol-similarity study is complete; next propose the connected chip model and actual state/next-state rules, then map loaded workloads and check complete timing/cost. SystemVerilog remains the executable modeling method. Earlier input/memory examples are illustrative, not selected resources. G2.01 remains In progress and G2 acceptance incomplete; the three-candidate scope remains unresolved.
+
+<callout icon="📌" color="gray_bg">
+<b>CHALLENGE INVARIANT · canonical scope:</b> Gate success must support <b>post-fabrication protocol changes without modifying silicon</b>, within <b>area, I/O/electrical, memory and timing</b> limits. A simulator-only pass, unsupported architecture coverage, or agent-generated assertion does <b>not</b> satisfy a physical/reprogrammability claim. Record exact evidence scope, unresolved gaps and formal review. <mention url="https://app.notion.com/p/3f8c71b601838111a1dec76eec64894c">CANONICAL — Challenge Goal, Hard Limits & Agent Evidence Contract</mention>.
+</callout>
+
+## Problem to solve
+
+Choose a fixed programmable architecture using measured workload mappings. Minimum operation count is not the optimization objective.
+
+## Candidate families
+
+Sequential instruction engine; instruction engine with concurrent pin/shift/timer effects; configurable timers/shifters with a sequencer. Keep candidate scope small. An eFPGA is permitted by the contest but is not a baseline commitment.
+
+## Planned outputs
+
+<code>model/</code>, prototype protocol programs/configurations, <code>docs/architecture.md</code>, <code>docs/isa-or-configuration.md</code>, <code>docs/adr/ADR-001.md</code>, candidate results table, memory feasibility reports and initial timing constraints.
+
+## Entry
+
+G1 operating contracts reviewed. G0 official flow works.
+
+## Exit review
+
+- [ ] Compare each candidate against the same workloads, host assumptions and process constraints.
+- [ ] Define exact operation semantics, simultaneous effects, stalls and memory latency.
+- [ ] Measure program/configuration size and worst-case critical intervals.
+- [ ] Build critical logic and memory options through synthesis; physically test the risky option.
+- [ ] Select a provisional clock from feasibility evidence, not an assumed 100 MHz.
+- [ ] Record rejected options and unresolved risks. Claim only a best measured candidate within the declared search space.
+
+## Key concept
+
+The evaluation unit is workload + architecture + actual program/configuration.
+
+## Review record
+
+Preliminary design review: NOT REVIEWED. Reviewer: unassigned. Architecture remains unselected until evidence is recorded.
+
+## Handoff
+
+G3 receives implementable semantics and interfaces. G4 receives prototype workloads. G6 receives initial constraints.
+
+## Stage Kanban
+
+<b>Current board — </b><b><date start="2026-11-06" /></b><b>:</b> G2.01–G2.06 <b>In progress</b>; G2.07 <b>Blocked</b>. G2 gate <b>Blocked/unpassed</b>; no task is Done or in Review. These are the actual Engineering Work Packages Status values, not only a prose summary. Evidence links are displayed on the cards.
+
+In progress records existing partial implementation, not permission to execute. A/C remain on postrun HOLD with empty grants. All-three evaluation, full mappings, qualified cost/physical evidence and architecture selection remain incomplete. Current evidence and limits: <mention url="https://app.notion.com/p/3f8c71b60183814089b5f88f87d82319">G2.01 — Define candidate semantics and evaluation harness</mention>. Historical Backlog/Planned statements below describe their dated cutoffs, not the current board.
+
+<database url="https://app.notion.com/p/3f8c71b6018381cca28cf08cd95bc4b5" data-source-url="collection://7ad58721-c149-4291-a23b-aeecb6cf597d" inline="true"></database>
+
+## Historical ChipSim support assessment — <date start="2026-10-18" />
+
+<b>Capability audit only, not G2 execution or approval.</b> G2 remains Planned; all seven tasks remain Backlog. No candidate architecture is selected. No resource/timing constants changed.
+
+### What it can help with
+
+- <b>G2.01:</b> common trace format, parameter/stimulus files, visible state, pin events and recorded comparison. Exact cycle semantics, memory/stall latency and cost metrics still need to be authored for A/B/C.
+- <b>G2.02–G2.04:</b> run and inspect custom candidate models or HDL, retain successful and failed mappings, export JSON/CSV/VCD, and compare mapped input/output signals with explicit time units. Built-in PIO/PRU/FlexIO/etc. are bounded teaching scenarios, not runnable native-program architecture benchmarks. Their normalized ticks do not prove the G1 rates. Declarative JSON does not implicitly implement memories, instruction decoding or concurrent state machines; a reviewed custom model or HDL is needed for full candidate behavior.
+- <b>RTL review:</b> combined I view links source-process activation, elaborated RTL and signals. Root successfully rendered existing complete G0 counter recording at event47 of3956; this is replay only, not new capture or G2 evidence. Cocotb acceptance waveforms do not contain source events; use a separate instrumented HDL review harness on the same RTL and keep the evidence scopes separate. VCD-only replay cannot recover source events.
+- <b>G2.05:</b> external EDA adapters and captured artifacts can organize implementation evidence. Official Tiny Tapeout CMOS5L/LibreLane remains required; generic ORFS is not a substitute. Actual synthesis, risky memory/control physical experiment, SRAM views/integration and timing reports are still needed.
+- <b>G2.06–G2.07:</b> snapshots, job logs, hashes, stale-result checks, failure retention and export bundles support comparison/ADR/review. ChipSim does not choose the architecture, supply an independent protocol checker, certify pad timing or approve the gate.
+
+### Boundaries and next action
+
+Trace agreement is only for mapped observations/range, not formal equivalence. Sampled comparisons can miss activity between samples. Protocol compliance needs independently authored data/pin-timing checks; lower instruction count does not establish lower area. No new held-out protocol is selected before hardware/interface freeze.
+
+<b>Recommendation:</b> begin G2.01 by specifying one shared cycle/time convention, exact A/B/C state-update/stall/memory rules, and independent UART/SPI/I²C checkers. Use ChipSim as the execution/evidence/review workbench, not as a ready-made A/B/C simulator or CMOS5L backend.
+
+### Installed readiness checked
+
+- Through the project’s <code>scripts/run-tool.sh</code>, ChipSim doctor confirms cocotb2.0.1, stock Icarus12.0 and observer Icarus available. The pinned official [LibreLane3.1.0.dev](http://LibreLane3.1.0.dev)3 container starts; Yosys0.66, OpenROAD, Verilator5.046 and KLayout0.30.9 version probes succeed. This establishes availability only, not a new run or qualification.
+- SBY/EQY0.66 exist in that container, not the host PATH. No project proof tasks/properties/solver flow are configured; default z3 is not on either inspected PATH. Formal is not verified. ORFS/OpenROAD-MCP are not configured or verified in the inspected environments. ChipSim has no dedicated official LibreLane/Tiny Tapeout adapter; an explicit command wrapper and declared reports/checks would be new work.
+- Current manifest contains only regression and counter-debug tasks. Existing simulation metadata says ready:false, regression:tests=fail; debugging checks are stale. These are read-only status queries, not newly executed failures. Latest recorded regression ID: <code>49f439965d5081d511c7c86b5c13fa8ce665417a130b6de270419a27aa5a5d92</code>; historical debug run ID: <code>9638cb1221d4e170b56928e433e05b10a721e2fe496721a313e66c1cba8aa669</code>. Neither is current G2 acceptance evidence.
+- Existing uncommitted P2 core/configuration and architecture proposal were preserved. They do not replace the required three-candidate comparison or establish an approved selection.
+
+### Additional model limits
+
+JSON uses ordered actions in a single FSM, not automatic simultaneous old-state updates. Version1 has no indexed memory/native ISA/concurrent-machine engine and is bounded to10,000 steps. Assuming one tick per20MHz cycle, that is only500µs; do not compress away stalls/cycles to fit a full transfer or stretch test. Custom JavaScript requires a reviewed source extension, not loading an arbitrary JS model file. An external cycle evaluator with explicit trace export or HDL is the practical full-candidate route; that evaluator/checker still needs authoring.
+
+The HDL debugger does not source-step an external Python/JS model. Use its combined view for short HDL prototypes/review captures. Full regressions and independent timing checks should remain separate from bounded visualization recordings.
+
+### Audit evidence and limits
+
+Read-only CLI context/doctor/status/version probes, source inspection and one saved G0 debug snapshot. No new simulation, formal, synthesis, routing or precheck job was run. ChipSim package0.3.0, checkout HEAD <code>4ff9c04e256f17fad19e149548b9da44ba25f910</code> with uncommitted edits; inspected-file hashes and raw probe outputs retained locally in <code>/home/dev/.prime/agent/session-artifacts/01a14fa4-df3d-76d3-a671-04fdb3acd10e/g2-chipsim-capability-20261018T153846Z</code>. Reports: <code>assessment.md</code>, <code>model-audit.md</code>, <code>integration-audit.md</code>, <code>root-probes.json</code> and <code>integration-probes/</code>. Assessment uses the provisional G1 comparison assumptions; no numerical or hardware constant changed. Read-only separate AI assistance is not independent human certification. No public push/release.
+
+## Repository separation — <date start="2026-10-18" />
+
+Owner requested that the earlier AI-generated CPU be kept outside this independent Notion-tracked workflow. Active repository remains <code>/home/dev/protocol-emulator-asic</code>, with its implementation inputs restored to the committed G0 counter baseline; G1/G2 docs and historical evidence remain. The exact older CPU experiment is preserved in the separate local repository <code>/home/dev/protocol-emulator-asic-experiment-qwen</code>, with provenance, hashes and failed runs. It is not candidate A, and its ISA/register/timing/loader choices are not inherited. No public push/release or hardware test/build was performed. Main root mixed ChipSim cache is archived inert, so no current readiness is claimed. See <mention url="https://app.notion.com/p/3f8c71b60183814089b5f88f87d82319">G2.01 — Define candidate semantics and evaluation harness</mention> and local <code>docs/workflow-separation.md</code>. G2.01 remains In progress/incomplete; no gate/architecture/evaluator-method approval is implied. The earlier conversational Candidate A breakdown is withdrawn. Next: establish the shared comparison rules from the approved G1 requirements, then define fresh A/B/C proposals for review; do not continue or import the archived Qwen CPU. No new G1 approval is required and no CPU implementation starts now.
+
+## Owner comparison priorities — <date start="2026-10-18" />
+
+Prioritize hardware flexibility, precise/explicit timing and smaller <b>total hardware area</b> over programming simplicity. Seek granular hardware-oriented text that exposes implemented state/control and its effects. Report flexibility/area trade-offs rather than assume both can be maximized together. The owner has selected <b>option 1: fine-grained control of fixed, generic hardware blocks</b> as our working thesis and exploration direction. A general configurable logic/interconnect fabric is not selected. This does not choose A, B or C, an ISA or an implementation. Approved G1 requirements/numerical targets stay unchanged; the archived Qwen CPU is excluded. Our approved working thesis, the owner’s original statement quoted verbatim, and the remaining design decisions are recorded in <mention url="https://app.notion.com/p/3f8c71b60183814089b5f88f87d82319">G2.01 — Define candidate semantics and evaluation harness</mention>. No architecture, encoding or evaluator method is selected.
+
+## Earlier G2.01 direction — <date start="2026-10-19" />
+
+Owner adopts <b>compiled control tables for unchanged generic hardware plus a separately defined timing-controller role with explicit offset accounting</b>. Governing decision, original owner wording, feasibility/uncertainty constraints and cost obligations: <mention url="https://app.notion.com/p/3fdc71b601838188b94dd4a0235247f6">All Theses — Core Convictions and Development Rules</mention>. Current task: <mention url="https://app.notion.com/p/3f8c71b60183814089b5f88f87d82319">G2.01 — Define candidate semantics and evaluation harness</mention>. Next review visualizes target/compensated issue/observed effect and remaining timing uncertainty, then memory and executable schema/method. Functional decomposition is adopted, not A/B/C, exact encoding/controller or evaluator. G2.01 remains In progress; G2 not passed. G1 constants/active RTL unchanged; no implementation or new verification job from this decision record.
+
+## Bounded G2 search/report scope — owner clarification
+
+Owner direction: “it doesnt not needed to be solved, just do g2 and give me report on you search”. Close the current investigation with the actual search results, rejected options and open questions; do not keep redesigning until every candidate or the competition is solved. The report does not turn missing evidence into a pass or silently change the existing acceptance fields/statuses. No final architecture selection is asserted.
+
+Current report is <code>docs/g2-search-report-2026-10-30.md</code>. It separates analytical A/C format conflicts from executable loaded B evidence, independent component/protocol checks, and the isolated official CMOS5L memory/fetch experiment. Pending final results are labeled until collected. G2 gate acceptance, complete baseline mappings, full host/reset/conditioning and owner review remain distinct from delivery of this requested bounded report.
+
+## Bounded search report delivered — 2026-10-30
+
+Report: <code>docs/g2-search-report-2026-10-30.md</code>. Evidence index: <code>evidence/G2/g201-connected-model-2026-10-30/search-report-support/evidence-index.json</code>. This fulfills the clarified request to report the search; it does not mark the original G2 gate accepted or select an architecture.
+
+- A32 serialized design has an analytical sustained-SPI conflict: at least28 ticks/bit versus20 nominal ticks available; no complete executable A mapping is claimed.
+- B64 has the strongest executable evidence:20 independent single-byte SPI/UART positive cases,28,892 comparisons, and3 intended wrong-requirement failures. Final source <code>fc9e90d4717e9437d1753fec85fd23cc405ac95f131355300d7a0ebff5b5a6af</code>. SPI images72–88B and UARTTX64B; multibyte images are assembly-only. Favorable optimized execution-state count262bits exceeds the256-bit guardrail. Full baseline/host/conditioning/reset remain incomplete.
+- C128 proposal uses391 private execution/fetch bits and has a19-tick descriptor boundary conflict for its Fast-I2C ACK/ownership mapping. This is analytical evidence, not an implemented full mapping.
+- Shared Shift8+Driven1 and real finite image-fetch models passed their named independent checks. ChipSim's existing new connected feature was used for supported logic; memories/X remain native HDL, with honest partial capture limits.
+- Official memory/fetch synthesis measured101398.4622/192704.3622µm² for128/256B. The256B slow pre-placement setup slack is−15.456334ns, not a timing pass. Its intermediate post-global-route area is about276143µm² including repair/clock support. Full physical closure is incomplete at the report cutoff; final timing/DRC/LVS/precheck are not established. The existing unchanged run may finish later as a separately dated supplement.
+
+Independent report review supports these bounded claims. All13 protected source/config/G1 files match their starting hashes. No approved requirement, task property/status, clock allocation or architecture approval changed. Recommendation: no final selection; if research resumes, investigate B's control density, input-dependent timing and total memory/support cost together. No further redesign is required to deliver this report.
+</content>
+</page>
+
+<parent-data-source-schema url="collection://b6c2b9c5-6ecd-4f98-bde1-7b8905ef8a76">
+The SQLite table definition for this page's parent data source. Use these column names and option values to set this page's properties, create sibling pages, or query the data source.
+<sqlite-table>
+CREATE TABLE IF NOT EXISTS "collection://b6c2b9c5-6ecd-4f98-bde1-7b8905ef8a76" (
+	url TEXT UNIQUE,
+	createdTime TEXT, -- ISO-8601 datetime string, automatically set. This is the canonical time for when the page was created.
+	"date:Finish:start" TEXT, -- ISO-8601 date or datetime string. Use the expanded property (date:<column_name>:start) to set this value.
+	"date:Finish:end" TEXT, -- ISO-8601 date or datetime string, can be empty. Must be NULL if the date is a single date, and must be present if the date is a range. Use the expanded property (date:<column_name>:end) to set this value.
+	"date:Finish:is_datetime" INTEGER, -- 1 if the date is a datetime, 0 if it is a date, NULL defaults to 0. Use the expanded property (date:<column_name>:is_datetime) to set this value.
+	"Exit criteria" TEXT,
+	"Order" FLOAT,
+	"Owner" TEXT, -- JSON array of zero or more user IDs
+	"Tasks" TEXT, -- JSON array of page URLs relating to {{collection://7ad58721-c149-4291-a23b-aeecb6cf597d}} data source, you must "view" {{collection://7ad58721-c149-4291-a23b-aeecb6cf597d}} to query this column
+	"date:Review:start" TEXT, -- ISO-8601 date or datetime string. Use the expanded property (date:<column_name>:start) to set this value.
+	"date:Review:end" TEXT, -- ISO-8601 date or datetime string, can be empty. Must be NULL if the date is a single date, and must be present if the date is a range. Use the expanded property (date:<column_name>:end) to set this value.
+	"date:Review:is_datetime" INTEGER, -- 1 if the date is a datetime, 0 if it is a date, NULL defaults to 0. Use the expanded property (date:<column_name>:is_datetime) to set this value.
+	"date:Start:start" TEXT, -- ISO-8601 date or datetime string. Use the expanded property (date:<column_name>:start) to set this value.
+	"date:Start:end" TEXT, -- ISO-8601 date or datetime string, can be empty. Must be NULL if the date is a single date, and must be present if the date is a range. Use the expanded property (date:<column_name>:end) to set this value.
+	"date:Start:is_datetime" INTEGER, -- 1 if the date is a datetime, 0 if it is a date, NULL defaults to 0. Use the expanded property (date:<column_name>:is_datetime) to set this value.
+	"Problem" TEXT,
+	"Code" TEXT,
+	"Evidence" TEXT,
+	"State" TEXT, -- one of ["Planned", "In review", "Passed", "Blocked", "Reopened"]
+	"Output" TEXT,
+	"Stage" TEXT
+)
+</sqlite-table>
+</parent-data-source-schema>

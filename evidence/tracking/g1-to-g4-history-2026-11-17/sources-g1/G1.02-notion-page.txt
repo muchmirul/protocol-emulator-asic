@@ -1,0 +1,103 @@
+Here is the result of "fetch" for the Page with URL https://app.notion.com/p/3f8c71b6018381eea3b5cfa5c7c1f573 as of 2026-10-30T10:03:17.032Z:
+<page url="https://app.notion.com/p/3f8c71b6018381eea3b5cfa5c7c1f573">
+<ancestor-path>
+<parent-data-source url="collection://7ad58721-c149-4291-a23b-aeecb6cf597d" name="Engineering Work Packages"/>
+<ancestor-2-database url="https://app.notion.com/p/8903aad93c1648faa6995569b2bbfedb" title="Engineering Work Packages"/>
+<ancestor-3-page url="https://app.notion.com/p/3f8c71b601838010ae3ef3553fc58c54" title="Development Framework"/>
+<ancestor-4-page url="https://app.notion.com/p/3e2c71b601838115a9b3d4a8e4f0e326" title="Jane Street ASIC Challenge — Protocol-Emulator Curriculum & Exercises"/>
+<ancestor-5-page url="https://app.notion.com/p/3adc71b6018381edb10ae32704e37393" title="self note"/>
+</ancestor-path>
+<properties>
+{"Acceptance":"Specify pulse/setup/hold/response limits, UART tolerance, SPI external-device timing and I2C stretching/pull-ups; close timing TBDs needed for architecture.","Dependency IDs":"G1.01","Estimate h":4,"Evidence":"https://app.notion.com/p/3f8c71b601838184bd7ee889555e06d6","Gate critical":"__YES__","Output":"Versioned UART, SPI and I2C operating-case tables with source sections.","Owner":["user://39bd872b-594c-81e0-964f-0002fcb402bc"],"Priority":"P0 Baseline","Problem":"A named protocol and bit rate do not define the required pin timing.","Requirements":["https://app.notion.com/p/3f8c71b6018381ca91d8d46a58e843a5","https://app.notion.com/p/3f8c71b6018381ed9880e8d9caa9cb2c","https://app.notion.com/p/3f8c71b6018381579a13fbd91aeb194b","https://app.notion.com/p/3f8c71b6018381a1a03df49cc025cda9"],"Stage":["https://app.notion.com/p/3f8c71b60183813f8f19d0e1dd20e397"],"Status":"Done","Task":"G1.02 — Extract protocol timing and environment contracts","Task ID":"G1.02","Track":"Requirements","date:Finish:is_datetime":0,"date:Finish:start":"2026-10-20","date:Start:is_datetime":0,"date:Start:start":"2026-10-17","url":"https://app.notion.com/p/3f8c71b6018381eea3b5cfa5c7c1f573"}
+</properties>
+<iconMetadata>null</iconMetadata>
+<content>
+<b>Current design method:</b> follow <mention url="https://app.notion.com/p/3fdc71b601838188b94dd4a0235247f6">All Theses — Core Convictions and Development Rules</mention> and this stage’s application in <mention url="https://app.notion.com/p/3f8c71b60183813f8f19d0e1dd20e397">G1 — Requirements and protocol contracts</mention> before work, alongside this card’s existing goals and acceptance. This completed record retains its original scope; the new method does not retroactively validate its evidence.
+
+## CURRENT OWNER DECISION — G1 approved as provisional baseline
+
+<b>Decision date: 2026-10-16.</b> The owner answered <b>"ok approve"</b> to the final questionnaire question: approve G1 as a provisional specification baseline and proceed to G2 architecture comparison.
+
+Q1 bounded initial protocols, Q2 local adapter/preload-run-read, Q3 temporary resource targets/evidence-based budgets, Q4 independent verification/new post-freeze protocol and Q5 safety/recovery are confirmed. Resource figures are starting comparison targets, not permanent limits. Detailed timing/electrical/interface proposals are working assumptions to test. Material changes return to the owner before hardware freeze; organizer rules/source-backed protocol constraints are not waived.
+
+<b>Disposition:</b> G1.02–G1.07 Done for specification/review deliverables; G1 Passed with this provisional-baseline qualification. G1.01 remains Done. All design verification stays <b>Not run</b>. G2 comparison is authorized, not a selected architecture, verified implementation or public release. No constants or hardware files changed; no hardware jobs or public push. Existing schedule fields are retained; the actual approval date is recorded here.
+
+Earlier pending-approval wording, questionnaire notes and attachments below are historical and superseded only in approval disposition by this record. Technical revision1.1 remains the comparison baseline with the conditions here. This is owner acceptance, not independent human technical certification or satisfaction of the later generated-test human-review obligation.
+
+<b>Authoritative local record:</b> <code>docs/g1-approval.md</code>; technical package commit <code>40dad9bb6e0e167574ab56b977725e6207d26c3b</code>.
+
+<b>Approval record SHA256:</b> <code>8054f70f7799a8867d8dd47b8aecf2e6d77e4dfc2f104a07335d0c91b572076e</code>
+
+<file source="notion-file-block://c7a707c0-d7fe-40d5-8143-c336534b9485/3e990c22-f32b-4fc1-b66e-7352607994a8?space_id=439c71b6-0183-812c-bd6e-0003f62206e2&name=g1-owner-approval-provisional-2026-10-16.md" />
+
+<callout icon="📌" color="gray_bg">
+<b>CHALLENGE INVARIANT · canonical scope:</b> This work is only useful insofar as it enables <b>new digital protocols on unchanged fabricated silicon</b>. Account for <b>area, I/O/electrical, storage, loading/reset and worst-case timing</b>. Record its precise contribution, unsupported cases, source revision and <b>real evidence</b>; agent claims or planned tests are not verification. <mention url="https://app.notion.com/p/3f8c71b601838111a1dec76eec64894c">CANONICAL — Challenge Goal, Hard Limits & Agent Evidence Contract</mention>.
+</callout>
+
+Use primary specifications and selected device documentation. Record source revision, units, assumptions and allowed exceptions. Do not use average cycles per bit as the only timing budget.
+
+## G1 specification review package — <date start="2026-10-16" />
+
+<b>Status: ready for owner review, not approved or hardware-verified.</b> G1.01 remains separately owner-approved.
+
+<b>Main result:</b> Define exact UART/SPI/I2C wire timing, admissible clock/jitter/device response and bounded finite transfers.
+
+<b>Why this approach:</b> Bit rate alone is insufficient; primary specs plus a real SPI peer give testable timing.
+
+<b>Challenge contribution:</b> Candidate programmable engines can be compared against real response deadlines, avoiding a simulation-only protocol claim.
+
+<b>Tools actually used:</b> Notion MCP for criteria; curl and Poppler pdftotext for primary vendor PDF tables; Python arithmetic/SHA-256 for timing and source identity; separate AI source review. No protocol simulation.
+
+<b>Limits:</b> Conditional electrical budgets only. Fast-I2C timing across input-delay corners requires G2 proof. SPI1MHz is within-byte clock, with10–11us byte gaps. NACK reason only, not byte index.
+
+<b>Checks:</b> 27/27 document/arithmetic/preservation checks and git diff --check pass. No new hardware simulation, formal proof, synthesis, route or precheck. Pre-existing implementation work was preserved.
+
+<b>Review artifact:</b> <code>docs/workloads.md</code>; SHA-256 <code>3dd0b062ced63783989f2b7d54126f265269d8e6fd5060414642b59052176f43</code>. The attachment is the exact review copy, not a live duplicate requirement register.
+
+<file source="notion-file-block://9c50d808-7dc8-4ae5-9169-b15e019f18f3/723fbf3f-1c5d-4d4e-a516-805a762e5355?space_id=439c71b6-0183-812c-bd6e-0003f62206e2&name=workloads.md" />
+
+<b>Approval requested:</b> Do you approve G1.02's result and choices as part of the G1 baseline, or what should change? This page remains Review until your answer. G1 review: <mention url="https://app.notion.com/p/3f8c71b60183813f8f19d0e1dd20e397">G1 — Requirements and protocol contracts</mention>.
+
+## Owner questionnaire — Q1 bounded starting scope
+
+Decision: owner answered <b>yes</b> to approving the initial bounded scope with later extensions reviewed separately.
+
+Scope: UART 115200 baud with separate TX/RX; SPI four modes at 1 MHz within bytes with inter-byte gaps; I2C 7-bit controller targeting 100/400 kHz under the documented contract; 1–16 data bytes per transfer, one active protocol and no continuous streaming. Combined I2C write/read remains at most16 data bytes total.
+
+Later specifications/features may be reviewed before freeze for timing/memory/area/test impact. After freeze/fabrication, added programs must fit fixed hardware resources; larger transfers, streaming and concurrent protocols are not guaranteed. A genuinely new post-freeze protocol remains required.
+
+This records the Q1 scope decision only. Detailed G1.02 timing/electrical choices and the remaining questionnaire decisions are not separately approved by this answer. G1.02 stays Review; G1 gate approval awaits final confirmation. No constants, hardware files or verification states changed; no design run.
+</content>
+</page>
+
+<parent-data-source-schema url="collection://7ad58721-c149-4291-a23b-aeecb6cf597d">
+The SQLite table definition for this page's parent data source. Use these column names and option values to set this page's properties, create sibling pages, or query the data source.
+<sqlite-table>
+CREATE TABLE IF NOT EXISTS "collection://7ad58721-c149-4291-a23b-aeecb6cf597d" (
+	url TEXT UNIQUE,
+	createdTime TEXT, -- ISO-8601 datetime string, automatically set. This is the canonical time for when the page was created.
+	"Status" TEXT, -- one of ["Backlog", "Ready", "In progress", "Review", "Blocked", "Done"]
+	"Stage" TEXT, -- JSON array of page URLs relating to {{collection://b6c2b9c5-6ecd-4f98-bde1-7b8905ef8a76}} data source, you must "view" {{collection://b6c2b9c5-6ecd-4f98-bde1-7b8905ef8a76}} to query this column
+	"Estimate h" FLOAT,
+	"Priority" TEXT, -- one of ["P0 Baseline", "P1 Assurance", "P2 Stretch"]
+	"Problem" TEXT,
+	"Gate critical" TEXT, -- "__YES__" = true, "__NO__" = false, NULL defaults to false
+	"Track" TEXT, -- one of ["Requirements", "Architecture", "RTL", "Software", "Verification", "Physical", "Release"]
+	"Owner" TEXT, -- JSON array of zero or more user IDs
+	"Reviewer" TEXT, -- JSON array of zero or more user IDs
+	"date:Finish:start" TEXT, -- ISO-8601 date or datetime string. Use the expanded property (date:<column_name>:start) to set this value.
+	"date:Finish:end" TEXT, -- ISO-8601 date or datetime string, can be empty. Must be NULL if the date is a single date, and must be present if the date is a range. Use the expanded property (date:<column_name>:end) to set this value.
+	"date:Finish:is_datetime" INTEGER, -- 1 if the date is a datetime, 0 if it is a date, NULL defaults to 0. Use the expanded property (date:<column_name>:is_datetime) to set this value.
+	"Dependency IDs" TEXT,
+	"Evidence" TEXT,
+	"Acceptance" TEXT,
+	"date:Start:start" TEXT, -- ISO-8601 date or datetime string. Use the expanded property (date:<column_name>:start) to set this value.
+	"date:Start:end" TEXT, -- ISO-8601 date or datetime string, can be empty. Must be NULL if the date is a single date, and must be present if the date is a range. Use the expanded property (date:<column_name>:end) to set this value.
+	"date:Start:is_datetime" INTEGER, -- 1 if the date is a datetime, 0 if it is a date, NULL defaults to 0. Use the expanded property (date:<column_name>:is_datetime) to set this value.
+	"Task ID" TEXT,
+	"Output" TEXT,
+	"Requirements" TEXT, -- JSON array of page URLs relating to {{collection://385b540b-80f4-4a42-8866-66e90d32854d}} data source, you must "view" {{collection://385b540b-80f4-4a42-8866-66e90d32854d}} to query this column
+	"Task" TEXT
+)
+</sqlite-table>
+</parent-data-source-schema>

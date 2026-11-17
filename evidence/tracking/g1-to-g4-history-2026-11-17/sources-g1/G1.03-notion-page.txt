@@ -1,0 +1,99 @@
+Here is the result of "fetch" for the Page with URL https://app.notion.com/p/3f8c71b60183819a9e32e948f7ab0f4b as of 2026-10-30T10:03:18.907Z:
+<page url="https://app.notion.com/p/3f8c71b60183819a9e32e948f7ab0f4b">
+<ancestor-path>
+<parent-data-source url="collection://7ad58721-c149-4291-a23b-aeecb6cf597d" name="Engineering Work Packages"/>
+<ancestor-2-database url="https://app.notion.com/p/8903aad93c1648faa6995569b2bbfedb" title="Engineering Work Packages"/>
+<ancestor-3-page url="https://app.notion.com/p/3f8c71b601838010ae3ef3553fc58c54" title="Development Framework"/>
+<ancestor-4-page url="https://app.notion.com/p/3e2c71b601838115a9b3d4a8e4f0e326" title="Jane Street ASIC Challenge — Protocol-Emulator Curriculum & Exercises"/>
+<ancestor-5-page url="https://app.notion.com/p/3adc71b6018381edb10ae32704e37393" title="self note"/>
+</ancestor-path>
+<properties>
+{"Acceptance":"All pins allocated within budget; loader and execution behavior compatible; external parts and finite-transfer/service limits documented.","Dependency IDs":"G1.01","Estimate h":3,"Evidence":"https://app.notion.com/p/3f8c71b601838184bd7ee889555e06d6","Gate critical":"__YES__","Output":"System boundary, complete pin map and host-service contract.","Owner":["user://39bd872b-594c-81e0-964f-0002fcb402bc"],"Priority":"P0 Baseline","Problem":"Programming traffic and external circuitry consume resources omitted from a core-only design.","Requirements":["https://app.notion.com/p/3f8c71b6018381949532c9c9240c00cf","https://app.notion.com/p/3f8c71b6018381ecb77de515089c1c30","https://app.notion.com/p/3f8c71b601838160b465c7183ff5d187"],"Stage":["https://app.notion.com/p/3f8c71b60183813f8f19d0e1dd20e397"],"Status":"Done","Task":"G1.03 — Specify host, pins and external components","Task ID":"G1.03","Track":"Requirements","date:Finish:is_datetime":0,"date:Finish:start":"2026-10-20","date:Start:is_datetime":0,"date:Start:start":"2026-10-19","url":"https://app.notion.com/p/3f8c71b60183819a9e32e948f7ab0f4b"}
+</properties>
+<iconMetadata>null</iconMetadata>
+<content>
+<b>Current design method:</b> follow <mention url="https://app.notion.com/p/3fdc71b601838188b94dd4a0235247f6">All Theses — Core Convictions and Development Rules</mention> and this stage’s application in <mention url="https://app.notion.com/p/3f8c71b60183813f8f19d0e1dd20e397">G1 — Requirements and protocol contracts</mention> before work, alongside this card’s existing goals and acceptance. This completed record retains its original scope; the new method does not retroactively validate its evidence.
+
+## CURRENT OWNER DECISION — G1 approved as provisional baseline
+
+<b>Decision date: 2026-10-16.</b> The owner answered <b>"ok approve"</b> to the final questionnaire question: approve G1 as a provisional specification baseline and proceed to G2 architecture comparison.
+
+Q1 bounded initial protocols, Q2 local adapter/preload-run-read, Q3 temporary resource targets/evidence-based budgets, Q4 independent verification/new post-freeze protocol and Q5 safety/recovery are confirmed. Resource figures are starting comparison targets, not permanent limits. Detailed timing/electrical/interface proposals are working assumptions to test. Material changes return to the owner before hardware freeze; organizer rules/source-backed protocol constraints are not waived.
+
+<b>Disposition:</b> G1.02–G1.07 Done for specification/review deliverables; G1 Passed with this provisional-baseline qualification. G1.01 remains Done. All design verification stays <b>Not run</b>. G2 comparison is authorized, not a selected architecture, verified implementation or public release. No constants or hardware files changed; no hardware jobs or public push. Existing schedule fields are retained; the actual approval date is recorded here.
+
+Earlier pending-approval wording, questionnaire notes and attachments below are historical and superseded only in approval disposition by this record. Technical revision1.1 remains the comparison baseline with the conditions here. This is owner acceptance, not independent human technical certification or satisfaction of the later generated-test human-review obligation.
+
+<b>Authoritative local record:</b> <code>docs/g1-approval.md</code>; technical package commit <code>40dad9bb6e0e167574ab56b977725e6207d26c3b</code>.
+
+<b>Approval record SHA256:</b> <code>8054f70f7799a8867d8dd47b8aecf2e6d77e4dfc2f104a07335d0c91b572076e</code>
+
+<file source="notion-file-block://02e127df-146a-4d40-a415-5257faa66704/3e990c22-f32b-4fc1-b66e-7352607994a8?space_id=439c71b6-0183-812c-bd6e-0003f62206e2&name=g1-owner-approval-provisional-2026-10-16.md" />
+
+<callout icon="📌" color="gray_bg">
+<b>CHALLENGE INVARIANT · canonical scope:</b> This work is only useful insofar as it enables <b>new digital protocols on unchanged fabricated silicon</b>. Account for <b>area, I/O/electrical, storage, loading/reset and worst-case timing</b>. Record its precise contribution, unsupported cases, source revision and <b>real evidence</b>; agent claims or planned tests are not verification. <mention url="https://app.notion.com/p/3f8c71b601838111a1dec76eec64894c">CANONICAL — Challenge Goal, Hard Limits & Agent Evidence Contract</mention>.
+</callout>
+
+Specify data ordering, load/start/status sequence and safe pin states. Avoid claiming continuous streaming without a bounded host-service model.
+
+## G1 specification review package — <date start="2026-10-16" />
+
+<b>Status: ready for owner review, not approved or hardware-verified.</b> G1.01 remains separately owner-approved.
+
+<b>Main result:</b> Complete pin map, generic image loading, bounded preloaded TX/RX service, host framing and external electrical responsibilities.
+
+<b>Why this approach:</b> Budget programming traffic and avoid desktop-host refill deadlines during RUN.
+
+<b>Challenge contribution:</b> Makes post-fabrication reprogramming usable without extra pins or new silicon.
+
+<b>Tools actually used:</b> Notion MCP, Markdown pin/command contract, project Python document checks and AI cross-review. No host driver or loader RTL run.
+
+<b>Limits:</b> No ISA, host driver or RTL implemented. Host/pad setup10ns,hold5ns,output15ns are qualification targets. CRC is not authentication; no continuous streaming.
+
+<b>Checks:</b> 27/27 document/arithmetic/preservation checks and git diff --check pass. No new hardware simulation, formal proof, synthesis, route or precheck. Pre-existing implementation work was preserved.
+
+<b>Review artifact:</b> <code>docs/interfaces.md</code>; SHA-256 <code>e71ffd46bdd1cd38f9e0ef07f2c63693ed726438c0ce59c8a4ceece871301413</code>. The attachment is the exact review copy, not a live duplicate requirement register.
+
+<file source="notion-file-block://bb572d64-d2b8-4bae-9b79-8febf491280c/bc481005-905b-4655-b9f0-a7d209f26c51?space_id=439c71b6-0183-812c-bd6e-0003f62206e2&name=interfaces.md" />
+
+<b>Approval requested:</b> Do you approve G1.03's result and choices as part of the G1 baseline, or what should change? This page remains Review until your answer. G1 review: <mention url="https://app.notion.com/p/3f8c71b60183813f8f19d0e1dd20e397">G1 — Requirements and protocol contracts</mention>.
+
+## Owner questionnaire — Q2 host operation and adapter
+
+Decision: owner answered <b>ok i agree</b> to the proposed local MCU/FPGA adapter between PC and chip, preload program/input data, run independently, then read results. Keep all eight bidirectional pins available for protocols; dedicated input/output pins serve loading and control. The owner accepts the external adapter requirement and avoiding precise PC timing.
+
+This records Q2's operating model and broad pin allocation only. Detailed wire framing, CRC, handshake/service/electrical numbers and remaining questionnaire choices are not separately approved by this answer. G1.03 stays Review; G1 gate approval awaits final confirmation. No numerical constants, hardware files or verification states changed; no design run.
+</content>
+</page>
+
+<parent-data-source-schema url="collection://7ad58721-c149-4291-a23b-aeecb6cf597d">
+The SQLite table definition for this page's parent data source. Use these column names and option values to set this page's properties, create sibling pages, or query the data source.
+<sqlite-table>
+CREATE TABLE IF NOT EXISTS "collection://7ad58721-c149-4291-a23b-aeecb6cf597d" (
+	url TEXT UNIQUE,
+	createdTime TEXT, -- ISO-8601 datetime string, automatically set. This is the canonical time for when the page was created.
+	"Status" TEXT, -- one of ["Backlog", "Ready", "In progress", "Review", "Blocked", "Done"]
+	"Stage" TEXT, -- JSON array of page URLs relating to {{collection://b6c2b9c5-6ecd-4f98-bde1-7b8905ef8a76}} data source, you must "view" {{collection://b6c2b9c5-6ecd-4f98-bde1-7b8905ef8a76}} to query this column
+	"Estimate h" FLOAT,
+	"Priority" TEXT, -- one of ["P0 Baseline", "P1 Assurance", "P2 Stretch"]
+	"Problem" TEXT,
+	"Gate critical" TEXT, -- "__YES__" = true, "__NO__" = false, NULL defaults to false
+	"Track" TEXT, -- one of ["Requirements", "Architecture", "RTL", "Software", "Verification", "Physical", "Release"]
+	"Owner" TEXT, -- JSON array of zero or more user IDs
+	"Reviewer" TEXT, -- JSON array of zero or more user IDs
+	"date:Finish:start" TEXT, -- ISO-8601 date or datetime string. Use the expanded property (date:<column_name>:start) to set this value.
+	"date:Finish:end" TEXT, -- ISO-8601 date or datetime string, can be empty. Must be NULL if the date is a single date, and must be present if the date is a range. Use the expanded property (date:<column_name>:end) to set this value.
+	"date:Finish:is_datetime" INTEGER, -- 1 if the date is a datetime, 0 if it is a date, NULL defaults to 0. Use the expanded property (date:<column_name>:is_datetime) to set this value.
+	"Dependency IDs" TEXT,
+	"Evidence" TEXT,
+	"Acceptance" TEXT,
+	"date:Start:start" TEXT, -- ISO-8601 date or datetime string. Use the expanded property (date:<column_name>:start) to set this value.
+	"date:Start:end" TEXT, -- ISO-8601 date or datetime string, can be empty. Must be NULL if the date is a single date, and must be present if the date is a range. Use the expanded property (date:<column_name>:end) to set this value.
+	"date:Start:is_datetime" INTEGER, -- 1 if the date is a datetime, 0 if it is a date, NULL defaults to 0. Use the expanded property (date:<column_name>:is_datetime) to set this value.
+	"Task ID" TEXT,
+	"Output" TEXT,
+	"Requirements" TEXT, -- JSON array of page URLs relating to {{collection://385b540b-80f4-4a42-8866-66e90d32854d}} data source, you must "view" {{collection://385b540b-80f4-4a42-8866-66e90d32854d}} to query this column
+	"Task" TEXT
+)
+</sqlite-table>
+</parent-data-source-schema>

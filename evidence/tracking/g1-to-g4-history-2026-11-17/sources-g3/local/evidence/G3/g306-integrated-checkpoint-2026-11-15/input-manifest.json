@@ -1,0 +1,60 @@
+{
+ "generated": "2026-11-15",
+ "task": "G3.06 \u2014 Integrated implementation checkpoint (complete G3 design, 8x4)",
+ "run": {
+  "directory": "/home/dev/protocol-emulator-asic-g3-physical/g306-integrated-20261115/c128/runs/phys-01",
+  "run_tag": "phys-01",
+  "steps_completed": "1..72 (final: 72-misc-reportmanufacturability)",
+  "flow_errors": 0,
+  "flow_warnings": 1
+ },
+ "tools": {
+  "librelane_version": "3.1.0.dev3",
+  "librelane_image": "ghcr.io/librelane/librelane@sha256:d109140b8f17fc54f4fca998beb8124f4949404ec52e339eebd2250854a18b5a",
+  "pdk": "ihp-sg13cmos5l",
+  "pdk_root": "/home/dev/opt/asic-tools/pdk",
+  "launch": "run-tool.sh (owner repo) -> python -m librelane --docker-no-tty --dockerized --manual-pdk -p ihp-sg13cmos5l --run-tag phys-01 --overwrite config.json user_config.json",
+  "same_flow_identity_as": "G2.05 physical-01 (g205-c128-phys-01)"
+ },
+ "design": {
+  "top_module": "tt_um_g3_c128_256",
+  "tiles": "8x4",
+  "die_area": "0 0 1724.16 710.64",
+  "clock": "clk 49.995 ns (20,002,000 Hz) screening, 0.5 ns uncertainty",
+  "corners": [
+   "nom_typ_1p20V_25C",
+   "nom_slow_1p08V_125C",
+   "nom_fast_1p32V_m40C"
+  ],
+  "rtl_provenance": {
+   "tt_um_g3_c128_256.v": "new G3.06 top wrapper (G1.03 ui/uo/uio pin map; debug taps unconnected)",
+   "g303_nibble_host.sv": "G3.03 frozen loader RTL with B15 (constant CRC loop bound), 19/19 re-verified",
+   "g2_*.sv": "frozen C128 core set (sha256-identical to G3.03 evidence common/dut/)"
+  },
+  "file_hashes_sha256": {
+   "tt_um_g3_c128_256.v": "d205a9e07bcdcb10cbcb5b8ca8a1858bf57e0c98105be934d1c06a2e6b26a751",
+   "g303_nibble_host.sv": "e54ec5370eb3bbd0a41658266a5a4b3be4809922df8de0f848666033907a8c46",
+   "g2_c128.sv": "1ff81bd578b7334f0573c4c83f8de8d17367d7932b4acc80924ac247ee89a253",
+   "g2_record_fetch.sv": "197b805d23d834724d05fde53a02679e79c5635fc63e7b20d31e87be57815150",
+   "g2_ac_scalar_decode.sv": "a7c3c95166c83d1dea9d067e2cadf1fdf7cc4369b8b5f895196ae9c62394b7e4",
+   "g2_ac_serial_payload.sv": "647f631c7a39e278e787f81fd95ab49093946767b72924be250293c6135acf84",
+   "g2_ac_pins.sv": "00c2aee19a1d8e23af1893825e36dc217cda977d7ff1d99c5d750587029d19f4"
+  },
+  "config_hashes_sha256": {
+   "config.json": "75cee057a2d21d685098463d1f8b252b6b48b940f9b719ab372d5228795ebd2d",
+   "user_config.json": "e59b3e2a16766d8be7e9a7086722a4985bb858de1554d6d8d61aeaec09bb0fca",
+   "constraints/screening.sdc": "78ac1cd6570f25a6a90a6d97252b3c4a06675e87a93baecbc56ac7778d0e0dae",
+   "info.yaml": "028ebc96e13f93b32e8354b65d5910a19b30cfe850c7dc0288e6c6e644efc877"
+  }
+ },
+ "reports_copied": {
+  "drc.magic.rpt": "fd7149778af8fa7b4a1c2e59e70daa670e021ca16ea81351fc38a68329c9e158",
+  "flow.log": "c0fef2c1cf8490840e33f62556e161337fd2c5a60ab4d911224992c9122981bf",
+  "lvs.netgen.json": "b63bea3edbbc0f99a3e445f6bccfaa31c4960cc5d79a33c01288302478176f0a",
+  "lvs.netgen.rpt": "c0052e9fcc2bf7241a8605abb0dc96cc7c4a9285ce37ac4d33acbd15436dba43",
+  "metrics.csv": "25f8989b606a4e9c678097bc909a6d2ffc73f5b97fbc658dff5181282f2076a6",
+  "metrics.json": "1f3676fe73c575a7e5cb85bd237b421bd8d5aa603ab4f969ebc80b8c1b2e7ad2",
+  "resolved-config.json": "e578bea9a4e2fe563c4803a077122ddb8895955beb925935b95a05292a99e553",
+  "sta-postpnr-summary.rpt": "21884a3c6e81b60934a61c929c91454fbd06abf5f5422aa8c8750a0f055318b3"
+ }
+}

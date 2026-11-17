@@ -1985,3 +1985,36 @@ docs/work-log.md (this entry). Constants changed: none.
 - Audit found additional acceptance gaps: the 13-segment selection omits G4.03 `i2cnk` and `i2cack`, so it is not yet an all-baseline-program switching proof. B16 STATUS transmits only tick slices [4:0], [12:8], [20:16], not the full counter; no hardware fix was made. Full WAITEND timing evidence is distinct from the wire interface.
 - Therefore G4.04 is **not closed** despite the selected matrix passing. Earlier draft “CLOSED/no defects/all baseline” claims are superseded by this dated entry. Manifest and any extension/review remain pending. No DUT or timing constants changed.
 - Current owner request prioritizes full G1-through-current progress reporting and harness-event history in local repo and Notion; no G4.05 engineering starts during this reporting work.
+
+## 2026-11-17T10:16:27+00:00 — Chronological progression and harness events copied to Notion
+
+- Local snapshot `evidence/tracking/g1-to-g4-history-2026-11-17/work-log-source-snapshot.md`: 105 source headings/steps. Published in 11 child pages under report `history-g1-current-2026-11-17-v1`; preserve earlier failures/holds/claims and read current corrections alongside them.
+- Safe session-event summaries published in 4 child pages: 30 completed refinements, 41 completed compactions, 2 failed outcomes and 3 explicit requests (76 deduplicated events total). All 76 event IDs confirmed in Notion readback. Source prefix fixed at L1–11350; other sessions/unattributed history excluded. Direct manual memory changes recorded separately.
+- G1 detailed 7-WP retrospective and G4 7-WP retrospective published. G2/G3 final reports in preparation, with owner acceptance distinguished from stale tracker properties and missing/changed historical artifacts explicitly reported.
+- Publication parser rejected literal `<date>` in first batch. That request failed; fetched report had no child pages yet. Retry escaped that placeholder and returned 11 page IDs. Raw local snapshot unchanged. Notion auto-linked .md filenames; readback verification normalizes those links rather than claiming byte-identical rendering.
+- No remote push required; no engineering gate passed by this reporting work. No DUT or timing constants changed.
+
+## 2026-11-17T10:20:50+00:00 — G1–G4 retrospective reports published
+
+- Published all four stage reports under https://www.notion.so/41bc71b6018381559afaf8749d4242bf . Each stage covers all 7 WPs (28 total including future/unstarted G4.05–07). G2 report contains 72 milestones and 87 source work-log steps; G1 preserves Oct15/Oct16 provisional approval vs later architecture changes.
+- Nine task-level `PROGRESS.md` source journals are now separately preserved in local snapshots and Notion child pages. Readback found 25/25 journal headings in those pages, alongside 105/105 source work-log headings and 76/76 event IDs.
+- G3 report explicitly records missing/changed historical artifacts, 19→20/B14→B16 host correction, physical provenance still B15, and CD-1/CD-2/owner sign-off not evidenced. Later G4 work is not proof of G3 owner acceptance.
+- Direct manual harness-edit audit added as a separate ledger so those changes are not lost behind `refine.run` counts. Final local commit, per-card report links and completion checks pending.
+- No new engineering acceptance, RTL change, source-manifest rewriting or remote publication.
+
+## 2026-11-17T10:25:33+00:00 — Manual edits included; reporting coverage complete pending commit
+
+Direct manual harness edits now have a separate safe appendix: **68 successful edits**, 5 API failures, 4 unreached sites, and one separate invalid-API attempt. Two creations persisted before an invalid-await TypeError and are correctly recorded as successful side effects, not erased as failed writes. Their source metadata/hashes are preserved; dynamic unknown titles remain unknown. Current-turn memory entries are deduplicated by ID + timestamp. These edits are not added to the 30 completed refinement-run count.
+
+Manual appendix pages:
+- [Manual harness edit audit 01 of 03](https://app.notion.com/p/41bc71b60183817284eadaed898280d9?pvs=204)
+- [Manual harness edit audit 02 of 03](https://app.notion.com/p/41bc71b6018381e79132d6aa3655d518?pvs=204)
+- [Manual harness edit audit 03 of 03](https://app.notion.com/p/41bc71b601838171a357cc3aadb78774?pvs=204)
+
+Readback confirms 86/86 manual-audit headings. All four stage reports, 28 WP report links, 105 source work-log steps, nine task-level journals and 76 normalized event IDs were checked in Notion. New structured refinement/compaction records after the fixed audit cutoff: 0 observed at final reconciliation. This is exposed-history coverage only, not a claim about inaccessible prior/child sessions.
+
+Future observed events continue in `docs/session-events.md` and this Notion report at request/outcome/resumption; no installed external automatic hook is claimed. No DUT RTL or accepted constants changed. Engineering G4.04/G4.05–07/G5–G7 remain unfinished. Final local commit/verification follows below.
+
+## 2026-11-17T10:26:42+00:00 — Source-byte preservation during commit checks
+
+`git diff --cached --check` returned exit 2: whitespace diagnostics are in 5 preserved source-snapshot files (original logs/reports and extracted verbatim source journal), not new design code. Original source bytes/hashes were deliberately retained rather than stripping historical whitespace. Non-snapshot paths flagged: 0. Full diagnostic output is saved locally in `source-whitespace-diagnostics.txt`. This is a documented evidence-preservation exception, not an engineering test failure or a claim that the whitespace check passed.

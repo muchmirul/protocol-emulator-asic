@@ -1,0 +1,964 @@
+{
+  "audit_date": "2026-11-17",
+  "snapshot_created_utc": "2026-11-17T10:10:56.883120+00:00",
+  "scope": "read-only evidence reconstruction; existing sources not rerun or rewritten",
+  "repository": "/home/dev/protocol-emulator-asic-qwen",
+  "repository_head": "36a85aabdd2a18be2ca87f76dc4e3e7ae49d3cf4",
+  "notion_sources": [
+    {
+      "key": "g2",
+      "page_id": "3f8c71b6-0183-8168-98a8-dad3876e1550",
+      "page_url": "https://app.notion.com/p/3f8c71b60183816898a8dad3876e1550",
+      "title": "G2 — Architecture exploration and selection",
+      "request_tool": "notion-fetch",
+      "request_arguments": {
+        "id": "3f8c71b6-0183-8168-98a8-dad3876e1550"
+      },
+      "raw_response_path": "sources-g2/notion-live-g2.json",
+      "decoded_text_path": "sources-g2/notion-live-g2.txt",
+      "returned_page_as_of": "2026-11-10T15:42:40.336Z",
+      "sha256": "fbf22b9eeeebef61e981136dcd5deae6042265ed02c3b3da1ebeda4224c77433",
+      "properties": {
+        "Code": "G2",
+        "Evidence": "https://app.notion.com/p/3f8c71b60183814089b5f88f87d82319",
+        "Exit criteria": "At least three bounded candidates compared; chosen candidate supports baseline in the model; critical structures have implementation evidence.",
+        "Order": 2,
+        "Output": "Candidate models, mapped programs, cycle budgets, memory feasibility builds and architecture decision record.",
+        "Owner": [
+          "user://39bd872b-594c-81e0-964f-0002fcb402bc"
+        ],
+        "Problem": "Which architecture and workload mappings satisfy the contracts with acceptable total physical cost?",
+        "Stage": "G2 — Architecture exploration and selection",
+        "State": "Blocked",
+        "Tasks": [
+          "https://app.notion.com/p/3f8c71b60183814089b5f88f87d82319",
+          "https://app.notion.com/p/3f8c71b6018381848e04f4454f44ef9b",
+          "https://app.notion.com/p/3f8c71b60183814ea013e8219e0cf7d3",
+          "https://app.notion.com/p/3f8c71b6018381ce8f30c864e1a7149e",
+          "https://app.notion.com/p/3f8c71b6018381908a7becf2812f5bf2",
+          "https://app.notion.com/p/3f8c71b6018381e3889fd0ccdb663d23",
+          "https://app.notion.com/p/3f8c71b6018381958356e710552341ba"
+        ],
+        "date:Finish:is_datetime": 0,
+        "date:Finish:start": "2026-11-08",
+        "date:Review:is_datetime": 0,
+        "date:Review:start": "2026-11-08",
+        "date:Start:is_datetime": 0,
+        "date:Start:start": "2026-10-26",
+        "url": "https://app.notion.com/p/3f8c71b60183816898a8dad3876e1550"
+      }
+    },
+    {
+      "key": "g201",
+      "page_id": "3f8c71b6-0183-8140-89b5-f88f87d82319",
+      "page_url": "https://app.notion.com/p/3f8c71b60183814089b5f88f87d82319",
+      "title": "G2.01 — Define candidate semantics and evaluation harness",
+      "request_tool": "notion-fetch",
+      "request_arguments": {
+        "id": "3f8c71b6-0183-8140-89b5-f88f87d82319"
+      },
+      "raw_response_path": "sources-g2/notion-live-g201.json",
+      "decoded_text_path": "sources-g2/notion-live-g201.txt",
+      "returned_page_as_of": "2026-11-09T04:06:35.544Z",
+      "sha256": "05fa525206b0b40b292aa769395ec877d8c4eeefe47b226cc327c25327c7b181",
+      "properties": {
+        "Acceptance": "Candidates share approved workload and environment assumptions; pin events, stalls, memory latency and total-cost metrics are observable.",
+        "Dependency IDs": "G1.07, G0.07",
+        "Estimate h": 4,
+        "Evidence": "https://app.notion.com/p/3f8c71b60183814089b5f88f87d82319",
+        "Gate critical": "__YES__",
+        "Output": "Trace-capable evaluation harness and explicit parameter/operation definitions for three bounded candidates.",
+        "Owner": [
+          "user://39bd872b-594c-81e0-964f-0002fcb402bc"
+        ],
+        "Priority": "P0 Baseline",
+        "Problem": "Architecture alternatives cannot be compared without consistent workload, timing and cost definitions.",
+        "Requirements": [
+          "https://app.notion.com/p/3f8c71b60183814d8475ddd2aa4518c2",
+          "https://app.notion.com/p/3f8c71b6018381a1a03df49cc025cda9",
+          "https://app.notion.com/p/3f8c71b6018381b09fe7cb543ce35bb7"
+        ],
+        "Stage": [
+          "https://app.notion.com/p/3f8c71b60183816898a8dad3876e1550"
+        ],
+        "Status": "Done",
+        "Task": "G2.01 — Define candidate semantics and evaluation harness",
+        "Task ID": "G2.01",
+        "Track": "Architecture",
+        "date:Finish:is_datetime": 0,
+        "date:Finish:start": "2026-10-26",
+        "date:Start:is_datetime": 0,
+        "date:Start:start": "2026-10-26",
+        "url": "https://app.notion.com/p/3f8c71b60183814089b5f88f87d82319"
+      }
+    },
+    {
+      "key": "g202",
+      "page_id": "3f8c71b6018381848e04f4454f44ef9b",
+      "page_url": "https://app.notion.com/p/3f8c71b6018381848e04f4454f44ef9b",
+      "title": "G2.02 — Model and map candidate A: sequential engine",
+      "request_tool": "notion-fetch",
+      "request_arguments": {
+        "id": "3f8c71b6018381848e04f4454f44ef9b"
+      },
+      "raw_response_path": "sources-g2/notion-live-g202.json",
+      "decoded_text_path": "sources-g2/notion-live-g202.txt",
+      "returned_page_as_of": "2026-11-09T13:38:49.553Z",
+      "sha256": "86bac4677a343ec2a187f905556f7a43fe385f1a9e96fafdfce5f684660db641",
+      "properties": {
+        "Acceptance": "Each workload mapping executes in the model; pass/fail and assumptions are recorded for each contract; failed mappings are retained as evidence.",
+        "Dependency IDs": "G2.01",
+        "Estimate h": 6,
+        "Evidence": "https://app.notion.com/p/3f8c71b60183814089b5f88f87d82319",
+        "Gate critical": "__YES__",
+        "Output": "Runnable baseline mappings, event traces, memory counts and critical-path cycle analysis for candidate A.",
+        "Owner": [
+          "user://39bd872b-594c-81e0-964f-0002fcb402bc"
+        ],
+        "Priority": "P0 Baseline",
+        "Problem": "The smallest sequential engine may require too many instructions or excessive program storage.",
+        "Requirements": [
+          "https://app.notion.com/p/3f8c71b60183814d8475ddd2aa4518c2",
+          "https://app.notion.com/p/3f8c71b6018381a1a03df49cc025cda9"
+        ],
+        "Stage": [
+          "https://app.notion.com/p/3f8c71b60183816898a8dad3876e1550"
+        ],
+        "Status": "In progress",
+        "Task": "G2.02 — Model and map candidate A: sequential engine",
+        "Task ID": "G2.02",
+        "Track": "Architecture",
+        "date:Finish:is_datetime": 0,
+        "date:Finish:start": "2026-10-28",
+        "date:Start:is_datetime": 0,
+        "date:Start:start": "2026-10-27",
+        "url": "https://app.notion.com/p/3f8c71b6018381848e04f4454f44ef9b"
+      }
+    },
+    {
+      "key": "g203",
+      "page_id": "3f8c71b60183814ea013e8219e0cf7d3",
+      "page_url": "https://app.notion.com/p/3f8c71b60183814ea013e8219e0cf7d3",
+      "title": "G2.03 — Model and map candidate B: concurrent I/O",
+      "request_tool": "notion-fetch",
+      "request_arguments": {
+        "id": "3f8c71b60183814ea013e8219e0cf7d3"
+      },
+      "raw_response_path": "sources-g2/notion-live-g203.json",
+      "decoded_text_path": "sources-g2/notion-live-g203.txt",
+      "returned_page_as_of": "2026-11-09T19:53:30.215Z",
+      "sha256": "87749d846a1cf21c676ec40113a4771dbe06cf01f0c5b71bed75076eba066753",
+      "properties": {
+        "Acceptance": "Pin-event cycle, simultaneous effects and stall behavior are explicit; mappings meet or fail the same contracts used for candidate A.",
+        "Dependency IDs": "G2.01",
+        "Estimate h": 6,
+        "Evidence": "https://app.notion.com/p/3f8c71b60183814089b5f88f87d82319",
+        "Gate critical": "__YES__",
+        "Output": "Exact compound-operation semantics and runnable baseline mappings for candidate B.",
+        "Owner": [
+          "user://39bd872b-594c-81e0-964f-0002fcb402bc"
+        ],
+        "Priority": "P0 Baseline",
+        "Problem": "Concurrent pin, shift and timer effects may reduce cycles but increase implementation cost or ambiguity.",
+        "Requirements": [
+          "https://app.notion.com/p/3f8c71b60183814d8475ddd2aa4518c2",
+          "https://app.notion.com/p/3f8c71b6018381a1a03df49cc025cda9"
+        ],
+        "Stage": [
+          "https://app.notion.com/p/3f8c71b60183816898a8dad3876e1550"
+        ],
+        "Status": "In progress",
+        "Task": "G2.03 — Model and map candidate B: concurrent I/O",
+        "Task ID": "G2.03",
+        "Track": "Architecture",
+        "date:Finish:is_datetime": 0,
+        "date:Finish:start": "2026-10-30",
+        "date:Start:is_datetime": 0,
+        "date:Start:start": "2026-10-29",
+        "url": "https://app.notion.com/p/3f8c71b60183814ea013e8219e0cf7d3"
+      }
+    },
+    {
+      "key": "g204",
+      "page_id": "3f8c71b6018381ce8f30c864e1a7149e",
+      "page_url": "https://app.notion.com/p/3f8c71b6018381ce8f30c864e1a7149e",
+      "title": "G2.04 — Model and map candidate C: timer/shifter sequencer",
+      "request_tool": "notion-fetch",
+      "request_arguments": {
+        "id": "3f8c71b6018381ce8f30c864e1a7149e"
+      },
+      "raw_response_path": "sources-g2/notion-live-g204.json",
+      "decoded_text_path": "sources-g2/notion-live-g204.txt",
+      "returned_page_as_of": "2026-11-10T05:28:56.055Z",
+      "sha256": "98eef6b37f1e39a18cf364be75ced4c2553521c3bb27e0b21b69deb044d976e1",
+      "properties": {
+        "Acceptance": "Conditional responses, repeated start, stretching and runtime input dependencies are evaluated; configuration storage and control overhead are included.",
+        "Dependency IDs": "G2.01",
+        "Estimate h": 6,
+        "Evidence": "https://app.notion.com/p/3f8c71b60183814089b5f88f87d82319",
+        "Gate critical": "__YES__",
+        "Output": "Configuration semantics, sequencer model and actual baseline protocol configurations.",
+        "Owner": [
+          "user://39bd872b-594c-81e0-964f-0002fcb402bc"
+        ],
+        "Priority": "P0 Baseline",
+        "Problem": "Configurable peripherals may reduce execution cost but fail conditional protocol behavior.",
+        "Requirements": [
+          "https://app.notion.com/p/3f8c71b60183814d8475ddd2aa4518c2",
+          "https://app.notion.com/p/3f8c71b6018381a1a03df49cc025cda9"
+        ],
+        "Stage": [
+          "https://app.notion.com/p/3f8c71b60183816898a8dad3876e1550"
+        ],
+        "Status": "In progress",
+        "Task": "G2.04 — Model and map candidate C: timer/shifter sequencer",
+        "Task ID": "G2.04",
+        "Track": "Architecture",
+        "date:Finish:is_datetime": 0,
+        "date:Finish:start": "2026-11-01",
+        "date:Start:is_datetime": 0,
+        "date:Start:start": "2026-10-31",
+        "url": "https://app.notion.com/p/3f8c71b6018381ce8f30c864e1a7149e"
+      }
+    },
+    {
+      "key": "g205",
+      "page_id": "3f8c71b6018381908a7becf2812f5bf2",
+      "page_url": "https://app.notion.com/p/3f8c71b6018381908a7becf2812f5bf2",
+      "title": "G2.05 — Run memory and datapath implementation experiments",
+      "request_tool": "notion-fetch",
+      "request_arguments": {
+        "id": "3f8c71b6018381908a7becf2812f5bf2"
+      },
+      "raw_response_path": "sources-g2/notion-live-g205.json",
+      "decoded_text_path": "sources-g2/notion-live-g205.txt",
+      "returned_page_as_of": "2026-11-10T10:23:13.337Z",
+      "sha256": "17b445efc4890082ff42a4cdd90405b502c852a01ad051100606ed90b85f394b",
+      "properties": {
+        "Acceptance": "Compare actual memory latency, mapped logic cost and integration views; SRAM power/geometry/timing checked if used; no unsupported macro or clock assumption remains hidden.",
+        "Dependency IDs": "G2.02, G2.03, G2.04, G0.05",
+        "Estimate h": 6,
+        "Evidence": "https://app.notion.com/p/3f8c71b60183814089b5f88f87d82319",
+        "Gate critical": "__YES__",
+        "Output": "Synthesis results for critical structures and a physical experiment for the riskiest storage/control option.",
+        "Owner": [
+          "user://39bd872b-594c-81e0-964f-0002fcb402bc"
+        ],
+        "Priority": "P0 Baseline",
+        "Problem": "Abstract cycle and memory models may not fit the actual CMOS5L implementation.",
+        "Requirements": [
+          "https://app.notion.com/p/3f8c71b6018381f79f2efe65694da989",
+          "https://app.notion.com/p/3f8c71b601838157981ad507a0bf0996",
+          "https://app.notion.com/p/3f8c71b6018381b5b779e7bbd13f3238"
+        ],
+        "Stage": [
+          "https://app.notion.com/p/3f8c71b60183816898a8dad3876e1550"
+        ],
+        "Status": "In progress",
+        "Task": "G2.05 — Run memory and datapath implementation experiments",
+        "Task ID": "G2.05",
+        "Track": "Physical",
+        "date:Finish:is_datetime": 0,
+        "date:Finish:start": "2026-11-04",
+        "date:Start:is_datetime": 0,
+        "date:Start:start": "2026-11-02",
+        "url": "https://app.notion.com/p/3f8c71b6018381908a7becf2812f5bf2"
+      }
+    },
+    {
+      "key": "g206",
+      "page_id": "3f8c71b6018381e3889fd0ccdb663d23",
+      "page_url": "https://app.notion.com/p/3f8c71b6018381e3889fd0ccdb663d23",
+      "title": "G2.06 — Compare total cost and select provisional architecture",
+      "request_tool": "notion-fetch",
+      "request_arguments": {
+        "id": "3f8c71b6018381e3889fd0ccdb663d23"
+      },
+      "raw_response_path": "sources-g2/notion-live-g206.json",
+      "decoded_text_path": "sources-g2/notion-live-g206.txt",
+      "returned_page_as_of": "2026-11-10T10:32:52.561Z",
+      "sha256": "8e0fbcf462cbf307e67d42755155a36c2292043f4a48f16f6476fd17363a6578",
+      "properties": {
+        "Acceptance": "Selected candidate has demonstrated baseline mappings and feasible critical structures; rejected alternatives and pad-dependent assumptions are recorded; minimum claim is limited to stated evidence.",
+        "Dependency IDs": "G2.05",
+        "Estimate h": 4,
+        "Evidence": "https://app.notion.com/p/3f8c71b60183814089b5f88f87d82319",
+        "Gate critical": "__YES__",
+        "Output": "Candidate comparison, provisional clock/memory selection and draft architecture decision record.",
+        "Owner": [
+          "user://39bd872b-594c-81e0-964f-0002fcb402bc"
+        ],
+        "Priority": "P0 Baseline",
+        "Problem": "A design choice requires comparable evidence across capability, latency, storage, area and implementation risk.",
+        "Requirements": [
+          "https://app.notion.com/p/3f8c71b60183814d8475ddd2aa4518c2",
+          "https://app.notion.com/p/3f8c71b601838157981ad507a0bf0996",
+          "https://app.notion.com/p/3f8c71b601838146a464cd4fbd2da9d7"
+        ],
+        "Stage": [
+          "https://app.notion.com/p/3f8c71b60183816898a8dad3876e1550"
+        ],
+        "Status": "In progress",
+        "Task": "G2.06 — Compare total cost and select provisional architecture",
+        "Task ID": "G2.06",
+        "Track": "Architecture",
+        "date:Finish:is_datetime": 0,
+        "date:Finish:start": "2026-11-07",
+        "date:Start:is_datetime": 0,
+        "date:Start:start": "2026-11-05",
+        "url": "https://app.notion.com/p/3f8c71b6018381e3889fd0ccdb663d23"
+      }
+    },
+    {
+      "key": "g207",
+      "page_id": "3f8c71b6018381958356e710552341ba",
+      "page_url": "https://app.notion.com/p/3f8c71b6018381958356e710552341ba",
+      "title": "G2.07 — Review and baseline the architecture",
+      "request_tool": "notion-fetch",
+      "request_arguments": {
+        "id": "3f8c71b6018381958356e710552341ba"
+      },
+      "raw_response_path": "sources-g2/notion-live-g207.json",
+      "decoded_text_path": "sources-g2/notion-live-g207.txt",
+      "returned_page_as_of": "2026-11-10T10:53:49.323Z",
+      "sha256": "cf8f3d53fdeeec51657a643f0d12da8c585519bd8a6015df3a56f5cf93165512",
+      "properties": {
+        "Acceptance": "Reviewer or self-review limitation recorded; selected architecture and memory/clock assumptions explicit; blockers resolved or gate remains blocked.",
+        "Dependency IDs": "G2.06",
+        "Estimate h": 2,
+        "Evidence": "https://app.notion.com/p/3f8c71b60183814089b5f88f87d82319",
+        "Gate critical": "__YES__",
+        "Output": "G2 review record, architecture specification and versioned operation/configuration contract.",
+        "Owner": [
+          "user://39bd872b-594c-81e0-964f-0002fcb402bc"
+        ],
+        "Priority": "P0 Baseline",
+        "Problem": "RTL implementation must start from implementable semantics and a reviewed interface baseline.",
+        "Requirements": [
+          "https://app.notion.com/p/3f8c71b601838182a613efd92c749c2b",
+          "https://app.notion.com/p/3f8c71b6018381f989fcf9a1df1b1928"
+        ],
+        "Stage": [
+          "https://app.notion.com/p/3f8c71b60183816898a8dad3876e1550"
+        ],
+        "Status": "Blocked",
+        "Task": "G2.07 — Review and baseline the architecture",
+        "Task ID": "G2.07",
+        "Track": "Release",
+        "date:Finish:is_datetime": 0,
+        "date:Finish:start": "2026-11-08",
+        "date:Start:is_datetime": 0,
+        "date:Start:start": "2026-11-08",
+        "url": "https://app.notion.com/p/3f8c71b6018381958356e710552341ba"
+      }
+    }
+  ],
+  "disk_sources": [
+    {
+      "original_path": "/home/dev/protocol-emulator-asic-qwen/docs/adr/ADR-001.md",
+      "snapshot_path": "sources-g2/local-repo/docs/adr/ADR-001.md",
+      "bytes": 7462,
+      "sha256": "de0d61b3f9ff58363b60695702765ca29d22e295f198a547435b82482d4a0e50",
+      "exists": true
+    },
+    {
+      "original_path": "/home/dev/protocol-emulator-asic-qwen/docs/adr/ADR-002.md",
+      "snapshot_path": "sources-g2/local-repo/docs/adr/ADR-002.md",
+      "bytes": 5454,
+      "sha256": "23c295e98f9f9c38096e31fd58306de6f6768dd0ac41dc969e01a839ad52f1bb",
+      "exists": true
+    },
+    {
+      "original_path": "/home/dev/protocol-emulator-asic-qwen/docs/adr/ADR-003.md",
+      "snapshot_path": "sources-g2/local-repo/docs/adr/ADR-003.md",
+      "bytes": 5878,
+      "sha256": "e41745abdcc4a8944e8bfa113833ea09c35b15e8cb52c7442a8a7e48ab1b19f1",
+      "exists": true
+    },
+    {
+      "original_path": "/home/dev/protocol-emulator-asic-qwen/docs/architecture-spec-v1.0-draft.md",
+      "snapshot_path": "sources-g2/local-repo/docs/architecture-spec-v1.0-draft.md",
+      "bytes": 11762,
+      "sha256": "8b6bd94a389db409ede4b44f30933a77be20c670d1c6cc318db7ca4c44d4e227",
+      "exists": true
+    },
+    {
+      "original_path": "/home/dev/protocol-emulator-asic-qwen/docs/change-record.md",
+      "snapshot_path": "sources-g2/local-repo/docs/change-record.md",
+      "bytes": 10026,
+      "sha256": "f8963c5f41ecf48c7ecacffb1220e9a28bcbeb1fac9f51406d71651a56af6243",
+      "exists": true
+    },
+    {
+      "original_path": "/home/dev/protocol-emulator-asic-qwen/docs/g2-acceptance-runbook-v0.1-draft.md",
+      "snapshot_path": "sources-g2/local-repo/docs/g2-acceptance-runbook-v0.1-draft.md",
+      "bytes": 10446,
+      "sha256": "28c16a30dbe643a4acf10023aed6b194beb08aeff2b3f7c82d020cbe9ae645ba",
+      "exists": true
+    },
+    {
+      "original_path": "/home/dev/protocol-emulator-asic-qwen/docs/g2-architecture-review-2026-11-10.md",
+      "snapshot_path": "sources-g2/local-repo/docs/g2-architecture-review-2026-11-10.md",
+      "bytes": 6397,
+      "sha256": "96b6833a1325f1dea5280963cdeb52aeae883eee735ac43840f32a833c81ffad",
+      "exists": true
+    },
+    {
+      "original_path": "/home/dev/protocol-emulator-asic-qwen/docs/g2-evaluation-plan.md",
+      "snapshot_path": "sources-g2/local-repo/docs/g2-evaluation-plan.md",
+      "bytes": 24157,
+      "sha256": "7f3af12f8a1dc7809e2dda4ebb643d0054be891a1626504521750036f8a32577",
+      "exists": true
+    },
+    {
+      "original_path": "/home/dev/protocol-emulator-asic-qwen/docs/g2-gate-decision-brief.md",
+      "snapshot_path": "sources-g2/local-repo/docs/g2-gate-decision-brief.md",
+      "bytes": 5061,
+      "sha256": "d5032a16a7d11fdeba473ed9bf2e554b7bc6973a1c815fc1956873f284c89c82",
+      "exists": true
+    },
+    {
+      "original_path": "/home/dev/protocol-emulator-asic-qwen/docs/g2-hardware-state-01.md",
+      "snapshot_path": "sources-g2/local-repo/docs/g2-hardware-state-01.md",
+      "bytes": 5642,
+      "sha256": "13e796076909de678ad984edeb7a5a88fbe09261b7749d26b64f6ec2dec0e518",
+      "exists": true
+    },
+    {
+      "original_path": "/home/dev/protocol-emulator-asic-qwen/docs/g2-implementation-check-2026-11-06.md",
+      "snapshot_path": "sources-g2/local-repo/docs/g2-implementation-check-2026-11-06.md",
+      "bytes": 5497,
+      "sha256": "09e5c22e655b5396af1e0c0111bb97f642a099e09136a6fc0407737585ea1dc5",
+      "exists": true
+    },
+    {
+      "original_path": "/home/dev/protocol-emulator-asic-qwen/docs/g2-logic-table-draft.md",
+      "snapshot_path": "sources-g2/local-repo/docs/g2-logic-table-draft.md",
+      "bytes": 33965,
+      "sha256": "248a21d5b5f5a7fc4ec18b4f8987ac8fa0ca2d5e9743b6488586035da95b4667",
+      "exists": true
+    },
+    {
+      "original_path": "/home/dev/protocol-emulator-asic-qwen/docs/g2-search-report-2026-10-30.md",
+      "snapshot_path": "sources-g2/local-repo/docs/g2-search-report-2026-10-30.md",
+      "bytes": 17633,
+      "sha256": "5d6c80583316d4322bef8b4488b3cdfbefae2bef0105e68c9f0dea13284f4aa5",
+      "exists": true
+    },
+    {
+      "original_path": "/home/dev/protocol-emulator-asic-qwen/docs/g2-semantics-and-harness-2026-11-07.md",
+      "snapshot_path": "sources-g2/local-repo/docs/g2-semantics-and-harness-2026-11-07.md",
+      "bytes": 8104,
+      "sha256": "af2b7d01d7300dbef5752adb252d1215dd65f929808aabf305080c4a14bb6e99",
+      "exists": true
+    },
+    {
+      "original_path": "/home/dev/protocol-emulator-asic-qwen/docs/g2-state-representation-draft.md",
+      "snapshot_path": "sources-g2/local-repo/docs/g2-state-representation-draft.md",
+      "bytes": 33571,
+      "sha256": "c436c9ce224bbdc6b8ded9231e63019a66e78f314dadda436cb802314583cc48",
+      "exists": true
+    },
+    {
+      "original_path": "/home/dev/protocol-emulator-asic-qwen/docs/operation-config-contract-v1.0-draft.md",
+      "snapshot_path": "sources-g2/local-repo/docs/operation-config-contract-v1.0-draft.md",
+      "bytes": 5205,
+      "sha256": "501a9b6e8461020e73b087b818e185ae3fcbff986ac7bf9f0bd030975fd35a6f",
+      "exists": true
+    },
+    {
+      "original_path": "/home/dev/protocol-emulator-asic-qwen/docs/work-log.md",
+      "snapshot_path": "sources-g2/local-repo/docs/work-log.md",
+      "bytes": 183116,
+      "sha256": "9be35ae0b9770eb881cc6b2275310f1bc510121322641fcbba179c9faa0e22fa",
+      "exists": true
+    },
+    {
+      "original_path": "/home/dev/protocol-emulator-asic-qwen/docs/workflow-separation.md",
+      "snapshot_path": "sources-g2/local-repo/docs/workflow-separation.md",
+      "bytes": 3971,
+      "sha256": "223534538b8e18a3742b19c4d1453bd5c8089f59f87d65bf1d2bb186aa3bc39a",
+      "exists": true
+    },
+    {
+      "original_path": "/home/dev/protocol-emulator-asic-qwen/evidence/G2/g201-completion-2026-11-09/A-finite-results.json",
+      "snapshot_path": "sources-g2/local-repo/evidence/G2/g201-completion-2026-11-09/A-finite-results.json",
+      "bytes": 3619,
+      "sha256": "28148a8c001260b881dc0fa819932acb53ae6a491aca4194b021a13ca696f81f",
+      "exists": true
+    },
+    {
+      "original_path": "/home/dev/protocol-emulator-asic-qwen/evidence/G2/g201-completion-2026-11-09/C-finite-results.json",
+      "snapshot_path": "sources-g2/local-repo/evidence/G2/g201-completion-2026-11-09/C-finite-results.json",
+      "bytes": 10166,
+      "sha256": "338371dcc5c004b8f114100e2589a0d973b58745d4d438fe5f1fa680990a6536",
+      "exists": true
+    },
+    {
+      "original_path": "/home/dev/protocol-emulator-asic-qwen/evidence/G2/g201-completion-2026-11-09/checker-baseline32-result.json",
+      "snapshot_path": "sources-g2/local-repo/evidence/G2/g201-completion-2026-11-09/checker-baseline32-result.json",
+      "bytes": 431,
+      "sha256": "58bfc92be0ff63bcc8b900fb98ce995beaa1204dc30ebe825a62f7fecd94c1a4",
+      "exists": true
+    },
+    {
+      "original_path": "/home/dev/protocol-emulator-asic-qwen/evidence/G2/g201-completion-2026-11-09/chipsim-linked-result.json",
+      "snapshot_path": "sources-g2/local-repo/evidence/G2/g201-completion-2026-11-09/chipsim-linked-result.json",
+      "bytes": 3060,
+      "sha256": "29a33900d9721795b774687d2dda3927c8da57a96d51791d46885a8e398189c3",
+      "exists": true
+    },
+    {
+      "original_path": "/home/dev/protocol-emulator-asic-qwen/evidence/G2/g201-completion-2026-11-09/completion-evidence-audit-v1.json",
+      "snapshot_path": "sources-g2/local-repo/evidence/G2/g201-completion-2026-11-09/completion-evidence-audit-v1.json",
+      "bytes": 12940648,
+      "sha256": "0d81cf982239ee4e5c45bf2d9b659538bf4160353c596fd42cb3a0688123557a",
+      "exists": true
+    },
+    {
+      "original_path": "/home/dev/protocol-emulator-asic-qwen/evidence/G2/g201-completion-2026-11-09/completion-report.md",
+      "snapshot_path": "sources-g2/local-repo/evidence/G2/g201-completion-2026-11-09/completion-report.md",
+      "bytes": 16136,
+      "sha256": "26b827dd613dc9175c531ed2701b6d154fc233ffd5f156de68e5516403d7529b",
+      "exists": true
+    },
+    {
+      "original_path": "/home/dev/protocol-emulator-asic-qwen/evidence/G2/g201-completion-2026-11-09/operation-coverage-audit-v1.json",
+      "snapshot_path": "sources-g2/local-repo/evidence/G2/g201-completion-2026-11-09/operation-coverage-audit-v1.json",
+      "bytes": 257624,
+      "sha256": "24f8a43f7c83fd24d088588ae3d79168a48a5c9f2d1540a3d1b9146a3ed18cb8",
+      "exists": true
+    },
+    {
+      "original_path": "/home/dev/protocol-emulator-asic-qwen/evidence/G2/g201-completion-2026-11-09/qualified-reuse-audit.json",
+      "snapshot_path": "sources-g2/local-repo/evidence/G2/g201-completion-2026-11-09/qualified-reuse-audit.json",
+      "bytes": 7270,
+      "sha256": "1a6c5c31fcd2e88f3e23fb4f10470d3afeb2e9275b37028bc0765840c2902457",
+      "exists": true
+    },
+    {
+      "original_path": "/home/dev/protocol-emulator-asic-qwen/evidence/G2/g201-completion-2026-11-09/requirement-disposition.json",
+      "snapshot_path": "sources-g2/local-repo/evidence/G2/g201-completion-2026-11-09/requirement-disposition.json",
+      "bytes": 12467,
+      "sha256": "938715e33ff56dc3d805506700e9ab2735ffde85bfd108767475f80f7eff99ce",
+      "exists": true
+    },
+    {
+      "original_path": "/home/dev/protocol-emulator-asic-qwen/evidence/G2/g201-completion-2026-11-09/watchdog-A-safety-result.json",
+      "snapshot_path": "sources-g2/local-repo/evidence/G2/g201-completion-2026-11-09/watchdog-A-safety-result.json",
+      "bytes": 1376,
+      "sha256": "ab8384807f3832cfa0ec2924ae57cd25bc32bb5037efab0103ddfb95c3689ed7",
+      "exists": true
+    },
+    {
+      "original_path": "/home/dev/protocol-emulator-asic-qwen/evidence/G2/g201-completion-2026-11-09/watchdog-A-v10-result.json",
+      "snapshot_path": "sources-g2/local-repo/evidence/G2/g201-completion-2026-11-09/watchdog-A-v10-result.json",
+      "bytes": 819,
+      "sha256": "991abdd9313a9fc926a299ca1a5917e34ef214c456bf35ae87f64677d7de84dc",
+      "exists": true
+    },
+    {
+      "original_path": "/home/dev/protocol-emulator-asic-qwen/evidence/G2/g201-completion-2026-11-09/watchdog-C-safety-result.json",
+      "snapshot_path": "sources-g2/local-repo/evidence/G2/g201-completion-2026-11-09/watchdog-C-safety-result.json",
+      "bytes": 1734,
+      "sha256": "8d61f95152ded0c619b20d1fc37ef85fd5602f4a78310295027aa6d7a67bfee3",
+      "exists": true
+    },
+    {
+      "original_path": "/home/dev/protocol-emulator-asic-qwen/evidence/G2/g201-completion-2026-11-09/watchdog-C-v10-result.json",
+      "snapshot_path": "sources-g2/local-repo/evidence/G2/g201-completion-2026-11-09/watchdog-C-v10-result.json",
+      "bytes": 821,
+      "sha256": "719555d84d998a1d551d10feca92e33188f016df2ba189b5db0d883aba9bac1f",
+      "exists": true
+    },
+    {
+      "original_path": "/home/dev/protocol-emulator-asic-qwen/evidence/G2/g201-option2-execution-2026-11-04/owner-C-origin0-decision.md",
+      "snapshot_path": "sources-g2/local-repo/evidence/G2/g201-option2-execution-2026-11-04/owner-C-origin0-decision.md",
+      "bytes": 4052,
+      "sha256": "bc8374dc81729d15fb2730d51a17e3a109d20b06bbde926078430ffc2ca1b09c",
+      "exists": true
+    },
+    {
+      "original_path": "/home/dev/protocol-emulator-asic-qwen/evidence/G2/g201-option2-execution-2026-11-04/reports/fresh-minimal-repair-test-results.md",
+      "snapshot_path": "sources-g2/local-repo/evidence/G2/g201-option2-execution-2026-11-04/reports/fresh-minimal-repair-test-results.md",
+      "bytes": 11799,
+      "sha256": "e78b64b306bb6b9a3f032052c617eeb9c0f8d900f2d6390a74b6a3d2ce4244e6",
+      "exists": true
+    },
+    {
+      "original_path": "/home/dev/protocol-emulator-asic-qwen/evidence/G2/g202-mapping-2026-11-09/cycle-budget.md",
+      "snapshot_path": "sources-g2/local-repo/evidence/G2/g202-mapping-2026-11-09/cycle-budget.md",
+      "bytes": 16442,
+      "sha256": "dca5ec9ded6fe7792bd261c4a7675a5f5f9b4bde439f8fdef1f108f662b90d07",
+      "exists": true
+    },
+    {
+      "original_path": "/home/dev/protocol-emulator-asic-qwen/evidence/G2/g202-mapping-2026-11-09/i2c100/native.log",
+      "snapshot_path": "sources-g2/local-repo/evidence/G2/g202-mapping-2026-11-09/i2c100/native.log",
+      "bytes": 22391,
+      "sha256": "d2a69118baea0a96611dd0fee743258867b7637076b4b3cebd9b8a17f467e5a5",
+      "exists": true
+    },
+    {
+      "original_path": "/home/dev/protocol-emulator-asic-qwen/evidence/G2/g202-mapping-2026-11-09/i2c100/program.json",
+      "snapshot_path": "sources-g2/local-repo/evidence/G2/g202-mapping-2026-11-09/i2c100/program.json",
+      "bytes": 5206,
+      "sha256": "b136107c16e4bb96f0a6aba17b4bbd405216fe94eb8ce8be5ef5a0adff8ca064",
+      "exists": true
+    },
+    {
+      "original_path": "/home/dev/protocol-emulator-asic-qwen/evidence/G2/g202-mapping-2026-11-09/i2c400/native.log",
+      "snapshot_path": "sources-g2/local-repo/evidence/G2/g202-mapping-2026-11-09/i2c400/native.log",
+      "bytes": 21794,
+      "sha256": "d50487233357db2f29d1335f0877ac102cd499a63c7445fe95d03dc51d6936b5",
+      "exists": true
+    },
+    {
+      "original_path": "/home/dev/protocol-emulator-asic-qwen/evidence/G2/g202-mapping-2026-11-09/i2c400/program.json",
+      "snapshot_path": "sources-g2/local-repo/evidence/G2/g202-mapping-2026-11-09/i2c400/program.json",
+      "bytes": 5373,
+      "sha256": "edc03ec60046adbf88b962616f41d0bdb201432092f7fc708ef0312edc046ae9",
+      "exists": true
+    },
+    {
+      "original_path": "/home/dev/protocol-emulator-asic-qwen/evidence/G2/g202-mapping-2026-11-09/spi0/native.log",
+      "snapshot_path": "sources-g2/local-repo/evidence/G2/g202-mapping-2026-11-09/spi0/native.log",
+      "bytes": 29231,
+      "sha256": "0318522656188c916711cf300411696a6045d3c693e88c2823a6c194369b495b",
+      "exists": true
+    },
+    {
+      "original_path": "/home/dev/protocol-emulator-asic-qwen/evidence/G2/g202-mapping-2026-11-09/spi0/program.json",
+      "snapshot_path": "sources-g2/local-repo/evidence/G2/g202-mapping-2026-11-09/spi0/program.json",
+      "bytes": 3986,
+      "sha256": "01b58aaf0cda480edbd31d938268ebc6dee6bc52795a4d18b5e042c54090dd03",
+      "exists": true
+    },
+    {
+      "original_path": "/home/dev/protocol-emulator-asic-qwen/evidence/G2/g202-mapping-2026-11-09/spi3/native.log",
+      "snapshot_path": "sources-g2/local-repo/evidence/G2/g202-mapping-2026-11-09/spi3/native.log",
+      "bytes": 29231,
+      "sha256": "9d6b74a2011d59883afd82a1424d69fe77ba34797e1751912a322cefe3b9d2bc",
+      "exists": true
+    },
+    {
+      "original_path": "/home/dev/protocol-emulator-asic-qwen/evidence/G2/g202-mapping-2026-11-09/spi3/program.json",
+      "snapshot_path": "sources-g2/local-repo/evidence/G2/g202-mapping-2026-11-09/spi3/program.json",
+      "bytes": 3737,
+      "sha256": "11cc21807eeafcc37b50e1c3d0c19f03bc792e4bb937164e5b2e0094f82de0ca",
+      "exists": true
+    },
+    {
+      "original_path": "/home/dev/protocol-emulator-asic-qwen/evidence/G2/g202-mapping-2026-11-09/uart-rx/check-result.json",
+      "snapshot_path": "sources-g2/local-repo/evidence/G2/g202-mapping-2026-11-09/uart-rx/check-result.json",
+      "bytes": 792,
+      "sha256": "f478979544a567acc084a38c8484a26da6a91d02d700d1ddf4219bfe0b416145",
+      "exists": true
+    },
+    {
+      "original_path": "/home/dev/protocol-emulator-asic-qwen/evidence/G2/g202-mapping-2026-11-09/uart-rx/native.log",
+      "snapshot_path": "sources-g2/local-repo/evidence/G2/g202-mapping-2026-11-09/uart-rx/native.log",
+      "bytes": 10866,
+      "sha256": "19b927520a420d80b6eca61a203ce0bf8068590cf5fc9dfd5be049127b8d67e2",
+      "exists": true
+    },
+    {
+      "original_path": "/home/dev/protocol-emulator-asic-qwen/evidence/G2/g202-mapping-2026-11-09/uart-rx/program.json",
+      "snapshot_path": "sources-g2/local-repo/evidence/G2/g202-mapping-2026-11-09/uart-rx/program.json",
+      "bytes": 2476,
+      "sha256": "673d9babe3ec90dccdd91e99492ba7f10abf2fe008d7e686fcb03f335855fac9",
+      "exists": true
+    },
+    {
+      "original_path": "/home/dev/protocol-emulator-asic-qwen/evidence/G2/g202-mapping-2026-11-09/uart-tx/check-result.json",
+      "snapshot_path": "sources-g2/local-repo/evidence/G2/g202-mapping-2026-11-09/uart-tx/check-result.json",
+      "bytes": 686,
+      "sha256": "6ab9526ca5aa5a613c6dc451f06e350bdade65d16addc2aa7f1efca1c28e34da",
+      "exists": true
+    },
+    {
+      "original_path": "/home/dev/protocol-emulator-asic-qwen/evidence/G2/g202-mapping-2026-11-09/uart-tx/native.log",
+      "snapshot_path": "sources-g2/local-repo/evidence/G2/g202-mapping-2026-11-09/uart-tx/native.log",
+      "bytes": 2394,
+      "sha256": "54abcc8df13d7971cfec54d0e3928fb4b65a4f62b9a10853cef21a9c122824fb",
+      "exists": true
+    },
+    {
+      "original_path": "/home/dev/protocol-emulator-asic-qwen/evidence/G2/g202-mapping-2026-11-09/uart-tx/program.json",
+      "snapshot_path": "sources-g2/local-repo/evidence/G2/g202-mapping-2026-11-09/uart-tx/program.json",
+      "bytes": 3326,
+      "sha256": "3239a36ce95c0db405bd9b4f2a4067522cf568312b8f4ca3e0e6eda84be8c999",
+      "exists": true
+    },
+    {
+      "original_path": "/home/dev/protocol-emulator-asic-qwen/evidence/G2/g203-mapping-2026-11-09/cycle-budget.md",
+      "snapshot_path": "sources-g2/local-repo/evidence/G2/g203-mapping-2026-11-09/cycle-budget.md",
+      "bytes": 5790,
+      "sha256": "8a853793a2b5129e432ae7f8f4a68ca18268c23a8058189ba13a704f7bd92db0",
+      "exists": true
+    },
+    {
+      "original_path": "/home/dev/protocol-emulator-asic-qwen/evidence/G2/g203-mapping-2026-11-09/i2c100/native.log",
+      "snapshot_path": "sources-g2/local-repo/evidence/G2/g203-mapping-2026-11-09/i2c100/native.log",
+      "bytes": 1923888,
+      "sha256": "a6c080387b28bcb828f24844b86ad562aca0ee27d838f6be60c7bfa73875a73a",
+      "exists": true
+    },
+    {
+      "original_path": "/home/dev/protocol-emulator-asic-qwen/evidence/G2/g203-mapping-2026-11-09/i2c100/program.json",
+      "snapshot_path": "sources-g2/local-repo/evidence/G2/g203-mapping-2026-11-09/i2c100/program.json",
+      "bytes": 3060,
+      "sha256": "aadb8f907e4a2df4968cd5419e69d70fabe50a25332022e98d3536a43319f4f0",
+      "exists": true
+    },
+    {
+      "original_path": "/home/dev/protocol-emulator-asic-qwen/evidence/G2/g203-mapping-2026-11-09/i2c400/native.log",
+      "snapshot_path": "sources-g2/local-repo/evidence/G2/g203-mapping-2026-11-09/i2c400/native.log",
+      "bytes": 520785,
+      "sha256": "782cc40eeee9a8ef0972321eaff3a75fc125c5d5a957c6bead141735b1710f39",
+      "exists": true
+    },
+    {
+      "original_path": "/home/dev/protocol-emulator-asic-qwen/evidence/G2/g203-mapping-2026-11-09/i2c400/program.json",
+      "snapshot_path": "sources-g2/local-repo/evidence/G2/g203-mapping-2026-11-09/i2c400/program.json",
+      "bytes": 3058,
+      "sha256": "b0de71c65d44e12b4beb901f5931dc6e053e66670ff6021e85f82d79bad9c0fc",
+      "exists": true
+    },
+    {
+      "original_path": "/home/dev/protocol-emulator-asic-qwen/evidence/G2/g203-mapping-2026-11-09/spi0/native.log",
+      "snapshot_path": "sources-g2/local-repo/evidence/G2/g203-mapping-2026-11-09/spi0/native.log",
+      "bytes": 18962,
+      "sha256": "38d904b060f6888c044b7674bf4dbd3e0c0cd61f4ccfd5087df973b8a5983646",
+      "exists": true
+    },
+    {
+      "original_path": "/home/dev/protocol-emulator-asic-qwen/evidence/G2/g203-mapping-2026-11-09/spi0/program.json",
+      "snapshot_path": "sources-g2/local-repo/evidence/G2/g203-mapping-2026-11-09/spi0/program.json",
+      "bytes": 4327,
+      "sha256": "bfbb033e8c10bd01dc2a4493b9b3a285d423322ce661b5f7792c00c11cfbd213",
+      "exists": true
+    },
+    {
+      "original_path": "/home/dev/protocol-emulator-asic-qwen/evidence/G2/g203-mapping-2026-11-09/spi3/native.log",
+      "snapshot_path": "sources-g2/local-repo/evidence/G2/g203-mapping-2026-11-09/spi3/native.log",
+      "bytes": 18962,
+      "sha256": "cc7ee8a31c297867c8fb38f61dde876e406fc80b84e6385fbd49507d76b9b1e3",
+      "exists": true
+    },
+    {
+      "original_path": "/home/dev/protocol-emulator-asic-qwen/evidence/G2/g203-mapping-2026-11-09/spi3/program.json",
+      "snapshot_path": "sources-g2/local-repo/evidence/G2/g203-mapping-2026-11-09/spi3/program.json",
+      "bytes": 4367,
+      "sha256": "a75bf942bc2cf6bdb2d890606161b9b2103514f537ea37033b33f9a0c425f495",
+      "exists": true
+    },
+    {
+      "original_path": "/home/dev/protocol-emulator-asic-qwen/evidence/G2/g203-mapping-2026-11-09/uart-rx/native.log",
+      "snapshot_path": "sources-g2/local-repo/evidence/G2/g203-mapping-2026-11-09/uart-rx/native.log",
+      "bytes": 4217,
+      "sha256": "74f8198fa2c2390ad253d9350c6e44eddfb8bf2326f7ce4778c5cf34bbdce02b",
+      "exists": true
+    },
+    {
+      "original_path": "/home/dev/protocol-emulator-asic-qwen/evidence/G2/g203-mapping-2026-11-09/uart-rx/program.json",
+      "snapshot_path": "sources-g2/local-repo/evidence/G2/g203-mapping-2026-11-09/uart-rx/program.json",
+      "bytes": 2648,
+      "sha256": "17e7f0d45e2c8334f8cd1e15bb2d7047e4126a918b40c87ee268a1ede2a8ec6e",
+      "exists": true
+    },
+    {
+      "original_path": "/home/dev/protocol-emulator-asic-qwen/evidence/G2/g203-mapping-2026-11-09/uart-tx/native.log",
+      "snapshot_path": "sources-g2/local-repo/evidence/G2/g203-mapping-2026-11-09/uart-tx/native.log",
+      "bytes": 5614,
+      "sha256": "7a3e4fe5aca405fa657356b434aec2904261edae0963f182322115864edafd13",
+      "exists": true
+    },
+    {
+      "original_path": "/home/dev/protocol-emulator-asic-qwen/evidence/G2/g203-mapping-2026-11-09/uart-tx/program.json",
+      "snapshot_path": "sources-g2/local-repo/evidence/G2/g203-mapping-2026-11-09/uart-tx/program.json",
+      "bytes": 3047,
+      "sha256": "4699799b08eda77d1de9c5d7389bd41b0e6de51d3371f627bde4a9ef52111b4a",
+      "exists": true
+    },
+    {
+      "original_path": "/home/dev/protocol-emulator-asic-qwen/evidence/G2/g204-candidate-c-2026-11-09/cycle-budget.md",
+      "snapshot_path": "sources-g2/local-repo/evidence/G2/g204-candidate-c-2026-11-09/cycle-budget.md",
+      "bytes": 25591,
+      "sha256": "3fdf4f24d0755f76be5c663f8a157796378e36bd7d85ae9c0394af0cd6f9884b",
+      "exists": true
+    },
+    {
+      "original_path": "/home/dev/protocol-emulator-asic-qwen/evidence/G2/g204-candidate-c-2026-11-09/i2c100/native.log",
+      "snapshot_path": "sources-g2/local-repo/evidence/G2/g204-candidate-c-2026-11-09/i2c100/native.log",
+      "bytes": 814,
+      "sha256": "7184288f29dbc9575993109e9f46c0f52fef3760ddf3d4f55f448007b8bbbb44",
+      "exists": true
+    },
+    {
+      "original_path": "/home/dev/protocol-emulator-asic-qwen/evidence/G2/g204-candidate-c-2026-11-09/i2c100/program.json",
+      "snapshot_path": "sources-g2/local-repo/evidence/G2/g204-candidate-c-2026-11-09/i2c100/program.json",
+      "bytes": 2990,
+      "sha256": "a17d75b76e29f8fcaf1abea9a5691fcea0847c1b32797fb78cd55f47a58dd177",
+      "exists": true
+    },
+    {
+      "original_path": "/home/dev/protocol-emulator-asic-qwen/evidence/G2/g204-candidate-c-2026-11-09/i2c400/native.log",
+      "snapshot_path": "sources-g2/local-repo/evidence/G2/g204-candidate-c-2026-11-09/i2c400/native.log",
+      "bytes": 812,
+      "sha256": "bf63b06af0c4f773e650dc78cb2962d4d04cce98873999e3b1c392c42a7ecf75",
+      "exists": true
+    },
+    {
+      "original_path": "/home/dev/protocol-emulator-asic-qwen/evidence/G2/g204-candidate-c-2026-11-09/i2c400/program.json",
+      "snapshot_path": "sources-g2/local-repo/evidence/G2/g204-candidate-c-2026-11-09/i2c400/program.json",
+      "bytes": 2988,
+      "sha256": "ae9f3b85df7a5af67cbcd4061d463fc9eb40868e3f5f31a1a2cc29c3f33ae56f",
+      "exists": true
+    },
+    {
+      "original_path": "/home/dev/protocol-emulator-asic-qwen/evidence/G2/g204-candidate-c-2026-11-09/spi0/native.log",
+      "snapshot_path": "sources-g2/local-repo/evidence/G2/g204-candidate-c-2026-11-09/spi0/native.log",
+      "bytes": 720,
+      "sha256": "85a47a92604a1f4d655a14fc7b3d7b1a88a9fc36cbfc3f91a6d0165888a7b51d",
+      "exists": true
+    },
+    {
+      "original_path": "/home/dev/protocol-emulator-asic-qwen/evidence/G2/g204-candidate-c-2026-11-09/spi0/program.json",
+      "snapshot_path": "sources-g2/local-repo/evidence/G2/g204-candidate-c-2026-11-09/spi0/program.json",
+      "bytes": 2502,
+      "sha256": "0d237423ac5db0904bc8765c723bedd8f5ac5ebc1046aa2ad883eb410eb19b1d",
+      "exists": true
+    },
+    {
+      "original_path": "/home/dev/protocol-emulator-asic-qwen/evidence/G2/g204-candidate-c-2026-11-09/spi3/native.log",
+      "snapshot_path": "sources-g2/local-repo/evidence/G2/g204-candidate-c-2026-11-09/spi3/native.log",
+      "bytes": 720,
+      "sha256": "61f99c034981104dd96a02679b84617f1e466d5a85049fed97745dda54e75ae8",
+      "exists": true
+    },
+    {
+      "original_path": "/home/dev/protocol-emulator-asic-qwen/evidence/G2/g204-candidate-c-2026-11-09/spi3/program.json",
+      "snapshot_path": "sources-g2/local-repo/evidence/G2/g204-candidate-c-2026-11-09/spi3/program.json",
+      "bytes": 2519,
+      "sha256": "36baff6f731e9d9504f6b7a6d9a65c7bf5f3e28c5e8e7728c67059b175d9d406",
+      "exists": true
+    },
+    {
+      "original_path": "/home/dev/protocol-emulator-asic-qwen/evidence/G2/g204-candidate-c-2026-11-09/uart-rx/native.log",
+      "snapshot_path": "sources-g2/local-repo/evidence/G2/g204-candidate-c-2026-11-09/uart-rx/native.log",
+      "bytes": 276302,
+      "sha256": "831e828550a6f6c015221ef2639489fc057bb6c2360bfa0fc71f7416c569f1e6",
+      "exists": true
+    },
+    {
+      "original_path": "/home/dev/protocol-emulator-asic-qwen/evidence/G2/g204-candidate-c-2026-11-09/uart-rx/program.json",
+      "snapshot_path": "sources-g2/local-repo/evidence/G2/g204-candidate-c-2026-11-09/uart-rx/program.json",
+      "bytes": 2580,
+      "sha256": "c49ac0508107476bcce1b80c43e4b42b8ade234116033f051967289ba8ba7859",
+      "exists": true
+    },
+    {
+      "original_path": "/home/dev/protocol-emulator-asic-qwen/evidence/G2/g204-candidate-c-2026-11-09/uart-tx/native.log",
+      "snapshot_path": "sources-g2/local-repo/evidence/G2/g204-candidate-c-2026-11-09/uart-tx/native.log",
+      "bytes": 272542,
+      "sha256": "c850ec9bd93973fb39811c6b6b6eac941bb6e9351d9686f6c415dd59623a9443",
+      "exists": true
+    },
+    {
+      "original_path": "/home/dev/protocol-emulator-asic-qwen/evidence/G2/g204-candidate-c-2026-11-09/uart-tx/program.json",
+      "snapshot_path": "sources-g2/local-repo/evidence/G2/g204-candidate-c-2026-11-09/uart-tx/program.json",
+      "bytes": 2743,
+      "sha256": "22be12418cfff1210a05b34694c02494c023284f7e8ecd2a5c1131521857548d",
+      "exists": true
+    },
+    {
+      "original_path": "/home/dev/protocol-emulator-asic-qwen/evidence/G2/g206-comparison-2026-11-10/clock-memory-selection.md",
+      "snapshot_path": "sources-g2/local-repo/evidence/G2/g206-comparison-2026-11-10/clock-memory-selection.md",
+      "bytes": 4126,
+      "sha256": "950540cb2a9c18439bc1017a59fd0a30a9c957f9eb440b555c5fa45755d108f4",
+      "exists": true
+    },
+    {
+      "original_path": "/home/dev/protocol-emulator-asic-qwen/evidence/G2/g206-comparison-2026-11-10/comparison.md",
+      "snapshot_path": "sources-g2/local-repo/evidence/G2/g206-comparison-2026-11-10/comparison.md",
+      "bytes": 11259,
+      "sha256": "4af82414a90cab983eb8af6399d59a47d94be1e1c4d45cff6f42981cf82e2a45",
+      "exists": true
+    },
+    {
+      "original_path": "/home/dev/protocol-emulator-asic-qwen/evidence/G2/g207-baseline-2026-11-10/input-manifest.json",
+      "snapshot_path": "sources-g2/local-repo/evidence/G2/g207-baseline-2026-11-10/input-manifest.json",
+      "bytes": 1297,
+      "sha256": "e12c219f464b1d7ac38efb33dfb2ea7641f6eb89dcb808ea453c412048a32b80",
+      "exists": true
+    },
+    {
+      "original_path": "/home/dev/protocol-emulator-asic-g2-physical/g205-candidates-20261110/report-synthesis.md",
+      "snapshot_path": "sources-g2/g205-physical/report-synthesis.md",
+      "bytes": 7983,
+      "sha256": "c6ce7cd43b1532d25194f4a9ff49e0351b40329f6fa9da2a128e376368c6f0f5",
+      "exists": true
+    },
+    {
+      "original_path": "/home/dev/protocol-emulator-asic-g2-physical/g205-candidates-20261110/input-manifest.json",
+      "snapshot_path": "sources-g2/g205-physical/input-manifest.json",
+      "bytes": 2135,
+      "sha256": "c140f9636dd63ff6675276b1f942d8096ec81b65978fd4d870f8897b7ea202e1",
+      "exists": true
+    },
+    {
+      "original_path": "/home/dev/protocol-emulator-asic-g2-physical/g205-candidates-20261110/artifact-hashes-synthesis.json",
+      "snapshot_path": "sources-g2/g205-physical/artifact-hashes-synthesis.json",
+      "bytes": 2480,
+      "sha256": "5be407efa8d4d744d1261147f373942012089d25d636715221748704513e3287",
+      "exists": true
+    },
+    {
+      "original_path": "/home/dev/protocol-emulator-asic-g2-physical/g205-candidates-20261110/synthesis-comparison-staprePNR.csv",
+      "snapshot_path": "sources-g2/g205-physical/synthesis-comparison-staprePNR.csv",
+      "bytes": 1325,
+      "sha256": "839629c38cd54792e1c5825b049fbdec127a3464930b37ab5b78f11cdeafdf19",
+      "exists": true
+    },
+    {
+      "original_path": "/home/dev/protocol-emulator-asic-g2-physical/g205-candidates-20261110/b64/test/tb_b64.sv",
+      "snapshot_path": "sources-g2/g205-physical/b64/test/tb_b64.sv",
+      "bytes": 3645,
+      "sha256": "e0d96d9963e956914b4b2ee8021547f7d782085e5033fec08e5d6ac04c982e97",
+      "exists": true
+    },
+    {
+      "original_path": "/home/dev/protocol-emulator-asic-g2-physical/g205-candidates-20261110/a32/test/run.log",
+      "snapshot_path": "sources-g2/g205-physical/a32/test/run.log",
+      "bytes": 575,
+      "sha256": "4b1e6726485f375b579686da7d29eafdcec319405a16fc26c94d679a7e3c8435",
+      "exists": true
+    },
+    {
+      "original_path": "/home/dev/protocol-emulator-asic-g2-physical/g205-candidates-20261110/c128/runs/physical-01/62-magic-drc/reports/drc.magic.rpt",
+      "snapshot_path": "sources-g2/g205-physical/c128/runs/physical-01/62-magic-drc/reports/drc.magic.rpt",
+      "bytes": 111,
+      "sha256": "d27bafefd8474cdf6f8b3b6e3940375361ee67b652083455173834ee374ec9be",
+      "exists": true
+    },
+    {
+      "original_path": "/home/dev/protocol-emulator-asic-g2-physical/g205-candidates-20261110/c128/runs/physical-01/55-openroad-stapostpnr/summary.rpt",
+      "snapshot_path": "sources-g2/g205-physical/c128/runs/physical-01/55-openroad-stapostpnr/summary.rpt",
+      "bytes": 2770,
+      "sha256": "413744dd975f014a16a934859adc4d5c7aaf0fd0fed0ceeb96657318fb244bca",
+      "exists": true
+    }
+  ],
+  "read_only_commands": [
+    "git -C /home/dev/protocol-emulator-asic-qwen log --date=iso-strict --pretty=format:'%H %ad %s' --all -- docs/g2* evidence/G2 docs/work-log.md",
+    "git -C /home/dev/protocol-emulator-asic-g2-physical/g205-candidates-20261110 log --date=iso-strict --pretty=format:'%H %ad %s' -3",
+    "git -C /home/dev/protocol-emulator-asic-qwen rev-parse HEAD"
+  ],
+  "notes": [
+    "Notion raw .json files store complete tool return values (a JSON string); .txt files decode the page text for review.",
+    "Source paths beginning /home/dev/protocol-emulator-asic are historical provenance. Current report snapshots come from protocol-emulator-asic-qwen, not edits to the owner repository.",
+    "Physical experiment repository was read only. All source snapshots are new report artifacts.",
+    "Native terminal observations are read from retained logs; no new simulation, checker, synthesis, routing, dependency or hardware run occurred."
+  ]
+}

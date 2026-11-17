@@ -1,0 +1,81 @@
+Here is the result of "fetch" for the Page with URL https://app.notion.com/p/3f8c71b6018381958356e710552341ba as of 2026-11-10T10:53:49.323Z:
+<page url="https://app.notion.com/p/3f8c71b6018381958356e710552341ba">
+<ancestor-path>
+<parent-data-source url="collection://7ad58721-c149-4291-a23b-aeecb6cf597d" name="Engineering Work Packages"/>
+<ancestor-2-database url="https://app.notion.com/p/8903aad93c1648faa6995569b2bbfedb" title="Engineering Work Packages"/>
+<ancestor-3-page url="https://app.notion.com/p/3f8c71b601838010ae3ef3553fc58c54" title="Development Framework"/>
+<ancestor-4-page url="https://app.notion.com/p/3e2c71b601838115a9b3d4a8e4f0e326" title="Jane Street ASIC Challenge — Protocol-Emulator Curriculum & Exercises"/>
+<ancestor-5-page url="https://app.notion.com/p/3adc71b6018381edb10ae32704e37393" title="self note"/>
+</ancestor-path>
+<properties>
+{"Acceptance":"Reviewer or self-review limitation recorded; selected architecture and memory/clock assumptions explicit; blockers resolved or gate remains blocked.","Dependency IDs":"G2.06","Estimate h":2,"Evidence":"https://app.notion.com/p/3f8c71b60183814089b5f88f87d82319","Gate critical":"__YES__","Output":"G2 review record, architecture specification and versioned operation/configuration contract.","Owner":["user://39bd872b-594c-81e0-964f-0002fcb402bc"],"Priority":"P0 Baseline","Problem":"RTL implementation must start from implementable semantics and a reviewed interface baseline.","Requirements":["https://app.notion.com/p/3f8c71b601838182a613efd92c749c2b","https://app.notion.com/p/3f8c71b6018381f989fcf9a1df1b1928"],"Stage":["https://app.notion.com/p/3f8c71b60183816898a8dad3876e1550"],"Status":"Blocked","Task":"G2.07 — Review and baseline the architecture","Task ID":"G2.07","Track":"Release","date:Finish:is_datetime":0,"date:Finish:start":"2026-11-08","date:Start:is_datetime":0,"date:Start:start":"2026-11-08","url":"https://app.notion.com/p/3f8c71b6018381958356e710552341ba"}
+</properties>
+<iconMetadata>null</iconMetadata>
+<content>
+<b>G2.07 spec verification — architecture spec cross-checked against RTL/assembler; 7 pre-baseline corrections (2026-11-10)</b>
+
+Before presenting the baseline, docs/[architecture-spec-v1.0-draft.md](http://architecture-spec-v1.0-draft.md) was verified field by field against the assembler (OPS table, PHASE header/phase-word/BYTE field encodings, offset=LSB packing) and the RTL (condition decode, branch\_row logic, LSET/LOOP counters, reason-code assignments), plus the i2c100 baseline program. Seven corrections applied (draft fixes — no measured evidence invalidated): (1) PHASE header layout (repeat\_minus\_one \[115:112\], tail\_cond \[106:102\], header fully allocated); (2) WAIT stable\_ticks \[19:6\]; (3) condition code table corrected (0=false/1=true; codes 11-18 added) + SHIFT src select; (4) fault model rewritten — final reason is the minimum hex code among active conditions (0x10 watchdog through 0x18 programmed FAULT, plus 0x03 abort marker); (5) LOOP loop-back target = the row's alt pointer (confirmed by the i2c100 program); (6) kind values 3..15 illegal; (7) host cost formula 21+N with the 16-byte TX arm. The operation/configuration contract's reason line was aligned to the corrected fault model. G2.07 hash manifest re-hashed; work-log entry recorded.
+
+<b>G2.07 progress increment — review record + architecture spec + operation/configuration contract delivered (2026-11-10)</b>
+
+- G2.07 output delivered (all v1.0-draft, pending G2 gate acceptance):<br />(1) G2 review record — docs/[g2-architecture-review-2026-11-10.md](http://g2-architecture-review-2026-11-10.md);<br />(2) architecture specification — docs/[architecture-spec-v1.0-draft.md](http://architecture-spec-v1.0-draft.md) (C128: block structure, 128-bit row format with full bit layouts for SCALAR/PHASE/BYTE, 28-op set with arg encodings, 48-bit phase word, measured execution cost model, fault/completion model, explicit budgets/assumptions);<br />(3) versioned operation/configuration contract — docs/[operation-config-contract-v1.0-draft.md](http://operation-config-contract-v1.0-draft.md) (signal set, 9-step operation sequence begin -> image -> TX -> seal -> arm -> start -> poll with stop/clear recovery, static pin configuration + policy rules, per-protocol parameter sets from G2.04 evidence, status and recovery contracts, REQ-025 versioning/change control).
+- REQ-026 review disposition: reviewer = dev agent with EXPLICIT SELF-REVIEW LIMITATION recorded (agent self-review with separately authored checkers and independent physical-flow evidence; NOT independent human approval/certification; G0 D07 precedent). Disposition: baseline established provisionally on C128 + 20 MHz (50 ns, 49.995 ns screening) + 256B FF image store / 16B-16B FF buffers / no SRAM.
+- Unresolved issues recorded (none block the provisional baseline): B64 UART RX 115200 drift (reason B64 is not selected); C128 Magic DRC cross-check in flight (OpenROAD-stage evidence complete; record-fetch precedent stopped at the same step); info.yaml tiles field still 6x4 after the 2026-11-09 official 8x4 recheck (owner decision needed); B64 11 slow-corner setup violations (recorded, not waived); obsolete cmos5l branch references (owner decision); ADR-001 now drafted, ADR-002/003 follow later decisions.
+- Evidence: evidence/G2/g207-baseline-2026-11-10/input-manifest.json (sha256 of all deliverables and referenced G2.01-G2.06 evidence; REQ-025 hash resolution). RTL provenance: work repo commit 6293e0c.
+- Gate status: G2.07 review RECOMMENDS presenting the G2 gate to the owner for acceptance with the provisional baseline; the gate remains Blocked in Notion until the owner decides (Notion = decision authority). G2 whole-system acceptance is the remaining G2 item after gate acceptance.
+
+## Current progress reconciliation — <date start="2026-11-09" />
+
+<b>Status: Blocked. G2.01 is complete within its finite scope and is no longer an unfinished dependency.</b> Architecture baseline review is still blocked by incomplete full candidate mappings, whole-system implementation feasibility and G2.06 comparison/selection. No architecture or final ISA/member has been selected; G2 remains unpassed. The G2.01 current-agent evidence review using independently authored checkers is not this architecture gate’s human review/certification. Next assemble the comparison/ADR and qualified interface/clock/memory assumptions once the upstream evidence is sufficient.
+
+Evidence and scope: <mention url="https://app.notion.com/p/3f8c71b60183814089b5f88f87d82319">G2.01 — Define candidate semantics and evaluation harness</mention>, local <code>evidence/G2/g201-completion-2026-11-09/completion-report.md</code>, <code>requirement-disposition.json</code> and <code>completion-evidence-audit-v1.json</code>. G2.01 is Done within its finite semantics/harness scope; this card’s Output/Acceptance and remaining work are unchanged. G2 remains Blocked/unpassed. Earlier checkpoints below retain their original cutoffs and qualifications; no failed result is relabeled. This reconciliation runs no simulation or physical build.
+
+## Kanban progress reconciliation — <date start="2026-11-06" />
+
+Architecture baseline review is blocked by unfinished G2.01 acceptance, complete mappings, implementation feasibility and G2.06 selection. No architecture has been selected and no G2 baseline approval is recorded. Bounded AI source/result reviews in G2.01 are not this architecture gate review or human certification. Next: assemble the candidate comparison/ADR and qualified clock/memory/interface assumptions after the upstream evidence is sufficient, then record the reviewer and disposition. This card is not Done.
+
+Evidence context: <code>docs/g2-search-report-2026-10-30.md</code> and <code>evidence/G2/g201-option2-execution-2026-11-04/README.md</code>.
+
+Governing detailed progress and qualifications: <mention url="https://app.notion.com/p/3f8c71b60183814089b5f88f87d82319">G2.01 — Define candidate semantics and evaluation harness</mention>. Partial-work status does not waive G2.01 or this card’s existing dependencies, Output or Acceptance. Read/hash-only reconciliation; no new simulation/build, semantic change or numerical-constant change.
+
+<b>Current design method:</b> follow <mention url="https://app.notion.com/p/3fdc71b601838188b94dd4a0235247f6">All Theses — Core Convictions and Development Rules</mention> and this stage’s application in <mention url="https://app.notion.com/p/3f8c71b60183816898a8dad3876e1550">G2 — Architecture exploration and selection</mention> before work, alongside this card’s existing goals and acceptance. Model connected chip logic first; derive implementation from reviewed semantics and record correspondence, independent checks and feasibility limits. Method adoption is not task completion.
+
+<callout icon="📌" color="gray_bg">
+<b>CHALLENGE INVARIANT · canonical scope:</b> This work is only useful insofar as it enables <b>new digital protocols on unchanged fabricated silicon</b>. Account for <b>area, I/O/electrical, storage, loading/reset and worst-case timing</b>. Record its precise contribution, unsupported cases, source revision and <b>real evidence</b>; agent claims or planned tests are not verification. <mention url="https://app.notion.com/p/3f8c71b601838111a1dec76eec64894c">CANONICAL — Challenge Goal, Hard Limits & Agent Evidence Contract</mention>.
+</callout>
+
+Use D07 gate-review template. Architecture approval does not establish that the future RTL meets the model.
+</content>
+</page>
+
+<parent-data-source-schema url="collection://7ad58721-c149-4291-a23b-aeecb6cf597d">
+The SQLite table definition for this page's parent data source. Use these column names and option values to set this page's properties, create sibling pages, or query the data source.
+<sqlite-table>
+CREATE TABLE IF NOT EXISTS "collection://7ad58721-c149-4291-a23b-aeecb6cf597d" (
+	url TEXT UNIQUE,
+	createdTime TEXT, -- ISO-8601 datetime string, automatically set. This is the canonical time for when the page was created.
+	"Status" TEXT, -- one of ["Backlog", "Ready", "In progress", "Review", "Blocked", "Done"]
+	"Stage" TEXT, -- JSON array of page URLs relating to {{collection://b6c2b9c5-6ecd-4f98-bde1-7b8905ef8a76}} data source, you must "view" {{collection://b6c2b9c5-6ecd-4f98-bde1-7b8905ef8a76}} to query this column
+	"Estimate h" FLOAT,
+	"Priority" TEXT, -- one of ["P0 Baseline", "P1 Assurance", "P2 Stretch"]
+	"Problem" TEXT,
+	"Gate critical" TEXT, -- "__YES__" = true, "__NO__" = false, NULL defaults to false
+	"Track" TEXT, -- one of ["Requirements", "Architecture", "RTL", "Software", "Verification", "Physical", "Release"]
+	"Owner" TEXT, -- JSON array of zero or more user IDs
+	"Reviewer" TEXT, -- JSON array of zero or more user IDs
+	"date:Finish:start" TEXT, -- ISO-8601 date or datetime string. Use the expanded property (date:<column_name>:start) to set this value.
+	"date:Finish:end" TEXT, -- ISO-8601 date or datetime string, can be empty. Must be NULL if the date is a single date, and must be present if the date is a range. Use the expanded property (date:<column_name>:end) to set this value.
+	"date:Finish:is_datetime" INTEGER, -- 1 if the date is a datetime, 0 if it is a date, NULL defaults to 0. Use the expanded property (date:<column_name>:is_datetime) to set this value.
+	"Dependency IDs" TEXT,
+	"Evidence" TEXT,
+	"Acceptance" TEXT,
+	"date:Start:start" TEXT, -- ISO-8601 date or datetime string. Use the expanded property (date:<column_name>:start) to set this value.
+	"date:Start:end" TEXT, -- ISO-8601 date or datetime string, can be empty. Must be NULL if the date is a single date, and must be present if the date is a range. Use the expanded property (date:<column_name>:end) to set this value.
+	"date:Start:is_datetime" INTEGER, -- 1 if the date is a datetime, 0 if it is a date, NULL defaults to 0. Use the expanded property (date:<column_name>:is_datetime) to set this value.
+	"Task ID" TEXT,
+	"Output" TEXT,
+	"Requirements" TEXT, -- JSON array of page URLs relating to {{collection://385b540b-80f4-4a42-8866-66e90d32854d}} data source, you must "view" {{collection://385b540b-80f4-4a42-8866-66e90d32854d}} to query this column
+	"Task" TEXT
+)
+</sqlite-table>
+</parent-data-source-schema>

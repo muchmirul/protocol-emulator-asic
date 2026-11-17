@@ -1,0 +1,22 @@
+commit ba572ee4c32a32384bdc07397a6ff5f9607c6fe3
+Author: GitHub Copilot <copilot@github.com>
+Date:   Mon Nov 16 12:54:52 2026 +0700
+
+    G3.03 B16: READ_RX rejection responses carry valid CRC (G1.03 fix found by G3.05 probe); suite now 20/20 incl. p01rx-reject; G3.06 checkpoint note: B16 post-dates phys-01 run (one-condition change, results stand)
+
+diff --git a/evidence/G3/g303-2026-11-12/rtl/g303_nibble_host.sv b/evidence/G3/g303-2026-11-12/rtl/g303_nibble_host.sv
+index 80c5cc0..3d50783 100644
+--- a/evidence/G3/g303-2026-11-12/rtl/g303_nibble_host.sv
++++ b/evidence/G3/g303-2026-11-12/rtl/g303_nibble_host.sv
+@@ -499,7 +499,10 @@ module g303_nibble_host #(parameter integer IMAGE_BYTES=256)(
+       resp_active <= 1; resp_nib_phase <= 0; rbyte <= 5'd0;
+       resp_len <= d_len; resp_is_start <= d_resp_start;
+       for(j3 = 0; j3 < 30; j3 = j3 + 1) resp_ram[j3] <= d_body[8*j3 +: 8];
+-      if(f_opcode != OP_READRX) begin
++      // B16: READ_RX rejection responses (A_NONE) must carry the valid
++      // d_crc per G1.03; only the A_READ success path defers the CRC
++      // bytes to the action engine (rvec_crc over the read data).
++      if(f_opcode != OP_READRX || d_action != A_READ) begin
+        resp_ram[3 + d_len] <= d_crc[7:0];
+        resp_ram[4 + d_len] <= d_crc[15:8];
+       end

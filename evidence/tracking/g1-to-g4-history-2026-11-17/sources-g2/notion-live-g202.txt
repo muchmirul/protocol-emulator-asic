@@ -1,0 +1,161 @@
+Here is the result of "fetch" for the Page with URL https://app.notion.com/p/3f8c71b6018381848e04f4454f44ef9b as of 2026-11-09T13:38:49.553Z:
+<page url="https://app.notion.com/p/3f8c71b6018381848e04f4454f44ef9b">
+<ancestor-path>
+<parent-data-source url="collection://7ad58721-c149-4291-a23b-aeecb6cf597d" name="Engineering Work Packages"/>
+<ancestor-2-database url="https://app.notion.com/p/8903aad93c1648faa6995569b2bbfedb" title="Engineering Work Packages"/>
+<ancestor-3-page url="https://app.notion.com/p/3f8c71b601838010ae3ef3553fc58c54" title="Development Framework"/>
+<ancestor-4-page url="https://app.notion.com/p/3e2c71b601838115a9b3d4a8e4f0e326" title="Jane Street ASIC Challenge — Protocol-Emulator Curriculum & Exercises"/>
+<ancestor-5-page url="https://app.notion.com/p/3adc71b6018381edb10ae32704e37393" title="self note"/>
+</ancestor-path>
+<properties>
+{"Acceptance":"Each workload mapping executes in the model; pass/fail and assumptions are recorded for each contract; failed mappings are retained as evidence.","Dependency IDs":"G2.01","Estimate h":6,"Evidence":"https://app.notion.com/p/3f8c71b60183814089b5f88f87d82319","Gate critical":"__YES__","Output":"Runnable baseline mappings, event traces, memory counts and critical-path cycle analysis for candidate A.","Owner":["user://39bd872b-594c-81e0-964f-0002fcb402bc"],"Priority":"P0 Baseline","Problem":"The smallest sequential engine may require too many instructions or excessive program storage.","Requirements":["https://app.notion.com/p/3f8c71b60183814d8475ddd2aa4518c2","https://app.notion.com/p/3f8c71b6018381a1a03df49cc025cda9"],"Stage":["https://app.notion.com/p/3f8c71b60183816898a8dad3876e1550"],"Status":"In progress","Task":"G2.02 — Model and map candidate A: sequential engine","Task ID":"G2.02","Track":"Architecture","date:Finish:is_datetime":0,"date:Finish:start":"2026-10-28","date:Start:is_datetime":0,"date:Start:start":"2026-10-27","url":"https://app.notion.com/p/3f8c71b6018381848e04f4454f44ef9b"}
+</properties>
+<iconMetadata>null</iconMetadata>
+<content>
+## Current progress reconciliation — <date start="2026-11-09" />
+
+<b>Status: In progress. G2.01 dependency: Done.</b> A32 now has10 passing selected finite native cases (2032 paired edges,143 accepted pulses), an actual2,000,000-oldRUN-edge watchdog with passing native assertions and separately bound post-run checking, and the planned qualified exact-current-source scalar reuse. Selected operation coverage, direct accepted-consumption/cancellation and synchronous startup checks are established. Full UART TX/RX, SPI0–3 and Standard/Fast I2C mappings, critical-path/cycle/image analysis and the known A SPI timing conflict remain unfinished. Finite semantic coverage is not complete-baseline mapping acceptance.
+
+Evidence and scope: <mention url="https://app.notion.com/p/3f8c71b60183814089b5f88f87d82319">G2.01 — Define candidate semantics and evaluation harness</mention>, local <code>evidence/G2/g201-completion-2026-11-09/completion-report.md</code>, <code>requirement-disposition.json</code> and <code>completion-evidence-audit-v1.json</code>. G2.01 is Done within its finite semantics/harness scope; this card’s Output/Acceptance and remaining work are unchanged. G2 remains Blocked/unpassed. Earlier checkpoints below retain their original cutoffs and qualifications; no failed result is relabeled. This reconciliation runs no simulation or physical build.
+
+## Kanban progress reconciliation — <date start="2026-11-06" />
+
+Limited implementation progress exists: corrected A32 has six fresh frozen checker passes (82,525 checks, 300 paired edges, 78 raw callbacks), including scalar smoke and five narrow safety cases. This is not runnable complete-baseline mapping acceptance. The narrow checker does not enforce all declared raw-intent metadata; full declared narrow-case acceptance is withheld. Sustained-SPI analytical conflict remains. Broader composition, committed-RX-prefix/q+1 RUN-read and protocol/host/reset coverage remain open. Current A/C execution/preparation grants are empty under postrun HOLD; this status update grants no new work.
+
+Local evidence: <code>evidence/G2/g201-option2-execution-2026-11-04/README.md</code>, <code>reports/fresh-minimal-repair-test-results.md</code>, and <code>execution-integration/minimal-repair-retest/narrow-results-review.md</code>.
+
+Governing detailed progress and qualifications: <mention url="https://app.notion.com/p/3f8c71b60183814089b5f88f87d82319">G2.01 — Define candidate semantics and evaluation harness</mention>. Partial-work status does not waive G2.01 or this card’s existing dependencies, Output or Acceptance. Read/hash-only reconciliation; no new simulation/build, semantic change or numerical-constant change.
+
+## Owner decision — reject known static-invalid resident rows immediately
+
+Owner answer to G2.01 report item 2, verbatim:
+
+```txt
+2. reject known immediatlely, we put observability after actions reactions
+```
+
+Governing source: <mention url="https://app.notion.com/p/3fdc71b601838188b94dd4a0235247f6">All Theses — Core Convictions and Development Rules</mention>.
+
+For A/C, reject a known static encoding/reserved-field/target/bounds error immediately once a complete resident record is OLD held-valid, including before armed D. Do not defer to due or speculate on a future/partial record. Dynamic source-valid, byte/serial lifetime, pin-policy and loop/action guards remain eligible-edge. Existing old-state fault guards/global veto precede atomic commit, with STOP/fault priority and terminal release unchanged. Observability records resulting state/reactions after settling; retain paired pre/post records and immediate resolved pin callbacks, never effects before a known fault.
+
+Together with item1's C ORIGIN0 first-edge-after-missed-deadline rule, both runtime timing questions are resolved. Separate A/C consumers and loaded tests remain unfinished. No G1 numerical change, native test pass, final member, physical qualification, acceptance or page property change follows. Local pointer: <code>evidence/G2/g201-option2-execution-2026-11-04/owner-C-origin0-decision.md</code>.
+
+## Owner completion decision — option 2 — <date start="2026-11-03" />
+
+The owner selected <b>option 2: G2.01 stays open until A, B and C are all executable and tested</b>. Full decision and limits: <mention url="https://app.notion.com/p/3fdc71b601838188b94dd4a0235247f6">All Theses — Core Convictions and Development Rules</mention>.
+
+Retain separate approach branches and shared contracts/evaluation. Earlier wording that this completion question is pending is superseded; the B64-only closure proposal is rejected. First audit the proposed A/C bounded semantics, then implement and independently test each native model, raising material semantic choices for review. Real candidate failures remain negative results, not reasons to change G1 or add free resources. This does not approve a winner, exact final ISA/member, reset implementation, physical qualification or three final chips. G2.01 remains In progress; this page's task properties, dependencies, existing output/acceptance and later full-mapping/feasibility/review obligations are unchanged.
+
+## Owner decision — retain A/B/C branches — <date start="2026-11-03" />
+
+This is the <b>A approach branch: sequential instruction engine</b>. Owner retained the three-family comparison and directed separate A/B/C workstreams. Governing decision and verbatim statement: <mention url="https://app.notion.com/p/3fdc71b601838188b94dd4a0235247f6">All Theses — Core Convictions and Development Rules</mention>.
+
+Use shared G1/environment assumptions and independent trace/timing/fault/cost rules. Keep this branch's reviewed model semantics, loaded mappings/configurations, measured results, total support costs, failed cases and unknowns separate; do not borrow another branch's performance or a free port/latency. Candidate-attributed feasibility feeds G2.06 comparison/G2.07 review; no winner or exact member is approved by retaining the family.
+
+G2.01 completion boundary is still under owner review; this card's existing dependency, status, Output and Acceptance are unchanged. This is a process record, not a new mapping/implementation/run claim or permission to bypass reset/member review. Earlier unresolved-family/count wording is historical under the governing addendum.
+
+<b>Current design method:</b> follow <mention url="https://app.notion.com/p/3fdc71b601838188b94dd4a0235247f6">All Theses — Core Convictions and Development Rules</mention> and this stage’s application in <mention url="https://app.notion.com/p/3f8c71b60183816898a8dad3876e1550">G2 — Architecture exploration and selection</mention> before work, alongside this card’s existing goals and acceptance. Model connected chip logic first; derive implementation from reviewed semantics and record correspondence, independent checks and feasibility limits. Method adoption is not task completion.
+
+<callout icon="📌" color="gray_bg">
+<b>CHALLENGE INVARIANT · canonical scope:</b> This work is only useful insofar as it enables <b>new digital protocols on unchanged fabricated silicon</b>. Account for <b>area, I/O/electrical, storage, loading/reset and worst-case timing</b>. Record its precise contribution, unsupported cases, source revision and <b>real evidence</b>; agent claims or planned tests are not verification. <mention url="https://app.notion.com/p/3f8c71b601838111a1dec76eec64894c">CANONICAL — Challenge Goal, Hard Limits & Agent Evidence Contract</mention>.
+</callout>
+
+Count the complete implementation, including host loading, state storage and pin access. A missing mapping is an unresolved exploration result, not proof of impossibility.
+
+## Evidence record
+
+Programs/model revision and comparison row: pending.
+
+## Progress increment — 2026-11-09 — UART TX baseline mapping verified
+
+<b>Status remains In progress.</b> First G2.02 baseline protocol mapping is complete and verified: UART 115200 8N1 <b>TX</b> on candidate A (A32).
+
+- Program: 39 rows / 156 bytes (of 256); TLIM 40000 (2 ms watchdog); per-byte loop body: LIT 0x00 start, DRIVE, WAIT 139, TX\_REQ, NOP, TX\_LOAD, eight WAIT-153/SHIFT/DRIVE bit steps, WAIT 146, LIT 0xFF stop, DRIVE, WAIT 146, LOOP, END.
+- Timing: exactly 174 ticks per bit at the nominal 50 ns clock (8.7 us) = 114,942.5 baud, -0.223 % versus 115,200 (within the +/-2 % UART standard); start-to-start exactly 1740 ticks for every byte.
+- Timing model pinned from 72/72 and 534/534 measured FIRE events: every row 7 ticks (fetch pipeline, first row tick 7); WAIT N costs N+7 on arrival; recurrence tick(i)=tick(i-1)+7+(N\_i if WAIT). Full budget and image/watchdog analysis in <code>evidence/G2/g202-mapping-2026-11-09/cycle-budget.md</code>.
+- Verified by an independent checker (recomputes the FIRE schedule from <code>program.json</code>; center-samples the VCD with a frame-locking UART receiver): <code>evidence/G2/g202-mapping-2026-11-09/uart-tx/</code> (2 bytes 0xA5/0x5A, 3,522 ticks, PASS) and <code>evidence/G2/g202-mapping-2026-11-09/uart-tx-16byte/</code> (all 16 G1 TX-buffer corner bytes, 27,882 ticks = 70 % of TLIM, PASS).
+- chipsim supporting run (chipsim hdl run, stock iverilog backend, SHA-256-pinned sources) reproduces the identical terminal state and passes the identical checker: <code>evidence/G2/g202-mapping-2026-11-09/uart-tx-16byte-chipsim/run-2/</code>.
+- Assumptions recorded: nominal 50 ns clock; idle-high TX pin via pull-up when released; final stop bit is 167 ticks to release with center sample covered; iverilog \$readmemh single-word-range reads nothing silently (documented quirk, whole-file reads used).
+- Remaining for this card: UART RX, SPI 0-3 at 1 MHz, Standard/Fast I2C mappings with independent checkers, memory counts, critical-path/cycle analysis, and the known A SPI timing conflict. No gate state change.
+
+## Progress increment — 2026-11-09 (second) — UART RX baseline mapping verified
+
+<b>Status remains In progress.</b> Second G2.02 baseline mapping complete and verified: UART 115200 8N1 <b>RX</b> with the 16-byte buffer, same 20 MHz nominal clock.
+
+- Program: 26 rows / 104 bytes (of 256); TLIM 40000, LSET, then a 23-row per-byte body: WAIT 0 (start edge), WAIT 86 (start center), LIT collect, eight WAIT-160/SHIFT bit samples, WAIT 160 (stop center), WAIT 1 (stop check - framing-error fault path), RX\_PUSH, LOOP, END.
+- DUT pin0 input-only (oe=0, pull-up idle); a behavioral testbench peer drives 16 frames at 174 ticks/bit, start edges at run ticks 300+1740k.
+- WAIT timing model pinned from 371/371 FIRE events: WAIT N>0 fires at hold+N (hold = previous fire + 7), counting only while the predicate holds; WAIT 0 is a TLIM-bounded indefinite predicate wait with measured 2-tick edge-to-fire observation latency. Per byte exactly 1740 ticks; sampling offset +15 ticks vs bit center (73-tick margin). 16-byte run: END @ 28,090 ticks (70 % of TLIM), rx\_count=16, all 16 readback bytes exact.
+- Datapath finding retained as evidence: SHIFT dir=0 bit-reverses an LSB-first byte; RX needs dir=1 (TX already used dir=1 for DRIVE and SHIFT with bit\_in=0). 8 of the 16 corner bytes are palindromic and mask a reversal fault; the non-palindromic ones caught it.
+- Verified by an independent checker (fire schedule recomputed from program.json; peer VCD decoded with a frame-locking receiver; TERMINAL + 16 RXREAD lines checked): <code>evidence/G2/g202-mapping-2026-11-09/uart-rx/</code> (PASS) and chipsim supporting run <code>evidence/G2/g202-mapping-2026-11-09/uart-rx-chipsim/run-1/</code> (identical PASS). <code>cycle-budget.md</code> now covers both UART directions.
+- Remaining for this card: SPI 0-3 at 1 MHz, Standard/Fast I2C mappings with independent checkers, memory counts, critical-path/cycle analysis, and the known A SPI timing conflict. No gate state change.
+
+## Progress increment — 2026-11-09 (third) — UART RX rebased to contract pin; stop-check limitation found
+
+<b>Status remains In progress.</b> The UART RX mapping was corrected to the G1.02 baseline pin contract (UART RX = <code>uio1</code>, pin 1 - the first build sampled pin 0) and a latent no-op stop check was found and fixed (it had used condition code 9 = an unconnected always-high pin).
+
+- Rebuilt and re-verified on pin 1: native <code>evidence/G2/g202-mapping-2026-11-09/uart-rx/</code> and chipsim supporting <code>evidence/G2/g202-mapping-2026-11-09/uart-rx-chipsim/run-1/</code> - both PASS, 371/371 FIRE events, 16/16 readback bytes, END @ 28,090 ticks.
+- Negative test retained as evidence (<code>.../uart-rx/stopfault-negative/</code>): peer drives byte 5 with a LOW stop bit -> <code>done=0 fault=1 reason=11 (TLIM) rx_count=15</code>. The corrupted stop desynchronizes the receiver and the run faults when the stream ends.
+- Documented limitation (assumption for this card): with the pull-up idle level and A32's WAIT primitives (no per-wait timeout; ARM 0x17 <code>gate_wait_limit</code> is not consumed in the candidate A fault logic), the stop check verifies bus-returns-HIGH liveness, not a full-width framing-error fault; TLIM is the final arbiter. Candidate A semantics gap to carry into G2.07 architecture review.
+- Remaining for this card: SPI 0-3 at 1 MHz, Standard/Fast I2C mappings with independent checkers, memory counts, critical-path/cycle analysis, and the known A SPI timing conflict. No gate state change.
+
+## Progress increment — 2026-11-09 (fourth) — SPI modes 0 and 3 mapped and verified at candidate A's maximum rate; 1 MHz baseline quantified as unreachable
+
+<b>Status remains In progress.</b> Full-duplex SPI master mapping built and verified for mode 0 (CPOL=0/CPHA=0) and mode 3 (CPOL=1/CPHA=1) on candidate A (modes 1/2 are mirror images, recorded as analysis). 46-row program, 28 ticks/SPI bit = 714,286 baud, 16-byte full-duplex exchange with an independent behavioral slave peer.
+
+- Evidence: <code>evidence/G2/g202-mapping-2026-11-09/spi0/</code>, <code>spi0-chipsim/run-1/</code>, <code>spi3/</code>, <code>spi3-chipsim/run-1/</code> - each with program, packer, tb, independent checker, image, logs, VCD, manifest. Native and chipsim runs both PASS with identical verdicts: 616/616 FIRE events on schedule, 16/16 peer-captured MOSI bytes equal the DUT TX bytes, 16/16 DUT RX readback bytes equal the peer MISO bytes, <code>done=1 fault=0 run_ticks=4312</code>, 128 SCK rises on the 28-tick grid.
+- <b>Known A SPI timing conflict, now quantified (failed-mapping evidence per this card's acceptance):</b> 1 MHz = 20 ticks/bit, but candidate A needs 4 rows per bit (two SCK GPIO edges, SHIFT MISO sample, DRIVE MOSI update) at the 7-tick row cost = 28 ticks/bit minimum. The payload DRIVE+SHIFT two-action row is unreachable in candidate A (drive/shift select on separate op codes), so 3 rows/bit is impossible. <b>Candidate A cannot meet 1 MHz SPI; 714,286 baud (-28.6%) is its maximum full-duplex rate.</b>
+- RTL findings recorded in <code>cycle-budget.md</code>: route-pin OE comes from <code>goe</code> (GPIO row must precede the ROUTE row; a GPIO write to the route pin clears route\_active); LSET selects the loop with arg\[0\] (value in arg\[5:1\]); LOOP decrements unconditionally and exits to the row's next field at count 1; SHIFT bit\_in sources are offset by 2 (MISO on uio2 needs src=4); dir=0 on the single shift register is the only consistent full-duplex byte order (MSB-first both directions, peer transmits MISO MSB-first).
+- Remaining for this card: Standard/Fast I2C (100/400 kHz) mappings with independent checkers, memory counts, and critical-path/cycle analysis. No gate state change.
+
+## Progress increment — 2026-11-09 (fifth) — I2C standard 100 kHz and fast 400 kHz mapped and verified; baseline rates met
+
+<b>Status remains In progress.</b> Full I2C master mapping built and verified on candidate A for both baseline rates. 60-row program (240/256 image bytes), SCL=uio0 and SDA=uio1 open-drain with pull-ups, MSB-first, 16 ACKed bytes with a behavioral slave peer, 5-row SCL cycle (DIRIVE / SHIFT / SCL release / WAIT / SCL low).
+
+- Evidence: <code>evidence/G2/g202-mapping-2026-11-09/i2c100/</code>, <code>i2c100-chipsim/run-1/</code>, <code>i2c400/</code>, <code>i2c400-chipsim/run-1/</code>. Native iverilog and chipsim agree; independent checkers PASS: 795/795 FIRE events on the recomputed schedule, 16/16 peer-captured SDA bytes, PEER START/STOP, <code>done=1 fault=0</code>, run\_ticks 29325 (100 kHz) / 7725 (400 kHz).
+- <b>No rate conflict (unlike SPI):</b> 100 kHz = 200 ticks/bit → WAIT N=165 (35+N model); 400 kHz = 50 ticks/bit → WAIT N=15. Both fit the 7-tick row economy with margin.
+- RTL findings recorded in <code>cycle-budget.md</code>: the payload forbids a 9th SHIFT of one loaded byte (nbit\<8, else raw\_illegal reason 0x13), so the ACK/STOP "release SDA" step uses LIT 0x80 + DIRIVE (driven=1 releases the open-drain route) instead of a 9th shift; LIT/TX\_LOAD require collect==0 (TX\_LOAD issued with collect=0 for pure-TX); route mode 2 on SDA gives exact I2C data semantics (low when 0, released-high when 1).
+- G2.02 protocol coverage so far: UART TX 115200 PASS, UART RX 115200 PASS (+ stop-bit negative test), SPI modes 0/3 PASS at the 714,286-baud candidate-A maximum (1 MHz documented as unreachable, -28.6%), I2C 100/400 kHz PASS. Remaining: memory counts and critical-path/cycle analysis per this card's acceptance criteria.
+
+## Progress increment — 2026-11-09 (sixth) — G2.02 outputs complete: all baseline mappings verified, memory counts and critical-path cycle analysis written
+
+<b>All card outputs for G2.02 are now produced.</b> Per the acceptance criteria, each workload mapping executes in the model with pass/fail and assumptions recorded, and the failed mapping (SPI 1 MHz) is retained as documented evidence.
+
+- <b>Runnable baseline mappings + event traces (all PASS native + chipsim):</b> UART TX 115200 (2-byte + 16-byte, 72/72 and 534/534 fires), UART RX 115200 (371/371 fires, + stop-bit negative test retained), SPI modes 0 and 3 at 714,286 baud (616/616 fires each; 1/2 recorded as mirror-image analysis), I2C standard 100 kHz and fast 400 kHz (795/795 fires each). Every case directory carries program.json, packer, tb, independent checker, image, logs, VCD, manifest.
+- <b>Memory counts (card output):</b> all mappings fit the 256-byte image - UART TX 39 rows/156 B (61%), UART RX 26/104 (41%), SPI 46/184 (72%), I2C 60/240 (94%). A combined multi-protocol image (684 B) would exceed the budget: the 128-256 B image supports one protocol mapping per image. Datapath memory per mapping: 16/16 TX/RX byte buffers, one 8-bit shift register, 2x 5-bit loop counters, pin/timer state as itemized in [cycle-budget.md](http://cycle-budget.md).
+- <b>Critical-path cycle analysis (card output):</b> engine step = 7 ticks/row (6-tick fetch + fire); WAIT N adds N ticks. Per-bit: UART 174 ticks (3 rows, WAIT-limited), SPI 28 ticks floor (4 rows, engine-limited - the only baseline the engine cannot meet: 1 MHz = 20 ticks/bit is unreachable, 714,286 baud = -28.6% retained as the documented failed mapping), I2C 200/50 ticks (5 rows, WAIT-limited, 400 kHz exact).
+- <b>Recorded assumptions per contract:</b> UART LSB-first 8N1 at 174-tick bit (-0.228%); SPI dir=0 full-duplex byte order (TX MSB-first, RX LSB-first, peer transmits MISO MSB-first) at 714,286 baud; I2C open-drain + pull-ups, MSB-first, 16 ACKed bytes (byte 0 = address phase), 100/400 kHz exact.
+- <b>Card ready for completion review:</b> all outputs written ([cycle-budget.md](http://cycle-budget.md) now holds the timing model, all four protocol sections, RTL findings, memory counts, and the critical-path analysis). Status decision per governance remains with the owner; no gate state changed here.
+</content>
+</page>
+
+<parent-data-source-schema url="collection://7ad58721-c149-4291-a23b-aeecb6cf597d">
+The SQLite table definition for this page's parent data source. Use these column names and option values to set this page's properties, create sibling pages, or query the data source.
+<sqlite-table>
+CREATE TABLE IF NOT EXISTS "collection://7ad58721-c149-4291-a23b-aeecb6cf597d" (
+	url TEXT UNIQUE,
+	createdTime TEXT, -- ISO-8601 datetime string, automatically set. This is the canonical time for when the page was created.
+	"Status" TEXT, -- one of ["Backlog", "Ready", "In progress", "Review", "Blocked", "Done"]
+	"Stage" TEXT, -- JSON array of page URLs relating to {{collection://b6c2b9c5-6ecd-4f98-bde1-7b8905ef8a76}} data source, you must "view" {{collection://b6c2b9c5-6ecd-4f98-bde1-7b8905ef8a76}} to query this column
+	"Estimate h" FLOAT,
+	"Priority" TEXT, -- one of ["P0 Baseline", "P1 Assurance", "P2 Stretch"]
+	"Problem" TEXT,
+	"Gate critical" TEXT, -- "__YES__" = true, "__NO__" = false, NULL defaults to false
+	"Track" TEXT, -- one of ["Requirements", "Architecture", "RTL", "Software", "Verification", "Physical", "Release"]
+	"Owner" TEXT, -- JSON array of zero or more user IDs
+	"Reviewer" TEXT, -- JSON array of zero or more user IDs
+	"date:Finish:start" TEXT, -- ISO-8601 date or datetime string. Use the expanded property (date:<column_name>:start) to set this value.
+	"date:Finish:end" TEXT, -- ISO-8601 date or datetime string, can be empty. Must be NULL if the date is a single date, and must be present if the date is a range. Use the expanded property (date:<column_name>:end) to set this value.
+	"date:Finish:is_datetime" INTEGER, -- 1 if the date is a datetime, 0 if it is a date, NULL defaults to 0. Use the expanded property (date:<column_name>:is_datetime) to set this value.
+	"Dependency IDs" TEXT,
+	"Evidence" TEXT,
+	"Acceptance" TEXT,
+	"date:Start:start" TEXT, -- ISO-8601 date or datetime string. Use the expanded property (date:<column_name>:start) to set this value.
+	"date:Start:end" TEXT, -- ISO-8601 date or datetime string, can be empty. Must be NULL if the date is a single date, and must be present if the date is a range. Use the expanded property (date:<column_name>:end) to set this value.
+	"date:Start:is_datetime" INTEGER, -- 1 if the date is a datetime, 0 if it is a date, NULL defaults to 0. Use the expanded property (date:<column_name>:is_datetime) to set this value.
+	"Task ID" TEXT,
+	"Output" TEXT,
+	"Requirements" TEXT, -- JSON array of page URLs relating to {{collection://385b540b-80f4-4a42-8866-66e90d32854d}} data source, you must "view" {{collection://385b540b-80f4-4a42-8866-66e90d32854d}} to query this column
+	"Task" TEXT
+)
+</sqlite-table>
+</parent-data-source-schema>

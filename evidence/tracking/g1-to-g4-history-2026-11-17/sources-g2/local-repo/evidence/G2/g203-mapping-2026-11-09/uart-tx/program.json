@@ -1,0 +1,165 @@
+{
+ "format": "candidate-b64-experimental-v1",
+ "entry": 0,
+ "experiment": {
+  "purpose": "B64 UART TX 115200 8N1 LSB-first, 16 bytes"
+ },
+ "rows": [
+  {
+   "kind": "DATA",
+   "label": "idle_load",
+   "operation": "LOAD_IMMEDIATE",
+   "immediate": 255,
+   "note": "shift=0xFF -> idle high"
+  },
+  {
+   "kind": "ACT",
+   "label": "idle_drive",
+   "drive": 1,
+   "lsb_first": 1,
+   "note": "driven=1 (idle)"
+  },
+  {
+   "kind": "SET",
+   "label": "setup",
+   "route_write": 1,
+   "route_enable": 1,
+   "route_pin": 0,
+   "L0_write": 1,
+   "L0_value": 16,
+   "target": 3,
+   "note": "route pin0 push-pull (TX), L0=16; pin=idle high"
+  },
+  {
+   "kind": "DATA",
+   "label": "start_load",
+   "operation": "LOAD_IMMEDIATE",
+   "immediate": 0,
+   "phase_reset": 1,
+   "note": "shift=0; set phase origin"
+  },
+  {
+   "kind": "ACT",
+   "label": "start_bit",
+   "drive": 1,
+   "lsb_first": 1,
+   "due": 174,
+   "phase_reset": 1,
+   "note": "start bit (0)"
+  },
+  {
+   "kind": "DATA",
+   "label": "tx_load",
+   "operation": "TX_TO_SHIFT",
+   "note": "shift <= next TX byte"
+  },
+  {
+   "kind": "ACT",
+   "label": "bit0",
+   "drive": 1,
+   "serial_mode": "SHIFT_ZERO",
+   "lsb_first": 1,
+   "due": 174,
+   "phase_reset": 1,
+   "note": "data bit 0 (LSB-first)"
+  },
+  {
+   "kind": "ACT",
+   "label": "bit1",
+   "drive": 1,
+   "serial_mode": "SHIFT_ZERO",
+   "lsb_first": 1,
+   "due": 174,
+   "phase_reset": 1,
+   "note": "data bit 1 (LSB-first)"
+  },
+  {
+   "kind": "ACT",
+   "label": "bit2",
+   "drive": 1,
+   "serial_mode": "SHIFT_ZERO",
+   "lsb_first": 1,
+   "due": 174,
+   "phase_reset": 1,
+   "note": "data bit 2 (LSB-first)"
+  },
+  {
+   "kind": "ACT",
+   "label": "bit3",
+   "drive": 1,
+   "serial_mode": "SHIFT_ZERO",
+   "lsb_first": 1,
+   "due": 174,
+   "phase_reset": 1,
+   "note": "data bit 3 (LSB-first)"
+  },
+  {
+   "kind": "ACT",
+   "label": "bit4",
+   "drive": 1,
+   "serial_mode": "SHIFT_ZERO",
+   "lsb_first": 1,
+   "due": 174,
+   "phase_reset": 1,
+   "note": "data bit 4 (LSB-first)"
+  },
+  {
+   "kind": "ACT",
+   "label": "bit5",
+   "drive": 1,
+   "serial_mode": "SHIFT_ZERO",
+   "lsb_first": 1,
+   "due": 174,
+   "phase_reset": 1,
+   "note": "data bit 5 (LSB-first)"
+  },
+  {
+   "kind": "ACT",
+   "label": "bit6",
+   "drive": 1,
+   "serial_mode": "SHIFT_ZERO",
+   "lsb_first": 1,
+   "due": 174,
+   "phase_reset": 1,
+   "note": "data bit 6 (LSB-first)"
+  },
+  {
+   "kind": "ACT",
+   "label": "bit7",
+   "drive": 1,
+   "serial_mode": "SHIFT_ZERO",
+   "lsb_first": 1,
+   "due": 174,
+   "phase_reset": 1,
+   "note": "data bit 7 (LSB-first)"
+  },
+  {
+   "kind": "DATA",
+   "label": "stop_load",
+   "operation": "LOAD_IMMEDIATE",
+   "immediate": 1,
+   "note": "shift=1 (stop=1); no phase_reset"
+  },
+  {
+   "kind": "ACT",
+   "label": "stop_bit",
+   "drive": 1,
+   "lsb_first": 1,
+   "due": 174,
+   "phase_reset": 1,
+   "note": "stop bit (1)"
+  },
+  {
+   "kind": "ACT",
+   "label": "byte_loop",
+   "flow": "LOOP0",
+   "target": 3,
+   "note": "next byte (re-load start)"
+  },
+  {
+   "kind": "TERM",
+   "reason": "COMPLETE",
+   "note": "done"
+  }
+ ]
+}

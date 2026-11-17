@@ -1,0 +1,111 @@
+Here is the result of "fetch" for the Page with URL https://app.notion.com/p/3f8c71b60183814ea013e8219e0cf7d3 as of 2026-11-09T19:53:30.215Z:
+<page url="https://app.notion.com/p/3f8c71b60183814ea013e8219e0cf7d3">
+<ancestor-path>
+<parent-data-source url="collection://7ad58721-c149-4291-a23b-aeecb6cf597d" name="Engineering Work Packages"/>
+<ancestor-2-database url="https://app.notion.com/p/8903aad93c1648faa6995569b2bbfedb" title="Engineering Work Packages"/>
+<ancestor-3-page url="https://app.notion.com/p/3f8c71b601838010ae3ef3553fc58c54" title="Development Framework"/>
+<ancestor-4-page url="https://app.notion.com/p/3e2c71b601838115a9b3d4a8e4f0e326" title="Jane Street ASIC Challenge — Protocol-Emulator Curriculum & Exercises"/>
+<ancestor-5-page url="https://app.notion.com/p/3adc71b6018381edb10ae32704e37393" title="self note"/>
+</ancestor-path>
+<properties>
+{"Acceptance":"Pin-event cycle, simultaneous effects and stall behavior are explicit; mappings meet or fail the same contracts used for candidate A.","Dependency IDs":"G2.01","Estimate h":6,"Evidence":"https://app.notion.com/p/3f8c71b60183814089b5f88f87d82319","Gate critical":"__YES__","Output":"Exact compound-operation semantics and runnable baseline mappings for candidate B.","Owner":["user://39bd872b-594c-81e0-964f-0002fcb402bc"],"Priority":"P0 Baseline","Problem":"Concurrent pin, shift and timer effects may reduce cycles but increase implementation cost or ambiguity.","Requirements":["https://app.notion.com/p/3f8c71b60183814d8475ddd2aa4518c2","https://app.notion.com/p/3f8c71b6018381a1a03df49cc025cda9"],"Stage":["https://app.notion.com/p/3f8c71b60183816898a8dad3876e1550"],"Status":"In progress","Task":"G2.03 — Model and map candidate B: concurrent I/O","Task ID":"G2.03","Track":"Architecture","date:Finish:is_datetime":0,"date:Finish:start":"2026-10-30","date:Start:is_datetime":0,"date:Start:start":"2026-10-29","url":"https://app.notion.com/p/3f8c71b60183814ea013e8219e0cf7d3"}
+</properties>
+<iconMetadata>null</iconMetadata>
+<content>
+## B64 I2C 100/400 kHz verified — <date start="2026-11-09" />
+
+Candidate-B I2C master mapped and verified at both baseline rates (native iverilog +<br />chipsim + independent checker, all PASS):
+
+- <b>100 kHz — PASS.</b> due=100 -> 200-tick bit period. Measured within-byte SCL = <b>100 kHz</b><br />(112 bits); average \~93.3 kHz (per-byte TX-load/ACK cold fetch). 16/16 CAP == DUT TX,<br />all ACK, done=1 fault=0. Evidence: <code>i2c100/</code> + <code>i2c100-chipsim/run-1/</code>.
+- <b>400 kHz — PASS.</b> due=25 -> 50-tick bit period. Measured within-byte SCL = <b>400 kHz</b><br />(112 bits); average \~359 kHz. 16/16 CAP == DUT TX, all ACK, done=1 fault=0. Evidence: <code>i2c400/</code>.
+
+Both meet the baseline I2C contract on the SCL clock; the residual average-rate gap is the<br />same per-byte TX-load cold-fetch engine property seen in SPI. Testbench bug fixed: a<br />module-scope loop counter shared by the peer and host initial blocks clobbered the host's<br />tx\_address (DUT host\_bad 0x13).
+
+Combined G2.03 picture so far: UART TX (PASS, 115,200 exact), SPI mode-0 (PASS, 1 MHz<br />within bytes / \~882 kHz average), I2C 100/400 kHz (PASS, exact within-byte). Candidate B<br />meets the SPI and I2C baseline contracts on the clock, versus candidate A's SPI cap of<br />714,286 baud. Remaining for this card: SPI modes 1-3 (same structure, CPOL/CPHA<br />phase/polarity), full UART RX, and whole-system acceptance. No winner selected.
+
+## B64 baseline mapping progress — UART TX + SPI mode-0 verified — <date start="2026-11-09" />
+
+Candidate-B (B64) engine timing model verified against the RTL (warm 1-tick pipeline for due>0 rows; 8-edge cold fetch for due=0 rows and loop/jump targets; due relative to phase\_origin), and two baseline mappings built and verified with native iverilog + chipsim + an independent Python checker (all PASS):
+
+- <b>UART TX 115200 — PASS.</b> 18 rows / 144 bytes. 16/16 CAP bytes correct, all stop=1, done=1 fault=0. Intra-byte bit period 174 ticks = 115,200 baud exact at 20 MHz.
+- <b>SPI mode 0 — PASS (key candidate-B result).</b> 22 rows / 176 bytes, full-duplex master (SCK GPIO, MOSI route push-pull MSB-first, MISO observed, CSn GPIO), unrolled 8-bit body. 16/16 CAP == DUT TX and 16/16 RXREAD == peer MISO, done=1 fault=0. <b>Measured SCK: within-byte 20 ticks/bit = 1 MHz (the baseline SPI contract met on the clock); average \~882 kHz</b> — the residual gap is the per-byte TX-load cold fetch (+12 ticks/byte), an engine pipeline property, not a mapping limit. This is the candidate-B advantage over candidate A, whose SPI is capped at 714,286 baud (-28.6%) average.
+
+Two B64 testbench bugs found and fixed (route drive is gated by the routed pin's GPIO OE; SHIFT\_INPUT lsb\_first=0 stores the first-sampled bit in the MSB so the peer must transmit MISO MSB-first).
+
+Evidence: <code>evidence/G2/g203-mapping-2026-11-09/</code> — <code>uart-tx/</code> + <code>uart-tx-chipsim/run-1/</code>, <code>spi0/</code> + <code>spi0-chipsim/run-1/</code>, and <code>cycle-budget.md</code> (engine timing model, per-mapping rate analysis, B64 RTL constraints). Work-log updated.
+
+Still open for this card: I2C (100/400 kHz; in progress — DUT host-command reject under investigation), SPI modes 1-3 (same structure, CPOL/CPHA phase/polarity), full UART RX, and whole-system acceptance. No winner is selected; this is candidate-B evidence only.
+
+## Current progress reconciliation — <date start="2026-11-09" />
+
+<b>Status: In progress. G2.01 dependency: Done.</b> B64’s separately qualified P20/H32/E25/S13 evidence and40 class rows remain retained at exact source identity; the fresh reuse audit matched466 A/B bindings. E25 contains25 passing cases and S13 has13 passing cases; these scopes are not summed into a universal pass. No B execution was rerun. Full UART RX/I2C and complete baseline mapping/timing/whole-system acceptance remain open.
+
+Evidence and scope: <mention url="https://app.notion.com/p/3f8c71b60183814089b5f88f87d82319">G2.01 — Define candidate semantics and evaluation harness</mention>, local <code>evidence/G2/g201-completion-2026-11-09/completion-report.md</code>, <code>requirement-disposition.json</code> and <code>completion-evidence-audit-v1.json</code>. G2.01 is Done within its finite semantics/harness scope; this card’s Output/Acceptance and remaining work are unchanged. G2 remains Blocked/unpassed. Earlier checkpoints below retain their original cutoffs and qualifications; no failed result is relabeled. This reconciliation runs no simulation or physical build.
+
+## Kanban progress reconciliation — <date start="2026-11-06" />
+
+Partial B64 model/mapping work is implemented and tested, not Backlog-only. The earlier bounded search independently checked 20 single-byte SPI/UART positives; later semantic evidence has 25 native cases plus a separately authorized 13-case supplement. Do not sum these scopes or treat them as full protocol coverage. The supplement closes named DATA/status/time/invert/WAIT-origin/terminal/raw-legality gaps within its selected witnesses. Full UART RX/I2C/baseline mappings, host/reset/conditioning, resource feasibility and whole-system physical cost remain unestablished; no winner is selected.
+
+Local evidence: <code>docs/g2-search-report-2026-10-30.md</code>; <code>evidence/G2/g201-option2-execution-2026-11-04/README.md</code> and <code>reports/B-class-independent-review.md</code>.
+
+Governing detailed progress and qualifications: <mention url="https://app.notion.com/p/3f8c71b60183814089b5f88f87d82319">G2.01 — Define candidate semantics and evaluation harness</mention>. Partial-work status does not waive G2.01 or this card’s existing dependencies, Output or Acceptance. Read/hash-only reconciliation; no new simulation/build, semantic change or numerical-constant change.
+
+## Owner completion decision — option 2 — <date start="2026-11-03" />
+
+The owner selected <b>option 2: G2.01 stays open until A, B and C are all executable and tested</b>. Full decision and limits: <mention url="https://app.notion.com/p/3fdc71b601838188b94dd4a0235247f6">All Theses — Core Convictions and Development Rules</mention>.
+
+Retain separate approach branches and shared contracts/evaluation. Earlier wording that this completion question is pending is superseded; the B64-only closure proposal is rejected. First audit the proposed A/C bounded semantics, then implement and independently test each native model, raising material semantic choices for review. Real candidate failures remain negative results, not reasons to change G1 or add free resources. This does not approve a winner, exact final ISA/member, reset implementation, physical qualification or three final chips. G2.01 remains In progress; this page's task properties, dependencies, existing output/acceptance and later full-mapping/feasibility/review obligations are unchanged.
+
+## Owner decision — retain A/B/C branches — <date start="2026-11-03" />
+
+This is the <b>B approach branch: concurrent-I/O instruction engine</b>. Owner retained the three-family comparison and directed separate A/B/C workstreams. Governing decision and verbatim statement: <mention url="https://app.notion.com/p/3fdc71b601838188b94dd4a0235247f6">All Theses — Core Convictions and Development Rules</mention>.
+
+Use shared G1/environment assumptions and independent trace/timing/fault/cost rules. Keep this branch's reviewed model semantics, loaded mappings/configurations, measured results, total support costs, failed cases and unknowns separate; do not borrow another branch's performance or a free port/latency. Candidate-attributed feasibility feeds G2.06 comparison/G2.07 review; no winner or exact member is approved by retaining the family.
+
+G2.01 completion boundary is still under owner review; this card's existing dependency, status, Output and Acceptance are unchanged. This is a process record, not a new mapping/implementation/run claim or permission to bypass reset/member review. Earlier unresolved-family/count wording is historical under the governing addendum.
+
+<b>Current design method:</b> follow <mention url="https://app.notion.com/p/3fdc71b601838188b94dd4a0235247f6">All Theses — Core Convictions and Development Rules</mention> and this stage’s application in <mention url="https://app.notion.com/p/3f8c71b60183816898a8dad3876e1550">G2 — Architecture exploration and selection</mention> before work, alongside this card’s existing goals and acceptance. Model connected chip logic first; derive implementation from reviewed semantics and record correspondence, independent checks and feasibility limits. Method adoption is not task completion.
+
+<callout icon="📌" color="gray_bg">
+<b>CHALLENGE INVARIANT · canonical scope:</b> This work is only useful insofar as it enables <b>new digital protocols on unchanged fabricated silicon</b>. Account for <b>area, I/O/electrical, storage, loading/reset and worst-case timing</b>. Record its precise contribution, unsupported cases, source revision and <b>real evidence</b>; agent claims or planned tests are not verification. <mention url="https://app.notion.com/p/3f8c71b601838111a1dec76eec64894c">CANONICAL — Challenge Goal, Hard Limits & Agent Evidence Contract</mention>.
+</callout>
+
+Do not infer area from operation count. Record which sequential operations each compound operation replaces and where it changes the critical interval.
+
+## Evidence record
+
+Model traces, mapping sizes and review: pending.
+</content>
+</page>
+
+<parent-data-source-schema url="collection://7ad58721-c149-4291-a23b-aeecb6cf597d">
+The SQLite table definition for this page's parent data source. Use these column names and option values to set this page's properties, create sibling pages, or query the data source.
+<sqlite-table>
+CREATE TABLE IF NOT EXISTS "collection://7ad58721-c149-4291-a23b-aeecb6cf597d" (
+	url TEXT UNIQUE,
+	createdTime TEXT, -- ISO-8601 datetime string, automatically set. This is the canonical time for when the page was created.
+	"Status" TEXT, -- one of ["Backlog", "Ready", "In progress", "Review", "Blocked", "Done"]
+	"Stage" TEXT, -- JSON array of page URLs relating to {{collection://b6c2b9c5-6ecd-4f98-bde1-7b8905ef8a76}} data source, you must "view" {{collection://b6c2b9c5-6ecd-4f98-bde1-7b8905ef8a76}} to query this column
+	"Estimate h" FLOAT,
+	"Priority" TEXT, -- one of ["P0 Baseline", "P1 Assurance", "P2 Stretch"]
+	"Problem" TEXT,
+	"Gate critical" TEXT, -- "__YES__" = true, "__NO__" = false, NULL defaults to false
+	"Track" TEXT, -- one of ["Requirements", "Architecture", "RTL", "Software", "Verification", "Physical", "Release"]
+	"Owner" TEXT, -- JSON array of zero or more user IDs
+	"Reviewer" TEXT, -- JSON array of zero or more user IDs
+	"date:Finish:start" TEXT, -- ISO-8601 date or datetime string. Use the expanded property (date:<column_name>:start) to set this value.
+	"date:Finish:end" TEXT, -- ISO-8601 date or datetime string, can be empty. Must be NULL if the date is a single date, and must be present if the date is a range. Use the expanded property (date:<column_name>:end) to set this value.
+	"date:Finish:is_datetime" INTEGER, -- 1 if the date is a datetime, 0 if it is a date, NULL defaults to 0. Use the expanded property (date:<column_name>:is_datetime) to set this value.
+	"Dependency IDs" TEXT,
+	"Evidence" TEXT,
+	"Acceptance" TEXT,
+	"date:Start:start" TEXT, -- ISO-8601 date or datetime string. Use the expanded property (date:<column_name>:start) to set this value.
+	"date:Start:end" TEXT, -- ISO-8601 date or datetime string, can be empty. Must be NULL if the date is a single date, and must be present if the date is a range. Use the expanded property (date:<column_name>:end) to set this value.
+	"date:Start:is_datetime" INTEGER, -- 1 if the date is a datetime, 0 if it is a date, NULL defaults to 0. Use the expanded property (date:<column_name>:is_datetime) to set this value.
+	"Task ID" TEXT,
+	"Output" TEXT,
+	"Requirements" TEXT, -- JSON array of page URLs relating to {{collection://385b540b-80f4-4a42-8866-66e90d32854d}} data source, you must "view" {{collection://385b540b-80f4-4a42-8866-66e90d32854d}} to query this column
+	"Task" TEXT
+)
+</sqlite-table>
+</parent-data-source-schema>

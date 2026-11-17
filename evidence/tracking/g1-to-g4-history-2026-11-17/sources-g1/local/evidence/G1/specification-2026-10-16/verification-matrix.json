@@ -1,0 +1,677 @@
+{
+  "revision": "1.0",
+  "scope": "G1 plan, not executed verification",
+  "sources": {
+    "PUB-2026-10-16": "Official public announcement, publication 2026-09-10, refresh 2026-10-16 (source audit records fetch outcome).",
+    "FAQ-2026-10-10": "Organizer FAQ as recorded in existing Notion D09 revision0.1; original email not reread; external attribution not independently authenticated here.",
+    "SCOPE-0.1": "Owner approved G1.01 classification and baseline scope, Notion completion record; local review snapshot606f60e.",
+    "CONTRACT-1.0": "This G1 specification revision1.0, project-defined conditions; not organizer constants.",
+    "D05-0.1": "Notion D05 verification plan revision0.1; tailored engineering policy, no standard-conformance claim.",
+    "D07-0.1": "Notion D07 review/change-control revision0.1; self-review permitted with explicit limitation.",
+    "FLOW-G0": "Pinned G0 official CMOS5L template/action/PDK plus final counter reports; not current dirty RTL qualification.",
+    "UART-7810D": "Microchip/Atmel ATmega328P7810D-AVR-01/15 sections19.4,19.8.1-3/Table19-2; framing/tolerance example only, not proof of our RX.",
+    "SPI-SLASE59F": "TI MSP430FR2433 SLASE59F revisedDecember2019 Table5-18 and SLAU445I revisedMarch2019 sections23.2-23.4; guaranteed selected slave timing and mode definitions.",
+    "I2C-UM10204-7": "NXP UM10204Rev7.0 1October2021 sections3.1,6.1Tables10-11/Fig38,7.1; exact table timing."
+  },
+  "requirements": [
+    {
+      "requirement_id": "REQ-001",
+      "title": "Official CMOS5L implementation flow",
+      "basis": "Competition",
+      "priority": "Must",
+      "source_revisions": [
+        "PUB-2026-10-16"
+      ],
+      "accountable_role": "Project owner; implementation/verification executor assigned per task, no outside reviewer claimed",
+      "obligations": [
+        {
+          "id": "V01-FLOW",
+          "method": "Physical flow / inspection",
+          "environment": "Release commit; pinned official CMOS5L tools/deck; selected tile allocation.",
+          "pass_condition": "Required current official hardening and precheck pass with matching final GDS/LEF/netlist/constraints hashes; all required reports inspected.",
+          "failure_or_negative_case": "Wrong PDK, stale adder/counter report, missing required check or unresolved violation rejects release.",
+          "planned_artifact": "evidence/G6/<run>/manifest-and-official-reports",
+          "stage": "G6",
+          "execution_state": "Not run"
+        }
+      ],
+      "execution_state": "Not run"
+    },
+    {
+      "requirement_id": "REQ-002",
+      "title": "Post-fabrication reprogramming",
+      "basis": "Competition",
+      "priority": "Must",
+      "source_revisions": [
+        "PUB-2026-10-16"
+      ],
+      "accountable_role": "Project owner; implementation/verification executor assigned per task, no outside reviewer claimed",
+      "obligations": [
+        {
+          "id": "V02-FIXED-HW",
+          "method": "Inspection / simulation / demonstration",
+          "environment": "One exact RTL, synthesis-parameter and mapped-hardware revision; load transport and finite operating envelope.",
+          "pass_condition": "Baseline examples run by changing program/configuration only; freeze hashes unchanged across cases.",
+          "failure_or_negative_case": "Alter RTL or mapping parameters to make a case run; comparison must reject same-hardware claim.",
+          "planned_artifact": "evidence/G4/<run>/hardware-and-program-hashes+pin-checks",
+          "stage": "G4",
+          "execution_state": "Not run"
+        }
+      ],
+      "execution_state": "Not run"
+    },
+    {
+      "requirement_id": "REQ-003",
+      "title": "Digital pin budget",
+      "basis": "Competition",
+      "priority": "Must",
+      "source_revisions": [
+        "FAQ-2026-10-10"
+      ],
+      "accountable_role": "Project owner; implementation/verification executor assigned per task, no outside reviewer claimed",
+      "obligations": [
+        {
+          "id": "V03-PINS",
+          "method": "Inspection / RTL simulation",
+          "environment": "Documented8+8+8+clk/rst interface and safe external electrical assumptions.",
+          "pass_condition": "Every allocated/reserved pin matches wrapper, host map and protocol role; direction/OE transitions and reset/fault safe states checked.",
+          "failure_or_negative_case": "Extra port, illegal enable, active-high I2C drive or host/protocol contention fails.",
+          "planned_artifact": "evidence/G3/<run>/pin-map-and-oe-traces",
+          "stage": "G3",
+          "execution_state": "Not run"
+        }
+      ],
+      "execution_state": "Not run"
+    },
+    {
+      "requirement_id": "REQ-004",
+      "title": "Programming tools and examples",
+      "basis": "Competition",
+      "priority": "Must",
+      "source_revisions": [
+        "FAQ-2026-10-10"
+      ],
+      "accountable_role": "Project owner; implementation/verification executor assigned per task, no outside reviewer claimed",
+      "obligations": [
+        {
+          "id": "V04-TOOLS",
+          "method": "Clean-checkout demonstration",
+          "environment": "Pinned native tool environment; declared host adapter; versioned ISA/image from G2/G3.",
+          "pass_condition": "Clean checkout generates images and executes every claimed example without undocumented changes; outputs match checker.",
+          "failure_or_negative_case": "Wrong image/version or missing tool dependency must fail visibly; stale prebuilt-only success rejected.",
+          "planned_artifact": "evidence/G7/<run>/clean-replay.log+image-hashes",
+          "stage": "G7",
+          "execution_state": "Not run"
+        }
+      ],
+      "execution_state": "Not run"
+    },
+    {
+      "requirement_id": "REQ-005",
+      "title": "Public complete submission",
+      "basis": "Competition",
+      "priority": "Must",
+      "source_revisions": [
+        "FAQ-2026-10-10",
+        "PUB-2026-10-16"
+      ],
+      "accountable_role": "Project owner; implementation/verification executor assigned per task, no outside reviewer claimed",
+      "obligations": [
+        {
+          "id": "V05-SUBMISSION",
+          "method": "Inspection",
+          "environment": "Publication separately authorized by owner; official submission contents rechecked.",
+          "pass_condition": "Public links work; source/tests/docs/tools/examples/verification and matching physical reports present; licenses/private-data review recorded.",
+          "failure_or_negative_case": "Missing artifact/license, inaccessible link or exposed private correspondence blocks publishing.",
+          "planned_artifact": "evidence/G7/<release>/submission-checklist",
+          "stage": "G7",
+          "execution_state": "Not run"
+        }
+      ],
+      "execution_state": "Not run"
+    },
+    {
+      "requirement_id": "REQ-006",
+      "title": "External-component disclosure",
+      "basis": "Competition",
+      "priority": "Must",
+      "source_revisions": [
+        "FAQ-2026-10-10"
+      ],
+      "accountable_role": "Project owner; implementation/verification executor assigned per task, no outside reviewer claimed",
+      "obligations": [
+        {
+          "id": "V06-EXTERNAL",
+          "method": "Inspection / analysis",
+          "environment": "Defined supply compatibility, pull-up/load limits and host board; no analog pad guarantees invented.",
+          "pass_condition": "BOM/connections/voltage and chip-vs-board responsibilities cover each case; electrical operating point is supported or claim explicitly conditional.",
+          "failure_or_negative_case": "Missing pull-up, incompatible voltage/unknown transceiver assumptions or capacity outside envelope rejects demo claim.",
+          "planned_artifact": "evidence/G4/<board>/electrical-review",
+          "stage": "G4",
+          "execution_state": "Not run"
+        }
+      ],
+      "execution_state": "Not run"
+    },
+    {
+      "requirement_id": "REQ-007",
+      "title": "Submission before organizer cutoff",
+      "basis": "Competition",
+      "priority": "Must",
+      "source_revisions": [
+        "FAQ-2026-10-10",
+        "PUB-2026-10-16"
+      ],
+      "accountable_role": "Project owner; implementation/verification executor assigned per task, no outside reviewer claimed",
+      "obligations": [
+        {
+          "id": "V07-RECEIPT",
+          "method": "Inspection",
+          "environment": "Official final form and exact cutoff/timezone confirmed before submission; internalJan11 target.",
+          "pass_condition": "Actual submission receipt identifies repository/release commit and timestamp within confirmed cutoff.",
+          "failure_or_negative_case": "Sign-up receipt mistaken for submission or late/unknown deadline rejects completion.",
+          "planned_artifact": "evidence/G7/<release>/receipt-and-cutoff-record",
+          "stage": "G7",
+          "execution_state": "Not run"
+        }
+      ],
+      "execution_state": "Not run"
+    },
+    {
+      "requirement_id": "REQ-008",
+      "title": "Reset and loss-of-state recovery",
+      "basis": "Competition",
+      "priority": "Must",
+      "source_revisions": [
+        "FAQ-2026-10-10"
+      ],
+      "accountable_role": "Project owner; implementation/verification executor assigned per task, no outside reviewer claimed",
+      "obligations": [
+        {
+          "id": "V08-RESET",
+          "method": "RTL simulation / inspection",
+          "environment": "Specified reset pulse, live clock, host transaction phases, ena transitions; RAM initial values arbitrary.",
+          "pass_condition": "Reset/reselect clears validity and control, masks unsafe outputs, aborts load/run and permits fresh load+run; outputs conform to reset contract.",
+          "failure_or_negative_case": "Random nonzero RAM must not execute after reset; reset mid-byte/image/response must not retain active run.",
+          "planned_artifact": "evidence/G3/<run>/reset-results+traces",
+          "stage": "G3",
+          "execution_state": "Not run"
+        }
+      ],
+      "execution_state": "Not run"
+    },
+    {
+      "requirement_id": "REQ-009",
+      "title": "UART baseline operating case",
+      "basis": "Project target",
+      "priority": "Must",
+      "source_revisions": [
+        "SCOPE-0.1",
+        "CONTRACT-1.0",
+        "UART-7810D"
+      ],
+      "accountable_role": "Project owner; implementation/verification executor assigned per task, no outside reviewer claimed",
+      "obligations": [
+        {
+          "id": "V09-UART",
+          "method": "Independent pin-monitor simulation / timing analysis",
+          "environment": "UART-TX/RX contracts; phase/clock/jitter envelope; finite payload and separate direction cases.",
+          "pass_condition": "All256 values in each direction, adjacent frames, boundary lengths, clock/jitter extremes and start phases meet framing and timing; stop error/reset/timeout exact.",
+          "failure_or_negative_case": "Invert a data sample, shift phase beyond bound or remove invalid-stop handling; checker must reject; outside-envelope tests separated.",
+          "planned_artifact": "evidence/G4/<run>/uart-contract-checks",
+          "stage": "G4",
+          "execution_state": "Not run"
+        }
+      ],
+      "execution_state": "Not run"
+    },
+    {
+      "requirement_id": "REQ-010",
+      "title": "SPI controller baseline",
+      "basis": "Project target",
+      "priority": "Must",
+      "source_revisions": [
+        "SCOPE-0.1",
+        "CONTRACT-1.0",
+        "SPI-SLASE59F"
+      ],
+      "accountable_role": "Project owner; implementation/verification executor assigned per task, no outside reviewer claimed",
+      "obligations": [
+        {
+          "id": "V10-SPI",
+          "method": "Independent device/pin-monitor simulation / timing analysis",
+          "environment": "Four modes with specified admissible peers; SPI1MHz target envelope; bounded full-duplex buffers.",
+          "pass_condition": "All256 patterns in both directions across modes and multi-byte transfers pass CPOL/CPHA, bit-order, CS and setup/hold checks; peer coverage explicitly labeled.",
+          "failure_or_negative_case": "Swap edge, shorten CS guard or shift received bit; checker must fail even if loopback could mask it.",
+          "planned_artifact": "evidence/G4/<run>/spi-mode-and-peer-checks",
+          "stage": "G4",
+          "execution_state": "Not run"
+        }
+      ],
+      "execution_state": "Not run"
+    },
+    {
+      "requirement_id": "REQ-011",
+      "title": "I2C controller baseline",
+      "basis": "Project target",
+      "priority": "Must",
+      "source_revisions": [
+        "SCOPE-0.1",
+        "CONTRACT-1.0",
+        "I2C-UM10204-7"
+      ],
+      "accountable_role": "Project owner; implementation/verification executor assigned per task, no outside reviewer claimed",
+      "obligations": [
+        {
+          "id": "V11-I2C",
+          "method": "Independent bus-monitor simulation / timing/electrical analysis",
+          "environment": "UM10204 selected revision; single-controller7bit; bounded stretches, legal rise/fall/load and payload.",
+          "pass_condition": "Read/write/combined repeated-start, ACK/NACK, last-byte NACK, bus-free and all timing limits pass at100/400k target cases; low/release only and timeout/recovery checked.",
+          "failure_or_negative_case": "Drive SDA high, sample ACK wrong, violate low/high or ignore stretch/stuck bus; monitor must reject.",
+          "planned_artifact": "evidence/G4/<run>/i2c-table-and-boundary-checks",
+          "stage": "G4",
+          "execution_state": "Not run"
+        }
+      ],
+      "execution_state": "Not run"
+    },
+    {
+      "requirement_id": "REQ-012",
+      "title": "Baseline concurrency boundary",
+      "basis": "Project target",
+      "priority": "Must",
+      "source_revisions": [
+        "SCOPE-0.1",
+        "CONTRACT-1.0"
+      ],
+      "accountable_role": "Project owner; implementation/verification executor assigned per task, no outside reviewer claimed",
+      "obligations": [
+        {
+          "id": "V12-SWITCH",
+          "method": "RTL simulation / inspection",
+          "environment": "Single active instance; quiescent configuration changes only.",
+          "pass_condition": "Stop previous case, establish safe pins, configure/load next case and run; no overlap or stale output enables.",
+          "failure_or_negative_case": "Attempt live reconfiguration/concurrent protocol start; reject with specified status and no unintended pins.",
+          "planned_artifact": "evidence/G4/<run>/protocol-switch-results",
+          "stage": "G4",
+          "execution_state": "Not run"
+        }
+      ],
+      "execution_state": "Not run"
+    },
+    {
+      "requirement_id": "REQ-013",
+      "title": "Program-load validity and execution bounds",
+      "basis": "Engineering control",
+      "priority": "Must",
+      "source_revisions": [
+        "CONTRACT-1.0"
+      ],
+      "accountable_role": "Project owner; implementation/verification executor assigned per task, no outside reviewer claimed",
+      "obligations": [
+        {
+          "id": "V13-LOAD",
+          "method": "Unit/integration simulation / safety property",
+          "environment": "Host framing/length/integrity/commit semantics; declared image format and capacity.",
+          "pass_condition": "Incomplete/invalid/out-of-range/unsupported image cannot execute; zero/max/overmax lengths, addresses, interruptions, corrupt integrity and entry bounds exercised.",
+          "failure_or_negative_case": "Disable valid gating or accept bad checksum/entry; tests/property must expose it.",
+          "planned_artifact": "evidence/G3/<run>/loader-negative-suite",
+          "stage": "G3",
+          "execution_state": "Not run"
+        }
+      ],
+      "execution_state": "Not run"
+    },
+    {
+      "requirement_id": "REQ-014",
+      "title": "Host and buffer service contract",
+      "basis": "Engineering control",
+      "priority": "Must",
+      "source_revisions": [
+        "CONTRACT-1.0"
+      ],
+      "accountable_role": "Project owner; implementation/verification executor assigned per task, no outside reviewer claimed",
+      "obligations": [
+        {
+          "id": "V14-SERVICE",
+          "method": "Integration simulation / resource analysis",
+          "environment": "No host refill/drain during RUN; finite TX/RX lengths and handshake/gap timeouts.",
+          "pass_condition": "Exact capacity/zero/overcapacity, host pauses below/at/above bound and held response backpressure behave per contract; no silent loss/underflow/overflow.",
+          "failure_or_negative_case": "Read unwritten RX, exceed length or withdraw accepted input without framing; deterministic status or specified outside-contract exclusion.",
+          "planned_artifact": "evidence/G3/<run>/host-buffer-boundaries",
+          "stage": "G3",
+          "execution_state": "Not run"
+        }
+      ],
+      "execution_state": "Not run"
+    },
+    {
+      "requirement_id": "REQ-015",
+      "title": "Defined exceptional behavior",
+      "basis": "Engineering control",
+      "priority": "Must",
+      "source_revisions": [
+        "CONTRACT-1.0"
+      ],
+      "accountable_role": "Project owner; implementation/verification executor assigned per task, no outside reviewer claimed",
+      "obligations": [
+        {
+          "id": "V15-FAULT",
+          "method": "Fault-injection simulation",
+          "environment": "State/priority/reset-recovery table and complete error/status code map.",
+          "pass_condition": "Each illegal command/state/index/timeout gets specified first fault, output mask, valid-bit disposition and recovery path.",
+          "failure_or_negative_case": "Run watchdog disabled or errors overwritten by later event; checker catches incorrect bounded-stop/status.",
+          "planned_artifact": "evidence/G3/<run>/fault-transition-suite",
+          "stage": "G3",
+          "execution_state": "Not run"
+        }
+      ],
+      "execution_state": "Not run"
+    },
+    {
+      "requirement_id": "REQ-016",
+      "title": "Timed protocol contracts",
+      "basis": "Engineering control",
+      "priority": "Must",
+      "source_revisions": [
+        "CONTRACT-1.0"
+      ],
+      "accountable_role": "Project owner; implementation/verification executor assigned per task, no outside reviewer claimed",
+      "obligations": [
+        {
+          "id": "V16-TIMING",
+          "method": "Worst-case analysis / trace comparison",
+          "environment": "20MHz exploration assumption not achieved; input sync, branch/memory, stalls, output and clock uncertainty included.",
+          "pass_condition": "Each workload critical path has Lin+Cmax/f+Lout<=deadline; pulse minima/maxima use correct worst-case clock; pin monitor agrees with all allowed mappings.",
+          "failure_or_negative_case": "Average-only cycles/bit, hidden memory stall or unscheduled input reaction invalidates mapping.",
+          "planned_artifact": "evidence/G2/<candidate>/worst-case-budget",
+          "stage": "G2",
+          "execution_state": "Not run"
+        }
+      ],
+      "execution_state": "Not run"
+    },
+    {
+      "requirement_id": "REQ-017",
+      "title": "Qualified tile and memory configuration",
+      "basis": "Engineering control",
+      "priority": "Must",
+      "source_revisions": [
+        "CONTRACT-1.0"
+      ],
+      "accountable_role": "Project owner; implementation/verification executor assigned per task, no outside reviewer claimed",
+      "obligations": [
+        {
+          "id": "V17-RESOURCE",
+          "method": "Synthesis / physical flow / inspection",
+          "environment": "6x4 official baseline;128..256byte image exploration and complete total-state budget; SRAM optional.",
+          "pass_condition": "Candidate accounts for loader, buffers, timers, memory and clock/reset; selected memory views/power/model/route verified;8x4 never assumed without approval+full build.",
+          "failure_or_negative_case": "Core-only area omission, missing macro views or8x4 without authorization rejects candidate.",
+          "planned_artifact": "evidence/G2/<candidate>/total-cost-and-memory-audit",
+          "stage": "G2",
+          "execution_state": "Not run"
+        }
+      ],
+      "execution_state": "Not run"
+    },
+    {
+      "requirement_id": "REQ-018",
+      "title": "Physical timing closure",
+      "basis": "Engineering control",
+      "priority": "Must",
+      "source_revisions": [
+        "CONTRACT-1.0"
+      ],
+      "accountable_role": "Project owner; implementation/verification executor assigned per task, no outside reviewer claimed",
+      "obligations": [
+        {
+          "id": "V18-STA",
+          "method": "Post-route timing analysis",
+          "environment": "Selected release clock/corners/constraints; all intended paths and justified crossings.",
+          "pass_condition": "Review setup/hold at supported required corners; no unconstrained intended path or unresolved required violation; clock claim limited to reports.",
+          "failure_or_negative_case": "False-path masks protocol path, wrong corner or reused report after RTL change invalidates closure.",
+          "planned_artifact": "evidence/G6/<run>/sta-and-constraint-review",
+          "stage": "G6",
+          "execution_state": "Not run"
+        }
+      ],
+      "execution_state": "Not run"
+    },
+    {
+      "requirement_id": "REQ-019",
+      "title": "Clock and reset crossings",
+      "basis": "Engineering control",
+      "priority": "Must",
+      "source_revisions": [
+        "CONTRACT-1.0"
+      ],
+      "accountable_role": "Project owner; implementation/verification executor assigned per task, no outside reviewer claimed",
+      "obligations": [
+        {
+          "id": "V19-CDC",
+          "method": "Topology review / phase-sweep simulation",
+          "environment": "Asynchronous protocol inputs/reset; synchronous host contract distinct; metastability not proven by RTL sim.",
+          "pass_condition": "Inventory all crossings; chosen synchronizers/reset-release topology and latency budget reviewed; phase sweeps and reset alignment cases pass.",
+          "failure_or_negative_case": "Bypass synchronizer/unreviewed crossing/assumed zero latency fails review; physical MTBF needs actual library data.",
+          "planned_artifact": "evidence/G3/<run>/cdc-reset-inventory",
+          "stage": "G3",
+          "execution_state": "Not run"
+        }
+      ],
+      "execution_state": "Not run"
+    },
+    {
+      "requirement_id": "REQ-020",
+      "title": "Qualified external-speed claims",
+      "basis": "Engineering control",
+      "priority": "Must",
+      "source_revisions": [
+        "CONTRACT-1.0"
+      ],
+      "accountable_role": "Project owner; implementation/verification executor assigned per task, no outside reviewer claimed",
+      "obligations": [
+        {
+          "id": "V20-CLAIMS",
+          "method": "Inspection / conditional electrical analysis / later silicon measurement",
+          "environment": "Pad/board data unavailable until independently evidenced.",
+          "pass_condition": "Performance table separates modeled/simulated/routed/silicon-measured values, conditions and exclusions; external budget not stated as measured.",
+          "failure_or_negative_case": "Relabel internal STA or ideal waveform as measured external speed; reject claim.",
+          "planned_artifact": "evidence/G6/<release>/claim-evidence-table",
+          "stage": "G6",
+          "execution_state": "Not run"
+        }
+      ],
+      "execution_state": "Not run"
+    },
+    {
+      "requirement_id": "REQ-021",
+      "title": "Independent verification and traceability",
+      "basis": "Engineering control",
+      "priority": "Must",
+      "source_revisions": [
+        "D05-0.1",
+        "CONTRACT-1.0"
+      ],
+      "accountable_role": "Project owner; implementation/verification executor assigned per task, no outside reviewer claimed",
+      "obligations": [
+        {
+          "id": "V21-TRACE",
+          "method": "Coverage audit / independent checker review",
+          "environment": "Contract-derived monitors separate from RTL/assembler; shared assumptions explicitly listed.",
+          "pass_condition": "Every26Must has method, environment, fail criterion and reproducible artifact; directed/seeded random/negative obligations complete with justified exclusions.",
+          "failure_or_negative_case": "Orphan requirement, checker copied from RTL or missing intentional-fault detection prevents closure.",
+          "planned_artifact": "evidence/G5/<run>/traceability-and-coverage",
+          "stage": "G5",
+          "execution_state": "Not run"
+        }
+      ],
+      "execution_state": "Not run"
+    },
+    {
+      "requirement_id": "REQ-022",
+      "title": "Targeted formal evidence",
+      "basis": "Engineering control",
+      "priority": "Should",
+      "source_revisions": [
+        "D05-0.1",
+        "CONTRACT-1.0"
+      ],
+      "accountable_role": "Project owner; implementation/verification executor assigned per task, no outside reviewer claimed",
+      "obligations": [
+        {
+          "id": "V22-FORMAL",
+          "method": "Targeted formal analysis (Should)",
+          "environment": "Supported syntax/engine; explicit reset/host/environment assumptions; architectural image bounds.",
+          "pass_condition": "Assess valid-gating, memory/buffer indices, reset-safe outputs and legal state transitions; record proof mode/depth/status and vacuity checks.",
+          "failure_or_negative_case": "Overconstrained inputs/vacuous proof or bounded result called unbounded rejected; unsupported/unknown recorded rather than pass.",
+          "planned_artifact": "evidence/G5/<run>/formal-obligations-and-results",
+          "stage": "G5",
+          "execution_state": "Not run"
+        }
+      ],
+      "execution_state": "Not run"
+    },
+    {
+      "requirement_id": "REQ-023",
+      "title": "Measured architecture comparison",
+      "basis": "Project target",
+      "priority": "Must",
+      "source_revisions": [
+        "SCOPE-0.1",
+        "CONTRACT-1.0"
+      ],
+      "accountable_role": "Project owner; implementation/verification executor assigned per task, no outside reviewer claimed",
+      "obligations": [
+        {
+          "id": "V23-COMPARE",
+          "method": "Measured mapping and total-cost analysis",
+          "environment": "At least3 bounded architectures, same workloads/clock/resource assumptions; changed assumptions rerun all peers.",
+          "pass_condition": "Table includes mapped program size, worst-case reaction, memory/IO assumptions and synthesis/physical estimates labeled by maturity; selection rationale and rejections recorded.",
+          "failure_or_negative_case": "Candidate gets extra pins/memory/unbounded clock or omitted loader cost; comparison invalid.",
+          "planned_artifact": "evidence/G2/<review>/candidate-comparison",
+          "stage": "G2",
+          "execution_state": "Not run"
+        }
+      ],
+      "execution_state": "Not run"
+    },
+    {
+      "requirement_id": "REQ-024",
+      "title": "Held-out protocol after freeze",
+      "basis": "Project target",
+      "priority": "Must",
+      "source_revisions": [
+        "SCOPE-0.1",
+        "CONTRACT-1.0"
+      ],
+      "accountable_role": "Project owner; implementation/verification executor assigned per task, no outside reviewer claimed",
+      "obligations": [
+        {
+          "id": "V24-HELDOUT",
+          "method": "Hash inspection / independent protocol demonstration",
+          "environment": "Hardware freeze hash predates case choice; candidate fixed RTL/parameters and implemented resources.",
+          "pass_condition": "New case selected after freeze mapped, checked and timed on identical hardware; program/checker hashes recorded.",
+          "failure_or_negative_case": "Choose case before freeze or modify hardware to succeed; invalidate held-out success and record failure/reopen decision.",
+          "planned_artifact": "evidence/G5/<run>/heldout-selection-and-results",
+          "stage": "G5",
+          "execution_state": "Not run"
+        }
+      ],
+      "execution_state": "Not run"
+    },
+    {
+      "requirement_id": "REQ-025",
+      "title": "Configuration and change control",
+      "basis": "Engineering control",
+      "priority": "Must",
+      "source_revisions": [
+        "D07-0.1",
+        "CONTRACT-1.0"
+      ],
+      "accountable_role": "Project owner; implementation/verification executor assigned per task, no outside reviewer claimed",
+      "obligations": [
+        {
+          "id": "V25-CONFIG",
+          "method": "Manifest/change audit / clean replay",
+          "environment": "Notion master requirements, Git executable/design source; exact commits/tool/program hashes.",
+          "pass_condition": "Controlled revisions complete; each invalidating change identifies affected tests/reports/gates; clean replay reproduces release checks.",
+          "failure_or_negative_case": "Dirty source omitted, stale evidence reused or hash mismatch rejects release.",
+          "planned_artifact": "evidence/G7/<release>/manifest-and-change-audit",
+          "stage": "G7",
+          "execution_state": "Not run"
+        }
+      ],
+      "execution_state": "Not run"
+    },
+    {
+      "requirement_id": "REQ-026",
+      "title": "Evidence-based review and release",
+      "basis": "Engineering control",
+      "priority": "Must",
+      "source_revisions": [
+        "D07-0.1",
+        "CONTRACT-1.0"
+      ],
+      "accountable_role": "Project owner; implementation/verification executor assigned per task, no outside reviewer claimed",
+      "obligations": [
+        {
+          "id": "V26-REVIEW",
+          "method": "Review / release audit",
+          "environment": "D07 explicit self-review or agreed reviewer identity; scoped evidence and active risks.",
+          "pass_condition": "Each gate has written accept/reject/conditional disposition against criteria; release critical bugs closed; no mandatory-flow waiver.",
+          "failure_or_negative_case": "Task count/date/AI confidence treated as test result or anonymous fabricated approval blocks gate.",
+          "planned_artifact": "docs/g1-review.md and evidence/G7/<release>/review",
+          "stage": "G1/G7",
+          "execution_state": "Not run"
+        }
+      ],
+      "execution_state": "Not run"
+    },
+    {
+      "requirement_id": "REQ-027",
+      "title": "AI-use and provenance disclosure",
+      "basis": "Competition",
+      "priority": "Must",
+      "source_revisions": [
+        "FAQ-2026-10-10"
+      ],
+      "accountable_role": "Project owner; implementation/verification executor assigned per task, no outside reviewer claimed",
+      "obligations": [
+        {
+          "id": "V27-PROVENANCE",
+          "method": "Inspection",
+          "environment": "Recorded organizer FAQ attribution unverified; public open-source rule and project privacy/license policy retained.",
+          "pass_condition": "AI-use and third-party provenance/license inventory present; generated-code tests human reviewed before release; no private credentials/correspondence published.",
+          "failure_or_negative_case": "Missing notice/license/AI record or private-data leak blocks release.",
+          "planned_artifact": "evidence/G7/<release>/provenance-review",
+          "stage": "G7",
+          "execution_state": "Not run"
+        }
+      ],
+      "execution_state": "Not run"
+    },
+    {
+      "requirement_id": "REQ-028",
+      "title": "Controlled stretch scope",
+      "basis": "Stretch",
+      "priority": "Could",
+      "source_revisions": [
+        "CONTRACT-1.0"
+      ],
+      "accountable_role": "Project owner; implementation/verification executor assigned per task, no outside reviewer claimed",
+      "obligations": [
+        {
+          "id": "V28-STRETCH",
+          "method": "Scope/change inspection",
+          "environment": "Deferred/Could; no approved stretch change currently.",
+          "pass_condition": "No deferred feature blocks baseline; admission includes exact role/rate/PHY and coding/CRC/recovery responsibilities plus budget/review.",
+          "failure_or_negative_case": "Silent scope expansion or removing baseline Must to fit stretch rejected.",
+          "planned_artifact": "docs/change-record.md and Notion change decision",
+          "stage": "All",
+          "execution_state": "Not run"
+        }
+      ],
+      "execution_state": "Not run"
+    }
+  ]
+}

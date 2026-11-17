@@ -89,3 +89,15 @@ repository and Notion, not only engineering milestones.
 - If an event is not exposed to the agent or a destination is unavailable,
   record that limitation and reconcile when possible. This is an agent workflow
   rule, not a claim that an external automatic hook has been installed.
+
+#### Canonical history and event report locations
+
+- Local retrospective bundle: `evidence/tracking/g1-to-g4-history-2026-11-17/`.
+- Notion progression/event index: `https://www.notion.so/41bc71b6018381559afaf8749d4242bf`.
+- Append new refinement/compaction events to `docs/session-events.md` and this
+  Notion index (or a new linked event-history child page). Check stable event IDs
+  before appending. The retrospective ledger has a fixed source cutoff; new
+  exposed events after that cutoff still require new paired entries.
+- Source auditing found historical missing/changed artifacts and stale statuses.
+  Read current stage history reports before asserting closure. G3 self-review
+  is not owner acceptance; G4.04 remains open after its selected-matrix PASS.

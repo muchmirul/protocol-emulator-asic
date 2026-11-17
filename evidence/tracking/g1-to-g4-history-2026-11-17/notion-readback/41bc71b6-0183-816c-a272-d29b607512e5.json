@@ -1,0 +1,16 @@
+{
+  "metadata": {
+    "type": "page"
+  },
+  "title": "Task progression source \u2014 g403-i2c-2026-11-17",
+  "url": "https://app.notion.com/p/41bc71b60183816ca272d29b607512e5?pvs=204",
+  "text": "Here is the result of \"fetch\" for the Page with URL https://app.notion.com/p/41bc71b60183816ca272d29b607512e5 as of 2026-11-17T10:19:37.770Z:\n<page url=\"https://app.notion.com/p/41bc71b60183816ca272d29b607512e5\">\n<ancestor-path></ancestor-path>\n<properties>\n{\"title\":\"Task progression source \u2014 g403-i2c-2026-11-17\"}\n</properties>\n<iconMetadata>null</iconMetadata>\n<content>\n# Task-level source journal\n\nSource: <code>evidence/G4/g403-i2c-2026-11-17/PROGRESS.md</code>. SHA-256: <code>dfb323ba64b127b40152058e4b171f6d04a21001ea42ac63e021054e7e1e9b67</code>.<br />Report ID <code>history-g1-current-2026-11-17-v1</code>. This preserves previous development steps, failures and superseded claims. Current stage report corrections govern present status. Publication is not new execution, sign-off or closure.\n\n# G4.03 I2C 100/400 kHz \u2014 progress\n\n## 2026-11-17 \u2014 started\n\n- Evidence dir scaffolded: B16 host + C128 core copied; 6 G2.04 reference I2C programs<br />(i2c100/i2c400/i2crs/i2cstretch/i2cnk/i2cack) reassembled + round-trip validated.\n- Harness: gen\\_tb\\_[g403.py](http://g403.py) (open-drain wired-AND pin model + I2C target peer, write/read/<br />stretch modes), build/run/check\\_[g403.py](http://g403.py).\n- Read programs (i2c100r/i2c400r) authored: 16 rows, byte\\_init RX arm + PHASE<br />sample\\_mode=0 + phase0 drive\\_at=255 (keeps SDA released = NACK).\n\n## 2026-11-17 \u2014 G4.03 CLOSED (evidence level)\n\n- Full matrix: 10/10 PASS. s1 100k w16 (ticks 27971 = G2.04 reference-exact), s2 400k w16,<br />s3 NACK branch, s4 ACK branch, s5 repeated start (ticks 3499 = reference-exact, clean<br />S,S,P wire), s6 bounded stretch 500t, s7 stretch timeout (fault 0x11 @ exactly 100000,<br />alert sticky), s8 100k r16 (READRX = TXPAT16 exact), s9 400k r16, s10 recovery<br />(run1 0x11 @100000 -> RECOVER -> run2 ticks 27971 = reference-exact).\n- 234 frames, 0 CRC failures, 0 non-zero statuses.\n- Independent VCD wire decode: per-byte SCL High window durations (7x dw + 1x (dw+19) per<br />ACK-slotted byte; tail window for the final un-slotted byte), START/STOP counts,<br />post-STOP pin release \u2014 all match on all 10 scenarios.\n- DUT disposition: no DUT bugs; B16 unchanged as the G4 baseline. Development findings<br />(RX arm BYTE row, PHASE drive\\_at=255 for reads, peer off-by-ones, one-shot stretch)<br />documented in [report.md](http://report.md) \u00a77.\n- [report.md](http://report.md) v1.0 + manifest.sha256 (verified). Parent commit + Notion G4.03 page next; G4.04 follows.\n</content>\n</page>",
+  "cover": null,
+  "icon": null,
+  "full_width": false,
+  "path": "self note / Jane Street ASIC Challenge \u2014 Protocol-Emulator Curriculum & Exercises / MASTER - Jane Street ASIC Project Map / local-protocol-asic / G1 to current G4 \u2014 append-only progression report (2026-11-17)",
+  "verification": {
+    "state": "unverified"
+  },
+  "page_last_edited_at": "2026-11-17T10:19:37.624Z"
+}

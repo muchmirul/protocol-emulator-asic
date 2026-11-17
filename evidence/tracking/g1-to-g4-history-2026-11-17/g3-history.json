@@ -1,0 +1,994 @@
+{
+  "schema": "g3-stage-history-v1",
+  "report_date": "2026-11-17",
+  "scope": "G3.01–G3.07 retrospective only; append-only reporting/evidence audit",
+  "work_repo": "/home/dev/protocol-emulator-asic-qwen",
+  "source_authority": {
+    "tracking_decisions": "Live Notion pages (read-only fetch)",
+    "artifacts": "Existing work-repo documents, saved results and read-only git history"
+  },
+  "execution_boundary": {
+    "new_engineering_tests": false,
+    "physical_runs": false,
+    "source_rtl_changes": false,
+    "historical_report_changes": false,
+    "git_writes": false,
+    "notion_writes": false,
+    "owner_reference_repo_changes": false
+  },
+  "assumptions_and_constants": {
+    "assumptions": [
+      "Recorded milestone dates and commit author timestamps are retained separately; they may differ across UTC/+07:00.",
+      "Notion planned Start/Finish and stale State/Status properties are not evidence of actual execution or owner acceptance.",
+      "Saved verdict and report inspection is not a new simulation or physical run.",
+      "A clean manifest audit establishes current byte identity for listed accessible files, not test correctness or complete unlisted artifacts."
+    ],
+    "constants_changed": []
+  },
+  "stage": {
+    "title": "G3 — Programmable hardware and toolchain",
+    "notion_id": "3f8c71b6-0183-815d-b7fa-d73fb2be2550",
+    "notion_url": "https://app.notion.com/p/3f8c71b60183815db7fad73fb2be2550?pvs=204",
+    "state_property": "Planned",
+    "planned_start": "2026-11-09",
+    "planned_finish": "2026-11-22",
+    "narrative": "2026-11-16 completion/self-review PASS, requesting owner acceptance and CD-1/CD-2 sign-off",
+    "owner_acceptance": "Not evidenced in fetched G3 stage/WP/project-map sources. Do not infer acceptance from subsequent G4 work.",
+    "source_response_path": "/home/dev/protocol-emulator-asic-qwen/evidence/tracking/g1-to-g4-history-2026-11-17/sources-g3/notion-stage-response.txt"
+  },
+  "summary": {
+    "G3.01": "176/176 canonical saved passes; 3 smoke passes separate; 4 retained F2 development failures outside canonical summary.",
+    "G3.02": "36/36 saved passes, core-side reset/exception scope.",
+    "G3.03": "B14 original 19/19 → B15 19/19 → B16 20/20; latest canonical results in out-b16.",
+    "G3.04": "40/40 canonical saved passes; failed round-2 harness incident preserved separately.",
+    "G3.05": "10/10 saved scenarios, 171 frames; recorded parent cross-check and S2 ChipSim corroboration.",
+    "G3.06": "B15 72/72 physical steps; DRC/LVS and setup/hold/cap clean; 69.1% utilization, 7 slow-corner slew; CD-1/CD-2 sign-off pending.",
+    "G3.07": "Self-review PASS/recommendation, not owner gate acceptance."
+  },
+  "manifest_summary": {
+    "g301-2026-11-10": {
+      "entries": 894,
+      "matched": 721,
+      "missing": 172,
+      "mismatched": 1
+    },
+    "g302-2026-11-12": {
+      "entries": 195,
+      "matched": 195,
+      "missing": 0,
+      "mismatched": 0
+    },
+    "g303-2026-11-12": {
+      "entries": 196,
+      "matched": 194,
+      "missing": 0,
+      "mismatched": 2
+    },
+    "g304-2026-11-12": {
+      "entries": 330,
+      "matched": 330,
+      "missing": 0,
+      "mismatched": 0
+    },
+    "g305-end-to-end-2026-11-15": {
+      "entries": 100,
+      "matched": 100,
+      "missing": 0,
+      "mismatched": 0
+    },
+    "g306-integrated-checkpoint-2026-11-15": {
+      "entries": 11,
+      "matched": 11,
+      "missing": 0,
+      "mismatched": 0
+    }
+  },
+  "source_bundle": {
+    "directory": "/home/dev/protocol-emulator-asic-qwen/evidence/tracking/g1-to-g4-history-2026-11-17/sources-g3",
+    "notion_capture_index": "/home/dev/protocol-emulator-asic-qwen/evidence/tracking/g1-to-g4-history-2026-11-17/sources-g3/notion-capture-index.json",
+    "local_snapshots_index": "/home/dev/protocol-emulator-asic-qwen/evidence/tracking/g1-to-g4-history-2026-11-17/sources-g3/source-snapshots-index.json",
+    "manifest_details": "/home/dev/protocol-emulator-asic-qwen/evidence/tracking/g1-to-g4-history-2026-11-17/sources-g3/current-manifest-audit.json",
+    "verdict_details": "/home/dev/protocol-emulator-asic-qwen/evidence/tracking/g1-to-g4-history-2026-11-17/sources-g3/current-verdict-audit.json",
+    "canonical_summary_checks": "/home/dev/protocol-emulator-asic-qwen/evidence/tracking/g1-to-g4-history-2026-11-17/sources-g3/canonical-summary-checks.json",
+    "git_log": "/home/dev/protocol-emulator-asic-qwen/evidence/tracking/g1-to-g4-history-2026-11-17/sources-g3/git-log-readonly.tsv"
+  },
+  "work_packages": [
+    {
+      "id": "G3.01",
+      "title": "Implement execution state and operation semantics",
+      "notion": {
+        "page_id": "3f8c71b6-0183-8141-bcf5-f2b30d2dd8e8",
+        "url": "https://app.notion.com/p/3f8c71b601838141bcf5f2b30d2dd8e8?pvs=204",
+        "source_response_path": "/home/dev/protocol-emulator-asic-qwen/evidence/tracking/g1-to-g4-history-2026-11-17/sources-g3/notion-g301-response.txt",
+        "page_last_edited_at": "2026-11-12T05:48:37.910Z",
+        "status_property": "Backlog",
+        "evidence_property": "",
+        "planned_start": "2026-11-09",
+        "planned_finish": "2026-11-11",
+        "schedule_is_actual_progress": false
+      },
+      "acceptance_text": "Each approved operation/configuration transition has matching traces; legal boundary and invalid-operation behavior is checked; lint/syntax checks pass.",
+      "owner_acceptance": {
+        "status": "not_evidenced_in_fetched_G3_sources",
+        "note": "Backlog property is stale; narrative completion/self-review is not owner acceptance. G3 gate acceptance and CD-1/CD-2 sign-off remain requested in live stage/project pages."
+      },
+      "milestones": [
+        {
+          "recorded_date": "2026-11-10",
+          "description": "Pre-gate v0.1 operation matrix drafted: operations, legal/boundary/invalid, host transitions and simultaneous effects.",
+          "commits": [
+            {
+              "sha": "6351ec21413714f1e31fe7622fd651c096a8985b",
+              "author_date": "2026-11-10T18:36:26+07:00",
+              "subject": "Draft G3.01 operation test matrix (28 ops, legality, timers, data path, transitions, simultaneous effects); spec WAIT/fault refinements [skip ci]"
+            }
+          ],
+          "source_paths": [
+            "docs/g301-operation-test-matrix-v0.1-draft.md",
+            "docs/work-log.md:1238"
+          ]
+        },
+        {
+          "recorded_date": "2026-11-10",
+          "description": "After recorded owner G2 acceptance, operation matrix promoted to v1.0-baseline and G3.01 started.",
+          "commits": [
+            {
+              "sha": "33d7a993880b2fa20911196c400fce3337001069",
+              "author_date": "2026-11-10T22:45:11+07:00",
+              "subject": "G3.01 start: operation test matrix promoted to v1.0-baseline (G2 gate accepted in session) [skip ci]"
+            }
+          ],
+          "source_paths": [
+            "docs/work-log.md:1613",
+            "docs/g301-operation-test-matrix-v1.0-baseline.md"
+          ]
+        },
+        {
+          "recorded_date": "2026-11-11",
+          "description": "Generic host-port C128 harness checkpoint and 3/3 smoke pass.",
+          "commits": [
+            {
+              "sha": "37b0eaa0b3af79f85552f6eace045feebe57835f",
+              "author_date": "2026-11-11T08:59:10+07:00",
+              "subject": "G3.01: generic C128 op-test harness (gen_tb/run_case/run_dir) + 3/3 smoke pass [skip ci]"
+            }
+          ],
+          "source_paths": [
+            "evidence/G3/g301-2026-11-10/smoke/summary.json"
+          ]
+        },
+        {
+          "recorded_date": "2026-11-12",
+          "description": "F1 60/60, F2 53/53, F3 63/63 = 176/176 recorded; matrix open items resolved; results and 894-entry manifest committed.",
+          "commits": [
+            {
+              "sha": "ed4ccc53843f6ba78bddb0177bed518666c7c799",
+              "author_date": "2026-11-12T12:40:37+07:00",
+              "subject": "G3.01: F1/F2/F3 case families 176/176 pass (harness: wall-tick wait loop, host-event probe, TERMINAL2 post-run) [skip ci]"
+            },
+            {
+              "sha": "d3787418a2e3733310b62b0f1ce73c8384589d9f",
+              "author_date": "2026-11-12T12:47:27+07:00",
+              "subject": "G3.01 close-out: results v1.0 (176/176), SHA-256 manifest (894 files), matrix open items resolved, work log [skip ci]"
+            }
+          ],
+          "source_paths": [
+            "docs/g301-results-v1.0.md",
+            "docs/work-log.md:1627"
+          ]
+        },
+        {
+          "recorded_date": "2026-11-12",
+          "description": "Session work moved to qwen repo; owner main repo reference-only.",
+          "commits": [
+            {
+              "sha": "bab32f378a853eea0ab39624d998aed4f587ecc8",
+              "author_date": "2026-11-12T13:27:04+07:00",
+              "subject": "G3: session work repo is protocol-emulator-asic-qwen (owner instruction); fast-forwarded to G3.01 close-out [skip ci]"
+            }
+          ],
+          "source_paths": [
+            "docs/work-log.md:1648",
+            "docs/g3-execution-context.md"
+          ]
+        }
+      ],
+      "current_evidence": [
+        {
+          "type": "saved_simulation_results",
+          "result": "Summary-defined canonical families still contain 176 passing saved verdicts; 3 smoke passes separate. Current summary/direct verdict pass fields agree. No simulations re-run by this audit.",
+          "source_paths": [
+            "/home/dev/protocol-emulator-asic-qwen/evidence/tracking/g1-to-g4-history-2026-11-17/sources-g3/canonical-summary-checks.json"
+          ]
+        },
+        {
+          "type": "recorded_syntax_check",
+          "result": "Results/work log record iverilog -g2012 -Wall exit 0, unchanged C128 RTL; not a fresh lint run.",
+          "source_paths": [
+            "docs/g301-results-v1.0.md"
+          ]
+        },
+        {
+          "type": "current_hash_audit",
+          "result": "894 historical entries: 721 match, 172 trace.vcd files missing, 1 matrix hash mismatch. Manifest matrix hash equals pre-d378741 matrix; d378741 appended close-out note after the hashed version.",
+          "source_paths": [
+            "/home/dev/protocol-emulator-asic-qwen/evidence/tracking/g1-to-g4-history-2026-11-17/sources-g3/current-manifest-audit.json",
+            "/home/dev/protocol-emulator-asic-qwen/evidence/tracking/g1-to-g4-history-2026-11-17/sources-g3/git-matrix-pre-close.txt",
+            "/home/dev/protocol-emulator-asic-qwen/evidence/tracking/g1-to-g4-history-2026-11-17/sources-g3/git-matrix-close-diff.txt"
+          ]
+        }
+      ],
+      "limitations": [
+        "Simulated core-side operation evidence, not nibble-loader or physical/silicon acceptance.",
+        "172 manifested waveform files are absent in this active local checkout; historical statement that every case carries a VCD cannot be restated as current availability.",
+        "Four retained F2 development failures (f2-gate-expire, f2-gate-tail-neg, f2-simul-L40, f2-simul-L41) are not listed by the final 53-case F2 summary. Preserve them; do not count a recursive verdict glob as the acceptance suite.",
+        "Older G3.01 result/context prose has imprecise start-without-arm/seal and mid-run begin_load codes. G3.02 pins 0x13; STOP alone pins nonfault abort 0x03. Historical prose remains unchanged."
+      ],
+      "artifacts": [
+        "docs/g301-operation-test-matrix-v0.1-draft.md",
+        "docs/g301-operation-test-matrix-v1.0-baseline.md",
+        "docs/g301-results-v1.0.md",
+        "evidence/G3/g301-2026-11-10/",
+        "evidence/G3/g301-2026-11-10/manifest.sha256"
+      ],
+      "next_or_blocked": [
+        "Preserve original manifest and missing-waveform record; locate archived traces or record regeneration as a NEW evidence campaign if needed.",
+        "Owner record-property sync/explicit G3 gate decision remain separate."
+      ]
+    },
+    {
+      "id": "G3.02",
+      "title": "Implement reset-safe storage and loader hardware",
+      "notion": {
+        "page_id": "3f8c71b6-0183-8171-a5c9-f53205b1115a",
+        "url": "https://app.notion.com/p/3f8c71b601838171a5c9f53205b1115a?pvs=204",
+        "source_response_path": "/home/dev/protocol-emulator-asic-qwen/evidence/tracking/g1-to-g4-history-2026-11-17/sources-g3/notion-g302-response.txt",
+        "page_last_edited_at": "2026-11-10T11:58:29.784Z",
+        "status_property": "Backlog",
+        "evidence_property": "",
+        "planned_start": "2026-11-12",
+        "planned_finish": "2026-11-13",
+        "schedule_is_actual_progress": false
+      },
+      "acceptance_text": "Load through external interface; length/address/entry limits checked; incomplete images cannot start; reset clears validity; pin usage matches the contract.",
+      "owner_acceptance": {
+        "status": "not_evidenced_in_fetched_G3_sources",
+        "note": "Backlog property is stale; narrative completion/self-review is not owner acceptance. G3 gate acceptance and CD-1/CD-2 sign-off remain requested in live stage/project pages."
+      },
+      "milestones": [
+        {
+          "recorded_date": "2026-11-10",
+          "description": "Reset analysis prepared against G1.06; recorded adapter gaps for async OE, rst_n reach, release sequencing; initial GAP-4 opcode premise later corrected.",
+          "commits": [
+            {
+              "sha": "fa6e7d434df58c3c63f7542e66315eabb2ff9b15",
+              "author_date": "2026-11-10T18:57:52+07:00",
+              "subject": "Draft G3.02 reset analysis: clear_execution coverage verified vs G1.06; 4 gaps (async OE, rst_n reach, release sequencing, RESET opcode) with resolutions [skip ci]"
+            }
+          ],
+          "source_paths": [
+            "docs/g302-reset-analysis-v0.1-draft.md",
+            "docs/work-log.md:1287"
+          ]
+        },
+        {
+          "recorded_date": "2026-11-10",
+          "description": "G3.03 analysis corrected GAP-4: 0x00 RESET/UNSELECTED is a state code, not a host opcode.",
+          "commits": [
+            {
+              "sha": "b65d48f628e45487f54b317714b2d6d0ca46f9ee",
+              "author_date": "2026-11-10T19:19:45+07:00",
+              "subject": "Draft G3.03 host-protocol analysis: G1.03 frame/CRC/opcode/status contract vs G2.05 adapter; G2.05->G1.03 command map; correct GAP-4 (state code, not opcode) [skip ci]"
+            }
+          ],
+          "source_paths": [
+            "docs/g303-host-protocol-analysis-v0.1-draft.md",
+            "docs/work-log.md:1314"
+          ]
+        },
+        {
+          "recorded_date": "2026-11-12",
+          "description": "36/36 cases across five families recorded closed; parent re-verified saved verdict/summary agreement and promoted report.",
+          "commits": [
+            {
+              "sha": "6194a09b1be1690ce68b2a6b5ff9ec55a61f4d9d",
+              "author_date": "2026-11-13T06:27:15+07:00",
+              "subject": "G3.02 closed: 36/36 reset-safe storage/loader cases pass (5 families); results v1.0 + manifest + work log"
+            }
+          ],
+          "source_paths": [
+            "docs/g302-results-v1.0.md",
+            "docs/work-log.md:1663"
+          ],
+          "date_note": "Report/work-log activity date is Nov 12; git author timestamp is Nov 13 +07:00 (Nov 12 UTC)."
+        },
+        {
+          "recorded_date": "2026-11-12",
+          "description": "Follow-up shared-context correction start-without-seal/arm 0x15 → 0x13 (host_illegal); 0x15 is pin policy only.",
+          "commits": [
+            {
+              "sha": "6fedb69a984e1355bdb0ac8c629ba550af66bad1",
+              "author_date": "2026-11-13T06:57:39+07:00",
+              "subject": "G3.02 follow-up: correct start-without-seal/arm code 0x15 -> 0x13 (host_illegal) in shared context doc"
+            }
+          ],
+          "source_paths": [
+            "docs/g3-execution-context.md",
+            "docs/g302-results-v1.0.md:section 3"
+          ],
+          "date_note": "Commit author date Nov 13 +07:00; report/context date Nov 12. These are not collapsed into one time zone."
+        }
+      ],
+      "current_evidence": [
+        {
+          "type": "saved_simulation_results",
+          "result": "4 legal + 12 limits + 8 incomplete-start + 6 reset-validity + 6 pin-policy cases = 36/36. Summary/direct saved verdict pass fields agree.",
+          "source_paths": [
+            "/home/dev/protocol-emulator-asic-qwen/evidence/tracking/g1-to-g4-history-2026-11-17/sources-g3/canonical-summary-checks.json"
+          ]
+        },
+        {
+          "type": "current_hash_audit",
+          "result": "195/195 manifest entries match; none missing.",
+          "source_paths": [
+            "/home/dev/protocol-emulator-asic-qwen/evidence/tracking/g1-to-g4-history-2026-11-17/sources-g3/current-manifest-audit.json"
+          ]
+        }
+      ],
+      "limitations": [
+        "Core-side clear_execution and host-port evidence, not a full G1.03 external nibble-loader test. No DUT core changes in this WP.",
+        "Report explicitly carries integration gaps to G3.03/G3.04: async OE release, physical reset reach, release sequencing and ena. G3.05 S7/S9 later provides reset/ena system evidence.",
+        "Validity/control resets are demonstrated; memory words are intentionally not reset. No SRAM/silicon validation."
+      ],
+      "artifacts": [
+        "docs/g302-reset-analysis-v0.1-draft.md",
+        "docs/g302-results-v1.0.md",
+        "evidence/G3/g302-2026-11-12/",
+        "evidence/G3/g302-2026-11-12/PROGRESS.md",
+        "evidence/G3/g302-2026-11-12/manifest.sha256"
+      ],
+      "next_or_blocked": [
+        "Use G3.05 for later external reset/ena evidence, rather than crediting this core-only WP with physical reset coverage.",
+        "Live card still has only preparation/pending narrative and Backlog; append history/sync is owner/parent publication work, not fresh engineering acceptance."
+      ]
+    },
+    {
+      "id": "G3.03",
+      "title": "Implement programming tools and host loader",
+      "notion": {
+        "page_id": "3f8c71b6-0183-81f0-a812-ccba4beae86e",
+        "url": "https://app.notion.com/p/3f8c71b6018381f0a812ccba4beae86e?pvs=204",
+        "source_response_path": "/home/dev/protocol-emulator-asic-qwen/evidence/tracking/g1-to-g4-history-2026-11-17/sources-g3/notion-g303-response.txt",
+        "page_last_edited_at": "2026-11-10T12:20:11.278Z",
+        "status_property": "Backlog",
+        "evidence_property": "",
+        "planned_start": "2026-11-14",
+        "planned_finish": "2026-11-15",
+        "schedule_is_actual_progress": false
+      },
+      "acceptance_text": "Golden encodings and error cases pass; format version and byte order explicit; generated image is accepted by the real loader model; commands documented.",
+      "owner_acceptance": {
+        "status": "not_evidenced_in_fetched_G3_sources",
+        "note": "Backlog property is stale; narrative completion/self-review is not owner acceptance. G3 gate acceptance and CD-1/CD-2 sign-off remain requested in live stage/project pages."
+      },
+      "milestones": [
+        {
+          "recorded_date": "2026-11-10",
+          "description": "Host-protocol analysis documented G1.03 nibble/CRC/framing/opcode/status/budget contract and G2.05 byte-strobe adapter deviations.",
+          "commits": [
+            {
+              "sha": "b65d48f628e45487f54b317714b2d6d0ca46f9ee",
+              "author_date": "2026-11-10T19:19:45+07:00",
+              "subject": "Draft G3.03 host-protocol analysis: G1.03 frame/CRC/opcode/status contract vs G2.05 adapter; G2.05->G1.03 command map; correct GAP-4 (state code, not opcode) [skip ci]"
+            }
+          ],
+          "source_paths": [
+            "docs/g303-host-protocol-analysis-v0.1-draft.md",
+            "docs/work-log.md:1314"
+          ]
+        },
+        {
+          "recorded_date": "2026-11-12 to 2026-11-15",
+          "description": "Durability/resume log records assembler and loader development, B1–B14 fixes, canonical clean TB replacement, initial failures and later STAT/tick expectation corrections. Intermediate checkpoints retained.",
+          "commits": [
+            {
+              "sha": "06fcc06d20e0c818db6f08cb03e082d01eeb0d80",
+              "author_date": "2026-11-15T12:53:16+07:00",
+              "subject": "G3.03 WIP checkpoint: nibble-host RTL (B1-B14 incl. per-frame request CRC), clean-gen FRAME/TERMINAL TB + runner, 19 loader/proto/error cases, 14MB out/ (vvp excluded), PROGRESS.md state log [skip ci]"
+            },
+            {
+              "sha": "89a86fd18ac12cc53aa89c45a9bbee9561efeeb5",
+              "author_date": "2026-11-15T12:59:49+07:00",
+              "subject": "G3.03 WIP: record chipsim corroboration result (sim+assertions pass on chipsim iverilog; job-level fail = optional hdl-debug capture step) [skip ci]"
+            }
+          ],
+          "source_paths": [
+            "evidence/G3/g303-2026-11-12/PROGRESS.md",
+            "docs/g303-results-v1.0-draft.md"
+          ]
+        },
+        {
+          "recorded_date": "2026-11-15",
+          "description": "Initial close at B14: 19/19 loader/protocol/error cases, 101 frames, eight assembler goldens and selftest green. Four actual golden loader pairs, not all eight golden programs executed as protocol acceptance.",
+          "commits": [
+            {
+              "sha": "c7d26094ef485cb11007d86fc2f6179cdfcb9ad2",
+              "author_date": "2026-11-15T15:25:20+07:00",
+              "subject": "G3.03 closed: 19/19 golden/proto/error cases through the real G1.03 nibble-host loader; tools + selftest green; STAT layout + tick expectations fixed (case-spec bugs, DUT verified correct); results + manifest"
+            }
+          ],
+          "source_paths": [
+            "docs/g303-results-v1.0-draft.md",
+            "docs/work-log.md:1713",
+            "evidence/G3/g303-2026-11-12/out/"
+          ]
+        },
+        {
+          "recorded_date": "2026-11-15",
+          "description": "B15 made CRC procedural loop bounds constant i<31 with if(i<nbytes) byte gating to unblock Yosys. Original suite re-verified 19/19.",
+          "commits": [
+            {
+              "sha": "a02d9177531a11156d9b245a3abbb03dd8d13a60",
+              "author_date": "2026-11-16T10:48:53+07:00",
+              "subject": "G3.06 checkpoint: integrated 8x4 PnR (0 DRC/LVS, STA closed all corners, 69.1% util) with corrective decisions CD-1/CD-2; G3.03 B15 constant CRC loop bound (19/19 re-verified); P3 probe: READ_RX rejection responses carry zeroed CRC (fix pending)"
+            }
+          ],
+          "source_paths": [
+            "evidence/G3/g303-2026-11-12/out-b15/",
+            "evidence/G3/g303-2026-11-12/PROGRESS.md"
+          ],
+          "date_note": "Progress/work-log date Nov 15; git author timestamp Nov 16 +07:00."
+        },
+        {
+          "recorded_date": "2026-11-15 / committed 2026-11-16",
+          "description": "G3.05 probe found READ_RX rejection CRC=0000 vs EE8F. B16 changed response CRC write gate to f_opcode != OP_READRX || d_action != A_READ. Added p01rx-reject; full B16 suite 20/20 (108 frames). Success A_READ path unchanged.",
+          "commits": [
+            {
+              "sha": "ba572ee4c32a32384bdc07397a6ff5f9607c6fe3",
+              "author_date": "2026-11-16T12:54:52+07:00",
+              "subject": "G3.03 B16: READ_RX rejection responses carry valid CRC (G1.03 fix found by G3.05 probe); suite now 20/20 incl. p01rx-reject; G3.06 checkpoint note: B16 post-dates phys-01 run (one-condition change, results stand)"
+            }
+          ],
+          "source_paths": [
+            "evidence/G3/g303-2026-11-12/PROGRESS.md",
+            "evidence/G3/g303-2026-11-12/out-b16/",
+            "docs/work-log.md:1787"
+          ],
+          "date_note": "PROGRESS heading says Nov 15; git commit author timestamp is Nov 16. Both are preserved."
+        }
+      ],
+      "current_evidence": [
+        {
+          "type": "saved_simulation_results",
+          "result": "out-b15 19/19 (101 frames); out-b16 20/20 (108 frames) with all saved frame crcok=1. Original out/ contains 19 historical passes plus the preserved failing pre-B16 p01rx-reject probe; it is not the current B16 suite.",
+          "source_paths": [
+            "/home/dev/protocol-emulator-asic-qwen/evidence/tracking/g1-to-g4-history-2026-11-17/sources-g3/current-verdict-audit.json",
+            "evidence/G3/g303-2026-11-12/out-b16/p01rx-reject/verdict.json"
+          ]
+        },
+        {
+          "type": "current_hash_audit",
+          "result": "Original 196-entry close manifest now 194 match / 2 mismatch (PROGRESS.md append and B14-host→B16-host). Historical host hash matches git c7d2609. B16 host current SHA-256 08699ef5ec52b9192d9b3da9f13fe00f08bf3d60eacb3bcf41b2b0d986cf2535.",
+          "source_paths": [
+            "/home/dev/protocol-emulator-asic-qwen/evidence/tracking/g1-to-g4-history-2026-11-17/sources-g3/current-manifest-audit.json",
+            "/home/dev/protocol-emulator-asic-qwen/evidence/tracking/g1-to-g4-history-2026-11-17/sources-g3/git-g303-close-host.txt"
+          ]
+        },
+        {
+          "type": "recorded_corroboration",
+          "result": "Chipsim p01 native simulation/assertions passed to $finish for eeabca96/aa85b366; jobs were failed at optional HDL-debug capture. This is simulation corroboration, not clean completed-job evidence.",
+          "source_paths": [
+            "docs/g303-results-v1.0-draft.md:section 7",
+            "evidence/G3/g303-2026-11-12/PROGRESS.md"
+          ]
+        }
+      ],
+      "limitations": [
+        "Results headline/table/reproduction still say 19/19 despite appended B16 fix log; current count is 20/20 only for out-b16. Preserve historical report, append correction.",
+        "G3.03 BEGIN policy 0/0/0/0 exercised terminal taps, not driven UART pads. uart-max16 has empty TX list and is not valid 16-byte UART wire evidence. G3.05 supersedes with uart16-arm + policy 01/00/01/01.",
+        "Eight byte-stable assembler goldens are not eight independently pin-checked protocol implementations.",
+        "No clean B16 full physical run established here; G3.06 executed B15. No silicon claim."
+      ],
+      "artifacts": [
+        "docs/g303-host-protocol-analysis-v0.1-draft.md",
+        "docs/g303-results-v1.0-draft.md",
+        "evidence/G3/g303-2026-11-12/PROGRESS.md",
+        "evidence/G3/g303-2026-11-12/rtl/g303_nibble_host.sv",
+        "evidence/G3/g303-2026-11-12/tools/",
+        "evidence/G3/g303-2026-11-12/out/",
+        "evidence/G3/g303-2026-11-12/out-b15/",
+        "evidence/G3/g303-2026-11-12/out-b16/",
+        "evidence/G3/g303-2026-11-12/manifest.sha256"
+      ],
+      "next_or_blocked": [
+        "Publish 19→20 correction with B14/B15/B16 provenance; do not rewrite old manifest or delete failed probe.",
+        "Link a new B16-specific integrity record if a complete B16 checkpoint is needed; no new run or engineering fix is authorized by this audit.",
+        "Live card remains Backlog and pre-gate preparation text; stage/project pages carry later completion history."
+      ]
+    },
+    {
+      "id": "G3.04",
+      "title": "Implement pin, timer, buffer and crossing paths",
+      "notion": {
+        "page_id": "3f8c71b6-0183-8152-a8b9-f80a05d9e963",
+        "url": "https://app.notion.com/p/3f8c71b601838152a8b9f80a05d9e963?pvs=204",
+        "source_response_path": "/home/dev/protocol-emulator-asic-qwen/evidence/tracking/g1-to-g4-history-2026-11-17/sources-g3/notion-g304-response.txt",
+        "page_last_edited_at": "2026-11-10T12:56:44.024Z",
+        "status_property": "Backlog",
+        "evidence_property": "",
+        "planned_start": "2026-11-16",
+        "planned_finish": "2026-11-17",
+        "schedule_is_actual_progress": false
+      },
+      "acceptance_text": "Reset and fault pin states checked; timer boundaries and buffer empty/full behavior match specification; asynchronous paths and synchronization latency documented.",
+      "owner_acceptance": {
+        "status": "not_evidenced_in_fetched_G3_sources",
+        "note": "Backlog property is stale; narrative completion/self-review is not owner acceptance. G3 gate acceptance and CD-1/CD-2 sign-off remain requested in live stage/project pages."
+      },
+      "milestones": [
+        {
+          "recorded_date": "2026-11-10",
+          "description": "Pin/timer/buffer/crossing analysis drafted; GAP-5 ena tied-off deviation identified.",
+          "commits": [
+            {
+              "sha": "e5c60797061775ac2e5080e2265166cfc194cc77",
+              "author_date": "2026-11-10T19:56:17+07:00",
+              "subject": "Draft G3.04 pin/timer/buffer/crossing analysis: pin fault-state contract, timer/buffer boundaries, crossing inventory; new GAP-5 (ena tied off) [skip ci]"
+            }
+          ],
+          "source_paths": [
+            "docs/g304-pin-timer-buffer-crossing-analysis-v0.1-draft.md",
+            "docs/work-log.md:1376"
+          ]
+        },
+        {
+          "recorded_date": "2026-11-12",
+          "description": "Round-1 harness with pin probes/PINSTATE reached 40/40 after timer/buffer expectation fixes; exact chronology is the appended progress/results record, not a new dated commit.",
+          "commits": [],
+          "source_paths": [
+            "docs/g304-results-v1.0-draft.md:sections 3–4",
+            "evidence/G3/g304-2026-11-12/PROGRESS.md"
+          ]
+        },
+        {
+          "recorded_date": "2026-11-13",
+          "description": "Broken round-2 embedded probe check created spurious fault-boundary failures (preserved pins 5/9 run); incomplete f-* migration discarded. Reverted to round-1, kept incident record. p08 case expectation corrected from OE=0F/raw=FF to OE=FF/raw=0F after decoding image.",
+          "commits": [],
+          "source_paths": [
+            "evidence/G3/g304-2026-11-12/harness-incident-2026-11-13/",
+            "docs/g304-results-v1.0-draft.md"
+          ]
+        },
+        {
+          "recorded_date": "2026-11-14",
+          "description": "Closed canonical 40/40: pins 9, timer 15, gate 3, buffer 13; crossing inventory committed. Manifest refreshed after progress append, 330 entries.",
+          "commits": [
+            {
+              "sha": "f887baf957e4f6c7715d58607e3998e28beb5d92",
+              "author_date": "2026-11-14T07:01:00+07:00",
+              "subject": "G3.04 closed: 40/40 pin/timer/gate/buffer cases on round-1 harness; harness-incident revert + p08 spec fix; crossing inventory (none internal); results + manifest"
+            },
+            {
+              "sha": "8796188cc805683d22159d457eafd6b3d8d89f80",
+              "author_date": "2026-11-14T10:44:35+07:00",
+              "subject": "g304: refresh manifest.sha256 for PROGRESS.md append (330/330 sha256sum -c OK); add final close-out progress line"
+            }
+          ],
+          "source_paths": [
+            "docs/work-log.md:1683",
+            "docs/g304-results-v1.0-draft.md"
+          ]
+        }
+      ],
+      "current_evidence": [
+        {
+          "type": "saved_simulation_results",
+          "result": "Canonical four summaries and direct verdicts agree: 40/40 saved passes. Failed round-2 5/9 summary retained only under incident path.",
+          "source_paths": [
+            "/home/dev/protocol-emulator-asic-qwen/evidence/tracking/g1-to-g4-history-2026-11-17/sources-g3/canonical-summary-checks.json",
+            "evidence/G3/g304-2026-11-12/harness-incident-2026-11-13/"
+          ]
+        },
+        {
+          "type": "current_hash_audit",
+          "result": "330/330 manifest entries match; none missing.",
+          "source_paths": [
+            "/home/dev/protocol-emulator-asic-qwen/evidence/tracking/g1-to-g4-history-2026-11-17/sources-g3/current-manifest-audit.json"
+          ]
+        },
+        {
+          "type": "documented_crossing_inventory",
+          "result": "Core is a single clock domain with no internal CDC; observed_pins is combinational in the core. External input/reset/ena conditioning belongs to integration; this is not pad characterization.",
+          "source_paths": [
+            "evidence/G3/g304-2026-11-12/crossing-inventory.md"
+          ]
+        }
+      ],
+      "limitations": [
+        "40 tests are core/harness unit results, not a fresh external nibble-host or on-pad campaign.",
+        "Stage review says GAP-5 resolved, but G3.04 results themselves document external integration ownership. Actual later ena abort/re-entry evidence is G3.05 S9.",
+        "Draft filename and promotion language are historical; a parent/self-review close is not independent human sign-off.",
+        "Discarded f-* 36-case migration and failed round-2 evidence must not be mistaken for the canonical suite or erased."
+      ],
+      "artifacts": [
+        "docs/g304-pin-timer-buffer-crossing-analysis-v0.1-draft.md",
+        "docs/g304-results-v1.0-draft.md",
+        "evidence/G3/g304-2026-11-12/",
+        "evidence/G3/g304-2026-11-12/crossing-inventory.md",
+        "evidence/G3/g304-2026-11-12/harness-incident-2026-11-13/",
+        "evidence/G3/g304-2026-11-12/manifest.sha256"
+      ],
+      "next_or_blocked": [
+        "Keep canonical/incident distinction in publication; link later G3.05 S9 for ena.",
+        "Live Backlog/preparation card lags result history. Owner sync is separate from engineering review."
+      ]
+    },
+    {
+      "id": "G3.05",
+      "title": "Integrate reset-load-run UART transmission",
+      "notion": {
+        "page_id": "3f8c71b6-0183-814f-a451-e45453100a52",
+        "url": "https://app.notion.com/p/3f8c71b60183814fa451e45453100a52?pvs=204",
+        "source_response_path": "/home/dev/protocol-emulator-asic-qwen/evidence/tracking/g1-to-g4-history-2026-11-17/sources-g3/notion-g305-response.txt",
+        "page_last_edited_at": "2026-11-16T16:11:08.924Z",
+        "status_property": "Backlog",
+        "evidence_property": "",
+        "planned_start": "2026-11-18",
+        "planned_finish": "2026-11-20",
+        "schedule_is_actual_progress": false
+      },
+      "acceptance_text": "Reset-load-commit-start-execute-status works via external interface; checker verifies framing and timing; no testbench backdoor memory initialization is used for this acceptance test.",
+      "owner_acceptance": {
+        "status": "not_evidenced_in_fetched_G3_sources",
+        "note": "Backlog property is stale; narrative completion/self-review is not owner acceptance. G3 gate acceptance and CD-1/CD-2 sign-off remain requested in live stage/project pages."
+      },
+      "milestones": [
+        {
+          "recorded_date": "2026-11-10",
+          "description": "S1–S10 end-to-end plan drafted, explicit no-backdoor acceptance and independent wire/timing checker.",
+          "commits": [
+            {
+              "sha": "45a0a3aa7421ea228505910982e3441d0def320a",
+              "author_date": "2026-11-10T20:31:49+07:00",
+              "subject": "Draft G3.05 end-to-end test plan (S1..S10, no-backdoor, UART framing/timing checker) + work log [skip ci]"
+            }
+          ],
+          "source_paths": [
+            "docs/g305-end-to-end-test-plan-v0.1-draft.md",
+            "docs/work-log.md:1430"
+          ]
+        },
+        {
+          "recorded_date": "2026-11-15",
+          "description": "Initial B15 probe found P1 uart-max16 empty TX list, P2 zero BEGIN pin policy, P3 invalid CRC on READ_RX rejection. Preserved and corrected stimulus/checker scope; B16 fix belongs to G3.03.",
+          "commits": [
+            {
+              "sha": "a02d9177531a11156d9b245a3abbb03dd8d13a60",
+              "author_date": "2026-11-16T10:48:53+07:00",
+              "subject": "G3.06 checkpoint: integrated 8x4 PnR (0 DRC/LVS, STA closed all corners, 69.1% util) with corrective decisions CD-1/CD-2; G3.03 B15 constant CRC loop bound (19/19 re-verified); P3 probe: READ_RX rejection responses carry zeroed CRC (fix pending)"
+            }
+          ],
+          "source_paths": [
+            "docs/work-log.md:1747",
+            "evidence/G3/g305-end-to-end-2026-11-15/report.md:section 7",
+            "evidence/G3/g305-end-to-end-2026-11-15/PROGRESS.md"
+          ]
+        },
+        {
+          "recorded_date": "2026-11-16",
+          "description": "Re-froze B16 and closed 10/10 S1–S10, 171 CRC-checked frames. Parent re-run, no-backdoor scan, hash checks and independent UART VCD decode recorded. S2 chipsim managed-Icarus corroboration completed clean.",
+          "commits": [
+            {
+              "sha": "ba572ee4c32a32384bdc07397a6ff5f9607c6fe3",
+              "author_date": "2026-11-16T12:54:52+07:00",
+              "subject": "G3.03 B16: READ_RX rejection responses carry valid CRC (G1.03 fix found by G3.05 probe); suite now 20/20 incl. p01rx-reject; G3.06 checkpoint note: B16 post-dates phys-01 run (one-condition change, results stand)"
+            },
+            {
+              "sha": "eb3e4fcf9492401766c35f20c847f92b108006cf",
+              "author_date": "2026-11-16T23:10:13+07:00",
+              "subject": "G3.05 CLOSED: 10/10 end-to-end scenarios PASS on B16 DUT (171 frames, all CRC-checked, budgets met); parent-verified (manifest 100/100, independent re-run, RTL hash identity, no-backdoor scan, independent VCD UART decode 16/16) + chipsim corroboration (S2 on managed Icarus 12.0, job completed clean, VCD decode 16/16); work-log + .gitignore (G3.05 vvp)"
+            }
+          ],
+          "source_paths": [
+            "docs/work-log.md:1787",
+            "evidence/G3/g305-end-to-end-2026-11-15/report.md:sections 1–10",
+            "evidence/G3/g305-end-to-end-2026-11-15/chipsim-corroboration/result.json"
+          ]
+        }
+      ],
+      "current_evidence": [
+        {
+          "type": "saved_simulation_results",
+          "result": "10/10 saved verdicts pass; frames sum to 171. S2/S6/S7 independently decode 16-byte pin0 sequence; S8 reports no partial UART byte on TX-empty. Reset-mid-run, ena deassert and 65536-tick timeout have scenario evidence. Not re-run in this audit.",
+          "source_paths": [
+            "/home/dev/protocol-emulator-asic-qwen/evidence/tracking/g1-to-g4-history-2026-11-17/sources-g3/current-verdict-audit.json",
+            "evidence/G3/g305-end-to-end-2026-11-15/report.md"
+          ]
+        },
+        {
+          "type": "current_hash_audit",
+          "result": "100/100 historical manifest entries match; host hash matches current B16.",
+          "source_paths": [
+            "/home/dev/protocol-emulator-asic-qwen/evidence/tracking/g1-to-g4-history-2026-11-17/sources-g3/current-manifest-audit.json"
+          ]
+        },
+        {
+          "type": "saved_chip_sim_result",
+          "result": "S2 candidate 4a8c10a0-0262-4001-a61b-3b74dcb25fde job 1310fdd1-46b8-4320-a9bd-eeb5e88c1b1f completed, simulation.ok true, per saved result; parent recorded 24 frames/16 decoded bytes. This audit did not re-fetch live ChipSim job.",
+          "source_paths": [
+            "evidence/G3/g305-end-to-end-2026-11-15/chipsim-corroboration/result.json",
+            "evidence/G3/g305-end-to-end-2026-11-15/report.md:section 10"
+          ]
+        }
+      ],
+      "limitations": [
+        "Simulation at 20 MHz internal clock only; no real board/pad/silicon measurements or full general-protocol coverage. UART wire order is C128 MSB-first, 174-tick grid, not a claim of standard LSB-first UART compliance.",
+        "Report sections 1–9 say no chipsim (worker constraint); appended section 10 is later parent corroboration. Preserve chronology rather than treat as simultaneous contradictory execution.",
+        "STAT run_ticks is lossy (bits 0–4/8–12/16–20); exact 29113-tick result comes from the full terminal output tap, not faithful STATUS wire transmission. Other STATUS fields and UART wire decode are separately checked.",
+        "No-backdoor is a recorded static scan plus port-only loading evidence; it is not formal proof. Parent cross-check is independent of worker but still agent self-review.",
+        "Frozen copies may be B16 in current directories, but that does not change G3.06 run inputs from B15 to B16."
+      ],
+      "artifacts": [
+        "docs/g305-end-to-end-test-plan-v0.1-draft.md",
+        "evidence/G3/g305-end-to-end-2026-11-15/report.md",
+        "evidence/G3/g305-end-to-end-2026-11-15/out/",
+        "evidence/G3/g305-end-to-end-2026-11-15/scenarios/",
+        "evidence/G3/g305-end-to-end-2026-11-15/tb/",
+        "evidence/G3/g305-end-to-end-2026-11-15/rtl/",
+        "evidence/G3/g305-end-to-end-2026-11-15/chipsim-corroboration/",
+        "evidence/G3/g305-end-to-end-2026-11-15/manifest.sha256"
+      ],
+      "next_or_blocked": [
+        "Keep wire checks, terminal taps and STATUS payload claims distinct; preserve lossy tick-field limitation for owner review.",
+        "Live card has completion narrative but remains Backlog; owner G3 gate/CD acceptance not demonstrated."
+      ]
+    },
+    {
+      "id": "G3.06",
+      "title": "Run integrated implementation checkpoint",
+      "notion": {
+        "page_id": "3f8c71b6-0183-81e3-b539-dc8eeaf7fba5",
+        "url": "https://app.notion.com/p/3f8c71b6018381e3b539dc8eeaf7fba5?pvs=204",
+        "source_response_path": "/home/dev/protocol-emulator-asic-qwen/evidence/tracking/g1-to-g4-history-2026-11-17/sources-g3/notion-g306-response.txt",
+        "page_last_edited_at": "2026-11-16T06:07:03.783Z",
+        "status_property": "Backlog",
+        "evidence_property": "",
+        "planned_start": "2026-11-21",
+        "planned_finish": "2026-11-21",
+        "schedule_is_actual_progress": false
+      },
+      "acceptance_text": "Complete design remains within the qualified allocation and clock assumptions, or a documented corrective decision reopens architecture; no unsupported area/clock claim.",
+      "owner_acceptance": {
+        "status": "not_evidenced_in_fetched_G3_sources",
+        "note": "Backlog property is stale; narrative completion/self-review is not owner acceptance. G3 gate acceptance and CD-1/CD-2 sign-off remain requested in live stage/project pages."
+      },
+      "milestones": [
+        {
+          "recorded_date": "2026-11-10",
+          "description": "Integrated checkpoint plan drafted with 40% provisional utilization and zero-slew subcriteria; corrective-decision path required recorded review.",
+          "commits": [
+            {
+              "sha": "c4e293042f351fab1cf5f19b0670435f7ddd8894",
+              "author_date": "2026-11-10T21:18:36+07:00",
+              "subject": "Draft G3.06 integrated checkpoint plan and G3.07 stage review checklist (pre-gate) [skip ci]"
+            }
+          ],
+          "source_paths": [
+            "docs/g306-integrated-checkpoint-plan-v0.1-draft.md",
+            "docs/work-log.md:1518"
+          ]
+        },
+        {
+          "recorded_date": "2026-11-15",
+          "description": "First synthesis failed at Yosys.JsonHeader due nonconstant CRC loop bound. B15 constant bound with byte gating unblocked flow; original loader suite re-verified 19/19.",
+          "commits": [
+            {
+              "sha": "a02d9177531a11156d9b245a3abbb03dd8d13a60",
+              "author_date": "2026-11-16T10:48:53+07:00",
+              "subject": "G3.06 checkpoint: integrated 8x4 PnR (0 DRC/LVS, STA closed all corners, 69.1% util) with corrective decisions CD-1/CD-2; G3.03 B15 constant CRC loop bound (19/19 re-verified); P3 probe: READ_RX rejection responses carry zeroed CRC (fix pending)"
+            }
+          ],
+          "source_paths": [
+            "evidence/G3/g306-integrated-checkpoint-2026-11-15/PROGRESS.md",
+            "evidence/G3/g303-2026-11-12/PROGRESS.md"
+          ]
+        },
+        {
+          "recorded_date": "2026-11-15",
+          "description": "B15 phys-01 completed 72 steps with DRC/LVS/antenna/PDN zero; setup/hold/cap closed across 3 corners. 69.1% utilization and 7 slow-corner slew violate two original subcriteria; CD-1/CD-2 recorded, routed for owner sign-off.",
+          "commits": [
+            {
+              "sha": "a02d9177531a11156d9b245a3abbb03dd8d13a60",
+              "author_date": "2026-11-16T10:48:53+07:00",
+              "subject": "G3.06 checkpoint: integrated 8x4 PnR (0 DRC/LVS, STA closed all corners, 69.1% util) with corrective decisions CD-1/CD-2; G3.03 B15 constant CRC loop bound (19/19 re-verified); P3 probe: READ_RX rejection responses carry zeroed CRC (fix pending)"
+            }
+          ],
+          "source_paths": [
+            "evidence/G3/g306-integrated-checkpoint-2026-11-15/checkpoint-report.md",
+            "docs/work-log.md:1747"
+          ],
+          "date_note": "Run/report date Nov 15; commit author timestamp Nov 16 +07:00."
+        },
+        {
+          "recorded_date": "2026-11-16",
+          "description": "B16 post-dates physical run; checkpoint note retained, no B16 physical rerun evidenced. Later stage review carries B16 as implementation revision and B15 physical limitation.",
+          "commits": [
+            {
+              "sha": "ba572ee4c32a32384bdc07397a6ff5f9607c6fe3",
+              "author_date": "2026-11-16T12:54:52+07:00",
+              "subject": "G3.03 B16: READ_RX rejection responses carry valid CRC (G1.03 fix found by G3.05 probe); suite now 20/20 incl. p01rx-reject; G3.06 checkpoint note: B16 post-dates phys-01 run (one-condition change, results stand)"
+            },
+            {
+              "sha": "c48521a633ed8db9c6950442ef6d7257d3c1158e",
+              "author_date": "2026-11-16T23:20:39+07:00",
+              "subject": "G3.07 stage review record v1.0: G3 stage review PASS (self-review, recorded limitation) — checklist G3.01 176/176, G3.02 36/36, G3.03 20/20 (B16 note), G3.04 40/40, G3.05 10/10, G3.06 met with CD-1/CD-2; four separate status reports (hardware/software/verification/physical); B16 implementation revision + interface compatibility record; limitations register (9) + required changes (CD sign-off, RSK/ADR state, G4 prerequisites)"
+            }
+          ],
+          "source_paths": [
+            "docs/g307-stage-review-record-v1.0.md:sections 6, 9",
+            "evidence/G3/g306-integrated-checkpoint-2026-11-15/input-manifest.json"
+          ]
+        }
+      ],
+      "current_evidence": [
+        {
+          "type": "saved_physical_results",
+          "result": "72/72 reports: 0 flow errors, route+Magic DRC 0, LVS 0; setup WNS +27.7597/+18.9006/+3.6222 ns (fast/typ/slow), hold +0.1451/+0.4570/+1.0224 ns, zero setup/hold/cap; 7 slew violations at slow. 54,534 stdcells / 835,306 um² = 69.1% core, 8.42 mW tool-estimate.",
+          "source_paths": [
+            "evidence/G3/g306-integrated-checkpoint-2026-11-15/reports/sta-postpnr-summary.rpt",
+            "evidence/G3/g306-integrated-checkpoint-2026-11-15/reports/metrics.json",
+            "evidence/G3/g306-integrated-checkpoint-2026-11-15/checkpoint-report.md"
+          ]
+        },
+        {
+          "type": "current_input_identity",
+          "result": "Actual physical project src/g303_nibble_host.sv still SHA e54ec5370eb3bbd0a41658266a5a4b3be4809922df8de0f848666033907a8c46 (B15), matching frozen input-manifest. B16 SHA 08699ef5... is not the run input. Physical directory exists; full 2.8 GB run contents not revalidated.",
+          "source_paths": [
+            "/home/dev/protocol-emulator-asic-g3-physical/g306-integrated-20261115/c128/src/g303_nibble_host.sv",
+            "evidence/G3/g306-integrated-checkpoint-2026-11-15/input-manifest.json",
+            "/home/dev/protocol-emulator-asic-qwen/evidence/tracking/g1-to-g4-history-2026-11-17/sources-g3/physical-run-host-B15.sv"
+          ]
+        },
+        {
+          "type": "current_hash_audit",
+          "result": "11/11 report manifest entries match; none missing.",
+          "source_paths": [
+            "/home/dev/protocol-emulator-asic-qwen/evidence/tracking/g1-to-g4-history-2026-11-17/sources-g3/current-manifest-audit.json"
+          ]
+        }
+      ],
+      "limitations": [
+        "Synthesized/routed screening evidence on B15 only. 49.995 ns / 20,002,000 Hz screening is not a silicon or final 50 ns release signoff.",
+        "Original 40% and zero-slew subcriteria are NOT met. Recorded corrective decisions are not owner-approved acceptance in fetched sources.",
+        "Formal card dependency G3.05; actual physical run/report predates G3.05 closure and B16. This chronology is exposed, not inferred as compliant dependency ordering.",
+        "Stage-review shorthand that current frozen copies are B16/hash-identical does not alter B15 run provenance. No area/timing equivalence of B16 is established by the one-condition-change rationale.",
+        "Full run directory is local-only outside active repo; reports/hashes are local evidence snapshots, not a full committed GDS artifact bundle."
+      ],
+      "artifacts": [
+        "docs/g306-integrated-checkpoint-plan-v0.1-draft.md",
+        "evidence/G3/g306-integrated-checkpoint-2026-11-15/checkpoint-report.md",
+        "evidence/G3/g306-integrated-checkpoint-2026-11-15/input-manifest.json",
+        "evidence/G3/g306-integrated-checkpoint-2026-11-15/reports/",
+        "evidence/G3/g306-integrated-checkpoint-2026-11-15/manifest.sha256",
+        "/home/dev/protocol-emulator-asic-g3-physical/g306-integrated-20261115/c128/runs/phys-01"
+      ],
+      "next_or_blocked": [
+        "Owner must decide CD-1/CD-2 and G3 gate; no acceptance is created by publication.",
+        "Future separately authorized physical work: slew reduction and matching-revision B16 checkpoint; historical report calls B16 rerun optional hygiene, not proof already done.",
+        "No constraints/area objective changed by this audit. Recorded historical CD-1 retired 40%; CD-2 did not relax constraints."
+      ],
+      "corrective_decisions": [
+        {
+          "id": "CD-1",
+          "recorded_decision": "Retire provisional 40% objective; binding criterion is DRC-clean converged 8x4 allocation fit, met. Record 69.1% integrated baseline. ADR-001/ADR-003 not reopened; no allocation/architecture change.",
+          "owner_signoff": "not_evidenced; live G3.06/stage/project pages still request sign-off",
+          "limitation": "Plan originally framed corrective path as reopening architecture; actual record uses objective retirement without reopening. Audit reports the difference, does not approve the waiver."
+        },
+        {
+          "id": "CD-2",
+          "recorded_decision": "Accept 7 nom_slow max-slew violations with note; G4 physical-optimization target; no constraint relaxation.",
+          "owner_signoff": "not_evidenced; live pages request sign-off",
+          "limitation": "Not zero-slew/complete physical signoff; no silicon-speed claim."
+        }
+      ]
+    },
+    {
+      "id": "G3.07",
+      "title": "Review the programmable implementation",
+      "notion": {
+        "page_id": "3f8c71b6-0183-81b4-b7e8-f60fd585a136",
+        "url": "https://app.notion.com/p/3f8c71b6018381b4b7e8f60fd585a136?pvs=204",
+        "source_response_path": "/home/dev/protocol-emulator-asic-qwen/evidence/tracking/g1-to-g4-history-2026-11-17/sources-g3/notion-g307-response.txt",
+        "page_last_edited_at": "2026-11-16T16:21:29.745Z",
+        "status_property": "Backlog",
+        "evidence_property": "",
+        "planned_start": "2026-11-22",
+        "planned_finish": "2026-11-22",
+        "schedule_is_actual_progress": false
+      },
+      "acceptance_text": "Stage checklist reviewed; hardware, software, verification and physical status reported separately; known limitations and required changes recorded.",
+      "owner_acceptance": {
+        "status": "not_evidenced_in_fetched_G3_sources",
+        "note": "Backlog property is stale; narrative completion/self-review is not owner acceptance. G3 gate acceptance and CD-1/CD-2 sign-off remain requested in live stage/project pages."
+      },
+      "milestones": [
+        {
+          "recorded_date": "2026-11-10",
+          "description": "Stage-review checklist drafted with per-WP acceptance rows and separate hardware/software/verification/physical reports plus limitations and changes.",
+          "commits": [
+            {
+              "sha": "c4e293042f351fab1cf5f19b0670435f7ddd8894",
+              "author_date": "2026-11-10T21:18:36+07:00",
+              "subject": "Draft G3.06 integrated checkpoint plan and G3.07 stage review checklist (pre-gate) [skip ci]"
+            }
+          ],
+          "source_paths": [
+            "docs/g307-stage-review-checklist-v0.1-draft.md",
+            "docs/work-log.md:1518"
+          ]
+        },
+        {
+          "recorded_date": "2026-11-16",
+          "description": "Stage review record v1.0 executed: PASS with self-review limitation, B16 implementation/interface record and CD-1/CD-2. Recommendation is owner acceptance; gate/property change remains owner action.",
+          "commits": [
+            {
+              "sha": "c48521a633ed8db9c6950442ef6d7257d3c1158e",
+              "author_date": "2026-11-16T23:20:39+07:00",
+              "subject": "G3.07 stage review record v1.0: G3 stage review PASS (self-review, recorded limitation) — checklist G3.01 176/176, G3.02 36/36, G3.03 20/20 (B16 note), G3.04 40/40, G3.05 10/10, G3.06 met with CD-1/CD-2; four separate status reports (hardware/software/verification/physical); B16 implementation revision + interface compatibility record; limitations register (9) + required changes (CD sign-off, RSK/ADR state, G4 prerequisites)"
+            }
+          ],
+          "source_paths": [
+            "docs/g307-stage-review-record-v1.0.md",
+            "docs/work-log.md:1823"
+          ]
+        },
+        {
+          "recorded_date": "2026-11-17",
+          "description": "Documentation-only retrospective audits live G3 State Planned/all WPs Backlog, saved test results, manifest gaps, B15 vs B16 and pending owner decisions. No new acceptance or test rerun.",
+          "commits": [],
+          "source_paths": [
+            "/home/dev/protocol-emulator-asic-qwen/evidence/tracking/g1-to-g4-history-2026-11-17/g3-history.md",
+            "/home/dev/protocol-emulator-asic-qwen/evidence/tracking/g1-to-g4-history-2026-11-17/g3-history.json"
+          ]
+        }
+      ],
+      "current_evidence": [
+        {
+          "type": "review_artifact",
+          "result": "Record exists with 6 prior-WP checklist rows, four separate status reports, B16 revision/interface compatibility, 9 known limitations and required changes. Disposition is an agent self-review PASS/recommendation, not independent human certification.",
+          "source_paths": [
+            "docs/g307-stage-review-record-v1.0.md"
+          ]
+        },
+        {
+          "type": "live_tracker_read",
+          "result": "G3 stage State Planned; G3.01–G3.07 Status Backlog; all Evidence properties empty. Later content says COMPLETE/PASS but requests owner acceptance, CD sign-off and UI sync. G3.02–04 individual cards remain preparation-only.",
+          "source_paths": [
+            "/home/dev/protocol-emulator-asic-qwen/evidence/tracking/g1-to-g4-history-2026-11-17/sources-g3/notion-capture-index.json",
+            "/home/dev/protocol-emulator-asic-qwen/evidence/tracking/g1-to-g4-history-2026-11-17/sources-g3/notion-stage-content.md",
+            "/home/dev/protocol-emulator-asic-qwen/evidence/tracking/g1-to-g4-history-2026-11-17/sources-g3/notion-g307-content.md",
+            "/home/dev/protocol-emulator-asic-qwen/evidence/tracking/g1-to-g4-history-2026-11-17/sources-g3/notion-local-protocol-asic-content.md"
+          ]
+        }
+      ],
+      "limitations": [
+        "Reviewer is dev agent/Prime Agent self-review with separately authored checkers and toolchain cross-checks; explicitly not independent human approval. RSK-009 human-review concern is a historical standing item.",
+        "Record’s all-claims/current-hash shorthand is limited by present G3.01 missing traces/stale matrix hash, G3.03 stale close manifest/headline, and B15 physical run. This audit appends these findings, does not rewrite the review.",
+        "No current owner G3 gate acceptance or CD-1/CD-2 sign-off found in fetched live stage/WP/project sources. Do not infer acceptance from later G4 engineering work.",
+        "ADR-001/002/003 Proposed in Notion review notes versus repo accepted/G2 owner acceptance is property synchronization/history, not a fresh rejected architecture. This audit did not fetch all ADR/risk pages and does not assert current risk register counts."
+      ],
+      "artifacts": [
+        "docs/g307-stage-review-checklist-v0.1-draft.md",
+        "docs/g307-stage-review-record-v1.0.md",
+        "docs/work-log.md:1823",
+        "/home/dev/protocol-emulator-asic-qwen/evidence/tracking/g1-to-g4-history-2026-11-17/sources-g3/notion-stage-content.md",
+        "/home/dev/protocol-emulator-asic-qwen/evidence/tracking/g1-to-g4-history-2026-11-17/sources-g3/notion-g307-content.md"
+      ],
+      "next_or_blocked": [
+        "Parent publishes append-only G3 history; owner decides gate/CD acceptance and record-property sync.",
+        "No engineering work is authorized by this report; current G4 work/limits belong to the separate G4 audit.",
+        "Preserve all prior reports, failed attempts, historical counts and source response snapshots."
+      ]
+    }
+  ]
+}

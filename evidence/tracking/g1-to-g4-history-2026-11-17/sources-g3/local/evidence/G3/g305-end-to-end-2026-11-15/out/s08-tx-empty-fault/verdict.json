@@ -1,0 +1,34 @@
+{
+ "scenario": "s08-tx-empty-fault",
+ "pass": true,
+ "errors": [],
+ "frames": 10,
+ "budgets": 10,
+ "runstarts": [
+  251
+ ],
+ "linkblocks": [],
+ "waitends": {
+  "fault": {
+   "wt": 21,
+   "running": 0,
+   "done": 0,
+   "fault": 1,
+   "ticks": 19,
+   "tx": 0,
+   "rx": 0,
+   "reason": 22
+  }
+ },
+ "pins": {
+  "post-fault": {
+   "oe": 0,
+   "val": 0,
+   "raw": "11111111",
+   "run": 0,
+   "alert": 1,
+   "hrdy": 1,
+   "rval": 0
+  }
+ }
+}

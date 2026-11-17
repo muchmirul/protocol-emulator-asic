@@ -1,0 +1,42 @@
+commit a02d9177531a11156d9b245a3abbb03dd8d13a60
+Author: GitHub Copilot <copilot@github.com>
+Date:   Mon Nov 16 10:48:53 2026 +0700
+
+    G3.06 checkpoint: integrated 8x4 PnR (0 DRC/LVS, STA closed all corners, 69.1% util) with corrective decisions CD-1/CD-2; G3.03 B15 constant CRC loop bound (19/19 re-verified); P3 probe: READ_RX rejection responses carry zeroed CRC (fix pending)
+
+diff --git a/evidence/G3/g303-2026-11-12/rtl/g303_nibble_host.sv b/evidence/G3/g303-2026-11-12/rtl/g303_nibble_host.sv
+index d47a394..80c5cc0 100644
+--- a/evidence/G3/g303-2026-11-12/rtl/g303_nibble_host.sv
++++ b/evidence/G3/g303-2026-11-12/rtl/g303_nibble_host.sv
+@@ -161,9 +161,13 @@ module g303_nibble_host #(parameter integer IMAGE_BYTES=256)(
+   reg [15:0] c;
+   begin
+    c = 16'hFFFF;
+-   for(i = 0; i < nbytes; i = i + 1) begin
+-    for(b = 7; b >= 0; b = b - 1) begin
+-     c = (c[15] ^ data[8*i + b]) ? (c << 1) ^ 16'h1021 : (c << 1);
++   // B15: constant loop bound (yosys proc pass); gate on nbytes so
++   // bytes >= nbytes are skipped — behavior identical to the old bound.
++   for(i = 0; i < 31; i = i + 1) begin
++    if (i < nbytes) begin
++     for(b = 7; b >= 0; b = b - 1) begin
++      c = (c[15] ^ data[8*i + b]) ? (c << 1) ^ 16'h1021 : (c << 1);
++     end
+     end
+    end
+    crc16 = c;
+@@ -177,9 +181,11 @@ module g303_nibble_host #(parameter integer IMAGE_BYTES=256)(
+   reg [15:0] c;
+   begin
+    c = init;
+-   for(i = 0; i < nbytes; i = i + 1) begin
+-    for(b = 7; b >= 0; b = b - 1) begin
+-     c = (c[15] ^ data[8*i + b]) ? (c << 1) ^ 16'h1021 : (c << 1);
++   for(i = 0; i < 31; i = i + 1) begin
++    if (i < nbytes) begin
++     for(b = 7; b >= 0; b = b - 1) begin
++      c = (c[15] ^ data[8*i + b]) ? (c << 1) ^ 16'h1021 : (c << 1);
++     end
+     end
+    end
+    crc16_ext = c;

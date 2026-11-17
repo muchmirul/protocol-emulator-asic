@@ -1,0 +1,149 @@
+Here is the result of "fetch" for the Page with URL https://app.notion.com/p/3f8c71b6018381ce8f30c864e1a7149e as of 2026-11-10T05:28:56.055Z:
+<page url="https://app.notion.com/p/3f8c71b6018381ce8f30c864e1a7149e">
+<ancestor-path>
+<parent-data-source url="collection://7ad58721-c149-4291-a23b-aeecb6cf597d" name="Engineering Work Packages"/>
+<ancestor-2-database url="https://app.notion.com/p/8903aad93c1648faa6995569b2bbfedb" title="Engineering Work Packages"/>
+<ancestor-3-page url="https://app.notion.com/p/3f8c71b601838010ae3ef3553fc58c54" title="Development Framework"/>
+<ancestor-4-page url="https://app.notion.com/p/3e2c71b601838115a9b3d4a8e4f0e326" title="Jane Street ASIC Challenge — Protocol-Emulator Curriculum & Exercises"/>
+<ancestor-5-page url="https://app.notion.com/p/3adc71b6018381edb10ae32704e37393" title="self note"/>
+</ancestor-path>
+<properties>
+{"Acceptance":"Conditional responses, repeated start, stretching and runtime input dependencies are evaluated; configuration storage and control overhead are included.","Dependency IDs":"G2.01","Estimate h":6,"Evidence":"https://app.notion.com/p/3f8c71b60183814089b5f88f87d82319","Gate critical":"__YES__","Output":"Configuration semantics, sequencer model and actual baseline protocol configurations.","Owner":["user://39bd872b-594c-81e0-964f-0002fcb402bc"],"Priority":"P0 Baseline","Problem":"Configurable peripherals may reduce execution cost but fail conditional protocol behavior.","Requirements":["https://app.notion.com/p/3f8c71b60183814d8475ddd2aa4518c2","https://app.notion.com/p/3f8c71b6018381a1a03df49cc025cda9"],"Stage":["https://app.notion.com/p/3f8c71b60183816898a8dad3876e1550"],"Status":"In progress","Task":"G2.04 — Model and map candidate C: timer/shifter sequencer","Task ID":"G2.04","Track":"Architecture","date:Finish:is_datetime":0,"date:Finish:start":"2026-11-01","date:Start:is_datetime":0,"date:Start:start":"2026-10-31","url":"https://app.notion.com/p/3f8c71b6018381ce8f30c864e1a7149e"}
+</properties>
+<iconMetadata>null</iconMetadata>
+<content>
+<b>2026-11-10 (G2.04 progress — C128 extended behavior tests: PASS, acceptance items evidenced)</b>
+
+- Re-checked G2.04 acceptance against the recorded items: the five baseline mappings (UART TX/RX, SPI0, SPI3, I2C 100/400 kHz) were already complete; this increment covers the remaining behavior items: <b>conditional responses, repeated START, clock stretching, runtime input dependencies, configuration storage and control overhead</b> — all now have evidence.
+- Assembler constraint: C128 v0 programs are capped at 16 rows; all extended programs fit by design (15 / 13 / 15 rows).
+- <b>Repeated START — PASS</b> (<code>i2c-rs/</code>, 100 kHz, 15 rows): START -> byte 0x05 + ACK -> repeated START (SDA 1->0 while SCL High) -> byte 0xA4 -> STOP after the 8th bit. Wire: 3 SDA-while-SCL-High edges (S,S,P), byte period 1779t; TERMINAL done=1 fault=0 reason=01 ticks=3499; PEER OK bytes=2 starts=2 stops=1.
+- <b>Clock stretching — PASS</b> (<code>i2c-stretch/</code>, 400 kHz, 13 rows): DUT parks on WAIT(cond=SCL High, N=0) with LIMITABS(100000) while the peer holds SCL Low 500 ticks on the ACK cycle. Wire: SCL-Low stretch window exactly 500t; TERMINAL done=1 fault=0 reason=01 ticks=1521 (no limit fault); PEER OK bytes=2 starts=1 stops=1.
+- <b>Conditional NACK/ACK — PASS, both runs</b> (<code>i2c-nack/{ack,nack}/</code>, 400 kHz, 15 rows): SDA release + CMP(SDA -> flag=ACK) + BRANCH. ACK run takes the STOP path (CAP 0=05, STOP, TERMINAL reason=01 ticks=676); NACK run aborts (no STOP, run ends SCL High/SDA High, TERMINAL reason=02 ticks=596). DUT control flow depends on the peer's runtime pin input (conditional response / runtime input dependency).
+- <b>Configuration storage and control overhead — documented</b> (<code>cycle-budget.md</code>): image 128/256 B (all programs \<= 16 rows), tx/rx mem 16 B each, 32 b static pin config, 14 b arm config, \~366 b DUT control state + \~300 b serial-payload state, host protocol 21+N ticks (149 for a 128 B image).
+- Every test: native iverilog/vvp run + independent Python checker (VCD wire analysis + log assertions) + chipsim supporting run (ok=true, identical results). Evidence: <code>evidence/G2/g204-candidate-c-2026-11-09/{i2c-rs,i2c-stretch,i2c-nack}/</code> + <code>*-chipsim/run-1/</code> + <code>cycle-budget.md</code> extended sections.
+- Status: all recorded G2.04 acceptance items now have evidence. Remaining: owner review of the mapping evidence; then G2.05 (physical experiments), G2.06 (cost comparison / provisional architecture selection), G2.07 (architecture review) per their Notion scopes.
+
+<b>Progress 2026-11-10 — C128 I2C master 100/400 kHz: PASS (native + chipsim + checker); C128 protocol mapping complete</b>
+
+- C128 I2C 100 kHz and 400 kHz master mapping verified on the 16-row / 256-byte image budget using the assembler's microcoded BYTE record (TX\_REQ+TX\_LOAD+SDA-drive in one row; literal load+drive in one row).
+- Wire: SCL/uio0 Low-drive/release only, SDA/uio1 on the open-drain serial route (mode 2), pull-ups, MSB-first, 8 data SCL cycles + 1 ACK cycle per byte. 100 kHz: SCL period 200 ticks, byte period 1737, run\_ticks=27971. 400 kHz: SCL period 50, byte period 537, run\_ticks=8771.
+- Result (both rates): 16/16 peer CAP == TX pattern, 16/16 RXREAD == 00, TERMINAL done=1 fault=0 reason=01 tx=16 rx=16; edge-driven behavioral I2C slave peer (re-START handling: the DUT pin init produces an empty START/STOP pair before the real START - documented).
+- Independent VCD checkers PASS (START/STOP counts, 128 data SCL-High windows, 16 ACK windows, per-byte rhythm, byte period). Chipsim supporting runs ok=true with identical results for both rates.
+- Evidence: evidence/G2/g204-candidate-c-2026-11-09/\{i2c100, i2c400\} (+ -chipsim/run-1), [cycle-budget.md](http://cycle-budget.md) I2C sections.
+- G2.04 status: UART TX PASS, UART RX PASS, SPI0 PASS, SPI3 PASS, I2C 100/400 kHz PASS. All five C128 protocol mappings modeled and simulated. Next: owner review of C128 mapping evidence; fetch G2.05-G2.07 scope.
+
+<b>2026-11-10 — G2.04 C128 SPI mode 3 @ 1 MHz full-duplex (16 bytes): PASSED (native + chipsim + checker).</b>
+
+- Result: 16/16 CAP == TX pattern <code>[00 ff a5 5a 0f f0 81 7e 3c c3 55 aa 01 fe 2d d2]</code>, 16/16 RXREAD == MISO pattern (<code>0x80+k</code>), TERMINAL done=1 fault=0 reason=01 tx=16 rx=16 ticks=5353, no REJECT. Chipsim run-1 ok=true with identical result.
+- Evidence: <code>evidence/G2/g204-candidate-c-2026-11-09/spi3/</code> (program.json, image.hex, tb\_c128\_[spi3.sv](http://spi3.sv), native.log, trace.vcd, <code>check_c128_spi3.py</code> — checker PASS incl. VCD wire timing: 128 SCK falling + 128 rising edges in 16 CSn-Low windows, intra-byte fall gap 20 ticks = 1 MHz, inter-byte 191 with SCK idle High) + <code>spi3-chipsim/run-1/</code>.
+- Mapping: 16-row program — mode-3 deltas vs SPI0: PHASE pair halves swapped (P0 = SCK Low + MISO sample at entry, P1 = SCK High + MOSI drive at entry), extra DRIVE row sets MOSI = bit 7 before the first SCK fall, initial SCK High (initial\_value=0x0b). Byte period 331 ticks (8 rows × 19 + 160 PHASE); peer samples MOSI on falling edges and drives MISO on rising edges (bit 8k at CSn fall, bits 8k+1..8k+7 on rises 1..7).
+- Status: C128 UART TX PASS + UART RX PASS + SPI0 PASS + <b>SPI3 PASS</b>. C128 now covers all four internal-baseline serial modes for UART and SPI. Next: I2C 100/400 kHz on C128.
+
+<b>2026-11-10 — G2.04 C128 SPI mode 0 @ 1 MHz full-duplex (16 bytes): PASSED (native + chipsim + checker).</b>
+
+- Result: 16/16 CAP == TX pattern <code>[00 ff a5 5a 0f f0 81 7e 3c c3 55 aa 01 fe 2d d2]</code>, 16/16 RXREAD == MISO pattern (<code>0x80+k</code>), TERMINAL done=1 fault=0 reason=01 tx=16 rx=16 ticks=5049, no REJECT. Chipsim run-1 ok=true with identical result.
+- Evidence: <code>evidence/G2/g204-candidate-c-2026-11-09/spi0/</code> (program.json, image.hex, tb\_c128\_[spi0.sv](http://spi0.sv), native.log, trace.vcd, <code>check_c128_spi0.py</code> — checker PASS incl. VCD wire timing: 128 SCK rising edges, 16 CSn-Low windows span 236, intra-byte rise gap 20 ticks = 1 MHz on the wire) + <code>spi0-chipsim/run-1/</code>.
+- Mapping: 16-row program — ROUTE(MOSI, arg=41) / LSET L1=16 / GPIO CSn Low / TX\_REQ / TX\_LOAD(collect=1) / PHASE 16 pairs (rm1=7, dir=0, src=obs\[2\]=MISO; P0 = SCK Low + MOSI drive via route, P1 = SCK High + MISO sample+shift; 10 ticks each) / GPIO CSn High / RX\_PUSH / NOP commit-carrier / LOOP / pad / END. Byte period 312 ticks (7 rows × 19 + 160 PHASE); initial pin params initial\_value=0x0a, initial\_oe=0x0b, drive\_allow=0x0b.
+- Semantics established: pin\_cmd (selected\_phase\[12:11\] and row exit\_cmd) is 0=none, 1=drive Low, 2=drive High, 3=<b>release</b> — the first SPI0 attempt used 3 for SCK Low, SCK floated to the pull-up and the peer saw no edges (RXREAD all 0xff); fixed with pin\_cmd=1. TB-side lessons (image \$fopen load, 8-bit index arithmetic, peer MISO schedule per CS window) documented in <code>cycle-budget.md</code> (C128 SPI0 section) and work-log.
+- Status: C128 UART TX PASS + UART RX PASS + SPI0 PASS. Next: C128 SPI3, then I2C 100/400 kHz.
+
+<b>2026-11-10 — G2.04 C128 UART RX 115200 (16 bytes): PASSED (native + chipsim + checker).</b>
+
+- Result: 16/16 RXREAD == expected <code>[00 ff a5 5a 0f f0 81 7e 3c c3 55 aa 01 fe 2d d2]</code>, TERMINAL done=1 fault=0 reason=01 rx=16 ticks=28083, no REJECT. Chipsim run-1 ok=true with identical result.
+- Evidence: <code>evidence/G2/g204-candidate-c-2026-11-09/uart-rx/</code> (program.json, image.hex, tb, native.log, trace.vcd, <code>check_c128_uart_rx.py</code> — checker PASS incl. VCD peer-grid 174/1740) + <code>uart-rx-chipsim/run-1/</code>.
+- Mapping: 16-row program — WAIT\_start with N=155 aligns the single 8-pair PHASE row so its entry lands exactly on the bit-0 edge; PHASE samples b0..b7 at bit centers (sample\_at=87 of 174-tick phases, src=obs\[0\], dir=0); WAIT\_stop N=2; RX\_PUSH; NOP commit-carrier; LIT\_LOAD rearm (collect=1); LOOP.
+- Semantics established from <code>g2_c128.sv</code>/<code>g2_ac_serial_payload.sv</code>: PHASE machine runs even pair counts only (2×(repeat\_minus\_one+1)); WAIT success at first\_true+N; LIT\_LOAD illegal while collect/rx-pending set (commit row required after RX\_PUSH); dir=0 + MSB-first peer stores the byte as sent (consistent with the C128 UART TX MSB-first wire convention).
+- First attempt faulted raw\_illegal (1-pair residual PHASE row + 16-pair bit row → nbit overflow); root cause and fix documented in <code>cycle-budget.md</code> (C128 RX section) and work-log.
+- Status: C128 UART TX PASS + UART RX PASS. Next: C128 SPI 0/3 @1 MHz, then I2C 100/400 kHz.
+
+## G2.04 progress — C128 UART TX 115200 baseline mapping — <date start="2026-11-09" />
+
+<b>C128 UART TX 115200 8N1 (MSB-first) baseline mapping: PASS</b> (native + chipsim supporting run + independent checker). 16-row / 256 B image (full image) program: ROUTE, LIT/DRIVE start, WAIT 60, TX\_REQ/TX\_LOAD, PHASE 8x174 (drive shift\[7\] + serial shift per phase, MSB-first), LIT 0x80/DRIVE stop, WAIT 136, LOOP, END reason 0x01. Measured C128 timing: 19 ticks/row fetch; data bits exactly 174 ticks apart (114,942.5 baud, -0.228%); byte period 1816 ticks; start bit 155 ticks (212 on byte 0, where the route-on edge is the start); stop bit 231 ticks. Result: 16/16 captured bytes equal the TX pattern, 16/16 stop bits, TERMINAL done=1 fault=0 reason=01 tx=16 ticks=29113; chipsim run-1 identical (ok=true).
+
+Evidence: <code>evidence/G2/g204-candidate-c-2026-11-09/uart-tx/</code> (program.json, image.hex, tb\_c128\_uart\_[tx.sv](http://tx.sv), native.log, trace.vcd, check\_c128\_uart\_[tx.py](http://tx.py)), <code>uart-tx-chipsim/run-1/</code>, <code>cycle-budget.md</code>; work-log entry appended.
+
+Bugs fixed during bring-up: stop-bit literal must be 0x80 in MSB-first (LIT 1 drives shift\[7\]=0); the TB peer assembled bytes LSB-first (bit-reversing non-palindromic bytes) and was corrected to MSB-first; LIMITABS (absolute from t=0) is not loop-safe — LIMITEVT (E+arg) is used instead.
+
+Remaining G2.04 scope: C128 UART RX, SPI and I2C mappings; repeated-start/stretch coverage; the known Fast-I2C descriptor-boundary conflict. No property, acceptance, or other-card changes are claimed by this increment.
+
+## Current progress reconciliation — <date start="2026-11-09" />
+
+<b>Status: In progress. G2.01 dependency: Done.</b> C128 now has29 passing selected finite native cases (7014 paired edges,130 accepted pulses), including actual resident PHASE/BYTE, ORIGIN0/1, gates, repeats/tails, static/bounds rejection and committed-prefix cancellation. Its actual2,000,000-oldRUN-edge watchdog, separately bound post-run check, direct accepted-consumption/VCD checks and synchronous startup audit pass. The earlier six-case-only cutoff is historical. Full baseline mappings, repeated-start/stretch workload coverage and the known C Fast-I2C descriptor-boundary conflict remain unfinished.
+
+Evidence and scope: <mention url="https://app.notion.com/p/3f8c71b60183814089b5f88f87d82319">G2.01 — Define candidate semantics and evaluation harness</mention>, local <code>evidence/G2/g201-completion-2026-11-09/completion-report.md</code>, <code>requirement-disposition.json</code> and <code>completion-evidence-audit-v1.json</code>. G2.01 is Done within its finite semantics/harness scope; this card’s Output/Acceptance and remaining work are unchanged. G2 remains Blocked/unpassed. Earlier checkpoints below retain their original cutoffs and qualifications; no failed result is relabeled. This reconciliation runs no simulation or physical build.
+
+## Kanban progress reconciliation — <date start="2026-11-06" />
+
+Limited implementation progress exists: corrected C128 has six fresh frozen checker passes (164,916 checks, 624 paired edges, 76 raw callbacks), including scalar smoke and five narrow safety cases. This does not establish full PHASE/BYTE execution, conditional repeated-start/stretch mappings or baseline acceptance. Raw-consume false metadata is contradicted in four C narrow cases and is not directly enforced by the checker; complete declared narrow-case acceptance is withheld. Known Fast-I2C descriptor-boundary conflict remains. Current A/C execution/preparation grants are empty under postrun HOLD; this status update grants no new work.
+
+Local evidence: <code>evidence/G2/g201-option2-execution-2026-11-04/README.md</code>, <code>reports/fresh-minimal-repair-test-results.md</code>, and <code>execution-integration/minimal-repair-retest/narrow-results-review.md</code>.
+
+Governing detailed progress and qualifications: <mention url="https://app.notion.com/p/3f8c71b60183814089b5f88f87d82319">G2.01 — Define candidate semantics and evaluation harness</mention>. Partial-work status does not waive G2.01 or this card’s existing dependencies, Output or Acceptance. Read/hash-only reconciliation; no new simulation/build, semantic change or numerical-constant change.
+
+## Owner semantic decisions — C ORIGIN0 and A/C static-invalid timing
+
+Owner answers to the two G2.01 runtime questions: “1. i think for high reliability peformance chip, fault immediately is better.” and “2. reject known immediatlely, we put observability after actions reactions”. Governing decision and exact scope: <mention url="https://app.notion.com/p/3fdc71b601838188b94dd4a0235247f6">All Theses — Core Convictions and Development Rules</mention>.
+
+C PHASE ORIGIN0 faults on the first clock edge strictly after a missed enabled event/end, even if the gate remains false; no catch-up. Gate recognition at equality may permit an on-time event/transition only if no earlier enabled deadline was missed. A/C rejects known static encoding/reserved-field/target/bounds errors immediately once a complete resident record is OLD held-valid, including Now\<D; dynamic guards remain eligible-edge. Old-state guards and global veto precede atomic commit; observability records resulting state/reactions afterward without permitting effects before a known fault. Preserve paired pre/post traces and immediate resolved pin callbacks. Existing STOP/expiry/reason arbitration and independent limits remain unchanged.
+
+Both timing questions are now resolved, but separate A/C consumers and loaded execution tests remain unfinished. No new native test, physical qualification or G1 numerical change is claimed. G2.01 stays In progress; this page's properties and later mapping acceptance remain unchanged. Earlier pending timing notes are historical. Local decision pointer: <code>evidence/G2/g201-option2-execution-2026-11-04/owner-C-origin0-decision.md</code>.
+
+## Owner completion decision — option 2 — <date start="2026-11-03" />
+
+The owner selected <b>option 2: G2.01 stays open until A, B and C are all executable and tested</b>. Full decision and limits: <mention url="https://app.notion.com/p/3fdc71b601838188b94dd4a0235247f6">All Theses — Core Convictions and Development Rules</mention>.
+
+Retain separate approach branches and shared contracts/evaluation. Earlier wording that this completion question is pending is superseded; the B64-only closure proposal is rejected. First audit the proposed A/C bounded semantics, then implement and independently test each native model, raising material semantic choices for review. Real candidate failures remain negative results, not reasons to change G1 or add free resources. This does not approve a winner, exact final ISA/member, reset implementation, physical qualification or three final chips. G2.01 remains In progress; this page's task properties, dependencies, existing output/acceptance and later full-mapping/feasibility/review obligations are unchanged.
+
+## Owner decision — retain A/B/C branches — <date start="2026-11-03" />
+
+This is the <b>C approach branch: configurable generic timers/shifters with sequencer</b>. Owner retained the three-family comparison and directed separate A/B/C workstreams. Governing decision and verbatim statement: <mention url="https://app.notion.com/p/3fdc71b601838188b94dd4a0235247f6">All Theses — Core Convictions and Development Rules</mention>.
+
+Use shared G1/environment assumptions and independent trace/timing/fault/cost rules. Keep this branch's reviewed model semantics, loaded mappings/configurations, measured results, total support costs, failed cases and unknowns separate; do not borrow another branch's performance or a free port/latency. Candidate-attributed feasibility feeds G2.06 comparison/G2.07 review; no winner or exact member is approved by retaining the family.
+
+G2.01 completion boundary is still under owner review; this card's existing dependency, status, Output and Acceptance are unchanged. This is a process record, not a new mapping/implementation/run claim or permission to bypass reset/member review. Earlier unresolved-family/count wording is historical under the governing addendum.
+
+<b>Current design method:</b> follow <mention url="https://app.notion.com/p/3fdc71b601838188b94dd4a0235247f6">All Theses — Core Convictions and Development Rules</mention> and this stage’s application in <mention url="https://app.notion.com/p/3f8c71b60183816898a8dad3876e1550">G2 — Architecture exploration and selection</mention> before work, alongside this card’s existing goals and acceptance. Model connected chip logic first; derive implementation from reviewed semantics and record correspondence, independent checks and feasibility limits. Method adoption is not task completion.
+
+<callout icon="📌" color="gray_bg">
+<b>CHALLENGE INVARIANT · canonical scope:</b> This work is only useful insofar as it enables <b>new digital protocols on unchanged fabricated silicon</b>. Account for <b>area, I/O/electrical, storage, loading/reset and worst-case timing</b>. Record its precise contribution, unsupported cases, source revision and <b>real evidence</b>; agent claims or planned tests are not verification. <mention url="https://app.notion.com/p/3f8c71b601838111a1dec76eec64894c">CANONICAL — Challenge Goal, Hard Limits & Agent Evidence Contract</mention>.
+</callout>
+
+Programmability may use configuration rather than instructions. Evaluate the complete timed behavior rather than isolated shifts or clock generation.
+
+## Evidence record
+
+Configurations, traces and comparison row: pending.
+</content>
+</page>
+
+<parent-data-source-schema url="collection://7ad58721-c149-4291-a23b-aeecb6cf597d">
+The SQLite table definition for this page's parent data source. Use these column names and option values to set this page's properties, create sibling pages, or query the data source.
+<sqlite-table>
+CREATE TABLE IF NOT EXISTS "collection://7ad58721-c149-4291-a23b-aeecb6cf597d" (
+	url TEXT UNIQUE,
+	createdTime TEXT, -- ISO-8601 datetime string, automatically set. This is the canonical time for when the page was created.
+	"Status" TEXT, -- one of ["Backlog", "Ready", "In progress", "Review", "Blocked", "Done"]
+	"Stage" TEXT, -- JSON array of page URLs relating to {{collection://b6c2b9c5-6ecd-4f98-bde1-7b8905ef8a76}} data source, you must "view" {{collection://b6c2b9c5-6ecd-4f98-bde1-7b8905ef8a76}} to query this column
+	"Estimate h" FLOAT,
+	"Priority" TEXT, -- one of ["P0 Baseline", "P1 Assurance", "P2 Stretch"]
+	"Problem" TEXT,
+	"Gate critical" TEXT, -- "__YES__" = true, "__NO__" = false, NULL defaults to false
+	"Track" TEXT, -- one of ["Requirements", "Architecture", "RTL", "Software", "Verification", "Physical", "Release"]
+	"Owner" TEXT, -- JSON array of zero or more user IDs
+	"Reviewer" TEXT, -- JSON array of zero or more user IDs
+	"date:Finish:start" TEXT, -- ISO-8601 date or datetime string. Use the expanded property (date:<column_name>:start) to set this value.
+	"date:Finish:end" TEXT, -- ISO-8601 date or datetime string, can be empty. Must be NULL if the date is a single date, and must be present if the date is a range. Use the expanded property (date:<column_name>:end) to set this value.
+	"date:Finish:is_datetime" INTEGER, -- 1 if the date is a datetime, 0 if it is a date, NULL defaults to 0. Use the expanded property (date:<column_name>:is_datetime) to set this value.
+	"Dependency IDs" TEXT,
+	"Evidence" TEXT,
+	"Acceptance" TEXT,
+	"date:Start:start" TEXT, -- ISO-8601 date or datetime string. Use the expanded property (date:<column_name>:start) to set this value.
+	"date:Start:end" TEXT, -- ISO-8601 date or datetime string, can be empty. Must be NULL if the date is a single date, and must be present if the date is a range. Use the expanded property (date:<column_name>:end) to set this value.
+	"date:Start:is_datetime" INTEGER, -- 1 if the date is a datetime, 0 if it is a date, NULL defaults to 0. Use the expanded property (date:<column_name>:is_datetime) to set this value.
+	"Task ID" TEXT,
+	"Output" TEXT,
+	"Requirements" TEXT, -- JSON array of page URLs relating to {{collection://385b540b-80f4-4a42-8866-66e90d32854d}} data source, you must "view" {{collection://385b540b-80f4-4a42-8866-66e90d32854d}} to query this column
+	"Task" TEXT
+)
+</sqlite-table>
+</parent-data-source-schema>

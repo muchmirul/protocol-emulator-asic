@@ -1,0 +1,142 @@
+{
+ "format": "candidate-b64-experimental-v1",
+ "entry": 0,
+ "experiment": {
+  "purpose": "B64 UART RX 115200 8N1, 16 bytes, LSB-first"
+ },
+ "rows": [
+  {
+   "kind": "SET",
+   "label": "setup",
+   "L0_write": 1,
+   "L0_value": 16,
+   "target": 1,
+   "note": "L0=16 bytes"
+  },
+  {
+   "kind": "WAIT",
+   "label": "wait_start",
+   "M": 1,
+   "X": 0,
+   "timeout": 200000,
+   "success_target": 2,
+   "expiry_reason": "WAIT_TIMEOUT",
+   "note": "wait RX Low (start bit)"
+  },
+  {
+   "kind": "DATA",
+   "label": "clear",
+   "operation": "LOAD_IMMEDIATE",
+   "immediate": 0,
+   "note": "clear shift reg"
+  },
+  {
+   "kind": "ACT",
+   "label": "bit0",
+   "serial_mode": "SHIFT_INPUT",
+   "input_pin": 0,
+   "lsb_first": 0,
+   "due": 261,
+   "phase_reset": 1,
+   "note": "sample RX bit0 (LSB-first)"
+  },
+  {
+   "kind": "ACT",
+   "label": "bit1",
+   "serial_mode": "SHIFT_INPUT",
+   "input_pin": 0,
+   "lsb_first": 0,
+   "due": 174,
+   "phase_reset": 1,
+   "note": "sample RX bit1 (LSB-first)"
+  },
+  {
+   "kind": "ACT",
+   "label": "bit2",
+   "serial_mode": "SHIFT_INPUT",
+   "input_pin": 0,
+   "lsb_first": 0,
+   "due": 174,
+   "phase_reset": 1,
+   "note": "sample RX bit2 (LSB-first)"
+  },
+  {
+   "kind": "ACT",
+   "label": "bit3",
+   "serial_mode": "SHIFT_INPUT",
+   "input_pin": 0,
+   "lsb_first": 0,
+   "due": 174,
+   "phase_reset": 1,
+   "note": "sample RX bit3 (LSB-first)"
+  },
+  {
+   "kind": "ACT",
+   "label": "bit4",
+   "serial_mode": "SHIFT_INPUT",
+   "input_pin": 0,
+   "lsb_first": 0,
+   "due": 174,
+   "phase_reset": 1,
+   "note": "sample RX bit4 (LSB-first)"
+  },
+  {
+   "kind": "ACT",
+   "label": "bit5",
+   "serial_mode": "SHIFT_INPUT",
+   "input_pin": 0,
+   "lsb_first": 0,
+   "due": 174,
+   "phase_reset": 1,
+   "note": "sample RX bit5 (LSB-first)"
+  },
+  {
+   "kind": "ACT",
+   "label": "bit6",
+   "serial_mode": "SHIFT_INPUT",
+   "input_pin": 0,
+   "lsb_first": 0,
+   "due": 174,
+   "phase_reset": 1,
+   "note": "sample RX bit6 (LSB-first)"
+  },
+  {
+   "kind": "ACT",
+   "label": "bit7",
+   "serial_mode": "SHIFT_INPUT",
+   "input_pin": 0,
+   "lsb_first": 0,
+   "due": 174,
+   "phase_reset": 1,
+   "note": "sample RX bit7 (LSB-first)"
+  },
+  {
+   "kind": "WAIT",
+   "label": "wait_stop",
+   "M": 1,
+   "X": 1,
+   "timeout": 200000,
+   "success_target": 12,
+   "expiry_reason": "WAIT_TIMEOUT",
+   "note": "wait RX High (stop bit)"
+  },
+  {
+   "kind": "DATA",
+   "label": "rx_push",
+   "operation": "SHIFT_TO_RX",
+   "note": "push received byte"
+  },
+  {
+   "kind": "ACT",
+   "label": "byte_loop",
+   "flow": "LOOP0",
+   "target": 1,
+   "note": "next byte"
+  },
+  {
+   "kind": "TERM",
+   "reason": "COMPLETE",
+   "note": "done"
+  }
+ ]
+}

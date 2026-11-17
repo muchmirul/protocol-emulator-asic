@@ -1,0 +1,2887 @@
+{
+  "schema_version": 1,
+  "title": "G1-to-G4 parent-session harness refinement and compaction history",
+  "generated_at": "2026-11-17T10:13:27.281130+00:00",
+  "scope": {
+    "session_id": "01a1be9e-3365-7110-88b3-f11dee226227",
+    "project_repo": "/home/dev/protocol-emulator-asic-qwen",
+    "audit_mode": "Read-only source inspection; writes limited to the two requested repository audit artifacts. No git operations, Notion writes, harness edits or refinement/compaction execution.",
+    "source_snapshot": {
+      "path": "/home/dev/.prime/agent/sessions/01a1be9e-3365-7110-88b3-f11dee226227.jsonl",
+      "line_start": 1,
+      "line_end": 11350,
+      "size_bytes": 30982626,
+      "sha256": "e96ef73ef316dfd0729e58932cc50a5231545c37a3102680a5cdba509b35e291",
+      "first_timestamp": "2026-11-09T04:43:21.317Z",
+      "last_timestamp": "2026-11-17T10:12:59.607Z",
+      "hash_format": "SHA-256 of source prefix including original line terminators; per-record hashes exclude CR/LF line terminators.",
+      "append_policy": "Source is live and may gain later records; later appends are not included in this fixed audit snapshot."
+    }
+  },
+  "counts": {
+    "normalized_events": 76,
+    "session_compaction_completed": 41,
+    "harness_refinement_completed": 30,
+    "session_compaction_failed": 2,
+    "session_compaction_requested": 2,
+    "harness_refinement_requested": 1,
+    "refinement_outcome_records": 29,
+    "refinement_notice_records": 30,
+    "refinement_duplicate_notice_outcome_pairs": 29,
+    "notice_only_completed_refinements": 1,
+    "applied_refinement_edits": 55,
+    "matched_local_refinement_history_records": 30,
+    "unmatched_local_refinement_history_records_out_of_scope": 122,
+    "parse_errors": 0
+  },
+  "method": [
+    "Parsed every JSONL record in the fixed source prefix. Extracted structured refinement_outcome/refinement_notice, compaction, compaction_outcome and /compact records.",
+    "Inspected executed tool-call payloads only for refine.run/compact.run requests; refine.status calls are observations, not requests or applied refinements.",
+    "Deduplicated outcome/notice pairs by refinementId. Used matching local refinement-history IDs as corroboration, not as extra session events.",
+    "Produced bounded human-written summaries of observed applied changes and saved context. Did not export raw transcript, assistant reasoning, raw compaction summaries, full harness entry contents, credentials or private user data.",
+    "Refreshed the live JSONL tail before publication; reconciled the parent-reported reporting-audit compaction alias to its structured compaction ID without double counting."
+  ],
+  "local_harness_history_inspection": {
+    "path": "/home/dev/.prime/agent/sessions/harness/harness_state.json",
+    "sha256": "c73543543ea3b9179cc693706db1863971fd9c65aa3c78a96f356ec85e58aced",
+    "total_history_records": 152,
+    "matched_session_history_records": 30,
+    "unmatched_history_records_out_of_scope": 122,
+    "limits": "The local state is shared and lacks per-history session attribution. Only exact IDs already exposed by this session are included. The 122 unmatched records are out-of-scope attribution, not evidence of missing session events. Historical refinement bodies were not copied.",
+    "global_state_inspection": {
+      "path": "/home/dev/.prime/agent/harness/harness_state.json",
+      "observed_refinement_history_records": 0
+    }
+  },
+  "limits": [
+    "This audit covers only the supplied parent-session source prefix and matching local history. It does not claim that all prior-session history, child-session history or earlier G1 events are captured.",
+    "30 completed refinements are normalized from 59 source notices/outcomes, not 59 distinct completed refinements. The one notice-only ID has applied=true edits and a matching local history record.",
+    "Request records are not outcomes. Chronological association is not causal proof unless separately stated. All exported timestamps are source-provided UTC; unavailable values are marked unknown rather than inferred from IDs.",
+    "40 compaction records establish saved replacement summaries. Their progress statements are historical context, not newly rerun test evidence or gate acceptance. Two failed compaction notices are separate events and do not count as successes.",
+    "Direct manual rlm.harness memory/prompt CRUD is not counted as refine.run completion. The parent documents current-turn manual memory edits separately in docs/session-events.md.",
+    "No Notion publication was performed by this audit worker. These redacted artifacts are suitable for parent-controlled publication without exposing the source transcript."
+  ],
+  "events": [
+    {
+      "event_key": "3d6cba1a",
+      "event_type": "session_compaction_completed",
+      "timestamp": "2026-11-09T07:13:15.582Z",
+      "time_basis": "compaction record timestamp",
+      "summary": "Saved context for candidate-A UART TX response-data debugging; G2 acceptance and architecture decisions remained pending.",
+      "changes_summary": "Persisted a replacement context summary; the event itself is not an RTL change, test result, gate approval or proof a pending action completed.",
+      "tokens_before": 262143,
+      "first_kept_entry_id": "87a33493",
+      "from_hook": false,
+      "harness_state_fingerprint": "9c8b30be6d535d0df8f91e98b8a3c3e354c958f68a15e64a54f0738a346b97de",
+      "saved_summary_sha256": "168a9a5ae71f380386efb8846ffb9b12bc57ea3ccf3db2b47f05d31ccc041334",
+      "saved_summary_length_characters": 11870,
+      "sources": [
+        {
+          "path": "/home/dev/.prime/agent/sessions/01a1be9e-3365-7110-88b3-f11dee226227.jsonl",
+          "line": 325,
+          "sha256": "a3aa162b0db456fc9ebd3aa85ed2472b193f5b731ed4132f65b831676b56fb61",
+          "record_id": "3d6cba1a",
+          "record_type": "compaction",
+          "custom_type": null,
+          "timestamp": "2026-11-09T07:13:15.582Z"
+        }
+      ]
+    },
+    {
+      "event_key": "e9c748cc",
+      "event_type": "session_compaction_completed",
+      "timestamp": "2026-11-09T09:14:23.473Z",
+      "time_basis": "compaction record timestamp",
+      "summary": "Saved the unresolved UART TX response-data and fault-reason investigation, plus the need for a longer multi-byte test timeout.",
+      "changes_summary": "Persisted a replacement context summary; the event itself is not an RTL change, test result, gate approval or proof a pending action completed.",
+      "tokens_before": 262175,
+      "first_kept_entry_id": "d39cb4b6",
+      "from_hook": false,
+      "harness_state_fingerprint": "04a0364d96a241ae02f5b7506e8313b85a6c9f84ed2c7c7512e1399c2a1b0fae",
+      "saved_summary_sha256": "2b9196d689247dcb4ba00ed79710b120cd558654123f07b3fb7344497012d9e3",
+      "saved_summary_length_characters": 14663,
+      "sources": [
+        {
+          "path": "/home/dev/.prime/agent/sessions/01a1be9e-3365-7110-88b3-f11dee226227.jsonl",
+          "line": 603,
+          "sha256": "a2866fa3db8b78f4d749701b8b451a2c3a6023520f1681b79513a0284c92ebb1",
+          "record_id": "e9c748cc",
+          "record_type": "compaction",
+          "custom_type": null,
+          "timestamp": "2026-11-09T09:14:23.473Z"
+        }
+      ]
+    },
+    {
+      "event_key": "1f40742f",
+      "event_type": "session_compaction_completed",
+      "timestamp": "2026-11-09T11:23:25.408Z",
+      "time_basis": "compaction record timestamp",
+      "summary": "Saved candidate-A SPI fault debugging and the planned I2C mappings; G2 acceptance remained pending.",
+      "changes_summary": "Persisted a replacement context summary; the event itself is not an RTL change, test result, gate approval or proof a pending action completed.",
+      "tokens_before": 262141,
+      "first_kept_entry_id": "bb705386",
+      "from_hook": false,
+      "harness_state_fingerprint": "20b2947bb2d01d1743eb670ffa9d9927cbdc87c45afbfd9b232a164e6b13f33f",
+      "saved_summary_sha256": "1b8ae16a8f8de230ac3ec3b9a6f875e4366eebbbb1e51ba414eb73ae17245c59",
+      "saved_summary_length_characters": 18772,
+      "sources": [
+        {
+          "path": "/home/dev/.prime/agent/sessions/01a1be9e-3365-7110-88b3-f11dee226227.jsonl",
+          "line": 985,
+          "sha256": "5180ffc7d2b75687fad5deba5619fa41db879d0bf8e1b9fd8746dd08774d66cb",
+          "record_id": "1f40742f",
+          "record_type": "compaction",
+          "custom_type": null,
+          "timestamp": "2026-11-09T11:23:25.408Z"
+        }
+      ]
+    },
+    {
+      "event_key": "refine_20261109112325428",
+      "event_type": "harness_refinement_completed",
+      "timestamp": "2026-11-09T11:26:40.280Z",
+      "time_basis": "refinement_outcome source timestamp",
+      "completion_basis": "outcome_and_notice",
+      "scope": "local",
+      "initiator": "auto",
+      "summary": "Created local memories for the G2.02 multi-byte UART TX blocker and the verified A32 row/WAIT timing model with I2C scheduling context.",
+      "changes": [
+        {
+          "action": "create",
+          "kind": "memory",
+          "id": "g202-uart-tx-16byte-blocker",
+          "title": "G2.02 UART TX 16-byte blocked: 8000-cycle guard too short; tx_response_data stuck at 0",
+          "applied": true
+        },
+        {
+          "action": "create",
+          "kind": "memory",
+          "id": "g202-a32-wait-timing-model",
+          "title": "A32 row/WAIT timing model verified (row=7 ticks; WAIT N>0=7+N; N=0 indefinite) + I2C 100 kHz schedule",
+          "applied": true
+        }
+      ],
+      "sources": [
+        {
+          "path": "/home/dev/.prime/agent/sessions/01a1be9e-3365-7110-88b3-f11dee226227.jsonl",
+          "line": 988,
+          "sha256": "38c7b39be3181e1b15bff57558aafa8c59fb7ef44f2908394d990bc92f4ac4cf",
+          "record_id": "f858336b",
+          "record_type": "custom_message",
+          "custom_type": "refinement_outcome",
+          "timestamp": "2026-11-09T11:26:40.280Z"
+        },
+        {
+          "path": "/home/dev/.prime/agent/sessions/01a1be9e-3365-7110-88b3-f11dee226227.jsonl",
+          "line": 989,
+          "sha256": "52830471bec7f53e0c6e31e6c7de8256bc2fa8a25795b56227a259cf3265922f",
+          "record_id": "302a2ba5",
+          "record_type": "custom_message",
+          "custom_type": "refinement_notice",
+          "timestamp": "2026-11-09T11:26:40.281Z"
+        }
+      ],
+      "local_history_source": {
+        "path": "/home/dev/.prime/agent/sessions/harness/harness_state.json",
+        "json_pointer": "/refinements/122",
+        "line_start": 2271,
+        "line_end": 2281,
+        "id_line": 2272,
+        "sha256": "edd4aca365a3eba178a8e130320e7783c8c10b702cfd2deb1bc339cb21032c6f",
+        "sha256_format": "UTF-8 lines joined with LF; no trailing newline",
+        "history_id": "refine_20261109112325428",
+        "history_created_at": "2026-11-09T11:26:40.273Z"
+      }
+    },
+    {
+      "event_key": "31142010",
+      "event_type": "session_compaction_failed",
+      "timestamp": "2026-11-09T14:57:05.894Z",
+      "time_basis": "failed-outcome record timestamp",
+      "outcome": "failed",
+      "reason": "threshold",
+      "summary": "Automatic threshold compaction failed during turn-prefix summarization due to a connection error.",
+      "changes_summary": "No successful replacement-summary event is established by this failure notice.",
+      "sources": [
+        {
+          "path": "/home/dev/.prime/agent/sessions/01a1be9e-3365-7110-88b3-f11dee226227.jsonl",
+          "line": 1226,
+          "sha256": "9a2f3cf4035d9132b3e5711d5e750659b045ef8ab0e0934f259400bf2986d9b2",
+          "record_id": "31142010",
+          "record_type": "custom_message",
+          "custom_type": "compaction_outcome",
+          "timestamp": "2026-11-09T14:57:05.894Z"
+        }
+      ]
+    },
+    {
+      "event_key": "request-compaction-10ae1b29",
+      "event_type": "session_compaction_requested",
+      "timestamp": "2026-11-09T18:01:49.323Z",
+      "time_basis": "slash-command request timestamp",
+      "summary": "User issued /compact. This is a request, recorded separately from any successful or failed outcome.",
+      "changes_summary": "None established by request alone.",
+      "next_observed_completed_compaction": {
+        "event_key": "66983375",
+        "source_line": 1229,
+        "relationship": "chronological next event only; no explicit request/result correlation ID is present"
+      },
+      "sources": [
+        {
+          "path": "/home/dev/.prime/agent/sessions/01a1be9e-3365-7110-88b3-f11dee226227.jsonl",
+          "line": 1227,
+          "sha256": "76b725920c090a4bb3d3007dac96d880f5205687d24de1e89161f8d97597ef69",
+          "record_id": "10ae1b29",
+          "record_type": "custom_message",
+          "custom_type": "session_slash_command",
+          "timestamp": "2026-11-09T18:01:49.323Z"
+        }
+      ]
+    },
+    {
+      "event_key": "66983375",
+      "event_type": "session_compaction_completed",
+      "timestamp": "2026-11-09T18:09:04.054Z",
+      "time_basis": "compaction record timestamp",
+      "summary": "Saved the candidate-A I2C 100 kHz fault/false-STOP investigation, with I2C verification and 400 kHz work still pending.",
+      "changes_summary": "Persisted a replacement context summary; the event itself is not an RTL change, test result, gate approval or proof a pending action completed.",
+      "tokens_before": 262165,
+      "first_kept_entry_id": "e0a5cb29",
+      "from_hook": false,
+      "harness_state_fingerprint": "bfb459cfb6803ac2528838c18d56d7160daad678702ddb95ca6aad7ccc10333e",
+      "saved_summary_sha256": "03c3662226bfd6de6c49ea45c878a63e709fc36846a1620a8f1fe8c63998e1cc",
+      "saved_summary_length_characters": 19874,
+      "sources": [
+        {
+          "path": "/home/dev/.prime/agent/sessions/01a1be9e-3365-7110-88b3-f11dee226227.jsonl",
+          "line": 1229,
+          "sha256": "71194f0ea21d8a8262d516c6f9cd753219d1a0f5116b80b98a2eeacddc701f06",
+          "record_id": "66983375",
+          "record_type": "compaction",
+          "custom_type": null,
+          "timestamp": "2026-11-09T18:09:04.054Z"
+        }
+      ]
+    },
+    {
+      "event_key": "70f208da",
+      "event_type": "session_compaction_completed",
+      "timestamp": "2026-11-09T20:27:10.995Z",
+      "time_basis": "compaction record timestamp",
+      "summary": "Saved candidate-B SPI output-enable/RX-push corrections and the start of candidate-C C128 mapping work.",
+      "changes_summary": "Persisted a replacement context summary; the event itself is not an RTL change, test result, gate approval or proof a pending action completed.",
+      "tokens_before": 262141,
+      "first_kept_entry_id": "53ff04cc",
+      "from_hook": false,
+      "harness_state_fingerprint": "590b14897a5d821334c07a81a4b3c718f36e329fd0c377127c0f8d1e0240cc0d",
+      "saved_summary_sha256": "91009971b0135a6c2e66f92a3fe8a7bac0d90c449a1b6ced47a66035f0ff7319",
+      "saved_summary_length_characters": 20237,
+      "sources": [
+        {
+          "path": "/home/dev/.prime/agent/sessions/01a1be9e-3365-7110-88b3-f11dee226227.jsonl",
+          "line": 1493,
+          "sha256": "218984f62bfcd9fdb1f208dc565554cbe06fadc58fa31c6063c0d7f900f05e8a",
+          "record_id": "70f208da",
+          "record_type": "compaction",
+          "custom_type": null,
+          "timestamp": "2026-11-09T20:27:10.995Z"
+        }
+      ]
+    },
+    {
+      "event_key": "8e258011",
+      "event_type": "session_compaction_completed",
+      "timestamp": "2026-11-09T20:56:57.638Z",
+      "time_basis": "compaction record timestamp",
+      "summary": "Saved candidate-B UART RX drift/resynchronization as unresolved and the handoff toward C128 protocol mappings.",
+      "changes_summary": "Persisted a replacement context summary; the event itself is not an RTL change, test result, gate approval or proof a pending action completed.",
+      "tokens_before": 166604,
+      "first_kept_entry_id": "e939d489",
+      "from_hook": false,
+      "harness_state_fingerprint": "590b14897a5d821334c07a81a4b3c718f36e329fd0c377127c0f8d1e0240cc0d",
+      "saved_summary_sha256": "695db3afe22a2160a83f00b742ab7a5ff22e93edd289e778800521a0726659a0",
+      "saved_summary_length_characters": 24261,
+      "sources": [
+        {
+          "path": "/home/dev/.prime/agent/sessions/01a1be9e-3365-7110-88b3-f11dee226227.jsonl",
+          "line": 1571,
+          "sha256": "1bbf8f6186d5643cc52abd626b5a0a120a122d08df64fac594eb9c89ef3e94cc",
+          "record_id": "8e258011",
+          "record_type": "compaction",
+          "custom_type": null,
+          "timestamp": "2026-11-09T20:56:57.638Z"
+        }
+      ]
+    },
+    {
+      "event_key": "refine_20261109205657657",
+      "event_type": "harness_refinement_completed",
+      "timestamp": "2026-11-09T20:58:27.973Z",
+      "time_basis": "refinement_outcome source timestamp",
+      "completion_basis": "outcome_and_notice",
+      "scope": "local",
+      "initiator": "auto",
+      "summary": "Created local memories for G2.03 B64 protocol-mapping status/UART RX resynchronization and G2.04 C128 architecture entry points.",
+      "changes": [
+        {
+          "action": "create",
+          "kind": "memory",
+          "id": "g203-b64-mapping-status-session-state",
+          "title": "G2.03 B64 mapping statuses and UART RX in-progress blocker (protocol-emulator-asic, v1)",
+          "applied": true
+        },
+        {
+          "action": "create",
+          "kind": "memory",
+          "id": "g204-candidate-c-c128-context-session-state",
+          "title": "G2.04 candidate-C C128 architecture and entry points (protocol-emulator-asic, v1)",
+          "applied": true
+        }
+      ],
+      "sources": [
+        {
+          "path": "/home/dev/.prime/agent/sessions/01a1be9e-3365-7110-88b3-f11dee226227.jsonl",
+          "line": 1574,
+          "sha256": "ac821a37dfc64addafd73b7c0f718ffffc1e5775b3d281b1ee25d5487862b33e",
+          "record_id": "76ac15c5",
+          "record_type": "custom_message",
+          "custom_type": "refinement_outcome",
+          "timestamp": "2026-11-09T20:58:27.973Z"
+        },
+        {
+          "path": "/home/dev/.prime/agent/sessions/01a1be9e-3365-7110-88b3-f11dee226227.jsonl",
+          "line": 1575,
+          "sha256": "fece70fa2fbc562eaa1275f3d1861140836996cecd30f5f75a2e99d66ca3efcb",
+          "record_id": "ad56bfef",
+          "record_type": "custom_message",
+          "custom_type": "refinement_notice",
+          "timestamp": "2026-11-09T20:58:27.974Z"
+        }
+      ],
+      "local_history_source": {
+        "path": "/home/dev/.prime/agent/sessions/harness/harness_state.json",
+        "json_pointer": "/refinements/123",
+        "line_start": 2282,
+        "line_end": 2292,
+        "id_line": 2283,
+        "sha256": "2061aa99bf3b5eec80da126d53efc3ba7f0f1fd2f6e05555603c38ef70f217af",
+        "sha256_format": "UTF-8 lines joined with LF; no trailing newline",
+        "history_id": "refine_20261109205657657",
+        "history_created_at": "2026-11-09T20:58:27.967Z"
+      }
+    },
+    {
+      "event_key": "10c16b53",
+      "event_type": "session_compaction_completed",
+      "timestamp": "2026-11-09T22:02:23.525Z",
+      "time_basis": "compaction record timestamp",
+      "summary": "Saved the C128 UART TX stop-literal/timing correction and the unresolved candidate-B UART RX issue.",
+      "changes_summary": "Persisted a replacement context summary; the event itself is not an RTL change, test result, gate approval or proof a pending action completed.",
+      "tokens_before": 154556,
+      "first_kept_entry_id": "8a9c8e6b",
+      "from_hook": false,
+      "harness_state_fingerprint": "590b14897a5d821334c07a81a4b3c718f36e329fd0c377127c0f8d1e0240cc0d",
+      "saved_summary_sha256": "9564608b76a7e31a7d86504913f98d627214baa678c7978fd4685980db2154c2",
+      "saved_summary_length_characters": 29723,
+      "sources": [
+        {
+          "path": "/home/dev/.prime/agent/sessions/01a1be9e-3365-7110-88b3-f11dee226227.jsonl",
+          "line": 1703,
+          "sha256": "79d31278d9b94453d6661cf81f40b23046f28f86859d68458b1d2eebfd63bc7e",
+          "record_id": "10c16b53",
+          "record_type": "compaction",
+          "custom_type": null,
+          "timestamp": "2026-11-09T22:02:23.525Z"
+        }
+      ]
+    },
+    {
+      "event_key": "refine_20261109221037049",
+      "event_type": "harness_refinement_completed",
+      "timestamp": "2026-11-09T22:14:16.640Z",
+      "time_basis": "refinement_outcome source timestamp",
+      "completion_basis": "outcome_and_notice",
+      "scope": "local",
+      "initiator": "auto",
+      "summary": "Updated C128 context with the resolved 16-byte UART TX state and MSB-first/stop-literal lessons.",
+      "changes": [
+        {
+          "action": "update",
+          "kind": "memory",
+          "id": "g204-candidate-c-c128-context-session-state",
+          "title": "G2.04 candidate-C C128 UART TX resolved: stop literal 0x80 and MSB-first peer",
+          "applied": true
+        }
+      ],
+      "sources": [
+        {
+          "path": "/home/dev/.prime/agent/sessions/01a1be9e-3365-7110-88b3-f11dee226227.jsonl",
+          "line": 1721,
+          "sha256": "39e0d3d83b0c38ea2dc918045427a3c9ab62f54ef3ea67e735fa5113fc3f0ef0",
+          "record_id": "6434dafa",
+          "record_type": "custom_message",
+          "custom_type": "refinement_outcome",
+          "timestamp": "2026-11-09T22:14:16.640Z"
+        },
+        {
+          "path": "/home/dev/.prime/agent/sessions/01a1be9e-3365-7110-88b3-f11dee226227.jsonl",
+          "line": 1722,
+          "sha256": "586dd6848f727fc4b8ed55644e5c5999097ace7406d0cedf0de2d954335ad9ca",
+          "record_id": "acc400f5",
+          "record_type": "custom_message",
+          "custom_type": "refinement_notice",
+          "timestamp": "2026-11-09T22:14:16.642Z"
+        }
+      ],
+      "local_history_source": {
+        "path": "/home/dev/.prime/agent/sessions/harness/harness_state.json",
+        "json_pointer": "/refinements/124",
+        "line_start": 2293,
+        "line_end": 2302,
+        "id_line": 2294,
+        "sha256": "2e4690606ba0be5ad9e1f5336d15e3e3e2f3a2f9e5180bd35cc04890dc1f4b35",
+        "sha256_format": "UTF-8 lines joined with LF; no trailing newline",
+        "history_id": "refine_20261109221037049",
+        "history_created_at": "2026-11-09T22:14:16.632Z"
+      }
+    },
+    {
+      "event_key": "aa3dbf0d",
+      "event_type": "session_compaction_completed",
+      "timestamp": "2026-11-09T22:57:56.002Z",
+      "time_basis": "compaction record timestamp",
+      "summary": "Saved the pending C128 UART TX terminal-drain confirmation and remaining C128 protocol mappings.",
+      "changes_summary": "Persisted a replacement context summary; the event itself is not an RTL change, test result, gate approval or proof a pending action completed.",
+      "tokens_before": 170262,
+      "first_kept_entry_id": "c33659f6",
+      "from_hook": false,
+      "harness_state_fingerprint": "590b14897a5d821334c07a81a4b3c718f36e329fd0c377127c0f8d1e0240cc0d",
+      "saved_summary_sha256": "5857d685b326334cb30982d2c6598503c8a5c1890ecdaa1cd83d714433ea8501",
+      "saved_summary_length_characters": 25932,
+      "sources": [
+        {
+          "path": "/home/dev/.prime/agent/sessions/01a1be9e-3365-7110-88b3-f11dee226227.jsonl",
+          "line": 1888,
+          "sha256": "0379abfb77aaed76aa547413e60881ede2cfa47c7c90722cce9c203664d7cb14",
+          "record_id": "aa3dbf0d",
+          "record_type": "compaction",
+          "custom_type": null,
+          "timestamp": "2026-11-09T22:57:56.002Z"
+        }
+      ]
+    },
+    {
+      "event_key": "refine_20261109230946417",
+      "event_type": "harness_refinement_completed",
+      "timestamp": "2026-11-09T23:13:41.640Z",
+      "time_basis": "refinement_outcome source timestamp",
+      "completion_basis": "outcome_and_notice",
+      "scope": "local",
+      "initiator": "auto",
+      "summary": "Created C128 UART RX context with corrected phase/timing details and the stale assembler-output blocker.",
+      "changes": [
+        {
+          "action": "create",
+          "kind": "memory",
+          "id": "g204-c128-uart-rx-context-session-state",
+          "title": "G2.04 C128 UART RX: corrected N=155 single-PHASE program + PHASE even-pair / WAIT N / LIT_LOAD-legality lessons + assembler overwrite blocker",
+          "applied": true
+        }
+      ],
+      "sources": [
+        {
+          "path": "/home/dev/.prime/agent/sessions/01a1be9e-3365-7110-88b3-f11dee226227.jsonl",
+          "line": 1918,
+          "sha256": "afd381de9b992c8bea6e67d598b3a283dba5c9038854aa7bf114b7db72ed1db2",
+          "record_id": "3525e408",
+          "record_type": "custom_message",
+          "custom_type": "refinement_outcome",
+          "timestamp": "2026-11-09T23:13:41.640Z"
+        },
+        {
+          "path": "/home/dev/.prime/agent/sessions/01a1be9e-3365-7110-88b3-f11dee226227.jsonl",
+          "line": 1919,
+          "sha256": "137bdda49a571eb58a67a28328ff3f7f27968d71e96a2ae7dd39826dce658689",
+          "record_id": "b681fd4f",
+          "record_type": "custom_message",
+          "custom_type": "refinement_notice",
+          "timestamp": "2026-11-09T23:13:41.641Z"
+        }
+      ],
+      "local_history_source": {
+        "path": "/home/dev/.prime/agent/sessions/harness/harness_state.json",
+        "json_pointer": "/refinements/125",
+        "line_start": 2303,
+        "line_end": 2312,
+        "id_line": 2304,
+        "sha256": "f2958085feed8f0afc822a98f0fe8edb5290daa2c3b8085ded478693a59ef61a",
+        "sha256_format": "UTF-8 lines joined with LF; no trailing newline",
+        "history_id": "refine_20261109230946417",
+        "history_created_at": "2026-11-09T23:13:41.633Z"
+      }
+    },
+    {
+      "event_key": "7e5cd500",
+      "event_type": "session_compaction_completed",
+      "timestamp": "2026-11-09T23:55:09.668Z",
+      "time_basis": "compaction record timestamp",
+      "summary": "Saved C128 SPI0 program/testbench construction; later SPI/I2C mappings and G2 review remained pending.",
+      "changes_summary": "Persisted a replacement context summary; the event itself is not an RTL change, test result, gate approval or proof a pending action completed.",
+      "tokens_before": 150172,
+      "first_kept_entry_id": "b8e03d68",
+      "from_hook": false,
+      "harness_state_fingerprint": "590b14897a5d821334c07a81a4b3c718f36e329fd0c377127c0f8d1e0240cc0d",
+      "saved_summary_sha256": "0805a4b4ee4a2db4f452d679e9f4b12a490ed7259143cab317fdb1b714c95d2d",
+      "saved_summary_length_characters": 25578,
+      "sources": [
+        {
+          "path": "/home/dev/.prime/agent/sessions/01a1be9e-3365-7110-88b3-f11dee226227.jsonl",
+          "line": 2044,
+          "sha256": "e41213adf74d7e5da641e91d2990c6c748262b8d077881ee4f133d9db6cbbcf5",
+          "record_id": "7e5cd500",
+          "record_type": "compaction",
+          "custom_type": null,
+          "timestamp": "2026-11-09T23:55:09.668Z"
+        }
+      ]
+    },
+    {
+      "event_key": "refine_20261110002106292",
+      "event_type": "harness_refinement_completed",
+      "timestamp": "2026-11-10T00:24:13.159Z",
+      "time_basis": "refinement_outcome source timestamp",
+      "completion_basis": "outcome_and_notice",
+      "scope": "local",
+      "initiator": "auto",
+      "summary": "Created C128 SPI0 context covering the image-load correction, MISO mismatch and targeted diagnosis.",
+      "changes": [
+        {
+          "action": "create",
+          "kind": "memory",
+          "id": "g204-c128-spi0-context",
+          "title": "G2.04 C128 SPI0 full-duplex context and current MISO/peer mismatch blocker",
+          "applied": true
+        }
+      ],
+      "sources": [
+        {
+          "path": "/home/dev/.prime/agent/sessions/01a1be9e-3365-7110-88b3-f11dee226227.jsonl",
+          "line": 2176,
+          "sha256": "b8422d78ebf5ce6157812146675b1ec280ec7189e110c1a22c9db1412c292f4a",
+          "record_id": "848e77b0",
+          "record_type": "custom_message",
+          "custom_type": "refinement_outcome",
+          "timestamp": "2026-11-10T00:24:13.159Z"
+        },
+        {
+          "path": "/home/dev/.prime/agent/sessions/01a1be9e-3365-7110-88b3-f11dee226227.jsonl",
+          "line": 2177,
+          "sha256": "b4c18c7ee176e382bf8230ebba9f685e7976b02e26e6c52bf1dd1e569ceb7d7b",
+          "record_id": "4b6b4f62",
+          "record_type": "custom_message",
+          "custom_type": "refinement_notice",
+          "timestamp": "2026-11-10T00:24:13.161Z"
+        }
+      ],
+      "local_history_source": {
+        "path": "/home/dev/.prime/agent/sessions/harness/harness_state.json",
+        "json_pointer": "/refinements/126",
+        "line_start": 2313,
+        "line_end": 2322,
+        "id_line": 2314,
+        "sha256": "dcc17a74170009861d67f3b4b5225190f905cd1385d2e2256760040b3f0b1abf",
+        "sha256_format": "UTF-8 lines joined with LF; no trailing newline",
+        "history_id": "refine_20261110002106292",
+        "history_created_at": "2026-11-10T00:24:13.152Z"
+      }
+    },
+    {
+      "event_key": "a898b10b",
+      "event_type": "session_compaction_completed",
+      "timestamp": "2026-11-10T00:49:06.721Z",
+      "time_basis": "compaction record timestamp",
+      "summary": "Saved the C128 SPI0 pin-command encoding correction and the need to rebuild images before rerunning.",
+      "changes_summary": "Persisted a replacement context summary; the event itself is not an RTL change, test result, gate approval or proof a pending action completed.",
+      "tokens_before": 159665,
+      "first_kept_entry_id": "ea8f576b",
+      "from_hook": false,
+      "harness_state_fingerprint": "590b14897a5d821334c07a81a4b3c718f36e329fd0c377127c0f8d1e0240cc0d",
+      "saved_summary_sha256": "9af6f2a45fd395d9b20e91486a4420bfd983144488ca7d4cb6f0f3a785215abd",
+      "saved_summary_length_characters": 32672,
+      "sources": [
+        {
+          "path": "/home/dev/.prime/agent/sessions/01a1be9e-3365-7110-88b3-f11dee226227.jsonl",
+          "line": 2204,
+          "sha256": "02d4f2b5d16fe3bbbbff8b6635cb8f3ead1e96f3923868edd1eb3a9e63f72845",
+          "record_id": "a898b10b",
+          "record_type": "compaction",
+          "custom_type": null,
+          "timestamp": "2026-11-10T00:49:06.721Z"
+        }
+      ]
+    },
+    {
+      "event_key": "refine_20261110005604922",
+      "event_type": "harness_refinement_completed",
+      "timestamp": "2026-11-10T00:58:11.602Z",
+      "time_basis": "refinement_outcome source timestamp",
+      "completion_basis": "outcome_and_notice",
+      "scope": "local",
+      "initiator": "auto",
+      "summary": "Updated C128 SPI0 context with verified pin-command encoding and the remaining RX/peer-timing mismatch.",
+      "changes": [
+        {
+          "action": "update",
+          "kind": "memory",
+          "id": "g204-c128-spi0-context",
+          "title": "G2.04 C128 SPI0 full-duplex context and current MISO/peer mismatch blocker",
+          "applied": true
+        }
+      ],
+      "sources": [
+        {
+          "path": "/home/dev/.prime/agent/sessions/01a1be9e-3365-7110-88b3-f11dee226227.jsonl",
+          "line": 2213,
+          "sha256": "7365381958cb70ee80e918d397064cba3b330a1c572e69c00663176e8c7643de",
+          "record_id": "e5bbadda",
+          "record_type": "custom_message",
+          "custom_type": "refinement_outcome",
+          "timestamp": "2026-11-10T00:58:11.602Z"
+        },
+        {
+          "path": "/home/dev/.prime/agent/sessions/01a1be9e-3365-7110-88b3-f11dee226227.jsonl",
+          "line": 2214,
+          "sha256": "34f864196a49bb1e3019e1b611fca6e7ac343440b43eff303c2b1afa372f353a",
+          "record_id": "c97e19fe",
+          "record_type": "custom_message",
+          "custom_type": "refinement_notice",
+          "timestamp": "2026-11-10T00:58:11.604Z"
+        }
+      ],
+      "local_history_source": {
+        "path": "/home/dev/.prime/agent/sessions/harness/harness_state.json",
+        "json_pointer": "/refinements/127",
+        "line_start": 2323,
+        "line_end": 2332,
+        "id_line": 2324,
+        "sha256": "6108de1e9378ada9b6688ee5c2366fe0a469a287c950b090317853bbc4f277a9",
+        "sha256_format": "UTF-8 lines joined with LF; no trailing newline",
+        "history_id": "refine_20261110005604922",
+        "history_created_at": "2026-11-10T00:58:11.588Z"
+      }
+    },
+    {
+      "event_key": "5f92b255",
+      "event_type": "session_compaction_completed",
+      "timestamp": "2026-11-10T01:45:12.291Z",
+      "time_basis": "compaction record timestamp",
+      "summary": "Saved C128 SPI3 peer/testbench construction, with I2C mappings and G2 review still to follow.",
+      "changes_summary": "Persisted a replacement context summary; the event itself is not an RTL change, test result, gate approval or proof a pending action completed.",
+      "tokens_before": 170649,
+      "first_kept_entry_id": "5315ad86",
+      "from_hook": false,
+      "harness_state_fingerprint": "590b14897a5d821334c07a81a4b3c718f36e329fd0c377127c0f8d1e0240cc0d",
+      "saved_summary_sha256": "17628b5e6abc79cf5f11989f9b41b7ed6a697d3e6b9c468e44ee11e736cad717",
+      "saved_summary_length_characters": 31511,
+      "sources": [
+        {
+          "path": "/home/dev/.prime/agent/sessions/01a1be9e-3365-7110-88b3-f11dee226227.jsonl",
+          "line": 2407,
+          "sha256": "9e89a678cd8323589affb5bb149933b1264b3845d63fdc93faa07caff356e037",
+          "record_id": "5f92b255",
+          "record_type": "compaction",
+          "custom_type": null,
+          "timestamp": "2026-11-10T01:45:12.291Z"
+        }
+      ]
+    },
+    {
+      "event_key": "refine_20261110014855683",
+      "event_type": "harness_refinement_completed",
+      "timestamp": "2026-11-10T01:52:06.995Z",
+      "time_basis": "refinement_outcome source timestamp",
+      "completion_basis": "outcome_and_notice",
+      "scope": "local",
+      "initiator": "auto",
+      "summary": "Created C128 SPI3 context with passing native/checker results and pending supporting evidence/documentation.",
+      "changes": [
+        {
+          "action": "create",
+          "kind": "memory",
+          "id": "g204-c128-spi3-context",
+          "title": "G2.04 C128 SPI mode 3 @1 MHz full-duplex: native and checker PASS; chipsim pending",
+          "applied": true
+        }
+      ],
+      "sources": [
+        {
+          "path": "/home/dev/.prime/agent/sessions/01a1be9e-3365-7110-88b3-f11dee226227.jsonl",
+          "line": 2440,
+          "sha256": "be5cbc2b8dc338904da5132b084d6aa7ac6e2d1eec0836116bc48a1c9fde2c7a",
+          "record_id": "8785adbc",
+          "record_type": "custom_message",
+          "custom_type": "refinement_outcome",
+          "timestamp": "2026-11-10T01:52:06.995Z"
+        },
+        {
+          "path": "/home/dev/.prime/agent/sessions/01a1be9e-3365-7110-88b3-f11dee226227.jsonl",
+          "line": 2441,
+          "sha256": "c68280f6af80006513c34645c10fb1438d9fc511646b1f7506842ab61e470602",
+          "record_id": "05c50736",
+          "record_type": "custom_message",
+          "custom_type": "refinement_notice",
+          "timestamp": "2026-11-10T01:52:06.997Z"
+        }
+      ],
+      "local_history_source": {
+        "path": "/home/dev/.prime/agent/sessions/harness/harness_state.json",
+        "json_pointer": "/refinements/128",
+        "line_start": 2333,
+        "line_end": 2342,
+        "id_line": 2334,
+        "sha256": "15680c480ca8c3e45c80827c3688c38c904e597eb4f7941fd0872b8cc29d4853",
+        "sha256_format": "UTF-8 lines joined with LF; no trailing newline",
+        "history_id": "refine_20261110014855683",
+        "history_created_at": "2026-11-10T01:52:06.988Z"
+      }
+    },
+    {
+      "event_key": "6ffc8798",
+      "event_type": "session_compaction_completed",
+      "timestamp": "2026-11-10T02:36:07.744Z",
+      "time_basis": "compaction record timestamp",
+      "summary": "Saved the C128 I2C peer byte-capture issue and pending SPI3 supporting evidence/documentation.",
+      "changes_summary": "Persisted a replacement context summary; the event itself is not an RTL change, test result, gate approval or proof a pending action completed.",
+      "tokens_before": 147812,
+      "first_kept_entry_id": "cfb9a1b6",
+      "from_hook": false,
+      "harness_state_fingerprint": "590b14897a5d821334c07a81a4b3c718f36e329fd0c377127c0f8d1e0240cc0d",
+      "saved_summary_sha256": "8c0fbfee46500ce11c344e9d2270d487cfd6e3e63fbe1369f4af7bfb555af68d",
+      "saved_summary_length_characters": 32382,
+      "sources": [
+        {
+          "path": "/home/dev/.prime/agent/sessions/01a1be9e-3365-7110-88b3-f11dee226227.jsonl",
+          "line": 2547,
+          "sha256": "edcc7f6089e3180db519420207a756a857bff2edc1a6ca9fe875dcb3d0cf6d84",
+          "record_id": "6ffc8798",
+          "record_type": "compaction",
+          "custom_type": null,
+          "timestamp": "2026-11-10T02:36:07.744Z"
+        }
+      ]
+    },
+    {
+      "event_key": "e3625884",
+      "event_type": "session_compaction_completed",
+      "timestamp": "2026-11-10T04:34:45.722Z",
+      "time_basis": "compaction record timestamp",
+      "summary": "Saved pending ChipSim checks and documentation for C128 I2C, with candidate-B UART RX still unresolved.",
+      "changes_summary": "Persisted a replacement context summary; the event itself is not an RTL change, test result, gate approval or proof a pending action completed.",
+      "tokens_before": 199503,
+      "first_kept_entry_id": "98e44ae4",
+      "from_hook": false,
+      "harness_state_fingerprint": "590b14897a5d821334c07a81a4b3c718f36e329fd0c377127c0f8d1e0240cc0d",
+      "saved_summary_sha256": "57f744b37c40d6273d695cef29961d6aaa20888d670a764e8661dd59849ad417",
+      "saved_summary_length_characters": 26832,
+      "sources": [
+        {
+          "path": "/home/dev/.prime/agent/sessions/01a1be9e-3365-7110-88b3-f11dee226227.jsonl",
+          "line": 2735,
+          "sha256": "e9730a009d1d950cd3bf212eed5141fa41b806c35237fe036b13ab17e12cbc23",
+          "record_id": "e3625884",
+          "record_type": "compaction",
+          "custom_type": null,
+          "timestamp": "2026-11-10T04:34:45.722Z"
+        }
+      ]
+    },
+    {
+      "event_key": "refine_20261110044056001",
+      "event_type": "harness_refinement_completed",
+      "timestamp": "2026-11-10T04:46:22.555Z",
+      "time_basis": "refinement_outcome source timestamp",
+      "completion_basis": "outcome_and_notice",
+      "scope": "local",
+      "initiator": "auto",
+      "summary": "Created C128 extended-I2C test context, including open-drain SDA hold and the repeated-START/STOP peer issue.",
+      "changes": [
+        {
+          "action": "create",
+          "kind": "memory",
+          "id": "g204-c128-i2c-extended-tests-session-state",
+          "title": "G2.04 C128 I2C extended tests (RS/stretch/NACK) 15-row designs, open-drain SDA-hold insight, and i2c-rs STOP blocker (protocol-emulator-asic/g2.04/i2c-extended)",
+          "applied": true
+        }
+      ],
+      "sources": [
+        {
+          "path": "/home/dev/.prime/agent/sessions/01a1be9e-3365-7110-88b3-f11dee226227.jsonl",
+          "line": 2753,
+          "sha256": "838d7aadad083be6d5e7f599bb59ede6e37f05e5813b13eaae4e74a3423bc04f",
+          "record_id": "05d92f35",
+          "record_type": "custom_message",
+          "custom_type": "refinement_outcome",
+          "timestamp": "2026-11-10T04:46:22.555Z"
+        },
+        {
+          "path": "/home/dev/.prime/agent/sessions/01a1be9e-3365-7110-88b3-f11dee226227.jsonl",
+          "line": 2754,
+          "sha256": "306a350e997d7ef751a8ed5e326d43e1ee3ac1cee68b990902fbf1a64d8f3fe7",
+          "record_id": "628aa739",
+          "record_type": "custom_message",
+          "custom_type": "refinement_notice",
+          "timestamp": "2026-11-10T04:46:22.557Z"
+        }
+      ],
+      "local_history_source": {
+        "path": "/home/dev/.prime/agent/sessions/harness/harness_state.json",
+        "json_pointer": "/refinements/129",
+        "line_start": 2343,
+        "line_end": 2352,
+        "id_line": 2344,
+        "sha256": "e3c357e843453eaac1ba6e9da83ef2810fa743efb9474d93c0cff643007d9a97",
+        "sha256_format": "UTF-8 lines joined with LF; no trailing newline",
+        "history_id": "refine_20261110044056001",
+        "history_created_at": "2026-11-10T04:46:22.548Z"
+      }
+    },
+    {
+      "event_key": "41c6f427",
+      "event_type": "session_compaction_completed",
+      "timestamp": "2026-11-10T05:41:52.891Z",
+      "time_basis": "compaction record timestamp",
+      "summary": "Saved the move toward G2.05 synthesis experiments and later architecture comparison/review; candidate-B UART RX remained open.",
+      "changes_summary": "Persisted a replacement context summary; the event itself is not an RTL change, test result, gate approval or proof a pending action completed.",
+      "tokens_before": 167975,
+      "first_kept_entry_id": "6b89e25e",
+      "from_hook": false,
+      "harness_state_fingerprint": "590b14897a5d821334c07a81a4b3c718f36e329fd0c377127c0f8d1e0240cc0d",
+      "saved_summary_sha256": "459c5727108c4428b56cc85bf1ce16f5c5ab2e6466c4b9d3d90a37a16cc1a594",
+      "saved_summary_length_characters": 35254,
+      "sources": [
+        {
+          "path": "/home/dev/.prime/agent/sessions/01a1be9e-3365-7110-88b3-f11dee226227.jsonl",
+          "line": 2964,
+          "sha256": "dfad9f82aa60f7dff3fc0c776013eb6c32cfec6946075e7b49d558dc6f60c41e",
+          "record_id": "41c6f427",
+          "record_type": "compaction",
+          "custom_type": null,
+          "timestamp": "2026-11-10T05:41:52.891Z"
+        }
+      ]
+    },
+    {
+      "event_key": "0404f5a1",
+      "event_type": "session_compaction_completed",
+      "timestamp": "2026-11-10T07:25:31.625Z",
+      "time_basis": "compaction record timestamp",
+      "summary": "Saved the in-progress three-candidate G2.05 synthesis experiments and the dependencies for G2.06/G2.07.",
+      "changes_summary": "Persisted a replacement context summary; the event itself is not an RTL change, test result, gate approval or proof a pending action completed.",
+      "tokens_before": 248492,
+      "first_kept_entry_id": "b24dd5f2",
+      "from_hook": false,
+      "harness_state_fingerprint": "590b14897a5d821334c07a81a4b3c718f36e329fd0c377127c0f8d1e0240cc0d",
+      "saved_summary_sha256": "bcb99d1858fcdfd116124297139f6e443fe89460971b60185d273ff2f8e8091c",
+      "saved_summary_length_characters": 37211,
+      "sources": [
+        {
+          "path": "/home/dev/.prime/agent/sessions/01a1be9e-3365-7110-88b3-f11dee226227.jsonl",
+          "line": 3307,
+          "sha256": "68c4b71e1a8538857b1bd49e91bb59500136ffab81667ec827bde597d8fb4d3a",
+          "record_id": "0404f5a1",
+          "record_type": "compaction",
+          "custom_type": null,
+          "timestamp": "2026-11-10T07:25:31.625Z"
+        }
+      ]
+    },
+    {
+      "event_key": "refine_20261110072531646",
+      "event_type": "harness_refinement_completed",
+      "timestamp": "2026-11-10T07:30:36.574Z",
+      "time_basis": "refinement_outcome source timestamp",
+      "completion_basis": "outcome_and_notice",
+      "scope": "local",
+      "initiator": "auto",
+      "summary": "Created memories for the three-candidate synthesis launch failures and reusable Icarus VCD-parsing behavior.",
+      "changes": [
+        {
+          "action": "create",
+          "kind": "memory",
+          "id": "g205-candidate-core-synthesis-session-state",
+          "title": "G2.05 candidate-core synthesis: A32/B64/C128 adapters PASS sim; LibreLane runs exit 2 (debug pending)",
+          "applied": true
+        },
+        {
+          "action": "create",
+          "kind": "memory",
+          "id": "iverilog-vcd-parsing-quirks",
+          "title": "iverilog VCD parsing: ID-before-name, one-line $scope, cross-scope ID collisions",
+          "applied": true
+        }
+      ],
+      "sources": [
+        {
+          "path": "/home/dev/.prime/agent/sessions/01a1be9e-3365-7110-88b3-f11dee226227.jsonl",
+          "line": 3309,
+          "sha256": "4a4843b032b2711adb0f7077e25c073ae08360ace298004807a80e266795eb04",
+          "record_id": "0a0a4131",
+          "record_type": "custom_message",
+          "custom_type": "refinement_outcome",
+          "timestamp": "2026-11-10T07:30:36.574Z"
+        },
+        {
+          "path": "/home/dev/.prime/agent/sessions/01a1be9e-3365-7110-88b3-f11dee226227.jsonl",
+          "line": 3310,
+          "sha256": "e90ae9fc5b8b424bdbe4ba436c43891c0733eec9c6c77af64b86b80bf1f0a9ba",
+          "record_id": "4b23557d",
+          "record_type": "custom_message",
+          "custom_type": "refinement_notice",
+          "timestamp": "2026-11-10T07:30:36.576Z"
+        }
+      ],
+      "local_history_source": {
+        "path": "/home/dev/.prime/agent/sessions/harness/harness_state.json",
+        "json_pointer": "/refinements/130",
+        "line_start": 2353,
+        "line_end": 2363,
+        "id_line": 2354,
+        "sha256": "27f5c2a8c323a54aa0be278b8a86e56ede15e3e61bf7de541d087a5b86cfda31",
+        "sha256_format": "UTF-8 lines joined with LF; no trailing newline",
+        "history_id": "refine_20261110072531646",
+        "history_created_at": "2026-11-10T07:30:36.567Z"
+      }
+    },
+    {
+      "event_key": "af6820f3",
+      "event_type": "session_compaction_completed",
+      "timestamp": "2026-11-10T09:59:38.800Z",
+      "time_basis": "compaction record timestamp",
+      "summary": "Saved the pending final physical DRC result and G2 owner-acceptance boundary; G3 had not started.",
+      "changes_summary": "Persisted a replacement context summary; the event itself is not an RTL change, test result, gate approval or proof a pending action completed.",
+      "tokens_before": 179534,
+      "first_kept_entry_id": "cb262f80",
+      "from_hook": false,
+      "harness_state_fingerprint": "590b14897a5d821334c07a81a4b3c718f36e329fd0c377127c0f8d1e0240cc0d",
+      "saved_summary_sha256": "62b3eddb4cf135295fc163fdc62b336057d7e190395a9f7482de858bb8f0c561",
+      "saved_summary_length_characters": 24299,
+      "sources": [
+        {
+          "path": "/home/dev/.prime/agent/sessions/01a1be9e-3365-7110-88b3-f11dee226227.jsonl",
+          "line": 3607,
+          "sha256": "c68fdb848c6f6d75b4440bb39540cb279702e2731383e96057ab953e4fbca793",
+          "record_id": "af6820f3",
+          "record_type": "compaction",
+          "custom_type": null,
+          "timestamp": "2026-11-10T09:59:38.800Z"
+        }
+      ]
+    },
+    {
+      "event_key": "refine_20261110100333623",
+      "event_type": "harness_refinement_completed",
+      "timestamp": "2026-11-10T10:07:39.715Z",
+      "time_basis": "refinement_outcome source timestamp",
+      "completion_basis": "outcome_and_notice",
+      "scope": "local",
+      "initiator": "auto",
+      "summary": "Corrected the G2.06 continuation pointer: G2.07 was complete, but owner G2 acceptance was still required before G3.",
+      "changes": [
+        {
+          "action": "update",
+          "kind": "memory",
+          "id": "g2_06_comparison_provisional_selection_complete_c128_selected_20_mhz_256b_ff_sto",
+          "title": "G2.06 comparison + provisional selection COMPLETE: C128 selected, 20 MHz, 256B FF store (draft ADR-001); G2.07 done, G2 gate pending owner",
+          "applied": true
+        }
+      ],
+      "sources": [
+        {
+          "path": "/home/dev/.prime/agent/sessions/01a1be9e-3365-7110-88b3-f11dee226227.jsonl",
+          "line": 3634,
+          "sha256": "43e487e0e7ac8bdc4494ead892ed2e25b72ec6c2f064ab2204570370e0439e65",
+          "record_id": "f48ad058",
+          "record_type": "custom_message",
+          "custom_type": "refinement_outcome",
+          "timestamp": "2026-11-10T10:07:39.715Z"
+        },
+        {
+          "path": "/home/dev/.prime/agent/sessions/01a1be9e-3365-7110-88b3-f11dee226227.jsonl",
+          "line": 3635,
+          "sha256": "052bed9a3137d7786e423b2d28d2aea27b6953679fcee9fddc718eb43115fb1c",
+          "record_id": "e506d977",
+          "record_type": "custom_message",
+          "custom_type": "refinement_notice",
+          "timestamp": "2026-11-10T10:07:39.717Z"
+        }
+      ],
+      "local_history_source": {
+        "path": "/home/dev/.prime/agent/sessions/harness/harness_state.json",
+        "json_pointer": "/refinements/131",
+        "line_start": 2364,
+        "line_end": 2373,
+        "id_line": 2365,
+        "sha256": "3d8c0b62b508f60cbac117ea68b7967e9e49e4a1b7fd65217836feb324b8d5f5",
+        "sha256_format": "UTF-8 lines joined with LF; no trailing newline",
+        "history_id": "refine_20261110100333623",
+        "history_created_at": "2026-11-10T10:07:39.707Z"
+      }
+    },
+    {
+      "event_key": "ccb555c5",
+      "event_type": "session_compaction_completed",
+      "timestamp": "2026-11-10T11:00:01.913Z",
+      "time_basis": "compaction record timestamp",
+      "summary": "Saved the completed G2 evidence/audit package and owner-acceptance boundary; follow-on G3 execution remained gated.",
+      "changes_summary": "Persisted a replacement context summary; the event itself is not an RTL change, test result, gate approval or proof a pending action completed.",
+      "tokens_before": 162358,
+      "first_kept_entry_id": "7faf2725",
+      "from_hook": false,
+      "harness_state_fingerprint": "590b14897a5d821334c07a81a4b3c718f36e329fd0c377127c0f8d1e0240cc0d",
+      "saved_summary_sha256": "5165012a2fb4718190597dae72f507c3b8728c2bc6a4cdf123907942bf0984d1",
+      "saved_summary_length_characters": 23388,
+      "sources": [
+        {
+          "path": "/home/dev/.prime/agent/sessions/01a1be9e-3365-7110-88b3-f11dee226227.jsonl",
+          "line": 3894,
+          "sha256": "9782c0019853efad17c9c19396fe3a8ee18934d53ab05b6f59ce33c446a88213",
+          "record_id": "ccb555c5",
+          "record_type": "compaction",
+          "custom_type": null,
+          "timestamp": "2026-11-10T11:00:01.913Z"
+        }
+      ]
+    },
+    {
+      "event_key": "refine_20261110110833546",
+      "event_type": "harness_refinement_completed",
+      "timestamp": "2026-11-10T11:12:04.934Z",
+      "time_basis": "refinement_outcome source timestamp",
+      "completion_basis": "outcome_and_notice",
+      "scope": "local",
+      "initiator": "auto",
+      "summary": "Updated G2.07 memory to avoid repeating completed verification/recording and to distinguish stale Notion reads from acceptance.",
+      "changes": [
+        {
+          "action": "update",
+          "kind": "memory",
+          "id": "g2_07_review_record_arch_spec_op_config_contract_delivered_v1_0_draft_baseline_g",
+          "title": "G2.07 baseline v1.0-draft DELIVERED + spec verified vs RTL (7 corrections) + all recording DONE; gate still BLOCKED (verify stale Notion reads)",
+          "applied": true
+        }
+      ],
+      "sources": [
+        {
+          "path": "/home/dev/.prime/agent/sessions/01a1be9e-3365-7110-88b3-f11dee226227.jsonl",
+          "line": 3940,
+          "sha256": "21cd14f23b453b963544794698d81b61e868457cd25800c0b30a21fac5d4f2f4",
+          "record_id": "37b6c91f",
+          "record_type": "custom_message",
+          "custom_type": "refinement_outcome",
+          "timestamp": "2026-11-10T11:12:04.934Z"
+        },
+        {
+          "path": "/home/dev/.prime/agent/sessions/01a1be9e-3365-7110-88b3-f11dee226227.jsonl",
+          "line": 3941,
+          "sha256": "a6475e4c0b2628805004622c5c1c35fa00adc25d259dd4fbf06500e1ee0df99b",
+          "record_id": "2e97659e",
+          "record_type": "custom_message",
+          "custom_type": "refinement_notice",
+          "timestamp": "2026-11-10T11:12:04.936Z"
+        }
+      ],
+      "local_history_source": {
+        "path": "/home/dev/.prime/agent/sessions/harness/harness_state.json",
+        "json_pointer": "/refinements/132",
+        "line_start": 2374,
+        "line_end": 2383,
+        "id_line": 2375,
+        "sha256": "a1ace0cf8d1027e144b950aabdb1ece8af1ba9635dbcc0b3f375ea2ecf4e43a7",
+        "sha256_format": "UTF-8 lines joined with LF; no trailing newline",
+        "history_id": "refine_20261110110833546",
+        "history_created_at": "2026-11-10T11:12:04.923Z"
+      }
+    },
+    {
+      "event_key": "6e06bc74",
+      "event_type": "session_compaction_completed",
+      "timestamp": "2026-11-10T12:05:47.021Z",
+      "time_basis": "compaction record timestamp",
+      "summary": "Saved the complete G2 gate package and prepared G3.01/G3.02 plans while waiting for G2 acceptance.",
+      "changes_summary": "Persisted a replacement context summary; the event itself is not an RTL change, test result, gate approval or proof a pending action completed.",
+      "tokens_before": 158648,
+      "first_kept_entry_id": "39ba4be7",
+      "from_hook": false,
+      "harness_state_fingerprint": "590b14897a5d821334c07a81a4b3c718f36e329fd0c377127c0f8d1e0240cc0d",
+      "saved_summary_sha256": "a2cbfe74ad184aa258a422446ec7304c685915abc51be852d76ae6d532a32e4f",
+      "saved_summary_length_characters": 26272,
+      "sources": [
+        {
+          "path": "/home/dev/.prime/agent/sessions/01a1be9e-3365-7110-88b3-f11dee226227.jsonl",
+          "line": 4176,
+          "sha256": "c90ac26effea951b0192f9ff753b733916d0829fa788cb0f7ce4c863d0bd5dde",
+          "record_id": "6e06bc74",
+          "record_type": "compaction",
+          "custom_type": null,
+          "timestamp": "2026-11-10T12:05:47.021Z"
+        }
+      ]
+    },
+    {
+      "event_key": "refine_20261110122208727",
+      "event_type": "harness_refinement_completed",
+      "timestamp": "2026-11-10T12:25:01.165Z",
+      "time_basis": "refinement_outcome source timestamp",
+      "completion_basis": "outcome_and_notice",
+      "scope": "local",
+      "initiator": "auto",
+      "summary": "Updated G3 preparation memory with committed plans and corrected reset-path facts while retaining the G2 acceptance boundary.",
+      "changes": [
+        {
+          "action": "update",
+          "kind": "memory",
+          "id": "g3_entry_plan_stage_facts_7_wps_mapping_to_existing_g2_c128_assets_first_actions",
+          "title": "G3 entry plan: pre-gate complete, G2 gate blocked, G3.01-G3.03 analysis state",
+          "applied": true
+        }
+      ],
+      "sources": [
+        {
+          "path": "/home/dev/.prime/agent/sessions/01a1be9e-3365-7110-88b3-f11dee226227.jsonl",
+          "line": 4252,
+          "sha256": "d58e91e4f972f8bdec5f2a1eb79e64ad11ef4ab11cb81aab4589519f3d2e3236",
+          "record_id": "2f779081",
+          "record_type": "custom_message",
+          "custom_type": "refinement_outcome",
+          "timestamp": "2026-11-10T12:25:01.165Z"
+        },
+        {
+          "path": "/home/dev/.prime/agent/sessions/01a1be9e-3365-7110-88b3-f11dee226227.jsonl",
+          "line": 4253,
+          "sha256": "35a8a72b218ee568d74d4641702711462fccc30dc235832852da6a905a49aeeb",
+          "record_id": "d16d1162",
+          "record_type": "custom_message",
+          "custom_type": "refinement_notice",
+          "timestamp": "2026-11-10T12:25:01.166Z"
+        }
+      ],
+      "local_history_source": {
+        "path": "/home/dev/.prime/agent/sessions/harness/harness_state.json",
+        "json_pointer": "/refinements/133",
+        "line_start": 2384,
+        "line_end": 2393,
+        "id_line": 2385,
+        "sha256": "7cd493b09aead16383931920293a8dc76dd3e2a1d98c64cd7da45d4559f1e453",
+        "sha256_format": "UTF-8 lines joined with LF; no trailing newline",
+        "history_id": "refine_20261110122208727",
+        "history_created_at": "2026-11-10T12:25:01.158Z"
+      }
+    },
+    {
+      "event_key": "481c1819",
+      "event_type": "session_compaction_completed",
+      "timestamp": "2026-11-10T13:09:37.915Z",
+      "time_basis": "compaction record timestamp",
+      "summary": "Saved the complete G2 package and four prepared G3 work-package documents; implementation still awaited acceptance.",
+      "changes_summary": "Persisted a replacement context summary; the event itself is not an RTL change, test result, gate approval or proof a pending action completed.",
+      "tokens_before": 152776,
+      "first_kept_entry_id": "c597ea99",
+      "from_hook": false,
+      "harness_state_fingerprint": "590b14897a5d821334c07a81a4b3c718f36e329fd0c377127c0f8d1e0240cc0d",
+      "saved_summary_sha256": "ae556b63c07309931eaeabb6d1a3ce6d8026053d9afbd278262e44f93831582d",
+      "saved_summary_length_characters": 29626,
+      "sources": [
+        {
+          "path": "/home/dev/.prime/agent/sessions/01a1be9e-3365-7110-88b3-f11dee226227.jsonl",
+          "line": 4444,
+          "sha256": "51ccf03ce4b0441f12148fddbcc8f00482951d0b9f57bd823eef6aee4e0d8b4a",
+          "record_id": "481c1819",
+          "record_type": "compaction",
+          "custom_type": null,
+          "timestamp": "2026-11-10T13:09:37.915Z"
+        }
+      ]
+    },
+    {
+      "event_key": "refine_20261110131725382",
+      "event_type": "harness_refinement_completed",
+      "timestamp": "2026-11-10T13:24:31.173Z",
+      "time_basis": "refinement_outcome source timestamp",
+      "completion_basis": "outcome_and_notice",
+      "scope": "local",
+      "initiator": "auto",
+      "summary": "Created a resume card for completed G3 preparation/audits and the G2 acceptance runbook, with no premature G3 execution.",
+      "changes": [
+        {
+          "action": "create",
+          "kind": "memory",
+          "id": "g3-prep-complete-audits-clean-gate-blocked-runbook-ready",
+          "title": "G3 pre-gate prep complete for all 7 WPs; audits clean; G2 acceptance runbook committed; G2 gate still Blocked (do not re-audit or start G3)",
+          "applied": true
+        }
+      ],
+      "sources": [
+        {
+          "path": "/home/dev/.prime/agent/sessions/01a1be9e-3365-7110-88b3-f11dee226227.jsonl",
+          "line": 4487,
+          "sha256": "c611b1112d91014d5370cc1d5d02b90db98ec2d98e3f46f6fd454f8aa8d50a2e",
+          "record_id": "f87f37ce",
+          "record_type": "custom_message",
+          "custom_type": "refinement_outcome",
+          "timestamp": "2026-11-10T13:24:31.173Z"
+        },
+        {
+          "path": "/home/dev/.prime/agent/sessions/01a1be9e-3365-7110-88b3-f11dee226227.jsonl",
+          "line": 4488,
+          "sha256": "7df5579e38383369a77f827b4f0c086eaea0b6169bc3450542d0fe34f48a0afd",
+          "record_id": "1c0282cf",
+          "record_type": "custom_message",
+          "custom_type": "refinement_notice",
+          "timestamp": "2026-11-10T13:24:31.174Z"
+        }
+      ],
+      "local_history_source": {
+        "path": "/home/dev/.prime/agent/sessions/harness/harness_state.json",
+        "json_pointer": "/refinements/134",
+        "line_start": 2394,
+        "line_end": 2403,
+        "id_line": 2395,
+        "sha256": "866c534e751f0b3181fe2809e4d0cc1c5efc612afc3e22848785ad716e84310c",
+        "sha256_format": "UTF-8 lines joined with LF; no trailing newline",
+        "history_id": "refine_20261110131725382",
+        "history_created_at": "2026-11-10T13:24:31.166Z"
+      }
+    },
+    {
+      "event_key": "29f1ded9",
+      "event_type": "session_compaction_completed",
+      "timestamp": "2026-11-10T14:14:52.290Z",
+      "time_basis": "compaction record timestamp",
+      "summary": "Saved the G2 acceptance runbook, draft decisions and expanded G3 preparation; owner acceptance was still pending.",
+      "changes_summary": "Persisted a replacement context summary; the event itself is not an RTL change, test result, gate approval or proof a pending action completed.",
+      "tokens_before": 155172,
+      "first_kept_entry_id": "ce086dc5",
+      "from_hook": false,
+      "harness_state_fingerprint": "590b14897a5d821334c07a81a4b3c718f36e329fd0c377127c0f8d1e0240cc0d",
+      "saved_summary_sha256": "6b11f9014cff89b2bdee070066755fba0351a9a87d67198110aac1c71e500c3f",
+      "saved_summary_length_characters": 38951,
+      "sources": [
+        {
+          "path": "/home/dev/.prime/agent/sessions/01a1be9e-3365-7110-88b3-f11dee226227.jsonl",
+          "line": 4673,
+          "sha256": "420fab80e23acf0a08e4daaab8b7e76f871a13268e05da0705234b2c6bd25d9a",
+          "record_id": "29f1ded9",
+          "record_type": "compaction",
+          "custom_type": null,
+          "timestamp": "2026-11-10T14:14:52.290Z"
+        }
+      ]
+    },
+    {
+      "event_key": "c5cc886e",
+      "event_type": "session_compaction_completed",
+      "timestamp": "2026-11-10T15:11:11.937Z",
+      "time_basis": "compaction record timestamp",
+      "summary": "Saved all-seven G3 preparation and the G2 acceptance wait, including a temporary Notion query-limit blocker.",
+      "changes_summary": "Persisted a replacement context summary; the event itself is not an RTL change, test result, gate approval or proof a pending action completed.",
+      "tokens_before": 147477,
+      "first_kept_entry_id": "e769a5fd",
+      "from_hook": false,
+      "harness_state_fingerprint": "590b14897a5d821334c07a81a4b3c718f36e329fd0c377127c0f8d1e0240cc0d",
+      "saved_summary_sha256": "7fa8d8773fefa543aef1653bfdda3a8050200d97b7e4d5ad97b617bb29d438b7",
+      "saved_summary_length_characters": 33049,
+      "sources": [
+        {
+          "path": "/home/dev/.prime/agent/sessions/01a1be9e-3365-7110-88b3-f11dee226227.jsonl",
+          "line": 5143,
+          "sha256": "9e76aacf87bd99d9c559776c184cf59279d70265849dc6af4ab2b0e81184abf9",
+          "record_id": "c5cc886e",
+          "record_type": "compaction",
+          "custom_type": null,
+          "timestamp": "2026-11-10T15:11:11.937Z"
+        }
+      ]
+    },
+    {
+      "event_key": "refine_20261110151319940",
+      "event_type": "harness_refinement_completed",
+      "timestamp": "2026-11-10T15:14:51.207Z",
+      "time_basis": "refinement_outcome source timestamp",
+      "completion_basis": "outcome_and_notice",
+      "scope": "local",
+      "initiator": "auto",
+      "summary": "Updated the local waiting-policy prompt to suppress repetitive status messages and limit redundant gate rechecks.",
+      "changes": [
+        {
+          "action": "update",
+          "kind": "prompt",
+          "id": "wait_silently_on_owner_decision",
+          "title": "Wait silently after the recorded owner decision request",
+          "applied": true
+        }
+      ],
+      "sources": [
+        {
+          "path": "/home/dev/.prime/agent/sessions/01a1be9e-3365-7110-88b3-f11dee226227.jsonl",
+          "line": 5153,
+          "sha256": "ba275ca4b6a0378c67f37443c9e64727f43e8d3acdcd49939fc20de523348006",
+          "record_id": "e28c90a0",
+          "record_type": "custom_message",
+          "custom_type": "refinement_outcome",
+          "timestamp": "2026-11-10T15:14:51.207Z"
+        },
+        {
+          "path": "/home/dev/.prime/agent/sessions/01a1be9e-3365-7110-88b3-f11dee226227.jsonl",
+          "line": 5154,
+          "sha256": "c774ceb844ffdc71edfe8732136b5e570b0110cd73513adc039f91c1e6573da0",
+          "record_id": "69ffc64a",
+          "record_type": "custom_message",
+          "custom_type": "refinement_notice",
+          "timestamp": "2026-11-10T15:14:51.208Z"
+        }
+      ],
+      "local_history_source": {
+        "path": "/home/dev/.prime/agent/sessions/harness/harness_state.json",
+        "json_pointer": "/refinements/135",
+        "line_start": 2404,
+        "line_end": 2413,
+        "id_line": 2405,
+        "sha256": "75fab7996a34a60af664bcef50812f905f863d7ae44675017950b7eda6ac1ed7",
+        "sha256_format": "UTF-8 lines joined with LF; no trailing newline",
+        "history_id": "refine_20261110151319940",
+        "history_created_at": "2026-11-10T15:14:51.201Z"
+      }
+    },
+    {
+      "event_key": "4a9eee9e",
+      "event_type": "session_compaction_completed",
+      "timestamp": "2026-11-10T15:55:20.774Z",
+      "time_basis": "compaction record timestamp",
+      "summary": "Saved G2 acceptance/G3 execution context, an active G3.01 test suite, and remaining non-blocking Notion property actions.",
+      "changes_summary": "Persisted a replacement context summary; the event itself is not an RTL change, test result, gate approval or proof a pending action completed.",
+      "tokens_before": 169987,
+      "first_kept_entry_id": "11d7547f",
+      "from_hook": false,
+      "harness_state_fingerprint": "590b14897a5d821334c07a81a4b3c718f36e329fd0c377127c0f8d1e0240cc0d",
+      "saved_summary_sha256": "a1e8c9c6c8df17eef6bc7553016bb2e0ecefc83ec2ddc4dc4b6dfa9d1a3c554b",
+      "saved_summary_length_characters": 31640,
+      "sources": [
+        {
+          "path": "/home/dev/.prime/agent/sessions/01a1be9e-3365-7110-88b3-f11dee226227.jsonl",
+          "line": 6016,
+          "sha256": "0971dc454b851d803019af70dd040694952a37ec93735b3ce3c0ce89390129e2",
+          "record_id": "4a9eee9e",
+          "record_type": "compaction",
+          "custom_type": null,
+          "timestamp": "2026-11-10T15:55:20.774Z"
+        }
+      ]
+    },
+    {
+      "event_key": "refine_20261110155612038",
+      "event_type": "harness_refinement_completed",
+      "timestamp": "2026-11-10T15:59:45.934Z",
+      "time_basis": "refinement_outcome source timestamp",
+      "completion_basis": "outcome_and_notice",
+      "scope": "local",
+      "initiator": "auto",
+      "summary": "Updated four memories and the waiting prompt to record G2 acceptance/G3 execution and retire obsolete gate-wait behavior.",
+      "changes": [
+        {
+          "action": "update",
+          "kind": "memory",
+          "id": "g3_entry_plan_stage_facts_7_wps_mapping_to_existing_g2_c128_assets_first_actions",
+          "title": "G3 entry plan: G2 accepted, G3 executing; G3.01 delegated, G3.02-G3.07 and G4-G7 next",
+          "applied": true
+        },
+        {
+          "action": "update",
+          "kind": "memory",
+          "id": "g2_06_comparison_provisional_selection_complete_c128_selected_20_mhz_256b_ff_sto",
+          "title": "G2.06 comparison COMPLETE: C128 selected and G2 gate accepted; G3.01 executing",
+          "applied": true
+        },
+        {
+          "action": "update",
+          "kind": "memory",
+          "id": "g2_07_review_record_arch_spec_op_config_contract_delivered_v1_0_draft_baseline_g",
+          "title": "G2.07 baseline DELIVERED and G2 gate ACCEPTED; no rework, G3.01 executing",
+          "applied": true
+        },
+        {
+          "action": "update",
+          "kind": "memory",
+          "id": "g204-candidate-c-c128-context-session-state",
+          "title": "G2.04 candidate-C C128 session state: complete; G2 gate accepted, G3 front active",
+          "applied": true
+        },
+        {
+          "action": "update",
+          "kind": "prompt",
+          "id": "wait_silently_on_owner_decision",
+          "title": "Retire G2 gate wait; proceed with G3-G7",
+          "applied": true
+        }
+      ],
+      "sources": [
+        {
+          "path": "/home/dev/.prime/agent/sessions/01a1be9e-3365-7110-88b3-f11dee226227.jsonl",
+          "line": 6017,
+          "sha256": "45ddc9f5c76847813bf2e5cddeae35431e09164aababbfe3ade7570755cca376",
+          "record_id": "4cc8285b",
+          "record_type": "custom_message",
+          "custom_type": "refinement_outcome",
+          "timestamp": "2026-11-10T15:59:45.934Z"
+        },
+        {
+          "path": "/home/dev/.prime/agent/sessions/01a1be9e-3365-7110-88b3-f11dee226227.jsonl",
+          "line": 6018,
+          "sha256": "59fdaf10f49a8a94b2c4e416b1959e458617cd5c35711b0f53aeeede7546d0d4",
+          "record_id": "29a5727c",
+          "record_type": "custom_message",
+          "custom_type": "refinement_notice",
+          "timestamp": "2026-11-10T15:59:45.938Z"
+        }
+      ],
+      "local_history_source": {
+        "path": "/home/dev/.prime/agent/sessions/harness/harness_state.json",
+        "json_pointer": "/refinements/136",
+        "line_start": 2414,
+        "line_end": 2427,
+        "id_line": 2415,
+        "sha256": "34a9ba614e1dd1b2b73c090c801c1e9038e59bd3631a4a660201f37ab13eea4e",
+        "sha256_format": "UTF-8 lines joined with LF; no trailing newline",
+        "history_id": "refine_20261110155612038",
+        "history_created_at": "2026-11-10T15:59:45.925Z"
+      }
+    },
+    {
+      "event_key": "a259109e",
+      "event_type": "session_compaction_completed",
+      "timestamp": "2026-11-11T07:21:22.557Z",
+      "time_basis": "compaction record timestamp",
+      "summary": "Saved G3.01 worker-output anomalies and the need to inspect/repair test families before closing G3.01.",
+      "changes_summary": "Persisted a replacement context summary; the event itself is not an RTL change, test result, gate approval or proof a pending action completed.",
+      "tokens_before": 188563,
+      "first_kept_entry_id": "da767db4",
+      "from_hook": false,
+      "harness_state_fingerprint": "590b14897a5d821334c07a81a4b3c718f36e329fd0c377127c0f8d1e0240cc0d",
+      "saved_summary_sha256": "989e68f33c973d30e0ed652e0933827ece9c37078e9f4ec5c309c8711c2e8755",
+      "saved_summary_length_characters": 36770,
+      "sources": [
+        {
+          "path": "/home/dev/.prime/agent/sessions/01a1be9e-3365-7110-88b3-f11dee226227.jsonl",
+          "line": 6141,
+          "sha256": "2662be4d9a6464534219538f11d53aefda1edc2784023974eb371fc6f5f1e311",
+          "record_id": "a259109e",
+          "record_type": "compaction",
+          "custom_type": null,
+          "timestamp": "2026-11-11T07:21:22.557Z"
+        }
+      ]
+    },
+    {
+      "event_key": "refine_20261111074652605",
+      "event_type": "harness_refinement_completed",
+      "timestamp": "2026-11-11T07:55:42.764Z",
+      "time_basis": "refinement_outcome source timestamp",
+      "completion_basis": "outcome_and_notice",
+      "scope": "local",
+      "initiator": "auto",
+      "summary": "Recorded G3.01 F2 completion, verified PHASE/WAIT/limit semantics, worker anomalies and the updated F1/F3 continuation state.",
+      "changes": [
+        {
+          "action": "create",
+          "kind": "memory",
+          "id": "g301-f2-flow-family-complete",
+          "title": "G3.01 F2 flow/timer family COMPLETE: all cases PASS incl. watchdog 2M and tevt-off65535 (corrected gate/WAIT/limit expectations recorded)",
+          "applied": true
+        },
+        {
+          "action": "create",
+          "kind": "memory",
+          "id": "g301-c128-phase-wait-limit-rtl-semantics",
+          "title": "C128 runtime verified semantics: PHASE B/O per-entry reset, gate re-recognition, phase_missed vs gate_expired, limit/WAIT priority (matrix 0x12 claim is wrong)",
+          "applied": true
+        },
+        {
+          "action": "create",
+          "kind": "memory",
+          "id": "g301-worker-f1-f3-anomalies-next-actions",
+          "title": "G3.01 workers: f1 'completed' with 0 artifacts (do F1 inline per parent decision); f3 errored with 63 case JSONs to run; verify artifacts before trusting worker status",
+          "applied": true
+        },
+        {
+          "action": "update",
+          "kind": "memory",
+          "id": "g3-prep-complete-audits-clean-gate-blocked-runbook-ready",
+          "title": "G2 accepted; G3.01 in progress: F2 complete (all PASS), F1 inline, F3 pending; owner wants G7 completion",
+          "applied": true
+        }
+      ],
+      "sources": [
+        {
+          "path": "/home/dev/.prime/agent/sessions/01a1be9e-3365-7110-88b3-f11dee226227.jsonl",
+          "line": 6152,
+          "sha256": "d125b116175e84d96e7d733a974426ed4642d0c45d3eaa950f70a67817e4a85c",
+          "record_id": "42124df0",
+          "record_type": "custom_message",
+          "custom_type": "refinement_outcome",
+          "timestamp": "2026-11-11T07:55:42.764Z"
+        },
+        {
+          "path": "/home/dev/.prime/agent/sessions/01a1be9e-3365-7110-88b3-f11dee226227.jsonl",
+          "line": 6153,
+          "sha256": "b2b7b953410f812e06fa9c5f6d6bfba285adc9d8dc09b7e643ae02ca2119ed57",
+          "record_id": "b1a910ae",
+          "record_type": "custom_message",
+          "custom_type": "refinement_notice",
+          "timestamp": "2026-11-11T07:55:42.765Z"
+        }
+      ],
+      "local_history_source": {
+        "path": "/home/dev/.prime/agent/sessions/harness/harness_state.json",
+        "json_pointer": "/refinements/137",
+        "line_start": 2428,
+        "line_end": 2440,
+        "id_line": 2429,
+        "sha256": "d0d501b18e15602e781d54b698598dd1c2ba9c0c1e8dafa3b06f9b188556a430",
+        "sha256_format": "UTF-8 lines joined with LF; no trailing newline",
+        "history_id": "refine_20261111074652605",
+        "history_created_at": "2026-11-11T07:55:42.755Z"
+      }
+    },
+    {
+      "event_key": "9cc514b8",
+      "event_type": "session_compaction_completed",
+      "timestamp": "2026-11-11T19:53:11.177Z",
+      "time_basis": "compaction record timestamp",
+      "summary": "Saved G3.01 F3 failure repair and pending F1/F2 result confirmation, before evidence closure.",
+      "changes_summary": "Persisted a replacement context summary; the event itself is not an RTL change, test result, gate approval or proof a pending action completed.",
+      "tokens_before": 194368,
+      "first_kept_entry_id": "9b98114a",
+      "from_hook": false,
+      "harness_state_fingerprint": "590b14897a5d821334c07a81a4b3c718f36e329fd0c377127c0f8d1e0240cc0d",
+      "saved_summary_sha256": "8bc3a93abcf073a9e09c05db8210fc47b6263439329756f2ba539a43f46a1129",
+      "saved_summary_length_characters": 32706,
+      "sources": [
+        {
+          "path": "/home/dev/.prime/agent/sessions/01a1be9e-3365-7110-88b3-f11dee226227.jsonl",
+          "line": 6354,
+          "sha256": "14c1cae7a89fa9dfb8c9e4169d1f556aaa747646a6bef2bf34ae4c8e4cb27ed0",
+          "record_id": "9cc514b8",
+          "record_type": "compaction",
+          "custom_type": null,
+          "timestamp": "2026-11-11T19:53:11.177Z"
+        }
+      ]
+    },
+    {
+      "event_key": "a3f21af1",
+      "event_type": "session_compaction_completed",
+      "timestamp": "2026-11-12T06:36:15.845Z",
+      "time_basis": "compaction record timestamp",
+      "summary": "Saved the qwen work-repo handoff and parallel G3.02 loader, G3.03 tools and G3.04 pin/timer/buffer campaigns.",
+      "changes_summary": "Persisted a replacement context summary; the event itself is not an RTL change, test result, gate approval or proof a pending action completed.",
+      "tokens_before": 164667,
+      "first_kept_entry_id": "b09976ad",
+      "from_hook": false,
+      "harness_state_fingerprint": "5d5d9954dc175298580f0d487eac8d3d7ddb7b46a817b1f0642560a1e5a1e146",
+      "saved_summary_sha256": "3e280223ffe23e368f45eed948a4b9803d9f42fe28ed3a8540e11ee29d86563b",
+      "saved_summary_length_characters": 32850,
+      "sources": [
+        {
+          "path": "/home/dev/.prime/agent/sessions/01a1be9e-3365-7110-88b3-f11dee226227.jsonl",
+          "line": 6526,
+          "sha256": "b55ce62c9033a47f3e0e17255b8a5042db2473c4c0968117759eaa7b6692e27c",
+          "record_id": "a3f21af1",
+          "record_type": "compaction",
+          "custom_type": null,
+          "timestamp": "2026-11-12T06:36:15.845Z"
+        }
+      ]
+    },
+    {
+      "event_key": "refine_20261112064654775",
+      "event_type": "harness_refinement_completed",
+      "timestamp": "2026-11-12T06:50:44.087Z",
+      "time_basis": "refinement_outcome source timestamp",
+      "completion_basis": "outcome_and_notice",
+      "scope": "local",
+      "initiator": "auto",
+      "summary": "Updated the G3 continuation state with the qwen work repo, G3.01 close-out and active G3.02/G3.03/G3.04 workers.",
+      "changes": [
+        {
+          "action": "update",
+          "kind": "memory",
+          "id": "g3-prep-complete-audits-clean-gate-blocked-runbook-ready",
+          "title": "G3.01 closed; G3.02/03/04 workers active in qwen repo",
+          "applied": true
+        },
+        {
+          "action": "update",
+          "kind": "memory",
+          "id": "g3_entry_plan_stage_facts_7_wps_mapping_to_existing_g2_c128_assets_first_actions",
+          "title": "G3 plan: qwen repo active, G3.01 done, G3.02-04 parallel, then G3.05-07 and G4-G7",
+          "applied": true
+        }
+      ],
+      "sources": [
+        {
+          "path": "/home/dev/.prime/agent/sessions/01a1be9e-3365-7110-88b3-f11dee226227.jsonl",
+          "line": 6554,
+          "sha256": "eeb2af2f44a202c3de2ca1dbc56aaf50cfdf47e5e198690fc096c056bdd8268e",
+          "record_id": "794b93b8",
+          "record_type": "custom_message",
+          "custom_type": "refinement_outcome",
+          "timestamp": "2026-11-12T06:50:44.087Z"
+        },
+        {
+          "path": "/home/dev/.prime/agent/sessions/01a1be9e-3365-7110-88b3-f11dee226227.jsonl",
+          "line": 6555,
+          "sha256": "1eefd952a7d83b062793ce6ac5d2bb7b6e1a70a504d68938230fa6857db812ce",
+          "record_id": "cc4240fb",
+          "record_type": "custom_message",
+          "custom_type": "refinement_notice",
+          "timestamp": "2026-11-12T06:50:44.088Z"
+        }
+      ],
+      "local_history_source": {
+        "path": "/home/dev/.prime/agent/sessions/harness/harness_state.json",
+        "json_pointer": "/refinements/138",
+        "line_start": 2441,
+        "line_end": 2451,
+        "id_line": 2442,
+        "sha256": "74338f2086fa9cf0baaae92bb77c26f1e379bd4756e934a98f168e032403ca94",
+        "sha256_format": "UTF-8 lines joined with LF; no trailing newline",
+        "history_id": "refine_20261112064654775",
+        "history_created_at": "2026-11-12T06:50:44.071Z"
+      }
+    },
+    {
+      "event_key": "758ee7de-6384-4bfb-8eab-d73849787a36",
+      "event_type": "session_compaction_completed",
+      "timestamp": "2026-11-14T01:42:09.694Z",
+      "time_basis": "compaction record timestamp",
+      "summary": "Saved the G3.03 nibble-loader/testbench worker and pending verification/closure before end-to-end and physical work.",
+      "changes_summary": "Persisted a replacement context summary; the event itself is not an RTL change, test result, gate approval or proof a pending action completed.",
+      "tokens_before": 171297,
+      "first_kept_entry_id": "1630f325-a354-4641-97d8-ef04fe9866b3",
+      "from_hook": false,
+      "harness_state_fingerprint": "288074d0ed5befa964f62361180797112fe4c283900939343b41b22c52c7dd43",
+      "saved_summary_sha256": "05f2ce8adac98cf8cab36aa91015ba24e8599c7e6fbf7a93c56ee617786af7b3",
+      "saved_summary_length_characters": 17971,
+      "sources": [
+        {
+          "path": "/home/dev/.prime/agent/sessions/01a1be9e-3365-7110-88b3-f11dee226227.jsonl",
+          "line": 6818,
+          "sha256": "2f690bf9e835bc282133099e54e209d69379375bce8297b63950fcfb37eac54e",
+          "record_id": "758ee7de-6384-4bfb-8eab-d73849787a36",
+          "record_type": "compaction",
+          "custom_type": null,
+          "timestamp": "2026-11-14T01:42:09.694Z"
+        }
+      ]
+    },
+    {
+      "event_key": "refine_20261114025624889",
+      "event_type": "harness_refinement_completed",
+      "timestamp": "2026-11-14T03:12:11.666Z",
+      "time_basis": "refinement_outcome source timestamp",
+      "completion_basis": "outcome_and_notice",
+      "scope": "local",
+      "initiator": "auto",
+      "summary": "Created memories for G3.04 closure, in-progress G3.03 nibble-host work and local evidence/worker-verification lessons.",
+      "changes": [
+        {
+          "action": "create",
+          "kind": "memory",
+          "id": "g304-pin-timer-buffer-crossing-closed-f887baf",
+          "title": "G3.04 CLOSED 40/40: pin/timer/gate/buffer + crossing inventory (commit f887baf, 2026-11-14)",
+          "applied": true
+        },
+        {
+          "action": "create",
+          "kind": "memory",
+          "id": "g303-nibble-host-rtl-b1b10-state-build2-wedged",
+          "title": "G3.03 state: nibble-host RTL B1-B10 applied; TB/goldens/cases/runs remaining; g303-build2 wedged, parent taking inline",
+          "applied": true
+        },
+        {
+          "action": "create",
+          "kind": "memory",
+          "id": "g3-local-lessons-manifest-fstring-worker-verify",
+          "title": "G3 local lessons: manifest self-exclusion, f-string literal-brace escaping, verify worker artifacts before trusting status",
+          "applied": true
+        }
+      ],
+      "sources": [
+        {
+          "path": "/home/dev/.prime/agent/sessions/01a1be9e-3365-7110-88b3-f11dee226227.jsonl",
+          "line": 6834,
+          "sha256": "02fd09dc7065c63e2046f4f16d0074decd01f2a030ff1d6ff0caa68242edd199",
+          "record_id": "12c0e4ef-c89d-4a88-84c7-edb02efaa910",
+          "record_type": "custom_message",
+          "custom_type": "refinement_outcome",
+          "timestamp": "2026-11-14T03:12:11.666Z"
+        },
+        {
+          "path": "/home/dev/.prime/agent/sessions/01a1be9e-3365-7110-88b3-f11dee226227.jsonl",
+          "line": 6835,
+          "sha256": "f8dbdcf7aa66ca8e7178765e96fb2b15967d49541145e50dab199026395c80e6",
+          "record_id": "09906c3e-2f7e-4794-863f-30b1eaa91e3c",
+          "record_type": "custom_message",
+          "custom_type": "refinement_notice",
+          "timestamp": "2026-11-14T03:12:11.668Z"
+        }
+      ],
+      "local_history_source": {
+        "path": "/home/dev/.prime/agent/sessions/harness/harness_state.json",
+        "json_pointer": "/refinements/139",
+        "line_start": 2452,
+        "line_end": 2463,
+        "id_line": 2453,
+        "sha256": "a0f1b82efb17eae69bd8caa2599477e2b4a9d5697cb052128f8675569f82e4fe",
+        "sha256_format": "UTF-8 lines joined with LF; no trailing newline",
+        "history_id": "refine_20261114025624889",
+        "history_created_at": "2026-11-14T03:12:11.655Z"
+      }
+    },
+    {
+      "event_key": "13d2fba9-0f84-40a8-9289-18960992ee9d",
+      "event_type": "session_compaction_completed",
+      "timestamp": "2026-11-14T22:06:27.910Z",
+      "time_basis": "compaction record timestamp",
+      "summary": "Saved parent-inline G3.03 loader-case construction, later runs and closure artifacts; G3.05-G3.07 remained ahead.",
+      "changes_summary": "Persisted a replacement context summary; the event itself is not an RTL change, test result, gate approval or proof a pending action completed.",
+      "tokens_before": 262144,
+      "first_kept_entry_id": "d8b815e4-1382-4f89-be5c-0cfc07e247b4",
+      "from_hook": false,
+      "harness_state_fingerprint": "288074d0ed5befa964f62361180797112fe4c283900939343b41b22c52c7dd43",
+      "saved_summary_sha256": "ac407dc1ef4b479b6eb5eeda63f47e834f6c2c49b64d00e7d20ecbb6aaa8fa33",
+      "saved_summary_length_characters": 23466,
+      "sources": [
+        {
+          "path": "/home/dev/.prime/agent/sessions/01a1be9e-3365-7110-88b3-f11dee226227.jsonl",
+          "line": 7001,
+          "sha256": "2ed4b6b9f64e9398aff0fccbb5dd346748d3c63beeb5099349d7110dadbcc0ea",
+          "record_id": "13d2fba9-0f84-40a8-9289-18960992ee9d",
+          "record_type": "compaction",
+          "custom_type": null,
+          "timestamp": "2026-11-14T22:06:27.910Z"
+        }
+      ]
+    },
+    {
+      "event_key": "0f27f2a6-4d07-49be-886e-dc097ef71464",
+      "event_type": "session_compaction_completed",
+      "timestamp": "2026-11-15T02:11:17.994Z",
+      "time_basis": "compaction record timestamp",
+      "summary": "Saved working G3.03 runner/testbench generation and the remaining loader-case construction/verification work.",
+      "changes_summary": "Persisted a replacement context summary; the event itself is not an RTL change, test result, gate approval or proof a pending action completed.",
+      "tokens_before": 224457,
+      "first_kept_entry_id": "e5414f08-2a05-4d12-9b79-298760138766",
+      "from_hook": false,
+      "harness_state_fingerprint": "288074d0ed5befa964f62361180797112fe4c283900939343b41b22c52c7dd43",
+      "saved_summary_sha256": "30454460b304d7ed5d2f021c9b6e29f782dccdd578110f615794c37fe46a6c60",
+      "saved_summary_length_characters": 28708,
+      "sources": [
+        {
+          "path": "/home/dev/.prime/agent/sessions/01a1be9e-3365-7110-88b3-f11dee226227.jsonl",
+          "line": 7099,
+          "sha256": "b5b9091f35344241238de10d825ebd32eb34e2925bfbdfa65479ef08bf032a64",
+          "record_id": "0f27f2a6-4d07-49be-886e-dc097ef71464",
+          "record_type": "compaction",
+          "custom_type": null,
+          "timestamp": "2026-11-15T02:11:17.994Z"
+        }
+      ]
+    },
+    {
+      "event_key": "refine_20261115021118113",
+      "event_type": "harness_refinement_completed",
+      "timestamp": "2026-11-15T02:13:24.748Z",
+      "time_basis": "refinement_outcome source timestamp",
+      "completion_basis": "outcome_and_notice",
+      "scope": "local",
+      "initiator": "auto",
+      "summary": "Updated G3.03 with the testbench timing fix, working runner and self-test; created a testbench sampling lesson.",
+      "changes": [
+        {
+          "action": "update",
+          "kind": "memory",
+          "id": "g303-nibble-host-rtl-b1b10-state-build2-wedged",
+          "title": "G3.03 state: recv_nib timing fixed, run_case_nibble works, selftest-disc passes, build loader/error cases",
+          "applied": true
+        },
+        {
+          "action": "create",
+          "kind": "memory",
+          "id": "g3-nibble-tb-negedge-sample-lesson",
+          "title": "G3/G4 local lesson: sample nibble response on negedge, not posedge",
+          "applied": true
+        }
+      ],
+      "sources": [
+        {
+          "path": "/home/dev/.prime/agent/sessions/01a1be9e-3365-7110-88b3-f11dee226227.jsonl",
+          "line": 7100,
+          "sha256": "98673811d9b17b240bcd343ca98c9f6aa1f3d9e658a5806c7bec0cad282f80e7",
+          "record_id": "89f382c9-4cb1-4aee-b493-b15b4d4adcbf",
+          "record_type": "custom_message",
+          "custom_type": "refinement_outcome",
+          "timestamp": "2026-11-15T02:13:24.748Z"
+        },
+        {
+          "path": "/home/dev/.prime/agent/sessions/01a1be9e-3365-7110-88b3-f11dee226227.jsonl",
+          "line": 7101,
+          "sha256": "adcc110b5237d0be42cafbcb4a15a1e79b52ce543b1b381de1fc604bebd4bcdd",
+          "record_id": "b50dc586-b320-4c1d-80aa-07fc3919c7a1",
+          "record_type": "custom_message",
+          "custom_type": "refinement_notice",
+          "timestamp": "2026-11-15T02:13:24.749Z"
+        }
+      ],
+      "local_history_source": {
+        "path": "/home/dev/.prime/agent/sessions/harness/harness_state.json",
+        "json_pointer": "/refinements/140",
+        "line_start": 2464,
+        "line_end": 2474,
+        "id_line": 2465,
+        "sha256": "a16863977c88b935c7f20dbc9bc16b56affc5373afdafa3ad85ea197a7e4e25d",
+        "sha256_format": "UTF-8 lines joined with LF; no trailing newline",
+        "history_id": "refine_20261115021118113",
+        "history_created_at": "2026-11-15T02:13:24.738Z"
+      }
+    },
+    {
+      "event_key": "refine_20261115034946629",
+      "event_type": "harness_refinement_completed",
+      "timestamp": "2026-11-15T03:55:06.441Z",
+      "time_basis": "refinement_outcome source timestamp",
+      "completion_basis": "outcome_and_notice",
+      "scope": "local",
+      "initiator": "auto",
+      "summary": "Updated G3.03 to the clean-generator decision/remaining loader-case work; recorded a shadowed MCP binding workaround.",
+      "changes": [
+        {
+          "action": "update",
+          "kind": "memory",
+          "id": "g303-nibble-host-rtl-b1b10-state-build2-wedged",
+          "title": "G3.03: standardize on gen_tb_nibble_clean (FRAME/TERMINAL); runner rewrite pending; clean-DISC unverified; next build >=12 loader cases",
+          "applied": true
+        },
+        {
+          "action": "create",
+          "kind": "memory",
+          "id": "chipsim-mcp-live-mcpw-shadowed",
+          "title": "chipsim MCP live (25 tools) via mcpw helper; bare `mcp` kernel name is shadowed by the raw SDK",
+          "applied": true
+        }
+      ],
+      "sources": [
+        {
+          "path": "/home/dev/.prime/agent/sessions/01a1be9e-3365-7110-88b3-f11dee226227.jsonl",
+          "line": 7128,
+          "sha256": "23fccd30045f2107d3ec8a7224c67f29df3d80f3646a4a8eec4cf48e753e7312",
+          "record_id": "840382b9-8cfb-4f80-807a-3bb8eeb18aeb",
+          "record_type": "custom_message",
+          "custom_type": "refinement_outcome",
+          "timestamp": "2026-11-15T03:55:06.441Z"
+        },
+        {
+          "path": "/home/dev/.prime/agent/sessions/01a1be9e-3365-7110-88b3-f11dee226227.jsonl",
+          "line": 7129,
+          "sha256": "c48c8c9850b1ee1aeafc1e4147c96f291d4b0d49b328b537e8c0b451ff3db9de",
+          "record_id": "da3a9746-23ab-4d28-bfb9-5cb855bda5c8",
+          "record_type": "custom_message",
+          "custom_type": "refinement_notice",
+          "timestamp": "2026-11-15T03:55:06.442Z"
+        }
+      ],
+      "local_history_source": {
+        "path": "/home/dev/.prime/agent/sessions/harness/harness_state.json",
+        "json_pointer": "/refinements/141",
+        "line_start": 2475,
+        "line_end": 2485,
+        "id_line": 2476,
+        "sha256": "704dfdd24f43b6148c6a64ee03772e974dec3de6595e44c5c75867d4ddfdf70b",
+        "sha256_format": "UTF-8 lines joined with LF; no trailing newline",
+        "history_id": "refine_20261115034946629",
+        "history_created_at": "2026-11-15T03:55:06.399Z"
+      }
+    },
+    {
+      "event_key": "2a15e90b-c75f-4c92-9b9f-b3dfc1f1df53",
+      "event_type": "session_compaction_completed",
+      "timestamp": "2026-11-15T05:41:00.164Z",
+      "time_basis": "compaction record timestamp",
+      "summary": "Saved G3.03 exact fetch-timing derivation, response CRC byte-order correction and runner/case rebuilding.",
+      "changes_summary": "Persisted a replacement context summary; the event itself is not an RTL change, test result, gate approval or proof a pending action completed.",
+      "tokens_before": 262143,
+      "first_kept_entry_id": "2c034455-26c9-497e-ba23-eeba8a0bf441",
+      "from_hook": false,
+      "harness_state_fingerprint": "288074d0ed5befa964f62361180797112fe4c283900939343b41b22c52c7dd43",
+      "saved_summary_sha256": "66cd9ae2504d7c6807d02f5ad9f7acb648e5e50b0671ebba575aa457f11ca2ff",
+      "saved_summary_length_characters": 37784,
+      "sources": [
+        {
+          "path": "/home/dev/.prime/agent/sessions/01a1be9e-3365-7110-88b3-f11dee226227.jsonl",
+          "line": 7404,
+          "sha256": "b078151926ec94d4d6186d88918cfb693782b886c951982ad69b1ce2c09225c8",
+          "record_id": "2a15e90b-c75f-4c92-9b9f-b3dfc1f1df53",
+          "record_type": "compaction",
+          "custom_type": null,
+          "timestamp": "2026-11-15T05:41:00.164Z"
+        }
+      ]
+    },
+    {
+      "event_key": "refine_20261115054136522",
+      "event_type": "harness_refinement_completed",
+      "timestamp": "2026-11-15T05:44:57.457Z",
+      "time_basis": "refinement_outcome source timestamp",
+      "completion_basis": "outcome_and_notice",
+      "scope": "local",
+      "initiator": "auto",
+      "summary": "Updated G3.03 with full-response capture and per-frame CRC fixes, the p01 pass and the corrected fetch-timing observations.",
+      "changes": [
+        {
+          "action": "update",
+          "kind": "memory",
+          "id": "g303-nibble-host-rtl-b1b10-state-build2-wedged",
+          "title": "G3.03: TB full-response + B14 per-frame CRC fixes applied; p01 PASS 6 frames; C128 tick model mismatch (observed 18/36/38, NOT 19/58) — derive exact model",
+          "applied": true
+        }
+      ],
+      "sources": [
+        {
+          "path": "/home/dev/.prime/agent/sessions/01a1be9e-3365-7110-88b3-f11dee226227.jsonl",
+          "line": 7405,
+          "sha256": "8cf5bd18855f8f268dea9a43aeb5d45405a8761e4db42aa2046e50b0b1821a58",
+          "record_id": "35e9ebfd-f0c2-4468-b22b-2b5a93126eab",
+          "record_type": "custom_message",
+          "custom_type": "refinement_outcome",
+          "timestamp": "2026-11-15T05:44:57.457Z"
+        },
+        {
+          "path": "/home/dev/.prime/agent/sessions/01a1be9e-3365-7110-88b3-f11dee226227.jsonl",
+          "line": 7406,
+          "sha256": "86afd5665ac09ee33e9c9aa7646ccfa11518f547cdbad26907f9278b3fad96bd",
+          "record_id": "1be9f0a8-5663-4371-8b25-2fe78da0a7a1",
+          "record_type": "custom_message",
+          "custom_type": "refinement_notice",
+          "timestamp": "2026-11-15T05:44:57.459Z"
+        }
+      ],
+      "local_history_source": {
+        "path": "/home/dev/.prime/agent/sessions/harness/harness_state.json",
+        "json_pointer": "/refinements/142",
+        "line_start": 2486,
+        "line_end": 2495,
+        "id_line": 2487,
+        "sha256": "9eb1d8cb491786497a52636b0adbf4ef2a1e0d8002b8d7f818757585c25da4e9",
+        "sha256_format": "UTF-8 lines joined with LF; no trailing newline",
+        "history_id": "refine_20261115054136522",
+        "history_created_at": "2026-11-15T05:44:57.447Z"
+      }
+    },
+    {
+      "event_key": "54ecbdf6-477b-4a7d-9ca8-bfe7fbe8142e",
+      "event_type": "session_compaction_completed",
+      "timestamp": "2026-11-15T07:56:27.085Z",
+      "time_basis": "compaction record timestamp",
+      "summary": "Saved the G3.03 19-case rerun with corrected timing expectations and recover/STAT diagnosis.",
+      "changes_summary": "Persisted a replacement context summary; the event itself is not an RTL change, test result, gate approval or proof a pending action completed.",
+      "tokens_before": 262144,
+      "first_kept_entry_id": "02b7e7f4-a8b6-40e4-ad41-384ecab01c0d",
+      "from_hook": false,
+      "harness_state_fingerprint": "288074d0ed5befa964f62361180797112fe4c283900939343b41b22c52c7dd43",
+      "saved_summary_sha256": "4aef96689aea62cc23d726bbf6c814bc328fa5e49390ec5f848dc34e2bb84a92",
+      "saved_summary_length_characters": 22520,
+      "sources": [
+        {
+          "path": "/home/dev/.prime/agent/sessions/01a1be9e-3365-7110-88b3-f11dee226227.jsonl",
+          "line": 7725,
+          "sha256": "24d2cc0541bbc92854013b110a7630c444b5bc0ca12bd08fe2086a3c5423db3d",
+          "record_id": "54ecbdf6-477b-4a7d-9ca8-bfe7fbe8142e",
+          "record_type": "compaction",
+          "custom_type": null,
+          "timestamp": "2026-11-15T07:56:27.085Z"
+        }
+      ]
+    },
+    {
+      "event_key": "9e357832-07d4-4663-9498-42db5bcca91e",
+      "event_type": "session_compaction_completed",
+      "timestamp": "2026-11-15T12:10:02.846Z",
+      "time_basis": "compaction record timestamp",
+      "summary": "Saved G3.03 expected STAT/READRX byte-layout corrections, the pending 19-case rerun and a launched physical flow.",
+      "changes_summary": "Persisted a replacement context summary; the event itself is not an RTL change, test result, gate approval or proof a pending action completed.",
+      "tokens_before": 205887,
+      "first_kept_entry_id": "c0e4487c-f1d2-462e-aa2e-2dca6802b607",
+      "from_hook": false,
+      "harness_state_fingerprint": "ba345ac98201deede54585c3f6607ec11614589efdb0f3a814f4a907019fe368",
+      "saved_summary_sha256": "fb6268b1ab4c0363bd7c0dd84aa7a4d75855ef53218d66ca5473ccab2b0c1d49",
+      "saved_summary_length_characters": 26415,
+      "sources": [
+        {
+          "path": "/home/dev/.prime/agent/sessions/01a1be9e-3365-7110-88b3-f11dee226227.jsonl",
+          "line": 8029,
+          "sha256": "660e051d9c2e830cd1aa9b6b5f44d251e5db208c65c1614df6d35e8b615310d7",
+          "record_id": "9e357832-07d4-4663-9498-42db5bcca91e",
+          "record_type": "compaction",
+          "custom_type": null,
+          "timestamp": "2026-11-15T12:10:02.846Z"
+        }
+      ]
+    },
+    {
+      "event_key": "refine_20261115121003004",
+      "event_type": "harness_refinement_completed",
+      "timestamp": "2026-11-15T12:22:33.983Z",
+      "time_basis": "refinement_outcome source timestamp",
+      "completion_basis": "outcome_and_notice",
+      "scope": "local",
+      "initiator": "auto",
+      "summary": "Updated G3.03 decode context and recorded a hex-format parsing lesson, G3.05 worker state and G3.06 launch-CLI failure.",
+      "changes": [
+        {
+          "action": "update",
+          "kind": "memory",
+          "id": "g303-nibble-host-rtl-b1b10-state-build2-wedged",
+          "title": "G3.03 state v5: p01 PASS, 18/36/38 tick model, debug-DUT decode confirms d_body/d_crc, p08 programmatic byte compare pending",
+          "applied": true
+        },
+        {
+          "action": "create",
+          "kind": "memory",
+          "id": "g3-iverilog-display-h-trim-lesson",
+          "title": "iverilog $display %h trims leading zeros: use padded %0Nh widths or decode fields programmatically",
+          "applied": true
+        },
+        {
+          "action": "create",
+          "kind": "memory",
+          "id": "g305-e2e-worker-running-session-state",
+          "title": "G3.05 e2e worker g305-e2e (sub-6030d2b0) running; 10-scenario suite; monitor via rlm.collect/PROGRESS.md",
+          "applied": true
+        },
+        {
+          "action": "create",
+          "kind": "memory",
+          "id": "g306-flow-project-ready-launch-cli-error",
+          "title": "G3.06 flow project ready (tt_um_g3_c128_256); first launch FAILED on --force-run-dir CLI; full 62-step flow required",
+          "applied": true
+        }
+      ],
+      "sources": [
+        {
+          "path": "/home/dev/.prime/agent/sessions/01a1be9e-3365-7110-88b3-f11dee226227.jsonl",
+          "line": 8033,
+          "sha256": "d0e94e0e2ba396d62e9b09303864c1194402ef368d9cf27a28ea92c135980a02",
+          "record_id": "00545610-ab45-4071-90fd-fb93a3fa5d0e",
+          "record_type": "custom_message",
+          "custom_type": "refinement_outcome",
+          "timestamp": "2026-11-15T12:22:33.983Z"
+        },
+        {
+          "path": "/home/dev/.prime/agent/sessions/01a1be9e-3365-7110-88b3-f11dee226227.jsonl",
+          "line": 8034,
+          "sha256": "1d60f3c4fc67a5ea70471e3e5a0e614df260870e52c79b0be6cb1d5f8aeca31e",
+          "record_id": "e7a25460-9c03-40c4-8962-791885d4b04b",
+          "record_type": "custom_message",
+          "custom_type": "refinement_notice",
+          "timestamp": "2026-11-15T12:22:33.985Z"
+        }
+      ],
+      "local_history_source": {
+        "path": "/home/dev/.prime/agent/sessions/harness/harness_state.json",
+        "json_pointer": "/refinements/143",
+        "line_start": 2496,
+        "line_end": 2508,
+        "id_line": 2497,
+        "sha256": "759868e447ac51bb2fa552dafb5ccda7dbcf27c9c44332df08d654cac14e9ed0",
+        "sha256_format": "UTF-8 lines joined with LF; no trailing newline",
+        "history_id": "refine_20261115121003004",
+        "history_created_at": "2026-11-15T12:22:33.961Z"
+      }
+    },
+    {
+      "event_key": "refine_20261115131115190",
+      "event_type": "harness_refinement_completed",
+      "timestamp": "2026-11-15T13:27:40.276Z",
+      "time_basis": "refinement_outcome source timestamp",
+      "completion_basis": "outcome_and_notice",
+      "scope": "local",
+      "initiator": "auto",
+      "summary": "Updated G3.06 with the prepared flow project, clean wrapper compile and corrected pinned-LibreLane launch guidance.",
+      "changes": [
+        {
+          "action": "update",
+          "kind": "memory",
+          "id": "g306-flow-project-ready-launch-cli-error",
+          "title": "G3.06 flow project built, top compiles; LibreLane 3.1.0.dev3 launch debugged to the --manual-pdk fix",
+          "applied": true
+        }
+      ],
+      "sources": [
+        {
+          "path": "/home/dev/.prime/agent/sessions/01a1be9e-3365-7110-88b3-f11dee226227.jsonl",
+          "line": 8061,
+          "sha256": "4eebf48f8b2a8bedacfc66e58ba2b7bdb8f5bdf49a15f7692e26afbd0a216aa9",
+          "record_id": "61992e76-41d7-486c-a6ba-6e76cbfaf8e3",
+          "record_type": "custom_message",
+          "custom_type": "refinement_outcome",
+          "timestamp": "2026-11-15T13:27:40.276Z"
+        },
+        {
+          "path": "/home/dev/.prime/agent/sessions/01a1be9e-3365-7110-88b3-f11dee226227.jsonl",
+          "line": 8063,
+          "sha256": "100e0ad7b8def6222ba3c7b346e7d7162750211ceefd529590e5e685e88f864d",
+          "record_id": "b6ac3393-0030-41b5-ae7f-a5ce7afc2021",
+          "record_type": "custom_message",
+          "custom_type": "refinement_notice",
+          "timestamp": "2026-11-15T13:27:40.279Z"
+        }
+      ],
+      "local_history_source": {
+        "path": "/home/dev/.prime/agent/sessions/harness/harness_state.json",
+        "json_pointer": "/refinements/144",
+        "line_start": 2509,
+        "line_end": 2518,
+        "id_line": 2510,
+        "sha256": "82579b1fcbf39cc9ab9b3cdf71c018d6228ffd0145a35f2eff747fb1b739a287",
+        "sha256_format": "UTF-8 lines joined with LF; no trailing newline",
+        "history_id": "refine_20261115131115190",
+        "history_created_at": "2026-11-15T13:27:40.261Z"
+      }
+    },
+    {
+      "event_key": "d7b8fb95-66ce-496b-a97a-6ed39407d3e7",
+      "event_type": "session_compaction_completed",
+      "timestamp": "2026-11-16T13:04:21.831Z",
+      "time_basis": "compaction record timestamp",
+      "summary": "Saved a G3.05 READ_RX rejection-CRC RTL issue and the need for correction, regression and re-freezing before later evidence.",
+      "changes_summary": "Persisted a replacement context summary; the event itself is not an RTL change, test result, gate approval or proof a pending action completed.",
+      "tokens_before": 221968,
+      "first_kept_entry_id": "ed1967a8-4479-416b-99cd-e7a8bbee6022",
+      "from_hook": false,
+      "harness_state_fingerprint": "ba345ac98201deede54585c3f6607ec11614589efdb0f3a814f4a907019fe368",
+      "saved_summary_sha256": "ac72246299255299c556de8352729c322cc5b47c8dd985c7e870ae651148b1f4",
+      "saved_summary_length_characters": 25945,
+      "sources": [
+        {
+          "path": "/home/dev/.prime/agent/sessions/01a1be9e-3365-7110-88b3-f11dee226227.jsonl",
+          "line": 8493,
+          "sha256": "d0e4666a259387f291cd70f9efbf4dad1fbc36bf52e63d10981691d0a746d777",
+          "record_id": "d7b8fb95-66ce-496b-a97a-6ed39407d3e7",
+          "record_type": "compaction",
+          "custom_type": null,
+          "timestamp": "2026-11-16T13:04:21.831Z"
+        }
+      ]
+    },
+    {
+      "event_key": "refine_20261116131838178",
+      "event_type": "harness_refinement_completed",
+      "timestamp": "2026-11-16T13:23:25.628Z",
+      "time_basis": "refinement_outcome source timestamp",
+      "completion_basis": "outcome_and_notice",
+      "scope": "local",
+      "initiator": "auto",
+      "summary": "Updated G3.05 to worker-completed/parent-verified and recorded ChipSim VCD/debug limitations and capture-fix direction.",
+      "changes": [
+        {
+          "action": "update",
+          "kind": "memory",
+          "id": "g305-e2e-worker-running-session-state",
+          "title": "G3.05 e2e worker g305-e2e-r2 completed 10/10 PASS (B16); parent-verified; S02 chipsim corroboration in flight (windowed-dump fix next)",
+          "applied": true
+        },
+        {
+          "action": "create",
+          "kind": "memory",
+          "id": "chipsim-hdl-adapter-vcd-inspection-limitations",
+          "title": "chipsim hdl-adapter pitfalls: debug capture fails on TBs with tasks/initial; debug:false triggers VCD inspection (512 signals / 100k events); waveform:null still expects trace.vcd (ENOENT); windowed $dumpon/$dumpoff is the fix",
+          "applied": true
+        }
+      ],
+      "sources": [
+        {
+          "path": "/home/dev/.prime/agent/sessions/01a1be9e-3365-7110-88b3-f11dee226227.jsonl",
+          "line": 8511,
+          "sha256": "2b8b10ff9e1dd1300a807447a4ad1ecb45477cbe917f4c3486100aed9a02528a",
+          "record_id": "d9e0a52e-56cf-44e9-9b9d-1842b673ea5c",
+          "record_type": "custom_message",
+          "custom_type": "refinement_outcome",
+          "timestamp": "2026-11-16T13:23:25.628Z"
+        },
+        {
+          "path": "/home/dev/.prime/agent/sessions/01a1be9e-3365-7110-88b3-f11dee226227.jsonl",
+          "line": 8512,
+          "sha256": "ee7fc38f33cae6db73edb1d8786a60b5b15b623f8a2e6599de1f0840047e8690",
+          "record_id": "63b60a27-f89c-464f-bd5f-dc6b081bbd91",
+          "record_type": "custom_message",
+          "custom_type": "refinement_notice",
+          "timestamp": "2026-11-16T13:23:25.630Z"
+        }
+      ],
+      "local_history_source": {
+        "path": "/home/dev/.prime/agent/sessions/harness/harness_state.json",
+        "json_pointer": "/refinements/145",
+        "line_start": 2519,
+        "line_end": 2529,
+        "id_line": 2520,
+        "sha256": "3dac568046057e6fa6b3190ae687cf3dcef00f26af47ead36ea82fb30237855b",
+        "sha256_format": "UTF-8 lines joined with LF; no trailing newline",
+        "history_id": "refine_20261116131838178",
+        "history_created_at": "2026-11-16T13:23:25.599Z"
+      }
+    },
+    {
+      "event_key": "4fa3fdf5-08f4-447f-b08f-c9802ba84f22",
+      "event_type": "session_compaction_completed",
+      "timestamp": "2026-11-16T17:22:40.365Z",
+      "time_basis": "compaction record timestamp",
+      "summary": "Saved the pending G3.05 ChipSim corroboration attempt and VCD capture limitations.",
+      "changes_summary": "Persisted a replacement context summary; the event itself is not an RTL change, test result, gate approval or proof a pending action completed.",
+      "tokens_before": 262143,
+      "first_kept_entry_id": "68f591f5-918e-4816-ac05-c2c00e4df202",
+      "from_hook": false,
+      "harness_state_fingerprint": "38d4a3104c074017bc29235a74f7b5753928a254b5a86417e301944ff51b6057",
+      "saved_summary_sha256": "d0b1d93188d29fcc92cbd8bcc69281ad64f9abf7521781d85f6553904fa49920",
+      "saved_summary_length_characters": 26895,
+      "sources": [
+        {
+          "path": "/home/dev/.prime/agent/sessions/01a1be9e-3365-7110-88b3-f11dee226227.jsonl",
+          "line": 9007,
+          "sha256": "2f420d660895bc360fb6d27cdfe73510a5374f136f42881f5cc082e2f3e9ba28",
+          "record_id": "4fa3fdf5-08f4-447f-b08f-c9802ba84f22",
+          "record_type": "compaction",
+          "custom_type": null,
+          "timestamp": "2026-11-16T17:22:40.365Z"
+        }
+      ]
+    },
+    {
+      "event_key": "13576042-5a07-4a42-8501-dd67a2aa2d55",
+      "event_type": "session_compaction_completed",
+      "timestamp": "2026-11-16T18:11:09.699Z",
+      "time_basis": "compaction record timestamp",
+      "summary": "Saved the G4.01 UART peer first-byte sampling investigation, not a final acceptance result.",
+      "changes_summary": "Persisted a replacement context summary; the event itself is not an RTL change, test result, gate approval or proof a pending action completed.",
+      "tokens_before": 159179,
+      "first_kept_entry_id": "2a43632c-4d23-47b0-b628-823ddbd225d9",
+      "from_hook": false,
+      "harness_state_fingerprint": "8384901c6221cb14b2128645a67e3d0d976275e22c660c680ca98142a4ca29b9",
+      "saved_summary_sha256": "b91627fef67538b6bb9af1c83c0ec1962fd99e076bc4e31c0962e29345ea2ab9",
+      "saved_summary_length_characters": 31465,
+      "sources": [
+        {
+          "path": "/home/dev/.prime/agent/sessions/01a1be9e-3365-7110-88b3-f11dee226227.jsonl",
+          "line": 9223,
+          "sha256": "f44a25086ecd131965ca68442b750bfc774cd8c08e1b69290700f0a44393b4d8",
+          "record_id": "13576042-5a07-4a42-8501-dd67a2aa2d55",
+          "record_type": "compaction",
+          "custom_type": null,
+          "timestamp": "2026-11-16T18:11:09.699Z"
+        }
+      ]
+    },
+    {
+      "event_key": "refine_20261116181110204",
+      "event_type": "harness_refinement_completed",
+      "timestamp": "2026-11-16T18:18:27.168Z",
+      "time_basis": "refinement_outcome source timestamp",
+      "completion_basis": "outcome_and_notice",
+      "scope": "local",
+      "initiator": "auto",
+      "summary": "Recorded the actual G4.01 UART harness status and two Icarus/UART peer-sampling lessons, replacing stale sub-state.",
+      "changes": [
+        {
+          "action": "create",
+          "kind": "memory",
+          "id": "g4_01_uart_acceptance_harness_10_scenario_matrix_g1_g2_pass_byte_exact_9_in_flig",
+          "title": "G4.01 UART acceptance harness + 10-scenario matrix: g1/g2 PASS byte-exact, 9 in flight (protocol-emulator-asic-qwen, v1)",
+          "applied": true
+        },
+        {
+          "action": "create",
+          "kind": "memory",
+          "id": "iverilog_do_not_procedurally_assign_a_tb_reg_tied_to_a_dut_output_port_protocol_",
+          "title": "iverilog: do not procedurally assign a TB reg tied to a DUT output port (protocol-emulator-asic/sim, v1)",
+          "applied": true
+        },
+        {
+          "action": "create",
+          "kind": "memory",
+          "id": "uart_peer_sample_data_at_bit_center_phase_bit_2_not_the_boundary_verify_alignmen",
+          "title": "UART peer: sample data at bit center (phase=BIT/2), not the boundary; verify alignment from VCD (protocol-emulator-asic/sim, v1)",
+          "applied": true
+        }
+      ],
+      "sources": [
+        {
+          "path": "/home/dev/.prime/agent/sessions/01a1be9e-3365-7110-88b3-f11dee226227.jsonl",
+          "line": 9228,
+          "sha256": "810278423416d505bce2f8d6d6e6f014fdf8274c8643fc1161fc2e99060306ba",
+          "record_id": "8f7ea26d-5cd8-482d-906c-f63fb1fd79bd",
+          "record_type": "custom_message",
+          "custom_type": "refinement_outcome",
+          "timestamp": "2026-11-16T18:18:27.168Z"
+        },
+        {
+          "path": "/home/dev/.prime/agent/sessions/01a1be9e-3365-7110-88b3-f11dee226227.jsonl",
+          "line": 9229,
+          "sha256": "39a9009d5aeb868f5ad61cd02a03918a1307e40a3b506b6d8c2fea7eb4234e2c",
+          "record_id": "966979b8-78b3-48e4-8be7-9c619dbc45cb",
+          "record_type": "custom_message",
+          "custom_type": "refinement_notice",
+          "timestamp": "2026-11-16T18:18:27.169Z"
+        }
+      ],
+      "local_history_source": {
+        "path": "/home/dev/.prime/agent/sessions/harness/harness_state.json",
+        "json_pointer": "/refinements/146",
+        "line_start": 2530,
+        "line_end": 2541,
+        "id_line": 2531,
+        "sha256": "365f72da3280289f83ced9c1ea958887cea200b2534f38bb9d44f5c64bd70991",
+        "sha256_format": "UTF-8 lines joined with LF; no trailing newline",
+        "history_id": "refine_20261116181110204",
+        "history_created_at": "2026-11-16T18:18:27.152Z"
+      }
+    },
+    {
+      "event_key": "8fde92c5-dfe7-461d-b749-842a65362b2b",
+      "event_type": "session_compaction_completed",
+      "timestamp": "2026-11-16T19:05:45.273Z",
+      "time_basis": "compaction record timestamp",
+      "summary": "Saved G4.02 SPI acceptance-harness construction using the G4.01 harness pattern.",
+      "changes_summary": "Persisted a replacement context summary; the event itself is not an RTL change, test result, gate approval or proof a pending action completed.",
+      "tokens_before": 155096,
+      "first_kept_entry_id": "8e5fd4de-1e4b-464d-b832-624693991f0b",
+      "from_hook": false,
+      "harness_state_fingerprint": "8cc7eb023504f064b917ea943920037917e86d5294caf30bc67967033f7b9948",
+      "saved_summary_sha256": "09e953652540a462caf597ae7f37f6c64d5a7d377b091e123db7bf010c7d3250",
+      "saved_summary_length_characters": 32638,
+      "sources": [
+        {
+          "path": "/home/dev/.prime/agent/sessions/01a1be9e-3365-7110-88b3-f11dee226227.jsonl",
+          "line": 9455,
+          "sha256": "623ced5e977baa56fd61a899ec635064c9fee08a2555b84d7e84205df008babb",
+          "record_id": "8fde92c5-dfe7-461d-b749-842a65362b2b",
+          "record_type": "compaction",
+          "custom_type": null,
+          "timestamp": "2026-11-16T19:05:45.273Z"
+        }
+      ]
+    },
+    {
+      "event_key": "d9643de2-ae33-4adb-8898-f40b8601a95b",
+      "event_type": "session_compaction_completed",
+      "timestamp": "2026-11-16T21:02:33.589Z",
+      "time_basis": "compaction record timestamp",
+      "summary": "Saved G4.02 matrix execution with report/manifest/tracking closure still in progress.",
+      "changes_summary": "Persisted a replacement context summary; the event itself is not an RTL change, test result, gate approval or proof a pending action completed.",
+      "tokens_before": 262179,
+      "first_kept_entry_id": "de99e37e-7fcd-4df1-9505-c4de78012840",
+      "from_hook": false,
+      "harness_state_fingerprint": "8cc7eb023504f064b917ea943920037917e86d5294caf30bc67967033f7b9948",
+      "saved_summary_sha256": "5e9fbf853e6705257f12fac26dd3db0585bbed35593c04e1673cd78150dd210d",
+      "saved_summary_length_characters": 33380,
+      "sources": [
+        {
+          "path": "/home/dev/.prime/agent/sessions/01a1be9e-3365-7110-88b3-f11dee226227.jsonl",
+          "line": 9733,
+          "sha256": "ce466582de6fb59234449288a698f16c052d51ce9fe8e753a02a416056c08a34",
+          "record_id": "d9643de2-ae33-4adb-8898-f40b8601a95b",
+          "record_type": "compaction",
+          "custom_type": null,
+          "timestamp": "2026-11-16T21:02:33.589Z"
+        }
+      ]
+    },
+    {
+      "event_key": "a0f4d883-6119-4be2-a4a3-14f6833ecc01",
+      "event_type": "session_compaction_failed",
+      "timestamp": "2026-11-16T22:43:34.494Z",
+      "time_basis": "failed-outcome record timestamp",
+      "outcome": "failed",
+      "reason": "overflow",
+      "summary": "Context-overflow recovery failed after one compact-and-retry attempt; the outcome does not establish a successful compaction.",
+      "changes_summary": "No successful replacement-summary event is established by this failure notice.",
+      "sources": [
+        {
+          "path": "/home/dev/.prime/agent/sessions/01a1be9e-3365-7110-88b3-f11dee226227.jsonl",
+          "line": 10050,
+          "sha256": "39b29b6039643c4fc1aed910f9e2e0d88f24cbef659083c3af366d9c59b403a2",
+          "record_id": "a0f4d883-6119-4be2-a4a3-14f6833ecc01",
+          "record_type": "custom_message",
+          "custom_type": "compaction_outcome",
+          "timestamp": "2026-11-16T22:43:34.494Z"
+        }
+      ]
+    },
+    {
+      "event_key": "refine_20261116224334654",
+      "event_type": "harness_refinement_completed",
+      "timestamp": "2026-11-16T22:50:56.971Z",
+      "time_basis": "refinement_outcome source timestamp",
+      "completion_basis": "outcome_and_notice",
+      "scope": "local",
+      "initiator": "auto",
+      "summary": "Updated G4.01 completion, recorded in-flight G4.03 I2C scenario/image issues and extended the VCD parsing memory.",
+      "changes": [
+        {
+          "action": "update",
+          "kind": "memory",
+          "id": "g4_01_uart_acceptance_harness_10_scenario_matrix_g1_g2_pass_byte_exact_9_in_flig",
+          "title": "G4.01 CLOSED: 10/10 PASS on B16; commit 7909dc3; generated-TB harness pattern + C128 fault codes; next G4.02 SPI0",
+          "applied": true
+        },
+        {
+          "action": "create",
+          "kind": "memory",
+          "id": "g403-i2c-acceptance-inflight-s1s4-pass-s8-read-image-anomaly",
+          "title": "G4.03 I2C in flight: s1-s4 PASS (s1 ticks=27971 reference-exact); s5-s7 are checker fixes; s8 0x13 fault + i2c100r image anomaly",
+          "applied": true
+        },
+        {
+          "action": "update",
+          "kind": "memory",
+          "id": "iverilog-vcd-parsing-quirks",
+          "title": "iverilog VCD parsing: ID-before-name, one-line $scope, cross-scope ID collisions, 'b' prefix on multi-bit values",
+          "applied": true
+        }
+      ],
+      "sources": [
+        {
+          "path": "/home/dev/.prime/agent/sessions/01a1be9e-3365-7110-88b3-f11dee226227.jsonl",
+          "line": 10052,
+          "sha256": "136a3fc61281acadefd3935ccd81b2c17a20732a0d864436a5a370d814fa3377",
+          "record_id": "fc0dc015-163f-436d-aa8c-f4917ce8655f",
+          "record_type": "custom_message",
+          "custom_type": "refinement_outcome",
+          "timestamp": "2026-11-16T22:50:56.971Z"
+        },
+        {
+          "path": "/home/dev/.prime/agent/sessions/01a1be9e-3365-7110-88b3-f11dee226227.jsonl",
+          "line": 10053,
+          "sha256": "8ae261c4bb1a44db7d42fd666a1e609d139934da8ef3ed79457060af0c470081",
+          "record_id": "72eaff15-d66e-4e57-9aa7-2d262e39649d",
+          "record_type": "custom_message",
+          "custom_type": "refinement_notice",
+          "timestamp": "2026-11-16T22:50:56.972Z"
+        }
+      ],
+      "local_history_source": {
+        "path": "/home/dev/.prime/agent/sessions/harness/harness_state.json",
+        "json_pointer": "/refinements/147",
+        "line_start": 2542,
+        "line_end": 2553,
+        "id_line": 2543,
+        "sha256": "7f0f5173525b4f9ae2a413ffe224b7d1019c2f9f36e4d7f8ee2444cb921ac4ad",
+        "sha256_format": "UTF-8 lines joined with LF; no trailing newline",
+        "history_id": "refine_20261116224334654",
+        "history_created_at": "2026-11-16T22:50:56.958Z"
+      }
+    },
+    {
+      "event_key": "request-compaction-d6a178b6-9a50-49cf-ac3a-03d25940f9da",
+      "event_type": "session_compaction_requested",
+      "timestamp": "2026-11-17T02:57:53.087Z",
+      "time_basis": "slash-command request timestamp",
+      "summary": "User issued /compact. This is a request, recorded separately from any successful or failed outcome.",
+      "changes_summary": "None established by request alone.",
+      "next_observed_completed_compaction": {
+        "event_key": "5de55401-944d-4c5d-b038-1be2de1d127d",
+        "source_line": 10056,
+        "relationship": "chronological next event only; no explicit request/result correlation ID is present"
+      },
+      "sources": [
+        {
+          "path": "/home/dev/.prime/agent/sessions/01a1be9e-3365-7110-88b3-f11dee226227.jsonl",
+          "line": 10054,
+          "sha256": "91c6cc27759d7dff06c1a6554aa2dff047b4b2b079d85c42105f1f27221fa081",
+          "record_id": "d6a178b6-9a50-49cf-ac3a-03d25940f9da",
+          "record_type": "custom_message",
+          "custom_type": "session_slash_command",
+          "timestamp": "2026-11-17T02:57:53.087Z"
+        }
+      ]
+    },
+    {
+      "event_key": "5de55401-944d-4c5d-b038-1be2de1d127d",
+      "event_type": "session_compaction_completed",
+      "timestamp": "2026-11-17T03:05:14.984Z",
+      "time_basis": "compaction record timestamp",
+      "summary": "Saved G4.02 final commit/Notion/memory closure work; this is a context checkpoint, not proof those writes completed.",
+      "changes_summary": "Persisted a replacement context summary; the event itself is not an RTL change, test result, gate approval or proof a pending action completed.",
+      "tokens_before": 262637,
+      "first_kept_entry_id": "7ac7e090-2291-4b3e-b913-87e0a3008b8b",
+      "from_hook": false,
+      "harness_state_fingerprint": "bc4e316cd5311b61fdc1049873549178715192be5984edf2cfed312dcea6fa7d",
+      "saved_summary_sha256": "9dd7b1463f99f6d2ce58b0802db100787160270d6e68fbe1b046b9b5b0a1b827",
+      "saved_summary_length_characters": 30952,
+      "sources": [
+        {
+          "path": "/home/dev/.prime/agent/sessions/01a1be9e-3365-7110-88b3-f11dee226227.jsonl",
+          "line": 10056,
+          "sha256": "a10dfa0229e1b320f024a40a7db6a33b06cfbf8231a9a91aa740bb312b121950",
+          "record_id": "5de55401-944d-4c5d-b038-1be2de1d127d",
+          "record_type": "compaction",
+          "custom_type": null,
+          "timestamp": "2026-11-17T03:05:14.984Z"
+        }
+      ]
+    },
+    {
+      "event_key": "refine_20261117030620948",
+      "event_type": "harness_refinement_completed",
+      "timestamp": "2026-11-17T03:08:48.012Z",
+      "time_basis": "refinement_outcome source timestamp",
+      "completion_basis": "outcome_and_notice",
+      "scope": "local",
+      "initiator": "auto",
+      "summary": "Updated G4.03 checker/scenario context with the read-fault signature and invalid golden-image blocker.",
+      "changes": [
+        {
+          "action": "update",
+          "kind": "memory",
+          "id": "g403-i2c-acceptance-inflight-s1s4-pass-s8-read-image-anomaly",
+          "title": "G4.03 I2C: s1-s4 PASS; s5/s6/s7 checker-only fixes; s8 read 0x13 fault + i2c100r image mostly-zero (next blocker)",
+          "applied": true
+        }
+      ],
+      "sources": [
+        {
+          "path": "/home/dev/.prime/agent/sessions/01a1be9e-3365-7110-88b3-f11dee226227.jsonl",
+          "line": 10058,
+          "sha256": "ff6c4440615a7facc7811dc34c0e81de03edd6cc2bb295bc47a5dc78403a24a6",
+          "record_id": "99f4fef6-0cb3-4981-af4a-b574b2677ff4",
+          "record_type": "custom_message",
+          "custom_type": "refinement_outcome",
+          "timestamp": "2026-11-17T03:08:48.012Z"
+        },
+        {
+          "path": "/home/dev/.prime/agent/sessions/01a1be9e-3365-7110-88b3-f11dee226227.jsonl",
+          "line": 10059,
+          "sha256": "f03aa5735610413a29af2544953f9b44a8651ce8be284e8c721768eabed66080",
+          "record_id": "f6fc223c-3c5f-4249-8017-1f8b56882426",
+          "record_type": "custom_message",
+          "custom_type": "refinement_notice",
+          "timestamp": "2026-11-17T03:08:48.014Z"
+        }
+      ],
+      "local_history_source": {
+        "path": "/home/dev/.prime/agent/sessions/harness/harness_state.json",
+        "json_pointer": "/refinements/148",
+        "line_start": 2554,
+        "line_end": 2563,
+        "id_line": 2555,
+        "sha256": "f5b1bd333550cf3a340812847788b158bb66300bb31ece6ebb8793c5074c70b2",
+        "sha256_format": "UTF-8 lines joined with LF; no trailing newline",
+        "history_id": "refine_20261117030620948",
+        "history_created_at": "2026-11-17T03:08:47.993Z"
+      }
+    },
+    {
+      "event_key": "request-refinement-b14bcd14-f90e-43d9-8217-884c348f1b1c",
+      "event_type": "harness_refinement_requested",
+      "timestamp": "2026-11-17T03:18:33.378Z",
+      "time_basis": "refine.run tool-call request timestamp",
+      "summary": "Agent requested correction of the stale-child-handle deletion memory. The next tool result said the refinement was scheduled; neither request nor acknowledgement alone proves applied changes.",
+      "changes_summary": "None established by request alone.",
+      "observed_completion_event_key": "refine_20261117031848796",
+      "relationship": "Subsequent self-refinement notice addresses this request and additional G4.03 state; completion has independent applied-edit/local-history evidence.",
+      "sources": [
+        {
+          "path": "/home/dev/.prime/agent/sessions/01a1be9e-3365-7110-88b3-f11dee226227.jsonl",
+          "line": 10102,
+          "sha256": "a46b6194f803c1a9ba8514bdece863d6143eb685787a543f0e4b45ce648c9965",
+          "record_id": "b14bcd14-f90e-43d9-8217-884c348f1b1c",
+          "record_type": "message",
+          "custom_type": null,
+          "timestamp": "2026-11-17T03:18:33.378Z"
+        },
+        {
+          "path": "/home/dev/.prime/agent/sessions/01a1be9e-3365-7110-88b3-f11dee226227.jsonl",
+          "line": 10103,
+          "sha256": "3ca7cb9c94fd9cd02d13a711c3131e016b8eb4aa7318913ad4c920610da8f14f",
+          "record_id": "639804a7-5f54-4325-ab67-e8fef211247f",
+          "record_type": "message",
+          "custom_type": null,
+          "timestamp": "2026-11-17T03:18:33.391Z"
+        }
+      ]
+    },
+    {
+      "event_key": "refine_20261117031848796",
+      "event_type": "harness_refinement_completed",
+      "timestamp": "2026-11-17T03:24:49.055Z",
+      "time_basis": "refinement_notice source timestamp",
+      "completion_basis": "applied_notice_and_matching_local_history",
+      "scope": "local",
+      "initiator": "self",
+      "summary": "Created a stale-child-handle deletion correction and updated G4.03 with the testbench fix, alert/fault details and corrupt golden-image blocker.",
+      "changes": [
+        {
+          "action": "create",
+          "kind": "memory",
+          "id": "dead-child-handles-correction-delete-subagent-works-on-restored-handles",
+          "title": "CORRECTION: rlm.delete_subagent() succeeds on kernel-restored handles (stale daemon 'running' state); 'not in spawn ledger' applies only to truly lost handles",
+          "applied": true
+        },
+        {
+          "action": "update",
+          "kind": "memory",
+          "id": "g403-i2c-acceptance-inflight-s1s4-pass-s8-read-image-anomaly",
+          "title": "G4.03 I2C: s1-s4 PASS; s5 wire-exact; s7 alert=1 (timeout reason=11); 8'h TB fix applied; i2c100r image corrupt (only row 5) = golden-assembler bug blocking s8/s9/s10",
+          "applied": true
+        }
+      ],
+      "sources": [
+        {
+          "path": "/home/dev/.prime/agent/sessions/01a1be9e-3365-7110-88b3-f11dee226227.jsonl",
+          "line": 10105,
+          "sha256": "6b866a6032cf55f55b15d5ae75e13f748af158c1633ba328e037c382ffd69471",
+          "record_id": "2e194e39-240e-43d4-a5e9-21be7aab8f78",
+          "record_type": "custom_message",
+          "custom_type": "refinement_notice",
+          "timestamp": "2026-11-17T03:24:49.055Z"
+        }
+      ],
+      "local_history_source": {
+        "path": "/home/dev/.prime/agent/sessions/harness/harness_state.json",
+        "json_pointer": "/refinements/149",
+        "line_start": 2564,
+        "line_end": 2574,
+        "id_line": 2565,
+        "sha256": "bf886f1841b85ebee9287f6498ae9259b1b52851572b3e2e870aaacaacc0aa53",
+        "sha256_format": "UTF-8 lines joined with LF; no trailing newline",
+        "history_id": "refine_20261117031848796",
+        "history_created_at": "2026-11-17T03:24:49.038Z"
+      },
+      "request_event_key": "request-refinement-b14bcd14-f90e-43d9-8217-884c348f1b1c",
+      "limits": [
+        "No separate refinement_outcome record is exposed for this ID. Completion is supported by the notice applied=true edits and matching local refinement history, not by the request alone."
+      ]
+    },
+    {
+      "event_key": "05761e61-fdac-4e0d-9ca2-99b7bfc547bf",
+      "event_type": "session_compaction_completed",
+      "timestamp": "2026-11-17T05:06:26.606Z",
+      "time_basis": "compaction record timestamp",
+      "summary": "Saved a reported 10-scenario G4.03 I2C pass with report/manifest/commit/Notion closure still pending.",
+      "changes_summary": "Persisted a replacement context summary; the event itself is not an RTL change, test result, gate approval or proof a pending action completed.",
+      "tokens_before": 262381,
+      "first_kept_entry_id": "d1d9791b-99a4-4031-b391-09e2c4a9363b",
+      "from_hook": false,
+      "harness_state_fingerprint": "bc4e316cd5311b61fdc1049873549178715192be5984edf2cfed312dcea6fa7d",
+      "saved_summary_sha256": "6a2be9c5614eafd92205711854a5f9ce1a7dbdcb40be44dfd31419a4ced2f152",
+      "saved_summary_length_characters": 17743,
+      "sources": [
+        {
+          "path": "/home/dev/.prime/agent/sessions/01a1be9e-3365-7110-88b3-f11dee226227.jsonl",
+          "line": 10436,
+          "sha256": "ad9b87eccfa38128406be17d79ff18a743dfe1f03dab0276ccf022d6ff9ec543",
+          "record_id": "05761e61-fdac-4e0d-9ca2-99b7bfc547bf",
+          "record_type": "compaction",
+          "custom_type": null,
+          "timestamp": "2026-11-17T05:06:26.606Z"
+        }
+      ]
+    },
+    {
+      "event_key": "697cf7a2-fc0f-4b5f-a109-cfc2bfca1d27",
+      "event_type": "session_compaction_completed",
+      "timestamp": "2026-11-17T06:56:31.945Z",
+      "time_basis": "compaction record timestamp",
+      "summary": "Saved G4.03 I2C closure-artifact work still in progress.",
+      "changes_summary": "Persisted a replacement context summary; the event itself is not an RTL change, test result, gate approval or proof a pending action completed.",
+      "tokens_before": 262144,
+      "first_kept_entry_id": "69d76052-80d5-44e8-b053-b62f076e64e7",
+      "from_hook": false,
+      "harness_state_fingerprint": "8a99d5ab233bb793eadbcce99c36ad794f25567147effc8d5e9b6b693483777f",
+      "saved_summary_sha256": "edd280242b96485a1f61e6b8e9cba4fc8938ea968fbc10ee46c63ac9050c7dee",
+      "saved_summary_length_characters": 20629,
+      "sources": [
+        {
+          "path": "/home/dev/.prime/agent/sessions/01a1be9e-3365-7110-88b3-f11dee226227.jsonl",
+          "line": 10845,
+          "sha256": "72c1f3b170e8ed55935fade87b5f0720bd46a6934a348e076eaa90a40599e6d6",
+          "record_id": "697cf7a2-fc0f-4b5f-a109-cfc2bfca1d27",
+          "record_type": "compaction",
+          "custom_type": null,
+          "timestamp": "2026-11-17T06:56:31.945Z"
+        }
+      ]
+    },
+    {
+      "event_key": "30dc5f4b-6978-476e-ab8b-2bd24fa55b51",
+      "event_type": "session_compaction_completed",
+      "timestamp": "2026-11-17T08:57:12.499Z",
+      "time_basis": "compaction record timestamp",
+      "summary": "Saved G4.04 switching closure work: remove debug monitors, clean-run six scenarios, then write the closure artifacts.",
+      "changes_summary": "Persisted a replacement context summary; the event itself is not an RTL change, test result, gate approval or proof a pending action completed.",
+      "tokens_before": 262142,
+      "first_kept_entry_id": "409168ed-b5b6-4844-ae7f-d301266a6eb5",
+      "from_hook": false,
+      "harness_state_fingerprint": "8a99d5ab233bb793eadbcce99c36ad794f25567147effc8d5e9b6b693483777f",
+      "saved_summary_sha256": "c763328e0d210605a3080b6be89db1a083f52e6b3489682f38eacd8f146834f5",
+      "saved_summary_length_characters": 23597,
+      "sources": [
+        {
+          "path": "/home/dev/.prime/agent/sessions/01a1be9e-3365-7110-88b3-f11dee226227.jsonl",
+          "line": 11181,
+          "sha256": "fcca18211c71e88bb672f443d836e75f3177e65b358318b06c6b52bc95102e5d",
+          "record_id": "30dc5f4b-6978-476e-ab8b-2bd24fa55b51",
+          "record_type": "compaction",
+          "custom_type": null,
+          "timestamp": "2026-11-17T08:57:12.499Z"
+        }
+      ]
+    },
+    {
+      "event_key": "refine_20261117085712719",
+      "event_type": "harness_refinement_completed",
+      "timestamp": "2026-11-17T09:03:53.585Z",
+      "time_basis": "refinement_outcome source timestamp",
+      "completion_basis": "outcome_and_notice",
+      "scope": "local",
+      "initiator": "auto",
+      "summary": "Recorded the reported six-scenario G4.04 pass/fixes and an Icarus uninitialized-monitor X-propagation lesson.",
+      "changes": [
+        {
+          "action": "create",
+          "kind": "memory",
+          "id": "g404-protocol-switching-matrix-all-6-pass",
+          "title": "G4.04 protocol-switching matrix COMPLETE: all 6 scenarios PASS on B16; fixes + result-byte decode + next (report/commit/Notion)",
+          "applied": true
+        },
+        {
+          "action": "create",
+          "kind": "memory",
+          "id": "verilog-x-propagation-uninitialized-int-monitor",
+          "title": "Icarus/Verilog TB: uninitialized reg is X — X%N==0 never fires (silent dead $display); zero-init counters",
+          "applied": true
+        }
+      ],
+      "sources": [
+        {
+          "path": "/home/dev/.prime/agent/sessions/01a1be9e-3365-7110-88b3-f11dee226227.jsonl",
+          "line": 11187,
+          "sha256": "3a2c2e59ea6c7a32da4f869a1cedb5727f9b0b62d868de3f655b9a1cf0d77b9a",
+          "record_id": "05fa95ff-d2cc-49a0-85cc-10aa3be705cd",
+          "record_type": "custom_message",
+          "custom_type": "refinement_outcome",
+          "timestamp": "2026-11-17T09:03:53.585Z"
+        },
+        {
+          "path": "/home/dev/.prime/agent/sessions/01a1be9e-3365-7110-88b3-f11dee226227.jsonl",
+          "line": 11188,
+          "sha256": "bf28784ccde674039052629ba83ab30198f658e876de2836275ce1a390e2a2bf",
+          "record_id": "4d0dd6a0-0b6a-4301-a239-f22a3b4fbc85",
+          "record_type": "custom_message",
+          "custom_type": "refinement_notice",
+          "timestamp": "2026-11-17T09:03:53.591Z"
+        }
+      ],
+      "local_history_source": {
+        "path": "/home/dev/.prime/agent/sessions/harness/harness_state.json",
+        "json_pointer": "/refinements/150",
+        "line_start": 2575,
+        "line_end": 2585,
+        "id_line": 2576,
+        "sha256": "bf0f8d7e9a8ce146b22a8edfd49339d0deabab0e9b9a67e2519e0a59ddf1e726",
+        "sha256_format": "UTF-8 lines joined with LF; no trailing newline",
+        "history_id": "refine_20261117085712719",
+        "history_created_at": "2026-11-17T09:03:53.548Z"
+      }
+    },
+    {
+      "event_key": "refine_20261117100230479",
+      "event_type": "harness_refinement_completed",
+      "timestamp": "2026-11-17T10:02:59.022Z",
+      "time_basis": "refinement_outcome source timestamp",
+      "completion_basis": "outcome_and_notice",
+      "scope": "local",
+      "initiator": "auto",
+      "summary": "Updated G4.04 memory to preserve the reopened audit and pending closure requirements, superseding an unconditional completion reading.",
+      "changes": [
+        {
+          "action": "update",
+          "kind": "memory",
+          "id": "g404-protocol-switching-matrix-all-6-pass",
+          "title": "G4.04 closure REOPENED: audit fixes, reset coverage and reruns pending",
+          "applied": true
+        }
+      ],
+      "sources": [
+        {
+          "path": "/home/dev/.prime/agent/sessions/01a1be9e-3365-7110-88b3-f11dee226227.jsonl",
+          "line": 11278,
+          "sha256": "848f48606e48553e653dc76c32c590c4b907826da4a5188d9fd589ac0b909fb0",
+          "record_id": "026cb250-8d75-4ca2-8d16-31f5287240b9",
+          "record_type": "custom_message",
+          "custom_type": "refinement_outcome",
+          "timestamp": "2026-11-17T10:02:59.022Z"
+        },
+        {
+          "path": "/home/dev/.prime/agent/sessions/01a1be9e-3365-7110-88b3-f11dee226227.jsonl",
+          "line": 11279,
+          "sha256": "4036b1e4960f2bbfb6e72bb6ab15d613575666613376b422b76e2d7fe2e65036",
+          "record_id": "57022c20-f303-4b0d-b4f8-b34ce624cc89",
+          "record_type": "custom_message",
+          "custom_type": "refinement_notice",
+          "timestamp": "2026-11-17T10:02:59.024Z"
+        }
+      ],
+      "local_history_source": {
+        "path": "/home/dev/.prime/agent/sessions/harness/harness_state.json",
+        "json_pointer": "/refinements/151",
+        "line_start": 2586,
+        "line_end": 2595,
+        "id_line": 2587,
+        "sha256": "e8507de8704abd76505baf1f8ffe3f5d85a34461ce5708acd253687113c48ebf",
+        "sha256_format": "UTF-8 lines joined with LF; no trailing newline",
+        "history_id": "refine_20261117100230479",
+        "history_created_at": "2026-11-17T10:02:58.995Z"
+      }
+    },
+    {
+      "event_key": "e5e7f885-37c1-43b2-bf64-59ebc26e3c53",
+      "event_type": "session_compaction_completed",
+      "timestamp": "2026-11-17T10:12:16.459Z",
+      "time_basis": "compaction record timestamp",
+      "summary": "Saved the active G1-through-current retrospective reporting audit, paired repository/Notion history tracking and the need to reconcile evidence, corrections and missing or unverified history.",
+      "changes_summary": "Persisted a replacement context summary; the event itself is not an RTL change, test result, gate approval or proof a pending action completed.",
+      "tokens_before": 131581,
+      "first_kept_entry_id": "2c9cbaa2-3490-4f7c-845b-1557d05ac902",
+      "from_hook": false,
+      "harness_state_fingerprint": "63a70ca2578f4786d553b9d73a4d0f5cf516a4b20b39c33a5cc8eec04319e829",
+      "saved_summary_sha256": "9a1c2baf8efbd0789b5014fe7505aecac4fa7cc8bf8e1a4cdf98599fcc166680",
+      "saved_summary_length_characters": 15351,
+      "sources": [
+        {
+          "path": "/home/dev/.prime/agent/sessions/01a1be9e-3365-7110-88b3-f11dee226227.jsonl",
+          "line": 11339,
+          "sha256": "2fb55019754fdd1c38005d3250d848abe07bec2711ba81b979f103ec917d4683",
+          "record_id": "e5e7f885-37c1-43b2-bf64-59ebc26e3c53",
+          "record_type": "compaction",
+          "custom_type": null,
+          "timestamp": "2026-11-17T10:12:16.459Z"
+        }
+      ],
+      "reporting_alias_reconciliation": {
+        "alias": "resume-compaction-2026-11-17-reporting-audit-01",
+        "alias_source": "Parent-reported journal alias; not a harness event ID.",
+        "actual_compaction_id": "e5e7f885-37c1-43b2-bf64-59ebc26e3c53",
+        "deduplication": "Count only the structured compaction record once; do not count the alias as another event."
+      }
+    }
+  ]
+}

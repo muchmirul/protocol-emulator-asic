@@ -1,0 +1,2709 @@
+{
+  "schema_version": 1,
+  "title": "Direct manual harness-memory edits and attempts — parent-session appendix",
+  "generated_at": "2026-11-17T10:23:58.517758+00:00",
+  "source_snapshot": {
+    "path": "/home/dev/.prime/agent/sessions/01a1be9e-3365-7110-88b3-f11dee226227.jsonl",
+    "line_start": 1,
+    "line_end": 11350,
+    "size_bytes": 30982626,
+    "sha256": "e96ef73ef316dfd0729e58932cc50a5231545c37a3102680a5cdba509b35e291",
+    "first_timestamp": "2026-11-09T04:43:21.317Z",
+    "last_timestamp": "2026-11-17T10:12:59.607Z",
+    "hash_format": "SHA-256 of source prefix including original line terminators; per-record hashes exclude CR/LF line terminators.",
+    "append_policy": "Source is live and may gain later records; later appends are not included in this fixed audit snapshot."
+  },
+  "relationship_to_session_events": "Separate appendix for direct manual API operations. These are not additional refine.run completions and do not change session-events.json or session-events-history.md.",
+  "counts": {
+    "tool_invocations_with_direct_harness_mutator_sites": 72,
+    "static_harness_mutator_sites": 76,
+    "per_target_operation_records": 77,
+    "observed_successful_edits": 68,
+    "successful_edits_with_later_invalid_await_typeerror": 2,
+    "api_failures": 5,
+    "not_executed_after_assertion": 4,
+    "unknown_outcomes": 0,
+    "separate_invalid_top_level_api_attempts": 1
+  },
+  "methods_observed": {
+    "rlm.harness.create_memory": 13,
+    "rlm.harness.update_memory": 63,
+    "rlm.harness.delete_memory": 1
+  },
+  "methods_searched_but_not_observed": [
+    "create_prompt_note",
+    "update_prompt_note",
+    "delete_prompt_note",
+    "create_skill",
+    "update_skill",
+    "delete_skill",
+    "create_subagent",
+    "update_subagent",
+    "delete_subagent",
+    "record_refinement"
+  ],
+  "method": [
+    "Inspected executed tool-call payloads with AST parsing and matched tool results by toolCallId. Included rlm.harness calls and observed h/H aliases of rlm.harness.",
+    "Exported only timestamps, method names, entry IDs/literal historical titles, bounded outcome classifications and source hashes. No entry bodies, raw calls, result bodies, transcript or hidden reasoning are included.",
+    "Expanded one loop updating two exact memory IDs into two per-target operation records. Static call sites stopped before execution by an assertion are recorded separately from edits.",
+    "For two invalid-await TypeErrors, the tool result states a HarnessEntry had already returned. Matching local created_at metadata confirms the successful creation side effect rather than treating the whole invocation as an edit failure.",
+    "Entry titles expressed only by dynamic references are marked unknown rather than replaced by potentially changed current titles. One failed no-ID create attempt retains unknown entry ID rather than predicting its generated ID."
+  ],
+  "deduplication": {
+    "key": "entry_id + exact tool-invocation timestamp",
+    "parent_journal": "docs/session-events.md already summarizes current-turn memories asic-qwen-always-repo-notion-push and asic-qwen-harness-events-tracking. Those narrative mentions are cross-references, not extra operations. This appendix has one record per observed actual call/target/timestamp.",
+    "refinement_records": "Do not add these records to the 30 completed refinement IDs as if they were refine.run results."
+  },
+  "limits": [
+    "Fixed source prefix is identical to session-events.json: lines 1–11350, ending 2026-11-17T10:12:59.607Z. Later appended calls and other sessions are not covered.",
+    "This is observable direct API-call history, not an independently restored historical harness filesystem. Successful sequential calls are classified from source control flow, non-error results and safe printed markers; current metadata is corroboration only where stated.",
+    "No git, Notion, harness edit, refinement or compaction operations were executed by this audit worker. Only the two requested appendix files were written.",
+    "No claim is made that older/child sessions, indirect mutations through unobserved helpers or deleted source records are complete."
+  ],
+  "operations": [
+    {
+      "event_key": "manual-harness-1e4f25ea-1",
+      "timestamp": "2026-11-09T05:29:07.789Z",
+      "time_basis": "tool-invocation source timestamp",
+      "result_timestamp": "2026-11-09T05:29:07.796Z",
+      "method": "rlm.harness.create_memory",
+      "observed_spelling": "rlm.harness.create_memory",
+      "entry_id": "js_asic_challenge_official_rule_state_rechecked_2026_11_09",
+      "entry_title": "JS ASIC challenge — official rule state (rechecked 2026-11-09)",
+      "entry_title_basis": "literal title in call",
+      "scope_flag": "global",
+      "status": "success",
+      "call_status": "returned_without_observed_exception",
+      "outcome_basis": "The tool block reached this API call and returned without an exception; result markers or subsequent execution support completion.",
+      "call_site_line_in_tool_code": 2,
+      "source_call": {
+        "path": "/home/dev/.prime/agent/sessions/01a1be9e-3365-7110-88b3-f11dee226227.jsonl",
+        "line": 118,
+        "sha256": "1959afd48d148c47f7c28180a227c02c0d30c8fbc875abdcfe1c270cd4742f05",
+        "record_id": "1e4f25ea",
+        "timestamp": "2026-11-09T05:29:07.789Z"
+      },
+      "source_results": [
+        {
+          "path": "/home/dev/.prime/agent/sessions/01a1be9e-3365-7110-88b3-f11dee226227.jsonl",
+          "line": 119,
+          "sha256": "628dddc70fb8ec015271c764a5c15031f132f2b5e9aac6ec859a1e3be65f613e",
+          "record_id": "2093f02d",
+          "timestamp": "2026-11-09T05:29:07.796Z"
+        }
+      ],
+      "deduplication_key": "js_asic_challenge_official_rule_state_rechecked_2026_11_09|2026-11-09T05:29:07.789Z"
+    },
+    {
+      "event_key": "manual-harness-e652bd70-1",
+      "timestamp": "2026-11-09T07:33:49.852Z",
+      "time_basis": "tool-invocation source timestamp",
+      "result_timestamp": "2026-11-09T07:33:49.865Z",
+      "method": "rlm.harness.update_memory",
+      "observed_spelling": "rlm.harness.update_memory",
+      "entry_id": "verilog-toolchain-quirks-local",
+      "entry_title": "unknown",
+      "entry_title_basis": "exact historical title not re-derived or copied from a later state",
+      "scope_flag": "global",
+      "status": "success",
+      "call_status": "returned_without_observed_exception",
+      "outcome_basis": "The tool block reached this API call and returned without an exception; result markers or subsequent execution support completion.",
+      "call_site_line_in_tool_code": 4,
+      "source_call": {
+        "path": "/home/dev/.prime/agent/sessions/01a1be9e-3365-7110-88b3-f11dee226227.jsonl",
+        "line": 448,
+        "sha256": "c06d68b868b659eff57b7bfd230400928cd3feb0943dc57e8640a4417d5b060d",
+        "record_id": "e652bd70",
+        "timestamp": "2026-11-09T07:33:49.852Z"
+      },
+      "source_results": [
+        {
+          "path": "/home/dev/.prime/agent/sessions/01a1be9e-3365-7110-88b3-f11dee226227.jsonl",
+          "line": 450,
+          "sha256": "9f08cdbb12bb5590fcf6f89a952fe72fadcaebdea28677c89964377b27fc460f",
+          "record_id": "412cda5a",
+          "timestamp": "2026-11-09T07:33:49.865Z"
+        }
+      ],
+      "deduplication_key": "verilog-toolchain-quirks-local|2026-11-09T07:33:49.852Z"
+    },
+    {
+      "event_key": "manual-harness-441b7089-1",
+      "timestamp": "2026-11-09T10:52:51.595Z",
+      "time_basis": "tool-invocation source timestamp",
+      "result_timestamp": "2026-11-09T10:52:51.612Z",
+      "method": "rlm.harness.update_memory",
+      "observed_spelling": "rlm.harness.update_memory",
+      "entry_id": "verilog-toolchain-quirks-local",
+      "entry_title": "unknown",
+      "entry_title_basis": "exact historical title not re-derived or copied from a later state",
+      "scope_flag": "global",
+      "status": "success",
+      "call_status": "returned_without_observed_exception",
+      "outcome_basis": "The tool block reached this API call and returned without an exception; result markers or subsequent execution support completion.",
+      "call_site_line_in_tool_code": 19,
+      "source_call": {
+        "path": "/home/dev/.prime/agent/sessions/01a1be9e-3365-7110-88b3-f11dee226227.jsonl",
+        "line": 958,
+        "sha256": "6e897ca655cbc1ae9feb5ebdde8f27eac1625f125afbf7ae00ccf38b8c6fd574",
+        "record_id": "441b7089",
+        "timestamp": "2026-11-09T10:52:51.595Z"
+      },
+      "source_results": [
+        {
+          "path": "/home/dev/.prime/agent/sessions/01a1be9e-3365-7110-88b3-f11dee226227.jsonl",
+          "line": 960,
+          "sha256": "b1146f8af56620317eb61ad232b6f975008bd5441771af8f323439cb706af412",
+          "record_id": "e88058c4",
+          "timestamp": "2026-11-09T10:52:51.612Z"
+        }
+      ],
+      "deduplication_key": "verilog-toolchain-quirks-local|2026-11-09T10:52:51.595Z"
+    },
+    {
+      "event_key": "manual-harness-09c23990-1",
+      "timestamp": "2026-11-09T13:33:19.375Z",
+      "time_basis": "tool-invocation source timestamp",
+      "result_timestamp": "2026-11-09T13:33:19.382Z",
+      "method": "rlm.harness.update_memory",
+      "observed_spelling": "rlm.harness.update_memory",
+      "entry_id": "verilog-toolchain-quirks-local",
+      "entry_title": "unknown",
+      "entry_title_basis": "exact historical title not re-derived or copied from a later state",
+      "scope_flag": "global",
+      "status": "success",
+      "call_status": "returned_without_observed_exception",
+      "outcome_basis": "The tool block reached this API call and returned without an exception; result markers or subsequent execution support completion.",
+      "call_site_line_in_tool_code": 14,
+      "source_call": {
+        "path": "/home/dev/.prime/agent/sessions/01a1be9e-3365-7110-88b3-f11dee226227.jsonl",
+        "line": 1131,
+        "sha256": "442b1b7c5de8662df7dc31760715b09456f653247affa1751d9b8f7535324283",
+        "record_id": "09c23990",
+        "timestamp": "2026-11-09T13:33:19.375Z"
+      },
+      "source_results": [
+        {
+          "path": "/home/dev/.prime/agent/sessions/01a1be9e-3365-7110-88b3-f11dee226227.jsonl",
+          "line": 1132,
+          "sha256": "5e7d41ede4d065bc2948e66806b951f4704eeb39eaea5ae464b23c7c2afd69e3",
+          "record_id": "57046585",
+          "timestamp": "2026-11-09T13:33:19.382Z"
+        }
+      ],
+      "deduplication_key": "verilog-toolchain-quirks-local|2026-11-09T13:33:19.375Z"
+    },
+    {
+      "event_key": "manual-harness-832a6f8b-1",
+      "timestamp": "2026-11-09T19:40:44.945Z",
+      "time_basis": "tool-invocation source timestamp",
+      "result_timestamp": "2026-11-09T19:40:44.955Z",
+      "method": "rlm.harness.update_memory",
+      "observed_spelling": "rlm.harness.update_memory",
+      "entry_id": "verilog-toolchain-quirks-local",
+      "entry_title": "unknown",
+      "entry_title_basis": "exact historical title not re-derived or copied from a later state",
+      "scope_flag": "global",
+      "status": "success",
+      "call_status": "returned_without_observed_exception",
+      "outcome_basis": "The tool block reached this API call and returned without an exception; result markers or subsequent execution support completion.",
+      "call_site_line_in_tool_code": 11,
+      "source_call": {
+        "path": "/home/dev/.prime/agent/sessions/01a1be9e-3365-7110-88b3-f11dee226227.jsonl",
+        "line": 1407,
+        "sha256": "7d6b07e427da7b3994336ee4ccdcb028008410fd06c89c223439996e5a27889b",
+        "record_id": "832a6f8b",
+        "timestamp": "2026-11-09T19:40:44.945Z"
+      },
+      "source_results": [
+        {
+          "path": "/home/dev/.prime/agent/sessions/01a1be9e-3365-7110-88b3-f11dee226227.jsonl",
+          "line": 1408,
+          "sha256": "db1acbfdd4083f50c55d4e27abd3fad75b4ac02a2ace21ccac317d115d54f8c4",
+          "record_id": "3919d3ec",
+          "timestamp": "2026-11-09T19:40:44.955Z"
+        }
+      ],
+      "deduplication_key": "verilog-toolchain-quirks-local|2026-11-09T19:40:44.945Z"
+    },
+    {
+      "event_key": "manual-harness-5a005fff-1",
+      "timestamp": "2026-11-09T22:29:23.555Z",
+      "time_basis": "tool-invocation source timestamp",
+      "result_timestamp": "2026-11-09T22:29:23.559Z",
+      "method": "rlm.harness.update_memory",
+      "observed_spelling": "rlm.harness.update_memory",
+      "entry_id": "g204-candidate-c-c128-context-session-state",
+      "entry_title": "G2.04 C128 UART TX 115200 PASS (native+chipsim+checker); C128 cost model + lessons",
+      "entry_title_basis": "literal title in call",
+      "scope_flag": "not_explicit",
+      "status": "failure",
+      "call_status": "raised_exception",
+      "outcome_basis": "The API call raised an exception. No completed edit is established by this attempt.",
+      "call_site_line_in_tool_code": 11,
+      "source_call": {
+        "path": "/home/dev/.prime/agent/sessions/01a1be9e-3365-7110-88b3-f11dee226227.jsonl",
+        "line": 1813,
+        "sha256": "7f5ec8dfd183b628d28348fc7bd7f1eb4e910c8bf7f295386f62fc4503266dc7",
+        "record_id": "5a005fff",
+        "timestamp": "2026-11-09T22:29:23.555Z"
+      },
+      "source_results": [
+        {
+          "path": "/home/dev/.prime/agent/sessions/01a1be9e-3365-7110-88b3-f11dee226227.jsonl",
+          "line": 1814,
+          "sha256": "91758b5b4e6fa3a1789e9276f3fe55c9f9c09b42777beed597f023fe5d6c4693",
+          "record_id": "ddff92c6",
+          "timestamp": "2026-11-09T22:29:23.559Z"
+        }
+      ],
+      "deduplication_key": "g204-candidate-c-c128-context-session-state|2026-11-09T22:29:23.555Z",
+      "exception_type_or_safe_reason": "RuntimeError: local harness store unavailable"
+    },
+    {
+      "event_key": "manual-harness-eb7aa631-1",
+      "timestamp": "2026-11-09T22:29:54.366Z",
+      "time_basis": "tool-invocation source timestamp",
+      "result_timestamp": "2026-11-09T22:29:54.380Z",
+      "method": "rlm.harness.update_memory",
+      "observed_spelling": "rlm.harness.update_memory",
+      "entry_id": "g204-candidate-c-c128-context-session-state",
+      "entry_title": "G2.04 C128 UART TX 115200 PASS (native+chipsim+checker); C128 cost model + lessons",
+      "entry_title_basis": "literal title in call",
+      "scope_flag": "not_explicit",
+      "status": "success",
+      "call_status": "returned_without_observed_exception",
+      "outcome_basis": "The tool block reached this API call and returned without an exception; result markers or subsequent execution support completion.",
+      "call_site_line_in_tool_code": 2,
+      "source_call": {
+        "path": "/home/dev/.prime/agent/sessions/01a1be9e-3365-7110-88b3-f11dee226227.jsonl",
+        "line": 1818,
+        "sha256": "2df3a79e5a9acd47daecc0758a7cec2776aa3443639c1a7ef80611066d0771fb",
+        "record_id": "eb7aa631",
+        "timestamp": "2026-11-09T22:29:54.366Z"
+      },
+      "source_results": [
+        {
+          "path": "/home/dev/.prime/agent/sessions/01a1be9e-3365-7110-88b3-f11dee226227.jsonl",
+          "line": 1820,
+          "sha256": "ded2f21626453417332f0a2a360a778455d81aea477e92c03d5afde71ab71e54",
+          "record_id": "c6e45b3b",
+          "timestamp": "2026-11-09T22:29:54.380Z"
+        }
+      ],
+      "deduplication_key": "g204-candidate-c-c128-context-session-state|2026-11-09T22:29:54.366Z"
+    },
+    {
+      "event_key": "manual-harness-4ff5ea55-1",
+      "timestamp": "2026-11-09T23:30:17.406Z",
+      "time_basis": "tool-invocation source timestamp",
+      "result_timestamp": "2026-11-09T23:30:17.412Z",
+      "method": "rlm.harness.create_memory",
+      "observed_spelling": "rlm.harness.create_memory",
+      "entry_id": "g204-c128-uart-rx-context-session-state",
+      "entry_title": "g204-c128-uart-rx-context-session-state",
+      "entry_title_basis": "literal title in call",
+      "scope_flag": "not_explicit",
+      "status": "failure",
+      "call_status": "raised_exception",
+      "outcome_basis": "The API call raised an exception. No completed edit is established by this attempt.",
+      "call_site_line_in_tool_code": 1,
+      "source_call": {
+        "path": "/home/dev/.prime/agent/sessions/01a1be9e-3365-7110-88b3-f11dee226227.jsonl",
+        "line": 1994,
+        "sha256": "7f137a4ebc09d49a87fa57ab8486d24b39010bb0001036225ab33f3a03a97618",
+        "record_id": "4ff5ea55",
+        "timestamp": "2026-11-09T23:30:17.406Z"
+      },
+      "source_results": [
+        {
+          "path": "/home/dev/.prime/agent/sessions/01a1be9e-3365-7110-88b3-f11dee226227.jsonl",
+          "line": 1996,
+          "sha256": "a46caa4ea1bb55c28240e970ee714ec0cc6dfdc9426ab8a95d23985ca3b1859e",
+          "record_id": "10636ee9",
+          "timestamp": "2026-11-09T23:30:17.412Z"
+        }
+      ],
+      "deduplication_key": "g204-c128-uart-rx-context-session-state|2026-11-09T23:30:17.406Z",
+      "exception_type_or_safe_reason": "ValueError: entry already exists"
+    },
+    {
+      "event_key": "manual-harness-f50baad4-1",
+      "timestamp": "2026-11-09T23:31:16.550Z",
+      "time_basis": "tool-invocation source timestamp",
+      "result_timestamp": "2026-11-09T23:31:16.563Z",
+      "method": "rlm.harness.update_memory",
+      "observed_spelling": "rlm.harness.update_memory",
+      "entry_id": "g204-c128-uart-rx-context-session-state",
+      "entry_title": "G2.04 C128 UART RX 115200 PASS: N=155 single-PHASE program, PHASE even-pair / WAIT N / LIT_LOAD-legality semantics, MSB-first peer",
+      "entry_title_basis": "literal title in call",
+      "scope_flag": "not_explicit",
+      "status": "success",
+      "call_status": "returned_without_observed_exception",
+      "outcome_basis": "The tool block reached this API call and returned without an exception; result markers or subsequent execution support completion.",
+      "call_site_line_in_tool_code": 1,
+      "source_call": {
+        "path": "/home/dev/.prime/agent/sessions/01a1be9e-3365-7110-88b3-f11dee226227.jsonl",
+        "line": 2001,
+        "sha256": "d9aa673ec9b4009f37364f47bedad0ca5670ead26cd0633a3ac4fac951603ef1",
+        "record_id": "f50baad4",
+        "timestamp": "2026-11-09T23:31:16.550Z"
+      },
+      "source_results": [
+        {
+          "path": "/home/dev/.prime/agent/sessions/01a1be9e-3365-7110-88b3-f11dee226227.jsonl",
+          "line": 2002,
+          "sha256": "7bb26c242bf36aa4392d471fdb8f9cf66250ca511287b809e22c78ce87657280",
+          "record_id": "91b8d30d",
+          "timestamp": "2026-11-09T23:31:16.563Z"
+        }
+      ],
+      "deduplication_key": "g204-c128-uart-rx-context-session-state|2026-11-09T23:31:16.550Z"
+    },
+    {
+      "event_key": "manual-harness-5c1bf1f5-1",
+      "timestamp": "2026-11-09T23:32:02.067Z",
+      "time_basis": "tool-invocation source timestamp",
+      "result_timestamp": "2026-11-09T23:32:02.080Z",
+      "method": "rlm.harness.update_memory",
+      "observed_spelling": "rlm.harness.update_memory",
+      "entry_id": "g204-candidate-c-c128-context-session-state",
+      "entry_title": "G2.04 C128: UART TX + UART RX 115200 PASSED; C128 cost model + PHASE/WAIT/LIT semantics + lessons",
+      "entry_title_basis": "literal title in call",
+      "scope_flag": "not_explicit",
+      "status": "success",
+      "call_status": "returned_without_observed_exception",
+      "outcome_basis": "The tool block reached this API call and returned without an exception; result markers or subsequent execution support completion.",
+      "call_site_line_in_tool_code": 1,
+      "source_call": {
+        "path": "/home/dev/.prime/agent/sessions/01a1be9e-3365-7110-88b3-f11dee226227.jsonl",
+        "line": 2006,
+        "sha256": "9e4dfb0f9670eb246e6d7fd66c494f4ea1f4478112a47f522534c8318658e5cd",
+        "record_id": "5c1bf1f5",
+        "timestamp": "2026-11-09T23:32:02.067Z"
+      },
+      "source_results": [
+        {
+          "path": "/home/dev/.prime/agent/sessions/01a1be9e-3365-7110-88b3-f11dee226227.jsonl",
+          "line": 2008,
+          "sha256": "54a57c027bff6df32cb577f43f86089f3b1609d9817dd44d6e9fabd3a1cb2359",
+          "record_id": "ec475265",
+          "timestamp": "2026-11-09T23:32:02.080Z"
+        }
+      ],
+      "deduplication_key": "g204-candidate-c-c128-context-session-state|2026-11-09T23:32:02.067Z"
+    },
+    {
+      "event_key": "manual-harness-c43e9cec-1",
+      "timestamp": "2026-11-10T01:29:00.097Z",
+      "time_basis": "tool-invocation source timestamp",
+      "result_timestamp": "2026-11-10T01:29:00.108Z",
+      "method": "rlm.harness.update_memory",
+      "observed_spelling": "rlm.harness.update_memory",
+      "entry_id": "g204-c128-spi0-context",
+      "entry_title": "G2.04 C128 SPI mode 0 @1 MHz full-duplex: PASS (native + chipsim + checker); pin_cmd map + peer MISO schedule + TB lessons",
+      "entry_title_basis": "literal title in call",
+      "scope_flag": "not_explicit",
+      "status": "success",
+      "call_status": "returned_without_observed_exception",
+      "outcome_basis": "The tool block reached this API call and returned without an exception; result markers or subsequent execution support completion.",
+      "call_site_line_in_tool_code": 1,
+      "source_call": {
+        "path": "/home/dev/.prime/agent/sessions/01a1be9e-3365-7110-88b3-f11dee226227.jsonl",
+        "line": 2362,
+        "sha256": "06d60fb9ce68745db554dc2529a73922372d2b798be93f8a0e3374f8a8065c62",
+        "record_id": "c43e9cec",
+        "timestamp": "2026-11-10T01:29:00.097Z"
+      },
+      "source_results": [
+        {
+          "path": "/home/dev/.prime/agent/sessions/01a1be9e-3365-7110-88b3-f11dee226227.jsonl",
+          "line": 2363,
+          "sha256": "5584b6ca2f9089e0f27b175dff04c6716d00024432cc84b7eb9e1002eecea65a",
+          "record_id": "9b1cdb20",
+          "timestamp": "2026-11-10T01:29:00.108Z"
+        }
+      ],
+      "deduplication_key": "g204-c128-spi0-context|2026-11-10T01:29:00.097Z"
+    },
+    {
+      "event_key": "manual-harness-390d9620-1",
+      "timestamp": "2026-11-10T01:54:44.927Z",
+      "time_basis": "tool-invocation source timestamp",
+      "result_timestamp": "2026-11-10T01:54:44.936Z",
+      "method": "rlm.harness.update_memory",
+      "observed_spelling": "rlm.harness.update_memory",
+      "entry_id": "g204-c128-spi0-context",
+      "entry_title": "G2.04 C128 SPI mode 0 + mode 3 @1 MHz full-duplex: BOTH PASS (native + chipsim + checker); pin_cmd map, mode-3 deltas, peer MISO schedules, TB lessons",
+      "entry_title_basis": "literal title in call",
+      "scope_flag": "not_explicit",
+      "status": "success",
+      "call_status": "returned_without_observed_exception",
+      "outcome_basis": "The tool block reached this API call and returned without an exception; result markers or subsequent execution support completion.",
+      "call_site_line_in_tool_code": 1,
+      "source_call": {
+        "path": "/home/dev/.prime/agent/sessions/01a1be9e-3365-7110-88b3-f11dee226227.jsonl",
+        "line": 2467,
+        "sha256": "39e3dba19bad0f9e6052b7cf7603904a6d457236e6cc573b23d22c139a78a43e",
+        "record_id": "390d9620",
+        "timestamp": "2026-11-10T01:54:44.927Z"
+      },
+      "source_results": [
+        {
+          "path": "/home/dev/.prime/agent/sessions/01a1be9e-3365-7110-88b3-f11dee226227.jsonl",
+          "line": 2468,
+          "sha256": "5293f0207a5f1b994caa9ebec3e6b82b6008ff4067d75b1c0f4d11429436164a",
+          "record_id": "ba7ab5b1",
+          "timestamp": "2026-11-10T01:54:44.936Z"
+        }
+      ],
+      "deduplication_key": "g204-c128-spi0-context|2026-11-10T01:54:44.927Z"
+    },
+    {
+      "event_key": "manual-harness-2db3f7e3-1",
+      "timestamp": "2026-11-10T03:07:37.515Z",
+      "time_basis": "tool-invocation source timestamp",
+      "result_timestamp": "2026-11-10T03:07:37.525Z",
+      "method": "rlm.harness.create_memory",
+      "observed_spelling": "rlm.harness.create_memory",
+      "entry_id": "g2_04_c128_i2c_100_400_khz_context_pass",
+      "entry_title": "G2.04 C128 I2C 100/400 kHz context (PASS)",
+      "entry_title_basis": "literal title in call",
+      "scope_flag": "not_explicit",
+      "status": "success",
+      "call_status": "side_effect_persisted_then_invalid_await",
+      "outcome_basis": "create_memory returned HarnessEntry before an invalid await raised TypeError; matching local entry creation timestamp confirms the persisted side effect.",
+      "call_site_line_in_tool_code": 1,
+      "source_call": {
+        "path": "/home/dev/.prime/agent/sessions/01a1be9e-3365-7110-88b3-f11dee226227.jsonl",
+        "line": 2666,
+        "sha256": "9c37e156932dcfbfe9823fdf18b36611f9ab837fb7833dd1c85717bd1c3140d2",
+        "record_id": "2db3f7e3",
+        "timestamp": "2026-11-10T03:07:37.515Z"
+      },
+      "source_results": [
+        {
+          "path": "/home/dev/.prime/agent/sessions/01a1be9e-3365-7110-88b3-f11dee226227.jsonl",
+          "line": 2667,
+          "sha256": "52e639910c3b82024cd922c1a477a8bc8dd6adbb6f3d82bdda78141f9af93fb4",
+          "record_id": "7f6bae9a",
+          "timestamp": "2026-11-10T03:07:37.525Z"
+        }
+      ],
+      "deduplication_key": "g2_04_c128_i2c_100_400_khz_context_pass|2026-11-10T03:07:37.515Z",
+      "exception_type_or_safe_reason": "TypeError after HarnessEntry returned",
+      "metadata_corroboration": {
+        "id": "g2_04_c128_i2c_100_400_khz_context_pass",
+        "created_at": "2026-11-10T03:07:37.515096+00:00",
+        "updated_at": "2026-11-10T03:07:37.515108+00:00",
+        "version": 1,
+        "scope": "local",
+        "source_path": "/home/dev/.prime/agent/sessions/harness/harness_state.json"
+      }
+    },
+    {
+      "event_key": "manual-harness-fdd81ecf-1",
+      "timestamp": "2026-11-10T03:07:46.629Z",
+      "time_basis": "tool-invocation source timestamp",
+      "result_timestamp": "2026-11-10T03:07:46.636Z",
+      "method": "rlm.harness.create_memory",
+      "observed_spelling": "rlm.harness.create_memory",
+      "entry_id": "g2_04_c128_i2c_100_400_khz_context_pass",
+      "entry_title": "G2.04 C128 I2C 100/400 kHz context (PASS)",
+      "entry_title_basis": "literal title in call",
+      "scope_flag": "not_explicit",
+      "status": "failure",
+      "call_status": "raised_exception",
+      "outcome_basis": "The API call raised an exception. No completed edit is established by this attempt.",
+      "call_site_line_in_tool_code": 1,
+      "source_call": {
+        "path": "/home/dev/.prime/agent/sessions/01a1be9e-3365-7110-88b3-f11dee226227.jsonl",
+        "line": 2668,
+        "sha256": "64c0e36c6c08242dcaa9ec30c6972a23dc2cc4c7292c5310c4901626f7872655",
+        "record_id": "fdd81ecf",
+        "timestamp": "2026-11-10T03:07:46.629Z"
+      },
+      "source_results": [
+        {
+          "path": "/home/dev/.prime/agent/sessions/01a1be9e-3365-7110-88b3-f11dee226227.jsonl",
+          "line": 2670,
+          "sha256": "f120fb379fa1faf0cbfc3ec655ae05ec44468b8952ba1d2d2be635425340d197",
+          "record_id": "9fb66cc8",
+          "timestamp": "2026-11-10T03:07:46.636Z"
+        }
+      ],
+      "deduplication_key": "g2_04_c128_i2c_100_400_khz_context_pass|2026-11-10T03:07:46.629Z",
+      "exception_type_or_safe_reason": "ValueError: entry already exists"
+    },
+    {
+      "event_key": "manual-harness-09cd7180-1",
+      "timestamp": "2026-11-10T03:09:01.054Z",
+      "time_basis": "tool-invocation source timestamp",
+      "result_timestamp": "2026-11-10T03:09:01.072Z",
+      "method": "rlm.harness.delete_memory",
+      "observed_spelling": "rlm.harness.delete_memory",
+      "entry_id": "g204-c128-spi3-context",
+      "entry_title": "unknown",
+      "entry_title_basis": "exact historical title not re-derived or copied from a later state",
+      "scope_flag": "not_explicit",
+      "status": "success",
+      "call_status": "returned_without_observed_exception",
+      "outcome_basis": "The tool block reached this API call and returned without an exception; result markers or subsequent execution support completion.",
+      "call_site_line_in_tool_code": 2,
+      "source_call": {
+        "path": "/home/dev/.prime/agent/sessions/01a1be9e-3365-7110-88b3-f11dee226227.jsonl",
+        "line": 2683,
+        "sha256": "e1c1c4ddafcf04dbde3aef160654989a9e14dfe1243eba40cb20e835c6ad52be",
+        "record_id": "09cd7180",
+        "timestamp": "2026-11-10T03:09:01.054Z"
+      },
+      "source_results": [
+        {
+          "path": "/home/dev/.prime/agent/sessions/01a1be9e-3365-7110-88b3-f11dee226227.jsonl",
+          "line": 2685,
+          "sha256": "87e5ffdf4ecc653d91f2619fb5142fea3aed8fe11f70dcc3db796d0a71f50916",
+          "record_id": "096989e5",
+          "timestamp": "2026-11-10T03:09:01.072Z"
+        }
+      ],
+      "deduplication_key": "g204-c128-spi3-context|2026-11-10T03:09:01.054Z"
+    },
+    {
+      "event_key": "manual-harness-09cd7180-2",
+      "timestamp": "2026-11-10T03:09:01.054Z",
+      "time_basis": "tool-invocation source timestamp",
+      "result_timestamp": "2026-11-10T03:09:01.072Z",
+      "method": "rlm.harness.update_memory",
+      "observed_spelling": "rlm.harness.update_memory",
+      "entry_id": "g204-c128-spi0-context",
+      "entry_title": "unknown",
+      "entry_title_basis": "exact historical title not re-derived or copied from a later state",
+      "scope_flag": "not_explicit",
+      "status": "success",
+      "call_status": "returned_without_observed_exception",
+      "outcome_basis": "The tool block reached this API call and returned without an exception; result markers or subsequent execution support completion.",
+      "call_site_line_in_tool_code": 11,
+      "source_call": {
+        "path": "/home/dev/.prime/agent/sessions/01a1be9e-3365-7110-88b3-f11dee226227.jsonl",
+        "line": 2683,
+        "sha256": "e1c1c4ddafcf04dbde3aef160654989a9e14dfe1243eba40cb20e835c6ad52be",
+        "record_id": "09cd7180",
+        "timestamp": "2026-11-10T03:09:01.054Z"
+      },
+      "source_results": [
+        {
+          "path": "/home/dev/.prime/agent/sessions/01a1be9e-3365-7110-88b3-f11dee226227.jsonl",
+          "line": 2685,
+          "sha256": "87e5ffdf4ecc653d91f2619fb5142fea3aed8fe11f70dcc3db796d0a71f50916",
+          "record_id": "096989e5",
+          "timestamp": "2026-11-10T03:09:01.072Z"
+        }
+      ],
+      "deduplication_key": "g204-c128-spi0-context|2026-11-10T03:09:01.054Z"
+    },
+    {
+      "event_key": "manual-harness-b6ca2b6c-1",
+      "timestamp": "2026-11-10T03:09:34.343Z",
+      "time_basis": "tool-invocation source timestamp",
+      "result_timestamp": "2026-11-10T03:09:34.353Z",
+      "method": "rlm.harness.update_memory",
+      "observed_spelling": "rlm.harness.update_memory",
+      "entry_id": "g204-candidate-c-c128-context-session-state",
+      "entry_title": "unknown",
+      "entry_title_basis": "exact historical title not re-derived or copied from a later state",
+      "scope_flag": "not_explicit",
+      "status": "success",
+      "call_status": "returned_without_observed_exception",
+      "outcome_basis": "The tool block reached this API call and returned without an exception; result markers or subsequent execution support completion.",
+      "call_site_line_in_tool_code": 17,
+      "source_call": {
+        "path": "/home/dev/.prime/agent/sessions/01a1be9e-3365-7110-88b3-f11dee226227.jsonl",
+        "line": 2689,
+        "sha256": "7e2bb74798c661172fa206adb656b0eb95b44a38ad9d33ad177877bfa3ba49d3",
+        "record_id": "b6ca2b6c",
+        "timestamp": "2026-11-10T03:09:34.343Z"
+      },
+      "source_results": [
+        {
+          "path": "/home/dev/.prime/agent/sessions/01a1be9e-3365-7110-88b3-f11dee226227.jsonl",
+          "line": 2691,
+          "sha256": "facd82e0c36d547b0f64f3da360f0da91b6d07aaff138478b4bae159b0eea69d",
+          "record_id": "edca1bce",
+          "timestamp": "2026-11-10T03:09:34.353Z"
+        }
+      ],
+      "deduplication_key": "g204-candidate-c-c128-context-session-state|2026-11-10T03:09:34.343Z"
+    },
+    {
+      "event_key": "manual-harness-9030c05d-1",
+      "timestamp": "2026-11-10T05:30:17.657Z",
+      "time_basis": "tool-invocation source timestamp",
+      "result_timestamp": "2026-11-10T05:30:17.673Z",
+      "method": "rlm.harness.update_memory",
+      "observed_spelling": "rlm.harness.update_memory",
+      "entry_id": "g204-c128-i2c-extended-tests-session-state",
+      "entry_title": "G2.04 C128 I2C extended tests (RS/stretch/NACK) ALL PASS + config overhead documented (protocol-emulator-asic/g2.04/i2c-extended)",
+      "entry_title_basis": "literal title in call",
+      "scope_flag": "not_explicit",
+      "status": "success",
+      "call_status": "returned_without_observed_exception",
+      "outcome_basis": "The tool block reached this API call and returned without an exception; result markers or subsequent execution support completion.",
+      "call_site_line_in_tool_code": 19,
+      "source_call": {
+        "path": "/home/dev/.prime/agent/sessions/01a1be9e-3365-7110-88b3-f11dee226227.jsonl",
+        "line": 2940,
+        "sha256": "c0459bad5f2f7abcc1335b2a12aa7980b20ac47fb377f2e2854275192f77f1ab",
+        "record_id": "9030c05d",
+        "timestamp": "2026-11-10T05:30:17.657Z"
+      },
+      "source_results": [
+        {
+          "path": "/home/dev/.prime/agent/sessions/01a1be9e-3365-7110-88b3-f11dee226227.jsonl",
+          "line": 2942,
+          "sha256": "a158eb077b254de32d779fb34a5c0031d834b873dfd071538ac0bbf30e67077c",
+          "record_id": "6aa2bc25",
+          "timestamp": "2026-11-10T05:30:17.673Z"
+        }
+      ],
+      "deduplication_key": "g204-c128-i2c-extended-tests-session-state|2026-11-10T05:30:17.657Z"
+    },
+    {
+      "event_key": "manual-harness-a8ed87a4-1",
+      "timestamp": "2026-11-10T05:31:14.557Z",
+      "time_basis": "tool-invocation source timestamp",
+      "result_timestamp": "2026-11-10T05:31:14.567Z",
+      "method": "rlm.harness.update_memory",
+      "observed_spelling": "rlm.harness.update_memory",
+      "entry_id": "g204-candidate-c-c128-context-session-state",
+      "entry_title": "G2.04 candidate-C C128 session state: all acceptance items evidenced (baseline + extended + config overhead)",
+      "entry_title_basis": "literal title in call",
+      "scope_flag": "not_explicit",
+      "status": "success",
+      "call_status": "returned_without_observed_exception",
+      "outcome_basis": "The tool block reached this API call and returned without an exception; result markers or subsequent execution support completion.",
+      "call_site_line_in_tool_code": 25,
+      "source_call": {
+        "path": "/home/dev/.prime/agent/sessions/01a1be9e-3365-7110-88b3-f11dee226227.jsonl",
+        "line": 2950,
+        "sha256": "f8aff9379654e0741721865aad8c10876ee3ebefb7d277f0987b196beceebd5f",
+        "record_id": "a8ed87a4",
+        "timestamp": "2026-11-10T05:31:14.557Z"
+      },
+      "source_results": [
+        {
+          "path": "/home/dev/.prime/agent/sessions/01a1be9e-3365-7110-88b3-f11dee226227.jsonl",
+          "line": 2951,
+          "sha256": "d0c72c98d665a913c757862680fb3fd4ed4a35788f29c5f01780d086c9d24217",
+          "record_id": "327447f0",
+          "timestamp": "2026-11-10T05:31:14.567Z"
+        }
+      ],
+      "deduplication_key": "g204-candidate-c-c128-context-session-state|2026-11-10T05:31:14.557Z"
+    },
+    {
+      "event_key": "manual-harness-9eb613b5-1",
+      "timestamp": "2026-11-10T08:07:43.048Z",
+      "time_basis": "tool-invocation source timestamp",
+      "result_timestamp": "2026-11-10T08:07:43.060Z",
+      "method": "rlm.harness.update_memory",
+      "observed_spelling": "rlm.harness.update_memory",
+      "entry_id": "g205-candidate-core-synthesis-session-state",
+      "entry_title": "G2.05 candidate-core synthesis: all 3 candidates synthesized (8x4); C128 full PnR in flight",
+      "entry_title_basis": "literal title in call",
+      "scope_flag": "not_explicit",
+      "status": "success",
+      "call_status": "returned_without_observed_exception",
+      "outcome_basis": "The tool block reached this API call and returned without an exception; result markers or subsequent execution support completion.",
+      "call_site_line_in_tool_code": 1,
+      "source_call": {
+        "path": "/home/dev/.prime/agent/sessions/01a1be9e-3365-7110-88b3-f11dee226227.jsonl",
+        "line": 3421,
+        "sha256": "85a8c4a14c955c967a71971eef17c4b09f7d9e6ca4dc6d916d00cac3cc557a55",
+        "record_id": "9eb613b5",
+        "timestamp": "2026-11-10T08:07:43.048Z"
+      },
+      "source_results": [
+        {
+          "path": "/home/dev/.prime/agent/sessions/01a1be9e-3365-7110-88b3-f11dee226227.jsonl",
+          "line": 3423,
+          "sha256": "b1f591611ed82277921bd5713ec3c3504dccada81fd8ef4eab5174d57a2da528",
+          "record_id": "5478cc64",
+          "timestamp": "2026-11-10T08:07:43.060Z"
+        }
+      ],
+      "deduplication_key": "g205-candidate-core-synthesis-session-state|2026-11-10T08:07:43.048Z"
+    },
+    {
+      "event_key": "manual-harness-7b1e162d-1",
+      "timestamp": "2026-11-10T09:20:47.884Z",
+      "time_basis": "tool-invocation source timestamp",
+      "result_timestamp": "2026-11-10T09:20:47.897Z",
+      "method": "rlm.harness.update_memory",
+      "observed_spelling": "rlm.harness.update_memory",
+      "entry_id": "g205-candidate-core-synthesis-session-state",
+      "entry_title": "G2.05 candidate-core synthesis COMPLETE: 3 candidates synthesized (8x4) + C128 full PnR zero-DRC clean STA (Magic DRC cross-check in flight)",
+      "entry_title_basis": "literal title in call",
+      "scope_flag": "not_explicit",
+      "status": "success",
+      "call_status": "returned_without_observed_exception",
+      "outcome_basis": "The tool block reached this API call and returned without an exception; result markers or subsequent execution support completion.",
+      "call_site_line_in_tool_code": 1,
+      "source_call": {
+        "path": "/home/dev/.prime/agent/sessions/01a1be9e-3365-7110-88b3-f11dee226227.jsonl",
+        "line": 3479,
+        "sha256": "98846b4d5e19cb813fa920a2ca98fca8e31cef698029de98f17ea77fc55055cc",
+        "record_id": "7b1e162d",
+        "timestamp": "2026-11-10T09:20:47.884Z"
+      },
+      "source_results": [
+        {
+          "path": "/home/dev/.prime/agent/sessions/01a1be9e-3365-7110-88b3-f11dee226227.jsonl",
+          "line": 3480,
+          "sha256": "4f204573a1bb7dff04f7c6a9904fce89b870a02a251aae9e67e555f40af077fe",
+          "record_id": "6777702c",
+          "timestamp": "2026-11-10T09:20:47.897Z"
+        }
+      ],
+      "deduplication_key": "g205-candidate-core-synthesis-session-state|2026-11-10T09:20:47.884Z"
+    },
+    {
+      "event_key": "manual-harness-f501773b-1",
+      "timestamp": "2026-11-10T09:35:07.918Z",
+      "time_basis": "tool-invocation source timestamp",
+      "result_timestamp": "2026-11-10T09:35:37.941Z",
+      "method": "rlm.harness.create_memory",
+      "observed_spelling": "rlm.harness.create_memory",
+      "entry_id": "g2_06_comparison_provisional_selection_complete_c128_selected_20_mhz_256b_ff_sto",
+      "entry_title": "G2.06 comparison + provisional selection COMPLETE: C128 selected, 20 MHz, 256B FF store (draft ADR-001)",
+      "entry_title_basis": "literal title in call",
+      "scope_flag": "not_explicit",
+      "status": "success",
+      "call_status": "returned_without_observed_exception",
+      "outcome_basis": "The tool block reached this API call and returned without an exception; result markers or subsequent execution support completion.",
+      "call_site_line_in_tool_code": 1,
+      "source_call": {
+        "path": "/home/dev/.prime/agent/sessions/01a1be9e-3365-7110-88b3-f11dee226227.jsonl",
+        "line": 3535,
+        "sha256": "966ca6a6de325f8b13be727135c0d9a45514c3bc88de474db0ce86f4616f6610",
+        "record_id": "f501773b",
+        "timestamp": "2026-11-10T09:35:07.918Z"
+      },
+      "source_results": [
+        {
+          "path": "/home/dev/.prime/agent/sessions/01a1be9e-3365-7110-88b3-f11dee226227.jsonl",
+          "line": 3537,
+          "sha256": "c08cfc86b6aeb8fd8fd4da2436af5fc98ec2e7b473c4fed7e5b4cf44921e24d9",
+          "record_id": "3bfe8785",
+          "timestamp": "2026-11-10T09:35:37.941Z"
+        }
+      ],
+      "deduplication_key": "g2_06_comparison_provisional_selection_complete_c128_selected_20_mhz_256b_ff_sto|2026-11-10T09:35:07.918Z"
+    },
+    {
+      "event_key": "manual-harness-a7b94fbc-1",
+      "timestamp": "2026-11-10T09:49:17.776Z",
+      "time_basis": "tool-invocation source timestamp",
+      "result_timestamp": "2026-11-10T09:49:47.811Z",
+      "method": "rlm.harness.create_memory",
+      "observed_spelling": "rlm.harness.create_memory",
+      "entry_id": "g2_07_review_record_arch_spec_op_config_contract_delivered_v1_0_draft_baseline_g",
+      "entry_title": "G2.07 review record + arch spec + op/config contract delivered (v1.0-draft baseline); G2 gate awaits owner decision",
+      "entry_title_basis": "literal title in call",
+      "scope_flag": "not_explicit",
+      "status": "success",
+      "call_status": "returned_without_observed_exception",
+      "outcome_basis": "The tool block reached this API call and returned without an exception; result markers or subsequent execution support completion.",
+      "call_site_line_in_tool_code": 1,
+      "source_call": {
+        "path": "/home/dev/.prime/agent/sessions/01a1be9e-3365-7110-88b3-f11dee226227.jsonl",
+        "line": 3586,
+        "sha256": "1f69b3f42f941912ff96ca75a8b76d29cb3586be8179d8eece7c30f6a68e1987",
+        "record_id": "a7b94fbc",
+        "timestamp": "2026-11-10T09:49:17.776Z"
+      },
+      "source_results": [
+        {
+          "path": "/home/dev/.prime/agent/sessions/01a1be9e-3365-7110-88b3-f11dee226227.jsonl",
+          "line": 3588,
+          "sha256": "eda9ec2c16fdc299684269b2d5b148871f0101a182b6e901b9795bf840d47249",
+          "record_id": "c7fe1651",
+          "timestamp": "2026-11-10T09:49:47.811Z"
+        }
+      ],
+      "deduplication_key": "g2_07_review_record_arch_spec_op_config_contract_delivered_v1_0_draft_baseline_g|2026-11-10T09:49:17.776Z"
+    },
+    {
+      "event_key": "manual-harness-717112d2-1",
+      "timestamp": "2026-11-10T09:51:39.540Z",
+      "time_basis": "tool-invocation source timestamp",
+      "result_timestamp": "2026-11-10T09:52:24.578Z",
+      "method": "rlm.harness.update_memory",
+      "observed_spelling": "rlm.harness.update_memory",
+      "entry_id": "g204-candidate-c-c128-context-session-state",
+      "entry_title": "G2.04 candidate-C C128 session state: ALL G2.04-G2.07 work evidenced; G2 gate presented for owner acceptance",
+      "entry_title_basis": "literal title in call",
+      "scope_flag": "not_explicit",
+      "status": "success",
+      "call_status": "returned_without_observed_exception",
+      "outcome_basis": "The tool block reached this API call and returned without an exception; result markers or subsequent execution support completion.",
+      "call_site_line_in_tool_code": 1,
+      "source_call": {
+        "path": "/home/dev/.prime/agent/sessions/01a1be9e-3365-7110-88b3-f11dee226227.jsonl",
+        "line": 3595,
+        "sha256": "5b8e63389ea7a571e8552efe23ac6007849318eed89e797d1e69bf382bf9d363",
+        "record_id": "717112d2",
+        "timestamp": "2026-11-10T09:51:39.540Z"
+      },
+      "source_results": [
+        {
+          "path": "/home/dev/.prime/agent/sessions/01a1be9e-3365-7110-88b3-f11dee226227.jsonl",
+          "line": 3597,
+          "sha256": "78ad0cff838c336d8fc4315d07fd49957884df5ffa67bebd82c7a0637ed3fa8f",
+          "record_id": "c62798cc",
+          "timestamp": "2026-11-10T09:52:24.578Z"
+        }
+      ],
+      "deduplication_key": "g204-candidate-c-c128-context-session-state|2026-11-10T09:51:39.540Z"
+    },
+    {
+      "event_key": "manual-harness-3791b97e-1",
+      "timestamp": "2026-11-10T10:02:45.861Z",
+      "time_basis": "tool-invocation source timestamp",
+      "result_timestamp": "2026-11-10T10:02:45.869Z",
+      "method": "rlm.harness.update_memory",
+      "observed_spelling": "rlm.harness.update_memory",
+      "entry_id": "g2_07_review_record_arch_spec_op_config_contract_delivered_v1_0_draft_baseline_g",
+      "entry_title": "G2.07 baseline deliverables v1.0-draft + C128 full PnR CLOSED (Magic DRC 0 errors); G2 gate awaits owner decision",
+      "entry_title_basis": "literal title in call",
+      "scope_flag": "not_explicit",
+      "status": "success",
+      "call_status": "returned_without_observed_exception",
+      "outcome_basis": "The tool block reached this API call and returned without an exception; result markers or subsequent execution support completion.",
+      "call_site_line_in_tool_code": 1,
+      "source_call": {
+        "path": "/home/dev/.prime/agent/sessions/01a1be9e-3365-7110-88b3-f11dee226227.jsonl",
+        "line": 3622,
+        "sha256": "1145a348d5e28091b5cd0c4bc2106333735cf1d8588f2db3e9e56b98a762eda9",
+        "record_id": "3791b97e",
+        "timestamp": "2026-11-10T10:02:45.861Z"
+      },
+      "source_results": [
+        {
+          "path": "/home/dev/.prime/agent/sessions/01a1be9e-3365-7110-88b3-f11dee226227.jsonl",
+          "line": 3623,
+          "sha256": "1e4ac1f9953a2535894b389a411d8b37b831986b5fe7b04fabdd801c68cce4cd",
+          "record_id": "7d55dfa3",
+          "timestamp": "2026-11-10T10:02:45.869Z"
+        }
+      ],
+      "deduplication_key": "g2_07_review_record_arch_spec_op_config_contract_delivered_v1_0_draft_baseline_g|2026-11-10T10:02:45.861Z"
+    },
+    {
+      "event_key": "manual-harness-a5d6f792-1",
+      "timestamp": "2026-11-10T10:15:04.473Z",
+      "time_basis": "tool-invocation source timestamp",
+      "result_timestamp": "2026-11-10T10:15:04.482Z",
+      "method": "rlm.harness.create_memory",
+      "observed_spelling": "rlm.harness.create_memory",
+      "entry_id": "g3_entry_plan_stage_facts_7_wps_mapping_to_existing_g2_c128_assets_first_actions",
+      "entry_title": "G3 entry plan: stage facts, 7 WPs, mapping to existing G2 C128 assets, first actions (awaiting G2 gate acceptance)",
+      "entry_title_basis": "literal title in call",
+      "scope_flag": "not_explicit",
+      "status": "success",
+      "call_status": "returned_without_observed_exception",
+      "outcome_basis": "The tool block reached this API call and returned without an exception; result markers or subsequent execution support completion.",
+      "call_site_line_in_tool_code": 1,
+      "source_call": {
+        "path": "/home/dev/.prime/agent/sessions/01a1be9e-3365-7110-88b3-f11dee226227.jsonl",
+        "line": 3697,
+        "sha256": "399f0bf5d46b0f716f44393e2dc9d362eb457e246954fac669b827fa7451f7c0",
+        "record_id": "a5d6f792",
+        "timestamp": "2026-11-10T10:15:04.473Z"
+      },
+      "source_results": [
+        {
+          "path": "/home/dev/.prime/agent/sessions/01a1be9e-3365-7110-88b3-f11dee226227.jsonl",
+          "line": 3698,
+          "sha256": "06430afb0f9cdeb79b7d565df1825d5b72df43d1c430bf0114c39b32e4367254",
+          "record_id": "e3435f55",
+          "timestamp": "2026-11-10T10:15:04.482Z"
+        }
+      ],
+      "deduplication_key": "g3_entry_plan_stage_facts_7_wps_mapping_to_existing_g2_c128_assets_first_actions|2026-11-10T10:15:04.473Z"
+    },
+    {
+      "event_key": "manual-harness-a8ffc501-1",
+      "timestamp": "2026-11-10T10:16:31.671Z",
+      "time_basis": "tool-invocation source timestamp",
+      "result_timestamp": "2026-11-10T10:16:31.680Z",
+      "method": "rlm.harness.update_memory",
+      "observed_spelling": "rlm.harness.update_memory",
+      "entry_id": "g3_entry_plan_stage_facts_7_wps_mapping_to_existing_g2_c128_assets_first_actions",
+      "entry_title": "G3 entry plan: stage facts, 7 WPs, mapping to G2 C128 assets, confirmed RTL behaviors (awaiting G2 gate acceptance)",
+      "entry_title_basis": "literal title in call",
+      "scope_flag": "not_explicit",
+      "status": "success",
+      "call_status": "returned_without_observed_exception",
+      "outcome_basis": "The tool block reached this API call and returned without an exception; result markers or subsequent execution support completion.",
+      "call_site_line_in_tool_code": 1,
+      "source_call": {
+        "path": "/home/dev/.prime/agent/sessions/01a1be9e-3365-7110-88b3-f11dee226227.jsonl",
+        "line": 3703,
+        "sha256": "ef082c57f8e790bd0b749f44ec6708a90463325a2bfa9c378f6e7e031c9e07be",
+        "record_id": "a8ffc501",
+        "timestamp": "2026-11-10T10:16:31.671Z"
+      },
+      "source_results": [
+        {
+          "path": "/home/dev/.prime/agent/sessions/01a1be9e-3365-7110-88b3-f11dee226227.jsonl",
+          "line": 3704,
+          "sha256": "1b3dcab07e810022232e670c3f57ec591fd1238a0cb456cf0ec3d555c0f5b51f",
+          "record_id": "0b237ed6",
+          "timestamp": "2026-11-10T10:16:31.680Z"
+        }
+      ],
+      "deduplication_key": "g3_entry_plan_stage_facts_7_wps_mapping_to_existing_g2_c128_assets_first_actions|2026-11-10T10:16:31.671Z"
+    },
+    {
+      "event_key": "manual-harness-5e78d04b-1",
+      "timestamp": "2026-11-10T10:21:39.870Z",
+      "time_basis": "tool-invocation source timestamp",
+      "result_timestamp": "2026-11-10T10:21:39.910Z",
+      "method": "rlm.harness.update_memory",
+      "observed_spelling": "rlm.harness.update_memory",
+      "entry_id": "g3_entry_plan_stage_facts_7_wps_mapping_to_existing_g2_c128_assets_first_actions",
+      "entry_title": "G3 entry plan: stage facts, 7 WPs, G2 asset mapping, confirmed RTL behaviors (awaiting G2 gate acceptance)",
+      "entry_title_basis": "literal title in call",
+      "scope_flag": "not_explicit",
+      "status": "success",
+      "call_status": "returned_without_observed_exception",
+      "outcome_basis": "The tool block reached this API call and returned without an exception; result markers or subsequent execution support completion.",
+      "call_site_line_in_tool_code": 23,
+      "source_call": {
+        "path": "/home/dev/.prime/agent/sessions/01a1be9e-3365-7110-88b3-f11dee226227.jsonl",
+        "line": 3730,
+        "sha256": "51d44fdc1019f1079122d29c2519f875f01bee25f1aca03bb974adabb8975297",
+        "record_id": "5e78d04b",
+        "timestamp": "2026-11-10T10:21:39.870Z"
+      },
+      "source_results": [
+        {
+          "path": "/home/dev/.prime/agent/sessions/01a1be9e-3365-7110-88b3-f11dee226227.jsonl",
+          "line": 3732,
+          "sha256": "1f3dcfbe8b8a3fa28ff7e7f4062478f4facbda82c0536b439a301082e08e5b88",
+          "record_id": "3e49a66b",
+          "timestamp": "2026-11-10T10:21:39.910Z"
+        }
+      ],
+      "deduplication_key": "g3_entry_plan_stage_facts_7_wps_mapping_to_existing_g2_c128_assets_first_actions|2026-11-10T10:21:39.870Z"
+    },
+    {
+      "event_key": "manual-harness-e0895afd-1",
+      "timestamp": "2026-11-10T10:23:12.486Z",
+      "time_basis": "tool-invocation source timestamp",
+      "result_timestamp": "2026-11-10T10:23:13.731Z",
+      "method": "rlm.harness.update_memory",
+      "observed_spelling": "rlm.harness.update_memory",
+      "entry_id": "g3_entry_plan_stage_facts_7_wps_mapping_to_existing_g2_c128_assets_first_actions",
+      "entry_title": "G3 entry plan: stage facts, 7 WPs, G2 asset mapping, confirmed RTL behaviors (awaiting G2 gate acceptance)",
+      "entry_title_basis": "literal title in call",
+      "scope_flag": "not_explicit",
+      "status": "success",
+      "call_status": "returned_without_observed_exception",
+      "outcome_basis": "The tool block reached this API call and returned without an exception; result markers or subsequent execution support completion.",
+      "call_site_line_in_tool_code": 28,
+      "source_call": {
+        "path": "/home/dev/.prime/agent/sessions/01a1be9e-3365-7110-88b3-f11dee226227.jsonl",
+        "line": 3742,
+        "sha256": "1344e728c522cb99fd22e69f5b350978613b8124f061ada094a7e0ee8637da59",
+        "record_id": "e0895afd",
+        "timestamp": "2026-11-10T10:23:12.486Z"
+      },
+      "source_results": [
+        {
+          "path": "/home/dev/.prime/agent/sessions/01a1be9e-3365-7110-88b3-f11dee226227.jsonl",
+          "line": 3744,
+          "sha256": "0c1c4112ba7ed19c09a620ff786880c3783e55fc227ccbf69924e0171237064e",
+          "record_id": "62ecde8f",
+          "timestamp": "2026-11-10T10:23:13.731Z"
+        }
+      ],
+      "deduplication_key": "g3_entry_plan_stage_facts_7_wps_mapping_to_existing_g2_c128_assets_first_actions|2026-11-10T10:23:12.486Z"
+    },
+    {
+      "event_key": "manual-harness-3dc7e666-1",
+      "timestamp": "2026-11-10T10:32:51.769Z",
+      "time_basis": "tool-invocation source timestamp",
+      "result_timestamp": "2026-11-10T10:32:53.007Z",
+      "method": "rlm.harness.update_memory",
+      "observed_spelling": "rlm.harness.update_memory",
+      "entry_id": "g2_06_comparison_provisional_selection_complete_c128_selected_20_mhz_256b_ff_sto",
+      "entry_title": "G2.06 comparison + provisional selection COMPLETE: C128 selected, 20 MHz, 256B FF store (cost erratum +8.0% vs B64 corrected); G2 gate pending owner",
+      "entry_title_basis": "literal title in call",
+      "scope_flag": "not_explicit",
+      "status": "success",
+      "call_status": "returned_without_observed_exception",
+      "outcome_basis": "The tool block reached this API call and returned without an exception; result markers or subsequent execution support completion.",
+      "call_site_line_in_tool_code": 39,
+      "source_call": {
+        "path": "/home/dev/.prime/agent/sessions/01a1be9e-3365-7110-88b3-f11dee226227.jsonl",
+        "line": 3794,
+        "sha256": "23da580d801ceb6ac36440b216f59a0e9f1b6611b143daa9f42b198157e39c90",
+        "record_id": "3dc7e666",
+        "timestamp": "2026-11-10T10:32:51.769Z"
+      },
+      "source_results": [
+        {
+          "path": "/home/dev/.prime/agent/sessions/01a1be9e-3365-7110-88b3-f11dee226227.jsonl",
+          "line": 3796,
+          "sha256": "08f2c6dc100d185100e45c50d02421c2cc4bbc41da13bb946f46de95343b33d2",
+          "record_id": "90da0c91",
+          "timestamp": "2026-11-10T10:32:53.007Z"
+        }
+      ],
+      "deduplication_key": "g2_06_comparison_provisional_selection_complete_c128_selected_20_mhz_256b_ff_sto|2026-11-10T10:32:51.769Z"
+    },
+    {
+      "event_key": "manual-harness-575da13d-1",
+      "timestamp": "2026-11-10T10:53:21.574Z",
+      "time_basis": "tool-invocation source timestamp",
+      "result_timestamp": "2026-11-10T10:53:21.591Z",
+      "method": "rlm.harness.update_memory",
+      "observed_spelling": "rlm.harness.update_memory",
+      "entry_id": "g2_07_review_record_arch_spec_op_config_contract_delivered_v1_0_draft_baseline_g",
+      "entry_title": "G2.07 baseline v1.0-draft DELIVERED + spec verified vs RTL (7 corrections applied); C128 full PnR CLOSED; G2 gate awaits owner",
+      "entry_title_basis": "literal title in call",
+      "scope_flag": "not_explicit",
+      "status": "success",
+      "call_status": "returned_without_observed_exception",
+      "outcome_basis": "The tool block reached this API call and returned without an exception; result markers or subsequent execution support completion.",
+      "call_site_line_in_tool_code": 1,
+      "source_call": {
+        "path": "/home/dev/.prime/agent/sessions/01a1be9e-3365-7110-88b3-f11dee226227.jsonl",
+        "line": 3885,
+        "sha256": "c0358e31007d59034e83c2bbf1a284b0468faf84a22f0183d63c9e108de2e026",
+        "record_id": "575da13d",
+        "timestamp": "2026-11-10T10:53:21.574Z"
+      },
+      "source_results": [
+        {
+          "path": "/home/dev/.prime/agent/sessions/01a1be9e-3365-7110-88b3-f11dee226227.jsonl",
+          "line": 3887,
+          "sha256": "8f719fa3502af759d67bfabd54a115fb61fad8404bb7057a85e4d86d69a8728f",
+          "record_id": "8ba8fc18",
+          "timestamp": "2026-11-10T10:53:21.591Z"
+        }
+      ],
+      "deduplication_key": "g2_07_review_record_arch_spec_op_config_contract_delivered_v1_0_draft_baseline_g|2026-11-10T10:53:21.574Z"
+    },
+    {
+      "event_key": "manual-harness-0a362088-1",
+      "timestamp": "2026-11-10T11:08:08.418Z",
+      "time_basis": "tool-invocation source timestamp",
+      "result_timestamp": "2026-11-10T11:08:08.429Z",
+      "method": "rlm.harness.update_memory",
+      "observed_spelling": "rlm.harness.update_memory",
+      "entry_id": "g2_07_review_record_arch_spec_op_config_contract_delivered_v1_0_draft_baseline_g",
+      "entry_title": "unknown",
+      "entry_title_basis": "exact historical title not re-derived or copied from a later state",
+      "scope_flag": "not_explicit",
+      "status": "success",
+      "call_status": "returned_without_observed_exception",
+      "outcome_basis": "The tool block reached this API call and returned without an exception; result markers or subsequent execution support completion.",
+      "call_site_line_in_tool_code": 10,
+      "source_call": {
+        "path": "/home/dev/.prime/agent/sessions/01a1be9e-3365-7110-88b3-f11dee226227.jsonl",
+        "line": 3934,
+        "sha256": "5bc14d24639ff574ec118b9002ed75779c55baf6d6b91cacd73e7171ea67e62b",
+        "record_id": "0a362088",
+        "timestamp": "2026-11-10T11:08:08.418Z"
+      },
+      "source_results": [
+        {
+          "path": "/home/dev/.prime/agent/sessions/01a1be9e-3365-7110-88b3-f11dee226227.jsonl",
+          "line": 3935,
+          "sha256": "06a99d5460722ae9d048e487dcf91b117ebb5b0254ed445a9023d851a3219c47",
+          "record_id": "6f690dc4",
+          "timestamp": "2026-11-10T11:08:08.429Z"
+        }
+      ],
+      "deduplication_key": "g2_07_review_record_arch_spec_op_config_contract_delivered_v1_0_draft_baseline_g|2026-11-10T11:08:08.418Z"
+    },
+    {
+      "event_key": "manual-harness-64167ed9-1",
+      "timestamp": "2026-11-10T11:19:01.593Z",
+      "time_basis": "tool-invocation source timestamp",
+      "result_timestamp": "2026-11-10T11:19:01.608Z",
+      "method": "rlm.harness.update_memory",
+      "observed_spelling": "rlm.harness.update_memory",
+      "entry_id": "g2_07_review_record_arch_spec_op_config_contract_delivered_v1_0_draft_baseline_g",
+      "entry_title": "unknown",
+      "entry_title_basis": "exact historical title not re-derived or copied from a later state",
+      "scope_flag": "not_explicit",
+      "status": "success",
+      "call_status": "returned_without_observed_exception",
+      "outcome_basis": "The tool block reached this API call and returned without an exception; result markers or subsequent execution support completion.",
+      "call_site_line_in_tool_code": 8,
+      "source_call": {
+        "path": "/home/dev/.prime/agent/sessions/01a1be9e-3365-7110-88b3-f11dee226227.jsonl",
+        "line": 3978,
+        "sha256": "49c1ac99e4dde0497229f751c3a0b3b0160948bb22b40a70b5eb0ac34a4ce691",
+        "record_id": "64167ed9",
+        "timestamp": "2026-11-10T11:19:01.593Z"
+      },
+      "source_results": [
+        {
+          "path": "/home/dev/.prime/agent/sessions/01a1be9e-3365-7110-88b3-f11dee226227.jsonl",
+          "line": 3980,
+          "sha256": "66d64913020fdbfe38ddb83c6ddfb47951297a645f2312198cf1ed64c7a382c6",
+          "record_id": "4399d62c",
+          "timestamp": "2026-11-10T11:19:01.608Z"
+        }
+      ],
+      "deduplication_key": "g2_07_review_record_arch_spec_op_config_contract_delivered_v1_0_draft_baseline_g|2026-11-10T11:19:01.593Z"
+    },
+    {
+      "event_key": "manual-harness-55c4bf88-1",
+      "timestamp": "2026-11-10T11:37:53.532Z",
+      "time_basis": "tool-invocation source timestamp",
+      "result_timestamp": "2026-11-10T11:37:53.543Z",
+      "method": "rlm.harness.update_memory",
+      "observed_spelling": "rlm.harness.update_memory",
+      "entry_id": "g3_entry_plan_stage_facts_7_wps_mapping_to_existing_g2_c128_assets_first_actions",
+      "entry_title": "unknown",
+      "entry_title_basis": "exact historical title not re-derived or copied from a later state",
+      "scope_flag": "not_explicit",
+      "status": "success",
+      "call_status": "returned_without_observed_exception",
+      "outcome_basis": "The tool block reached this API call and returned without an exception; result markers or subsequent execution support completion.",
+      "call_site_line_in_tool_code": 9,
+      "source_call": {
+        "path": "/home/dev/.prime/agent/sessions/01a1be9e-3365-7110-88b3-f11dee226227.jsonl",
+        "line": 4067,
+        "sha256": "897da0efa47cf5857d2c739b68b007390bcc0b830bcca4a46f361d5d88a05d77",
+        "record_id": "55c4bf88",
+        "timestamp": "2026-11-10T11:37:53.532Z"
+      },
+      "source_results": [
+        {
+          "path": "/home/dev/.prime/agent/sessions/01a1be9e-3365-7110-88b3-f11dee226227.jsonl",
+          "line": 4068,
+          "sha256": "872cb536156ecc9c66dc68b4ade9cf29438f537cdc9c011699fbb7c356961611",
+          "record_id": "fd22c2dd",
+          "timestamp": "2026-11-10T11:37:53.543Z"
+        }
+      ],
+      "deduplication_key": "g3_entry_plan_stage_facts_7_wps_mapping_to_existing_g2_c128_assets_first_actions|2026-11-10T11:37:53.532Z"
+    },
+    {
+      "event_key": "manual-harness-733dae12-1",
+      "timestamp": "2026-11-10T11:45:37.238Z",
+      "time_basis": "tool-invocation source timestamp",
+      "result_timestamp": "2026-11-10T11:45:37.254Z",
+      "method": "rlm.harness.update_memory",
+      "observed_spelling": "rlm.harness.update_memory",
+      "entry_id": "g2_07_review_record_arch_spec_op_config_contract_delivered_v1_0_draft_baseline_g",
+      "entry_title": "unknown",
+      "entry_title_basis": "exact historical title not re-derived or copied from a later state",
+      "scope_flag": "not_explicit",
+      "status": "success",
+      "call_status": "returned_without_observed_exception",
+      "outcome_basis": "The tool block reached this API call and returned without an exception; result markers or subsequent execution support completion.",
+      "call_site_line_in_tool_code": 7,
+      "source_call": {
+        "path": "/home/dev/.prime/agent/sessions/01a1be9e-3365-7110-88b3-f11dee226227.jsonl",
+        "line": 4115,
+        "sha256": "750378f850764abe2e5f985371395301d52d04a97b047cb18d66fa86c749232e",
+        "record_id": "733dae12",
+        "timestamp": "2026-11-10T11:45:37.238Z"
+      },
+      "source_results": [
+        {
+          "path": "/home/dev/.prime/agent/sessions/01a1be9e-3365-7110-88b3-f11dee226227.jsonl",
+          "line": 4117,
+          "sha256": "a90422c9573f7636200278b6167413519605b233776d6c926ef2827ec6ad575f",
+          "record_id": "49593398",
+          "timestamp": "2026-11-10T11:45:37.254Z"
+        }
+      ],
+      "deduplication_key": "g2_07_review_record_arch_spec_op_config_contract_delivered_v1_0_draft_baseline_g|2026-11-10T11:45:37.238Z"
+    },
+    {
+      "event_key": "manual-harness-637276b6-1",
+      "timestamp": "2026-11-10T11:59:10.225Z",
+      "time_basis": "tool-invocation source timestamp",
+      "result_timestamp": "2026-11-10T11:59:10.997Z",
+      "method": "rlm.harness.update_memory",
+      "observed_spelling": "rlm.harness.update_memory",
+      "entry_id": "g3_entry_plan_stage_facts_7_wps_mapping_to_existing_g2_c128_assets_first_actions",
+      "entry_title": "unknown",
+      "entry_title_basis": "exact historical title not re-derived or copied from a later state",
+      "scope_flag": "not_explicit",
+      "status": "success",
+      "call_status": "returned_without_observed_exception",
+      "outcome_basis": "The tool block reached this API call and returned without an exception; result markers or subsequent execution support completion.",
+      "call_site_line_in_tool_code": 6,
+      "source_call": {
+        "path": "/home/dev/.prime/agent/sessions/01a1be9e-3365-7110-88b3-f11dee226227.jsonl",
+        "line": 4170,
+        "sha256": "70fdcd01bc8474567dd25f77c1035d299b060f55111bd16c369c847e25348a15",
+        "record_id": "637276b6",
+        "timestamp": "2026-11-10T11:59:10.225Z"
+      },
+      "source_results": [
+        {
+          "path": "/home/dev/.prime/agent/sessions/01a1be9e-3365-7110-88b3-f11dee226227.jsonl",
+          "line": 4172,
+          "sha256": "816b53c4500b93cdf830e6bc889731eb64026504e80f0b077bd58f92abd57b7d",
+          "record_id": "12311fd6",
+          "timestamp": "2026-11-10T11:59:10.997Z"
+        }
+      ],
+      "deduplication_key": "g3_entry_plan_stage_facts_7_wps_mapping_to_existing_g2_c128_assets_first_actions|2026-11-10T11:59:10.225Z"
+    },
+    {
+      "event_key": "manual-harness-50939282-1",
+      "timestamp": "2026-11-10T12:11:24.886Z",
+      "time_basis": "tool-invocation source timestamp",
+      "result_timestamp": "2026-11-10T12:11:24.896Z",
+      "method": "rlm.harness.update_memory",
+      "observed_spelling": "rlm.harness.update_memory",
+      "entry_id": "g3_entry_plan_stage_facts_7_wps_mapping_to_existing_g2_c128_assets_first_actions",
+      "entry_title": "unknown",
+      "entry_title_basis": "exact historical title not re-derived or copied from a later state",
+      "scope_flag": "not_explicit",
+      "status": "success",
+      "call_status": "returned_without_observed_exception",
+      "outcome_basis": "The tool block reached this API call and returned without an exception; result markers or subsequent execution support completion.",
+      "call_site_line_in_tool_code": 19,
+      "source_call": {
+        "path": "/home/dev/.prime/agent/sessions/01a1be9e-3365-7110-88b3-f11dee226227.jsonl",
+        "line": 4201,
+        "sha256": "50598a78d498e9c8440fa66b6d0194dd860e48a80e74e365b398e9b38e8cb2f7",
+        "record_id": "50939282",
+        "timestamp": "2026-11-10T12:11:24.886Z"
+      },
+      "source_results": [
+        {
+          "path": "/home/dev/.prime/agent/sessions/01a1be9e-3365-7110-88b3-f11dee226227.jsonl",
+          "line": 4202,
+          "sha256": "eec98203b86f28167e4d358c7cc8871b91b7c8d2de276f9966853bde07849242",
+          "record_id": "ff57a9f2",
+          "timestamp": "2026-11-10T12:11:24.896Z"
+        }
+      ],
+      "deduplication_key": "g3_entry_plan_stage_facts_7_wps_mapping_to_existing_g2_c128_assets_first_actions|2026-11-10T12:11:24.886Z"
+    },
+    {
+      "event_key": "manual-harness-9d6d64ba-1",
+      "timestamp": "2026-11-10T12:20:49.221Z",
+      "time_basis": "tool-invocation source timestamp",
+      "result_timestamp": "2026-11-10T12:20:49.238Z",
+      "method": "rlm.harness.update_memory",
+      "observed_spelling": "rlm.harness.update_memory",
+      "entry_id": "g3_entry_plan_stage_facts_7_wps_mapping_to_existing_g2_c128_assets_first_actions",
+      "entry_title": "unknown",
+      "entry_title_basis": "exact historical title not re-derived or copied from a later state",
+      "scope_flag": "not_explicit",
+      "status": "success",
+      "call_status": "returned_without_observed_exception",
+      "outcome_basis": "The tool block reached this API call and returned without an exception; result markers or subsequent execution support completion.",
+      "call_site_line_in_tool_code": 20,
+      "source_call": {
+        "path": "/home/dev/.prime/agent/sessions/01a1be9e-3365-7110-88b3-f11dee226227.jsonl",
+        "line": 4245,
+        "sha256": "1e654ebc7ec24fb7f631754830391996ce6d6522c449780a42462ab8211e8502",
+        "record_id": "9d6d64ba",
+        "timestamp": "2026-11-10T12:20:49.221Z"
+      },
+      "source_results": [
+        {
+          "path": "/home/dev/.prime/agent/sessions/01a1be9e-3365-7110-88b3-f11dee226227.jsonl",
+          "line": 4247,
+          "sha256": "0c800bd7f0d59a784d2109132dd88442586d292a96b34b1a0371ab4bb4ca93e1",
+          "record_id": "74ecf0fa",
+          "timestamp": "2026-11-10T12:20:49.238Z"
+        }
+      ],
+      "deduplication_key": "g3_entry_plan_stage_facts_7_wps_mapping_to_existing_g2_c128_assets_first_actions|2026-11-10T12:20:49.221Z"
+    },
+    {
+      "event_key": "manual-harness-04ae863c-1",
+      "timestamp": "2026-11-10T12:46:05.596Z",
+      "time_basis": "tool-invocation source timestamp",
+      "result_timestamp": "2026-11-10T12:46:05.613Z",
+      "method": "rlm.harness.update_memory",
+      "observed_spelling": "rlm.harness.update_memory",
+      "entry_id": "g2_07_review_record_arch_spec_op_config_contract_delivered_v1_0_draft_baseline_g",
+      "entry_title": "unknown",
+      "entry_title_basis": "exact historical title not re-derived or copied from a later state",
+      "scope_flag": "not_explicit",
+      "status": "success",
+      "call_status": "returned_without_observed_exception",
+      "outcome_basis": "The tool block reached this API call and returned without an exception; result markers or subsequent execution support completion.",
+      "call_site_line_in_tool_code": 13,
+      "source_call": {
+        "path": "/home/dev/.prime/agent/sessions/01a1be9e-3365-7110-88b3-f11dee226227.jsonl",
+        "line": 4363,
+        "sha256": "3b246afe6606f4345aaf4726c467e2a8cbb2cfb2e6a2930df777f8c8c771fb66",
+        "record_id": "04ae863c",
+        "timestamp": "2026-11-10T12:46:05.596Z"
+      },
+      "source_results": [
+        {
+          "path": "/home/dev/.prime/agent/sessions/01a1be9e-3365-7110-88b3-f11dee226227.jsonl",
+          "line": 4365,
+          "sha256": "8bbaf1e73001e7a3f2d821d44615051657037b72c34054ef974ccf4a3b89a83a",
+          "record_id": "9e006b08",
+          "timestamp": "2026-11-10T12:46:05.613Z"
+        }
+      ],
+      "deduplication_key": "g2_07_review_record_arch_spec_op_config_contract_delivered_v1_0_draft_baseline_g|2026-11-10T12:46:05.596Z"
+    },
+    {
+      "event_key": "manual-harness-7c6593aa-1",
+      "timestamp": "2026-11-10T12:46:35.768Z",
+      "time_basis": "tool-invocation source timestamp",
+      "result_timestamp": "2026-11-10T12:46:35.775Z",
+      "method": "rlm.harness.update_memory",
+      "observed_spelling": "rlm.harness.update_memory",
+      "entry_id": "g3_entry_plan_stage_facts_7_wps_mapping_to_existing_g2_c128_assets_first_actions",
+      "entry_title": "unknown",
+      "entry_title_basis": "exact historical title not re-derived or copied from a later state",
+      "scope_flag": "not_explicit",
+      "status": "not_executed",
+      "call_status": "not_reached",
+      "outcome_basis": "An AssertionError occurred before this call site. No edit is established for this site.",
+      "call_site_line_in_tool_code": 12,
+      "source_call": {
+        "path": "/home/dev/.prime/agent/sessions/01a1be9e-3365-7110-88b3-f11dee226227.jsonl",
+        "line": 4367,
+        "sha256": "0772c2f66b07714b663e40ff33099ec35cda2e422d6336edc6d06f56fca41c4e",
+        "record_id": "7c6593aa",
+        "timestamp": "2026-11-10T12:46:35.768Z"
+      },
+      "source_results": [
+        {
+          "path": "/home/dev/.prime/agent/sessions/01a1be9e-3365-7110-88b3-f11dee226227.jsonl",
+          "line": 4368,
+          "sha256": "a8ec63965a57a6b8920d4130cc3508842ee14d7ce0d7a6790b6b38cab2db6fb1",
+          "record_id": "eff66787",
+          "timestamp": "2026-11-10T12:46:35.775Z"
+        }
+      ],
+      "deduplication_key": "g3_entry_plan_stage_facts_7_wps_mapping_to_existing_g2_c128_assets_first_actions|2026-11-10T12:46:35.768Z",
+      "exception_type_or_safe_reason": "AssertionError before call"
+    },
+    {
+      "event_key": "manual-harness-c597ea99-1",
+      "timestamp": "2026-11-10T12:47:42.423Z",
+      "time_basis": "tool-invocation source timestamp",
+      "result_timestamp": "2026-11-10T12:47:42.436Z",
+      "method": "rlm.harness.update_memory",
+      "observed_spelling": "rlm.harness.update_memory",
+      "entry_id": "g3_entry_plan_stage_facts_7_wps_mapping_to_existing_g2_c128_assets_first_actions",
+      "entry_title": "unknown",
+      "entry_title_basis": "exact historical title not re-derived or copied from a later state",
+      "scope_flag": "not_explicit",
+      "status": "success",
+      "call_status": "returned_without_observed_exception",
+      "outcome_basis": "The tool block reached this API call and returned without an exception; result markers or subsequent execution support completion.",
+      "call_site_line_in_tool_code": 11,
+      "source_call": {
+        "path": "/home/dev/.prime/agent/sessions/01a1be9e-3365-7110-88b3-f11dee226227.jsonl",
+        "line": 4375,
+        "sha256": "ec1ec1ee7f13bf7f50215c8a7e182b3503237d77303961a3b615f9b687c7b474",
+        "record_id": "c597ea99",
+        "timestamp": "2026-11-10T12:47:42.423Z"
+      },
+      "source_results": [
+        {
+          "path": "/home/dev/.prime/agent/sessions/01a1be9e-3365-7110-88b3-f11dee226227.jsonl",
+          "line": 4377,
+          "sha256": "275edf1cb95cb8f5740006ba59930407b1313fdf0bc1f64a928a9905c39e5e30",
+          "record_id": "0b98826a",
+          "timestamp": "2026-11-10T12:47:42.436Z"
+        }
+      ],
+      "deduplication_key": "g3_entry_plan_stage_facts_7_wps_mapping_to_existing_g2_c128_assets_first_actions|2026-11-10T12:47:42.423Z"
+    },
+    {
+      "event_key": "manual-harness-b158ef8d-1",
+      "timestamp": "2026-11-10T12:57:20.954Z",
+      "time_basis": "tool-invocation source timestamp",
+      "result_timestamp": "2026-11-10T12:57:20.970Z",
+      "method": "rlm.harness.update_memory",
+      "observed_spelling": "rlm.harness.update_memory",
+      "entry_id": "g3_entry_plan_stage_facts_7_wps_mapping_to_existing_g2_c128_assets_first_actions",
+      "entry_title": "unknown",
+      "entry_title_basis": "exact historical title not re-derived or copied from a later state",
+      "scope_flag": "not_explicit",
+      "status": "success",
+      "call_status": "returned_without_observed_exception",
+      "outcome_basis": "The tool block reached this API call and returned without an exception; result markers or subsequent execution support completion.",
+      "call_site_line_in_tool_code": 26,
+      "source_call": {
+        "path": "/home/dev/.prime/agent/sessions/01a1be9e-3365-7110-88b3-f11dee226227.jsonl",
+        "line": 4413,
+        "sha256": "abc4e91612d4f031608299ee4e26230d2f1147b518a41eb5b802825e1f67cc13",
+        "record_id": "b158ef8d",
+        "timestamp": "2026-11-10T12:57:20.954Z"
+      },
+      "source_results": [
+        {
+          "path": "/home/dev/.prime/agent/sessions/01a1be9e-3365-7110-88b3-f11dee226227.jsonl",
+          "line": 4415,
+          "sha256": "221dc6ea47288b02a876925a677d695e18c0daccc909f065e989be995b44c09e",
+          "record_id": "98c18a67",
+          "timestamp": "2026-11-10T12:57:20.970Z"
+        }
+      ],
+      "deduplication_key": "g3_entry_plan_stage_facts_7_wps_mapping_to_existing_g2_c128_assets_first_actions|2026-11-10T12:57:20.954Z"
+    },
+    {
+      "event_key": "manual-harness-f31804bb-1",
+      "timestamp": "2026-11-10T13:16:09.129Z",
+      "time_basis": "tool-invocation source timestamp",
+      "result_timestamp": "2026-11-10T13:16:09.132Z",
+      "method": "rlm.harness.update_memory",
+      "observed_spelling": "rlm.harness.update_memory",
+      "entry_id": "g3_entry_plan_stage_facts_7_wps_mapping_to_existing_g2_c128_assets_first_actions",
+      "entry_title": "unknown",
+      "entry_title_basis": "exact historical title not re-derived or copied from a later state",
+      "scope_flag": "not_explicit",
+      "status": "not_executed",
+      "call_status": "not_reached",
+      "outcome_basis": "An AssertionError occurred before this call site. No edit is established for this site.",
+      "call_site_line_in_tool_code": 17,
+      "source_call": {
+        "path": "/home/dev/.prime/agent/sessions/01a1be9e-3365-7110-88b3-f11dee226227.jsonl",
+        "line": 4472,
+        "sha256": "e0d4c5829ffb6761ad4030ec35749b262f293819e2c0ea1ccb5fd8c31db9d57d",
+        "record_id": "f31804bb",
+        "timestamp": "2026-11-10T13:16:09.129Z"
+      },
+      "source_results": [
+        {
+          "path": "/home/dev/.prime/agent/sessions/01a1be9e-3365-7110-88b3-f11dee226227.jsonl",
+          "line": 4473,
+          "sha256": "4a1b77b6cba64e407a00672b1f6af7555f5997a305b30cc6ed2231e94a3cb826",
+          "record_id": "1a2ec9b2",
+          "timestamp": "2026-11-10T13:16:09.132Z"
+        }
+      ],
+      "deduplication_key": "g3_entry_plan_stage_facts_7_wps_mapping_to_existing_g2_c128_assets_first_actions|2026-11-10T13:16:09.129Z",
+      "exception_type_or_safe_reason": "AssertionError before call"
+    },
+    {
+      "event_key": "manual-harness-f31804bb-2",
+      "timestamp": "2026-11-10T13:16:09.129Z",
+      "time_basis": "tool-invocation source timestamp",
+      "result_timestamp": "2026-11-10T13:16:09.132Z",
+      "method": "rlm.harness.update_memory",
+      "observed_spelling": "rlm.harness.update_memory",
+      "entry_id": "g2_07_review_record_arch_spec_op_config_contract_delivered_v1_0_draft_baseline_g",
+      "entry_title": "unknown",
+      "entry_title_basis": "exact historical title not re-derived or copied from a later state",
+      "scope_flag": "not_explicit",
+      "status": "not_executed",
+      "call_status": "not_reached",
+      "outcome_basis": "An AssertionError occurred before this call site. No edit is established for this site.",
+      "call_site_line_in_tool_code": 26,
+      "source_call": {
+        "path": "/home/dev/.prime/agent/sessions/01a1be9e-3365-7110-88b3-f11dee226227.jsonl",
+        "line": 4472,
+        "sha256": "e0d4c5829ffb6761ad4030ec35749b262f293819e2c0ea1ccb5fd8c31db9d57d",
+        "record_id": "f31804bb",
+        "timestamp": "2026-11-10T13:16:09.129Z"
+      },
+      "source_results": [
+        {
+          "path": "/home/dev/.prime/agent/sessions/01a1be9e-3365-7110-88b3-f11dee226227.jsonl",
+          "line": 4473,
+          "sha256": "4a1b77b6cba64e407a00672b1f6af7555f5997a305b30cc6ed2231e94a3cb826",
+          "record_id": "1a2ec9b2",
+          "timestamp": "2026-11-10T13:16:09.132Z"
+        }
+      ],
+      "deduplication_key": "g2_07_review_record_arch_spec_op_config_contract_delivered_v1_0_draft_baseline_g|2026-11-10T13:16:09.129Z",
+      "exception_type_or_safe_reason": "AssertionError before call"
+    },
+    {
+      "event_key": "manual-harness-2f6d1fb9-1",
+      "timestamp": "2026-11-10T13:16:40.449Z",
+      "time_basis": "tool-invocation source timestamp",
+      "result_timestamp": "2026-11-10T13:16:40.461Z",
+      "method": "rlm.harness.update_memory",
+      "observed_spelling": "rlm.harness.update_memory",
+      "entry_id": "g3_entry_plan_stage_facts_7_wps_mapping_to_existing_g2_c128_assets_first_actions",
+      "entry_title": "unknown",
+      "entry_title_basis": "exact historical title not re-derived or copied from a later state",
+      "scope_flag": "not_explicit",
+      "status": "success",
+      "call_status": "returned_without_observed_exception",
+      "outcome_basis": "The first update completed and its marker was printed; a later assertion prevented the second update in this block.",
+      "call_site_line_in_tool_code": 16,
+      "source_call": {
+        "path": "/home/dev/.prime/agent/sessions/01a1be9e-3365-7110-88b3-f11dee226227.jsonl",
+        "line": 4477,
+        "sha256": "03137d8f9fa844ec2bad848a0d64f86962e3ca3847483175a08d4125ee9ac8e2",
+        "record_id": "2f6d1fb9",
+        "timestamp": "2026-11-10T13:16:40.449Z"
+      },
+      "source_results": [
+        {
+          "path": "/home/dev/.prime/agent/sessions/01a1be9e-3365-7110-88b3-f11dee226227.jsonl",
+          "line": 4479,
+          "sha256": "0cce9bbb1d47710f02f4a92a77530ee877587aa8de74ce3fd40799f0569a0e10",
+          "record_id": "ffd34fbd",
+          "timestamp": "2026-11-10T13:16:40.461Z"
+        }
+      ],
+      "deduplication_key": "g3_entry_plan_stage_facts_7_wps_mapping_to_existing_g2_c128_assets_first_actions|2026-11-10T13:16:40.449Z"
+    },
+    {
+      "event_key": "manual-harness-2f6d1fb9-2",
+      "timestamp": "2026-11-10T13:16:40.449Z",
+      "time_basis": "tool-invocation source timestamp",
+      "result_timestamp": "2026-11-10T13:16:40.461Z",
+      "method": "rlm.harness.update_memory",
+      "observed_spelling": "rlm.harness.update_memory",
+      "entry_id": "g2_07_review_record_arch_spec_op_config_contract_delivered_v1_0_draft_baseline_g",
+      "entry_title": "unknown",
+      "entry_title_basis": "exact historical title not re-derived or copied from a later state",
+      "scope_flag": "not_explicit",
+      "status": "not_executed",
+      "call_status": "not_reached",
+      "outcome_basis": "An AssertionError occurred before this call site. No edit is established for this site.",
+      "call_site_line_in_tool_code": 25,
+      "source_call": {
+        "path": "/home/dev/.prime/agent/sessions/01a1be9e-3365-7110-88b3-f11dee226227.jsonl",
+        "line": 4477,
+        "sha256": "03137d8f9fa844ec2bad848a0d64f86962e3ca3847483175a08d4125ee9ac8e2",
+        "record_id": "2f6d1fb9",
+        "timestamp": "2026-11-10T13:16:40.449Z"
+      },
+      "source_results": [
+        {
+          "path": "/home/dev/.prime/agent/sessions/01a1be9e-3365-7110-88b3-f11dee226227.jsonl",
+          "line": 4479,
+          "sha256": "0cce9bbb1d47710f02f4a92a77530ee877587aa8de74ce3fd40799f0569a0e10",
+          "record_id": "ffd34fbd",
+          "timestamp": "2026-11-10T13:16:40.461Z"
+        }
+      ],
+      "deduplication_key": "g2_07_review_record_arch_spec_op_config_contract_delivered_v1_0_draft_baseline_g|2026-11-10T13:16:40.449Z",
+      "exception_type_or_safe_reason": "AssertionError before call"
+    },
+    {
+      "event_key": "manual-harness-65fc3a6b-1",
+      "timestamp": "2026-11-10T13:16:54.692Z",
+      "time_basis": "tool-invocation source timestamp",
+      "result_timestamp": "2026-11-10T13:16:54.710Z",
+      "method": "rlm.harness.update_memory",
+      "observed_spelling": "rlm.harness.update_memory",
+      "entry_id": "g2_07_review_record_arch_spec_op_config_contract_delivered_v1_0_draft_baseline_g",
+      "entry_title": "unknown",
+      "entry_title_basis": "exact historical title not re-derived or copied from a later state",
+      "scope_flag": "not_explicit",
+      "status": "success",
+      "call_status": "returned_without_observed_exception",
+      "outcome_basis": "The tool block reached this API call and returned without an exception; result markers or subsequent execution support completion.",
+      "call_site_line_in_tool_code": 12,
+      "source_call": {
+        "path": "/home/dev/.prime/agent/sessions/01a1be9e-3365-7110-88b3-f11dee226227.jsonl",
+        "line": 4480,
+        "sha256": "77c08843970cc83cc8cf8ec0f87edc3760f4931ef89079bc865278d434f666ff",
+        "record_id": "65fc3a6b",
+        "timestamp": "2026-11-10T13:16:54.692Z"
+      },
+      "source_results": [
+        {
+          "path": "/home/dev/.prime/agent/sessions/01a1be9e-3365-7110-88b3-f11dee226227.jsonl",
+          "line": 4482,
+          "sha256": "435618e7b123f1f8191347a5df72fa9304750c04b26cd6edad4f1de8e297dde0",
+          "record_id": "2cc4d657",
+          "timestamp": "2026-11-10T13:16:54.710Z"
+        }
+      ],
+      "deduplication_key": "g2_07_review_record_arch_spec_op_config_contract_delivered_v1_0_draft_baseline_g|2026-11-10T13:16:54.692Z"
+    },
+    {
+      "event_key": "manual-harness-f47bc391-1",
+      "timestamp": "2026-11-10T13:33:13.835Z",
+      "time_basis": "tool-invocation source timestamp",
+      "result_timestamp": "2026-11-10T13:33:13.855Z",
+      "method": "rlm.harness.update_memory",
+      "observed_spelling": "rlm.harness.update_memory",
+      "entry_id": "g3_entry_plan_stage_facts_7_wps_mapping_to_existing_g2_c128_assets_first_actions",
+      "entry_title": "unknown",
+      "entry_title_basis": "exact historical title not re-derived or copied from a later state",
+      "scope_flag": "not_explicit",
+      "status": "success",
+      "call_status": "returned_without_observed_exception",
+      "outcome_basis": "The tool block reached this API call and returned without an exception; result markers or subsequent execution support completion.",
+      "call_site_line_in_tool_code": 22,
+      "source_call": {
+        "path": "/home/dev/.prime/agent/sessions/01a1be9e-3365-7110-88b3-f11dee226227.jsonl",
+        "line": 4519,
+        "sha256": "3dc872772a9a14324d7d668375fc84d3b4ccb64871f20cf894fcb87793fee094",
+        "record_id": "f47bc391",
+        "timestamp": "2026-11-10T13:33:13.835Z"
+      },
+      "source_results": [
+        {
+          "path": "/home/dev/.prime/agent/sessions/01a1be9e-3365-7110-88b3-f11dee226227.jsonl",
+          "line": 4521,
+          "sha256": "87873a8fcd56a598b00a9596400430da946196045eba2aaa8011c9b794b9b93e",
+          "record_id": "c0b62ae8",
+          "timestamp": "2026-11-10T13:33:13.855Z"
+        }
+      ],
+      "deduplication_key": "g3_entry_plan_stage_facts_7_wps_mapping_to_existing_g2_c128_assets_first_actions|2026-11-10T13:33:13.835Z"
+    },
+    {
+      "event_key": "manual-harness-f47bc391-2",
+      "timestamp": "2026-11-10T13:33:13.835Z",
+      "time_basis": "tool-invocation source timestamp",
+      "result_timestamp": "2026-11-10T13:33:13.855Z",
+      "method": "rlm.harness.update_memory",
+      "observed_spelling": "rlm.harness.update_memory",
+      "entry_id": "g2_07_review_record_arch_spec_op_config_contract_delivered_v1_0_draft_baseline_g",
+      "entry_title": "unknown",
+      "entry_title_basis": "exact historical title not re-derived or copied from a later state",
+      "scope_flag": "not_explicit",
+      "status": "success",
+      "call_status": "returned_without_observed_exception",
+      "outcome_basis": "The tool block reached this API call and returned without an exception; result markers or subsequent execution support completion.",
+      "call_site_line_in_tool_code": 32,
+      "source_call": {
+        "path": "/home/dev/.prime/agent/sessions/01a1be9e-3365-7110-88b3-f11dee226227.jsonl",
+        "line": 4519,
+        "sha256": "3dc872772a9a14324d7d668375fc84d3b4ccb64871f20cf894fcb87793fee094",
+        "record_id": "f47bc391",
+        "timestamp": "2026-11-10T13:33:13.835Z"
+      },
+      "source_results": [
+        {
+          "path": "/home/dev/.prime/agent/sessions/01a1be9e-3365-7110-88b3-f11dee226227.jsonl",
+          "line": 4521,
+          "sha256": "87873a8fcd56a598b00a9596400430da946196045eba2aaa8011c9b794b9b93e",
+          "record_id": "c0b62ae8",
+          "timestamp": "2026-11-10T13:33:13.855Z"
+        }
+      ],
+      "deduplication_key": "g2_07_review_record_arch_spec_op_config_contract_delivered_v1_0_draft_baseline_g|2026-11-10T13:33:13.835Z"
+    },
+    {
+      "event_key": "manual-harness-44dcf39f-1",
+      "timestamp": "2026-11-10T13:47:46.661Z",
+      "time_basis": "tool-invocation source timestamp",
+      "result_timestamp": "2026-11-10T13:47:46.675Z",
+      "method": "rlm.harness.update_memory",
+      "observed_spelling": "rlm.harness.update_memory",
+      "entry_id": "g3_entry_plan_stage_facts_7_wps_mapping_to_existing_g2_c128_assets_first_actions",
+      "entry_title": "unknown",
+      "entry_title_basis": "exact historical title not re-derived or copied from a later state",
+      "scope_flag": "not_explicit",
+      "status": "success",
+      "call_status": "returned_without_observed_exception",
+      "outcome_basis": "The tool block reached this API call and returned without an exception; result markers or subsequent execution support completion.",
+      "call_site_line_in_tool_code": 12,
+      "source_call": {
+        "path": "/home/dev/.prime/agent/sessions/01a1be9e-3365-7110-88b3-f11dee226227.jsonl",
+        "line": 4588,
+        "sha256": "f63d8f1dd1996281ca1d663834d52fa413e9375057a0e05fcda4dc5457c8f407",
+        "record_id": "44dcf39f",
+        "timestamp": "2026-11-10T13:47:46.661Z"
+      },
+      "source_results": [
+        {
+          "path": "/home/dev/.prime/agent/sessions/01a1be9e-3365-7110-88b3-f11dee226227.jsonl",
+          "line": 4589,
+          "sha256": "4de6aedcf8844cec2c0dec71acf499edeb63f763a4f7b394db9e0b6e62684033",
+          "record_id": "1ad08efc",
+          "timestamp": "2026-11-10T13:47:46.675Z"
+        }
+      ],
+      "deduplication_key": "g3_entry_plan_stage_facts_7_wps_mapping_to_existing_g2_c128_assets_first_actions|2026-11-10T13:47:46.661Z"
+    },
+    {
+      "event_key": "manual-harness-70dd65e9-1",
+      "timestamp": "2026-11-10T13:55:03.969Z",
+      "time_basis": "tool-invocation source timestamp",
+      "result_timestamp": "2026-11-10T13:55:03.987Z",
+      "method": "rlm.harness.update_memory",
+      "observed_spelling": "rlm.harness.update_memory",
+      "entry_id": "g3_entry_plan_stage_facts_7_wps_mapping_to_existing_g2_c128_assets_first_actions",
+      "entry_title": "unknown",
+      "entry_title_basis": "exact historical title not re-derived or copied from a later state",
+      "scope_flag": "not_explicit",
+      "status": "success",
+      "call_status": "returned_without_observed_exception",
+      "outcome_basis": "The tool block reached this API call and returned without an exception; result markers or subsequent execution support completion.",
+      "call_site_line_in_tool_code": 13,
+      "source_call": {
+        "path": "/home/dev/.prime/agent/sessions/01a1be9e-3365-7110-88b3-f11dee226227.jsonl",
+        "line": 4621,
+        "sha256": "381e53a28a5106c3086caec47376c632f190c36318b795a1b138cfdd7d2d45af",
+        "record_id": "70dd65e9",
+        "timestamp": "2026-11-10T13:55:03.969Z"
+      },
+      "source_results": [
+        {
+          "path": "/home/dev/.prime/agent/sessions/01a1be9e-3365-7110-88b3-f11dee226227.jsonl",
+          "line": 4623,
+          "sha256": "bae9c376b1fe05fc1ffff44f830661931b2d5239f19f3e1fa0b537b6ca87295d",
+          "record_id": "946dd253",
+          "timestamp": "2026-11-10T13:55:03.987Z"
+        }
+      ],
+      "deduplication_key": "g3_entry_plan_stage_facts_7_wps_mapping_to_existing_g2_c128_assets_first_actions|2026-11-10T13:55:03.969Z"
+    },
+    {
+      "event_key": "manual-harness-7ad26e8f-1",
+      "timestamp": "2026-11-10T14:08:17.899Z",
+      "time_basis": "tool-invocation source timestamp",
+      "result_timestamp": "2026-11-10T14:08:17.912Z",
+      "method": "rlm.harness.update_memory",
+      "observed_spelling": "rlm.harness.update_memory",
+      "entry_id": "g3_entry_plan_stage_facts_7_wps_mapping_to_existing_g2_c128_assets_first_actions",
+      "entry_title": "unknown",
+      "entry_title_basis": "exact historical title not re-derived or copied from a later state",
+      "scope_flag": "not_explicit",
+      "status": "success",
+      "call_status": "returned_without_observed_exception",
+      "outcome_basis": "The tool block reached this API call and returned without an exception; result markers or subsequent execution support completion.",
+      "call_site_line_in_tool_code": 15,
+      "source_call": {
+        "path": "/home/dev/.prime/agent/sessions/01a1be9e-3365-7110-88b3-f11dee226227.jsonl",
+        "line": 4667,
+        "sha256": "0eaf8afb97b71aa6ae8e0110fb29acec0e0dd10896ed29f78f46bb0bb36f4bdd",
+        "record_id": "7ad26e8f",
+        "timestamp": "2026-11-10T14:08:17.899Z"
+      },
+      "source_results": [
+        {
+          "path": "/home/dev/.prime/agent/sessions/01a1be9e-3365-7110-88b3-f11dee226227.jsonl",
+          "line": 4669,
+          "sha256": "7d3409600197b67dd2b4da457986a57ed4eaab0d143695aaf7a8c7e4f2279725",
+          "record_id": "05d399da",
+          "timestamp": "2026-11-10T14:08:17.912Z"
+        }
+      ],
+      "deduplication_key": "g3_entry_plan_stage_facts_7_wps_mapping_to_existing_g2_c128_assets_first_actions|2026-11-10T14:08:17.899Z"
+    },
+    {
+      "event_key": "manual-harness-553c2e3e-1",
+      "timestamp": "2026-11-10T14:19:17.129Z",
+      "time_basis": "tool-invocation source timestamp",
+      "result_timestamp": "2026-11-10T14:19:17.145Z",
+      "method": "rlm.harness.update_memory",
+      "observed_spelling": "rlm.harness.update_memory",
+      "entry_id": "g3_entry_plan_stage_facts_7_wps_mapping_to_existing_g2_c128_assets_first_actions",
+      "entry_title": "unknown",
+      "entry_title_basis": "exact historical title not re-derived or copied from a later state",
+      "scope_flag": "not_explicit",
+      "status": "success",
+      "call_status": "returned_without_observed_exception",
+      "outcome_basis": "The tool block reached this API call and returned without an exception; result markers or subsequent execution support completion.",
+      "call_site_line_in_tool_code": 9,
+      "source_call": {
+        "path": "/home/dev/.prime/agent/sessions/01a1be9e-3365-7110-88b3-f11dee226227.jsonl",
+        "line": 4685,
+        "sha256": "31aaaeefcd542bfb7920f75001284fa9cebe1e0970bcfbdca39742bccb3908d1",
+        "record_id": "553c2e3e",
+        "timestamp": "2026-11-10T14:19:17.129Z"
+      },
+      "source_results": [
+        {
+          "path": "/home/dev/.prime/agent/sessions/01a1be9e-3365-7110-88b3-f11dee226227.jsonl",
+          "line": 4687,
+          "sha256": "4e0c993c28d6ba2614f9569c050c51b34ca5c8dbfda814df85cc5a54e9450402",
+          "record_id": "710b4386",
+          "timestamp": "2026-11-10T14:19:17.145Z"
+        }
+      ],
+      "deduplication_key": "g3_entry_plan_stage_facts_7_wps_mapping_to_existing_g2_c128_assets_first_actions|2026-11-10T14:19:17.129Z"
+    },
+    {
+      "event_key": "manual-harness-230ffbd8-1",
+      "timestamp": "2026-11-10T14:28:19.173Z",
+      "time_basis": "tool-invocation source timestamp",
+      "result_timestamp": "2026-11-10T14:28:19.181Z",
+      "method": "rlm.harness.update_memory",
+      "observed_spelling": "rlm.harness.update_memory",
+      "entry_id": "g3-prep-complete-audits-clean-gate-blocked-runbook-ready",
+      "entry_title": "G2 gate Blocked; pre-gate state complete; resume = recheck gate then runbook (do not re-audit, do not start G3 early)",
+      "entry_title_basis": "literal title in call",
+      "scope_flag": "not_explicit",
+      "status": "success",
+      "call_status": "returned_without_observed_exception",
+      "outcome_basis": "The tool block reached this API call and returned without an exception; result markers or subsequent execution support completion.",
+      "call_site_line_in_tool_code": 17,
+      "source_call": {
+        "path": "/home/dev/.prime/agent/sessions/01a1be9e-3365-7110-88b3-f11dee226227.jsonl",
+        "line": 4752,
+        "sha256": "482f73b4aad6b4c3abcc55ca8031ba19bd211aa9028ae7dd7bd347734307a21c",
+        "record_id": "230ffbd8",
+        "timestamp": "2026-11-10T14:28:19.173Z"
+      },
+      "source_results": [
+        {
+          "path": "/home/dev/.prime/agent/sessions/01a1be9e-3365-7110-88b3-f11dee226227.jsonl",
+          "line": 4753,
+          "sha256": "d47890e53f67125dd1bdbec6d3a55300580c02265584403fe35be94806c202d6",
+          "record_id": "f58cda26",
+          "timestamp": "2026-11-10T14:28:19.181Z"
+        }
+      ],
+      "deduplication_key": "g3-prep-complete-audits-clean-gate-blocked-runbook-ready|2026-11-10T14:28:19.173Z"
+    },
+    {
+      "event_key": "manual-harness-e7b5c629-1-target-1",
+      "timestamp": "2026-11-10T14:37:50.577Z",
+      "time_basis": "tool-invocation source timestamp",
+      "result_timestamp": "2026-11-10T14:37:50.594Z",
+      "method": "rlm.harness.update_memory",
+      "observed_spelling": "rlm.harness.update_memory",
+      "entry_id": "js-challenge-g201-session-state",
+      "entry_title": "unknown",
+      "entry_title_basis": "exact historical title not re-derived or copied from a later state",
+      "scope_flag": "not_explicit",
+      "status": "success",
+      "call_status": "returned_without_observed_exception",
+      "outcome_basis": "The tool block reached this API call and returned without an exception; result markers or subsequent execution support completion.",
+      "call_site_line_in_tool_code": 13,
+      "source_call": {
+        "path": "/home/dev/.prime/agent/sessions/01a1be9e-3365-7110-88b3-f11dee226227.jsonl",
+        "line": 4806,
+        "sha256": "13021711ba4efd2f711f606b4ba8ab95f5b617751a0a6378c92e0d0a6e33f110",
+        "record_id": "e7b5c629",
+        "timestamp": "2026-11-10T14:37:50.577Z"
+      },
+      "source_results": [
+        {
+          "path": "/home/dev/.prime/agent/sessions/01a1be9e-3365-7110-88b3-f11dee226227.jsonl",
+          "line": 4807,
+          "sha256": "a765e31f343738751ca463ffc08dcb9b086c9196bb868378f7a95b5b7c5525e8",
+          "record_id": "ff66a606",
+          "timestamp": "2026-11-10T14:37:50.594Z"
+        }
+      ],
+      "deduplication_key": "js-challenge-g201-session-state|2026-11-10T14:37:50.577Z"
+    },
+    {
+      "event_key": "manual-harness-e7b5c629-1-target-2",
+      "timestamp": "2026-11-10T14:37:50.577Z",
+      "time_basis": "tool-invocation source timestamp",
+      "result_timestamp": "2026-11-10T14:37:50.594Z",
+      "method": "rlm.harness.update_memory",
+      "observed_spelling": "rlm.harness.update_memory",
+      "entry_id": "js-challenge-g201-final-grant-preparation-checkpoint",
+      "entry_title": "unknown",
+      "entry_title_basis": "exact historical title not re-derived or copied from a later state",
+      "scope_flag": "not_explicit",
+      "status": "success",
+      "call_status": "returned_without_observed_exception",
+      "outcome_basis": "The tool block reached this API call and returned without an exception; result markers or subsequent execution support completion.",
+      "call_site_line_in_tool_code": 13,
+      "source_call": {
+        "path": "/home/dev/.prime/agent/sessions/01a1be9e-3365-7110-88b3-f11dee226227.jsonl",
+        "line": 4806,
+        "sha256": "13021711ba4efd2f711f606b4ba8ab95f5b617751a0a6378c92e0d0a6e33f110",
+        "record_id": "e7b5c629",
+        "timestamp": "2026-11-10T14:37:50.577Z"
+      },
+      "source_results": [
+        {
+          "path": "/home/dev/.prime/agent/sessions/01a1be9e-3365-7110-88b3-f11dee226227.jsonl",
+          "line": 4807,
+          "sha256": "a765e31f343738751ca463ffc08dcb9b086c9196bb868378f7a95b5b7c5525e8",
+          "record_id": "ff66a606",
+          "timestamp": "2026-11-10T14:37:50.594Z"
+        }
+      ],
+      "deduplication_key": "js-challenge-g201-final-grant-preparation-checkpoint|2026-11-10T14:37:50.577Z"
+    },
+    {
+      "event_key": "manual-harness-86c7e5c8-1",
+      "timestamp": "2026-11-10T15:47:49.393Z",
+      "time_basis": "tool-invocation source timestamp",
+      "result_timestamp": "2026-11-10T15:47:49.418Z",
+      "method": "rlm.harness.update_memory",
+      "observed_spelling": "rlm.harness.update_memory",
+      "entry_id": "g3-prep-complete-audits-clean-gate-blocked-runbook-ready",
+      "entry_title": "G2 gate ACCEPTED; G3 executing (G3.01 delegated to g301-suite); owner wants completion through G7",
+      "entry_title_basis": "literal title in call",
+      "scope_flag": "not_explicit",
+      "status": "success",
+      "call_status": "returned_without_observed_exception",
+      "outcome_basis": "The tool block reached this API call and returned without an exception; result markers or subsequent execution support completion.",
+      "call_site_line_in_tool_code": 27,
+      "source_call": {
+        "path": "/home/dev/.prime/agent/sessions/01a1be9e-3365-7110-88b3-f11dee226227.jsonl",
+        "line": 6010,
+        "sha256": "cef444150384032443c7a4679222b9f279acdab77909c17f5777e65f991180a4",
+        "record_id": "86c7e5c8",
+        "timestamp": "2026-11-10T15:47:49.393Z"
+      },
+      "source_results": [
+        {
+          "path": "/home/dev/.prime/agent/sessions/01a1be9e-3365-7110-88b3-f11dee226227.jsonl",
+          "line": 6012,
+          "sha256": "bf3bb154a95771992328c00aef4b3f142f1cd9b5c2cd749e2cbed60394b7a818",
+          "record_id": "f8649c38",
+          "timestamp": "2026-11-10T15:47:49.418Z"
+        }
+      ],
+      "deduplication_key": "g3-prep-complete-audits-clean-gate-blocked-runbook-ready|2026-11-10T15:47:49.393Z"
+    },
+    {
+      "event_key": "manual-harness-4b17f2f8-1",
+      "timestamp": "2026-11-11T02:01:50.966Z",
+      "time_basis": "tool-invocation source timestamp",
+      "result_timestamp": "2026-11-11T02:01:50.984Z",
+      "method": "rlm.harness.update_memory",
+      "observed_spelling": "rlm.harness.update_memory",
+      "entry_id": "g3-prep-complete-audits-clean-gate-blocked-runbook-ready",
+      "entry_title": "G2 accepted; G3.01 in progress (3 family workers on shared harness); owner wants G7 completion",
+      "entry_title_basis": "literal title in call",
+      "scope_flag": "not_explicit",
+      "status": "success",
+      "call_status": "returned_without_observed_exception",
+      "outcome_basis": "The tool block reached this API call and returned without an exception; result markers or subsequent execution support completion.",
+      "call_site_line_in_tool_code": 18,
+      "source_call": {
+        "path": "/home/dev/.prime/agent/sessions/01a1be9e-3365-7110-88b3-f11dee226227.jsonl",
+        "line": 6086,
+        "sha256": "d0f24f3a40104042b487e08054ce6fb9f8010f5a049d0e0c9f724aa6fac8f2ff",
+        "record_id": "4b17f2f8",
+        "timestamp": "2026-11-11T02:01:50.966Z"
+      },
+      "source_results": [
+        {
+          "path": "/home/dev/.prime/agent/sessions/01a1be9e-3365-7110-88b3-f11dee226227.jsonl",
+          "line": 6087,
+          "sha256": "d0db810478bdce1776ad967cbe6aef0e707c89e8d554cbb15c9b7d3f39faa000",
+          "record_id": "4a0d7ede",
+          "timestamp": "2026-11-11T02:01:50.984Z"
+        }
+      ],
+      "deduplication_key": "g3-prep-complete-audits-clean-gate-blocked-runbook-ready|2026-11-11T02:01:50.966Z"
+    },
+    {
+      "event_key": "manual-harness-f915e895-1",
+      "timestamp": "2026-11-11T10:01:08.285Z",
+      "time_basis": "tool-invocation source timestamp",
+      "result_timestamp": "2026-11-11T10:01:08.345Z",
+      "method": "rlm.harness.create_memory",
+      "observed_spelling": "rlm.harness.create_memory",
+      "entry_id": "g301-harness-contracts-verify",
+      "entry_title": "G3.01 harness contracts + verification pitfall (image_bytes flat; verify verdict files, not stdout filters)",
+      "entry_title_basis": "literal title in call",
+      "scope_flag": "not_explicit",
+      "status": "success",
+      "call_status": "side_effect_persisted_then_invalid_await",
+      "outcome_basis": "create_memory returned HarnessEntry before an invalid await raised TypeError; matching local entry creation timestamp confirms the persisted side effect.",
+      "call_site_line_in_tool_code": 1,
+      "source_call": {
+        "path": "/home/dev/.prime/agent/sessions/01a1be9e-3365-7110-88b3-f11dee226227.jsonl",
+        "line": 6217,
+        "sha256": "64f5b447c0eefd077f5d2b0ec53a858d7706038c90ade493d239d110d7306485",
+        "record_id": "f915e895",
+        "timestamp": "2026-11-11T10:01:08.285Z"
+      },
+      "source_results": [
+        {
+          "path": "/home/dev/.prime/agent/sessions/01a1be9e-3365-7110-88b3-f11dee226227.jsonl",
+          "line": 6218,
+          "sha256": "34bbb184f254429b2ce7c9f7ad15ae687f625e932b23d1bfd099b7337afafab0",
+          "record_id": "3afbe2fc",
+          "timestamp": "2026-11-11T10:01:08.345Z"
+        }
+      ],
+      "deduplication_key": "g301-harness-contracts-verify|2026-11-11T10:01:08.285Z",
+      "exception_type_or_safe_reason": "TypeError after HarnessEntry returned",
+      "metadata_corroboration": {
+        "id": "g301-harness-contracts-verify",
+        "created_at": "2026-11-11T10:01:08.300243+00:00",
+        "updated_at": "2026-11-11T10:01:08.300295+00:00",
+        "version": 1,
+        "scope": "local",
+        "source_path": "/home/dev/.prime/agent/sessions/harness/harness_state.json"
+      }
+    },
+    {
+      "event_key": "manual-harness-ddfd3c75-1",
+      "timestamp": "2026-11-12T06:27:25.307Z",
+      "time_basis": "tool-invocation source timestamp",
+      "result_timestamp": "2026-11-12T06:27:25.314Z",
+      "method": "rlm.harness.create_memory",
+      "observed_spelling": "rlm.harness.create_memory",
+      "entry_id": "unknown",
+      "entry_title": "G3-G7 session work repo is protocol-emulator-asic-qwen",
+      "entry_title_basis": "literal title in call",
+      "scope_flag": "not_explicit",
+      "status": "failure",
+      "call_status": "raised_exception",
+      "outcome_basis": "The API call raised an exception. No completed edit is established by this attempt.",
+      "call_site_line_in_tool_code": 1,
+      "source_call": {
+        "path": "/home/dev/.prime/agent/sessions/01a1be9e-3365-7110-88b3-f11dee226227.jsonl",
+        "line": 6512,
+        "sha256": "66410cea9f08eba390e98de77b71820b4265ca3211792c4abfa963001069d047",
+        "record_id": "ddfd3c75",
+        "timestamp": "2026-11-12T06:27:25.307Z"
+      },
+      "source_results": [
+        {
+          "path": "/home/dev/.prime/agent/sessions/01a1be9e-3365-7110-88b3-f11dee226227.jsonl",
+          "line": 6513,
+          "sha256": "5f7effbabc2f76778b5883174dce98f738185edb05e7b21cb5d08a5b9601145b",
+          "record_id": "9a831824",
+          "timestamp": "2026-11-12T06:27:25.314Z"
+        }
+      ],
+      "deduplication_key": "unknown|2026-11-12T06:27:25.307Z",
+      "exception_type_or_safe_reason": "RuntimeError: local harness store unavailable"
+    },
+    {
+      "event_key": "manual-harness-25d1d577-1",
+      "timestamp": "2026-11-12T06:27:49.849Z",
+      "time_basis": "tool-invocation source timestamp",
+      "result_timestamp": "2026-11-12T06:27:49.861Z",
+      "method": "rlm.harness.create_memory",
+      "observed_spelling": "rlm.harness.create_memory",
+      "entry_id": "js_asic_qwen_session_work_repo_chipsim_instruction",
+      "entry_title": "JS-ASIC qwen session: work repo + chipsim instruction",
+      "entry_title_basis": "literal title in call",
+      "scope_flag": "global",
+      "status": "success",
+      "call_status": "returned_without_observed_exception",
+      "outcome_basis": "The tool block reached this API call and returned without an exception; result markers or subsequent execution support completion.",
+      "call_site_line_in_tool_code": 1,
+      "source_call": {
+        "path": "/home/dev/.prime/agent/sessions/01a1be9e-3365-7110-88b3-f11dee226227.jsonl",
+        "line": 6514,
+        "sha256": "9f37e65921724c4feafa440b7ab6731d2f2be7a8b5e73771d3f144f17fa240b2",
+        "record_id": "25d1d577",
+        "timestamp": "2026-11-12T06:27:49.849Z"
+      },
+      "source_results": [
+        {
+          "path": "/home/dev/.prime/agent/sessions/01a1be9e-3365-7110-88b3-f11dee226227.jsonl",
+          "line": 6516,
+          "sha256": "70cbe45b61766d3fd7741342734fa1d23c4753d127da8653372eee0d28c0b7c3",
+          "record_id": "f6fbd76e",
+          "timestamp": "2026-11-12T06:27:49.861Z"
+        }
+      ],
+      "deduplication_key": "js_asic_qwen_session_work_repo_chipsim_instruction|2026-11-12T06:27:49.849Z"
+    },
+    {
+      "event_key": "manual-harness-80811008-56cb-4423-af77-73be094e1fbd-1",
+      "timestamp": "2026-11-12T17:00:58.543Z",
+      "time_basis": "tool-invocation source timestamp",
+      "result_timestamp": "2026-11-12T17:00:59.199Z",
+      "method": "rlm.harness.update_memory",
+      "observed_spelling": "rlm.harness.update_memory",
+      "entry_id": "js_asic_qwen_session_work_repo_chipsim_instruction",
+      "entry_title": "JS-ASIC qwen session: work repo + chipsim instruction",
+      "entry_title_basis": "literal title in call",
+      "scope_flag": "global",
+      "status": "success",
+      "call_status": "returned_without_observed_exception",
+      "outcome_basis": "The tool block reached this API call and returned without an exception; result markers or subsequent execution support completion.",
+      "call_site_line_in_tool_code": 2,
+      "source_call": {
+        "path": "/home/dev/.prime/agent/sessions/01a1be9e-3365-7110-88b3-f11dee226227.jsonl",
+        "line": 6647,
+        "sha256": "273af537045336ff540609958deed96055624c9326f385519e482dc868a5042c",
+        "record_id": "80811008-56cb-4423-af77-73be094e1fbd",
+        "timestamp": "2026-11-12T17:00:58.543Z"
+      },
+      "source_results": [
+        {
+          "path": "/home/dev/.prime/agent/sessions/01a1be9e-3365-7110-88b3-f11dee226227.jsonl",
+          "line": 6648,
+          "sha256": "734a44af498a71d6570d37e19464bf9a23e014b7987d8ab779f03d794dd1ffac",
+          "record_id": "580a3394-77c2-4747-b06d-34e4bdb5713e",
+          "timestamp": "2026-11-12T17:00:59.199Z"
+        }
+      ],
+      "deduplication_key": "js_asic_qwen_session_work_repo_chipsim_instruction|2026-11-12T17:00:58.543Z"
+    },
+    {
+      "event_key": "manual-harness-3c3facc3-a9f3-4507-9351-981b685c35a4-1",
+      "timestamp": "2026-11-13T18:03:35.420Z",
+      "time_basis": "tool-invocation source timestamp",
+      "result_timestamp": "2026-11-13T18:03:35.433Z",
+      "method": "rlm.harness.update_memory",
+      "observed_spelling": "rlm.harness.update_memory",
+      "entry_id": "js_asic_qwen_session_work_repo_chipsim_instruction",
+      "entry_title": "JS-ASIC qwen session: work repo + G3 state after pause/resume",
+      "entry_title_basis": "literal title in call",
+      "scope_flag": "global",
+      "status": "success",
+      "call_status": "returned_without_observed_exception",
+      "outcome_basis": "The tool block reached this API call and returned without an exception; result markers or subsequent execution support completion.",
+      "call_site_line_in_tool_code": 1,
+      "source_call": {
+        "path": "/home/dev/.prime/agent/sessions/01a1be9e-3365-7110-88b3-f11dee226227.jsonl",
+        "line": 6764,
+        "sha256": "99dee7fb58aa44fb32ef03609b76ef9dae60daa80e8df3af0a836d3413bd68fa",
+        "record_id": "3c3facc3-a9f3-4507-9351-981b685c35a4",
+        "timestamp": "2026-11-13T18:03:35.420Z"
+      },
+      "source_results": [
+        {
+          "path": "/home/dev/.prime/agent/sessions/01a1be9e-3365-7110-88b3-f11dee226227.jsonl",
+          "line": 6765,
+          "sha256": "70e6092d14c5713a7016b1425a39ed6b06eb29877808fe2a3a7241e95309648b",
+          "record_id": "44f6ab04-a0a3-4cf3-84ab-d7930ce57dfc",
+          "timestamp": "2026-11-13T18:03:35.433Z"
+        }
+      ],
+      "deduplication_key": "js_asic_qwen_session_work_repo_chipsim_instruction|2026-11-13T18:03:35.420Z"
+    },
+    {
+      "event_key": "manual-harness-a4893cb2-7f0d-45c8-b2f9-f529326c3ac4-1",
+      "timestamp": "2026-11-14T01:12:09.758Z",
+      "time_basis": "tool-invocation source timestamp",
+      "result_timestamp": "2026-11-14T01:12:09.774Z",
+      "method": "rlm.harness.update_memory",
+      "observed_spelling": "rlm.harness.update_memory",
+      "entry_id": "js_asic_qwen_session_work_repo_chipsim_instruction",
+      "entry_title": "JS-ASIC qwen session: work repo + G3 state (G3.04 closed, G3.03 in build)",
+      "entry_title_basis": "literal title in call",
+      "scope_flag": "global",
+      "status": "success",
+      "call_status": "returned_without_observed_exception",
+      "outcome_basis": "The tool block reached this API call and returned without an exception; result markers or subsequent execution support completion.",
+      "call_site_line_in_tool_code": 1,
+      "source_call": {
+        "path": "/home/dev/.prime/agent/sessions/01a1be9e-3365-7110-88b3-f11dee226227.jsonl",
+        "line": 6814,
+        "sha256": "21338cd1c6c0c036f64a50e64aa95ab5b4daec3147a8eba63890b43050ae18b2",
+        "record_id": "a4893cb2-7f0d-45c8-b2f9-f529326c3ac4",
+        "timestamp": "2026-11-14T01:12:09.758Z"
+      },
+      "source_results": [
+        {
+          "path": "/home/dev/.prime/agent/sessions/01a1be9e-3365-7110-88b3-f11dee226227.jsonl",
+          "line": 6815,
+          "sha256": "a0379aadd1b9f19ee8078f97c785740003bbd50ee0ebb7a1893d1c9305c0edb4",
+          "record_id": "3218858b-b282-480d-ab96-9c270bb35799",
+          "timestamp": "2026-11-14T01:12:09.774Z"
+        }
+      ],
+      "deduplication_key": "js_asic_qwen_session_work_repo_chipsim_instruction|2026-11-14T01:12:09.758Z"
+    },
+    {
+      "event_key": "manual-harness-4d7cab79-596e-4c4c-b47d-90095393c6b4-1",
+      "timestamp": "2026-11-15T08:26:31.852Z",
+      "time_basis": "tool-invocation source timestamp",
+      "result_timestamp": "2026-11-15T08:26:31.860Z",
+      "method": "rlm.harness.update_memory",
+      "observed_spelling": "rlm.harness.update_memory",
+      "entry_id": "js_asic_qwen_session_work_repo_chipsim_instruction",
+      "entry_title": "JS-ASIC qwen session: work repo + G3 state (G3.03 closed, G3.05 next)",
+      "entry_title_basis": "literal title in call",
+      "scope_flag": "global",
+      "status": "success",
+      "call_status": "returned_without_observed_exception",
+      "outcome_basis": "The tool block reached this API call and returned without an exception; result markers or subsequent execution support completion.",
+      "call_site_line_in_tool_code": 36,
+      "source_call": {
+        "path": "/home/dev/.prime/agent/sessions/01a1be9e-3365-7110-88b3-f11dee226227.jsonl",
+        "line": 7867,
+        "sha256": "a69e0e1437376e48803eec3857ef86680457d319bf3a4e453093b1df6c07c15e",
+        "record_id": "4d7cab79-596e-4c4c-b47d-90095393c6b4",
+        "timestamp": "2026-11-15T08:26:31.852Z"
+      },
+      "source_results": [
+        {
+          "path": "/home/dev/.prime/agent/sessions/01a1be9e-3365-7110-88b3-f11dee226227.jsonl",
+          "line": 7868,
+          "sha256": "3bd68dbbe0e601bc117d130602f081f44ea994b6996930201d877f60c486b646",
+          "record_id": "3a25b6ab-b1d1-4f29-a6c9-4aaee83a52b9",
+          "timestamp": "2026-11-15T08:26:31.860Z"
+        }
+      ],
+      "deduplication_key": "js_asic_qwen_session_work_repo_chipsim_instruction|2026-11-15T08:26:31.852Z"
+    },
+    {
+      "event_key": "manual-harness-6b126a9f-abc3-476f-b715-429a78819d4a-1",
+      "timestamp": "2026-11-16T16:30:13.070Z",
+      "time_basis": "tool-invocation source timestamp",
+      "result_timestamp": "2026-11-16T16:30:13.083Z",
+      "method": "rlm.harness.update_memory",
+      "observed_spelling": "rlm.harness.update_memory",
+      "entry_id": "js_asic_qwen_session_work_repo_chipsim_instruction",
+      "entry_title": "JS-ASIC qwen session: work repo + G3 COMPLETE, G4.01 next (B16 revision)",
+      "entry_title_basis": "literal title in call",
+      "scope_flag": "global",
+      "status": "success",
+      "call_status": "returned_without_observed_exception",
+      "outcome_basis": "The tool block reached this API call and returned without an exception; result markers or subsequent execution support completion.",
+      "call_site_line_in_tool_code": 2,
+      "source_call": {
+        "path": "/home/dev/.prime/agent/sessions/01a1be9e-3365-7110-88b3-f11dee226227.jsonl",
+        "line": 8830,
+        "sha256": "d9ff70361e3ef179bf98680c200a591ca64a9e5cc76fa5eb435827b7b15707fa",
+        "record_id": "6b126a9f-abc3-476f-b715-429a78819d4a",
+        "timestamp": "2026-11-16T16:30:13.070Z"
+      },
+      "source_results": [
+        {
+          "path": "/home/dev/.prime/agent/sessions/01a1be9e-3365-7110-88b3-f11dee226227.jsonl",
+          "line": 8832,
+          "sha256": "ecf16f9d13db2b18a87f20ed4ca106e52443584d2a82b21d259e0046ca373c0f",
+          "record_id": "54fb2725-9e8f-4352-9169-2330c1073e03",
+          "timestamp": "2026-11-16T16:30:13.083Z"
+        }
+      ],
+      "deduplication_key": "js_asic_qwen_session_work_repo_chipsim_instruction|2026-11-16T16:30:13.070Z"
+    },
+    {
+      "event_key": "manual-harness-88abcad5-d356-4922-a019-19405a67c20e-1",
+      "timestamp": "2026-11-16T17:36:54.940Z",
+      "time_basis": "tool-invocation source timestamp",
+      "result_timestamp": "2026-11-16T17:36:54.945Z",
+      "method": "rlm.harness.update_memory",
+      "observed_spelling": "h.update_memory",
+      "entry_id": "verilog-toolchain-quirks-local",
+      "entry_title": "unknown",
+      "entry_title_basis": "exact historical title not re-derived or copied from a later state",
+      "scope_flag": "global",
+      "status": "success",
+      "call_status": "returned_without_observed_exception",
+      "outcome_basis": "The tool block reached this API call and returned without an exception; result markers or subsequent execution support completion.",
+      "call_site_line_in_tool_code": 4,
+      "source_call": {
+        "path": "/home/dev/.prime/agent/sessions/01a1be9e-3365-7110-88b3-f11dee226227.jsonl",
+        "line": 9073,
+        "sha256": "dadb79837a73e9ff4c8cba818ff9dbe07a399303b531e11e42d7d3b6683bff0b",
+        "record_id": "88abcad5-d356-4922-a019-19405a67c20e",
+        "timestamp": "2026-11-16T17:36:54.940Z"
+      },
+      "source_results": [
+        {
+          "path": "/home/dev/.prime/agent/sessions/01a1be9e-3365-7110-88b3-f11dee226227.jsonl",
+          "line": 9074,
+          "sha256": "7581073bb4c849b7e51dc25c1410cd364363f28f5010dcffa611f2e4f1fdefb4",
+          "record_id": "3c28df48-e548-40dd-8e21-a418076810a1",
+          "timestamp": "2026-11-16T17:36:54.945Z"
+        }
+      ],
+      "deduplication_key": "verilog-toolchain-quirks-local|2026-11-16T17:36:54.940Z"
+    },
+    {
+      "event_key": "manual-harness-9c5aa8d3-317e-4844-b1df-17a152f3e938-1",
+      "timestamp": "2026-11-16T18:58:58.227Z",
+      "time_basis": "tool-invocation source timestamp",
+      "result_timestamp": "2026-11-16T18:58:58.237Z",
+      "method": "rlm.harness.update_memory",
+      "observed_spelling": "H.update_memory",
+      "entry_id": "verilog-toolchain-quirks-local",
+      "entry_title": "unknown",
+      "entry_title_basis": "exact historical title not re-derived or copied from a later state",
+      "scope_flag": "global",
+      "status": "success",
+      "call_status": "returned_without_observed_exception",
+      "outcome_basis": "The tool block reached this API call and returned without an exception; result markers or subsequent execution support completion.",
+      "call_site_line_in_tool_code": 6,
+      "source_call": {
+        "path": "/home/dev/.prime/agent/sessions/01a1be9e-3365-7110-88b3-f11dee226227.jsonl",
+        "line": 9444,
+        "sha256": "0880d80351697c52be0db000c31994dfa3408f5844488e2cbab1a880dc760840",
+        "record_id": "9c5aa8d3-317e-4844-b1df-17a152f3e938",
+        "timestamp": "2026-11-16T18:58:58.227Z"
+      },
+      "source_results": [
+        {
+          "path": "/home/dev/.prime/agent/sessions/01a1be9e-3365-7110-88b3-f11dee226227.jsonl",
+          "line": 9445,
+          "sha256": "38a4dc9a9ddea6b6645ed91e6de7d6f97a2ff7523e0bf20dbc6bde6739ed4143",
+          "record_id": "2ae23932-5768-41fb-831b-1f363aed25bd",
+          "timestamp": "2026-11-16T18:58:58.237Z"
+        }
+      ],
+      "deduplication_key": "verilog-toolchain-quirks-local|2026-11-16T18:58:58.227Z"
+    },
+    {
+      "event_key": "manual-harness-eb086313-dae9-4a24-8e56-019ee857f7b3-1",
+      "timestamp": "2026-11-16T18:59:41.177Z",
+      "time_basis": "tool-invocation source timestamp",
+      "result_timestamp": "2026-11-16T18:59:41.188Z",
+      "method": "rlm.harness.update_memory",
+      "observed_spelling": "H.update_memory",
+      "entry_id": "js_asic_qwen_session_work_repo_chipsim_instruction",
+      "entry_title": "JS-ASIC qwen session: work repo + G4.01 COMPLETE (10/10), G4.02 SPI0 next (B16)",
+      "entry_title_basis": "literal title in call",
+      "scope_flag": "global",
+      "status": "success",
+      "call_status": "returned_without_observed_exception",
+      "outcome_basis": "The tool block reached this API call and returned without an exception; result markers or subsequent execution support completion.",
+      "call_site_line_in_tool_code": 35,
+      "source_call": {
+        "path": "/home/dev/.prime/agent/sessions/01a1be9e-3365-7110-88b3-f11dee226227.jsonl",
+        "line": 9449,
+        "sha256": "ab8959c71bb5943666bbda485dd8586fcda9f2508af91f9e2b9f5e882e24a438",
+        "record_id": "eb086313-dae9-4a24-8e56-019ee857f7b3",
+        "timestamp": "2026-11-16T18:59:41.177Z"
+      },
+      "source_results": [
+        {
+          "path": "/home/dev/.prime/agent/sessions/01a1be9e-3365-7110-88b3-f11dee226227.jsonl",
+          "line": 9451,
+          "sha256": "1de852c15dfdff7724dbbd0a03a8254067fdcc77279e218c7b28775cffebad73",
+          "record_id": "28e2919b-5b77-4112-ad7c-9a360cbe7464",
+          "timestamp": "2026-11-16T18:59:41.188Z"
+        }
+      ],
+      "deduplication_key": "js_asic_qwen_session_work_repo_chipsim_instruction|2026-11-16T18:59:41.177Z"
+    },
+    {
+      "event_key": "manual-harness-3cdd8144-bf6f-47b3-9a80-1774f6281f3e-1",
+      "timestamp": "2026-11-16T21:05:50.072Z",
+      "time_basis": "tool-invocation source timestamp",
+      "result_timestamp": "2026-11-16T21:05:50.081Z",
+      "method": "rlm.harness.update_memory",
+      "observed_spelling": "H.update_memory",
+      "entry_id": "js_asic_qwen_session_work_repo_chipsim_instruction",
+      "entry_title": "JS-ASIC qwen session: G4.02 SPI0-3 COMPLETE (8/8), G4.03 SPI3 next",
+      "entry_title_basis": "literal title in call",
+      "scope_flag": "global",
+      "status": "success",
+      "call_status": "returned_without_observed_exception",
+      "outcome_basis": "The tool block reached this API call and returned without an exception; result markers or subsequent execution support completion.",
+      "call_site_line_in_tool_code": 42,
+      "source_call": {
+        "path": "/home/dev/.prime/agent/sessions/01a1be9e-3365-7110-88b3-f11dee226227.jsonl",
+        "line": 9761,
+        "sha256": "2c627cfb59a98238519dea21bf44ca086b986b67a06db89cb3346692754a0c1d",
+        "record_id": "3cdd8144-bf6f-47b3-9a80-1774f6281f3e",
+        "timestamp": "2026-11-16T21:05:50.072Z"
+      },
+      "source_results": [
+        {
+          "path": "/home/dev/.prime/agent/sessions/01a1be9e-3365-7110-88b3-f11dee226227.jsonl",
+          "line": 9763,
+          "sha256": "4a1ea57c6a4e0236da858201399e2bff6659dd6440d46914f0791dd84b716637",
+          "record_id": "6b71fb11-944f-4cfb-9508-571bb9d58563",
+          "timestamp": "2026-11-16T21:05:50.081Z"
+        }
+      ],
+      "deduplication_key": "js_asic_qwen_session_work_repo_chipsim_instruction|2026-11-16T21:05:50.072Z"
+    },
+    {
+      "event_key": "manual-harness-b846f164-8160-4c4d-8fde-19c990ba489f-1",
+      "timestamp": "2026-11-16T21:06:11.853Z",
+      "time_basis": "tool-invocation source timestamp",
+      "result_timestamp": "2026-11-16T21:06:11.862Z",
+      "method": "rlm.harness.update_memory",
+      "observed_spelling": "H.update_memory",
+      "entry_id": "verilog-toolchain-quirks-local",
+      "entry_title": "Local Verilog toolchain discovery and prior testbench pitfalls (general, v9)",
+      "entry_title_basis": "literal title in call",
+      "scope_flag": "global",
+      "status": "success",
+      "call_status": "returned_without_observed_exception",
+      "outcome_basis": "The tool block reached this API call and returned without an exception; result markers or subsequent execution support completion.",
+      "call_site_line_in_tool_code": 4,
+      "source_call": {
+        "path": "/home/dev/.prime/agent/sessions/01a1be9e-3365-7110-88b3-f11dee226227.jsonl",
+        "line": 9768,
+        "sha256": "d78edf8d70afe63a708233f19e539e1ed05c7c95c4af2f3f43de2c73973b5075",
+        "record_id": "b846f164-8160-4c4d-8fde-19c990ba489f",
+        "timestamp": "2026-11-16T21:06:11.853Z"
+      },
+      "source_results": [
+        {
+          "path": "/home/dev/.prime/agent/sessions/01a1be9e-3365-7110-88b3-f11dee226227.jsonl",
+          "line": 9769,
+          "sha256": "19a2d45542e45f58d539380f2c4b0a128b4a4d3809302b971d52274128f98ca4",
+          "record_id": "f5888ffd-ecb8-4a7b-b895-fcd29e795bcf",
+          "timestamp": "2026-11-16T21:06:11.862Z"
+        }
+      ],
+      "deduplication_key": "verilog-toolchain-quirks-local|2026-11-16T21:06:11.853Z"
+    },
+    {
+      "event_key": "manual-harness-f909bc44-a563-42d3-b6ff-f2122b61aa2e-1",
+      "timestamp": "2026-11-17T05:14:23.851Z",
+      "time_basis": "tool-invocation source timestamp",
+      "result_timestamp": "2026-11-17T05:14:23.862Z",
+      "method": "rlm.harness.update_memory",
+      "observed_spelling": "H.update_memory",
+      "entry_id": "js_asic_qwen_session_work_repo_chipsim_instruction",
+      "entry_title": "JS-ASIC qwen session: G4.03 I2C COMPLETE (10/10), G4.04 next",
+      "entry_title_basis": "literal title in call",
+      "scope_flag": "global",
+      "status": "success",
+      "call_status": "returned_without_observed_exception",
+      "outcome_basis": "The tool block reached this API call and returned without an exception; result markers or subsequent execution support completion.",
+      "call_site_line_in_tool_code": 33,
+      "source_call": {
+        "path": "/home/dev/.prime/agent/sessions/01a1be9e-3365-7110-88b3-f11dee226227.jsonl",
+        "line": 10522,
+        "sha256": "acaeca92931d50fe85e18b8bed492e21303a33bb686b02c80b6ce0dd152f595f",
+        "record_id": "f909bc44-a563-42d3-b6ff-f2122b61aa2e",
+        "timestamp": "2026-11-17T05:14:23.851Z"
+      },
+      "source_results": [
+        {
+          "path": "/home/dev/.prime/agent/sessions/01a1be9e-3365-7110-88b3-f11dee226227.jsonl",
+          "line": 10523,
+          "sha256": "94cb6aad7e64024988c21ad8002bc6c4b07acb030db99abaf3f2415b98c19937",
+          "record_id": "bf837321-18b5-4c86-b53f-b303090c9161",
+          "timestamp": "2026-11-17T05:14:23.862Z"
+        }
+      ],
+      "deduplication_key": "js_asic_qwen_session_work_repo_chipsim_instruction|2026-11-17T05:14:23.851Z"
+    },
+    {
+      "event_key": "manual-harness-f94ff685-8c0c-4169-9387-63faba98358e-1",
+      "timestamp": "2026-11-17T10:01:08.314Z",
+      "time_basis": "tool-invocation source timestamp",
+      "result_timestamp": "2026-11-17T10:01:08.329Z",
+      "method": "rlm.harness.create_memory",
+      "observed_spelling": "rlm.harness.create_memory",
+      "entry_id": "always-repo-notion-push",
+      "entry_title": "Always persist progress in repo and Notion; push commits",
+      "entry_title_basis": "literal title in call",
+      "scope_flag": "not_explicit",
+      "status": "failure",
+      "call_status": "raised_exception",
+      "outcome_basis": "The API call raised an exception. No completed edit is established by this attempt.",
+      "call_site_line_in_tool_code": 6,
+      "source_call": {
+        "path": "/home/dev/.prime/agent/sessions/01a1be9e-3365-7110-88b3-f11dee226227.jsonl",
+        "line": 11258,
+        "sha256": "8f99ad93eb887a3772a5642466f75d39ae31e7e4f183f70e47811f4c4899b4be",
+        "record_id": "f94ff685-8c0c-4169-9387-63faba98358e",
+        "timestamp": "2026-11-17T10:01:08.314Z"
+      },
+      "source_results": [
+        {
+          "path": "/home/dev/.prime/agent/sessions/01a1be9e-3365-7110-88b3-f11dee226227.jsonl",
+          "line": 11260,
+          "sha256": "f981a79ff863cce79f07ba885b80e5695de8e101b2c0a6d8f2e609b7242d85b9",
+          "record_id": "deda4946-cd0f-461a-9897-b5adde8f5a4d",
+          "timestamp": "2026-11-17T10:01:08.329Z"
+        }
+      ],
+      "deduplication_key": "always-repo-notion-push|2026-11-17T10:01:08.314Z",
+      "exception_type_or_safe_reason": "RuntimeError: local harness store unavailable"
+    },
+    {
+      "event_key": "manual-harness-497c6b88-23d1-4051-8fa9-5b99b16de73d-1",
+      "timestamp": "2026-11-17T10:01:20.844Z",
+      "time_basis": "tool-invocation source timestamp",
+      "result_timestamp": "2026-11-17T10:01:22.237Z",
+      "method": "rlm.harness.create_memory",
+      "observed_spelling": "rlm.harness.create_memory",
+      "entry_id": "asic-qwen-always-repo-notion-push",
+      "entry_title": "ASIC qwen: always persist local repo and Notion and push",
+      "entry_title_basis": "literal title in call",
+      "scope_flag": "global",
+      "status": "success",
+      "call_status": "returned_without_observed_exception",
+      "outcome_basis": "The tool block reached this API call and returned without an exception; result markers or subsequent execution support completion.",
+      "call_site_line_in_tool_code": 1,
+      "source_call": {
+        "path": "/home/dev/.prime/agent/sessions/01a1be9e-3365-7110-88b3-f11dee226227.jsonl",
+        "line": 11261,
+        "sha256": "f85bfa8ea984f65b27e7db019be95aa0ed73190efbd51d4c81fbcb3d41527bf4",
+        "record_id": "497c6b88-23d1-4051-8fa9-5b99b16de73d",
+        "timestamp": "2026-11-17T10:01:20.844Z"
+      },
+      "source_results": [
+        {
+          "path": "/home/dev/.prime/agent/sessions/01a1be9e-3365-7110-88b3-f11dee226227.jsonl",
+          "line": 11263,
+          "sha256": "029e439e3d638a07fe45510e101bb88c471a079c797d2ab31dd77595c0435148",
+          "record_id": "e3c5ac83-4352-4a11-ac9f-b9f14a3fb439",
+          "timestamp": "2026-11-17T10:01:22.237Z"
+        }
+      ],
+      "deduplication_key": "asic-qwen-always-repo-notion-push|2026-11-17T10:01:20.844Z",
+      "metadata_corroboration": {
+        "id": "asic-qwen-always-repo-notion-push",
+        "created_at": "2026-11-17T10:01:20.848240+00:00",
+        "updated_at": "2026-11-17T10:06:07.214070+00:00",
+        "version": 3,
+        "scope": "global",
+        "source_path": "/home/dev/.prime/agent/harness/harness_state.json"
+      },
+      "parent_journal_overlap": {
+        "path": "docs/session-events.md",
+        "handling": "Same stable memory IDs already summarized by the parent. Merge by entry ID plus exact source timestamp; do not add a second canonical operation for a narrative journal mention."
+      }
+    },
+    {
+      "event_key": "manual-harness-fc556500-98a6-4af9-9b6e-a00de8a58920-1",
+      "timestamp": "2026-11-17T10:02:29.056Z",
+      "time_basis": "tool-invocation source timestamp",
+      "result_timestamp": "2026-11-17T10:02:30.244Z",
+      "method": "rlm.harness.update_memory",
+      "observed_spelling": "rlm.harness.update_memory",
+      "entry_id": "asic-qwen-always-repo-notion-push",
+      "entry_title": "unknown",
+      "entry_title_basis": "exact historical title not re-derived or copied from a later state",
+      "scope_flag": "global",
+      "status": "success",
+      "call_status": "returned_without_observed_exception",
+      "outcome_basis": "The conditional update targeted an already created exact entry; the completed tool block and later version-3 metadata support this intervening version-2 update.",
+      "call_site_line_in_tool_code": 28,
+      "source_call": {
+        "path": "/home/dev/.prime/agent/sessions/01a1be9e-3365-7110-88b3-f11dee226227.jsonl",
+        "line": 11271,
+        "sha256": "3bc717a9d1dabfe413e038f3c6ff3de1ad150d558b254456b12ef61cdd1e08d1",
+        "record_id": "fc556500-98a6-4af9-9b6e-a00de8a58920",
+        "timestamp": "2026-11-17T10:02:29.056Z"
+      },
+      "source_results": [
+        {
+          "path": "/home/dev/.prime/agent/sessions/01a1be9e-3365-7110-88b3-f11dee226227.jsonl",
+          "line": 11274,
+          "sha256": "12002dd0a8556c53062bf5af9adcbc22b42f86005286d97cfe873b10a2ac7479",
+          "record_id": "f2c2fe22-e4bc-45d7-8713-7a418cd13ca3",
+          "timestamp": "2026-11-17T10:02:30.244Z"
+        }
+      ],
+      "deduplication_key": "asic-qwen-always-repo-notion-push|2026-11-17T10:02:29.056Z",
+      "metadata_corroboration": {
+        "id": "asic-qwen-always-repo-notion-push",
+        "created_at": "2026-11-17T10:01:20.848240+00:00",
+        "updated_at": "2026-11-17T10:06:07.214070+00:00",
+        "version": 3,
+        "scope": "global",
+        "source_path": "/home/dev/.prime/agent/harness/harness_state.json"
+      },
+      "parent_journal_overlap": {
+        "path": "docs/session-events.md",
+        "handling": "Same stable memory IDs already summarized by the parent. Merge by entry ID plus exact source timestamp; do not add a second canonical operation for a narrative journal mention."
+      }
+    },
+    {
+      "event_key": "manual-harness-c68fd2e2-9878-40ca-a419-2e38caf6194f-1",
+      "timestamp": "2026-11-17T10:06:06.902Z",
+      "time_basis": "tool-invocation source timestamp",
+      "result_timestamp": "2026-11-17T10:06:07.222Z",
+      "method": "rlm.harness.update_memory",
+      "observed_spelling": "rlm.harness.update_memory",
+      "entry_id": "asic-qwen-always-repo-notion-push",
+      "entry_title": "ASIC qwen: append progress in LOCAL repo and Notion",
+      "entry_title_basis": "literal title in call",
+      "scope_flag": "global",
+      "status": "success",
+      "call_status": "returned_without_observed_exception",
+      "outcome_basis": "The update completed; current entry updated_at metadata matches this tool-result interval.",
+      "call_site_line_in_tool_code": 13,
+      "source_call": {
+        "path": "/home/dev/.prime/agent/sessions/01a1be9e-3365-7110-88b3-f11dee226227.jsonl",
+        "line": 11309,
+        "sha256": "ddeef3e730fd5dfaa1ac9fb1bf8283829f2dfaf6e32024b4795daf8c746c0ad8",
+        "record_id": "c68fd2e2-9878-40ca-a419-2e38caf6194f",
+        "timestamp": "2026-11-17T10:06:06.902Z"
+      },
+      "source_results": [
+        {
+          "path": "/home/dev/.prime/agent/sessions/01a1be9e-3365-7110-88b3-f11dee226227.jsonl",
+          "line": 11311,
+          "sha256": "aadad856052cefd1ac0255d7b44232ecbac49671dc7d9a866a9df77800524952",
+          "record_id": "45d9c633-80c1-4287-baf6-4a9298fb476f",
+          "timestamp": "2026-11-17T10:06:07.222Z"
+        }
+      ],
+      "deduplication_key": "asic-qwen-always-repo-notion-push|2026-11-17T10:06:06.902Z",
+      "metadata_corroboration": {
+        "id": "asic-qwen-always-repo-notion-push",
+        "created_at": "2026-11-17T10:01:20.848240+00:00",
+        "updated_at": "2026-11-17T10:06:07.214070+00:00",
+        "version": 3,
+        "scope": "global",
+        "source_path": "/home/dev/.prime/agent/harness/harness_state.json"
+      },
+      "parent_journal_overlap": {
+        "path": "docs/session-events.md",
+        "handling": "Same stable memory IDs already summarized by the parent. Merge by entry ID plus exact source timestamp; do not add a second canonical operation for a narrative journal mention."
+      }
+    },
+    {
+      "event_key": "manual-harness-5300f3a6-221c-401b-af8e-f85b347c2d5f-1",
+      "timestamp": "2026-11-17T10:06:55.427Z",
+      "time_basis": "tool-invocation source timestamp",
+      "result_timestamp": "2026-11-17T10:06:56.581Z",
+      "method": "rlm.harness.create_memory",
+      "observed_spelling": "rlm.harness.create_memory",
+      "entry_id": "asic-qwen-harness-events-tracking",
+      "entry_title": "ASIC qwen: log refinement and compaction events",
+      "entry_title_basis": "literal title in call",
+      "scope_flag": "global",
+      "status": "success",
+      "call_status": "returned_without_observed_exception",
+      "outcome_basis": "The create call completed; current entry created_at metadata falls within this tool invocation/result interval.",
+      "call_site_line_in_tool_code": 47,
+      "source_call": {
+        "path": "/home/dev/.prime/agent/sessions/01a1be9e-3365-7110-88b3-f11dee226227.jsonl",
+        "line": 11313,
+        "sha256": "8a3e65093b1c274e78bac0641be160af85af0c34da3c97a36e51b94bb6396477",
+        "record_id": "5300f3a6-221c-401b-af8e-f85b347c2d5f",
+        "timestamp": "2026-11-17T10:06:55.427Z"
+      },
+      "source_results": [
+        {
+          "path": "/home/dev/.prime/agent/sessions/01a1be9e-3365-7110-88b3-f11dee226227.jsonl",
+          "line": 11315,
+          "sha256": "a1fe56ecd8f83261fe9a591a797f258e29029f2e65e614f6fff70af556b468e8",
+          "record_id": "58c1ea03-204c-42fc-8457-2ac44aed3a91",
+          "timestamp": "2026-11-17T10:06:56.581Z"
+        }
+      ],
+      "deduplication_key": "asic-qwen-harness-events-tracking|2026-11-17T10:06:55.427Z",
+      "metadata_corroboration": {
+        "id": "asic-qwen-harness-events-tracking",
+        "created_at": "2026-11-17T10:06:56.070882+00:00",
+        "updated_at": "2026-11-17T10:06:56.070920+00:00",
+        "version": 1,
+        "scope": "global",
+        "source_path": "/home/dev/.prime/agent/harness/harness_state.json"
+      },
+      "parent_journal_overlap": {
+        "path": "docs/session-events.md",
+        "handling": "Same stable memory IDs already summarized by the parent. Merge by entry ID plus exact source timestamp; do not add a second canonical operation for a narrative journal mention."
+      }
+    }
+  ],
+  "invalid_top_level_api_attempts": [
+    {
+      "event_key": "legacy-harness-attempt-1383f543-49ac-4282-b7a6-32b62b7c70ea-1",
+      "timestamp": "2026-11-16T16:30:08.450Z",
+      "result_timestamp": "2026-11-16T16:30:08.456Z",
+      "method_attempted": "rlm.update_memory",
+      "entry_id": "js_asic_qwen_session_work_repo_chipsim_instruction",
+      "entry_title": "JS-ASIC qwen session: work repo + G3 COMPLETE, G4.01 next (B16 revision)",
+      "status": "failure",
+      "outcome_basis": "AttributeError: rlm has no update_memory attribute. This was not a successful rlm.harness operation.",
+      "source_call": {
+        "path": "/home/dev/.prime/agent/sessions/01a1be9e-3365-7110-88b3-f11dee226227.jsonl",
+        "line": 8828,
+        "sha256": "e5038549d3609c93484d5c6d6c3f1c81c0c7fd87c60d3bc9a4e29ac6a613092f",
+        "record_id": "1383f543-49ac-4282-b7a6-32b62b7c70ea",
+        "timestamp": "2026-11-16T16:30:08.450Z"
+      },
+      "source_results": [
+        {
+          "path": "/home/dev/.prime/agent/sessions/01a1be9e-3365-7110-88b3-f11dee226227.jsonl",
+          "line": 8829,
+          "sha256": "6382e863ab17cf02077cd4d26798f8849cae35c14ebdbd690441b3e9dd66ba7e",
+          "record_id": "2f7159d2-ae5d-4f21-9409-debd4e05c999",
+          "timestamp": "2026-11-16T16:30:08.456Z"
+        }
+      ]
+    }
+  ]
+}
