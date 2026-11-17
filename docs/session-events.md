@@ -1424,3 +1424,21 @@ The enclosing tool block failed an assertion before these call sites. They are n
 - Purpose: retain the completed reporting delivery, canonical report directory and unfinished engineering boundary. No new test result, engineering acceptance or DUT change is implied.
 - The notice did not expose its internal refinement ID or exact completion timestamp; this timestamp records observation, not an invented execution time. This event follows the earlier fixed-prefix audit and is not included in its 30-refinement count.
 - Canonical local reports: `evidence/tracking/g1-to-g4-history-2026-11-17/`. G4.04 remains open; later engineering is unfinished. Next: continue paired append-only event/progress logging.
+
+### 2026-11-17T19:46:53+00:00 — Auto-refinement notice observed (G4.04 v3 + chipsim feedback memories)
+
+- The turn-opening harness digest exposed an applied auto-refinement updating two local memories: `g404-protocol-switching-matrix-all-6-pass` -> v3 (G4.04 OPEN, B17 closure in flight, i2cack/i2cnk coverage, worker verification pending) and `chipsim-mcp-live-mcpw-shadowed` (chipsim MCP live via `rlm.mcp`/`mcpw`; `chipsim_feedback.md` tracker created at repo root).
+- The notice did not expose its internal refinement ID or exact execution timestamp; this timestamp records observation. No test result or acceptance change is implied by the memory edits.
+- Consistency check at observation: G4.04 was indeed open with the B17 worker in flight; the chipsim MCP had been re-verified live (25 tools) that same turn.
+
+### 2026-11-17T19:46:53+00:00 — Worker failure observed (g404-b17-closure "unreachable" + session termination 401)
+
+- The harness reported child `g404-b17-closure` failed ("Child worker unreachable") and a background note "Session termination failed: 401" appeared.
+- Outcome verified by parent: the worker's final answer arrived in full (PASS, 6/6 scenarios, 620 frames, hashes, 2 documented deviations). All results were independently re-verified by the parent: fresh full matrix rerun (6/6 PASS, identical totals), independent STATUS-wire ticks decode for all 14 s3 non-fault terminals (exact), selftest rerun (PASS), B16/B17/core/goldens hash checks (all as reported).
+- Disposition: infrastructure failure at session termination only; no work loss, no evidence inconsistency. Parent completed the remaining closure steps (manifest, commit `fa3534c`, Notion closure entry + G4.04 card annotation).
+
+### 2026-11-17T19:46:53+00:00 — G4.04 closure event (evidence level)
+
+- G4.04 audit findings #1 and #2 closed at evidence level: B17 host (full 21-bit run_ticks at STATUS d_result[100:80]; B16 preserved; core untouched) + s3 13->15 segments (i2cack 676 / i2cnk 596 reference-exact) + new wire-level STATUS ticks cross-check (24/24). Fresh matrix 6/6 PASS (620 frames, 25 runs, 33 pin probes, 0 CRC failures); selftest 3 valid + 4 rejected mutations.
+- Records: local commit `fa3534c`; report page section "G4.04 CLOSED (evidence level) — 2026-11-17"; G4.04 card annotation appended; `evidence/G4/g404-switching-2026-11-17/work-report-b17.md`; manifest regenerated (176 entries, verified).
+- Boundary preserved: simulation evidence only; G3 owner acceptance and CD-1/CD-2 sign-off remain not evidenced; G3.06 physical provenance remains B15. Next per scope plan: G4.05 budget reconciliation.

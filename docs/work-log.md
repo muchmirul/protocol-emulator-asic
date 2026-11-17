@@ -2039,3 +2039,13 @@ Local entry points: `evidence/tracking/g1-to-g4-history-2026-11-17/README.md`, `
 - Worker g404-b17-closure: preserve B16 to history/, B17 host fix, goldens i2cnackack copied byte-identical, builder s3 -> 15 segments, checker B17 decode + STATUS-ticks wire cross-check, selftest update, full 6-scenario rerun, work-report-b17.md.
 - Worker g5-g7-scoping (parallel, read-only): Notion G4.05-G4.07/G5/G6/G7 cards + repo reuse inventory -> scope-plan.md/json under evidence/tracking/g5-g7-scoping-2026-11-17/.
 - No git, no Notion writes by workers. Parent commits and publishes. G4.04 stays OPEN until parent verifies results.
+
+## 2026-11-17T19:46:37+00:00 — G4.04 CLOSED at evidence level (B17 + full 8-program I2C baseline sweep)
+
+- Parent verified the worker's B17 results independently (fresh matrix rerun, wire decode, selftest, hashes) after the worker session reported an infrastructure failure ("child worker unreachable" / termination 401) but delivered its full final report.
+- Verified: B17 host diff = OP_STAT concat + comment only (B16 sha256 08699ef5... preserved to history/pre-b17/; B17 sha256 5d9b2903...); goldens i2cnackack byte-identical (image 814b35f4...); C128 core 5/5 unchanged; iverilog -g2012 -Wall clean.
+- Matrix (fresh B17 runs, parent-verified): 6/6 PASS; 620 frames; 25 runs (24 DONE + 1 designed stretch-to FAULT 0x11); 33 pin probes; 1 RESETMID; 0 CRC failures; 0 budget overruns. s3: 15 segments, all terminals reference-exact; run_i2cack=676/01, run_i2cnk=596/02 (WAITEND and STATUS wire agree). Wire cross-check: 24/24 STOPPED terminals decode exact reference ticks.
+- Selftest: PASS (3 valid incl. new synthetic B17 STATUS decode + 4 rejected mutations).
+- Records: work-report-b17.md; PROGRESS.md append; manifest.sha256 regenerated (176 entries, sha256sum -c clean); commit fa3534c; Notion report section "G4.04 CLOSED (evidence level) — 2026-11-17" + G4.04 card annotation.
+- Worker deviation (documented in work-report-b17.md sec. 5): the task prompt's ticks decode expression was wrong (17-bit, mis-grouped); the byte-aligned expression ((resb[12]&0x1F)<<16)|(resb[11]<<8)|resb[10] was used and verified. No reference terminal changed.
+- Next: G4.05 budget reconciliation per evidence/tracking/g5-g7-scoping-2026-11-17/scope-plan.md (order: G4.05 -> G4.06 -> G4.07 freeze baseline-hw-v0.1 -> G5.01 -> G5.02/G5.03/G5.04 in parallel -> G5.05 (owner selects held-out) -> G5.06 -> G5.07 -> G6.01..G6.07 -> G7.01..G7.07).
