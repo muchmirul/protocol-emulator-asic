@@ -1417,3 +1417,10 @@ The enclosing tool block failed an assertion before these call sites. They are n
 - This is observable direct API-call history. It is not a restored historical filesystem, and it does not claim every indirect mutation is captured.
 - No git, Notion, harness edits or new refinement/compaction was performed. Only `manual-harness-edits.json` and this file were written.
 - `manual-harness-edits.json` carries stable event keys, deduplication keys, call/result source hashes and outcome details.
+
+### 2026-11-17T10:33:29+00:00 — Reporting-delivery refinement notice observed
+
+- Journal key: `observed-auto-refinement-asic-qwen-history-reporting-delivery-complete`. The harness exposed an applied auto-refinement notice creating local memory `asic-qwen-history-reporting-delivery-complete`, titled **G1–G4 reporting delivered; engineering remains unfinished**.
+- Purpose: retain the completed reporting delivery, canonical report directory and unfinished engineering boundary. No new test result, engineering acceptance or DUT change is implied.
+- The notice did not expose its internal refinement ID or exact completion timestamp; this timestamp records observation, not an invented execution time. This event follows the earlier fixed-prefix audit and is not included in its 30-refinement count.
+- Canonical local reports: `evidence/tracking/g1-to-g4-history-2026-11-17/`. G4.04 remains open; later engineering is unfinished. Next: continue paired append-only event/progress logging.
