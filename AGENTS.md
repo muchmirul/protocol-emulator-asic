@@ -31,3 +31,29 @@ on 2026-11-06 to muchmirul/protocol-emulator-asic. Keep the repository private;
 no public release or automatic workflow runs. This upload permission does not
 lift A/C execution HOLD or authorize tests/physical runs. Check current context
 and owner scope before subsequent publication or engineering work.
+
+## Owner rule — append-only progress reporting
+
+The owner requires a visible history of progress in both this repository and
+Notion. This applies to every agent working in this repository.
+
+- Before a meaningful work step, append its scope and in-flight state. After
+  completion, failure, interruption or handoff, append a dated progress report to
+  `docs/work-log.md` and to the relevant Notion task/stage page. Keep task-specific
+  evidence and progress notes in the repository too.
+- Preserve earlier progress entries, reports, failures and decisions. Never
+  replace history to make the latest result look final. Append corrections with
+  the reason, the superseded claim and the new evidence. Source code and current
+  navigation summaries may be updated normally; they do not replace the log.
+- Record what changed, actual commands/tests and results, evidence paths,
+  assumptions or constants changed, limitations/blockers and the next step.
+  Distinguish planned, attempted, verified and accepted work.
+- Save source, evidence and reports locally. Commit completed checkpoints and
+  push to the authorized private Git remote. Append the commit ID and the actual
+  push outcome to Notion and the repository log. Do not claim a push or tracker
+  update succeeded without a receipt or verification.
+- If the remote is absent, credentials fail or Notion is unavailable, append the
+  blocker locally, report it to the owner and reconcile the missing publication
+  later. Do not invent a remote or silently use the reference-only owner's repo.
+- Notion remains the decision/tracking authority; Git remains the artifact
+  authority. Publication does not itself pass an engineering stage gate.
