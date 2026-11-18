@@ -2067,3 +2067,30 @@ Local entry points: `evidence/tracking/g1-to-g4-history-2026-11-17/README.md`, `
 ## 2026-11-18 — G4.06 hardening started (physical)
 - G4.05 closed same day (commit 201b308; details in its entry above).
 - G4.06: official-flow checkpoint of the complete G4 baseline (C128 + B17 host + loader/pin paths) on 8x4, 49.995 ns, 3 corners — LibreLane 3.1.0.dev3 pinned image, G3.06 pattern (run dir /home/dev/protocol-emulator-asic-g3-physical/g406-hardening-20261118/c128/runs/phys-01). Input delta vs G3.06: host B15->B17 only. Launch ~04:34Z; metrics/report/Notion follow on completion (heartbeat monitored).
+
+## 2026-11-18T07:43Z — G4.06 live-process diagnosis (in flight)
+
+Owner instruction: "continue pursuing goal and stuck process". Scope: read-only
+liveness/runtime/thread diagnosis of the existing phys-01 run; preserve that run
+and all frozen inputs. No cancellation, restart, RTL/config/clock/allocation
+change is authorized or required by the initial observation. Live Notion G4.06,
+G4.07 and core development rules fetched before this step. G4.06 must complete
+before G4.07 freeze; checkpoint is not release sign-off. G4.05 remains complete
+(commit 201b308). Initial liveness: router PID 679060 is runnable at 99.8% CPU,
+log updated 5 minutes ago, iteration 1 started, error.log empty. Investigate the
+`-threads None` command and prior ~3h runtime claim; neither proves a deadlock.
+Evidence: evidence/G4/g406-hardening-2026-11-18/runtime-diagnosis-20261118T0743Z/.
+
+Current goal record b899d5a1 reports harness status error; project objective is
+not complete. Continue the user's goal without claiming a harness reset or G7
+completion. No remote push required. No new numerical/design constants changed.
+
+## 2026-11-18T07:55Z — G4.06 stuck-process diagnosis (result)
+
+- Verdict: **NOT stuck.** Router PID 679060 in state R, CPU ticks rising between samples, no cgroup throttle (nr_throttled=0), no OOM, log actively updating.
+- Both G3.06 and G4.06 route **single-core**: LibreLane 3.1.0.dev3 `openroad.py:519` `str(self.config["OPENROAD_THREADS"]) or str(_get_process_limit())` — `str(None)` is "None" (truthy) so the fallback never fires; generated command carries `-threads None`; OpenROAD warns ORD-0032 and runs one working core. Reference G3.06 process_stats: avg CPU 99.96%, peak threads 2 (1 working + 1 sleeping). Flow identity otherwise identical (Classic flow, same pinned image d109140b, config/user_config byte-identical; resolved.json deltas are run-location paths only).
+- **~2.6x wall slowdown vs G3.06** across comparable DRT stages: pin access 27:14 vs 10:27 (2.61x); track assignment 1:14 vs 0:28 (2.64x); iteration 0 1:43:06 vs 39:36 (2.60x). Strong lead: host CPUs all ~900 MHz (i5-10300H nominal 2.5 GHz, max 4.5 GHz; governor powersave, EPP=power) while G3.06 ran 2026-11-15 (frequency not recorded — causation plausible, not proven). No container quota (cpu.max=max/100000, cpuset 0-7). Machine on AC, battery 100%.
+- Corrected wall-time model: G3.06 DRT step alone took 3:08:09 (runtime.txt) — the earlier "~3h wall" note in PROGRESS undercounted (whole G3.06 flow ≈ 4.76h sum of step runtimes). At the current ~2.6x, G4.06 DRT may finish late evening UTC and the full flow (incl. magic-drc ~74 min at full speed) later still.
+- Disposition: KEEP current job (do not kill/restart/rethread mid-run; a rethreaded run is a new experiment). For LATER runs: set an explicit validated positive-integer OPENROAD_THREADS and record argv + host frequency/power state. Host power-policy change is an owner action (sudo required); not applied by agent.
+- Evidence: thread-runtime-review.md (worker g406-runtime-check), freeze-prerequisite-review.md (worker g407-precheck), resource-snapshot.txt, process-snapshot-0743Z.txt, resolved-config-delta.json, reference-step-runtimes.json.
+- G4.07 preparation: checklist distinguishes draft work that may proceed (D07 review-record skeleton, freeze inventory) from work gated on G4.06 mapped artifacts and owner sign-off. No freeze/tag/acceptance claimed.

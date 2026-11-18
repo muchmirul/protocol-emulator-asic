@@ -758,3 +758,20 @@ Active goal: pursue the project through G7 (goal b899d5a1).
 **Sequence after G4.04 closes (parent verifies, commits, Notion):** G4.05 budget reconciliation (15-program tick table vs 19-ticks/row model + response budgets + 256B/16-row caps + watchdogs) -> G4.06 hardening (all memories/loader/pin logic, allocation/clock feasibility) -> G4.07 review + freeze (hash set: RTL incl. B17 host, synthesis params, mapped hardware, loader/interface; held-out protocol selection is an owner decision) -> G5/G6/G7 per scope plan.
 
 **Unchanged boundaries:** G3 owner acceptance + CD-1/CD-2 sign-off not evidenced (self-review only); G3.06 physical provenance B15 not B16 (and now not B17 either - B17 post-dates it); simulation evidence only, no silicon. Reporting rule: append-only local + Notion, every exposed refinement/compaction logged (docs/session-events.md + report page). chipsim issues -> chipsim_feedback.md (append-only).
+
+## 2026-11-18T07:43Z — G4.06 live-process diagnosis (in flight)
+
+Owner instruction: "continue pursuing goal and stuck process". Scope: read-only
+liveness/runtime/thread diagnosis of the existing phys-01 run; preserve that run
+and all frozen inputs. No cancellation, restart, RTL/config/clock/allocation
+change is authorized or required by the initial observation. Live Notion G4.06,
+G4.07 and core development rules fetched before this step. G4.06 must complete
+before G4.07 freeze; checkpoint is not release sign-off. G4.05 remains complete
+(commit 201b308). Initial liveness: router PID 679060 is runnable at 99.8% CPU,
+log updated 5 minutes ago, iteration 1 started, error.log empty. Investigate the
+`-threads None` command and prior ~3h runtime claim; neither proves a deadlock.
+Evidence: evidence/G4/g406-hardening-2026-11-18/runtime-diagnosis-20261118T0743Z/.
+
+Current goal record b899d5a1 reports harness status error; project objective is
+not complete. Continue the user's goal without claiming a harness reset or G7
+completion. No remote push required. No new numerical/design constants changed.
