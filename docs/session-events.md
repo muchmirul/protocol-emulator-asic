@@ -1484,3 +1484,8 @@ The enclosing tool block failed an assertion before these call sites. They are n
 - Flow died mid DRT iteration 3 (30%, 7,915 violations); steps 1..43 complete. Hard kill by host shutdown — error.log empty, no flow-level failure.
 - Detection lag: heartbeats #16-20 fired while the host/session was down and were not processed; run found dead at the 16:17Z check. Monitoring gap recorded (no action missed that was possible while the host was off).
 - Evidence snapshot: evidence/G4/g406-hardening-2026-11-18/interrupted-run-20261118T1101Z/ (manifest.sha256). Re-run (full, no --resume in this LibreLane build) pending owner decision: now (~12h) or after CPU governor -> performance (~5h). See work-log 16:25Z entry for full detail.
+
+### 2026-11-18T16:40Z — Self-refinement applied (local memory g406-hardening-inflight-phys01 v4)
+
+- v3 -> v4: run state INTERRUPTED (host power-off 11:03:48Z, rebooted 16:14Z kernel 7.0.0-43), evidence preserved (interrupted-run-20261118T1101Z/, commit 7553e5a), re-run pending owner decision, heartbeat re-scoped (pgrep -x openroot -> pgrep -x openroad exact-name liveness + launch-log mtime + host-reboot detection).
+- No engineering change implied; run dir untouched.
