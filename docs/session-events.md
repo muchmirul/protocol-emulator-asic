@@ -1472,3 +1472,9 @@ The enclosing tool block failed an assertion before these call sites. They are n
 - Audit for owner question ("all progress saved on both repo and Notion?") found one gap: the 04:34Z G4.06 start/launch event was in the local repo (commit 9406c02) but had not been appended to Notion.
 - Action: backfilled a clearly-labeled "G4.06 started (backfilled 08:10Z for Notion parity)" entry on the G4.06 card (3f8c71b6-0183-81cd-9408-eba9e39c2f95) and the events page (41bc71b6-0183-81b9-936d-df4a5315dae0); both receipts observed. Original 04:34Z timestamp preserved; entry marked as backfill, not a new event.
 - Full parity verification: repo tree clean (commits through 5c1c27e); G4.05 COMPLETE section present on the progression report page; G4.06 card and events page carry start + 07:43/07:55 diagnosis + 08:05 refinement entries.
+
+### 2026-11-18T08:25Z — Auto-refinement applied (local harness, 2 entries)
+
+- `g406-hardening-inflight-phys01` updated v2 -> v3: Notion parity backfill (08:10Z) recorded, "do not re-backfill" flag, repo clean through `fad22d9`, DRT iteration-1 in flight (30% @ 19,181 violations, ~1000 MHz), keep-run disposition unchanged.
+- New local memory created: `rlm-harness-local-update-fails-after-compaction-use-refine-run` — lesson: after compaction the kernel loses the local harness-store binding, so direct `rlm.harness.*` local writes fail; route local memory updates through `refine.run()` (applied at turn end) or use `global_=True` for global state.
+- Both are harness-layer changes; no engineering constants or run-state actions implied.
