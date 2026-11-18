@@ -1478,3 +1478,9 @@ The enclosing tool block failed an assertion before these call sites. They are n
 - `g406-hardening-inflight-phys01` updated v2 -> v3: Notion parity backfill (08:10Z) recorded, "do not re-backfill" flag, repo clean through `fad22d9`, DRT iteration-1 in flight (30% @ 19,181 violations, ~1000 MHz), keep-run disposition unchanged.
 - New local memory created: `rlm-harness-local-update-fails-after-compaction-use-refine-run` — lesson: after compaction the kernel loses the local harness-store binding, so direct `rlm.harness.*` local writes fail; route local memory updates through `refine.run()` (applied at turn end) or use `global_=True` for global state.
 - Both are harness-layer changes; no engineering constants or run-state actions implied.
+
+## 2026-11-18T16:25Z — G4.06 phys-01 interrupted by host power-off (11:03:48Z) / host rebooted 16:14Z (kernel 7.0.0-43)
+
+- Flow died mid DRT iteration 3 (30%, 7,915 violations); steps 1..43 complete. Hard kill by host shutdown — error.log empty, no flow-level failure.
+- Detection lag: heartbeats #16-20 fired while the host/session was down and were not processed; run found dead at the 16:17Z check. Monitoring gap recorded (no action missed that was possible while the host was off).
+- Evidence snapshot: evidence/G4/g406-hardening-2026-11-18/interrupted-run-20261118T1101Z/ (manifest.sha256). Re-run (full, no --resume in this LibreLane build) pending owner decision: now (~12h) or after CPU governor -> performance (~5h). See work-log 16:25Z entry for full detail.

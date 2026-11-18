@@ -1,0 +1,173 @@
+[WARNING ORD-0032] Invalid thread number specification: None.
+Reading timing models for corner nom_typ_1p20V_25C…
+Reading timing library for the 'nom_typ_1p20V_25C' corner at '/home/dev/opt/asic-tools/pdk/ihp-sg13cmos5l/libs.ref/sg13cmos5l_stdcell/lib/sg13cmos5l_stdcell_typ_1p20V_25C.lib'…
+Reading timing library for the 'nom_typ_1p20V_25C' corner at '/home/dev/opt/asic-tools/pdk/ihp-sg13cmos5l/libs.ref/sg13cmos5l_io/lib/sg13cmos5l_io_typ_1p2V_3p3V_25C.lib'…
+Reading OpenROAD database at '/home/dev/protocol-emulator-asic-g3-physical/g406-hardening-20261118/c128/runs/phys-01/42-openroad-repairantennas/1-openroad-diodeinsertion/tt_um_g3_c128_256.odb'…
+Reading design constraints file at '/home/dev/protocol-emulator-asic-g3-physical/g406-hardening-20261118/c128/constraints/screening.sdc'…
+[INFO] Using clock clk…
+[INFO] Setting output delay to: 5.0
+[INFO] Setting input delay to: 5.0
+[INFO] Setting load to: 0.006
+[INFO] Setting clock uncertainty to: 0.5
+[INFO] Setting clock transition to: 0.15
+[INFO] Setting timing derate to: 5.0%
++ detailed_route -droute_end_iter 64 -or_seed 42 -verbose 1 -output_drc /home/dev/protocol-emulator-asic-g3-physical/g406-hardening-20261118/c128/runs/phys-01/44-openroad-detailedrouting/drt-run-0/tt_um_g3_c128_256.drc
+[INFO DRT-0149] Reading tech and libs.
+[WARNING DRT-0349] LEF58_ENCLOSURE with no CUTCLASS is not supported. Skipping for layer Cont
+[WARNING DRT-0349] LEF58_ENCLOSURE with no CUTCLASS is not supported. Skipping for layer Via1
+[WARNING DRT-0349] LEF58_ENCLOSURE with no CUTCLASS is not supported. Skipping for layer Via1
+[WARNING DRT-0349] LEF58_ENCLOSURE with no CUTCLASS is not supported. Skipping for layer Via2
+[WARNING DRT-0349] LEF58_ENCLOSURE with no CUTCLASS is not supported. Skipping for layer Via3
+[WARNING DRT-0349] LEF58_ENCLOSURE with no CUTCLASS is not supported. Skipping for layer TopVia1
+[WARNING DRT-0349] LEF58_ENCLOSURE with no CUTCLASS is not supported. Skipping for layer TopVia1
+
+Units:                1000
+Number of layers:     11
+Number of macros:     106
+Number of vias:       55
+Number of viarulegen: 4
+
+[INFO DRT-0150] Reading design.
+
+Design:                   tt_um_g3_c128_256
+Die area:                 ( 0 0 ) ( 1724160 710640 )
+Number of track patterns: 10
+Number of DEF vias:       0
+Number of components:     54462
+Number of terminals:      45
+Number of snets:          2
+Number of nets:           54164
+
+[INFO DRT-0167] List of default vias:
+  Layer Via2
+    default via: Via2_YX
+  Layer Via3
+    default via: Via3_XY
+  Layer TopVia1
+    default via: TopVia1EWNS
+[INFO DRT-0162] Library cell analysis.
+[INFO DRT-0163] Instance analysis.
+[INFO DRT-0164] Number of unique instances = 79.
+[INFO DRT-0168] Init region query.
+[INFO DRT-0024]   Complete GatPoly.
+[INFO DRT-0024]   Complete Cont.
+[INFO DRT-0024]   Complete Metal1.
+[INFO DRT-0024]   Complete Via1.
+[INFO DRT-0024]   Complete Metal2.
+[INFO DRT-0024]   Complete Via2.
+[INFO DRT-0024]   Complete Metal3.
+[INFO DRT-0024]   Complete Via3.
+[INFO DRT-0024]   Complete Metal4.
+[INFO DRT-0024]   Complete TopVia1.
+[INFO DRT-0024]   Complete TopMetal1.
+[INFO DRT-0033] GatPoly shape region query size = 0.
+[INFO DRT-0033] Cont shape region query size = 0.
+[INFO DRT-0033] Metal1 shape region query size = 1391719.
+[INFO DRT-0033] Via1 shape region query size = 32725.
+[INFO DRT-0033] Metal2 shape region query size = 13090.
+[INFO DRT-0033] Via2 shape region query size = 32725.
+[INFO DRT-0033] Metal3 shape region query size = 13090.
+[INFO DRT-0033] Via3 shape region query size = 32725.
+[INFO DRT-0033] Metal4 shape region query size = 6728.
+[INFO DRT-0033] TopVia1 shape region query size = 0.
+[INFO DRT-0033] TopMetal1 shape region query size = 0.
+[INFO DRT-0165] Start pin access.
+[INFO DRT-0078]   Complete 425 pins.
+[INFO DRT-0081]   Complete 79 unique inst patterns.
+[INFO DRT-0082]   Complete 10000 groups.
+[INFO DRT-0082]   Complete 20000 groups.
+[INFO DRT-0084]   Complete 24763 groups.
+#scanned instances     = 54462
+#unique  instances     = 79
+#stdCellGenAp          = 3336
+#stdCellValidPlanarAp  = 0
+#stdCellValidViaAp     = 2559
+#stdCellPinNoAp        = 0
+#stdCellPinCnt         = 158467
+#instTermValidViaApCnt = 0
+#macroGenAp            = 0
+#macroValidPlanarAp    = 0
+#macroValidViaAp       = 0
+#macroNoAp             = 0
+[INFO DRT-0166] Complete pin access.
+[INFO DRT-0267] cpu time = 00:27:14, elapsed time = 00:27:16, memory = 371.52 (MB), peak = 402.00 (MB)
+[INFO DRT-0156] guideIn read 100000 guides.
+[INFO DRT-0156] guideIn read 200000 guides.
+[INFO DRT-0156] guideIn read 300000 guides.
+
+[INFO DRT-0157] Number of guides:     391574
+
+[INFO DRT-0169] Post process guides.
+[INFO DRT-0176] GCELLGRID X 0 DO 239 STEP 7200 ;
+[INFO DRT-0177] GCELLGRID Y 0 DO 98 STEP 7200 ;
+[INFO DRT-0026]   Complete 100000 origin guides.
+[INFO DRT-0026]   Complete 200000 origin guides.
+[INFO DRT-0026]   Complete 300000 origin guides.
+[INFO DRT-0028]   Complete GatPoly.
+[INFO DRT-0028]   Complete Cont.
+[INFO DRT-0028]   Complete Metal1.
+[INFO DRT-0028]   Complete Via1.
+[INFO DRT-0028]   Complete Metal2.
+[INFO DRT-0028]   Complete Via2.
+[INFO DRT-0028]   Complete Metal3.
+[INFO DRT-0028]   Complete Via3.
+[INFO DRT-0028]   Complete Metal4.
+[INFO DRT-0028]   Complete TopVia1.
+[INFO DRT-0028]   Complete TopMetal1.
+[INFO DRT-0178] Init guide query.
+[INFO DRT-0035]   Complete GatPoly (guide).
+[INFO DRT-0035]   Complete Cont (guide).
+[INFO DRT-0035]   Complete Metal1 (guide).
+[INFO DRT-0035]   Complete Via1 (guide).
+[INFO DRT-0035]   Complete Metal2 (guide).
+[INFO DRT-0035]   Complete Via2 (guide).
+[INFO DRT-0035]   Complete Metal3 (guide).
+[INFO DRT-0035]   Complete Via3 (guide).
+[INFO DRT-0035]   Complete Metal4 (guide).
+[INFO DRT-0035]   Complete TopVia1 (guide).
+[INFO DRT-0035]   Complete TopMetal1 (guide).
+[INFO DRT-0036] GatPoly guide region query size = 0.
+[INFO DRT-0036] Cont guide region query size = 0.
+[INFO DRT-0036] Metal1 guide region query size = 136292.
+[INFO DRT-0036] Via1 guide region query size = 0.
+[INFO DRT-0036] Metal2 guide region query size = 118768.
+[INFO DRT-0036] Via2 guide region query size = 0.
+[INFO DRT-0036] Metal3 guide region query size = 60296.
+[INFO DRT-0036] Via3 guide region query size = 0.
+[INFO DRT-0036] Metal4 guide region query size = 675.
+[INFO DRT-0036] TopVia1 guide region query size = 0.
+[INFO DRT-0036] TopMetal1 guide region query size = 0.
+[INFO DRT-0179] Init gr pin query.
+[INFO DRT-0267] cpu time = 00:00:03, elapsed time = 00:00:03, memory = 511.19 (MB), peak = 510.52 (MB)
+[INFO DRT-0245] skipped writing guide updates to database.
+[INFO DRT-0185] Post process initialize RPin region query.
+[INFO DRT-0181] Start track assignment.
+[INFO DRT-0184] Done with 119443 vertical wires in 5 frboxes and 196588 horizontal wires in 2 frboxes.
+[INFO DRT-0186] Done with 38755 vertical wires in 5 frboxes and 26169 horizontal wires in 2 frboxes.
+[INFO DRT-0182] Complete track assignment.
+[INFO DRT-0267] cpu time = 00:01:14, elapsed time = 00:01:14, memory = 1168.83 (MB), peak = 1168.18 (MB)
+[INFO DRT-0187] Start routing data preparation.
+[INFO DRT-0267] cpu time = 00:00:00, elapsed time = 00:00:00, memory = 1168.83 (MB), peak = 1168.18 (MB)
+[INFO DRT-0194] Start detail routing.
+[INFO DRT-0195] Start 0th optimization iteration.
+    Completing 10% with 0 violations.
+    elapsed time = 00:11:58, memory = 1169.57 (MB).
+    Completing 20% with 0 violations.
+    elapsed time = 00:23:04, memory = 1388.45 (MB).
+    Completing 30% with 4337 violations.
+    elapsed time = 00:29:44, memory = 1557.52 (MB).
+    Completing 40% with 4337 violations.
+    elapsed time = 00:44:19, memory = 1557.54 (MB).
+    Completing 50% with 4337 violations.
+    elapsed time = 00:51:42, memory = 1645.27 (MB).
+    Completing 60% with 8434 violations.
+    elapsed time = 01:02:20, memory = 1645.30 (MB).
+    Completing 70% with 8434 violations.
+    elapsed time = 01:13:20, memory = 1674.30 (MB).
+    Completing 80% with 12374 violations.
+    elapsed time = 01:21:42, memory = 1727.12 (MB).
+    Completing 90% with 12374 violations.
+    elapsed time = 01:36:00, memory = 1729.66 (MB).
+    Completing 100% with 16650 violations.
+    elapsed time = 01:43:06, memory = 1789.77 (MB).
+[INFO DRT-0199]   Number of violations = 22069.
