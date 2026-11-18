@@ -1466,3 +1466,9 @@ The enclosing tool block failed an assertion before these call sites. They are n
 - Trigger: agent-scheduled `refine.run()` after the 07:55Z stuck-process diagnosis (kernel lost its local harness-store binding post-compaction, so the local-memory update was routed through refinement).
 - Outcome: local memory `g406-hardening-inflight-phys01` updated v1 -> v2 with the evidenced diagnosis (not stuck; single-core LibreLane str(None) thread bug in both runs; ~2.6x slowdown consistent with host ~900 MHz; keep-run disposition; heartbeat 3ae5744e re-scoped).
 - No engineering change implied; run state at observation: step 44 DRT active, router CPU-active, host 900 MHz.
+
+### 2026-11-18T08:10Z — Notion parity backfill (G4.06 start entry)
+
+- Audit for owner question ("all progress saved on both repo and Notion?") found one gap: the 04:34Z G4.06 start/launch event was in the local repo (commit 9406c02) but had not been appended to Notion.
+- Action: backfilled a clearly-labeled "G4.06 started (backfilled 08:10Z for Notion parity)" entry on the G4.06 card (3f8c71b6-0183-81cd-9408-eba9e39c2f95) and the events page (41bc71b6-0183-81b9-936d-df4a5315dae0); both receipts observed. Original 04:34Z timestamp preserved; entry marked as backfill, not a new event.
+- Full parity verification: repo tree clean (commits through 5c1c27e); G4.05 COMPLETE section present on the progression report page; G4.06 card and events page carry start + 07:43/07:55 diagnosis + 08:05 refinement entries.
