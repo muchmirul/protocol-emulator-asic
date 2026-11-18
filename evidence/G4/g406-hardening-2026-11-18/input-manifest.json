@@ -1,0 +1,44 @@
+{
+ "generated": "2026-11-18",
+ "task": "G4.06 \u2014 Harden the complete baseline design (official-flow checkpoint, 8x4)",
+ "run": {
+  "directory": "/home/dev/protocol-emulator-asic-g3-physical/g406-hardening-20261118/c128/runs/phys-01",
+  "run_tag": "phys-01",
+  "state": "launched 2026-11-18 (steps in progress; ~3h wall expected per G3.06)",
+  "flow_errors": null
+ },
+ "tools": {
+  "librelane_version": "3.1.0.dev3",
+  "librelane_image": "ghcr.io/librelane/librelane@sha256:d109140b8f17fc54f4fca998beb8124f4949404ec52e339eebd2250854a18b5a",
+  "pdk": "ihp-sg13cmos5l",
+  "pdk_root": "/home/dev/opt/asic-tools/pdk",
+  "launch": "run-tool.sh (owner repo) -> python -m librelane --docker-no-tty --dockerized --manual-pdk -p ihp-sg13cmos5l --run-tag phys-01 --overwrite <abs>/config.json <abs>/user_config.json",
+  "same_flow_identity_as": "G3.06 phys-01 (image, tag, PDK, config/user_config byte-identical)"
+ },
+ "design": {
+  "top_module": "tt_um_g3_c128_256",
+  "tiles": "8x4",
+  "die_area": "0 0 1724.16 710.64",
+  "clock": "clk 49.995 ns (20,002,000 Hz) screening, 0.5 ns uncertainty",
+  "corners": [
+   "nom_fast_1p32V_m40C",
+   "nom_typ_1p20V_25C",
+   "nom_slow_1p08V_125C"
+  ],
+  "rtl_provenance": {
+   "tt_um_g3_c128_256.v": "G3.06 top wrapper unchanged (G1.03 ui/uo/uio pin map; debug taps unconnected)",
+   "g303_nibble_host.sv": "B17 (G4.04 closure: B16 + OP_STAT d_result concat, full 21-bit run_ticks at d_result[100:80]); G3.06 used B15 (e54ec537...)",
+   "g2_*.sv": "frozen C128 core set (sha256-identical to G3.06/G3.03 evidence)"
+  },
+  "file_hashes_sha256": {
+   "tt_um_g3_c128_256.v": "d205a9e07bcdcb10cbcb5b8ca8a1858bf57e0c98105be934d1c06a2e6b26a751",
+   "g303_nibble_host.sv": "5d9b29037c153e718d553506e7579ceac16d752f86402f229dcf5d8472181e10",
+   "g2_c128.sv": "1ff81bd578b7334f0573c4c83f8de8d17367d7932b4acc80924ac247ee89a253",
+   "g2_record_fetch.sv": "197b805d23d834724d05fde53a02679e79c5635fc63e7b20d31e87be57815150",
+   "g2_ac_scalar_decode.sv": "a7c3c95166c83d1dea9d067e2cadf1fdf7cc4369b8b5f895196ae9c62394b7e4",
+   "g2_ac_serial_payload.sv": "647f631c7a39e278e787f81fd95ab49093946767b72924be250293c6135acf84",
+   "g2_ac_pins.sv": "00c2aee19a1d8e23af1893825e36dc217cda977d7ff1d99c5d750587029d19f4"
+  },
+  "delta_vs_g306": "host revision only: B15 e54ec5370eb3bbd0 -> B17 5d9b29037c153e71 (B16 = READ_RX-rejection CRC fix; B17 = OP_STAT d_result concat). All other flow inputs (wrapper, 5 core files, config.json, user_config.json, constraints/, tt/) byte-identical to G3.06."
+ }
+}

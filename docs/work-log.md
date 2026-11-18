@@ -2063,3 +2063,7 @@ Local entry points: `evidence/tracking/g1-to-g4-history-2026-11-17/README.md`, `
 - Side effect handled: 15 scenario VCDs in G4.01/G4.02/G4.03 out/ overwritten by the instrumented re-runs (absolute $dumpfile paths; vvp VCD bytes not run-to-run deterministic). All 15 scenarios re-ran PASS via WP runners; tracked artifacts byte-identical to committed (git clean); per-WP `vcd-regeneration-2026-11-18.sha256` addenda + append-only PROGRESS notes in the three WP dirs. No tick/verdict/program change.
 - Deliverables: evidence/G4/g405-budgets-2026-11-17/ (fire-timelines.json, execution-table.md/.json, recon-*.json ×15, storage-table.md/.json, response-budgets.md, reconciliation.md, b17-reverification.json, report.md, manifest.sha256, PROGRESS.md).
 - Next: G4.06 hardening -> G4.07 review + freeze baseline-hw-v0.1 (re-establish 8x4 fit on B17 first; held-out protocol is an owner decision post-freeze).
+
+## 2026-11-18 — G4.06 hardening started (physical)
+- G4.05 closed same day (commit 201b308; details in its entry above).
+- G4.06: official-flow checkpoint of the complete G4 baseline (C128 + B17 host + loader/pin paths) on 8x4, 49.995 ns, 3 corners — LibreLane 3.1.0.dev3 pinned image, G3.06 pattern (run dir /home/dev/protocol-emulator-asic-g3-physical/g406-hardening-20261118/c128/runs/phys-01). Input delta vs G3.06: host B15->B17 only. Launch ~04:34Z; metrics/report/Notion follow on completion (heartbeat monitored).
