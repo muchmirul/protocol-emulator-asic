@@ -22,3 +22,18 @@
   (RX arm BYTE row, PHASE drive_at=255 for reads, peer off-by-ones, one-shot stretch)
   documented in report.md §7.
 - report.md v1.0 + manifest.sha256 (verified). Parent commit + Notion G4.03 page next; G4.04 follows.
+
+## 2026-11-18 — VCD regeneration (G4.05 side effect, append-only)
+
+During G4.05 (budget reconciliation) the scenario VCDs listed above were
+overwritten in place: G4.05 instrumented re-runs (per-row fire timeline
+extraction) and one chipsim 0.3.0 managed cross-check job both execute TBs
+whose generated `$dumpfile` path points at this WP's `out/` directory, and
+vvp VCD bytes are not run-to-run deterministic. All tracked artifacts
+(native.log, tb.sv, scenario.json, verdict.json) are byte-identical to the
+committed versions (verified with git); every scenario re-ran PASS on
+2026-11-18 with the WP's own runner. The `trace.vcd` entries in
+manifest.sha256 are superseded for these files by
+`vcd-regeneration-2026-11-18.sha256` (content-equivalent: same design,
+stimulus and terminal events; original bytes unrecoverable). No program,
+RTL, tick count or verdict changed.

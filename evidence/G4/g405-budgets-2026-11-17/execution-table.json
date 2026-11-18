@@ -1,0 +1,7735 @@
+{
+ "title": "G4.05 execution table: 15 baseline programs, per-row decomposition vs 19-ticks/row model",
+ "cost_model": {
+  "row_fetch_ticks": 19,
+  "commit_costs": {
+   "generic row (ROUTE/LSET/LIMITEVT/TX_REQ/TX_LOAD/RX_PUSH/NOP/LOOP/END/CMP/BRANCH/GPIO)": 19,
+   "BYTE lit+drive": 21,
+   "BYTE TX load+drive": 23,
+   "PHASE (16 phases x dur)": "19 + 16*dur",
+   "WAIT success": "19 + spins + 1",
+   "WAIT limit fault": "fault at first_fire + N"
+  },
+  "closing_formula": "run_ticks = 19 + sum(window_j + 18, j = 1..R-1) where R = number of row executions and window_j = fire-block length of row execution j; for WAIT-limit fault: run_ticks = last_wait_first_fire + N (window = N)"
+ },
+ "programs": {
+  "uart-tx": {
+   "ref": "G4.01 g1-base-tx",
+   "run_ticks": 29113,
+   "reason": "01",
+   "n_row_executions": 195,
+   "rows": [
+    {
+     "exec": 0,
+     "commit": 19,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 1,
+     "commit": 38,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 2,
+     "commit": 57,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 3,
+     "commit": 76,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 4,
+     "commit": 95,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 5,
+     "commit": 114,
+     "window": 61,
+     "kind": "WAIT (window 61)"
+    },
+    {
+     "exec": 6,
+     "commit": 193,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 7,
+     "commit": 212,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 8,
+     "commit": 231,
+     "window": 1393,
+     "kind": "PHASE 8x174t"
+    },
+    {
+     "exec": 9,
+     "commit": 1642,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 10,
+     "commit": 1661,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 11,
+     "commit": 1680,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 12,
+     "commit": 1699,
+     "window": 137,
+     "kind": "WAIT (window 137)"
+    },
+    {
+     "exec": 13,
+     "commit": 1854,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 14,
+     "commit": 1873,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 15,
+     "commit": 1892,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 16,
+     "commit": 1911,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 17,
+     "commit": 1930,
+     "window": 61,
+     "kind": "WAIT (window 61)"
+    },
+    {
+     "exec": 18,
+     "commit": 2009,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 19,
+     "commit": 2028,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 20,
+     "commit": 2047,
+     "window": 1393,
+     "kind": "PHASE 8x174t"
+    },
+    {
+     "exec": 21,
+     "commit": 3458,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 22,
+     "commit": 3477,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 23,
+     "commit": 3496,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 24,
+     "commit": 3515,
+     "window": 137,
+     "kind": "WAIT (window 137)"
+    },
+    {
+     "exec": 25,
+     "commit": 3670,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 26,
+     "commit": 3689,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 27,
+     "commit": 3708,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 28,
+     "commit": 3727,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 29,
+     "commit": 3746,
+     "window": 61,
+     "kind": "WAIT (window 61)"
+    },
+    {
+     "exec": 30,
+     "commit": 3825,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 31,
+     "commit": 3844,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 32,
+     "commit": 3863,
+     "window": 1393,
+     "kind": "PHASE 8x174t"
+    },
+    {
+     "exec": 33,
+     "commit": 5274,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 34,
+     "commit": 5293,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 35,
+     "commit": 5312,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 36,
+     "commit": 5331,
+     "window": 137,
+     "kind": "WAIT (window 137)"
+    },
+    {
+     "exec": 37,
+     "commit": 5486,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 38,
+     "commit": 5505,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 39,
+     "commit": 5524,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 40,
+     "commit": 5543,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 41,
+     "commit": 5562,
+     "window": 61,
+     "kind": "WAIT (window 61)"
+    },
+    {
+     "exec": 42,
+     "commit": 5641,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 43,
+     "commit": 5660,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 44,
+     "commit": 5679,
+     "window": 1393,
+     "kind": "PHASE 8x174t"
+    },
+    {
+     "exec": 45,
+     "commit": 7090,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 46,
+     "commit": 7109,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 47,
+     "commit": 7128,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 48,
+     "commit": 7147,
+     "window": 137,
+     "kind": "WAIT (window 137)"
+    },
+    {
+     "exec": 49,
+     "commit": 7302,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 50,
+     "commit": 7321,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 51,
+     "commit": 7340,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 52,
+     "commit": 7359,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 53,
+     "commit": 7378,
+     "window": 61,
+     "kind": "WAIT (window 61)"
+    },
+    {
+     "exec": 54,
+     "commit": 7457,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 55,
+     "commit": 7476,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 56,
+     "commit": 7495,
+     "window": 1393,
+     "kind": "PHASE 8x174t"
+    },
+    {
+     "exec": 57,
+     "commit": 8906,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 58,
+     "commit": 8925,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 59,
+     "commit": 8944,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 60,
+     "commit": 8963,
+     "window": 137,
+     "kind": "WAIT (window 137)"
+    },
+    {
+     "exec": 61,
+     "commit": 9118,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 62,
+     "commit": 9137,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 63,
+     "commit": 9156,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 64,
+     "commit": 9175,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 65,
+     "commit": 9194,
+     "window": 61,
+     "kind": "WAIT (window 61)"
+    },
+    {
+     "exec": 66,
+     "commit": 9273,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 67,
+     "commit": 9292,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 68,
+     "commit": 9311,
+     "window": 1393,
+     "kind": "PHASE 8x174t"
+    },
+    {
+     "exec": 69,
+     "commit": 10722,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 70,
+     "commit": 10741,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 71,
+     "commit": 10760,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 72,
+     "commit": 10779,
+     "window": 137,
+     "kind": "WAIT (window 137)"
+    },
+    {
+     "exec": 73,
+     "commit": 10934,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 74,
+     "commit": 10953,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 75,
+     "commit": 10972,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 76,
+     "commit": 10991,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 77,
+     "commit": 11010,
+     "window": 61,
+     "kind": "WAIT (window 61)"
+    },
+    {
+     "exec": 78,
+     "commit": 11089,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 79,
+     "commit": 11108,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 80,
+     "commit": 11127,
+     "window": 1393,
+     "kind": "PHASE 8x174t"
+    },
+    {
+     "exec": 81,
+     "commit": 12538,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 82,
+     "commit": 12557,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 83,
+     "commit": 12576,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 84,
+     "commit": 12595,
+     "window": 137,
+     "kind": "WAIT (window 137)"
+    },
+    {
+     "exec": 85,
+     "commit": 12750,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 86,
+     "commit": 12769,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 87,
+     "commit": 12788,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 88,
+     "commit": 12807,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 89,
+     "commit": 12826,
+     "window": 61,
+     "kind": "WAIT (window 61)"
+    },
+    {
+     "exec": 90,
+     "commit": 12905,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 91,
+     "commit": 12924,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 92,
+     "commit": 12943,
+     "window": 1393,
+     "kind": "PHASE 8x174t"
+    },
+    {
+     "exec": 93,
+     "commit": 14354,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 94,
+     "commit": 14373,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 95,
+     "commit": 14392,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 96,
+     "commit": 14411,
+     "window": 137,
+     "kind": "WAIT (window 137)"
+    },
+    {
+     "exec": 97,
+     "commit": 14566,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 98,
+     "commit": 14585,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 99,
+     "commit": 14604,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 100,
+     "commit": 14623,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 101,
+     "commit": 14642,
+     "window": 61,
+     "kind": "WAIT (window 61)"
+    },
+    {
+     "exec": 102,
+     "commit": 14721,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 103,
+     "commit": 14740,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 104,
+     "commit": 14759,
+     "window": 1393,
+     "kind": "PHASE 8x174t"
+    },
+    {
+     "exec": 105,
+     "commit": 16170,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 106,
+     "commit": 16189,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 107,
+     "commit": 16208,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 108,
+     "commit": 16227,
+     "window": 137,
+     "kind": "WAIT (window 137)"
+    },
+    {
+     "exec": 109,
+     "commit": 16382,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 110,
+     "commit": 16401,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 111,
+     "commit": 16420,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 112,
+     "commit": 16439,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 113,
+     "commit": 16458,
+     "window": 61,
+     "kind": "WAIT (window 61)"
+    },
+    {
+     "exec": 114,
+     "commit": 16537,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 115,
+     "commit": 16556,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 116,
+     "commit": 16575,
+     "window": 1393,
+     "kind": "PHASE 8x174t"
+    },
+    {
+     "exec": 117,
+     "commit": 17986,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 118,
+     "commit": 18005,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 119,
+     "commit": 18024,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 120,
+     "commit": 18043,
+     "window": 137,
+     "kind": "WAIT (window 137)"
+    },
+    {
+     "exec": 121,
+     "commit": 18198,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 122,
+     "commit": 18217,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 123,
+     "commit": 18236,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 124,
+     "commit": 18255,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 125,
+     "commit": 18274,
+     "window": 61,
+     "kind": "WAIT (window 61)"
+    },
+    {
+     "exec": 126,
+     "commit": 18353,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 127,
+     "commit": 18372,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 128,
+     "commit": 18391,
+     "window": 1393,
+     "kind": "PHASE 8x174t"
+    },
+    {
+     "exec": 129,
+     "commit": 19802,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 130,
+     "commit": 19821,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 131,
+     "commit": 19840,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 132,
+     "commit": 19859,
+     "window": 137,
+     "kind": "WAIT (window 137)"
+    },
+    {
+     "exec": 133,
+     "commit": 20014,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 134,
+     "commit": 20033,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 135,
+     "commit": 20052,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 136,
+     "commit": 20071,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 137,
+     "commit": 20090,
+     "window": 61,
+     "kind": "WAIT (window 61)"
+    },
+    {
+     "exec": 138,
+     "commit": 20169,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 139,
+     "commit": 20188,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 140,
+     "commit": 20207,
+     "window": 1393,
+     "kind": "PHASE 8x174t"
+    },
+    {
+     "exec": 141,
+     "commit": 21618,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 142,
+     "commit": 21637,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 143,
+     "commit": 21656,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 144,
+     "commit": 21675,
+     "window": 137,
+     "kind": "WAIT (window 137)"
+    },
+    {
+     "exec": 145,
+     "commit": 21830,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 146,
+     "commit": 21849,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 147,
+     "commit": 21868,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 148,
+     "commit": 21887,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 149,
+     "commit": 21906,
+     "window": 61,
+     "kind": "WAIT (window 61)"
+    },
+    {
+     "exec": 150,
+     "commit": 21985,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 151,
+     "commit": 22004,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 152,
+     "commit": 22023,
+     "window": 1393,
+     "kind": "PHASE 8x174t"
+    },
+    {
+     "exec": 153,
+     "commit": 23434,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 154,
+     "commit": 23453,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 155,
+     "commit": 23472,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 156,
+     "commit": 23491,
+     "window": 137,
+     "kind": "WAIT (window 137)"
+    },
+    {
+     "exec": 157,
+     "commit": 23646,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 158,
+     "commit": 23665,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 159,
+     "commit": 23684,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 160,
+     "commit": 23703,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 161,
+     "commit": 23722,
+     "window": 61,
+     "kind": "WAIT (window 61)"
+    },
+    {
+     "exec": 162,
+     "commit": 23801,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 163,
+     "commit": 23820,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 164,
+     "commit": 23839,
+     "window": 1393,
+     "kind": "PHASE 8x174t"
+    },
+    {
+     "exec": 165,
+     "commit": 25250,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 166,
+     "commit": 25269,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 167,
+     "commit": 25288,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 168,
+     "commit": 25307,
+     "window": 137,
+     "kind": "WAIT (window 137)"
+    },
+    {
+     "exec": 169,
+     "commit": 25462,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 170,
+     "commit": 25481,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 171,
+     "commit": 25500,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 172,
+     "commit": 25519,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 173,
+     "commit": 25538,
+     "window": 61,
+     "kind": "WAIT (window 61)"
+    },
+    {
+     "exec": 174,
+     "commit": 25617,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 175,
+     "commit": 25636,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 176,
+     "commit": 25655,
+     "window": 1393,
+     "kind": "PHASE 8x174t"
+    },
+    {
+     "exec": 177,
+     "commit": 27066,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 178,
+     "commit": 27085,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 179,
+     "commit": 27104,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 180,
+     "commit": 27123,
+     "window": 137,
+     "kind": "WAIT (window 137)"
+    },
+    {
+     "exec": 181,
+     "commit": 27278,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 182,
+     "commit": 27297,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 183,
+     "commit": 27316,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 184,
+     "commit": 27335,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 185,
+     "commit": 27354,
+     "window": 61,
+     "kind": "WAIT (window 61)"
+    },
+    {
+     "exec": 186,
+     "commit": 27433,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 187,
+     "commit": 27452,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 188,
+     "commit": 27471,
+     "window": 1393,
+     "kind": "PHASE 8x174t"
+    },
+    {
+     "exec": 189,
+     "commit": 28882,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 190,
+     "commit": 28901,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 191,
+     "commit": 28920,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 192,
+     "commit": 28939,
+     "window": 137,
+     "kind": "WAIT (window 137)"
+    },
+    {
+     "exec": 193,
+     "commit": 29094,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 194,
+     "commit": 29113,
+     "window": 1,
+     "kind": "ROW 19t"
+    }
+   ],
+   "closing": "19 + sum(window+18) = 29113 = measured",
+   "closes_exactly": true,
+   "structure": {
+    "pre": 2,
+    "unit": 12,
+    "n_units": 16,
+    "tail": 1
+   }
+  },
+  "spi-m0": {
+   "ref": "G4.02 s1-mode0-16",
+   "run_ticks": 5049,
+   "reason": "01",
+   "n_row_executions": 131,
+   "rows": [
+    {
+     "exec": 0,
+     "commit": 19,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 1,
+     "commit": 38,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 2,
+     "commit": 57,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 3,
+     "commit": 76,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 4,
+     "commit": 95,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 5,
+     "commit": 114,
+     "window": 161,
+     "kind": "PHASE 16x10t"
+    },
+    {
+     "exec": 6,
+     "commit": 293,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 7,
+     "commit": 312,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 8,
+     "commit": 331,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 9,
+     "commit": 350,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 10,
+     "commit": 369,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 11,
+     "commit": 388,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 12,
+     "commit": 407,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 13,
+     "commit": 426,
+     "window": 161,
+     "kind": "PHASE 16x10t"
+    },
+    {
+     "exec": 14,
+     "commit": 605,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 15,
+     "commit": 624,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 16,
+     "commit": 643,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 17,
+     "commit": 662,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 18,
+     "commit": 681,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 19,
+     "commit": 700,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 20,
+     "commit": 719,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 21,
+     "commit": 738,
+     "window": 161,
+     "kind": "PHASE 16x10t"
+    },
+    {
+     "exec": 22,
+     "commit": 917,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 23,
+     "commit": 936,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 24,
+     "commit": 955,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 25,
+     "commit": 974,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 26,
+     "commit": 993,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 27,
+     "commit": 1012,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 28,
+     "commit": 1031,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 29,
+     "commit": 1050,
+     "window": 161,
+     "kind": "PHASE 16x10t"
+    },
+    {
+     "exec": 30,
+     "commit": 1229,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 31,
+     "commit": 1248,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 32,
+     "commit": 1267,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 33,
+     "commit": 1286,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 34,
+     "commit": 1305,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 35,
+     "commit": 1324,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 36,
+     "commit": 1343,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 37,
+     "commit": 1362,
+     "window": 161,
+     "kind": "PHASE 16x10t"
+    },
+    {
+     "exec": 38,
+     "commit": 1541,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 39,
+     "commit": 1560,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 40,
+     "commit": 1579,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 41,
+     "commit": 1598,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 42,
+     "commit": 1617,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 43,
+     "commit": 1636,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 44,
+     "commit": 1655,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 45,
+     "commit": 1674,
+     "window": 161,
+     "kind": "PHASE 16x10t"
+    },
+    {
+     "exec": 46,
+     "commit": 1853,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 47,
+     "commit": 1872,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 48,
+     "commit": 1891,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 49,
+     "commit": 1910,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 50,
+     "commit": 1929,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 51,
+     "commit": 1948,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 52,
+     "commit": 1967,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 53,
+     "commit": 1986,
+     "window": 161,
+     "kind": "PHASE 16x10t"
+    },
+    {
+     "exec": 54,
+     "commit": 2165,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 55,
+     "commit": 2184,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 56,
+     "commit": 2203,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 57,
+     "commit": 2222,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 58,
+     "commit": 2241,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 59,
+     "commit": 2260,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 60,
+     "commit": 2279,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 61,
+     "commit": 2298,
+     "window": 161,
+     "kind": "PHASE 16x10t"
+    },
+    {
+     "exec": 62,
+     "commit": 2477,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 63,
+     "commit": 2496,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 64,
+     "commit": 2515,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 65,
+     "commit": 2534,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 66,
+     "commit": 2553,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 67,
+     "commit": 2572,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 68,
+     "commit": 2591,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 69,
+     "commit": 2610,
+     "window": 161,
+     "kind": "PHASE 16x10t"
+    },
+    {
+     "exec": 70,
+     "commit": 2789,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 71,
+     "commit": 2808,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 72,
+     "commit": 2827,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 73,
+     "commit": 2846,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 74,
+     "commit": 2865,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 75,
+     "commit": 2884,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 76,
+     "commit": 2903,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 77,
+     "commit": 2922,
+     "window": 161,
+     "kind": "PHASE 16x10t"
+    },
+    {
+     "exec": 78,
+     "commit": 3101,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 79,
+     "commit": 3120,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 80,
+     "commit": 3139,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 81,
+     "commit": 3158,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 82,
+     "commit": 3177,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 83,
+     "commit": 3196,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 84,
+     "commit": 3215,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 85,
+     "commit": 3234,
+     "window": 161,
+     "kind": "PHASE 16x10t"
+    },
+    {
+     "exec": 86,
+     "commit": 3413,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 87,
+     "commit": 3432,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 88,
+     "commit": 3451,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 89,
+     "commit": 3470,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 90,
+     "commit": 3489,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 91,
+     "commit": 3508,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 92,
+     "commit": 3527,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 93,
+     "commit": 3546,
+     "window": 161,
+     "kind": "PHASE 16x10t"
+    },
+    {
+     "exec": 94,
+     "commit": 3725,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 95,
+     "commit": 3744,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 96,
+     "commit": 3763,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 97,
+     "commit": 3782,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 98,
+     "commit": 3801,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 99,
+     "commit": 3820,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 100,
+     "commit": 3839,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 101,
+     "commit": 3858,
+     "window": 161,
+     "kind": "PHASE 16x10t"
+    },
+    {
+     "exec": 102,
+     "commit": 4037,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 103,
+     "commit": 4056,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 104,
+     "commit": 4075,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 105,
+     "commit": 4094,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 106,
+     "commit": 4113,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 107,
+     "commit": 4132,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 108,
+     "commit": 4151,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 109,
+     "commit": 4170,
+     "window": 161,
+     "kind": "PHASE 16x10t"
+    },
+    {
+     "exec": 110,
+     "commit": 4349,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 111,
+     "commit": 4368,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 112,
+     "commit": 4387,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 113,
+     "commit": 4406,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 114,
+     "commit": 4425,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 115,
+     "commit": 4444,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 116,
+     "commit": 4463,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 117,
+     "commit": 4482,
+     "window": 161,
+     "kind": "PHASE 16x10t"
+    },
+    {
+     "exec": 118,
+     "commit": 4661,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 119,
+     "commit": 4680,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 120,
+     "commit": 4699,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 121,
+     "commit": 4718,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 122,
+     "commit": 4737,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 123,
+     "commit": 4756,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 124,
+     "commit": 4775,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 125,
+     "commit": 4794,
+     "window": 161,
+     "kind": "PHASE 16x10t"
+    },
+    {
+     "exec": 126,
+     "commit": 4973,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 127,
+     "commit": 4992,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 128,
+     "commit": 5011,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 129,
+     "commit": 5030,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 130,
+     "commit": 5049,
+     "window": 1,
+     "kind": "ROW 19t"
+    }
+   ],
+   "closing": "19 + sum(window+18) = 5049 = measured",
+   "closes_exactly": true,
+   "structure": {
+    "pre": 5,
+    "unit": 8,
+    "n_units": 15,
+    "tail": 6
+   }
+  },
+  "spi-m1": {
+   "ref": "G4.02 s2-mode1-16",
+   "run_ticks": 5049,
+   "reason": "01",
+   "n_row_executions": 131,
+   "rows": [
+    {
+     "exec": 0,
+     "commit": 19,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 1,
+     "commit": 38,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 2,
+     "commit": 57,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 3,
+     "commit": 76,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 4,
+     "commit": 95,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 5,
+     "commit": 114,
+     "window": 161,
+     "kind": "PHASE 16x10t"
+    },
+    {
+     "exec": 6,
+     "commit": 293,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 7,
+     "commit": 312,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 8,
+     "commit": 331,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 9,
+     "commit": 350,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 10,
+     "commit": 369,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 11,
+     "commit": 388,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 12,
+     "commit": 407,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 13,
+     "commit": 426,
+     "window": 161,
+     "kind": "PHASE 16x10t"
+    },
+    {
+     "exec": 14,
+     "commit": 605,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 15,
+     "commit": 624,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 16,
+     "commit": 643,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 17,
+     "commit": 662,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 18,
+     "commit": 681,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 19,
+     "commit": 700,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 20,
+     "commit": 719,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 21,
+     "commit": 738,
+     "window": 161,
+     "kind": "PHASE 16x10t"
+    },
+    {
+     "exec": 22,
+     "commit": 917,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 23,
+     "commit": 936,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 24,
+     "commit": 955,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 25,
+     "commit": 974,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 26,
+     "commit": 993,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 27,
+     "commit": 1012,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 28,
+     "commit": 1031,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 29,
+     "commit": 1050,
+     "window": 161,
+     "kind": "PHASE 16x10t"
+    },
+    {
+     "exec": 30,
+     "commit": 1229,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 31,
+     "commit": 1248,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 32,
+     "commit": 1267,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 33,
+     "commit": 1286,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 34,
+     "commit": 1305,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 35,
+     "commit": 1324,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 36,
+     "commit": 1343,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 37,
+     "commit": 1362,
+     "window": 161,
+     "kind": "PHASE 16x10t"
+    },
+    {
+     "exec": 38,
+     "commit": 1541,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 39,
+     "commit": 1560,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 40,
+     "commit": 1579,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 41,
+     "commit": 1598,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 42,
+     "commit": 1617,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 43,
+     "commit": 1636,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 44,
+     "commit": 1655,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 45,
+     "commit": 1674,
+     "window": 161,
+     "kind": "PHASE 16x10t"
+    },
+    {
+     "exec": 46,
+     "commit": 1853,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 47,
+     "commit": 1872,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 48,
+     "commit": 1891,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 49,
+     "commit": 1910,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 50,
+     "commit": 1929,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 51,
+     "commit": 1948,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 52,
+     "commit": 1967,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 53,
+     "commit": 1986,
+     "window": 161,
+     "kind": "PHASE 16x10t"
+    },
+    {
+     "exec": 54,
+     "commit": 2165,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 55,
+     "commit": 2184,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 56,
+     "commit": 2203,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 57,
+     "commit": 2222,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 58,
+     "commit": 2241,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 59,
+     "commit": 2260,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 60,
+     "commit": 2279,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 61,
+     "commit": 2298,
+     "window": 161,
+     "kind": "PHASE 16x10t"
+    },
+    {
+     "exec": 62,
+     "commit": 2477,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 63,
+     "commit": 2496,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 64,
+     "commit": 2515,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 65,
+     "commit": 2534,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 66,
+     "commit": 2553,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 67,
+     "commit": 2572,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 68,
+     "commit": 2591,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 69,
+     "commit": 2610,
+     "window": 161,
+     "kind": "PHASE 16x10t"
+    },
+    {
+     "exec": 70,
+     "commit": 2789,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 71,
+     "commit": 2808,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 72,
+     "commit": 2827,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 73,
+     "commit": 2846,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 74,
+     "commit": 2865,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 75,
+     "commit": 2884,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 76,
+     "commit": 2903,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 77,
+     "commit": 2922,
+     "window": 161,
+     "kind": "PHASE 16x10t"
+    },
+    {
+     "exec": 78,
+     "commit": 3101,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 79,
+     "commit": 3120,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 80,
+     "commit": 3139,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 81,
+     "commit": 3158,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 82,
+     "commit": 3177,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 83,
+     "commit": 3196,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 84,
+     "commit": 3215,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 85,
+     "commit": 3234,
+     "window": 161,
+     "kind": "PHASE 16x10t"
+    },
+    {
+     "exec": 86,
+     "commit": 3413,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 87,
+     "commit": 3432,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 88,
+     "commit": 3451,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 89,
+     "commit": 3470,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 90,
+     "commit": 3489,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 91,
+     "commit": 3508,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 92,
+     "commit": 3527,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 93,
+     "commit": 3546,
+     "window": 161,
+     "kind": "PHASE 16x10t"
+    },
+    {
+     "exec": 94,
+     "commit": 3725,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 95,
+     "commit": 3744,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 96,
+     "commit": 3763,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 97,
+     "commit": 3782,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 98,
+     "commit": 3801,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 99,
+     "commit": 3820,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 100,
+     "commit": 3839,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 101,
+     "commit": 3858,
+     "window": 161,
+     "kind": "PHASE 16x10t"
+    },
+    {
+     "exec": 102,
+     "commit": 4037,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 103,
+     "commit": 4056,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 104,
+     "commit": 4075,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 105,
+     "commit": 4094,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 106,
+     "commit": 4113,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 107,
+     "commit": 4132,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 108,
+     "commit": 4151,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 109,
+     "commit": 4170,
+     "window": 161,
+     "kind": "PHASE 16x10t"
+    },
+    {
+     "exec": 110,
+     "commit": 4349,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 111,
+     "commit": 4368,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 112,
+     "commit": 4387,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 113,
+     "commit": 4406,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 114,
+     "commit": 4425,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 115,
+     "commit": 4444,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 116,
+     "commit": 4463,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 117,
+     "commit": 4482,
+     "window": 161,
+     "kind": "PHASE 16x10t"
+    },
+    {
+     "exec": 118,
+     "commit": 4661,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 119,
+     "commit": 4680,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 120,
+     "commit": 4699,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 121,
+     "commit": 4718,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 122,
+     "commit": 4737,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 123,
+     "commit": 4756,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 124,
+     "commit": 4775,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 125,
+     "commit": 4794,
+     "window": 161,
+     "kind": "PHASE 16x10t"
+    },
+    {
+     "exec": 126,
+     "commit": 4973,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 127,
+     "commit": 4992,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 128,
+     "commit": 5011,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 129,
+     "commit": 5030,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 130,
+     "commit": 5049,
+     "window": 1,
+     "kind": "ROW 19t"
+    }
+   ],
+   "closing": "19 + sum(window+18) = 5049 = measured",
+   "closes_exactly": true,
+   "structure": {
+    "pre": 5,
+    "unit": 8,
+    "n_units": 15,
+    "tail": 6
+   }
+  },
+  "spi-m2": {
+   "ref": "G4.02 s3-mode2-16",
+   "run_ticks": 5353,
+   "reason": "01",
+   "n_row_executions": 147,
+   "rows": [
+    {
+     "exec": 0,
+     "commit": 19,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 1,
+     "commit": 38,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 2,
+     "commit": 57,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 3,
+     "commit": 76,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 4,
+     "commit": 95,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 5,
+     "commit": 114,
+     "window": 161,
+     "kind": "PHASE 16x10t"
+    },
+    {
+     "exec": 6,
+     "commit": 293,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 7,
+     "commit": 312,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 8,
+     "commit": 331,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 9,
+     "commit": 350,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 10,
+     "commit": 369,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 11,
+     "commit": 388,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 12,
+     "commit": 407,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 13,
+     "commit": 426,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 14,
+     "commit": 445,
+     "window": 161,
+     "kind": "PHASE 16x10t"
+    },
+    {
+     "exec": 15,
+     "commit": 624,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 16,
+     "commit": 643,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 17,
+     "commit": 662,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 18,
+     "commit": 681,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 19,
+     "commit": 700,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 20,
+     "commit": 719,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 21,
+     "commit": 738,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 22,
+     "commit": 757,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 23,
+     "commit": 776,
+     "window": 161,
+     "kind": "PHASE 16x10t"
+    },
+    {
+     "exec": 24,
+     "commit": 955,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 25,
+     "commit": 974,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 26,
+     "commit": 993,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 27,
+     "commit": 1012,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 28,
+     "commit": 1031,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 29,
+     "commit": 1050,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 30,
+     "commit": 1069,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 31,
+     "commit": 1088,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 32,
+     "commit": 1107,
+     "window": 161,
+     "kind": "PHASE 16x10t"
+    },
+    {
+     "exec": 33,
+     "commit": 1286,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 34,
+     "commit": 1305,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 35,
+     "commit": 1324,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 36,
+     "commit": 1343,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 37,
+     "commit": 1362,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 38,
+     "commit": 1381,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 39,
+     "commit": 1400,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 40,
+     "commit": 1419,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 41,
+     "commit": 1438,
+     "window": 161,
+     "kind": "PHASE 16x10t"
+    },
+    {
+     "exec": 42,
+     "commit": 1617,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 43,
+     "commit": 1636,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 44,
+     "commit": 1655,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 45,
+     "commit": 1674,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 46,
+     "commit": 1693,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 47,
+     "commit": 1712,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 48,
+     "commit": 1731,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 49,
+     "commit": 1750,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 50,
+     "commit": 1769,
+     "window": 161,
+     "kind": "PHASE 16x10t"
+    },
+    {
+     "exec": 51,
+     "commit": 1948,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 52,
+     "commit": 1967,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 53,
+     "commit": 1986,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 54,
+     "commit": 2005,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 55,
+     "commit": 2024,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 56,
+     "commit": 2043,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 57,
+     "commit": 2062,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 58,
+     "commit": 2081,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 59,
+     "commit": 2100,
+     "window": 161,
+     "kind": "PHASE 16x10t"
+    },
+    {
+     "exec": 60,
+     "commit": 2279,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 61,
+     "commit": 2298,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 62,
+     "commit": 2317,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 63,
+     "commit": 2336,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 64,
+     "commit": 2355,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 65,
+     "commit": 2374,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 66,
+     "commit": 2393,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 67,
+     "commit": 2412,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 68,
+     "commit": 2431,
+     "window": 161,
+     "kind": "PHASE 16x10t"
+    },
+    {
+     "exec": 69,
+     "commit": 2610,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 70,
+     "commit": 2629,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 71,
+     "commit": 2648,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 72,
+     "commit": 2667,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 73,
+     "commit": 2686,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 74,
+     "commit": 2705,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 75,
+     "commit": 2724,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 76,
+     "commit": 2743,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 77,
+     "commit": 2762,
+     "window": 161,
+     "kind": "PHASE 16x10t"
+    },
+    {
+     "exec": 78,
+     "commit": 2941,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 79,
+     "commit": 2960,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 80,
+     "commit": 2979,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 81,
+     "commit": 2998,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 82,
+     "commit": 3017,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 83,
+     "commit": 3036,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 84,
+     "commit": 3055,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 85,
+     "commit": 3074,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 86,
+     "commit": 3093,
+     "window": 161,
+     "kind": "PHASE 16x10t"
+    },
+    {
+     "exec": 87,
+     "commit": 3272,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 88,
+     "commit": 3291,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 89,
+     "commit": 3310,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 90,
+     "commit": 3329,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 91,
+     "commit": 3348,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 92,
+     "commit": 3367,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 93,
+     "commit": 3386,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 94,
+     "commit": 3405,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 95,
+     "commit": 3424,
+     "window": 161,
+     "kind": "PHASE 16x10t"
+    },
+    {
+     "exec": 96,
+     "commit": 3603,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 97,
+     "commit": 3622,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 98,
+     "commit": 3641,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 99,
+     "commit": 3660,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 100,
+     "commit": 3679,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 101,
+     "commit": 3698,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 102,
+     "commit": 3717,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 103,
+     "commit": 3736,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 104,
+     "commit": 3755,
+     "window": 161,
+     "kind": "PHASE 16x10t"
+    },
+    {
+     "exec": 105,
+     "commit": 3934,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 106,
+     "commit": 3953,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 107,
+     "commit": 3972,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 108,
+     "commit": 3991,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 109,
+     "commit": 4010,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 110,
+     "commit": 4029,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 111,
+     "commit": 4048,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 112,
+     "commit": 4067,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 113,
+     "commit": 4086,
+     "window": 161,
+     "kind": "PHASE 16x10t"
+    },
+    {
+     "exec": 114,
+     "commit": 4265,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 115,
+     "commit": 4284,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 116,
+     "commit": 4303,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 117,
+     "commit": 4322,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 118,
+     "commit": 4341,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 119,
+     "commit": 4360,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 120,
+     "commit": 4379,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 121,
+     "commit": 4398,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 122,
+     "commit": 4417,
+     "window": 161,
+     "kind": "PHASE 16x10t"
+    },
+    {
+     "exec": 123,
+     "commit": 4596,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 124,
+     "commit": 4615,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 125,
+     "commit": 4634,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 126,
+     "commit": 4653,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 127,
+     "commit": 4672,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 128,
+     "commit": 4691,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 129,
+     "commit": 4710,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 130,
+     "commit": 4729,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 131,
+     "commit": 4748,
+     "window": 161,
+     "kind": "PHASE 16x10t"
+    },
+    {
+     "exec": 132,
+     "commit": 4927,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 133,
+     "commit": 4946,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 134,
+     "commit": 4965,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 135,
+     "commit": 4984,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 136,
+     "commit": 5003,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 137,
+     "commit": 5022,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 138,
+     "commit": 5041,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 139,
+     "commit": 5060,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 140,
+     "commit": 5079,
+     "window": 161,
+     "kind": "PHASE 16x10t"
+    },
+    {
+     "exec": 141,
+     "commit": 5258,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 142,
+     "commit": 5277,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 143,
+     "commit": 5296,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 144,
+     "commit": 5315,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 145,
+     "commit": 5334,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 146,
+     "commit": 5353,
+     "window": 1,
+     "kind": "ROW 19t"
+    }
+   ],
+   "closing": "19 + sum(window+18) = 5353 = measured",
+   "closes_exactly": true,
+   "structure": {
+    "pre": 5,
+    "unit": 9,
+    "n_units": 15,
+    "tail": 7
+   }
+  },
+  "spi-m3": {
+   "ref": "G4.02 s4-mode3-16",
+   "run_ticks": 5049,
+   "reason": "01",
+   "n_row_executions": 131,
+   "rows": [
+    {
+     "exec": 0,
+     "commit": 19,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 1,
+     "commit": 38,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 2,
+     "commit": 57,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 3,
+     "commit": 76,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 4,
+     "commit": 95,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 5,
+     "commit": 114,
+     "window": 161,
+     "kind": "PHASE 16x10t"
+    },
+    {
+     "exec": 6,
+     "commit": 293,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 7,
+     "commit": 312,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 8,
+     "commit": 331,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 9,
+     "commit": 350,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 10,
+     "commit": 369,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 11,
+     "commit": 388,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 12,
+     "commit": 407,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 13,
+     "commit": 426,
+     "window": 161,
+     "kind": "PHASE 16x10t"
+    },
+    {
+     "exec": 14,
+     "commit": 605,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 15,
+     "commit": 624,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 16,
+     "commit": 643,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 17,
+     "commit": 662,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 18,
+     "commit": 681,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 19,
+     "commit": 700,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 20,
+     "commit": 719,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 21,
+     "commit": 738,
+     "window": 161,
+     "kind": "PHASE 16x10t"
+    },
+    {
+     "exec": 22,
+     "commit": 917,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 23,
+     "commit": 936,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 24,
+     "commit": 955,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 25,
+     "commit": 974,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 26,
+     "commit": 993,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 27,
+     "commit": 1012,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 28,
+     "commit": 1031,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 29,
+     "commit": 1050,
+     "window": 161,
+     "kind": "PHASE 16x10t"
+    },
+    {
+     "exec": 30,
+     "commit": 1229,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 31,
+     "commit": 1248,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 32,
+     "commit": 1267,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 33,
+     "commit": 1286,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 34,
+     "commit": 1305,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 35,
+     "commit": 1324,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 36,
+     "commit": 1343,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 37,
+     "commit": 1362,
+     "window": 161,
+     "kind": "PHASE 16x10t"
+    },
+    {
+     "exec": 38,
+     "commit": 1541,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 39,
+     "commit": 1560,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 40,
+     "commit": 1579,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 41,
+     "commit": 1598,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 42,
+     "commit": 1617,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 43,
+     "commit": 1636,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 44,
+     "commit": 1655,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 45,
+     "commit": 1674,
+     "window": 161,
+     "kind": "PHASE 16x10t"
+    },
+    {
+     "exec": 46,
+     "commit": 1853,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 47,
+     "commit": 1872,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 48,
+     "commit": 1891,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 49,
+     "commit": 1910,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 50,
+     "commit": 1929,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 51,
+     "commit": 1948,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 52,
+     "commit": 1967,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 53,
+     "commit": 1986,
+     "window": 161,
+     "kind": "PHASE 16x10t"
+    },
+    {
+     "exec": 54,
+     "commit": 2165,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 55,
+     "commit": 2184,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 56,
+     "commit": 2203,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 57,
+     "commit": 2222,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 58,
+     "commit": 2241,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 59,
+     "commit": 2260,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 60,
+     "commit": 2279,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 61,
+     "commit": 2298,
+     "window": 161,
+     "kind": "PHASE 16x10t"
+    },
+    {
+     "exec": 62,
+     "commit": 2477,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 63,
+     "commit": 2496,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 64,
+     "commit": 2515,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 65,
+     "commit": 2534,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 66,
+     "commit": 2553,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 67,
+     "commit": 2572,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 68,
+     "commit": 2591,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 69,
+     "commit": 2610,
+     "window": 161,
+     "kind": "PHASE 16x10t"
+    },
+    {
+     "exec": 70,
+     "commit": 2789,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 71,
+     "commit": 2808,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 72,
+     "commit": 2827,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 73,
+     "commit": 2846,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 74,
+     "commit": 2865,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 75,
+     "commit": 2884,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 76,
+     "commit": 2903,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 77,
+     "commit": 2922,
+     "window": 161,
+     "kind": "PHASE 16x10t"
+    },
+    {
+     "exec": 78,
+     "commit": 3101,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 79,
+     "commit": 3120,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 80,
+     "commit": 3139,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 81,
+     "commit": 3158,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 82,
+     "commit": 3177,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 83,
+     "commit": 3196,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 84,
+     "commit": 3215,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 85,
+     "commit": 3234,
+     "window": 161,
+     "kind": "PHASE 16x10t"
+    },
+    {
+     "exec": 86,
+     "commit": 3413,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 87,
+     "commit": 3432,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 88,
+     "commit": 3451,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 89,
+     "commit": 3470,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 90,
+     "commit": 3489,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 91,
+     "commit": 3508,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 92,
+     "commit": 3527,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 93,
+     "commit": 3546,
+     "window": 161,
+     "kind": "PHASE 16x10t"
+    },
+    {
+     "exec": 94,
+     "commit": 3725,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 95,
+     "commit": 3744,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 96,
+     "commit": 3763,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 97,
+     "commit": 3782,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 98,
+     "commit": 3801,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 99,
+     "commit": 3820,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 100,
+     "commit": 3839,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 101,
+     "commit": 3858,
+     "window": 161,
+     "kind": "PHASE 16x10t"
+    },
+    {
+     "exec": 102,
+     "commit": 4037,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 103,
+     "commit": 4056,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 104,
+     "commit": 4075,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 105,
+     "commit": 4094,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 106,
+     "commit": 4113,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 107,
+     "commit": 4132,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 108,
+     "commit": 4151,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 109,
+     "commit": 4170,
+     "window": 161,
+     "kind": "PHASE 16x10t"
+    },
+    {
+     "exec": 110,
+     "commit": 4349,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 111,
+     "commit": 4368,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 112,
+     "commit": 4387,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 113,
+     "commit": 4406,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 114,
+     "commit": 4425,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 115,
+     "commit": 4444,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 116,
+     "commit": 4463,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 117,
+     "commit": 4482,
+     "window": 161,
+     "kind": "PHASE 16x10t"
+    },
+    {
+     "exec": 118,
+     "commit": 4661,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 119,
+     "commit": 4680,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 120,
+     "commit": 4699,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 121,
+     "commit": 4718,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 122,
+     "commit": 4737,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 123,
+     "commit": 4756,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 124,
+     "commit": 4775,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 125,
+     "commit": 4794,
+     "window": 161,
+     "kind": "PHASE 16x10t"
+    },
+    {
+     "exec": 126,
+     "commit": 4973,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 127,
+     "commit": 4992,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 128,
+     "commit": 5011,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 129,
+     "commit": 5030,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 130,
+     "commit": 5049,
+     "window": 1,
+     "kind": "ROW 19t"
+    }
+   ],
+   "closing": "19 + sum(window+18) = 5049 = measured",
+   "closes_exactly": true,
+   "structure": {
+    "pre": 5,
+    "unit": 8,
+    "n_units": 15,
+    "tail": 6
+   }
+  },
+  "i2c-w100": {
+   "ref": "G4.03 s1-i2c100-w16",
+   "run_ticks": 27971,
+   "reason": "01",
+   "n_row_executions": 121,
+   "rows": [
+    {
+     "exec": 0,
+     "commit": 19,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 1,
+     "commit": 38,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 2,
+     "commit": 57,
+     "window": 3,
+     "kind": "BYTE-lit 21t"
+    },
+    {
+     "exec": 3,
+     "commit": 78,
+     "window": 3,
+     "kind": "BYTE-lit 21t"
+    },
+    {
+     "exec": 4,
+     "commit": 99,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 5,
+     "commit": 118,
+     "window": 5,
+     "kind": "BYTE-TX 23t"
+    },
+    {
+     "exec": 6,
+     "commit": 141,
+     "window": 1601,
+     "kind": "PHASE 16x100t"
+    },
+    {
+     "exec": 7,
+     "commit": 1760,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 8,
+     "commit": 1779,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 9,
+     "commit": 1798,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 10,
+     "commit": 1817,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 11,
+     "commit": 1836,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 12,
+     "commit": 1855,
+     "window": 5,
+     "kind": "BYTE-TX 23t"
+    },
+    {
+     "exec": 13,
+     "commit": 1878,
+     "window": 1601,
+     "kind": "PHASE 16x100t"
+    },
+    {
+     "exec": 14,
+     "commit": 3497,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 15,
+     "commit": 3516,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 16,
+     "commit": 3535,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 17,
+     "commit": 3554,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 18,
+     "commit": 3573,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 19,
+     "commit": 3592,
+     "window": 5,
+     "kind": "BYTE-TX 23t"
+    },
+    {
+     "exec": 20,
+     "commit": 3615,
+     "window": 1601,
+     "kind": "PHASE 16x100t"
+    },
+    {
+     "exec": 21,
+     "commit": 5234,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 22,
+     "commit": 5253,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 23,
+     "commit": 5272,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 24,
+     "commit": 5291,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 25,
+     "commit": 5310,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 26,
+     "commit": 5329,
+     "window": 5,
+     "kind": "BYTE-TX 23t"
+    },
+    {
+     "exec": 27,
+     "commit": 5352,
+     "window": 1601,
+     "kind": "PHASE 16x100t"
+    },
+    {
+     "exec": 28,
+     "commit": 6971,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 29,
+     "commit": 6990,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 30,
+     "commit": 7009,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 31,
+     "commit": 7028,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 32,
+     "commit": 7047,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 33,
+     "commit": 7066,
+     "window": 5,
+     "kind": "BYTE-TX 23t"
+    },
+    {
+     "exec": 34,
+     "commit": 7089,
+     "window": 1601,
+     "kind": "PHASE 16x100t"
+    },
+    {
+     "exec": 35,
+     "commit": 8708,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 36,
+     "commit": 8727,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 37,
+     "commit": 8746,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 38,
+     "commit": 8765,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 39,
+     "commit": 8784,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 40,
+     "commit": 8803,
+     "window": 5,
+     "kind": "BYTE-TX 23t"
+    },
+    {
+     "exec": 41,
+     "commit": 8826,
+     "window": 1601,
+     "kind": "PHASE 16x100t"
+    },
+    {
+     "exec": 42,
+     "commit": 10445,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 43,
+     "commit": 10464,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 44,
+     "commit": 10483,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 45,
+     "commit": 10502,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 46,
+     "commit": 10521,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 47,
+     "commit": 10540,
+     "window": 5,
+     "kind": "BYTE-TX 23t"
+    },
+    {
+     "exec": 48,
+     "commit": 10563,
+     "window": 1601,
+     "kind": "PHASE 16x100t"
+    },
+    {
+     "exec": 49,
+     "commit": 12182,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 50,
+     "commit": 12201,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 51,
+     "commit": 12220,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 52,
+     "commit": 12239,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 53,
+     "commit": 12258,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 54,
+     "commit": 12277,
+     "window": 5,
+     "kind": "BYTE-TX 23t"
+    },
+    {
+     "exec": 55,
+     "commit": 12300,
+     "window": 1601,
+     "kind": "PHASE 16x100t"
+    },
+    {
+     "exec": 56,
+     "commit": 13919,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 57,
+     "commit": 13938,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 58,
+     "commit": 13957,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 59,
+     "commit": 13976,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 60,
+     "commit": 13995,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 61,
+     "commit": 14014,
+     "window": 5,
+     "kind": "BYTE-TX 23t"
+    },
+    {
+     "exec": 62,
+     "commit": 14037,
+     "window": 1601,
+     "kind": "PHASE 16x100t"
+    },
+    {
+     "exec": 63,
+     "commit": 15656,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 64,
+     "commit": 15675,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 65,
+     "commit": 15694,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 66,
+     "commit": 15713,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 67,
+     "commit": 15732,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 68,
+     "commit": 15751,
+     "window": 5,
+     "kind": "BYTE-TX 23t"
+    },
+    {
+     "exec": 69,
+     "commit": 15774,
+     "window": 1601,
+     "kind": "PHASE 16x100t"
+    },
+    {
+     "exec": 70,
+     "commit": 17393,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 71,
+     "commit": 17412,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 72,
+     "commit": 17431,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 73,
+     "commit": 17450,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 74,
+     "commit": 17469,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 75,
+     "commit": 17488,
+     "window": 5,
+     "kind": "BYTE-TX 23t"
+    },
+    {
+     "exec": 76,
+     "commit": 17511,
+     "window": 1601,
+     "kind": "PHASE 16x100t"
+    },
+    {
+     "exec": 77,
+     "commit": 19130,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 78,
+     "commit": 19149,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 79,
+     "commit": 19168,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 80,
+     "commit": 19187,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 81,
+     "commit": 19206,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 82,
+     "commit": 19225,
+     "window": 5,
+     "kind": "BYTE-TX 23t"
+    },
+    {
+     "exec": 83,
+     "commit": 19248,
+     "window": 1601,
+     "kind": "PHASE 16x100t"
+    },
+    {
+     "exec": 84,
+     "commit": 20867,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 85,
+     "commit": 20886,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 86,
+     "commit": 20905,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 87,
+     "commit": 20924,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 88,
+     "commit": 20943,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 89,
+     "commit": 20962,
+     "window": 5,
+     "kind": "BYTE-TX 23t"
+    },
+    {
+     "exec": 90,
+     "commit": 20985,
+     "window": 1601,
+     "kind": "PHASE 16x100t"
+    },
+    {
+     "exec": 91,
+     "commit": 22604,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 92,
+     "commit": 22623,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 93,
+     "commit": 22642,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 94,
+     "commit": 22661,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 95,
+     "commit": 22680,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 96,
+     "commit": 22699,
+     "window": 5,
+     "kind": "BYTE-TX 23t"
+    },
+    {
+     "exec": 97,
+     "commit": 22722,
+     "window": 1601,
+     "kind": "PHASE 16x100t"
+    },
+    {
+     "exec": 98,
+     "commit": 24341,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 99,
+     "commit": 24360,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 100,
+     "commit": 24379,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 101,
+     "commit": 24398,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 102,
+     "commit": 24417,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 103,
+     "commit": 24436,
+     "window": 5,
+     "kind": "BYTE-TX 23t"
+    },
+    {
+     "exec": 104,
+     "commit": 24459,
+     "window": 1601,
+     "kind": "PHASE 16x100t"
+    },
+    {
+     "exec": 105,
+     "commit": 26078,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 106,
+     "commit": 26097,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 107,
+     "commit": 26116,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 108,
+     "commit": 26135,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 109,
+     "commit": 26154,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 110,
+     "commit": 26173,
+     "window": 5,
+     "kind": "BYTE-TX 23t"
+    },
+    {
+     "exec": 111,
+     "commit": 26196,
+     "window": 1601,
+     "kind": "PHASE 16x100t"
+    },
+    {
+     "exec": 112,
+     "commit": 27815,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 113,
+     "commit": 27834,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 114,
+     "commit": 27853,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 115,
+     "commit": 27872,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 116,
+     "commit": 27891,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 117,
+     "commit": 27910,
+     "window": 3,
+     "kind": "BYTE-lit 21t"
+    },
+    {
+     "exec": 118,
+     "commit": 27931,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 119,
+     "commit": 27950,
+     "window": 3,
+     "kind": "BYTE-lit 21t"
+    },
+    {
+     "exec": 120,
+     "commit": 27971,
+     "window": 1,
+     "kind": "ROW 19t"
+    }
+   ],
+   "closing": "19 + sum(window+18) = 27971 = measured",
+   "closes_exactly": true,
+   "structure": {
+    "pre": 5,
+    "unit": 7,
+    "n_units": 16,
+    "tail": 4
+   }
+  },
+  "i2c-w400": {
+   "ref": "G4.03 s2-i2c400-w16",
+   "run_ticks": 8771,
+   "reason": "01",
+   "n_row_executions": 121,
+   "rows": [
+    {
+     "exec": 0,
+     "commit": 19,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 1,
+     "commit": 38,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 2,
+     "commit": 57,
+     "window": 3,
+     "kind": "BYTE-lit 21t"
+    },
+    {
+     "exec": 3,
+     "commit": 78,
+     "window": 3,
+     "kind": "BYTE-lit 21t"
+    },
+    {
+     "exec": 4,
+     "commit": 99,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 5,
+     "commit": 118,
+     "window": 5,
+     "kind": "BYTE-TX 23t"
+    },
+    {
+     "exec": 6,
+     "commit": 141,
+     "window": 401,
+     "kind": "PHASE 16x25t"
+    },
+    {
+     "exec": 7,
+     "commit": 560,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 8,
+     "commit": 579,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 9,
+     "commit": 598,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 10,
+     "commit": 617,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 11,
+     "commit": 636,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 12,
+     "commit": 655,
+     "window": 5,
+     "kind": "BYTE-TX 23t"
+    },
+    {
+     "exec": 13,
+     "commit": 678,
+     "window": 401,
+     "kind": "PHASE 16x25t"
+    },
+    {
+     "exec": 14,
+     "commit": 1097,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 15,
+     "commit": 1116,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 16,
+     "commit": 1135,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 17,
+     "commit": 1154,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 18,
+     "commit": 1173,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 19,
+     "commit": 1192,
+     "window": 5,
+     "kind": "BYTE-TX 23t"
+    },
+    {
+     "exec": 20,
+     "commit": 1215,
+     "window": 401,
+     "kind": "PHASE 16x25t"
+    },
+    {
+     "exec": 21,
+     "commit": 1634,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 22,
+     "commit": 1653,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 23,
+     "commit": 1672,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 24,
+     "commit": 1691,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 25,
+     "commit": 1710,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 26,
+     "commit": 1729,
+     "window": 5,
+     "kind": "BYTE-TX 23t"
+    },
+    {
+     "exec": 27,
+     "commit": 1752,
+     "window": 401,
+     "kind": "PHASE 16x25t"
+    },
+    {
+     "exec": 28,
+     "commit": 2171,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 29,
+     "commit": 2190,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 30,
+     "commit": 2209,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 31,
+     "commit": 2228,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 32,
+     "commit": 2247,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 33,
+     "commit": 2266,
+     "window": 5,
+     "kind": "BYTE-TX 23t"
+    },
+    {
+     "exec": 34,
+     "commit": 2289,
+     "window": 401,
+     "kind": "PHASE 16x25t"
+    },
+    {
+     "exec": 35,
+     "commit": 2708,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 36,
+     "commit": 2727,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 37,
+     "commit": 2746,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 38,
+     "commit": 2765,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 39,
+     "commit": 2784,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 40,
+     "commit": 2803,
+     "window": 5,
+     "kind": "BYTE-TX 23t"
+    },
+    {
+     "exec": 41,
+     "commit": 2826,
+     "window": 401,
+     "kind": "PHASE 16x25t"
+    },
+    {
+     "exec": 42,
+     "commit": 3245,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 43,
+     "commit": 3264,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 44,
+     "commit": 3283,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 45,
+     "commit": 3302,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 46,
+     "commit": 3321,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 47,
+     "commit": 3340,
+     "window": 5,
+     "kind": "BYTE-TX 23t"
+    },
+    {
+     "exec": 48,
+     "commit": 3363,
+     "window": 401,
+     "kind": "PHASE 16x25t"
+    },
+    {
+     "exec": 49,
+     "commit": 3782,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 50,
+     "commit": 3801,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 51,
+     "commit": 3820,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 52,
+     "commit": 3839,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 53,
+     "commit": 3858,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 54,
+     "commit": 3877,
+     "window": 5,
+     "kind": "BYTE-TX 23t"
+    },
+    {
+     "exec": 55,
+     "commit": 3900,
+     "window": 401,
+     "kind": "PHASE 16x25t"
+    },
+    {
+     "exec": 56,
+     "commit": 4319,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 57,
+     "commit": 4338,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 58,
+     "commit": 4357,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 59,
+     "commit": 4376,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 60,
+     "commit": 4395,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 61,
+     "commit": 4414,
+     "window": 5,
+     "kind": "BYTE-TX 23t"
+    },
+    {
+     "exec": 62,
+     "commit": 4437,
+     "window": 401,
+     "kind": "PHASE 16x25t"
+    },
+    {
+     "exec": 63,
+     "commit": 4856,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 64,
+     "commit": 4875,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 65,
+     "commit": 4894,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 66,
+     "commit": 4913,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 67,
+     "commit": 4932,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 68,
+     "commit": 4951,
+     "window": 5,
+     "kind": "BYTE-TX 23t"
+    },
+    {
+     "exec": 69,
+     "commit": 4974,
+     "window": 401,
+     "kind": "PHASE 16x25t"
+    },
+    {
+     "exec": 70,
+     "commit": 5393,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 71,
+     "commit": 5412,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 72,
+     "commit": 5431,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 73,
+     "commit": 5450,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 74,
+     "commit": 5469,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 75,
+     "commit": 5488,
+     "window": 5,
+     "kind": "BYTE-TX 23t"
+    },
+    {
+     "exec": 76,
+     "commit": 5511,
+     "window": 401,
+     "kind": "PHASE 16x25t"
+    },
+    {
+     "exec": 77,
+     "commit": 5930,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 78,
+     "commit": 5949,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 79,
+     "commit": 5968,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 80,
+     "commit": 5987,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 81,
+     "commit": 6006,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 82,
+     "commit": 6025,
+     "window": 5,
+     "kind": "BYTE-TX 23t"
+    },
+    {
+     "exec": 83,
+     "commit": 6048,
+     "window": 401,
+     "kind": "PHASE 16x25t"
+    },
+    {
+     "exec": 84,
+     "commit": 6467,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 85,
+     "commit": 6486,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 86,
+     "commit": 6505,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 87,
+     "commit": 6524,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 88,
+     "commit": 6543,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 89,
+     "commit": 6562,
+     "window": 5,
+     "kind": "BYTE-TX 23t"
+    },
+    {
+     "exec": 90,
+     "commit": 6585,
+     "window": 401,
+     "kind": "PHASE 16x25t"
+    },
+    {
+     "exec": 91,
+     "commit": 7004,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 92,
+     "commit": 7023,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 93,
+     "commit": 7042,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 94,
+     "commit": 7061,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 95,
+     "commit": 7080,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 96,
+     "commit": 7099,
+     "window": 5,
+     "kind": "BYTE-TX 23t"
+    },
+    {
+     "exec": 97,
+     "commit": 7122,
+     "window": 401,
+     "kind": "PHASE 16x25t"
+    },
+    {
+     "exec": 98,
+     "commit": 7541,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 99,
+     "commit": 7560,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 100,
+     "commit": 7579,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 101,
+     "commit": 7598,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 102,
+     "commit": 7617,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 103,
+     "commit": 7636,
+     "window": 5,
+     "kind": "BYTE-TX 23t"
+    },
+    {
+     "exec": 104,
+     "commit": 7659,
+     "window": 401,
+     "kind": "PHASE 16x25t"
+    },
+    {
+     "exec": 105,
+     "commit": 8078,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 106,
+     "commit": 8097,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 107,
+     "commit": 8116,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 108,
+     "commit": 8135,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 109,
+     "commit": 8154,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 110,
+     "commit": 8173,
+     "window": 5,
+     "kind": "BYTE-TX 23t"
+    },
+    {
+     "exec": 111,
+     "commit": 8196,
+     "window": 401,
+     "kind": "PHASE 16x25t"
+    },
+    {
+     "exec": 112,
+     "commit": 8615,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 113,
+     "commit": 8634,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 114,
+     "commit": 8653,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 115,
+     "commit": 8672,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 116,
+     "commit": 8691,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 117,
+     "commit": 8710,
+     "window": 3,
+     "kind": "BYTE-lit 21t"
+    },
+    {
+     "exec": 118,
+     "commit": 8731,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 119,
+     "commit": 8750,
+     "window": 3,
+     "kind": "BYTE-lit 21t"
+    },
+    {
+     "exec": 120,
+     "commit": 8771,
+     "window": 1,
+     "kind": "ROW 19t"
+    }
+   ],
+   "closing": "19 + sum(window+18) = 8771 = measured",
+   "closes_exactly": true,
+   "structure": {
+    "pre": 5,
+    "unit": 7,
+    "n_units": 16,
+    "tail": 4
+   }
+  },
+  "i2c-rs": {
+   "ref": "G4.03 s5-i2c-rs",
+   "run_ticks": 3499,
+   "reason": "01",
+   "n_row_executions": 15,
+   "rows": [
+    {
+     "exec": 0,
+     "commit": 19,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 1,
+     "commit": 38,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 2,
+     "commit": 57,
+     "window": 5,
+     "kind": "BYTE-TX 23t"
+    },
+    {
+     "exec": 3,
+     "commit": 80,
+     "window": 1601,
+     "kind": "PHASE 16x100t"
+    },
+    {
+     "exec": 4,
+     "commit": 1699,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 5,
+     "commit": 1718,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 6,
+     "commit": 1737,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 7,
+     "commit": 1756,
+     "window": 3,
+     "kind": "BYTE-lit 21t"
+    },
+    {
+     "exec": 8,
+     "commit": 1777,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 9,
+     "commit": 1796,
+     "window": 3,
+     "kind": "BYTE-lit 21t"
+    },
+    {
+     "exec": 10,
+     "commit": 1817,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 11,
+     "commit": 1836,
+     "window": 5,
+     "kind": "BYTE-TX 23t"
+    },
+    {
+     "exec": 12,
+     "commit": 1859,
+     "window": 1601,
+     "kind": "PHASE 16x100t"
+    },
+    {
+     "exec": 13,
+     "commit": 3478,
+     "window": 3,
+     "kind": "BYTE-lit 21t"
+    },
+    {
+     "exec": 14,
+     "commit": 3499,
+     "window": 1,
+     "kind": "ROW 19t"
+    }
+   ],
+   "closing": "19 + sum(window+18) = 3499 = measured",
+   "closes_exactly": true,
+   "structure": {
+    "pre": 15,
+    "unit": 0,
+    "n_units": 0,
+    "tail": 0
+   }
+  },
+  "i2c-stretch-ok": {
+   "ref": "G4.03 s6-i2c-stretch-ok",
+   "run_ticks": 1521,
+   "reason": "01",
+   "n_row_executions": 13,
+   "rows": [
+    {
+     "exec": 0,
+     "commit": 19,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 1,
+     "commit": 38,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 2,
+     "commit": 57,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 3,
+     "commit": 76,
+     "window": 5,
+     "kind": "BYTE-TX 23t"
+    },
+    {
+     "exec": 4,
+     "commit": 99,
+     "window": 401,
+     "kind": "PHASE 16x25t"
+    },
+    {
+     "exec": 5,
+     "commit": 518,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 6,
+     "commit": 537,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 7,
+     "commit": 556,
+     "window": 465,
+     "kind": "WAIT (window 465)"
+    },
+    {
+     "exec": 8,
+     "commit": 1039,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 9,
+     "commit": 1058,
+     "window": 5,
+     "kind": "BYTE-TX 23t"
+    },
+    {
+     "exec": 10,
+     "commit": 1081,
+     "window": 401,
+     "kind": "PHASE 16x25t"
+    },
+    {
+     "exec": 11,
+     "commit": 1500,
+     "window": 3,
+     "kind": "BYTE-lit 21t"
+    },
+    {
+     "exec": 12,
+     "commit": 1521,
+     "window": 1,
+     "kind": "ROW 19t"
+    }
+   ],
+   "closing": "19 + sum(window+18) = 1521 = measured",
+   "closes_exactly": true,
+   "structure": {
+    "pre": 13,
+    "unit": 0,
+    "n_units": 0,
+    "tail": 0
+   }
+  },
+  "i2c-stretch-to": {
+   "ref": "G4.03 s7-i2c-stretch-to",
+   "run_ticks": 100000,
+   "reason": "11",
+   "n_row_executions": 8,
+   "rows": [
+    {
+     "exec": 0,
+     "commit": 19,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 1,
+     "commit": 38,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 2,
+     "commit": 57,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 3,
+     "commit": 76,
+     "window": 5,
+     "kind": "BYTE-TX 23t"
+    },
+    {
+     "exec": 4,
+     "commit": 99,
+     "window": 401,
+     "kind": "PHASE 16x25t"
+    },
+    {
+     "exec": 5,
+     "commit": 518,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 6,
+     "commit": 537,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 7,
+     "commit": 556,
+     "window": 99444,
+     "kind": "WAIT-limit N=99444 (fault at first_fire+N)"
+    }
+   ],
+   "closing": "fault at WAIT limit: last block first_fire=556, N=99444, run_ticks = 556+99444 = 100000",
+   "closes_exactly": true,
+   "structure": {
+    "pre": 8,
+    "unit": 0,
+    "n_units": 0,
+    "tail": 0
+   }
+  },
+  "i2c-r100": {
+   "ref": "G4.03 s8-i2c100-r16",
+   "run_ticks": 27654,
+   "reason": "01",
+   "n_row_executions": 106,
+   "rows": [
+    {
+     "exec": 0,
+     "commit": 19,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 1,
+     "commit": 38,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 2,
+     "commit": 57,
+     "window": 3,
+     "kind": "BYTE-lit 21t"
+    },
+    {
+     "exec": 3,
+     "commit": 78,
+     "window": 3,
+     "kind": "BYTE-lit 21t"
+    },
+    {
+     "exec": 4,
+     "commit": 99,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 5,
+     "commit": 118,
+     "window": 3,
+     "kind": "BYTE-lit 21t"
+    },
+    {
+     "exec": 6,
+     "commit": 139,
+     "window": 1601,
+     "kind": "PHASE 16x100t"
+    },
+    {
+     "exec": 7,
+     "commit": 1758,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 8,
+     "commit": 1777,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 9,
+     "commit": 1796,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 10,
+     "commit": 1815,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 11,
+     "commit": 1834,
+     "window": 3,
+     "kind": "BYTE-lit 21t"
+    },
+    {
+     "exec": 12,
+     "commit": 1855,
+     "window": 1601,
+     "kind": "PHASE 16x100t"
+    },
+    {
+     "exec": 13,
+     "commit": 3474,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 14,
+     "commit": 3493,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 15,
+     "commit": 3512,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 16,
+     "commit": 3531,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 17,
+     "commit": 3550,
+     "window": 3,
+     "kind": "BYTE-lit 21t"
+    },
+    {
+     "exec": 18,
+     "commit": 3571,
+     "window": 1601,
+     "kind": "PHASE 16x100t"
+    },
+    {
+     "exec": 19,
+     "commit": 5190,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 20,
+     "commit": 5209,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 21,
+     "commit": 5228,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 22,
+     "commit": 5247,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 23,
+     "commit": 5266,
+     "window": 3,
+     "kind": "BYTE-lit 21t"
+    },
+    {
+     "exec": 24,
+     "commit": 5287,
+     "window": 1601,
+     "kind": "PHASE 16x100t"
+    },
+    {
+     "exec": 25,
+     "commit": 6906,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 26,
+     "commit": 6925,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 27,
+     "commit": 6944,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 28,
+     "commit": 6963,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 29,
+     "commit": 6982,
+     "window": 3,
+     "kind": "BYTE-lit 21t"
+    },
+    {
+     "exec": 30,
+     "commit": 7003,
+     "window": 1601,
+     "kind": "PHASE 16x100t"
+    },
+    {
+     "exec": 31,
+     "commit": 8622,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 32,
+     "commit": 8641,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 33,
+     "commit": 8660,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 34,
+     "commit": 8679,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 35,
+     "commit": 8698,
+     "window": 3,
+     "kind": "BYTE-lit 21t"
+    },
+    {
+     "exec": 36,
+     "commit": 8719,
+     "window": 1601,
+     "kind": "PHASE 16x100t"
+    },
+    {
+     "exec": 37,
+     "commit": 10338,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 38,
+     "commit": 10357,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 39,
+     "commit": 10376,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 40,
+     "commit": 10395,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 41,
+     "commit": 10414,
+     "window": 3,
+     "kind": "BYTE-lit 21t"
+    },
+    {
+     "exec": 42,
+     "commit": 10435,
+     "window": 1601,
+     "kind": "PHASE 16x100t"
+    },
+    {
+     "exec": 43,
+     "commit": 12054,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 44,
+     "commit": 12073,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 45,
+     "commit": 12092,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 46,
+     "commit": 12111,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 47,
+     "commit": 12130,
+     "window": 3,
+     "kind": "BYTE-lit 21t"
+    },
+    {
+     "exec": 48,
+     "commit": 12151,
+     "window": 1601,
+     "kind": "PHASE 16x100t"
+    },
+    {
+     "exec": 49,
+     "commit": 13770,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 50,
+     "commit": 13789,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 51,
+     "commit": 13808,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 52,
+     "commit": 13827,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 53,
+     "commit": 13846,
+     "window": 3,
+     "kind": "BYTE-lit 21t"
+    },
+    {
+     "exec": 54,
+     "commit": 13867,
+     "window": 1601,
+     "kind": "PHASE 16x100t"
+    },
+    {
+     "exec": 55,
+     "commit": 15486,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 56,
+     "commit": 15505,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 57,
+     "commit": 15524,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 58,
+     "commit": 15543,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 59,
+     "commit": 15562,
+     "window": 3,
+     "kind": "BYTE-lit 21t"
+    },
+    {
+     "exec": 60,
+     "commit": 15583,
+     "window": 1601,
+     "kind": "PHASE 16x100t"
+    },
+    {
+     "exec": 61,
+     "commit": 17202,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 62,
+     "commit": 17221,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 63,
+     "commit": 17240,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 64,
+     "commit": 17259,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 65,
+     "commit": 17278,
+     "window": 3,
+     "kind": "BYTE-lit 21t"
+    },
+    {
+     "exec": 66,
+     "commit": 17299,
+     "window": 1601,
+     "kind": "PHASE 16x100t"
+    },
+    {
+     "exec": 67,
+     "commit": 18918,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 68,
+     "commit": 18937,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 69,
+     "commit": 18956,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 70,
+     "commit": 18975,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 71,
+     "commit": 18994,
+     "window": 3,
+     "kind": "BYTE-lit 21t"
+    },
+    {
+     "exec": 72,
+     "commit": 19015,
+     "window": 1601,
+     "kind": "PHASE 16x100t"
+    },
+    {
+     "exec": 73,
+     "commit": 20634,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 74,
+     "commit": 20653,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 75,
+     "commit": 20672,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 76,
+     "commit": 20691,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 77,
+     "commit": 20710,
+     "window": 3,
+     "kind": "BYTE-lit 21t"
+    },
+    {
+     "exec": 78,
+     "commit": 20731,
+     "window": 1601,
+     "kind": "PHASE 16x100t"
+    },
+    {
+     "exec": 79,
+     "commit": 22350,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 80,
+     "commit": 22369,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 81,
+     "commit": 22388,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 82,
+     "commit": 22407,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 83,
+     "commit": 22426,
+     "window": 3,
+     "kind": "BYTE-lit 21t"
+    },
+    {
+     "exec": 84,
+     "commit": 22447,
+     "window": 1601,
+     "kind": "PHASE 16x100t"
+    },
+    {
+     "exec": 85,
+     "commit": 24066,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 86,
+     "commit": 24085,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 87,
+     "commit": 24104,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 88,
+     "commit": 24123,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 89,
+     "commit": 24142,
+     "window": 3,
+     "kind": "BYTE-lit 21t"
+    },
+    {
+     "exec": 90,
+     "commit": 24163,
+     "window": 1601,
+     "kind": "PHASE 16x100t"
+    },
+    {
+     "exec": 91,
+     "commit": 25782,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 92,
+     "commit": 25801,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 93,
+     "commit": 25820,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 94,
+     "commit": 25839,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 95,
+     "commit": 25858,
+     "window": 3,
+     "kind": "BYTE-lit 21t"
+    },
+    {
+     "exec": 96,
+     "commit": 25879,
+     "window": 1601,
+     "kind": "PHASE 16x100t"
+    },
+    {
+     "exec": 97,
+     "commit": 27498,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 98,
+     "commit": 27517,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 99,
+     "commit": 27536,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 100,
+     "commit": 27555,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 101,
+     "commit": 27574,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 102,
+     "commit": 27593,
+     "window": 3,
+     "kind": "BYTE-lit 21t"
+    },
+    {
+     "exec": 103,
+     "commit": 27614,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 104,
+     "commit": 27633,
+     "window": 3,
+     "kind": "BYTE-lit 21t"
+    },
+    {
+     "exec": 105,
+     "commit": 27654,
+     "window": 1,
+     "kind": "ROW 19t"
+    }
+   ],
+   "closing": "19 + sum(window+18) = 27654 = measured",
+   "closes_exactly": true,
+   "structure": {
+    "pre": 7,
+    "unit": 6,
+    "n_units": 15,
+    "tail": 9
+   }
+  },
+  "i2c-r400": {
+   "ref": "G4.03 s9-i2c400-r16",
+   "run_ticks": 8454,
+   "reason": "01",
+   "n_row_executions": 106,
+   "rows": [
+    {
+     "exec": 0,
+     "commit": 19,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 1,
+     "commit": 38,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 2,
+     "commit": 57,
+     "window": 3,
+     "kind": "BYTE-lit 21t"
+    },
+    {
+     "exec": 3,
+     "commit": 78,
+     "window": 3,
+     "kind": "BYTE-lit 21t"
+    },
+    {
+     "exec": 4,
+     "commit": 99,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 5,
+     "commit": 118,
+     "window": 3,
+     "kind": "BYTE-lit 21t"
+    },
+    {
+     "exec": 6,
+     "commit": 139,
+     "window": 401,
+     "kind": "PHASE 16x25t"
+    },
+    {
+     "exec": 7,
+     "commit": 558,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 8,
+     "commit": 577,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 9,
+     "commit": 596,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 10,
+     "commit": 615,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 11,
+     "commit": 634,
+     "window": 3,
+     "kind": "BYTE-lit 21t"
+    },
+    {
+     "exec": 12,
+     "commit": 655,
+     "window": 401,
+     "kind": "PHASE 16x25t"
+    },
+    {
+     "exec": 13,
+     "commit": 1074,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 14,
+     "commit": 1093,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 15,
+     "commit": 1112,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 16,
+     "commit": 1131,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 17,
+     "commit": 1150,
+     "window": 3,
+     "kind": "BYTE-lit 21t"
+    },
+    {
+     "exec": 18,
+     "commit": 1171,
+     "window": 401,
+     "kind": "PHASE 16x25t"
+    },
+    {
+     "exec": 19,
+     "commit": 1590,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 20,
+     "commit": 1609,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 21,
+     "commit": 1628,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 22,
+     "commit": 1647,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 23,
+     "commit": 1666,
+     "window": 3,
+     "kind": "BYTE-lit 21t"
+    },
+    {
+     "exec": 24,
+     "commit": 1687,
+     "window": 401,
+     "kind": "PHASE 16x25t"
+    },
+    {
+     "exec": 25,
+     "commit": 2106,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 26,
+     "commit": 2125,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 27,
+     "commit": 2144,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 28,
+     "commit": 2163,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 29,
+     "commit": 2182,
+     "window": 3,
+     "kind": "BYTE-lit 21t"
+    },
+    {
+     "exec": 30,
+     "commit": 2203,
+     "window": 401,
+     "kind": "PHASE 16x25t"
+    },
+    {
+     "exec": 31,
+     "commit": 2622,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 32,
+     "commit": 2641,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 33,
+     "commit": 2660,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 34,
+     "commit": 2679,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 35,
+     "commit": 2698,
+     "window": 3,
+     "kind": "BYTE-lit 21t"
+    },
+    {
+     "exec": 36,
+     "commit": 2719,
+     "window": 401,
+     "kind": "PHASE 16x25t"
+    },
+    {
+     "exec": 37,
+     "commit": 3138,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 38,
+     "commit": 3157,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 39,
+     "commit": 3176,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 40,
+     "commit": 3195,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 41,
+     "commit": 3214,
+     "window": 3,
+     "kind": "BYTE-lit 21t"
+    },
+    {
+     "exec": 42,
+     "commit": 3235,
+     "window": 401,
+     "kind": "PHASE 16x25t"
+    },
+    {
+     "exec": 43,
+     "commit": 3654,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 44,
+     "commit": 3673,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 45,
+     "commit": 3692,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 46,
+     "commit": 3711,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 47,
+     "commit": 3730,
+     "window": 3,
+     "kind": "BYTE-lit 21t"
+    },
+    {
+     "exec": 48,
+     "commit": 3751,
+     "window": 401,
+     "kind": "PHASE 16x25t"
+    },
+    {
+     "exec": 49,
+     "commit": 4170,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 50,
+     "commit": 4189,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 51,
+     "commit": 4208,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 52,
+     "commit": 4227,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 53,
+     "commit": 4246,
+     "window": 3,
+     "kind": "BYTE-lit 21t"
+    },
+    {
+     "exec": 54,
+     "commit": 4267,
+     "window": 401,
+     "kind": "PHASE 16x25t"
+    },
+    {
+     "exec": 55,
+     "commit": 4686,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 56,
+     "commit": 4705,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 57,
+     "commit": 4724,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 58,
+     "commit": 4743,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 59,
+     "commit": 4762,
+     "window": 3,
+     "kind": "BYTE-lit 21t"
+    },
+    {
+     "exec": 60,
+     "commit": 4783,
+     "window": 401,
+     "kind": "PHASE 16x25t"
+    },
+    {
+     "exec": 61,
+     "commit": 5202,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 62,
+     "commit": 5221,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 63,
+     "commit": 5240,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 64,
+     "commit": 5259,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 65,
+     "commit": 5278,
+     "window": 3,
+     "kind": "BYTE-lit 21t"
+    },
+    {
+     "exec": 66,
+     "commit": 5299,
+     "window": 401,
+     "kind": "PHASE 16x25t"
+    },
+    {
+     "exec": 67,
+     "commit": 5718,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 68,
+     "commit": 5737,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 69,
+     "commit": 5756,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 70,
+     "commit": 5775,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 71,
+     "commit": 5794,
+     "window": 3,
+     "kind": "BYTE-lit 21t"
+    },
+    {
+     "exec": 72,
+     "commit": 5815,
+     "window": 401,
+     "kind": "PHASE 16x25t"
+    },
+    {
+     "exec": 73,
+     "commit": 6234,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 74,
+     "commit": 6253,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 75,
+     "commit": 6272,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 76,
+     "commit": 6291,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 77,
+     "commit": 6310,
+     "window": 3,
+     "kind": "BYTE-lit 21t"
+    },
+    {
+     "exec": 78,
+     "commit": 6331,
+     "window": 401,
+     "kind": "PHASE 16x25t"
+    },
+    {
+     "exec": 79,
+     "commit": 6750,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 80,
+     "commit": 6769,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 81,
+     "commit": 6788,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 82,
+     "commit": 6807,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 83,
+     "commit": 6826,
+     "window": 3,
+     "kind": "BYTE-lit 21t"
+    },
+    {
+     "exec": 84,
+     "commit": 6847,
+     "window": 401,
+     "kind": "PHASE 16x25t"
+    },
+    {
+     "exec": 85,
+     "commit": 7266,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 86,
+     "commit": 7285,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 87,
+     "commit": 7304,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 88,
+     "commit": 7323,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 89,
+     "commit": 7342,
+     "window": 3,
+     "kind": "BYTE-lit 21t"
+    },
+    {
+     "exec": 90,
+     "commit": 7363,
+     "window": 401,
+     "kind": "PHASE 16x25t"
+    },
+    {
+     "exec": 91,
+     "commit": 7782,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 92,
+     "commit": 7801,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 93,
+     "commit": 7820,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 94,
+     "commit": 7839,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 95,
+     "commit": 7858,
+     "window": 3,
+     "kind": "BYTE-lit 21t"
+    },
+    {
+     "exec": 96,
+     "commit": 7879,
+     "window": 401,
+     "kind": "PHASE 16x25t"
+    },
+    {
+     "exec": 97,
+     "commit": 8298,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 98,
+     "commit": 8317,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 99,
+     "commit": 8336,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 100,
+     "commit": 8355,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 101,
+     "commit": 8374,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 102,
+     "commit": 8393,
+     "window": 3,
+     "kind": "BYTE-lit 21t"
+    },
+    {
+     "exec": 103,
+     "commit": 8414,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 104,
+     "commit": 8433,
+     "window": 3,
+     "kind": "BYTE-lit 21t"
+    },
+    {
+     "exec": 105,
+     "commit": 8454,
+     "window": 1,
+     "kind": "ROW 19t"
+    }
+   ],
+   "closing": "19 + sum(window+18) = 8454 = measured",
+   "closes_exactly": true,
+   "structure": {
+    "pre": 7,
+    "unit": 6,
+    "n_units": 15,
+    "tail": 9
+   }
+  },
+  "i2c-ack": {
+   "ref": "G4.03 s4-i2c-ack",
+   "run_ticks": 676,
+   "reason": "01",
+   "n_row_executions": 14,
+   "rows": [
+    {
+     "exec": 0,
+     "commit": 19,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 1,
+     "commit": 38,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 2,
+     "commit": 57,
+     "window": 5,
+     "kind": "BYTE-TX 23t"
+    },
+    {
+     "exec": 3,
+     "commit": 80,
+     "window": 401,
+     "kind": "PHASE 16x25t"
+    },
+    {
+     "exec": 4,
+     "commit": 499,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 5,
+     "commit": 518,
+     "window": 3,
+     "kind": "BYTE-lit 21t"
+    },
+    {
+     "exec": 6,
+     "commit": 539,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 7,
+     "commit": 558,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 8,
+     "commit": 577,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 9,
+     "commit": 596,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 10,
+     "commit": 615,
+     "window": 3,
+     "kind": "BYTE-lit 21t"
+    },
+    {
+     "exec": 11,
+     "commit": 636,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 12,
+     "commit": 655,
+     "window": 3,
+     "kind": "BYTE-lit 21t"
+    },
+    {
+     "exec": 13,
+     "commit": 676,
+     "window": 1,
+     "kind": "ROW 19t"
+    }
+   ],
+   "closing": "19 + sum(window+18) = 676 = measured",
+   "closes_exactly": true,
+   "structure": {
+    "pre": 14,
+    "unit": 0,
+    "n_units": 0,
+    "tail": 0
+   }
+  },
+  "i2c-nack": {
+   "ref": "G4.03 s3-i2c-nack",
+   "run_ticks": 596,
+   "reason": "02",
+   "n_row_executions": 10,
+   "rows": [
+    {
+     "exec": 0,
+     "commit": 19,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 1,
+     "commit": 38,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 2,
+     "commit": 57,
+     "window": 5,
+     "kind": "BYTE-TX 23t"
+    },
+    {
+     "exec": 3,
+     "commit": 80,
+     "window": 401,
+     "kind": "PHASE 16x25t"
+    },
+    {
+     "exec": 4,
+     "commit": 499,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 5,
+     "commit": 518,
+     "window": 3,
+     "kind": "BYTE-lit 21t"
+    },
+    {
+     "exec": 6,
+     "commit": 539,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 7,
+     "commit": 558,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 8,
+     "commit": 577,
+     "window": 1,
+     "kind": "ROW 19t"
+    },
+    {
+     "exec": 9,
+     "commit": 596,
+     "window": 1,
+     "kind": "ROW 19t"
+    }
+   ],
+   "closing": "19 + sum(window+18) = 596 = measured",
+   "closes_exactly": true,
+   "structure": {
+    "pre": 10,
+    "unit": 0,
+    "n_units": 0,
+    "tail": 0
+   }
+  }
+ }
+}

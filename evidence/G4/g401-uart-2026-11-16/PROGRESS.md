@@ -24,3 +24,18 @@
 - report.md v1.0 + manifest.sha256 (100 entries, verified) written.
 - Independent VCD decode: g1 16/16, g2 16/16 (gaps 1740), g3 256/256, g5a/g5c 16/16, g6 break+limit boundary.
 - Parent commit + Notion G4.01 page update next; G4.02 follows.
+
+## 2026-11-18 — VCD regeneration (G4.05 side effect, append-only)
+
+During G4.05 (budget reconciliation) the scenario VCDs listed above were
+overwritten in place: G4.05 instrumented re-runs (per-row fire timeline
+extraction) and one chipsim 0.3.0 managed cross-check job both execute TBs
+whose generated `$dumpfile` path points at this WP's `out/` directory, and
+vvp VCD bytes are not run-to-run deterministic. All tracked artifacts
+(native.log, tb.sv, scenario.json, verdict.json) are byte-identical to the
+committed versions (verified with git); every scenario re-ran PASS on
+2026-11-18 with the WP's own runner. The `trace.vcd` entries in
+manifest.sha256 are superseded for these files by
+`vcd-regeneration-2026-11-18.sha256` (content-equivalent: same design,
+stimulus and terminal events; original bytes unrecoverable). No program,
+RTL, tick count or verdict changed.

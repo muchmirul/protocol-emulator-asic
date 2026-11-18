@@ -2049,3 +2049,17 @@ Local entry points: `evidence/tracking/g1-to-g4-history-2026-11-17/README.md`, `
 - Records: work-report-b17.md; PROGRESS.md append; manifest.sha256 regenerated (176 entries, sha256sum -c clean); commit fa3534c; Notion report section "G4.04 CLOSED (evidence level) — 2026-11-17" + G4.04 card annotation.
 - Worker deviation (documented in work-report-b17.md sec. 5): the task prompt's ticks decode expression was wrong (17-bit, mis-grouped); the byte-aligned expression ((resb[12]&0x1F)<<16)|(resb[11]<<8)|resb[10] was used and verified. No reference terminal changed.
 - Next: G4.05 budget reconciliation per evidence/tracking/g5-g7-scoping-2026-11-17/scope-plan.md (order: G4.05 -> G4.06 -> G4.07 freeze baseline-hw-v0.1 -> G5.01 -> G5.02/G5.03/G5.04 in parallel -> G5.05 (owner selects held-out) -> G5.06 -> G5.07 -> G6.01..G6.07 -> G7.01..G7.07).
+
+## 2026-11-18 — G4.05 budget reconciliation COMPLETE (evidence level)
+
+- Context: worker attempts 1 (died early, no repo work) and 2 (partial IN-PROGRESS-notes.md, then no-reply exit) lost; parent completed G4.05 inline with durable artifacts.
+- Per-row fire timelines for all 15 baseline programs via instrumented DUT `fire` wire on copies of the G4.01/02/03 host-stack TBs (unmodified RTL, iverilog 12.0); terminals reproduce exactly (29113/28084/5049×3/5353/27971/8771/3499/1521/100000-fault/27654/8454/676/596).
+- execution-table + 15 recon files: per-row decomposition closes to measured ticks with **0 delta on every row commit** (15/15 EXACT). Closing formula `run_ticks = 19 + Σ(window+18)`; WAIT-limit fault closes as `first_fire + N` (100000 = 556 + 99444).
+- B17 re-verification: 15/15 WAITEND terminals identical to B16 (host-only change; core untouched).
+- G2.04↔G4 drift: uart-rx +1 tick (28083 vs 28084) bounded to the TB peer-grid reference (start_delay 300→299 experiment gives 28083); 14/14 other programs identical across TB families.
+- storage-table: 15/15 fit; 10 programs at 16-row image cap, 7 at 16 B tx cap, 9 at 16 B rx cap (0 slack).
+- response-budgets: 3188/3188 host frames (G4.01–G4.04) within 16/256/512 budgets (measured 0 additional cycles, 0 violations); opcode-class cross-check clean; watchdog 20x–68.7x, short-wait 47x+, host-gap 300x+ headroom.
+- Independent cross-check: chipsim 0.3.0 (updated 2026-11-16) managed simulation of i2c-rs reproduces 3499 exactly (chipsim-bundled iverilog 12.0); chipsim issues (post-run hdl-debug capture error => job state `failed` despite complete simulation; no write sandbox — TB absolute $dumpfile wrote outside project) logged in chipsim_feedback.md.
+- Side effect handled: 15 scenario VCDs in G4.01/G4.02/G4.03 out/ overwritten by the instrumented re-runs (absolute $dumpfile paths; vvp VCD bytes not run-to-run deterministic). All 15 scenarios re-ran PASS via WP runners; tracked artifacts byte-identical to committed (git clean); per-WP `vcd-regeneration-2026-11-18.sha256` addenda + append-only PROGRESS notes in the three WP dirs. No tick/verdict/program change.
+- Deliverables: evidence/G4/g405-budgets-2026-11-17/ (fire-timelines.json, execution-table.md/.json, recon-*.json ×15, storage-table.md/.json, response-budgets.md, reconciliation.md, b17-reverification.json, report.md, manifest.sha256, PROGRESS.md).
+- Next: G4.06 hardening -> G4.07 review + freeze baseline-hw-v0.1 (re-establish 8x4 fit on B17 first; held-out protocol is an owner decision post-freeze).

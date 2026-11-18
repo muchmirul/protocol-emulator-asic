@@ -1,0 +1,145 @@
+{
+ "purpose": "G4.05 C5 input: B17 s3 full-baseline re-verification of all 15 program terminals vs B16 measured ticks",
+ "source_log": "evidence/G4/g404-switching-2026-11-17/out/s3-full-baseline/native.log (WAITEND lines)",
+ "generated": "2026-11-17T23:18:19+00:00",
+ "host": "B17 sha256 5d9b29037c153e718d553506e7579ceac16d752f86402f229dcf5d8472181e10",
+ "expectation": "B17 is host-only (OP_STAT d_result packing); C128 core untouched, so run_ticks must be identical to B16 measured values",
+ "result": "all 15 identical",
+ "rows": [
+  {
+   "program": "run_uart_tx",
+   "b17_ticks": 29113,
+   "b16_ticks": 29113,
+   "match": "OK",
+   "done": 1,
+   "fault": 0,
+   "reason": "01"
+  },
+  {
+   "program": "run_uart_rx",
+   "b17_ticks": 28084,
+   "b16_ticks": 28084,
+   "match": "OK",
+   "done": 1,
+   "fault": 0,
+   "reason": "01"
+  },
+  {
+   "program": "run_spi0",
+   "b17_ticks": 5049,
+   "b16_ticks": 5049,
+   "match": "OK",
+   "done": 1,
+   "fault": 0,
+   "reason": "01"
+  },
+  {
+   "program": "run_spi1",
+   "b17_ticks": 5049,
+   "b16_ticks": 5049,
+   "match": "OK",
+   "done": 1,
+   "fault": 0,
+   "reason": "01"
+  },
+  {
+   "program": "run_spi2",
+   "b17_ticks": 5353,
+   "b16_ticks": 5353,
+   "match": "OK",
+   "done": 1,
+   "fault": 0,
+   "reason": "01"
+  },
+  {
+   "program": "run_spi3",
+   "b17_ticks": 5049,
+   "b16_ticks": 5049,
+   "match": "OK",
+   "done": 1,
+   "fault": 0,
+   "reason": "01"
+  },
+  {
+   "program": "run_i2c_w100",
+   "b17_ticks": 27971,
+   "b16_ticks": 27971,
+   "match": "OK",
+   "done": 1,
+   "fault": 0,
+   "reason": "01"
+  },
+  {
+   "program": "run_i2c_w400",
+   "b17_ticks": 8771,
+   "b16_ticks": 8771,
+   "match": "OK",
+   "done": 1,
+   "fault": 0,
+   "reason": "01"
+  },
+  {
+   "program": "run_i2c_rs",
+   "b17_ticks": 3499,
+   "b16_ticks": 3499,
+   "match": "OK",
+   "done": 1,
+   "fault": 0,
+   "reason": "01"
+  },
+  {
+   "program": "run_i2c_st",
+   "b17_ticks": 1521,
+   "b16_ticks": 1521,
+   "match": "OK",
+   "done": 1,
+   "fault": 0,
+   "reason": "01"
+  },
+  {
+   "program": "run_i2c_sto",
+   "b17_ticks": 100000,
+   "b16_ticks": 100000,
+   "match": "OK",
+   "done": 0,
+   "fault": 1,
+   "reason": "11"
+  },
+  {
+   "program": "run_i2cack",
+   "b17_ticks": 676,
+   "b16_ticks": 676,
+   "match": "OK",
+   "done": 1,
+   "fault": 0,
+   "reason": "01"
+  },
+  {
+   "program": "run_i2cnk",
+   "b17_ticks": 596,
+   "b16_ticks": 596,
+   "match": "OK",
+   "done": 1,
+   "fault": 0,
+   "reason": "02"
+  },
+  {
+   "program": "run_i2c_r100",
+   "b17_ticks": 27654,
+   "b16_ticks": 27654,
+   "match": "OK",
+   "done": 1,
+   "fault": 0,
+   "reason": "01"
+  },
+  {
+   "program": "run_i2c_r400",
+   "b17_ticks": 8454,
+   "b16_ticks": 8454,
+   "match": "OK",
+   "done": 1,
+   "fault": 0,
+   "reason": "01"
+  }
+ ]
+}

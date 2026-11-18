@@ -1,0 +1,239 @@
+{
+ "title": "G4.05 storage table: program/configuration vs caps",
+ "caps": {
+  "image_bytes": 256,
+  "image_rows": 16,
+  "image_row_bytes": 16,
+  "tx_mem_bytes": 16,
+  "rx_mem_bytes": 16,
+  "host_req_staging_bytes": 24,
+  "host_rsp_snapshot_bytes": 24,
+  "pin_config_bits": 32,
+  "arm_config_bits": 14
+ },
+ "cap_sources": [
+  "C128 g2_record_fetch .IMAGE_BYTES(256) 16-row FF image",
+  "g2_ac_serial_payload tx_mem/rx_mem 16 B",
+  "G1 interfaces (arm config 14 b: tx[4:0], rx[4:0], entry[3:0])",
+  "G3.03 nibble host staging 24 B / response snapshot 24 B (contract constants)",
+  "G2.04 cycle-budget \"Configuration storage and control overhead\" section"
+ ],
+ "programs": {
+  "uart-tx": {
+   "image_rows": 16,
+   "image_bytes": 256,
+   "arm_tx_count": 16,
+   "arm_rx_capacity": 16,
+   "tx_used": 16,
+   "rx_used": 0,
+   "image_row_slack": 0,
+   "tx_slack": 0,
+   "rx_slack": 16,
+   "zero_slack": [
+    "image",
+    "tx"
+   ]
+  },
+  "uart-rx": {
+   "image_rows": 16,
+   "image_bytes": 256,
+   "arm_tx_count": 0,
+   "arm_rx_capacity": 16,
+   "tx_used": 0,
+   "rx_used": 16,
+   "image_row_slack": 0,
+   "tx_slack": 16,
+   "rx_slack": 0,
+   "zero_slack": [
+    "image",
+    "rx"
+   ]
+  },
+  "spi-m0": {
+   "image_rows": 16,
+   "image_bytes": 256,
+   "arm_tx_count": 16,
+   "arm_rx_capacity": 16,
+   "tx_used": 16,
+   "rx_used": 16,
+   "image_row_slack": 0,
+   "tx_slack": 0,
+   "rx_slack": 0,
+   "zero_slack": [
+    "image",
+    "tx",
+    "rx"
+   ]
+  },
+  "spi-m1": {
+   "image_rows": 16,
+   "image_bytes": 256,
+   "arm_tx_count": 16,
+   "arm_rx_capacity": 16,
+   "tx_used": 16,
+   "rx_used": 16,
+   "image_row_slack": 0,
+   "tx_slack": 0,
+   "rx_slack": 0,
+   "zero_slack": [
+    "image",
+    "tx",
+    "rx"
+   ]
+  },
+  "spi-m2": {
+   "image_rows": 16,
+   "image_bytes": 256,
+   "arm_tx_count": 16,
+   "arm_rx_capacity": 16,
+   "tx_used": 16,
+   "rx_used": 16,
+   "image_row_slack": 0,
+   "tx_slack": 0,
+   "rx_slack": 0,
+   "zero_slack": [
+    "image",
+    "tx",
+    "rx"
+   ]
+  },
+  "spi-m3": {
+   "image_rows": 16,
+   "image_bytes": 256,
+   "arm_tx_count": 16,
+   "arm_rx_capacity": 16,
+   "tx_used": 16,
+   "rx_used": 16,
+   "image_row_slack": 0,
+   "tx_slack": 0,
+   "rx_slack": 0,
+   "zero_slack": [
+    "image",
+    "tx",
+    "rx"
+   ]
+  },
+  "i2c-w100": {
+   "image_rows": 16,
+   "image_bytes": 256,
+   "arm_tx_count": 16,
+   "arm_rx_capacity": 16,
+   "tx_used": 16,
+   "rx_used": 16,
+   "image_row_slack": 0,
+   "tx_slack": 0,
+   "rx_slack": 0,
+   "zero_slack": [
+    "image",
+    "tx",
+    "rx"
+   ]
+  },
+  "i2c-w400": {
+   "image_rows": 16,
+   "image_bytes": 256,
+   "arm_tx_count": 16,
+   "arm_rx_capacity": 16,
+   "tx_used": 16,
+   "rx_used": 16,
+   "image_row_slack": 0,
+   "tx_slack": 0,
+   "rx_slack": 0,
+   "zero_slack": [
+    "image",
+    "tx",
+    "rx"
+   ]
+  },
+  "i2c-rs": {
+   "image_rows": 15,
+   "image_bytes": 240,
+   "arm_tx_count": 2,
+   "arm_rx_capacity": 16,
+   "tx_used": 2,
+   "rx_used": 0,
+   "image_row_slack": 1,
+   "tx_slack": 14,
+   "rx_slack": 16,
+   "zero_slack": []
+  },
+  "i2c-stretch-ok": {
+   "image_rows": 13,
+   "image_bytes": 208,
+   "arm_tx_count": 2,
+   "arm_rx_capacity": 16,
+   "tx_used": 2,
+   "rx_used": 0,
+   "image_row_slack": 3,
+   "tx_slack": 14,
+   "rx_slack": 16,
+   "zero_slack": []
+  },
+  "i2c-stretch-to": {
+   "image_rows": 13,
+   "image_bytes": 208,
+   "arm_tx_count": 2,
+   "arm_rx_capacity": 16,
+   "tx_used": 1,
+   "rx_used": 0,
+   "image_row_slack": 3,
+   "tx_slack": 15,
+   "rx_slack": 16,
+   "zero_slack": []
+  },
+  "i2c-r100": {
+   "image_rows": 16,
+   "image_bytes": 256,
+   "arm_tx_count": 0,
+   "arm_rx_capacity": 16,
+   "tx_used": 0,
+   "rx_used": 16,
+   "image_row_slack": 0,
+   "tx_slack": 16,
+   "rx_slack": 0,
+   "zero_slack": [
+    "image",
+    "rx"
+   ]
+  },
+  "i2c-r400": {
+   "image_rows": 16,
+   "image_bytes": 256,
+   "arm_tx_count": 0,
+   "arm_rx_capacity": 16,
+   "tx_used": 0,
+   "rx_used": 16,
+   "image_row_slack": 0,
+   "tx_slack": 16,
+   "rx_slack": 0,
+   "zero_slack": [
+    "image",
+    "rx"
+   ]
+  },
+  "i2c-ack": {
+   "image_rows": 15,
+   "image_bytes": 240,
+   "arm_tx_count": 1,
+   "arm_rx_capacity": 16,
+   "tx_used": 1,
+   "rx_used": 0,
+   "image_row_slack": 1,
+   "tx_slack": 15,
+   "rx_slack": 16,
+   "zero_slack": []
+  },
+  "i2c-nack": {
+   "image_rows": 15,
+   "image_bytes": 240,
+   "arm_tx_count": 1,
+   "arm_rx_capacity": 16,
+   "tx_used": 1,
+   "rx_used": 0,
+   "image_row_slack": 1,
+   "tx_slack": 15,
+   "rx_slack": 16,
+   "zero_slack": []
+  }
+ }
+}
