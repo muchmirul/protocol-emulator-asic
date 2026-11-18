@@ -1460,3 +1460,9 @@ The enclosing tool block failed an assertion before these call sites. They are n
 ## 2026-11-18 — G4.06 started (LibreLane phys-01, B17 baseline)
 - G4.05 COMPLETE inline (commit 201b308; 15/15 per-row exact; Notion appended) after 2 worker terminations (attempts 1-2; 4th/5th session terminations).
 - G4.06 flow project built (B17 host + frozen C128 core; wrapper/core/config byte-identical to G3.06); phys-01 launched via owner run-tool.sh (LibreLane 3.1.0.dev3 pinned, dockerized, ~3h wall expected). Heartbeat 3ae5744e (20 min) monitors completion; no worker delegation for the run itself.
+
+### 2026-11-18T08:05Z — Self-refinement applied (local memory g406-hardening-inflight-phys01 v2)
+
+- Trigger: agent-scheduled `refine.run()` after the 07:55Z stuck-process diagnosis (kernel lost its local harness-store binding post-compaction, so the local-memory update was routed through refinement).
+- Outcome: local memory `g406-hardening-inflight-phys01` updated v1 -> v2 with the evidenced diagnosis (not stuck; single-core LibreLane str(None) thread bug in both runs; ~2.6x slowdown consistent with host ~900 MHz; keep-run disposition; heartbeat 3ae5744e re-scoped).
+- No engineering change implied; run state at observation: step 44 DRT active, router CPU-active, host 900 MHz.
