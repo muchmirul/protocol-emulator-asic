@@ -1495,3 +1495,7 @@ The enclosing tool block failed an assertion before these call sites. They are n
 - 2026-11-18 ~17:50Z: autonomous decision to re-run (owner silent 1h20m, evening local, goal active, reversible, evidence already safe). Attempt 1 (17:44Z) failed immediately — launch missing `--docker-no-tty --dockerized` (host-side verilator not found); log preserved as attempt1-FAILED. Attempt 2 (17:48Z) with the original full flags: container e5ca1002, image d109140b.
 - Monitoring gap: session down ~17:50Z (Nov 18) to 03:28Z (Nov 19); heartbeats in that window did not process. The FLOW was unaffected (runs on the host, not in the agent session) and is now at step 62/72 (magic-drc running). DRT re-run: 7:28:57 wall, Timing Repair Buffer 16,364 (vs 12,276 in G3.06/B15, +33% — the anticipated B17 hold-repair growth).
 - Full detail: work-log entry 2026-11-19T03:35Z. ETA step 72 ~05:10-05:30Z (Nov 19).
+
+### 2026-11-19T03:40Z — Harness event: background "Session termination failed: 401"
+
+- Observed once, post-Notion-update, unattributed background notification (daemon session-termination returned HTTP 401). No agent-side action possible; no project impact observed (run/heartbeat/repo/Notion all functional at 03:28-03:40Z checks). Logged per the harness-event tracking rule; will note if it recurs.
