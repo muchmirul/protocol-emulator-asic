@@ -1499,3 +1499,8 @@ The enclosing tool block failed an assertion before these call sites. They are n
 ### 2026-11-19T03:40Z — Harness event: background "Session termination failed: 401"
 
 - Observed once, post-Notion-update, unattributed background notification (daemon session-termination returned HTTP 401). No agent-side action possible; no project impact observed (run/heartbeat/repo/Notion all functional at 03:28-03:40Z checks). Logged per the harness-event tracking rule; will note if it recurs.
+
+### 2026-11-19T03:45Z — Self-refinement applied (local memory g406-hardening-inflight-phys01 v5)
+
+- v4 -> v5: re-run attempt 2 in flight (container e5ca1002, original full flags, active log launch-phys-01-rerun20261118.log), step 62/72 at 03:28Z, ETA step 72 ~05:10-05:30Z; re-run DRT 7:28:57 + Timing Repair Buffer 16,364 recorded; attempt-1 flag failure + autonomous decision context carried.
+- No engineering change implied.
