@@ -2125,3 +2125,7 @@ completion. No remote push required. No new numerical/design constants changed.
 - Evidence: `evidence/G4/g406-hardening-2026-11-18/checkpoint-report.md` (full table + sources + corrections), `reports/metrics.{json,csv}` (copies of `runs/phys-01/final/`), `reports/manufacturability.rpt`, `reports/netgen-lvs-tail.log`, `reports/drt-end-summary.txt`, `run-artifacts.json` (sha256 of key run outputs), `manifest.sha256` (24 files), PROGRESS.md.
 - Parallel: G4.07 draft worker `g407-draft-prep` exited without producing artifacts (child-exited no-reply at ~05:2xZ) — logged as a worker failure; re-spawning (work-log entry follows in the G4.07 prep entry).
 - Next: G4.07 review + freeze (prerequisite checklist: `runtime-diagnosis-20261118T0743Z/freeze-prerequisite-review.md`); held-out protocol = owner decision post-freeze.
+
+## 2026-11-19T05:50Z — G4.07 draft worker re-spawned
+
+- Old `g407-draft-prep` handle sub-3b23a533 (exited no-reply, no artifacts) deleted; worker re-spawned as sub-2b41d3fb with the updated prompt (G4.06 now COMPLETE at evidence level — physical artifact hashes now available from run-artifacts.json). Same hard rules: 4 new draft files only, no git/Notion/tests, DRAFT-pending-owner-review labeling.
