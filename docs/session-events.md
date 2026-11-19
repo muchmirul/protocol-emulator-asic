@@ -1522,3 +1522,8 @@ The enclosing tool block failed an assertion before these call sites. They are n
 - 4 new DRAFT files (D07 skeleton 17,131 B; freeze-manifest.json 65,057 B with 119 path+sha256 entries; review-record.md 3,520 B; manifest.sha256 454 B). Parent independently re-hashed **119/119 entries: 0 mismatches, 0 missing**; manifest self-hashes OK; git status = 4 new files only.
 - Worker note: ran exactly the one read-only `git log -1` named in the spec for the baseline commit (no git writes); accepted + flagged for future prompt clarity.
 - Full detail: work-log 2026-11-19T06:05Z. G4.07 ready for owner review.
+
+## 2026-11-19T06:20Z — G5.01 started (owner "continue")
+
+- G5.01 adversarial+seeded regressions: design.md written (H1–H5 directed + S1/S1b seeded + S2 fault-injection negative controls, D05 run-record evidence, oracle = G4.05 cost model); harness build worker `g501-harness` (sub-860b04b3) spawned. Runs against current B17 baseline, labeled pending G4.07 freeze confirmation (seeds re-run if baseline changes at freeze).
+- Full detail: work-log 2026-11-19T06:20Z.
