@@ -2129,3 +2129,14 @@ completion. No remote push required. No new numerical/design constants changed.
 ## 2026-11-19T05:50Z — G4.07 draft worker re-spawned
 
 - Old `g407-draft-prep` handle sub-3b23a533 (exited no-reply, no artifacts) deleted; worker re-spawned as sub-2b41d3fb with the updated prompt (G4.06 now COMPLETE at evidence level — physical artifact hashes now available from run-artifacts.json). Same hard rules: 4 new draft files only, no git/Notion/tests, DRAFT-pending-owner-review labeling.
+
+## 2026-11-19T06:05Z — G4.07 freeze-prep DRAFTs delivered + independently verified
+
+- Worker `g407-draft-prep` (sub-2b41d3fb, ~20 min) delivered 4 new files, all marked "DRAFT — pending G4.07 owner review":
+  - `docs/g407-stage-review-record-v1.0.md` (17,131 B) — D07 skeleton: baseline commit 51cd2ad, reviewer = AGENT SELF-REVIEW (not owner acceptance), entry criteria, evidence list (6 G4 dirs by path), design/software/DV/physical status sections (physical DONE at evidence level per G4.06), open-defect register G4.07-D1…D5 (slow-corner setup +3.112 vs +3.622 ns; max-slew 18 vs 7 within checker tolerance; 40%-util NOT MET carried from G3.06; G3 acceptance + CD-1/CD-2 not evidenced locally; held-out selection post-freeze), decision PENDING, six G4 exit-review items cross-referenced (switching item cites corrected work-report-b17.md).
+  - `evidence/G4/g407-freeze-20261118/freeze-manifest.json` (65,057 B) — 119 path+sha256 entries across 6 sets (7 RTL, flow/synth/constraints/tt deck 21 files, 9 run artifacts, loader/interface, 15/15 workload cases, provenance chain) + suggested tag "baseline-hw-v0.1" labeled suggested-only.
+  - `evidence/G4/g407-freeze-20261118/review-record.md` (3,520 B) — pointer doc + 5 open owner decisions.
+  - `evidence/G4/g407-freeze-20261118/manifest.sha256` (454 B) — self-hashes of the three docs.
+- **Independent verification (parent, not the worker): 119/119 hashes re-computed against disk — 0 mismatches, 0 missing files; manifest self-hashes OK; `git status` shows only the 4 new files (no existing file modified).** Worker's one flagged deviation: ran exactly the one read-only `git log -1` the spec named as the baseline-commit source (the "no git" rule was meant as no git *writes/state-changes*; value cross-checked against .git/HEAD read — identical). Accepted; note for future prompts: state such exceptions explicitly.
+- Pending fields (all "pending", none "missing"): PDK revision string; per-file hashes of resolved.json/GDS/LEF/final-DEF + full step-log tree (under runs/, outside worker read scope — run-artifacts.json is the recorded inventory); assembler format reference revision; operation-config-contract promotion (still v1.0-draft); manifest self-hash + disposition/attendees/dates (fill at freeze).
+- Status: G4.07 is now **ready for owner review** — agent-side preparation complete; freeze declaration + 5 owner decisions pending.

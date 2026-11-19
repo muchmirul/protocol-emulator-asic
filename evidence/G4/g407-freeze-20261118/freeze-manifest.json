@@ -1,0 +1,1048 @@
+{
+  "title": "G4.07 freeze artifact inventory — freeze the complete G4 baseline (B17)",
+  "status": "DRAFT — pending G4.07 owner review. NOT a freeze, tag, or acceptance. G4.06 is COMPLETE at evidence level; no freeze, tag, or acceptance is claimed anywhere in this document.",
+  "date": "2026-11-19",
+  "prepared_by": "AGENT SELF-REVIEW (qwen session) — documentation worker for the G4.07 freeze-preparation draft; NOT an owner acceptance",
+  "baseline_commit": "51cd2ad1556c23d688e7c991f337586b05263290",
+  "spec": "evidence/G4/g406-hardening-2026-11-18/runtime-diagnosis-20261118T0743Z/freeze-prerequisite-review.md (\"Exact freeze artifact set\" table)",
+  "hash_policy": "Every hash is a full 64-char SHA-256. Hashes were computed read-only in this draft for all files listed under flow/RTL/loader/program/provenance sets; for run-directory artifacts the hash source is run-artifacts.json (recorded at run completion), with local evidence copies re-hashed and verified identical where retained. No hash is invented; missing items are marked \"pending\"/\"missing\".",
+  "sets": {
+    "rtl_and_reviewed_semantics": {
+      "description": "All seven G4.06 input-manifest RTL source entries (integrated set; loader/store/pin/timer/buffer logic is inside this set — no core-only substitution). Paths are the G4.06 flow-project sources; hashes re-computed read-only and match input-manifest.json.",
+      "files": [
+        {
+          "name": "tt_um_g3_c128_256.v",
+          "path": "/home/dev/protocol-emulator-asic-g3-physical/g406-hardening-20261118/c128/src/tt_um_g3_c128_256.v",
+          "path_repo_relative_flow": "g406-hardening-20261118/c128/src/tt_um_g3_c128_256.v",
+          "sha256": "d205a9e07bcdcb10cbcb5b8ca8a1858bf57e0c98105be934d1c06a2e6b26a751",
+          "verified_against_input_manifest": true,
+          "provenance_note": "G3.06 top wrapper unchanged (G1.03 ui/uo/uio pin map; debug taps unconnected)"
+        },
+        {
+          "name": "g303_nibble_host.sv",
+          "path": "/home/dev/protocol-emulator-asic-g3-physical/g406-hardening-20261118/c128/src/g303_nibble_host.sv",
+          "path_repo_relative_flow": "g406-hardening-20261118/c128/src/g303_nibble_host.sv",
+          "sha256": "5d9b29037c153e718d553506e7579ceac16d752f86402f229dcf5d8472181e10",
+          "verified_against_input_manifest": true,
+          "provenance_note": "B17 (G4.04 closure: B16 + OP_STAT d_result concat, full 21-bit run_ticks at d_result[100:80]); G3.06 used B15"
+        },
+        {
+          "name": "g2_c128.sv",
+          "path": "/home/dev/protocol-emulator-asic-g3-physical/g406-hardening-20261118/c128/src/g2_c128.sv",
+          "path_repo_relative_flow": "g406-hardening-20261118/c128/src/g2_c128.sv",
+          "sha256": "1ff81bd578b7334f0573c4c83f8de8d17367d7932b4acc80924ac247ee89a253",
+          "verified_against_input_manifest": true,
+          "provenance_note": "frozen C128 core set (sha256-identical to G3.06/G3.03 evidence)"
+        },
+        {
+          "name": "g2_record_fetch.sv",
+          "path": "/home/dev/protocol-emulator-asic-g3-physical/g406-hardening-20261118/c128/src/g2_record_fetch.sv",
+          "path_repo_relative_flow": "g406-hardening-20261118/c128/src/g2_record_fetch.sv",
+          "sha256": "197b805d23d834724d05fde53a02679e79c5635fc63e7b20d31e87be57815150",
+          "verified_against_input_manifest": true,
+          "provenance_note": "frozen C128 core set"
+        },
+        {
+          "name": "g2_ac_scalar_decode.sv",
+          "path": "/home/dev/protocol-emulator-asic-g3-physical/g406-hardening-20261118/c128/src/g2_ac_scalar_decode.sv",
+          "path_repo_relative_flow": "g406-hardening-20261118/c128/src/g2_ac_scalar_decode.sv",
+          "sha256": "a7c3c95166c83d1dea9d067e2cadf1fdf7cc4369b8b5f895196ae9c62394b7e4",
+          "verified_against_input_manifest": true,
+          "provenance_note": "frozen C128 core set"
+        },
+        {
+          "name": "g2_ac_serial_payload.sv",
+          "path": "/home/dev/protocol-emulator-asic-g3-physical/g406-hardening-20261118/c128/src/g2_ac_serial_payload.sv",
+          "path_repo_relative_flow": "g406-hardening-20261118/c128/src/g2_ac_serial_payload.sv",
+          "sha256": "647f631c7a39e278e787f81fd95ab49093946767b72924be250293c6135acf84",
+          "verified_against_input_manifest": true,
+          "provenance_note": "frozen C128 core set"
+        },
+        {
+          "name": "g2_ac_pins.sv",
+          "path": "/home/dev/protocol-emulator-asic-g3-physical/g406-hardening-20261118/c128/src/g2_ac_pins.sv",
+          "path_repo_relative_flow": "g406-hardening-20261118/c128/src/g2_ac_pins.sv",
+          "sha256": "00c2aee19a1d8e23af1893825e36dc217cda977d7ff1d99c5d750587029d19f4",
+          "verified_against_input_manifest": true,
+          "provenance_note": "frozen C128 core set"
+        }
+      ],
+      "reviewed_model_operation_semantics": {
+        "host_pin_external_component_contract": {
+          "path": "/home/dev/protocol-emulator-asic-qwen/docs/interfaces.md",
+          "sha256": "fce995ade0b95fd6f4be451c90ac5a6d2fa5d7d698165d4e3f5af46393976ad3",
+          "note": "G1.03 owner-approved 2026-10-16 as provisional baseline; wire revision 1; STAT run_ticks [100:80]"
+        },
+        "operation_configuration_contract": {
+          "path": "/home/dev/protocol-emulator-asic-qwen/docs/operation-config-contract-v1.0-draft.md",
+          "sha256": "501a9b6e8461020e73b087b818e185ae3fcbff986ac7bf9f0bd030975fd35a6f",
+          "note": "v1.0-draft (G2.07 output); draft — pin at freeze"
+        },
+        "model_to_rtl_correspondence": "G2.04 candidate-C reference images + G4.01/G4.02/G4.03 golden round-trips (byte-identity to G2 candidate-C) establish model-to-RTL correspondence; see per-WP reports. PENDING: owner pins the exact correspondence record at freeze."
+      }
+    },
+    "flow_synth_params_constraints": {
+      "description": "Exact flow, synthesis parameters and constraints for the G4.06 B17 run. All hashes computed read-only from the flow project (c128). Assertion of byte-identity to G3.06 is NOT a substitute for this inventory.",
+      "files": {
+        "config.json": {
+          "path": "/home/dev/protocol-emulator-asic-g3-physical/g406-hardening-20261118/c128/config.json",
+          "sha256": "75cee057a2d21d685098463d1f8b252b6b48b940f9b719ab372d5228795ebd2d",
+          "size": 875
+        },
+        "user_config.json": {
+          "path": "/home/dev/protocol-emulator-asic-g3-physical/g406-hardening-20261118/c128/user_config.json",
+          "sha256": "e59b3e2a16766d8be7e9a7086722a4985bb858de1554d6d8d61aeaec09bb0fca",
+          "size": 494
+        },
+        "info.yaml": {
+          "path": "/home/dev/protocol-emulator-asic-g3-physical/g406-hardening-20261118/c128/info.yaml",
+          "sha256": "b836b13ee19c215d24ba6da8fc4e95096da4052d58a59a2b89a02c4b902869fc",
+          "size": 1614
+        },
+        "constraints/screening.sdc": {
+          "path": "/home/dev/protocol-emulator-asic-g3-physical/g406-hardening-20261118/c128/constraints/screening.sdc",
+          "sha256": "78ac1cd6570f25a6a90a6d97252b3c4a06675e87a93baecbc56ac7778d0e0dae",
+          "size": 3373
+        },
+        "tt/tech/ihp-sg13cmos5l/def/tt_block_8x4_pgvdd.def": {
+          "path": "/home/dev/protocol-emulator-asic-g3-physical/g406-hardening-20261118/c128/tt/tech/ihp-sg13cmos5l/def/tt_block_8x4_pgvdd.def",
+          "sha256": "64b52f2150f699edc7fb500c2f486a51eca66fd91d3efb7347200bd2cf83a2ee",
+          "size": 21163
+        }
+      },
+      "tt_deck_full_hash_inventory": {
+        "note": "Complete TinyTapeout deck input tree under tt/ (PDK-adjacent templates, block DEFs, analog init). All 21 files hashed.",
+        "files": {
+          "tt/tech/ihp-sg13cmos5l/categories.json": "65c368dff26c280263de1badd4ca3d1fae404558b738a93330f58e2be2038ba2",
+          "tt/tech/ihp-sg13cmos5l/cells.json": "75645457eb03b5dbff0d041ce03b958731f15b0c7acdda95ef6d14c5c4b40dea",
+          "tt/tech/ihp-sg13cmos5l/tile_sizes.yaml": "1fc6eb5ee12cd6f18c93f96f429a81a86005e9245e461c2dcf4f05959dcd0cca",
+          "tt/tech/ihp-sg13cmos5l/tt_logo_corner.gds": "6c0cea33d2809e2abf3bdb7520dfe38aeccfb90b842483b5b8f4dd1a97f48716",
+          "tt/tech/ihp-sg13cmos5l/tt_logo_corner.lef": "0f46e0b87c44b170b89274cb53783747fec34632544396a0b2102637eea2f0e4",
+          "tt/tech/ihp-sg13cmos5l/tt_logo_corner.v": "1e79981d9a56ee6da3ad1cf6d31128a3cf4c2a56198019450b958ac85f287918",
+          "tt/tech/ihp-sg13cmos5l/def/tt_block_1x1_pgvdd.def": "de99d06c15fb1362bf9dcd0c8e53299d92851027e95d2c075ae3391704d7e0c1",
+          "tt/tech/ihp-sg13cmos5l/def/tt_block_1x2_pgvdd.def": "255feefc136ef4ac5b8c48eb1cef635aa41a960822a036acfc02a3a8e94f7bf7",
+          "tt/tech/ihp-sg13cmos5l/def/tt_block_2x2_pgvdd.def": "b823a2c21d2fb04d53ca875226631904dc7a5d994560b763780203b07ae4ef01",
+          "tt/tech/ihp-sg13cmos5l/def/tt_block_3x2_pgvdd.def": "528d63c4db3fb5ce4d73dfc2eac269ec2d4582e5ea038f862287804c4522b0a3",
+          "tt/tech/ihp-sg13cmos5l/def/tt_block_3x4_pgvdd.def": "258f88b78afbf3b4103b6dc342bf3ebcfafcfd6d741b6dc15482acc12f71fa89",
+          "tt/tech/ihp-sg13cmos5l/def/tt_block_4x2_pgvdd.def": "73668d9694e6836a936560ef163a4d43ddbc7fe8fbbe4793d86405349626dfd9",
+          "tt/tech/ihp-sg13cmos5l/def/tt_block_4x4_pgvdd.def": "bc399dac5fa07be5dfccafb57effc9e8cc90a4028388596d3d192055ca1fd4d7",
+          "tt/tech/ihp-sg13cmos5l/def/tt_block_5x4_pgvdd.def": "8dfebe3afcc32375ca2953fac527883e6d34b46852aace606f57f2c65f9e94ff",
+          "tt/tech/ihp-sg13cmos5l/def/tt_block_6x2_pgvdd.def": "4612f495a07188df60e14b6fec938d5356f485f6e07a62374e56f0a5ab2ff7bf",
+          "tt/tech/ihp-sg13cmos5l/def/tt_block_6x4_pgvdd.def": "b46d9a0ee8352160e48dbc8312f092f985629061df736c7f46d58686535a76f4",
+          "tt/tech/ihp-sg13cmos5l/def/tt_block_8x2_pgvdd.def": "2d0596eb4329e3ee1c1a5625f0617dfaf55d28433fd81d77aa103176d144fec1",
+          "tt/tech/ihp-sg13cmos5l/def/tt_block_8x4_pgvdd.def": "64b52f2150f699edc7fb500c2f486a51eca66fd91d3efb7347200bd2cf83a2ee",
+          "tt/tech/ihp-sg13cmos5l/def/analog/magic_init_project.tcl": "064094fb59e3d139ed2bf114f72b34d6170f03b5a6b7cd844d9784554924b528",
+          "tt/tech/ihp-sg13cmos5l/def/analog/tt_analog_1x2.def": "0997659f0cb30ac804f76f6cbb16ca2c6f6137c1667f1581acd69101890f0eee",
+          "tt/tech/ihp-sg13cmos5l/def/analog/tt_analog_2x2.def": "6935b1d1cd4a3eb9c061df187257ae7afc3b353f10bfe33f14d7ea3b36bfe989"
+        }
+      },
+      "launch_logs": {
+        "note": "Owner run-tool.sh launches. c128/launch-phys-01.log is byte-identical to the preserved attempt-1 copy in G4.06 evidence (sha256 match to G4.06 manifest.sha256).",
+        "files": {
+          "c128/launch-phys-01.log": {
+            "path": "/home/dev/protocol-emulator-asic-g3-physical/g406-hardening-20261118/c128/launch-phys-01.log",
+            "sha256": "54217795d6a2f75ef2c6800c7d8c97e95911f9ac8eb4b76ca6af95d335fc9f48",
+            "size": 5445580
+          },
+          "c128/launch-phys-01-rerun20261118.log": {
+            "path": "/home/dev/protocol-emulator-asic-g3-physical/g406-hardening-20261118/c128/launch-phys-01-rerun20261118.log",
+            "sha256": "84ee2fb34b533375270eef66e20eadf1a9afd19bdc932db946893eb69bffba9a",
+            "size": 5616793
+          },
+          "c128/launch-phys-01-rerun20261118-attempt1-FAILED.log": {
+            "path": "/home/dev/protocol-emulator-asic-g3-physical/g406-hardening-20261118/c128/launch-phys-01-rerun20261118-attempt1-FAILED.log",
+            "sha256": "67bcfc5e01996a0b379af685dd15180a5c3557d4430b39db0c11c7437589d8a3",
+            "size": 6807
+          }
+        }
+      },
+      "identities": {
+        "librelane_version": "3.1.0.dev3",
+        "librelane_image_full_digest": "ghcr.io/librelane/librelane@sha256:d109140b8f17fc54f4fca998beb8124f4949404ec52e339eebd2250854a18b5a",
+        "pdk": "ihp-sg13cmos5l",
+        "pdk_root": "/home/dev/opt/asic-tools/pdk",
+        "pdk_revision": "PENDING — no revision string recorded in the G4.06 evidence inputs (deck is pinned by the tt_deck_full_hash_inventory above)",
+        "tiles": "8x4",
+        "die_area_um": "0 0 1724.16 710.64",
+        "clock": "clk 49.995 ns screening (20,002,000 Hz), 0.5 ns uncertainty",
+        "corners": [
+          "nom_fast_1p32V_m40C",
+          "nom_typ_1p20V_25C",
+          "nom_slow_1p08V_125C"
+        ],
+        "density_placement_repair_settings": "config.json values: PL_TARGET_DENSITY_PCT 60; PL_RESIZER_HOLD_SLACK_MARGIN 0.1; GRT_RESIZER_HOLD_SLACK_MARGIN 0.05; FP_SIZING absolute; margins L/R x6, T/B x1; RUN_CTS 1; RUN_LINTER 1; GRT_ALLOW_CONGESTION 1 (all in the hashed config.json)",
+        "launch_command": "run-tool.sh (owner repo) -> python -m librelane --docker-no-tty --dockerized --manual-pdk -p ihp-sg13cmos5l --run-tag phys-01 --overwrite <abs>/config.json <abs>/user_config.json"
+      },
+      "resolved_configuration": {
+        "status": "pending",
+        "note": "Final-run resolved.json lives inside runs/phys-01/ (outside this draft read scope — runs/ untouched). Reference: attempt-1 resolved config preserved at G4.06 evidence interrupted-run-20261118T1101Z/resolved.json (flow identity unchanged for the re-run).",
+        "reference_attempt1_resolved_json": {
+          "path": "/home/dev/protocol-emulator-asic-qwen/evidence/G4/g406-hardening-2026-11-18/interrupted-run-20261118T1101Z/resolved.json",
+          "sha256": "e73a793053a72e9a812c94a4509cb67300282839ab467bbecd35c178f5b8cfb5"
+        }
+      }
+    },
+    "mapped_physical_hardware": {
+      "description": "G4.06 run phys-01 (attempt 2, 72/72 steps, 0 flow errors) mapped/physical artifacts. Hashes as recorded in run-artifacts.json; local copies in the G4.06 evidence dir were re-hashed and verified identical where retained. Originals under runs/ were NOT read by this draft (read scope).",
+      "run_identity": {
+        "run_dir": "/home/dev/protocol-emulator-asic-g3-physical/g406-hardening-20261118/c128/runs/phys-01",
+        "run_tag": "phys-01",
+        "attempts": "attempt 1 interrupted by host power-off (preserved at G4.06 evidence interrupted-run-20261118T1101Z/); attempt 2 complete 72/72, 0 flow errors, error.log empty",
+        "flow": "LibreLane 3.1.0.dev3 pinned image d109140b…(full digest in flow set), ihp-sg13cmos5l, 72 steps, top tt_um_g3_c128_256, 8x4, die 1724.16 x 710.64 um, 49.995 ns, 3 nom corners"
+      },
+      "artifacts": {
+        "final/metrics.json": {
+          "run_relative_path": "final/metrics.json",
+          "absolute_path": "/home/dev/protocol-emulator-asic-g3-physical/g406-hardening-20261118/c128/runs/phys-01/final/metrics.json",
+          "sha256": "a7510840a7b3537400f941401dc3a9be2cf4694e349050a6ed122af9b1be7af2",
+          "size": 10145,
+          "hash_source": "run-artifacts.json (recorded at run completion 2026-11-19T05:45Z)",
+          "local_evidence_copy": {
+            "path": "/home/dev/protocol-emulator-asic-qwen/evidence/G4/g406-hardening-2026-11-18/reports/metrics.json",
+            "sha256": "a7510840a7b3537400f941401dc3a9be2cf4694e349050a6ed122af9b1be7af2",
+            "verified_identical": true
+          }
+        },
+        "final/metrics.csv": {
+          "run_relative_path": "final/metrics.csv",
+          "absolute_path": "/home/dev/protocol-emulator-asic-g3-physical/g406-hardening-20261118/c128/runs/phys-01/final/metrics.csv",
+          "sha256": "28192c1daf22096548e6963062bd0025d28fc942179e1baa2672e4a0e0dcdd14",
+          "size": 8994,
+          "hash_source": "run-artifacts.json (recorded at run completion 2026-11-19T05:45Z)",
+          "local_evidence_copy": {
+            "path": "/home/dev/protocol-emulator-asic-qwen/evidence/G4/g406-hardening-2026-11-18/reports/metrics.csv",
+            "sha256": "28192c1daf22096548e6963062bd0025d28fc942179e1baa2672e4a0e0dcdd14",
+            "verified_identical": true
+          }
+        },
+        "72-misc-reportmanufacturability/manufacturability.rpt": {
+          "run_relative_path": "72-misc-reportmanufacturability/manufacturability.rpt",
+          "absolute_path": "/home/dev/protocol-emulator-asic-g3-physical/g406-hardening-20261118/c128/runs/phys-01/72-misc-reportmanufacturability/manufacturability.rpt",
+          "sha256": "038bd8e28c459644f9838180d7a82ccd04cac768605e2348af10b43fa259cf29",
+          "size": 58,
+          "hash_source": "run-artifacts.json (recorded at run completion 2026-11-19T05:45Z)",
+          "local_evidence_copy": {
+            "path": "/home/dev/protocol-emulator-asic-qwen/evidence/G4/g406-hardening-2026-11-18/reports/manufacturability.rpt",
+            "sha256": "038bd8e28c459644f9838180d7a82ccd04cac768605e2348af10b43fa259cf29",
+            "verified_identical": true
+          }
+        },
+        "66-netgen-lvs/netgen-lvs.log": {
+          "run_relative_path": "66-netgen-lvs/netgen-lvs.log",
+          "absolute_path": "/home/dev/protocol-emulator-asic-g3-physical/g406-hardening-20261118/c128/runs/phys-01/66-netgen-lvs/netgen-lvs.log",
+          "sha256": "cdb092546d0e389cca71af6ab5ce5cb425aaedd571989fb282174776738ef037",
+          "size": 52987,
+          "hash_source": "run-artifacts.json (recorded at run completion 2026-11-19T05:45Z)",
+          "local_evidence_copy": {
+            "path": "/home/dev/protocol-emulator-asic-qwen/evidence/G4/g406-hardening-2026-11-18/reports/netgen-lvs-tail.log",
+            "sha256": "cdb092546d0e389cca71af6ab5ce5cb425aaedd571989fb282174776738ef037",
+            "verified_identical": true
+          }
+        },
+        "62-magic-drc/magic-drc.log": {
+          "run_relative_path": "62-magic-drc/magic-drc.log",
+          "absolute_path": "/home/dev/protocol-emulator-asic-g3-physical/g406-hardening-20261118/c128/runs/phys-01/62-magic-drc/magic-drc.log",
+          "sha256": "83c370e437f20ebba0d58429aeade48f47ebc5a13e396a75c6a244e17e32dbf3",
+          "size": 4402,
+          "hash_source": "run-artifacts.json (recorded at run completion 2026-11-19T05:45Z)",
+          "local_evidence_copy": "none retained in G4.06 evidence dir; original under runs/ (untouched by this draft)"
+        },
+        "44-openroad-detailedrouting/tt_um_g3_c128_256.def": {
+          "run_relative_path": "44-openroad-detailedrouting/tt_um_g3_c128_256.def",
+          "absolute_path": "/home/dev/protocol-emulator-asic-g3-physical/g406-hardening-20261118/c128/runs/phys-01/44-openroad-detailedrouting/tt_um_g3_c128_256.def",
+          "sha256": "28731cea35924e3b02a46f142fe36cfd87463c41653c6d7b545b36098f33a23c",
+          "size": 44888210,
+          "hash_source": "run-artifacts.json (recorded at run completion 2026-11-19T05:45Z)",
+          "local_evidence_copy": "none retained in G4.06 evidence dir; original under runs/ (untouched by this draft)"
+        },
+        "44-openroad-detailedrouting/tt_um_g3_c128_256.odb": {
+          "run_relative_path": "44-openroad-detailedrouting/tt_um_g3_c128_256.odb",
+          "absolute_path": "/home/dev/protocol-emulator-asic-g3-physical/g406-hardening-20261118/c128/runs/phys-01/44-openroad-detailedrouting/tt_um_g3_c128_256.odb",
+          "sha256": "a1d39e3fb96a3afee47994ec83fcb62f552baccbea74909de41d483511db2299",
+          "size": 62678559,
+          "hash_source": "run-artifacts.json (recorded at run completion 2026-11-19T05:45Z)",
+          "local_evidence_copy": "none retained in G4.06 evidence dir; original under runs/ (untouched by this draft)"
+        },
+        "44-openroad-detailedrouting/tt_um_g3_c128_256.nl.v": {
+          "run_relative_path": "44-openroad-detailedrouting/tt_um_g3_c128_256.nl.v",
+          "absolute_path": "/home/dev/protocol-emulator-asic-g3-physical/g406-hardening-20261118/c128/runs/phys-01/44-openroad-detailedrouting/tt_um_g3_c128_256.nl.v",
+          "sha256": "72c3b2c5defcbc6c21e5994455c8b8683538922e1251cc75994248bc37fb056a",
+          "size": 5728952,
+          "hash_source": "run-artifacts.json (recorded at run completion 2026-11-19T05:45Z)",
+          "local_evidence_copy": "none retained in G4.06 evidence dir; original under runs/ (untouched by this draft)"
+        },
+        "error.log": {
+          "run_relative_path": "error.log",
+          "absolute_path": "/home/dev/protocol-emulator-asic-g3-physical/g406-hardening-20261118/c128/runs/phys-01/error.log",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "size": 0,
+          "hash_source": "run-artifacts.json (recorded at run completion 2026-11-19T05:45Z)",
+          "local_evidence_copy": "none retained in G4.06 evidence dir; original under runs/ (untouched by this draft)"
+        }
+      },
+      "retained_report_copies_g406_evidence": {
+        "note": "Copies retained in the G4.06 evidence dir (reports/), hashed here; these are the review-accessible copies of the run outputs.",
+        "files": {
+          "reports/metrics.json": {
+            "path": "/home/dev/protocol-emulator-asic-qwen/evidence/G4/g406-hardening-2026-11-18/reports/metrics.json",
+            "sha256": "a7510840a7b3537400f941401dc3a9be2cf4694e349050a6ed122af9b1be7af2",
+            "size": 10145
+          },
+          "reports/metrics.csv": {
+            "path": "/home/dev/protocol-emulator-asic-qwen/evidence/G4/g406-hardening-2026-11-18/reports/metrics.csv",
+            "sha256": "28192c1daf22096548e6963062bd0025d28fc942179e1baa2672e4a0e0dcdd14",
+            "size": 8994
+          },
+          "reports/manufacturability.rpt": {
+            "path": "/home/dev/protocol-emulator-asic-qwen/evidence/G4/g406-hardening-2026-11-18/reports/manufacturability.rpt",
+            "sha256": "038bd8e28c459644f9838180d7a82ccd04cac768605e2348af10b43fa259cf29",
+            "size": 58
+          },
+          "reports/netgen-lvs-tail.log": {
+            "path": "/home/dev/protocol-emulator-asic-qwen/evidence/G4/g406-hardening-2026-11-18/reports/netgen-lvs-tail.log",
+            "sha256": "cdb092546d0e389cca71af6ab5ce5cb425aaedd571989fb282174776738ef037",
+            "size": 52987
+          },
+          "reports/drt-end-summary.txt": {
+            "path": "/home/dev/protocol-emulator-asic-qwen/evidence/G4/g406-hardening-2026-11-18/reports/drt-end-summary.txt",
+            "sha256": "7ba09c1222f5bab469fc3216ef888ab6531a3c0485219d893158ab25f780f829",
+            "size": 2115
+          }
+        }
+      },
+      "pending_items": {
+        "gds_lef_final_def_per_file_hashes": "pending — present under runs/phys-01/final/ but not enumerated in run-artifacts.json and runs/ is outside this draft read scope; the freeze review must hash them (or extend run-artifacts.json)",
+        "final_run_resolved_json": "pending — see flow set resolved_configuration",
+        "full_step_log_tree": "identified by run_dir above; per-step logs retained in the run dir (large outputs may remain there per the freeze spec, but must be identified — run_dir + run-artifacts.json are the binding identifiers in this draft)"
+      }
+    },
+    "loader_interface_tool_compatibility": {
+      "description": "B17 host, interface/contract docs, operation/assembler format references and the existing (not new) constants of the baseline.",
+      "b17_host": {
+        "flow_project_source": {
+          "path": "/home/dev/protocol-emulator-asic-g3-physical/g406-hardening-20261118/c128/src/g303_nibble_host.sv",
+          "sha256": "5d9b29037c153e718d553506e7579ceac16d752f86402f229dcf5d8472181e10",
+          "verified_against_input_manifest": true
+        },
+        "evidence_copy_g404": {
+          "path": "/home/dev/protocol-emulator-asic-qwen/evidence/G4/g404-switching-2026-11-17/rtl/g303_nibble_host.sv",
+          "sha256": "5d9b29037c153e718d553506e7579ceac16d752f86402f229dcf5d8472181e10",
+          "verified_identical_to_flow_source": true
+        },
+        "revision": "B17 (B16 preserved at evidence/G4/g404-switching-2026-11-17/history/pre-b17/g303_nibble_host-B16.sv, sha256 08699ef5ec52b9192d9b3da9f13fe00f08bf3d60eacb3bcf41b2b0d986cf2535 per work-report-b17.md)",
+        "note": "Repo src/ contains only the legacy TinyTapeout challenge stub (config.json/project.v); the baseline RTL set lives in the flow project and WP evidence dirs."
+      },
+      "interface_docs": {
+        "docs/interfaces.md": {
+          "path": "/home/dev/protocol-emulator-asic-qwen/docs/interfaces.md",
+          "sha256": "fce995ade0b95fd6f4be451c90ac5a6d2fa5d7d698165d4e3f5af46393976ad3",
+          "note": "G1.03 host/pin/external-component contract (owner-approved 2026-10-16 as provisional baseline)"
+        },
+        "docs/operation-config-contract-v1.0-draft.md": {
+          "path": "/home/dev/protocol-emulator-asic-qwen/docs/operation-config-contract-v1.0-draft.md",
+          "sha256": "501a9b6e8461020e73b087b818e185ae3fcbff986ac7bf9f0bd030975fd35a6f",
+          "note": "v1.0-draft (G2.07); still draft — owner to confirm final version at freeze"
+        }
+      },
+      "operation_assembler_format_reference": {
+        "status": "pending-selection",
+        "candidate_paths_hashed": {
+          "examples/g2-connected-model/candidate-c/ASSEMBLER.md": {
+            "path": "/home/dev/protocol-emulator-asic-qwen/examples/g2-connected-model/candidate-c/ASSEMBLER.md",
+            "sha256": "e5caf894596d4a94ad001ec548869882d4bb27fc1b28a5b9dc2ecb00cca904f7"
+          },
+          "examples/g2-connected-model/candidate-c/assemble.py": {
+            "path": "/home/dev/protocol-emulator-asic-qwen/examples/g2-connected-model/candidate-c/assemble.py",
+            "sha256": "2a4aa29d7991dff221676094aa6576c0438672f1b42213aa481fa21d7ff41c4e"
+          }
+        },
+        "note": "No single canonical \"operation/assembler format reference\" doc was identified in the bounded inventory; candidates hashed for the owner to pin the exact revision at freeze. Golden program.json format (per-WP tools/goldens/*/program.json) is the de-facto program description format used by the 15 baseline cases."
+      },
+      "existing_constants": {
+        "note": "Existing constants of the baseline — recorded, not new choices.",
+        "constants": [
+          "wire revision 1",
+          "STAT run_ticks [100:80] (full 21-bit, contiguous; B17)",
+          "image 256 B / 16 rows",
+          "TX staging 16 B",
+          "RX staging 16 B",
+          "request/response host staging 24 B",
+          "watchdog 2,000,000 ticks",
+          "short-wait 22,000 ticks",
+          "host-gap 65,536",
+          "response budgets 16 / 256 / 512",
+          "nominal clock 20 MHz (49.995 ns screening period)"
+        ]
+      }
+    },
+    "baseline_loaded_programs": {
+      "description": "All 15 baseline workload cases (UART TX/RX; SPI m0-m3; I2C w100/w400/r100/r400/repeated-start/stretch-ok/stretch-timeout/ACK/NACK). Image bytes, program/config and per-case envelope hashed. Several cases SHARE image bytes (see shared_image_byte_groups) but have DISTINCT peer/environment/terminal expectations - not 15 unique binaries. Reference terminals are the B17 s3-full-baseline values (G4.04 work-report-b17.md), re-verified 15/15 in G4.05 (b17-reverification.json; recon-*.json all verdict EXACT).",
+      "cases": [
+        {
+          "case": "uart-tx",
+          "work_package": "G4.01",
+          "golden_dir": "/home/dev/protocol-emulator-asic-qwen/evidence/G4/g401-uart-2026-11-16/tools/goldens/uart_tx",
+          "image": {
+            "path": "/home/dev/protocol-emulator-asic-qwen/evidence/G4/g401-uart-2026-11-16/tools/goldens/uart_tx/image.bin",
+            "sha256": "a86b709c74422c3c041453b736fc5d8f12a6f9ed6f2f6030c5ed8d78ad5041a5"
+          },
+          "program_json": {
+            "path": "/home/dev/protocol-emulator-asic-qwen/evidence/G4/g401-uart-2026-11-16/tools/goldens/uart_tx/program.json",
+            "sha256": "22be12418cfff1210a05b34694c02494c023284f7e8ecd2a5c1131521857548d"
+          },
+          "envelope_scenario": {
+            "path": "/home/dev/protocol-emulator-asic-qwen/evidence/G4/g401-uart-2026-11-16/scenarios/g1-base-tx.json",
+            "sha256": "111dc472c2944063a140df3eac5e0361e1a05022f44ea78e1e998587ef9ee3b9"
+          },
+          "reference_terminal_B17_s3": {
+            "segment": "run_uart_tx",
+            "kind": "uart_tx16",
+            "terminal_ticks": 29113,
+            "done": 1,
+            "fault": 0,
+            "tx": 16,
+            "rx": 0,
+            "reason": "01"
+          },
+          "recon_file": "/home/dev/protocol-emulator-asic-qwen/evidence/G4/g405-budgets-2026-11-17/recon-uart-tx.json",
+          "meta_json": {
+            "path": "/home/dev/protocol-emulator-asic-qwen/evidence/G4/g401-uart-2026-11-16/tools/goldens/uart_tx/image.meta.json",
+            "sha256": "f661080d27f5fd962eb145251b5906e91457d2561d1c6d3e718a3eea2efce129"
+          }
+        },
+        {
+          "case": "uart-rx",
+          "work_package": "G4.01",
+          "golden_dir": "/home/dev/protocol-emulator-asic-qwen/evidence/G4/g401-uart-2026-11-16/tools/goldens/uart_rx",
+          "image": {
+            "path": "/home/dev/protocol-emulator-asic-qwen/evidence/G4/g401-uart-2026-11-16/tools/goldens/uart_rx/image.bin",
+            "sha256": "b7f6bbb9b2cb6b65c45a64b2109956cbea5771d64e7ad205fa6aa2fa5c017396"
+          },
+          "program_json": {
+            "path": "/home/dev/protocol-emulator-asic-qwen/evidence/G4/g401-uart-2026-11-16/tools/goldens/uart_rx/program.json",
+            "sha256": "c49ac0508107476bcce1b80c43e4b42b8ade234116033f051967289ba8ba7859"
+          },
+          "envelope_scenario": {
+            "path": "/home/dev/protocol-emulator-asic-qwen/evidence/G4/g401-uart-2026-11-16/scenarios/g2-adjacent-rx.json",
+            "sha256": "2ae878736b59799f8ffb54389b905749099e6cbbfe4f2df920a5ea0c25943798"
+          },
+          "reference_terminal_B17_s3": {
+            "segment": "run_uart_rx",
+            "kind": "uart_rx16",
+            "terminal_ticks": 28084,
+            "done": 1,
+            "fault": 0,
+            "tx": 0,
+            "rx": 16,
+            "reason": "01"
+          },
+          "recon_file": "/home/dev/protocol-emulator-asic-qwen/evidence/G4/g405-budgets-2026-11-17/recon-uart-rx.json",
+          "meta_json": {
+            "path": "/home/dev/protocol-emulator-asic-qwen/evidence/G4/g401-uart-2026-11-16/tools/goldens/uart_rx/image.meta.json",
+            "sha256": "42fc822acabe2f0da6dcecf9012e10473425c7c3c090a845ccb540b360143a8f"
+          }
+        },
+        {
+          "case": "spi-m0",
+          "work_package": "G4.02",
+          "golden_dir": "/home/dev/protocol-emulator-asic-qwen/evidence/G4/g402-spi-2026-11-16/tools/goldens/spi_mode0",
+          "image": {
+            "path": "/home/dev/protocol-emulator-asic-qwen/evidence/G4/g402-spi-2026-11-16/tools/goldens/spi_mode0/img.img",
+            "sha256": "af541dcf71bd58f165d83c931b467026475ff0cc6e57c6f17884c10546cf9ede"
+          },
+          "program_json": {
+            "path": "/home/dev/protocol-emulator-asic-qwen/evidence/G4/g402-spi-2026-11-16/tools/goldens/spi_mode0/program.json",
+            "sha256": "1df6fdecfb61905fcbf3a72b5fee451d4035e22a42103398ccb99a564cf4a038"
+          },
+          "envelope_scenario": {
+            "path": "/home/dev/protocol-emulator-asic-qwen/evidence/G4/g402-spi-2026-11-16/scenarios/s1-mode0-16.json",
+            "sha256": "e6f9d290417784d51ba7bb988c6e14f50c7256ac0174e3625944090c1352489f"
+          },
+          "reference_terminal_B17_s3": {
+            "segment": "run_spi0",
+            "kind": "spi0_16",
+            "terminal_ticks": 5049,
+            "done": 1,
+            "fault": 0,
+            "tx": 16,
+            "rx": 16,
+            "reason": "01"
+          },
+          "recon_file": "/home/dev/protocol-emulator-asic-qwen/evidence/G4/g405-budgets-2026-11-17/recon-spi-m0.json"
+        },
+        {
+          "case": "spi-m1",
+          "work_package": "G4.02",
+          "golden_dir": "/home/dev/protocol-emulator-asic-qwen/evidence/G4/g402-spi-2026-11-16/tools/goldens/spi_mode1",
+          "image": {
+            "path": "/home/dev/protocol-emulator-asic-qwen/evidence/G4/g402-spi-2026-11-16/tools/goldens/spi_mode1/img.img",
+            "sha256": "cc347774feaa52962f462e3b2d1be38cc52bee32c58ba41de96251c3fcb50002"
+          },
+          "program_json": {
+            "path": "/home/dev/protocol-emulator-asic-qwen/evidence/G4/g402-spi-2026-11-16/tools/goldens/spi_mode1/program.json",
+            "sha256": "343b5ab12d3815901104750c8960ca81572782a7251e3fb959370006f33bd3ae"
+          },
+          "envelope_scenario": {
+            "path": "/home/dev/protocol-emulator-asic-qwen/evidence/G4/g402-spi-2026-11-16/scenarios/s2-mode1-16.json",
+            "sha256": "c0196a51f6a2364234be65641e9fd8d2a19799d8090e30ba0489c3ed0101fc56"
+          },
+          "reference_terminal_B17_s3": {
+            "segment": "run_spi1",
+            "kind": "spi1_16",
+            "terminal_ticks": 5049,
+            "done": 1,
+            "fault": 0,
+            "tx": 16,
+            "rx": 16,
+            "reason": "01"
+          },
+          "recon_file": "/home/dev/protocol-emulator-asic-qwen/evidence/G4/g405-budgets-2026-11-17/recon-spi-m1.json"
+        },
+        {
+          "case": "spi-m2",
+          "work_package": "G4.02",
+          "golden_dir": "/home/dev/protocol-emulator-asic-qwen/evidence/G4/g402-spi-2026-11-16/tools/goldens/spi_mode2",
+          "image": {
+            "path": "/home/dev/protocol-emulator-asic-qwen/evidence/G4/g402-spi-2026-11-16/tools/goldens/spi_mode2/img.img",
+            "sha256": "d172869c5b711be11b10394fcfb6444d34475f6a242981b008fb8fdd572f55aa"
+          },
+          "program_json": {
+            "path": "/home/dev/protocol-emulator-asic-qwen/evidence/G4/g402-spi-2026-11-16/tools/goldens/spi_mode2/program.json",
+            "sha256": "4a8f9042a9fb603ae4c9cebb59477b08d2b135ea671ccaae0cf2c1287ab37f11"
+          },
+          "envelope_scenario": {
+            "path": "/home/dev/protocol-emulator-asic-qwen/evidence/G4/g402-spi-2026-11-16/scenarios/s3-mode2-16.json",
+            "sha256": "e748c6adfcfdb9eddd627b4d7ce8590fb81f2e3fe3899138e07ac2f6da7c6a2e"
+          },
+          "reference_terminal_B17_s3": {
+            "segment": "run_spi2",
+            "kind": "spi2_16",
+            "terminal_ticks": 5353,
+            "done": 1,
+            "fault": 0,
+            "tx": 16,
+            "rx": 16,
+            "reason": "01"
+          },
+          "recon_file": "/home/dev/protocol-emulator-asic-qwen/evidence/G4/g405-budgets-2026-11-17/recon-spi-m2.json"
+        },
+        {
+          "case": "spi-m3",
+          "work_package": "G4.02",
+          "golden_dir": "/home/dev/protocol-emulator-asic-qwen/evidence/G4/g402-spi-2026-11-16/tools/goldens/spi_mode3",
+          "image": {
+            "path": "/home/dev/protocol-emulator-asic-qwen/evidence/G4/g402-spi-2026-11-16/tools/goldens/spi_mode3/img.img",
+            "sha256": "af541dcf71bd58f165d83c931b467026475ff0cc6e57c6f17884c10546cf9ede"
+          },
+          "program_json": {
+            "path": "/home/dev/protocol-emulator-asic-qwen/evidence/G4/g402-spi-2026-11-16/tools/goldens/spi_mode3/program.json",
+            "sha256": "1df6fdecfb61905fcbf3a72b5fee451d4035e22a42103398ccb99a564cf4a038"
+          },
+          "envelope_scenario": {
+            "path": "/home/dev/protocol-emulator-asic-qwen/evidence/G4/g402-spi-2026-11-16/scenarios/s4-mode3-16.json",
+            "sha256": "6a76ed5d2ddb4e943c4f37e9ff9fb7b5c5b38dfd3482c1b14d71c7f662c2c8b4"
+          },
+          "reference_terminal_B17_s3": {
+            "segment": "run_spi3",
+            "kind": "spi3_16",
+            "terminal_ticks": 5049,
+            "done": 1,
+            "fault": 0,
+            "tx": 16,
+            "rx": 16,
+            "reason": "01"
+          },
+          "recon_file": "/home/dev/protocol-emulator-asic-qwen/evidence/G4/g405-budgets-2026-11-17/recon-spi-m3.json"
+        },
+        {
+          "case": "i2c-w100",
+          "work_package": "G4.03",
+          "golden_dir": "/home/dev/protocol-emulator-asic-qwen/evidence/G4/g403-i2c-2026-11-17/tools/goldens/i2c100w",
+          "image": {
+            "path": "/home/dev/protocol-emulator-asic-qwen/evidence/G4/g403-i2c-2026-11-17/tools/goldens/i2c100w/img.img",
+            "sha256": "08a7d148c639549ba68b17008cd0b94a31ac2453eb57dada7c992eac1c94cf61"
+          },
+          "program_json": {
+            "path": "/home/dev/protocol-emulator-asic-qwen/evidence/G4/g403-i2c-2026-11-17/tools/goldens/i2c100w/program.json",
+            "sha256": "a17d75b76e29f8fcaf1abea9a5691fcea0847c1b32797fb78cd55f47a58dd177"
+          },
+          "envelope_scenario": {
+            "path": "/home/dev/protocol-emulator-asic-qwen/evidence/G4/g403-i2c-2026-11-17/scenarios/s1-i2c100-w16.json",
+            "sha256": "ac3f1f5c936b15de4096e3a35f987b5c0aee54e95da38f0081353d2619e5358f"
+          },
+          "reference_terminal_B17_s3": {
+            "segment": "run_i2c_w100",
+            "kind": "i2c_w16_100",
+            "terminal_ticks": 27971,
+            "done": 1,
+            "fault": 0,
+            "tx": 16,
+            "rx": 16,
+            "reason": "01"
+          },
+          "recon_file": "/home/dev/protocol-emulator-asic-qwen/evidence/G4/g405-budgets-2026-11-17/recon-i2c-w100.json",
+          "meta_json": {
+            "path": "/home/dev/protocol-emulator-asic-qwen/evidence/G4/g403-i2c-2026-11-17/tools/goldens/i2c100w/meta.json",
+            "sha256": "40d0169638e744ed3d8f7a748e541f38a0a0ded67e9087afbfbf73ecf9a71c5c"
+          }
+        },
+        {
+          "case": "i2c-w400",
+          "work_package": "G4.03",
+          "golden_dir": "/home/dev/protocol-emulator-asic-qwen/evidence/G4/g403-i2c-2026-11-17/tools/goldens/i2c400w",
+          "image": {
+            "path": "/home/dev/protocol-emulator-asic-qwen/evidence/G4/g403-i2c-2026-11-17/tools/goldens/i2c400w/img.img",
+            "sha256": "ff9068ebf3392e6e886e5c381d41a117232c54a1c62e83a6a0b46f0a9117b686"
+          },
+          "program_json": {
+            "path": "/home/dev/protocol-emulator-asic-qwen/evidence/G4/g403-i2c-2026-11-17/tools/goldens/i2c400w/program.json",
+            "sha256": "ae9f3b85df7a5af67cbcd4061d463fc9eb40868e3f5f31a1a2cc29c3f33ae56f"
+          },
+          "envelope_scenario": {
+            "path": "/home/dev/protocol-emulator-asic-qwen/evidence/G4/g403-i2c-2026-11-17/scenarios/s2-i2c400-w16.json",
+            "sha256": "b73dc68948ef3d6276413ced1ee54e6b98cc5c82216c7dc1ba32104195f25a7e"
+          },
+          "reference_terminal_B17_s3": {
+            "segment": "run_i2c_w400",
+            "kind": "i2c_w16_400",
+            "terminal_ticks": 8771,
+            "done": 1,
+            "fault": 0,
+            "tx": 16,
+            "rx": 16,
+            "reason": "01"
+          },
+          "recon_file": "/home/dev/protocol-emulator-asic-qwen/evidence/G4/g405-budgets-2026-11-17/recon-i2c-w400.json",
+          "meta_json": {
+            "path": "/home/dev/protocol-emulator-asic-qwen/evidence/G4/g403-i2c-2026-11-17/tools/goldens/i2c400w/meta.json",
+            "sha256": "8593f7c68de6771eb4ca68c0dd4b135e8d93f8a0532c5e470b778e91de1bd592"
+          }
+        },
+        {
+          "case": "i2c-r100",
+          "work_package": "G4.03",
+          "golden_dir": "/home/dev/protocol-emulator-asic-qwen/evidence/G4/g403-i2c-2026-11-17/tools/goldens/i2c100r",
+          "image": {
+            "path": "/home/dev/protocol-emulator-asic-qwen/evidence/G4/g403-i2c-2026-11-17/tools/goldens/i2c100r/img.img",
+            "sha256": "b8d857ac2e417b7f45a166fc2aaf952da9eac2b01d0d20179817d8834a470a99"
+          },
+          "program_json": {
+            "path": "/home/dev/protocol-emulator-asic-qwen/evidence/G4/g403-i2c-2026-11-17/tools/goldens/i2c100r/program.json",
+            "sha256": "e74d8826ca0d353e5edc30a941b25a8389af5340cf9dc5e4044ff895c093d6bb"
+          },
+          "envelope_scenario": {
+            "path": "/home/dev/protocol-emulator-asic-qwen/evidence/G4/g403-i2c-2026-11-17/scenarios/s8-i2c100-r16.json",
+            "sha256": "97372e18507856ac3ded8c2e2c11cbaccf5107afcda05a16fd9fd649c810dc34"
+          },
+          "reference_terminal_B17_s3": {
+            "segment": "run_i2c_r100",
+            "kind": "i2c_r16_100",
+            "terminal_ticks": 27654,
+            "done": 1,
+            "fault": 0,
+            "tx": 0,
+            "rx": 16,
+            "reason": "01"
+          },
+          "recon_file": "/home/dev/protocol-emulator-asic-qwen/evidence/G4/g405-budgets-2026-11-17/recon-i2c-r100.json",
+          "meta_json": {
+            "path": "/home/dev/protocol-emulator-asic-qwen/evidence/G4/g403-i2c-2026-11-17/tools/goldens/i2c100r/meta.json",
+            "sha256": "a3663adc79de15026e16f95137c9a18a2a08e29ea59d3f5e362ddfb45daebfe2"
+          }
+        },
+        {
+          "case": "i2c-r400",
+          "work_package": "G4.03",
+          "golden_dir": "/home/dev/protocol-emulator-asic-qwen/evidence/G4/g403-i2c-2026-11-17/tools/goldens/i2c400r",
+          "image": {
+            "path": "/home/dev/protocol-emulator-asic-qwen/evidence/G4/g403-i2c-2026-11-17/tools/goldens/i2c400r/img.img",
+            "sha256": "8bb532b6d1ac3dc698c3f20a34ed1707ae2bdf4601e887afd86b55817c10ed79"
+          },
+          "program_json": {
+            "path": "/home/dev/protocol-emulator-asic-qwen/evidence/G4/g403-i2c-2026-11-17/tools/goldens/i2c400r/program.json",
+            "sha256": "c118885c4acbae0c8376fdd9f175c5de6c7c39a42278b4d2411e55aae5576739"
+          },
+          "envelope_scenario": {
+            "path": "/home/dev/protocol-emulator-asic-qwen/evidence/G4/g403-i2c-2026-11-17/scenarios/s9-i2c400-r16.json",
+            "sha256": "8ac0efed866c75292c6e4ccf40d40a4a11148db5218d02836d76e3a83528e968"
+          },
+          "reference_terminal_B17_s3": {
+            "segment": "run_i2c_r400",
+            "kind": "i2c_r16_400",
+            "terminal_ticks": 8454,
+            "done": 1,
+            "fault": 0,
+            "tx": 0,
+            "rx": 16,
+            "reason": "01"
+          },
+          "recon_file": "/home/dev/protocol-emulator-asic-qwen/evidence/G4/g405-budgets-2026-11-17/recon-i2c-r400.json",
+          "meta_json": {
+            "path": "/home/dev/protocol-emulator-asic-qwen/evidence/G4/g403-i2c-2026-11-17/tools/goldens/i2c400r/meta.json",
+            "sha256": "dc29b063188d208f1fc4261b4f720ab7ca7d93c75a7415250c948478a6083205"
+          }
+        },
+        {
+          "case": "i2c-repeated-start",
+          "work_package": "G4.03",
+          "golden_dir": "/home/dev/protocol-emulator-asic-qwen/evidence/G4/g403-i2c-2026-11-17/tools/goldens/i2crs",
+          "image": {
+            "path": "/home/dev/protocol-emulator-asic-qwen/evidence/G4/g403-i2c-2026-11-17/tools/goldens/i2crs/img.img",
+            "sha256": "706d30e8ba13b2d1935937aad244895b1dcb95534b042ed52d331a712df0849f"
+          },
+          "program_json": {
+            "path": "/home/dev/protocol-emulator-asic-qwen/evidence/G4/g403-i2c-2026-11-17/tools/goldens/i2crs/program.json",
+            "sha256": "4c19447a98c6ebaceaab1a74767df8c6942a0b4a585f0e0fb996e17f6758a7f8"
+          },
+          "envelope_scenario": {
+            "path": "/home/dev/protocol-emulator-asic-qwen/evidence/G4/g403-i2c-2026-11-17/scenarios/s5-i2c-rs.json",
+            "sha256": "646eae170c9d9ecde30d00cf5d6f3f852df05499474760965bc0adc8758edb21"
+          },
+          "reference_terminal_B17_s3": {
+            "segment": "run_i2c_rs",
+            "kind": "i2c_rs",
+            "terminal_ticks": 3499,
+            "done": 1,
+            "fault": 0,
+            "tx": 2,
+            "rx": 0,
+            "reason": "01"
+          },
+          "recon_file": "/home/dev/protocol-emulator-asic-qwen/evidence/G4/g405-budgets-2026-11-17/recon-i2c-rs.json",
+          "meta_json": {
+            "path": "/home/dev/protocol-emulator-asic-qwen/evidence/G4/g403-i2c-2026-11-17/tools/goldens/i2crs/meta.json",
+            "sha256": "e7b64afe1a2685e61b8709ba8964084d854f5a59abf659b923f7d61349311b47"
+          }
+        },
+        {
+          "case": "i2c-stretch-ok",
+          "work_package": "G4.03",
+          "golden_dir": "/home/dev/protocol-emulator-asic-qwen/evidence/G4/g403-i2c-2026-11-17/tools/goldens/i2cstretch",
+          "image": {
+            "path": "/home/dev/protocol-emulator-asic-qwen/evidence/G4/g403-i2c-2026-11-17/tools/goldens/i2cstretch/img.img",
+            "sha256": "3b3a445931eeb58667d5fdccd85e9cdf281296ac39fa98bb502d3a8d4a24e4f0"
+          },
+          "program_json": {
+            "path": "/home/dev/protocol-emulator-asic-qwen/evidence/G4/g403-i2c-2026-11-17/tools/goldens/i2cstretch/program.json",
+            "sha256": "4b9c084211242c356eab8d82b2c09fc7021e8a38ea01d429a37ae8af900105f9"
+          },
+          "envelope_scenario": {
+            "path": "/home/dev/protocol-emulator-asic-qwen/evidence/G4/g403-i2c-2026-11-17/scenarios/s6-i2c-stretch-ok.json",
+            "sha256": "d2509478bce9ef4769cf102bee2e072cfcd147733f062ad5ccbb7941e3661ca7"
+          },
+          "reference_terminal_B17_s3": {
+            "segment": "run_i2c_st",
+            "kind": "i2c_stretch_ok",
+            "terminal_ticks": 1521,
+            "done": 1,
+            "fault": 0,
+            "tx": 2,
+            "rx": 0,
+            "reason": "01"
+          },
+          "recon_file": "/home/dev/protocol-emulator-asic-qwen/evidence/G4/g405-budgets-2026-11-17/recon-i2c-stretch-ok.json",
+          "meta_json": {
+            "path": "/home/dev/protocol-emulator-asic-qwen/evidence/G4/g403-i2c-2026-11-17/tools/goldens/i2cstretch/meta.json",
+            "sha256": "e525e0233258f9d9a643b027fbbac77df5cbf864fcd0fcc6819677bfca822a19"
+          }
+        },
+        {
+          "case": "i2c-stretch-timeout",
+          "work_package": "G4.03",
+          "golden_dir": "/home/dev/protocol-emulator-asic-qwen/evidence/G4/g403-i2c-2026-11-17/tools/goldens/i2cstretch",
+          "image": {
+            "path": "/home/dev/protocol-emulator-asic-qwen/evidence/G4/g403-i2c-2026-11-17/tools/goldens/i2cstretch/img.img",
+            "sha256": "3b3a445931eeb58667d5fdccd85e9cdf281296ac39fa98bb502d3a8d4a24e4f0"
+          },
+          "program_json": {
+            "path": "/home/dev/protocol-emulator-asic-qwen/evidence/G4/g403-i2c-2026-11-17/tools/goldens/i2cstretch/program.json",
+            "sha256": "4b9c084211242c356eab8d82b2c09fc7021e8a38ea01d429a37ae8af900105f9"
+          },
+          "envelope_scenario": {
+            "path": "/home/dev/protocol-emulator-asic-qwen/evidence/G4/g403-i2c-2026-11-17/scenarios/s7-i2c-stretch-to.json",
+            "sha256": "87b41c54d66e850700e03c154a7a67fe3ba7bf61d425c674bd41c2c967cd2c29"
+          },
+          "reference_terminal_B17_s3": {
+            "segment": "run_i2c_sto",
+            "kind": "i2c_stretch_to",
+            "terminal_ticks": 100000,
+            "done": 0,
+            "fault": 1,
+            "fault_code": "0x11 LIMITABS",
+            "tx": 1,
+            "rx": 0,
+            "reason": "11"
+          },
+          "recon_file": "/home/dev/protocol-emulator-asic-qwen/evidence/G4/g405-budgets-2026-11-17/recon-i2c-stretch-to.json",
+          "meta_json": {
+            "path": "/home/dev/protocol-emulator-asic-qwen/evidence/G4/g403-i2c-2026-11-17/tools/goldens/i2cstretch/meta.json",
+            "sha256": "e525e0233258f9d9a643b027fbbac77df5cbf864fcd0fcc6819677bfca822a19"
+          }
+        },
+        {
+          "case": "i2c-ack",
+          "work_package": "G4.03",
+          "golden_dir": "/home/dev/protocol-emulator-asic-qwen/evidence/G4/g403-i2c-2026-11-17/tools/goldens/i2cnackack",
+          "image": {
+            "path": "/home/dev/protocol-emulator-asic-qwen/evidence/G4/g403-i2c-2026-11-17/tools/goldens/i2cnackack/img.img",
+            "sha256": "814b35f48f21554fec2540eef0a32d7fce04f6e45a5d5824facc927c32643458"
+          },
+          "program_json": {
+            "path": "/home/dev/protocol-emulator-asic-qwen/evidence/G4/g403-i2c-2026-11-17/tools/goldens/i2cnackack/program.json",
+            "sha256": "2a9b9f818a048a21a1f2cfcdc9e91ed97adbe3e96cfaf0e3bc718ae0f57d7cdc"
+          },
+          "envelope_scenario": {
+            "path": "/home/dev/protocol-emulator-asic-qwen/evidence/G4/g403-i2c-2026-11-17/scenarios/s4-i2c-ack.json",
+            "sha256": "5cba86cf251b94057515ce78e2fee7955ac7b5d04783c8cff267add6c5a24196"
+          },
+          "reference_terminal_B17_s3": {
+            "segment": "run_i2cack",
+            "kind": "i2cack",
+            "terminal_ticks": 676,
+            "done": 1,
+            "fault": 0,
+            "tx": 1,
+            "rx": 0,
+            "reason": "01"
+          },
+          "recon_file": "/home/dev/protocol-emulator-asic-qwen/evidence/G4/g405-budgets-2026-11-17/recon-i2c-ack.json",
+          "meta_json": {
+            "path": "/home/dev/protocol-emulator-asic-qwen/evidence/G4/g403-i2c-2026-11-17/tools/goldens/i2cnackack/meta.json",
+            "sha256": "22d7b1a31d6ae4d34c18975dd457dd4fc48ce2bc9a5ecb7798f94e3b7ac9d4a9"
+          }
+        },
+        {
+          "case": "i2c-nack",
+          "work_package": "G4.03",
+          "golden_dir": "/home/dev/protocol-emulator-asic-qwen/evidence/G4/g403-i2c-2026-11-17/tools/goldens/i2cnacknack",
+          "image": {
+            "path": "/home/dev/protocol-emulator-asic-qwen/evidence/G4/g403-i2c-2026-11-17/tools/goldens/i2cnacknack/img.img",
+            "sha256": "814b35f48f21554fec2540eef0a32d7fce04f6e45a5d5824facc927c32643458"
+          },
+          "program_json": {
+            "path": "/home/dev/protocol-emulator-asic-qwen/evidence/G4/g403-i2c-2026-11-17/tools/goldens/i2cnacknack/program.json",
+            "sha256": "2a9b9f818a048a21a1f2cfcdc9e91ed97adbe3e96cfaf0e3bc718ae0f57d7cdc"
+          },
+          "envelope_scenario": {
+            "path": "/home/dev/protocol-emulator-asic-qwen/evidence/G4/g403-i2c-2026-11-17/scenarios/s3-i2c-nack.json",
+            "sha256": "5ba4ddb4e9e6ee5e5f588b2bffcbda8e9287e71aff84fe4877d2c565c2b11b1c"
+          },
+          "reference_terminal_B17_s3": {
+            "segment": "run_i2cnk",
+            "kind": "i2cnk",
+            "terminal_ticks": 596,
+            "done": 1,
+            "fault": 0,
+            "tx": 1,
+            "rx": 0,
+            "reason": "02"
+          },
+          "recon_file": "/home/dev/protocol-emulator-asic-qwen/evidence/G4/g405-budgets-2026-11-17/recon-i2c-nack.json",
+          "meta_json": {
+            "path": "/home/dev/protocol-emulator-asic-qwen/evidence/G4/g403-i2c-2026-11-17/tools/goldens/i2cnacknack/meta.json",
+            "sha256": "ece664bc53e13cae01a9e374f9976a4f1cac3c58f430f74464413b7ea71ed77e"
+          }
+        }
+      ],
+      "shared_image_byte_groups": {
+        "note": "Observed by hashing in this draft: cases in a group have byte-identical image files; their peer responses/envelopes and terminal expectations differ (i2c-ack slave resp=[0] vs i2c-nack resp=[1]; spi-m0 vs spi-m3 same rows, different pin-policy envelope; i2c-stretch-ok vs i2c-stretch-timeout same program, peer stretch behavior differs).",
+        "groups": {
+          "af541dcf71bd58f165d83c931b467026475ff0cc6e57c6f17884c10546cf9ede": [
+            "spi-m0",
+            "spi-m3"
+          ],
+          "3b3a445931eeb58667d5fdccd85e9cdf281296ac39fa98bb502d3a8d4a24e4f0": [
+            "i2c-stretch-ok",
+            "i2c-stretch-timeout"
+          ],
+          "814b35f48f21554fec2540eef0a32d7fce04f6e45a5d5824facc927c32643458": [
+            "i2c-ack",
+            "i2c-nack"
+          ]
+        }
+      },
+      "switching_matrix_envelopes_g404_b17": {
+        "note": "G4.04 six scenario envelopes (regenerated for B17, hashes match work-report-b17.md section 4); s3-full-baseline runs all 15 segments in one simulation (25 run terminals total across the six scenarios).",
+        "files": {
+          "s6-busy-run.json": {
+            "path": "/home/dev/protocol-emulator-asic-qwen/evidence/G4/g404-switching-2026-11-17/scenarios/s6-busy-run.json",
+            "sha256": "243b05752741135c3b71bb40787dfda28769e6a2ed225ad03b6fadcc4cc4a589"
+          },
+          "s2-reverse-sweep.json": {
+            "path": "/home/dev/protocol-emulator-asic-qwen/evidence/G4/g404-switching-2026-11-17/scenarios/s2-reverse-sweep.json",
+            "sha256": "064ed66d738b7c373098a4869e6d01ea21166b887dde99219ae88cb3c9ef27ed"
+          },
+          "s3-full-baseline.json": {
+            "path": "/home/dev/protocol-emulator-asic-qwen/evidence/G4/g404-switching-2026-11-17/scenarios/s3-full-baseline.json",
+            "sha256": "7d819bc2d3ed40eb4a4cb1557958dcb30085ed5612c7e970e093152adbb5a293"
+          },
+          "s1-forward-sweep.json": {
+            "path": "/home/dev/protocol-emulator-asic-qwen/evidence/G4/g404-switching-2026-11-17/scenarios/s1-forward-sweep.json",
+            "sha256": "b67476af40bf2bae02f19886c2f21266942f6be5ad8648c516b27c6546c81070"
+          },
+          "s5-interrupted-loads.json": {
+            "path": "/home/dev/protocol-emulator-asic-qwen/evidence/G4/g404-switching-2026-11-17/scenarios/s5-interrupted-loads.json",
+            "sha256": "3aac9e0ec2e894f3aae1e3ee40d4c06ced6bf900a0b74e025237d5d68c34c019"
+          },
+          "s4-invalid-requests.json": {
+            "path": "/home/dev/protocol-emulator-asic-qwen/evidence/G4/g404-switching-2026-11-17/scenarios/s4-invalid-requests.json",
+            "sha256": "554ebfde2031872a237b8168e5108e03957dc4f672b6b5d0e39d72d75745e2c4"
+          }
+        }
+      }
+    },
+    "review_provenance_chain": {
+      "description": "Provenance chain binding the freeze to one identifiable revision. No tag exists; suggested name only.",
+      "baseline_commit": "51cd2ad1556c23d688e7c991f337586b05263290",
+      "baseline_commit_note": "Current HEAD of /home/dev/protocol-emulator-asic-qwen (branch main), read 2026-11-19 via the spec-named read-only command `git -C ... log -1 --format=%H`, cross-checked by direct .git/HEAD file read; no other git command executed.",
+      "self_sha256": "pending - computed after this file is written (see sibling manifest.sha256, which also covers the review record and stage-review skeleton)",
+      "suggested_tag": {
+        "name": "baseline-hw-v0.1",
+        "status": "SUGGESTED ONLY - not an existing release; no tag created by or referenced as created by this draft. Owner authorizes the exact freeze revision/tag at freeze time."
+      },
+      "supporting_work_packages": {
+        "g401_uart": {
+          "evidence_dir": "/home/dev/protocol-emulator-asic-qwen/evidence/G4/g401-uart-2026-11-16/",
+          "report": {
+            "path": "/home/dev/protocol-emulator-asic-qwen/evidence/G4/g401-uart-2026-11-16/report.md",
+            "sha256": "e4665734c4c2fcc0d77d05715647416d0c56a6748a7ecdb2d58b5272223bbae8"
+          },
+          "manifest": {
+            "path": "/home/dev/protocol-emulator-asic-qwen/evidence/G4/g401-uart-2026-11-16/manifest.sha256",
+            "sha256": "f7bc8c9ef88edb69898abc77f111c45355ac591eea3c68b58e9517bf57dbf9f7"
+          },
+          "vcd_regeneration_addendum": {
+            "path": "/home/dev/protocol-emulator-asic-qwen/evidence/G4/g401-uart-2026-11-16/vcd-regeneration-2026-11-18.sha256",
+            "sha256": "d9ce62b017addec1091bea79f400179e414393d12cec5e21a03c25b4718c8b3a"
+          },
+          "verdict": "PASS 10/10 acceptance scenarios (B16 stack; protocol behavior carries to B17 per G4.05 C2)"
+        },
+        "g402_spi": {
+          "evidence_dir": "/home/dev/protocol-emulator-asic-qwen/evidence/G4/g402-spi-2026-11-16/",
+          "report": {
+            "path": "/home/dev/protocol-emulator-asic-qwen/evidence/G4/g402-spi-2026-11-16/report.md",
+            "sha256": "46c298b40d6c0cd956b1ca8455c7d7ec104a49a47bd53252ed7178b4c4a00b17"
+          },
+          "manifest": {
+            "path": "/home/dev/protocol-emulator-asic-qwen/evidence/G4/g402-spi-2026-11-16/manifest.sha256",
+            "sha256": "d96845135f4c5c40bebb60546580f1ce89aabae4a2314363a22c6941a256613d"
+          },
+          "vcd_regeneration_addendum": {
+            "path": "/home/dev/protocol-emulator-asic-qwen/evidence/G4/g402-spi-2026-11-16/vcd-regeneration-2026-11-18.sha256",
+            "sha256": "ed0af3a8e2aa5db55cfb5777f92e02c5aebe724c0afc86b34e0cfe48a5eacac6"
+          },
+          "verdict": "PASS 8/8 acceptance scenarios (4 modes x 16B/all-256B)"
+        },
+        "g403_i2c": {
+          "evidence_dir": "/home/dev/protocol-emulator-asic-qwen/evidence/G4/g403-i2c-2026-11-17/",
+          "report": {
+            "path": "/home/dev/protocol-emulator-asic-qwen/evidence/G4/g403-i2c-2026-11-17/report.md",
+            "sha256": "36fe30449f1709e4a697dc9c59c2129e4b76aa503d79b4a6ba95d932d4b3f428"
+          },
+          "manifest": {
+            "path": "/home/dev/protocol-emulator-asic-qwen/evidence/G4/g403-i2c-2026-11-17/manifest.sha256",
+            "sha256": "245beeb92a5f769bb42442d584f9ee05d190225f0d86e397025111637fcf6eb1"
+          },
+          "vcd_regeneration_addendum": {
+            "path": "/home/dev/protocol-emulator-asic-qwen/evidence/G4/g403-i2c-2026-11-17/vcd-regeneration-2026-11-18.sha256",
+            "sha256": "47835bc7b70a6a0618a329843d5b0e1a758bbfb87b26b9c9525baccaf18c6fda"
+          },
+          "verdict": "PASS 10/10 acceptance scenarios (100/400 kHz write+read, NACK, repeated start, stretch, stretch-timeout, recovery)"
+        },
+        "g404_switching": {
+          "evidence_dir": "/home/dev/protocol-emulator-asic-qwen/evidence/G4/g404-switching-2026-11-17/",
+          "historical_report_superseded": {
+            "path": "/home/dev/protocol-emulator-asic-qwen/evidence/G4/g404-switching-2026-11-17/report.md",
+            "sha256": "b77c8dd830da6b64b70579ef50bb0224f361c6d8e57f8e4997708d193a23801f"
+          },
+          "audit_report": {
+            "path": "/home/dev/protocol-emulator-asic-qwen/evidence/G4/g404-switching-2026-11-17/report-v1.1-audit.md",
+            "sha256": "935da6609318433bd3bf2ccebd7a34406a5d54cf619b60739a513517dbfe9435"
+          },
+          "corrected_b17_package": {
+            "path": "/home/dev/protocol-emulator-asic-qwen/evidence/G4/g404-switching-2026-11-17/work-report-b17.md",
+            "sha256": "55e365d2320e85c4ed5d3d942761969b7cfa39913fb09be33406cb14756e5a7e"
+          },
+          "manifest": {
+            "path": "/home/dev/protocol-emulator-asic-qwen/evidence/G4/g404-switching-2026-11-17/manifest.sha256",
+            "sha256": "c2105195fa0878c2f72c088ade28d333814e0a372d92654bf9885f807e37b525"
+          },
+          "verdict": "6/6 PASS on B17 (620 frames, 25 terminals, 24/24 STOPPED STATUS-wire tick checks); historical 13-segment draft superseded by work-report-b17.md (15-segment s3 incl. i2cack/i2cnk); retain historical failures/corrections in evidence",
+          "note": "Use work-report-b17.md, NOT historical report.md alone, for the switching exit-review item."
+        },
+        "g405_budgets": {
+          "evidence_dir": "/home/dev/protocol-emulator-asic-qwen/evidence/G4/g405-budgets-2026-11-17/",
+          "report": {
+            "path": "/home/dev/protocol-emulator-asic-qwen/evidence/G4/g405-budgets-2026-11-17/report.md",
+            "sha256": "113c1fdad736f0454139b95a523e75f573f2cc932f71f159063575ed6dc01cce"
+          },
+          "reconciliation": {
+            "path": "/home/dev/protocol-emulator-asic-qwen/evidence/G4/g405-budgets-2026-11-17/reconciliation.md",
+            "sha256": "00813492d71264cc1666de26304a82cc994516ab70b5b7744182454ecda1c4a5"
+          },
+          "b17_reverification": {
+            "path": "/home/dev/protocol-emulator-asic-qwen/evidence/G4/g405-budgets-2026-11-17/b17-reverification.json",
+            "sha256": "cbfe9dc322af7b390dedafd83ab88613aff5ab35235cee3d5523a3532b8c58cf"
+          },
+          "manifest": {
+            "path": "/home/dev/protocol-emulator-asic-qwen/evidence/G4/g405-budgets-2026-11-17/manifest.sha256",
+            "sha256": "df4912bc2df56d67c92de12dc1a342fc1209324404ecc9c76f401345d8c89c3c"
+          },
+          "verdict": "COMPLETE (evidence level): 15/15 exact per-row closures (0 delta), B17 re-verification 15/15, 3188/3188 response budgets"
+        },
+        "g406_hardening": {
+          "evidence_dir": "/home/dev/protocol-emulator-asic-qwen/evidence/G4/g406-hardening-2026-11-18/",
+          "checkpoint_report": {
+            "path": "/home/dev/protocol-emulator-asic-qwen/evidence/G4/g406-hardening-2026-11-18/checkpoint-report.md",
+            "sha256": "69087ae2803407ee6054af09ec7f57e9e0f3371b5c22d03ac7ea849d27d1aab6"
+          },
+          "input_manifest": {
+            "path": "/home/dev/protocol-emulator-asic-qwen/evidence/G4/g406-hardening-2026-11-18/input-manifest.json",
+            "sha256": "d6f7e82b54b95090157e1dc54a63d8179ecb90e51a6b9a9fd90e1507a69f2f42"
+          },
+          "run_artifacts": {
+            "path": "/home/dev/protocol-emulator-asic-qwen/evidence/G4/g406-hardening-2026-11-18/run-artifacts.json",
+            "sha256": "aa34f0daa06365aff8035f2b8d8060e709eb153b685585717a3f2f16f44bac45"
+          },
+          "wp_manifest": {
+            "path": "/home/dev/protocol-emulator-asic-qwen/evidence/G4/g406-hardening-2026-11-18/manifest.sha256",
+            "sha256": "686ad7492161ff9c4cec620d3bf3305fe02b2deebbb6f1df427838326b7ea686"
+          },
+          "progress_current": {
+            "path": "/home/dev/protocol-emulator-asic-qwen/evidence/G4/g406-hardening-2026-11-18/PROGRESS.md",
+            "sha256": "ed72605e5715687f8366e0bdb592dd2550084de6b2fb632c9f2154d0179a412c",
+            "note": "current on-disk file; the WP manifest.sha256 predates the 2026-11-19 completion entry (append-only note)"
+          },
+          "verdict": "checkpoint MET at evidence level (72/72 steps, 0 flow errors, DRC/LVS/antenna pass, 0 setup/hold violations 3 corners); NOT an owner acceptance"
+        },
+        "g306_reference_b15_baseline": {
+          "evidence_dir": "/home/dev/protocol-emulator-asic-qwen/evidence/G3/g306-integrated-checkpoint-2026-11-15/",
+          "checkpoint_report": {
+            "path": "/home/dev/protocol-emulator-asic-qwen/evidence/G3/g306-integrated-checkpoint-2026-11-15/checkpoint-report.md",
+            "sha256": "e8a544655434db944cb8157629c234f44be8fb0a1a0d11e82d56026ddf59034b"
+          },
+          "input_manifest": {
+            "path": "/home/dev/protocol-emulator-asic-qwen/evidence/G3/g306-integrated-checkpoint-2026-11-15/input-manifest.json",
+            "sha256": "d5e29235fe4b06272249c1c6d530f78c0640cc56a5c32d0cb130a3cfb5f2c901"
+          },
+          "note": "B15 G3.06 physical baseline; comparison column for the G4.06 delta table (no G3.06 numbers copied into B17 column)"
+        }
+      },
+      "review_disposition": "PENDING - G4.07 owner review not yet performed; see docs/g407-stage-review-record-v1.0.md (DRAFT skeleton) and evidence/G4/g407-freeze-20261118/review-record.md",
+      "residual_bug_risk_change_register": "See open-defects/risk-acceptance section of docs/g407-stage-review-record-v1.0.md (DRAFT): B17 slow-corner setup margin +3.112 ns vs B15 +3.622 ns; max-slew slow corner 18 vs 7 (within checker tolerance); provisional 40%-utilization objective NOT MET (69.2233% vs 40%) carried from G3.06; G3 owner acceptance + CD-1/CD-2 sign-off not evidenced locally; held-out protocol selection is an owner decision post-freeze",
+      "change_rules_after_freeze": "Hardware change after freeze invalidates affected held-out evidence: preserve the attempt, re-freeze and obtain a different post-freeze case decision. Any waiver needs scoped evidence/risk/expiry and owner approval; it cannot replace mandatory checks. D07 change fields apply: ID/source/reason, affected requirements, alternatives, cost/schedule, compatibility, reruns, gates reopened, reviewer/disposition; prior baselines/failures retained."
+    }
+  },
+  "pending_fields_summary": [
+    "mapped_physical_hardware.pending_items.gds_lef_final_def_per_file_hashes (under runs/phys-01/final/, outside this draft read scope)",
+    "mapped_physical_hardware.pending_items.final_run_resolved_json (under runs/phys-01/)",
+    "mapped_physical_hardware.pending_items.full_step_log_tree (identified by run dir; per-file hashes not in run-artifacts.json)",
+    "flow_synth_params_constraints.identities.pdk_revision (no revision string recorded in G4.06 inputs; deck pinned by hash inventory)",
+    "loader_interface_tool_compatibility.operation_assembler_format_reference (candidate paths hashed; owner to pin exact revision)",
+    "loader_interface_tool_compatibility.interface_docs.operation-config-contract (v1.0-draft; owner to confirm final version)",
+    "review_provenance_chain.self_sha256 (computed after writing; see sibling manifest.sha256)",
+    "review_provenance_chain.review_disposition = PENDING (owner review not performed)"
+  ],
+  "held_out_protocol_selection": "NOT performed and not suggested here; owner selection is post-freeze (G5.05 depends on G5.04).",
+  "constraints_of_this_draft": "Read-only everywhere except writing the four new G4.07 draft files; /home/dev/protocol-emulator-asic-g3-physical/g406-hardening-20261118/c128/runs/ untouched; no git command other than the spec-named read-only `git log -1 --format=%H` for the baseline commit; no Notion; no tests; no existing file modified; no freeze/tag/acceptance claimed; no reviewer or hash invented."
+}
