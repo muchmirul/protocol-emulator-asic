@@ -55,3 +55,6 @@ At an actual freeze, this file is completed (or superseded by the signed record)
    operation/assembler format reference revision.
 5. Confirmation that the frozen baseline commit remains the intended one (or re-freeze at a new
    commit) — the draft binds to the HEAD read on 2026-11-19.
+
+## Addendum (2026-11-19T18:44:43Z)
+- Owner decision packet with new evidence: `evidence/G4/g407-freeze-20261118/owner-decision-packet-20261119.md` (freeze-manifest re-verification 140/140 vs HEAD `8d8c51997cbde2aa6e4b847a4e3a8741b332e315`; chipsim cross-toolchain corroboration 2/2 PASS; D1–D3 disposition recommendations; Decision 4 promotion/pin recommendation). Still DRAFT — no freeze, tag, or acceptance claimed.

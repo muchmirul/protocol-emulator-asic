@@ -2190,3 +2190,6 @@ Sweep attempt 1 (13:08:52Z, in-kernel background) died with the kernel restart a
 
 ## 2026-11-19T15:28:58Z — G5.01 closure: 149/149 PASS, zero DUT defects
 Sweep completed (detached attempt 2). 14 first-sweep S1b A/B FAILs = generator expectation bugs (3 root causes, all fixed; DUT oracle-consistent at every point). Regeneration git-verified (14 files), all 14 re-run PASS. Final 149/149 (S1 100/100, S1b 25/25, directed 24/24), 42,720 frames checked, 149 D05 run-records, 10 oracle pins, 3/3 negative controls detected, coverage holes recorded. report.md v1.0 committed with self-review disclosure. Next: G5.02 (G4.07 freeze still pending owner — gates baseline identity).
+
+## 2026-11-19T18:44:43Z — G4.07 packet + chipsim corroboration 2/2 + red-team search launched
+Owner decision packet prepared (140/140 freeze-manifest hashes re-verified vs HEAD 8d8c51997cbde2aa6e4b847a4e3a8741b332e315; D1-D3 + freeze + format-reference recommendations; D4/D5 owner-only). Chipsim managed-iverilog corroboration of h5-crc8 + h4-seal-zero both PASS the full G5.01 checker (cross-toolchain, separate process tree). pi-durateam red-team evolution search on B17 running (job 4d8c398b). Goal continues: G4.07 owner review is the gate; G5.02 starts on freeze resolution.

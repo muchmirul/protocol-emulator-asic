@@ -1,0 +1,213 @@
+{
+ "name": "h5-crc8",
+ "desc": "H5 malformed request: each of the 8 CRC low-byte bit positions faulted on a BEGIN frame; first -> S_BADCRC (0x03) + sticky, subsequent -> S_BADSTATE (sticky blocks BEGIN); RECOVER clears",
+ "items": [
+  {
+   "type": "frame",
+   "op": 0,
+   "payload": []
+  },
+  {
+   "type": "frame",
+   "op": 1,
+   "payload": []
+  },
+  {
+   "type": "frame",
+   "op": 16,
+   "payload": [
+    40,
+    193,
+    1,
+    0,
+    1,
+    0,
+    0,
+    214,
+    3,
+    1,
+    0,
+    1,
+    1
+   ],
+   "crc_flip_bit": 0
+  },
+  {
+   "type": "frame",
+   "op": 16,
+   "payload": [
+    40,
+    193,
+    1,
+    0,
+    1,
+    0,
+    0,
+    214,
+    3,
+    1,
+    0,
+    1,
+    1
+   ],
+   "crc_flip_bit": 1
+  },
+  {
+   "type": "frame",
+   "op": 16,
+   "payload": [
+    40,
+    193,
+    1,
+    0,
+    1,
+    0,
+    0,
+    214,
+    3,
+    1,
+    0,
+    1,
+    1
+   ],
+   "crc_flip_bit": 2
+  },
+  {
+   "type": "frame",
+   "op": 16,
+   "payload": [
+    40,
+    193,
+    1,
+    0,
+    1,
+    0,
+    0,
+    214,
+    3,
+    1,
+    0,
+    1,
+    1
+   ],
+   "crc_flip_bit": 3
+  },
+  {
+   "type": "frame",
+   "op": 16,
+   "payload": [
+    40,
+    193,
+    1,
+    0,
+    1,
+    0,
+    0,
+    214,
+    3,
+    1,
+    0,
+    1,
+    1
+   ],
+   "crc_flip_bit": 4
+  },
+  {
+   "type": "frame",
+   "op": 16,
+   "payload": [
+    40,
+    193,
+    1,
+    0,
+    1,
+    0,
+    0,
+    214,
+    3,
+    1,
+    0,
+    1,
+    1
+   ],
+   "crc_flip_bit": 5
+  },
+  {
+   "type": "frame",
+   "op": 16,
+   "payload": [
+    40,
+    193,
+    1,
+    0,
+    1,
+    0,
+    0,
+    214,
+    3,
+    1,
+    0,
+    1,
+    1
+   ],
+   "crc_flip_bit": 6
+  },
+  {
+   "type": "frame",
+   "op": 16,
+   "payload": [
+    40,
+    193,
+    1,
+    0,
+    1,
+    0,
+    0,
+    214,
+    3,
+    1,
+    0,
+    1,
+    1
+   ],
+   "crc_flip_bit": 7
+  },
+  {
+   "type": "frame",
+   "op": 2,
+   "payload": []
+  },
+  {
+   "type": "frame",
+   "op": 1,
+   "payload": []
+  }
+ ],
+ "peers": [],
+ "expect": {
+  "frames": {
+   "2": 3,
+   "3": 3,
+   "4": 3,
+   "5": 3,
+   "6": 3,
+   "7": 3,
+   "8": 3,
+   "9": 3
+  },
+  "status_frames": {
+   "1": {
+    "state": 1,
+    "flags": 0
+   },
+   "11": {
+    "state": 1,
+    "flags": 0
+   }
+  }
+ },
+ "timeout_s": 900,
+ "family": "H5",
+ "test_ids": "G5.01-H5 crc-bitflip-8",
+ "vcd": "trace.vcd"
+}

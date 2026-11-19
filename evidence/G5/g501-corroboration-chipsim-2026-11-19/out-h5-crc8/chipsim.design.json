@@ -1,0 +1,76 @@
+{
+ "format": "chipsim-design",
+ "version": 1,
+ "id": "g501-h5crc8",
+ "tasks": {
+  "sim": {
+   "adapter": "hdl",
+   "options": {
+    "project": "sim.project.json",
+    "debug": false
+   },
+   "outputs": [
+    {
+     "path": "out/waveform.json",
+     "kind": "waveform"
+    },
+    {
+     "path": "out/sources/native.log",
+     "kind": "log"
+    }
+   ]
+  },
+  "score": {
+   "adapter": "command",
+   "inputs": [
+    "corr_score.py",
+    "scenario.json"
+   ],
+   "bindings": [
+    {
+     "task": "sim",
+     "output": "out/sources/native.log",
+     "path": "native.log"
+    }
+   ],
+   "options": {
+    "command": "python3",
+    "versionArgs": [
+     "--version"
+    ],
+    "args": [
+     "corr_score.py"
+    ]
+   },
+   "outputs": [
+    {
+     "path": "out/stage.json",
+     "kind": "report"
+    }
+   ],
+   "checks": [
+    {
+     "name": "correctness",
+     "path": "out/stage.json",
+     "field": "metrics.combined_score",
+     "operator": "eq",
+     "value": 1
+    }
+   ]
+  }
+ },
+ "targets": {
+  "evaluate": {
+   "tasks": [
+    "score"
+   ],
+   "requiredChecks": [
+    "sim:simulation",
+    "sim:outputs",
+    "score:execution",
+    "score:outputs",
+    "score:correctness"
+   ]
+  }
+ }
+}

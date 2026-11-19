@@ -1,0 +1,38 @@
+{
+ "format": "chipsim-evolution-benchmark",
+ "version": 1,
+ "id": "g501-h5crc8",
+ "description": "G5.01 h5-crc8 directed scenario on B17: managed iverilog run + full G5.01 checker verdict (cross-toolchain corroboration).",
+ "interface": "Host-frame protocol vs B17; 12 frames; corrupted CRC frame must return S_BADCRC(3) even with sticky set (CRC-before-sticky pin).",
+ "candidate": "tb.sv",
+ "files": [
+  "chipsim.design.json",
+  "chipsim.lock.json",
+  "sim.project.json",
+  "tb.sv",
+  "scenario.json",
+  "corr_score.py",
+  "rtl/g303_nibble_host.sv",
+  "rtl/dut/g2_c128.sv",
+  "rtl/dut/g2_record_fetch.sv",
+  "rtl/dut/g2_ac_serial_payload.sv",
+  "rtl/dut/g2_ac_pins.sv",
+  "rtl/dut/g2_ac_scalar_decode.sv"
+ ],
+ "timeout": 300,
+ "objective": {
+  "metric": "combined_score",
+  "direction": "maximize",
+  "unit": "fraction"
+ },
+ "stages": [
+  {
+   "target": "evaluate",
+   "report": {
+    "task": "score",
+    "path": "out/stage.json"
+   },
+   "expected_checks": 1
+  }
+ ]
+}
