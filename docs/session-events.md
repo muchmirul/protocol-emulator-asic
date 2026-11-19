@@ -1504,3 +1504,10 @@ The enclosing tool block failed an assertion before these call sites. They are n
 
 - v4 -> v5: re-run attempt 2 in flight (container e5ca1002, original full flags, active log launch-phys-01-rerun20261118.log), step 62/72 at 03:28Z, ETA step 72 ~05:10-05:30Z; re-run DRT 7:28:57 + Timing Repair Buffer 16,364 recorded; attempt-1 flag failure + autonomous decision context carried.
 - No engineering change implied.
+
+## 2026-11-19T05:45Z — G4.06 COMPLETE (attempt 2) + correction of the +33% note
+
+- 05:13Z: re-run (attempt 2, container e5ca1002) reached step 72/72 with 0 flow errors; manufacturability.rpt Antenna/LVS/DRC all Passed; error.log empty. B17 physical baseline confirmed: utilization 69.2233% (vs 69.1380% B15), 0 setup/hold violations at 3 corners (binding slow setup +3.112 ns vs +3.622), power 8.480 mW, DRC 0, LVS match, DRT 133→20→10→0.
+- **Correction:** 03:35Z entries' "16,364 vs 12,276 (+33%)" was a metric conflation; correct like-for-like deltas: timing-repair buffers 16,364 vs 16,360 (+0.02%), hold buffers 12,332 vs 12,276 (+0.46%). Superseded — no anomaly.
+- **Worker failure:** `g407-draft-prep` (sub-3b23a533) exited no-reply (~05:2xZ) without writing its four draft artifacts (verified absent). Re-spawn to follow.
+- Full detail: work-log 2026-11-19T05:45Z; evidence: evidence/G4/g406-hardening-2026-11-18/checkpoint-report.md.
