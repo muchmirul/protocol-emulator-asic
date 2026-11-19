@@ -1511,3 +1511,8 @@ The enclosing tool block failed an assertion before these call sites. They are n
 - **Correction:** 03:35Z entries' "16,364 vs 12,276 (+33%)" was a metric conflation; correct like-for-like deltas: timing-repair buffers 16,364 vs 16,360 (+0.02%), hold buffers 12,332 vs 12,276 (+0.46%). Superseded — no anomaly.
 - **Worker failure:** `g407-draft-prep` (sub-3b23a533) exited no-reply (~05:2xZ) without writing its four draft artifacts (verified absent). Re-spawn to follow.
 - Full detail: work-log 2026-11-19T05:45Z; evidence: evidence/G4/g406-hardening-2026-11-18/checkpoint-report.md.
+
+### 2026-11-19T05:55Z — Self-refinement applied (local memory g406-hardening-inflight-phys01 v6)
+
+- v5 -> v6: G4.06 COMPLETE at evidence level (attempt 2, 72/72 steps, commit b4ec5b0); final B17-vs-B15 metrics recorded (69.2233% util, 0 setup/hold violations 3 corners, 8.48 mW, DRC/LVS clean); +33% note correction carried; monitor heartbeat deleted (30 runs); NEXT = G4.07 review + freeze (draft worker sub-2b41d3fb running).
+- No engineering change implied.
