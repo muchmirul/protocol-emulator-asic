@@ -1,0 +1,10 @@
+Run ID / date: f2-mut / 2026-11-19T12:56:37.255521+00:00
+Requirements / test IDs: G5.01-F2 mut
+Model revision: N/A (RTL simulation, model-first phase) | RTL revision: rtl_mut/g303_nibble_host_f2.sv sha256=4890a1222004102bbc3fe38a0b60b1e8db2033627376f65d43884e09de674669 | program hash: see scenario frames | config: scenarios/f2-mut.json
+Claim checked: negative control: the suite must NOT pass with the B12 COMMIT-failure trap removed
+Tool versions: iverilog: Icarus Verilog version 12.0 (stable) () | seed: n/a | command: python3 tb/run_g501.py scenarios/f2-mut.json
+Environment and timing assumptions: tick-based, 1 tick = 1 core cycle (50 ns) at the 20.002 MHz model; peers share the clock; dual-drive = X = fail.
+Result: pass (mutation detected) — must_detect=['f2-mut']
+Coverage and excluded cases: family cases per design.md; phase-dur variants excluded (oracle semantics not pinned — recorded coverage hole)
+Artifacts / logs / waveform: out/f2-mut/native.log, out/f2-mut/trace.vcd, out/f2-mut/sim.vvp
+Reviewer / defects / disposition: AGENT SELF-REVIEW (qwen session) — disclosed per D05 closure rule; defects: status frame 4: state=02 flags=04 expected state=08 flags=04

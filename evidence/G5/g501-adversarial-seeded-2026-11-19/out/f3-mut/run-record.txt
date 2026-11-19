@@ -1,0 +1,10 @@
+Run ID / date: f3-mut / 2026-11-19T12:56:40.564518+00:00
+Requirements / test IDs: G5.01-F3 mut
+Model revision: N/A (RTL simulation, model-first phase) | RTL revision: rtl_mut/g303_nibble_host_f3.sv sha256=c51c7a723207d0ed3c5aa09a6ee9024d0c24cbdce9292dc6e31a112991aaa504 | program hash: see scenario frames | config: scenarios/f3-mut.json
+Claim checked: negative control: the suite must NOT pass with a wrong branch target in the host opcode dispatch
+Tool versions: iverilog: Icarus Verilog version 12.0 (stable) () | seed: n/a | command: python3 tb/run_g501.py scenarios/f3-mut.json
+Environment and timing assumptions: tick-based, 1 tick = 1 core cycle (50 ns) at the 20.002 MHz model; peers share the clock; dual-drive = X = fail.
+Result: pass (mutation detected) — must_detect=['run_f3mut']
+Coverage and excluded cases: family cases per design.md; phase-dur variants excluded (oracle semantics not pinned — recorded coverage hole)
+Artifacts / logs / waveform: out/f3-mut/native.log, out/f3-mut/trace.vcd, out/f3-mut/sim.vvp
+Reviewer / defects / disposition: AGENT SELF-REVIEW (qwen session) — disclosed per D05 closure rule; defects: frame 21 status: actual=02 expected=00; run count: starts=0 terminals=1 expected=1; segment run_f3mut: STATUS ticks=0 expected=29113 (B17 wire check); run_f3mut done: actual=0 expected=1 (must_detect: deviation recorded); run_f3mut ticks: actual=0 expected=29113 (must_detect: deviation recorded); run_f3mut tx: actual=0 expected=16 (must_detect: deviation recorded); run_f3mut reason: actual=00 expected=01; run_f3mut CAP: got [].. expected [0, 255, 165, 90, 15, 240].. (n=0/16 off=0)

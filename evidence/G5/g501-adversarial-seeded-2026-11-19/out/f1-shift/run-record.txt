@@ -1,0 +1,10 @@
+Run ID / date: f1-shift / 2026-11-19T12:56:37.050342+00:00
+Requirements / test IDs: G5.01-F1 shift
+Model revision: N/A (RTL simulation, model-first phase) | RTL revision: rtl/g303_nibble_host.sv sha256=5d9b29037c153e718d553506e7579ceac16d752f86402f229dcf5d8472181e10 | program hash: see scenario frames | config: scenarios/f1-shift.json
+Claim checked: negative control: the suite must NOT pass with corrupted samples
+Tool versions: iverilog: Icarus Verilog version 12.0 (stable) () | seed: n/a | command: python3 tb/run_g501.py scenarios/f1-shift.json
+Environment and timing assumptions: tick-based, 1 tick = 1 core cycle (50 ns) at the 20.002 MHz model; peers share the clock; dual-drive = X = fail.
+Result: pass (mutation detected) — must_detect=['run_f1shift']
+Coverage and excluded cases: family cases per design.md; phase-dur variants excluded (oracle semantics not pinned — recorded coverage hole)
+Artifacts / logs / waveform: out/f1-shift/native.log, out/f1-shift/trace.vcd, out/f1-shift/sim.vvp
+Reviewer / defects / disposition: AGENT SELF-REVIEW (qwen session) — disclosed per D05 closure rule; defects: segment run_f1shift: STATUS ticks=28865 expected=28084 (B17 wire check); run_f1shift ticks: actual=28865 expected=28084 (must_detect: deviation recorded); run_f1shift READRX: got ['0x0', '0xff', '0xa5', '0x5a', '0xf', '0xf0'].. expected ['0x0', '0xff', '0xa5', '0x5a', '0xf', '0xf0']..

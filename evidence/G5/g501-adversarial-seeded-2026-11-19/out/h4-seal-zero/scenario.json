@@ -1,0 +1,104 @@
+{
+ "name": "h4-seal-zero",
+ "desc": "H4 buffer boundary: COMMIT with zero image writes -> S_INCOMPLETE (0x07) traps to FAULT (B12); ARM in FAULT -> S_BADSTATE; RECOVER -> EMPTY (s5 pattern)",
+ "items": [
+  {
+   "type": "frame",
+   "op": 0,
+   "payload": []
+  },
+  {
+   "type": "frame",
+   "op": 1,
+   "payload": []
+  },
+  {
+   "type": "frame",
+   "op": 16,
+   "payload": [
+    40,
+    193,
+    1,
+    0,
+    1,
+    0,
+    0,
+    214,
+    3,
+    1,
+    0,
+    1,
+    1
+   ]
+  },
+  {
+   "type": "frame",
+   "op": 18,
+   "payload": []
+  },
+  {
+   "type": "frame",
+   "op": 1,
+   "payload": []
+  },
+  {
+   "type": "frame",
+   "op": 32,
+   "payload": [
+    16,
+    16,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "type": "frame",
+   "op": 2,
+   "payload": []
+  },
+  {
+   "type": "frame",
+   "op": 1,
+   "payload": []
+  }
+ ],
+ "peers": [],
+ "expect": {
+  "frames": {
+   "3": 7,
+   "5": 4
+  },
+  "status_frames": {
+   "1": {
+    "state": 1,
+    "flags": 0
+   },
+   "4": {
+    "state": 8,
+    "flags": 4
+   },
+   "7": {
+    "state": 1,
+    "flags": 0
+   }
+  }
+ },
+ "timeout_s": 300,
+ "family": "H4",
+ "test_ids": "G5.01-H4 h4-seal-zero",
+ "vcd": "/home/dev/protocol-emulator-asic-qwen/evidence/G5/g501-adversarial-seeded-2026-11-19/out/h4-seal-zero/trace.vcd"
+}

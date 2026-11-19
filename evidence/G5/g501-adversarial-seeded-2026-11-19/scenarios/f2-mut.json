@@ -1,0 +1,84 @@
+{
+ "name": "f2-mut",
+ "desc": "F2 FAULT INJECTION (must be detected): DUT copy with the B12 COMMIT-failure trap removed \u2014 zero-write COMMIT returns S_INCOMPLETE but the state stays ST_LOAD (2) instead of FAULT (8); clean twin f2-clean traps. Expectations encode clean behavior; any checker error = detected.",
+ "items": [
+  {
+   "type": "frame",
+   "op": 0,
+   "payload": []
+  },
+  {
+   "type": "frame",
+   "op": 1,
+   "payload": []
+  },
+  {
+   "type": "frame",
+   "op": 16,
+   "payload": [
+    40,
+    193,
+    1,
+    0,
+    1,
+    0,
+    0,
+    122,
+    213,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "type": "frame",
+   "op": 18,
+   "payload": []
+  },
+  {
+   "type": "frame",
+   "op": 1,
+   "payload": []
+  },
+  {
+   "type": "frame",
+   "op": 2,
+   "payload": []
+  },
+  {
+   "type": "frame",
+   "op": 1,
+   "payload": []
+  }
+ ],
+ "peers": [],
+ "expect": {
+  "frames": {
+   "3": 7
+  },
+  "status_frames": {
+   "1": {
+    "state": 1,
+    "flags": 0
+   },
+   "4": {
+    "state": 8,
+    "flags": 4
+   },
+   "6": {
+    "state": 1,
+    "flags": 0
+   }
+  },
+  "expect_runstarts": 0,
+  "must_detect": [
+   "f2-mut"
+  ]
+ },
+ "timeout_s": 900,
+ "family": "F2",
+ "test_ids": "G5.01-F2 mut",
+ "claim": "negative control: the suite must NOT pass with the B12 COMMIT-failure trap removed",
+ "dut_mod": "g303_nibble_host_f2"
+}

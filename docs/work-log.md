@@ -2148,3 +2148,39 @@ completion. No remote push required. No new numerical/design constants changed.
 - Reused (not re-proven): G4.01 g6/g7 (framing + reset-interruption patterns), G4.04 s4/s5/s6 (invalid requests, interrupted loads, busy-run), G4.05 cost model.
 - Harness build delegated to worker `g501-harness` (sub-860b04b3): copy+adapt the g404 33-pin harness into the g501 dir (hash-verified B17), H1–H5 scenario JSONs, seeded driver, D05 run-records, VCD retention (relative dumpfile), S2 fault variants, smoke set (1×H1, 1×H4, 1×H5, S1 seed 20261119, S1b seed 20261120, F1 must-detect). Full ~100-run S1 sweep after smoke passes (parent runs).
 - No acceptance claimed anywhere.
+
+## 2026-11-19T12:59Z — G5.01 harness: inline build complete, smoke 14/14 PASS (6 harness-side fixes), directed-set confirmation in flight, full sweep next
+
+### Context
+Worker `g501-harness` (sub-860b04b3) failed (status=error ~06:58Z, zombie log writes until ~08:16Z, zero artifacts). Parent deleted the handle and built the harness inline in the restored G4 kernel. Third long-worker failure in the project (after g406 flow worker, g407-draft-prep first spawn) — inline is now the default for evidence-build tasks this session.
+
+### What was built (evidence/G5/g501-adversarial-seeded-2026-11-19/)
+- `rtl/` — B17 stack copy; host sha256 5d9b29037c153e718d553506e7579ceac16d752f86402f229dcf5d8472181e10 verified.
+- `rtl_mut/` — F2: B12 COMMIT-failure trap removed (7-line diff vs B17, module renamed g303_nibble_host_f2); F3: OP_START case label merged into OP_ARM branch, original branch deleted (16-line diff, module g303_nibble_host_f3).
+- `tb/gen_tb_g501.py` — g404 generator + F1 peer data-bit phase shift (from `shift_byte`, +`phase_shift` ticks after the start bit, `repeat(PSH) @(negedge clk)` — the initial `repeat(PSH);` was a zero-time no-op) + `dut_mod` param (mutated host swapped into the sim) + tx_capture peer re-gated per iteration with en-aware idle waits (Icarus 12: no `break`; compound-condition whiles).
+- `tb/build_g501.py` — g404 oracle verbatim (KIND_TERM 15 B17 reference terminals, KIND_CAP, KIND_READS, frame builders, goldens).
+- `tb/check_g501.py` — g404 checker + extensions: `kind:null` (clean interruption), `term_override` (computed-oracle terminals), per-segment `cap_bytes`/`cap_offset` (multi-run peers), `must_detect` (negative controls: expectations encode CLEAN behavior; detected = at least one checker error; verdict inverted for must_detect scenarios; zero errors = "NOT detected" = FAIL), `expect_runstarts`, D05 run-record writer.
+- `tb/gen_scenarios.py` — 149 scenarios + seeds.json (H1×4, H2×2, H3×3, H4×4, H5×5, F×6, S1×100, S1b×25).
+- `coverage-holes.md` — spi-cs-boundary (DUT-internal CS, no peer-controllable extreme with pinned oracle) + phase-dur variants (no baseline reference measurement) excluded and recorded.
+
+### Oracle pins established (evidence-backed)
+1. **Sticky rule** (RTL audit): `if (d_status != S_OK && !sticky) sticky <= 1`; RECOVER/STOP clear.
+2. **Frame-validation order** (RTL + h5-crc8 measurement): length → CRC → dispatch. Corrupted frames fail at CRC before sticky/state checks → 8× corrupted BEGINs all S_BADCRC (0x03).
+3. **WAIT-row linearity** (G4.05 table: stretch-ok exec7/commit556/window465 @X=500; stretch-to N=99444 fault@100000): window = X − 35 (continuous). X=90000 → terminal 1521+89500 = **91,021 — measured exact in smoke.**
+4. **Peer-grid A/B** (G4.05 + smoke): sdel=299 → **28083**, sdel=300 → **28084** — both measured exact.
+5. **B12 trap** (RTL audit): INCOMPLETE/IMGCRCE/BADENTRY in ST_LOAD → ST_FAULT, image_valid=0.
+6. **OP_STOP always S_OK** (f_len only); **OP_RECOV** S_OK except from RUN/SPEND.
+
+### Smoke rounds (14 scenarios)
+Round 1: 8 PASS (h4-arm-noimg, h4-seal-zero, h3-peer-pause, h3-sdel-299-300, f1-clean, f2-clean, f3-clean, h2-i2c-stretch-90000, s1-20261119 — incl. the standalone first run), 6 first-pass FAILs, all harness-side:
+- **f1-shift** NOT detected: `repeat(PSH);` zero-time null-statement loop — shift never happened. Fixed.
+- **h5-crc8**: sticky-order model wrong (RTL validates CRC first) — all 8 → S_BADCRC. Expectation corrected.
+- **h1-uart-midrun**: CAP polluted [0x3f,0x00,...] — tx_capture's enable gate ran once at start and did not re-check during the idle edge-waits; the post-reset TX-pin settle edge was captured as a spurious byte. Fixed: per-iteration gate + en-aware waits.
+- **f2-mut**: original mutation (drop image_valid gate) unobservable (ARM state check fires first in EMPTY; image_valid is 1 in READY by construction). Re-purposed to the observable B12-trap removal.
+- **f3-mut**: expectations re-encoded as clean behavior; run-count model fixed (wait_terminal still completes at bound, done=0).
+- **s1b-20261219** (type C): BUSYRUN(11) sets sticky → following READRX returns S_BADSTATE(4); S1b was also missing the s3 pins expect (p_sto_fault alert=1, by-design fault case). Fixed.
+Round 2/3 (re-verification incl. all six): **14/14 PASS.** must_detect verdicts correct (f1-shift/f2-mut/f3-mut PASS with deviation recorded in run-records).
+Note: one intermediate round mixed results was caused by a parent double-launch of the same loop (two processes racing on the same out/ dirs); the last-writer run is authoritative and clean.
+
+### Next
+Directed-set confirmation (25 runs, in flight) → full S1 (100) + S1b (25) sweep (parent runs, sequential) → report.md (per-run D05 records, coverage holes, closure statement, agent self-review disclosure) → commit → Notion. G4.07 freeze still pending owner; seeds re-run if the baseline changes at freeze.

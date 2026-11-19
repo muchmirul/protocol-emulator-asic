@@ -1,0 +1,54 @@
+{
+ "name": "h4-arm-noimg",
+ "desc": "H4 buffer boundary: ARM with zero image loaded (no BEGIN/WRITE) -> S_BADSTATE, no core action, no execution; STOP -> STOPPED",
+ "items": [
+  {
+   "type": "frame",
+   "op": 0,
+   "payload": []
+  },
+  {
+   "type": "frame",
+   "op": 1,
+   "payload": []
+  },
+  {
+   "type": "frame",
+   "op": 32,
+   "payload": [
+    0,
+    0
+   ]
+  },
+  {
+   "type": "frame",
+   "op": 127,
+   "payload": []
+  },
+  {
+   "type": "frame",
+   "op": 1,
+   "payload": []
+  }
+ ],
+ "peers": [],
+ "expect": {
+  "frames": {
+   "2": 4
+  },
+  "status_frames": {
+   "1": {
+    "state": 1,
+    "flags": 0
+   },
+   "4": {
+    "state": 7,
+    "flags": 0
+   }
+  }
+ },
+ "timeout_s": 300,
+ "family": "H4",
+ "test_ids": "G5.01-H4 h4-arm-noimg",
+ "vcd": "/home/dev/protocol-emulator-asic-qwen/evidence/G5/g501-adversarial-seeded-2026-11-19/out/h4-arm-noimg/trace.vcd"
+}

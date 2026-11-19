@@ -1,0 +1,79 @@
+{
+ "name": "f2-clean",
+ "desc": "F2 negative control (clean twin): COMMIT with zero image writes -> S_INCOMPLETE (0x07) traps to FAULT (B12); RECOVER -> EMPTY",
+ "items": [
+  {
+   "type": "frame",
+   "op": 0,
+   "payload": []
+  },
+  {
+   "type": "frame",
+   "op": 1,
+   "payload": []
+  },
+  {
+   "type": "frame",
+   "op": 16,
+   "payload": [
+    40,
+    193,
+    1,
+    0,
+    1,
+    0,
+    0,
+    122,
+    213,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "type": "frame",
+   "op": 18,
+   "payload": []
+  },
+  {
+   "type": "frame",
+   "op": 1,
+   "payload": []
+  },
+  {
+   "type": "frame",
+   "op": 2,
+   "payload": []
+  },
+  {
+   "type": "frame",
+   "op": 1,
+   "payload": []
+  }
+ ],
+ "peers": [],
+ "expect": {
+  "frames": {
+   "3": 7
+  },
+  "status_frames": {
+   "1": {
+    "state": 1,
+    "flags": 0
+   },
+   "4": {
+    "state": 8,
+    "flags": 4
+   },
+   "6": {
+    "state": 1,
+    "flags": 0
+   }
+  },
+  "expect_runstarts": 0
+ },
+ "timeout_s": 900,
+ "family": "F2",
+ "test_ids": "G5.01-F2 clean"
+}

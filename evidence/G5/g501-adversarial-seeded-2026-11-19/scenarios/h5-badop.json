@@ -1,0 +1,59 @@
+{
+ "name": "h5-badop",
+ "desc": "H5 malformed request: unassigned opcode 0x55 -> S_BADOPEC (0x01), sticky host error; RECOVER clears (s4 pattern)",
+ "items": [
+  {
+   "type": "frame",
+   "op": 0,
+   "payload": []
+  },
+  {
+   "type": "frame",
+   "op": 1,
+   "payload": []
+  },
+  {
+   "type": "frame",
+   "op": 85,
+   "payload": []
+  },
+  {
+   "type": "frame",
+   "op": 1,
+   "payload": []
+  },
+  {
+   "type": "frame",
+   "op": 2,
+   "payload": []
+  },
+  {
+   "type": "frame",
+   "op": 1,
+   "payload": []
+  }
+ ],
+ "peers": [],
+ "expect": {
+  "frames": {
+   "2": 1
+  },
+  "status_frames": {
+   "1": {
+    "state": 1,
+    "flags": 0
+   },
+   "3": {
+    "state": 1,
+    "flags": 4
+   },
+   "5": {
+    "state": 1,
+    "flags": 0
+   }
+  }
+ },
+ "timeout_s": 900,
+ "family": "H5",
+ "test_ids": "G5.01-H5 badop"
+}
