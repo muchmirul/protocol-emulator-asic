@@ -1489,3 +1489,9 @@ The enclosing tool block failed an assertion before these call sites. They are n
 
 - v3 -> v4: run state INTERRUPTED (host power-off 11:03:48Z, rebooted 16:14Z kernel 7.0.0-43), evidence preserved (interrupted-run-20261118T1101Z/, commit 7553e5a), re-run pending owner decision, heartbeat re-scoped (pgrep -x openroot -> pgrep -x openroad exact-name liveness + launch-log mtime + host-reboot detection).
 - No engineering change implied; run dir untouched.
+
+## 2026-11-19T03:35Z — G4.06 re-run decision + attempt-1 failure + attempt-2 in flight (catch-up record)
+
+- 2026-11-18 ~17:50Z: autonomous decision to re-run (owner silent 1h20m, evening local, goal active, reversible, evidence already safe). Attempt 1 (17:44Z) failed immediately — launch missing `--docker-no-tty --dockerized` (host-side verilator not found); log preserved as attempt1-FAILED. Attempt 2 (17:48Z) with the original full flags: container e5ca1002, image d109140b.
+- Monitoring gap: session down ~17:50Z (Nov 18) to 03:28Z (Nov 19); heartbeats in that window did not process. The FLOW was unaffected (runs on the host, not in the agent session) and is now at step 62/72 (magic-drc running). DRT re-run: 7:28:57 wall, Timing Repair Buffer 16,364 (vs 12,276 in G3.06/B15, +33% — the anticipated B17 hold-repair growth).
+- Full detail: work-log entry 2026-11-19T03:35Z. ETA step 72 ~05:10-05:30Z (Nov 19).
