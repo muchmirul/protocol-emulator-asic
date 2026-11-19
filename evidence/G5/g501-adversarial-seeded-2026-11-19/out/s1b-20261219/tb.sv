@@ -8959,10 +8959,12 @@ module tb;
    localparam int BIT=174; localparam int MAXW=0;
    integer kk, bii, fw; reg [7:0] sr; reg stopv; integer fecnt; reg dc;
    fecnt=0; dc=0;
-   while(en_uart_tx !== 1'b1) @(negedge clk);   // enable gate (other-protocol runs)
    for(kk=0;kk<16 && !dc;kk=kk+1) begin
-    while(raw_pins[0] !== 1'b1) @(posedge clk);  // wait for defined pad
-    while(raw_pins[0]) @(posedge clk);           // falling edge = start
+    while(en_uart_tx !== 1'b1) @(negedge clk);   // enable gate per iteration: peer_off suspends (H1 mid-run: post-reset settle edge must not be captured)
+    @(negedge clk);
+    while(en_uart_tx !== 1'b1 || raw_pins[0] !== 1'b1) @(posedge clk);  // defined pad (suspended while off)
+    @(negedge clk);
+    while(en_uart_tx !== 1'b1 || raw_pins[0] !== 1'b0) @(posedge clk);  // falling edge = start (suspended while off)
     @(negedge clk);              // S+0.5
     repeat(241) @(negedge clk);  // S+241.5 = data0 center
     for(bii=0;bii<8;bii=bii+1) begin

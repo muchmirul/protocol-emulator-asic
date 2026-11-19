@@ -2184,3 +2184,9 @@ Note: one intermediate round mixed results was caused by a parent double-launch 
 
 ### Next
 Directed-set confirmation (25 runs, in flight) → full S1 (100) + S1b (25) sweep (parent runs, sequential) → report.md (per-run D05 records, coverage holes, closure statement, agent self-review disclosure) → commit → Notion. G4.07 freeze still pending owner; seeds re-run if the baseline changes at freeze.
+
+## 2026-11-19T13:45:57Z — G5.01: sweep attempt 1 lost to kernel compaction; detached relaunch
+Sweep attempt 1 (13:08:52Z, in-kernel background) died with the kernel restart at ~13:24Z after 4/125 PASS, zero failures. Partial s1-20261123 artifacts present (no verdict). Relaunching detached (setsid+nohup, sweep.pid marker) for a kernel-restart-safe full 125 run. Event recorded in session-events.md + Notion.
+
+## 2026-11-19T15:28:58Z — G5.01 closure: 149/149 PASS, zero DUT defects
+Sweep completed (detached attempt 2). 14 first-sweep S1b A/B FAILs = generator expectation bugs (3 root causes, all fixed; DUT oracle-consistent at every point). Regeneration git-verified (14 files), all 14 re-run PASS. Final 149/149 (S1 100/100, S1b 25/25, directed 24/24), 42,720 frames checked, 149 D05 run-records, 10 oracle pins, 3/3 negative controls detected, coverage holes recorded. report.md v1.0 committed with self-review disclosure. Next: G5.02 (G4.07 freeze still pending owner — gates baseline identity).

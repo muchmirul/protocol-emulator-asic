@@ -1537,3 +1537,17 @@ The enclosing tool block failed an assertion before these call sites. They are n
 - **Smoke round 2/3 (re-verification): all 14/14 PASS**, incl. measured confirmations: stretch-90000 terminal 91,021 exact; sdel A/B 28083/28084 exact; F1/F2/F3 mutations detected with verdict correctly inverted (must_detect pass = error present).
 - In flight: final directed-set confirmation (25 runs) → then full S1 (100) + S1b (25) sweep → report.md → commit → Notion.
 - Full detail: work-log 2026-11-19T12:59Z.
+
+## 2026-11-19T13:45:57Z — G5.01 sweep attempt 1 killed by kernel compaction; relaunch detached
+
+- S1/S1b sweep (attempt 1, launched 13:08:52Z via bash() handle pid 357855) completed 4/125 PASS (s1-20261119..20261122, 0 failures), then was silently killed at ~13:24Z: the session kernel restarted (compaction) and the background process tree (sweep script + in-flight vvp) died with it. s1-20261123 left partial artifacts (tb.sv/sim.vvp/trace.vcd, no native.log/verdict/run-record) — never counted.
+- Detection: 20-minute monitor heartbeat (run#2 window) found no progress growth + no live processes.
+- Recovery: relaunch with setsid+nohup (detached session, survives kernel restarts), sweep.pid liveness marker, progress log unchanged. Full 125 re-run (4 completed re-runs for a single coherent log).
+- Lesson (local): bash() background work is NOT kernel-restart-safe; long evidence sweeps must be launched detached (setsid) with a pid marker checked by the monitor.
+
+## 2026-11-19T15:28:58Z — G5.01 COMPLETE: 149/149 PASS, zero DUT defects; report v1.0 + sweep evidence committed
+- Sweep (detached attempt 2): 125/125 scenarios executed; 111 PASS + 14 S1b type-A/B FAIL on first sweep.
+- All 14 failures root-caused to the scenario generator's expectation model (3 bugs: trailing-STAT off-by-one; type-A flat status map vs RECOVER/STOP-in-prefix templates; type-B core length template-dependent — i2c_sto's 13-WRITE+RECOVER prefix). DUT behavior at every failure point verified oracle-consistent frame-by-frame against native.log + RTL (OP_RECOV S_OK, OP_STOP always S_OK, BUSYRUN-before-BADKEY, 16-start/15-terminal run count explained).
+- Generator fixed (oracle-driven type-A walk, template-aware type-B core, snapshot at last frame; +1 review-caught len-after-append slip). Regeneration git-verified: only the 14 intended scenario files changed. All 14 re-run **PASS**.
+- Final: **149/149 PASS** (S1 100/100, S1b 25/25, directed 24/24) + smoke 14/14; 42,720 host frames checked; 149 D05 run-records; 10 oracle pins recorded (report.md §4); 3 must-detect negative controls all detected; coverage holes recorded.
+- **Zero DUT defects** across all G5.01 stimulus. report.md v1.0 written (incl. agent self-review disclosure).

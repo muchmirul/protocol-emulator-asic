@@ -565,22 +565,28 @@ def malformed_segment(tpl, es, mtype):
         pre = [copy.deepcopy(it2) for it2 in tpl if it2["type"] in ("pinmode", "peer_on")]
         post = [next(it2 for it2 in tpl if it2["type"] == "pin_probe"),
                 {"type": "frame", "op": 1}]
-        statuses = {0: 1}
-        for i in range(1, 17):  # 16 WRITEs + COMMIT + ARM + START = offsets 1..15,16,17,18
-            statuses[i] = 4
-        # frame offsets: BEGIN0, WRITE1..16, COMMIT17, ARM18, START19, STOP20
-        statuses = {0: 1, 17: 4, 18: 4, 19: 4}
-        for i in range(1, 17):
-            statuses[i] = 4
+        # oracle-driven walk (template layouts differ: i2c_sto has RECOV in prefix,
+        # i2c_st has STOP in prefix); no accepted BEGIN/START here, so state is never RUN/SPEND
+        statuses = {}
+        for off, it2 in enumerate(items):
+            op = it2["op"]
+            if op == 0x55:   statuses[off] = 1  # BADOPEC sets sticky
+            elif op == 0x7F: statuses[off] = 0  # OP_STOP always S_OK, clears sticky
+            elif op == 0x02: statuses[off] = 0  # RECOV S_OK (not from RUN/SPEND), clears sticky
+            else:            statuses[off] = 4  # WRITE/COMMIT/ARM/START rejected
         return pre + items + post, statuses
     if mtype == "B":  # bad key at START
         pre = [copy.deepcopy(it2) for it2 in tpl if it2["type"] in ("pinmode", "peer_on")]
-        core = copy.deepcopy(f[:19])  # BEGIN..ARM
+        # core = BEGIN..ARM: template-specific (16-write templates: ARM at 18; i2c stretch: ARM at 15)
+        start_i = next(i for i, it2 in enumerate(f) if it2["op"] == 0x21)
+        arm_i = max(i for i in range(start_i) if f[i]["op"] == 0x20)
+        n_core = arm_i + 1  # badkey START offset = number of BEGIN..ARM frames
+        core = copy.deepcopy(f[:n_core])  # BEGIN..ARM
         core = core + [{"type": "frame", "op": 0x21, "payload": [0x00, 0x00]},
                        {"type": "frame", "op": 0x7F}]
         post = [next(it2 for it2 in tpl if it2["type"] == "pin_probe"),
                 {"type": "frame", "op": 1}]
-        return pre + core + post, {19: 13}  # START is frame offset 19 (BEGIN0 WRITE1-16 COMMIT17 ARM18 START19)
+        return pre + core + post, {n_core: 13}  # badkey START right after ARM
     if mtype == "C":  # double START
         t = copy.deepcopy(tpl)
         start_i = next(i for i, it in enumerate(t) if it["type"] == "frame" and it["op"] == 0x21)
@@ -612,8 +618,9 @@ def gen_s1b(seed):
                     off += 1
             items += seg_items
             if mtype in ("A", "B"):
-                # trailing STAT after STOP: state STOPPED(7) flags 0; then reset + clean re-run
-                stat_idx = sum(1 for it in items if it["type"] == "frame")
+                # trailing STAT after STOP: state STOPPED(7) flags 0; then reset + clean re-run.
+                # seg_items already includes its own trailing STAT (post) => it is the LAST frame appended.
+                stat_idx = sum(1 for it in items if it["type"] == "frame") - 1
                 exp_status[str(stat_idx)] = {"state": 7, "flags": 0}
                 items.append({"type": "reset_mid", "label": f"rs_bad_{k}", "ticks": 8})
                 t2 = copy.deepcopy(tj)

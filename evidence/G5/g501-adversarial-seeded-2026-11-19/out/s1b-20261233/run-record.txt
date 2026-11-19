@@ -1,0 +1,10 @@
+Run ID / date: s1b-20261233 / 2026-11-19T15:18:56.605587+00:00
+Requirements / test IDs: G5.01-S1b seed 20261233 type A seg 12
+Model revision: N/A (RTL simulation, model-first phase) | RTL revision: rtl/g303_nibble_host.sv sha256=5d9b29037c153e718d553506e7579ceac16d752f86402f229dcf5d8472181e10 | program hash: see scenario frames | config: scenarios/s1b-20261233.json
+Claim checked: model contract (B17 RTL behavior under legal/extreme stimulus)
+Tool versions: iverilog: Icarus Verilog version 12.0 (stable) () | seed: 20261233 | command: python3 tb/run_g501.py scenarios/s1b-20261233.json
+Environment and timing assumptions: tick-based, 1 tick = 1 core cycle (50 ns) at the 20.002 MHz model; peers share the clock; dual-drive = X = fail.
+Result: pass
+Coverage and excluded cases: family cases per design.md; phase-dur variants excluded (oracle semantics not pinned — recorded coverage hole)
+Artifacts / logs / waveform: out/s1b-20261233/native.log, out/s1b-20261233/trace.vcd, out/s1b-20261233/sim.vvp
+Reviewer / defects / disposition: AGENT SELF-REVIEW (qwen session) — disclosed per D05 closure rule; defects: none
