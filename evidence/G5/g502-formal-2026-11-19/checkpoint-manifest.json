@@ -1,0 +1,49 @@
+{
+  "status": "draft; no solver result",
+  "baseline_commit": "57c21a7cb1eef068f5973191520fc33b270c0293",
+  "core_rtl_verified_against_freeze_manifest": {
+    "evidence/G5/g501-adversarial-seeded-2026-11-19/rtl/dut/g2_c128.sv": "1ff81bd578b7334f0573c4c83f8de8d17367d7932b4acc80924ac247ee89a253",
+    "evidence/G5/g501-adversarial-seeded-2026-11-19/rtl/dut/g2_record_fetch.sv": "197b805d23d834724d05fde53a02679e79c5635fc63e7b20d31e87be57815150",
+    "evidence/G5/g501-adversarial-seeded-2026-11-19/rtl/dut/g2_ac_scalar_decode.sv": "a7c3c95166c83d1dea9d067e2cadf1fdf7cc4369b8b5f895196ae9c62394b7e4",
+    "evidence/G5/g501-adversarial-seeded-2026-11-19/rtl/dut/g2_ac_serial_payload.sv": "647f631c7a39e278e787f81fd95ab49093946767b72924be250293c6135acf84",
+    "evidence/G5/g501-adversarial-seeded-2026-11-19/rtl/dut/g2_ac_pins.sv": "00c2aee19a1d8e23af1893825e36dc217cda977d7ff1d99c5d750587029d19f4"
+  },
+  "artifacts": {
+    "flow/design.btor": {
+      "bytes": 594550,
+      "sha256": "82dd5727275339eca4d3d88e8fd3800d9827aa60e1932ac37a55ec4917d7d96d"
+    },
+    "flow/design.json": {
+      "bytes": 9862484,
+      "sha256": "313bdd545ff1e05c2d017bb4c7e76633126f68c2fd8d7d7298a309f08d2beb4c"
+    },
+    "flow/elaborate.ys": {
+      "bytes": 768,
+      "sha256": "79e88673c61d9ad3a4448c9ed0d9a0ceee4a0dbfdead7f5f6aa52c867df62744"
+    },
+    "flow/formal_engine.py": {
+      "bytes": 16678,
+      "sha256": "93f883448c316c1e94f5b44428b0f933c1d38faa85d70f330e4bb3c7bc630b47"
+    },
+    "flow/run_pono.sh": {
+      "bytes": 1583,
+      "sha256": "d465979892990335215380689a1a19aef4df6a75e99bc0116be5a8cea1e748a5"
+    },
+    "properties.sv": {
+      "bytes": 7207,
+      "sha256": "4655a236cfba83a7661852bb21daf76bfec84e4742ca23b529ce1e003ec299c7"
+    },
+    "smoke-failure.log": {
+      "bytes": 32340,
+      "sha256": "f9b5ef19dc39bca3c7f25142bcbdd28282fde9c518e86b0d2b91b4a429a3e80f"
+    }
+  },
+  "yosys": "0.33 (2584903a060)",
+  "z3": "5.4.1",
+  "last_smoke": {
+    "command": "/home/dev/.local/share/g502-formal/venv/bin/python -B /home/dev/protocol-emulator-asic-qwen/evidence/G5/g502-formal-2026-11-19/flow/formal_engine.py /home/dev/protocol-emulator-asic-qwen/evidence/G5/g502-formal-2026-11-19/flow/design.json /home/dev/protocol-emulator-asic-qwen/evidence/G5/g502-formal-2026-11-19/properties.sv /home/dev/.local/share/g502-formal/checkpoint-smoke 3 1 90000",
+    "exit_code": 1,
+    "failure": "bit-vector sort mismatch before solve",
+    "result_files": 0
+  }
+}

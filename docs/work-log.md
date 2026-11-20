@@ -2198,3 +2198,7 @@ Owner decision packet prepared (140/140 freeze-manifest hashes re-verified vs HE
 
 ## 2026-11-20T00:04:41Z — G4.07 gate CLOSED (owner accepted); baseline-hw-v0.1 frozen at 57c21a7cb1eef068f5973191520fc33b270c0293
 G5.02+ unblocked. Red-team search closed at best 14/16 with 2 new terminal-reason branches archived.
+
+## 2026-11-20T09:04:36Z — G5.02 draft checkpoint after kernel recovery
+
+Reference: `G502-20261120-kernel-recovery-checkpoint`. Owner requested a checkpoint in both destinations. Kernel execution recovered after an external restart. Saved G5.02 draft properties, netlists, flow/tool drafts, manifest and the failed smoke log. Five core inputs match the frozen hashes. No solver result; G5.02 stays open. Next: validate model semantics and solver path before another sweep. Details: `evidence/G5/g502-formal-2026-11-19/CHECKPOINT.md`. No remote push requested. Notion publication receipt to follow.

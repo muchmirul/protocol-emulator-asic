@@ -1,0 +1,398 @@
+asserts: ['ab1', 'ab2', 'ab3', 'ab4', 'ab5', 'ao1', 'ao2', 'ao3', 'as1', 'as2', 'as3', 'as4', 'av1', 'av2', 'av3', 'sp1', 'sp2', 'sp3']
+covers : ['cv_bounds', 'cv_oe', 'cv_state', 'cv_state2', 'cv_state3', 'cv_stop', 'cv_valid', 'cv_watch']
+Traceback (most recent call last):
+  File "/home/dev/protocol-emulator-asic-qwen/evidence/G5/g502-formal-2026-11-19/flow/formal_engine.py", line 374, in <module>
+    r = bmc(n, 'assert')
+        ^^^^^^^^^^^^^^^^
+  File "/home/dev/protocol-emulator-asic-qwen/evidence/G5/g502-formal-2026-11-19/flow/formal_engine.py", line 251, in bmc
+    ns = build_step(solver, envs[t], states[t])
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/dev/protocol-emulator-asic-qwen/evidence/G5/g502-formal-2026-11-19/flow/formal_engine.py", line 202, in build_step
+    b = z3.BitVecVal(rest[0], 1) if kind == 'c' else env.bit(rest[0], rest[1])
+                                                     ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/dev/protocol-emulator-asic-qwen/evidence/G5/g502-formal-2026-11-19/flow/formal_engine.py", line 111, in bit
+    v = self.cell_out(cname, port)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/dev/protocol-emulator-asic-qwen/evidence/G5/g502-formal-2026-11-19/flow/formal_engine.py", line 143, in cell_out
+    return z3.If(self.conn(c, 'S', 1) != 0, B(), A())
+                 ^^^^^^^^^^^^^^^^^^^^
+  File "/home/dev/protocol-emulator-asic-qwen/evidence/G5/g502-formal-2026-11-19/flow/formal_engine.py", line 121, in conn
+    b = z3.BitVecVal(rest[0], 1) if kind == 'c' else self.bit(rest[0], rest[1])
+                                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/dev/protocol-emulator-asic-qwen/evidence/G5/g502-formal-2026-11-19/flow/formal_engine.py", line 111, in bit
+    v = self.cell_out(cname, port)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/dev/protocol-emulator-asic-qwen/evidence/G5/g502-formal-2026-11-19/flow/formal_engine.py", line 169, in cell_out
+    if t == '$reduce_and':  return z3.If(A() == 0, z3.BitVecVal(0, 1), one)
+                                         ^^^
+  File "/home/dev/protocol-emulator-asic-qwen/evidence/G5/g502-formal-2026-11-19/flow/formal_engine.py", line 139, in <lambda>
+    A = lambda: self.conn(c, 'A')
+                ^^^^^^^^^^^^^^^^^
+  File "/home/dev/protocol-emulator-asic-qwen/evidence/G5/g502-formal-2026-11-19/flow/formal_engine.py", line 121, in conn
+    b = z3.BitVecVal(rest[0], 1) if kind == 'c' else self.bit(rest[0], rest[1])
+                                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/dev/protocol-emulator-asic-qwen/evidence/G5/g502-formal-2026-11-19/flow/formal_engine.py", line 111, in bit
+    v = self.cell_out(cname, port)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/dev/protocol-emulator-asic-qwen/evidence/G5/g502-formal-2026-11-19/flow/formal_engine.py", line 153, in cell_out
+    if t == '$not': return z3.Not(A())
+                                  ^^^
+  File "/home/dev/protocol-emulator-asic-qwen/evidence/G5/g502-formal-2026-11-19/flow/formal_engine.py", line 139, in <lambda>
+    A = lambda: self.conn(c, 'A')
+                ^^^^^^^^^^^^^^^^^
+  File "/home/dev/protocol-emulator-asic-qwen/evidence/G5/g502-formal-2026-11-19/flow/formal_engine.py", line 121, in conn
+    b = z3.BitVecVal(rest[0], 1) if kind == 'c' else self.bit(rest[0], rest[1])
+                                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/dev/protocol-emulator-asic-qwen/evidence/G5/g502-formal-2026-11-19/flow/formal_engine.py", line 111, in bit
+    v = self.cell_out(cname, port)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/dev/protocol-emulator-asic-qwen/evidence/G5/g502-formal-2026-11-19/flow/formal_engine.py", line 156, in cell_out
+    if t == '$logic_or':   return z3.If(z3.Or(A() != 0, B() != 0), one, z3.BitVecVal(0, 1))
+                                              ^^^
+  File "/home/dev/protocol-emulator-asic-qwen/evidence/G5/g502-formal-2026-11-19/flow/formal_engine.py", line 139, in <lambda>
+    A = lambda: self.conn(c, 'A')
+                ^^^^^^^^^^^^^^^^^
+  File "/home/dev/protocol-emulator-asic-qwen/evidence/G5/g502-formal-2026-11-19/flow/formal_engine.py", line 121, in conn
+    b = z3.BitVecVal(rest[0], 1) if kind == 'c' else self.bit(rest[0], rest[1])
+                                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/dev/protocol-emulator-asic-qwen/evidence/G5/g502-formal-2026-11-19/flow/formal_engine.py", line 111, in bit
+    v = self.cell_out(cname, port)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/dev/protocol-emulator-asic-qwen/evidence/G5/g502-formal-2026-11-19/flow/formal_engine.py", line 156, in cell_out
+    if t == '$logic_or':   return z3.If(z3.Or(A() != 0, B() != 0), one, z3.BitVecVal(0, 1))
+                                              ^^^
+  File "/home/dev/protocol-emulator-asic-qwen/evidence/G5/g502-formal-2026-11-19/flow/formal_engine.py", line 139, in <lambda>
+    A = lambda: self.conn(c, 'A')
+                ^^^^^^^^^^^^^^^^^
+  File "/home/dev/protocol-emulator-asic-qwen/evidence/G5/g502-formal-2026-11-19/flow/formal_engine.py", line 121, in conn
+    b = z3.BitVecVal(rest[0], 1) if kind == 'c' else self.bit(rest[0], rest[1])
+                                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/dev/protocol-emulator-asic-qwen/evidence/G5/g502-formal-2026-11-19/flow/formal_engine.py", line 111, in bit
+    v = self.cell_out(cname, port)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/dev/protocol-emulator-asic-qwen/evidence/G5/g502-formal-2026-11-19/flow/formal_engine.py", line 156, in cell_out
+    if t == '$logic_or':   return z3.If(z3.Or(A() != 0, B() != 0), one, z3.BitVecVal(0, 1))
+                                                        ^^^
+  File "/home/dev/protocol-emulator-asic-qwen/evidence/G5/g502-formal-2026-11-19/flow/formal_engine.py", line 140, in <lambda>
+    B = lambda: self.conn(c, 'B')
+                ^^^^^^^^^^^^^^^^^
+  File "/home/dev/protocol-emulator-asic-qwen/evidence/G5/g502-formal-2026-11-19/flow/formal_engine.py", line 121, in conn
+    b = z3.BitVecVal(rest[0], 1) if kind == 'c' else self.bit(rest[0], rest[1])
+                                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/dev/protocol-emulator-asic-qwen/evidence/G5/g502-formal-2026-11-19/flow/formal_engine.py", line 111, in bit
+    v = self.cell_out(cname, port)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/dev/protocol-emulator-asic-qwen/evidence/G5/g502-formal-2026-11-19/flow/formal_engine.py", line 171, in cell_out
+    if t == '$reduce_bool': return z3.If(A() != 0, one, z3.BitVecVal(0, 1))
+                                         ^^^
+  File "/home/dev/protocol-emulator-asic-qwen/evidence/G5/g502-formal-2026-11-19/flow/formal_engine.py", line 139, in <lambda>
+    A = lambda: self.conn(c, 'A')
+                ^^^^^^^^^^^^^^^^^
+  File "/home/dev/protocol-emulator-asic-qwen/evidence/G5/g502-formal-2026-11-19/flow/formal_engine.py", line 121, in conn
+    b = z3.BitVecVal(rest[0], 1) if kind == 'c' else self.bit(rest[0], rest[1])
+                                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/dev/protocol-emulator-asic-qwen/evidence/G5/g502-formal-2026-11-19/flow/formal_engine.py", line 111, in bit
+    v = self.cell_out(cname, port)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/dev/protocol-emulator-asic-qwen/evidence/G5/g502-formal-2026-11-19/flow/formal_engine.py", line 143, in cell_out
+    return z3.If(self.conn(c, 'S', 1) != 0, B(), A())
+                                                 ^^^
+  File "/home/dev/protocol-emulator-asic-qwen/evidence/G5/g502-formal-2026-11-19/flow/formal_engine.py", line 139, in <lambda>
+    A = lambda: self.conn(c, 'A')
+                ^^^^^^^^^^^^^^^^^
+  File "/home/dev/protocol-emulator-asic-qwen/evidence/G5/g502-formal-2026-11-19/flow/formal_engine.py", line 121, in conn
+    b = z3.BitVecVal(rest[0], 1) if kind == 'c' else self.bit(rest[0], rest[1])
+                                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/dev/protocol-emulator-asic-qwen/evidence/G5/g502-formal-2026-11-19/flow/formal_engine.py", line 111, in bit
+    v = self.cell_out(cname, port)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/dev/protocol-emulator-asic-qwen/evidence/G5/g502-formal-2026-11-19/flow/formal_engine.py", line 143, in cell_out
+    return z3.If(self.conn(c, 'S', 1) != 0, B(), A())
+                                            ^^^
+  File "/home/dev/protocol-emulator-asic-qwen/evidence/G5/g502-formal-2026-11-19/flow/formal_engine.py", line 140, in <lambda>
+    B = lambda: self.conn(c, 'B')
+                ^^^^^^^^^^^^^^^^^
+  File "/home/dev/protocol-emulator-asic-qwen/evidence/G5/g502-formal-2026-11-19/flow/formal_engine.py", line 121, in conn
+    b = z3.BitVecVal(rest[0], 1) if kind == 'c' else self.bit(rest[0], rest[1])
+                                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/dev/protocol-emulator-asic-qwen/evidence/G5/g502-formal-2026-11-19/flow/formal_engine.py", line 111, in bit
+    v = self.cell_out(cname, port)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/dev/protocol-emulator-asic-qwen/evidence/G5/g502-formal-2026-11-19/flow/formal_engine.py", line 143, in cell_out
+    return z3.If(self.conn(c, 'S', 1) != 0, B(), A())
+                 ^^^^^^^^^^^^^^^^^^^^
+  File "/home/dev/protocol-emulator-asic-qwen/evidence/G5/g502-formal-2026-11-19/flow/formal_engine.py", line 121, in conn
+    b = z3.BitVecVal(rest[0], 1) if kind == 'c' else self.bit(rest[0], rest[1])
+                                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/dev/protocol-emulator-asic-qwen/evidence/G5/g502-formal-2026-11-19/flow/formal_engine.py", line 111, in bit
+    v = self.cell_out(cname, port)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/dev/protocol-emulator-asic-qwen/evidence/G5/g502-formal-2026-11-19/flow/formal_engine.py", line 156, in cell_out
+    if t == '$logic_or':   return z3.If(z3.Or(A() != 0, B() != 0), one, z3.BitVecVal(0, 1))
+                                              ^^^
+  File "/home/dev/protocol-emulator-asic-qwen/evidence/G5/g502-formal-2026-11-19/flow/formal_engine.py", line 139, in <lambda>
+    A = lambda: self.conn(c, 'A')
+                ^^^^^^^^^^^^^^^^^
+  File "/home/dev/protocol-emulator-asic-qwen/evidence/G5/g502-formal-2026-11-19/flow/formal_engine.py", line 121, in conn
+    b = z3.BitVecVal(rest[0], 1) if kind == 'c' else self.bit(rest[0], rest[1])
+                                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/dev/protocol-emulator-asic-qwen/evidence/G5/g502-formal-2026-11-19/flow/formal_engine.py", line 111, in bit
+    v = self.cell_out(cname, port)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/dev/protocol-emulator-asic-qwen/evidence/G5/g502-formal-2026-11-19/flow/formal_engine.py", line 154, in cell_out
+    if t == '$logic_not':  return z3.If(A() == 0, one, z3.BitVecVal(0, 1))
+                                        ^^^
+  File "/home/dev/protocol-emulator-asic-qwen/evidence/G5/g502-formal-2026-11-19/flow/formal_engine.py", line 139, in <lambda>
+    A = lambda: self.conn(c, 'A')
+                ^^^^^^^^^^^^^^^^^
+  File "/home/dev/protocol-emulator-asic-qwen/evidence/G5/g502-formal-2026-11-19/flow/formal_engine.py", line 121, in conn
+    b = z3.BitVecVal(rest[0], 1) if kind == 'c' else self.bit(rest[0], rest[1])
+                                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/dev/protocol-emulator-asic-qwen/evidence/G5/g502-formal-2026-11-19/flow/formal_engine.py", line 111, in bit
+    v = self.cell_out(cname, port)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/dev/protocol-emulator-asic-qwen/evidence/G5/g502-formal-2026-11-19/flow/formal_engine.py", line 143, in cell_out
+    return z3.If(self.conn(c, 'S', 1) != 0, B(), A())
+                                            ^^^
+  File "/home/dev/protocol-emulator-asic-qwen/evidence/G5/g502-formal-2026-11-19/flow/formal_engine.py", line 140, in <lambda>
+    B = lambda: self.conn(c, 'B')
+                ^^^^^^^^^^^^^^^^^
+  File "/home/dev/protocol-emulator-asic-qwen/evidence/G5/g502-formal-2026-11-19/flow/formal_engine.py", line 121, in conn
+    b = z3.BitVecVal(rest[0], 1) if kind == 'c' else self.bit(rest[0], rest[1])
+                                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/dev/protocol-emulator-asic-qwen/evidence/G5/g502-formal-2026-11-19/flow/formal_engine.py", line 111, in bit
+    v = self.cell_out(cname, port)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/dev/protocol-emulator-asic-qwen/evidence/G5/g502-formal-2026-11-19/flow/formal_engine.py", line 143, in cell_out
+    return z3.If(self.conn(c, 'S', 1) != 0, B(), A())
+                 ^^^^^^^^^^^^^^^^^^^^
+  File "/home/dev/protocol-emulator-asic-qwen/evidence/G5/g502-formal-2026-11-19/flow/formal_engine.py", line 121, in conn
+    b = z3.BitVecVal(rest[0], 1) if kind == 'c' else self.bit(rest[0], rest[1])
+                                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/dev/protocol-emulator-asic-qwen/evidence/G5/g502-formal-2026-11-19/flow/formal_engine.py", line 111, in bit
+    v = self.cell_out(cname, port)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/dev/protocol-emulator-asic-qwen/evidence/G5/g502-formal-2026-11-19/flow/formal_engine.py", line 156, in cell_out
+    if t == '$logic_or':   return z3.If(z3.Or(A() != 0, B() != 0), one, z3.BitVecVal(0, 1))
+                                              ^^^
+  File "/home/dev/protocol-emulator-asic-qwen/evidence/G5/g502-formal-2026-11-19/flow/formal_engine.py", line 139, in <lambda>
+    A = lambda: self.conn(c, 'A')
+                ^^^^^^^^^^^^^^^^^
+  File "/home/dev/protocol-emulator-asic-qwen/evidence/G5/g502-formal-2026-11-19/flow/formal_engine.py", line 121, in conn
+    b = z3.BitVecVal(rest[0], 1) if kind == 'c' else self.bit(rest[0], rest[1])
+                                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/dev/protocol-emulator-asic-qwen/evidence/G5/g502-formal-2026-11-19/flow/formal_engine.py", line 111, in bit
+    v = self.cell_out(cname, port)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/dev/protocol-emulator-asic-qwen/evidence/G5/g502-formal-2026-11-19/flow/formal_engine.py", line 154, in cell_out
+    if t == '$logic_not':  return z3.If(A() == 0, one, z3.BitVecVal(0, 1))
+                                        ^^^
+  File "/home/dev/protocol-emulator-asic-qwen/evidence/G5/g502-formal-2026-11-19/flow/formal_engine.py", line 139, in <lambda>
+    A = lambda: self.conn(c, 'A')
+                ^^^^^^^^^^^^^^^^^
+  File "/home/dev/protocol-emulator-asic-qwen/evidence/G5/g502-formal-2026-11-19/flow/formal_engine.py", line 121, in conn
+    b = z3.BitVecVal(rest[0], 1) if kind == 'c' else self.bit(rest[0], rest[1])
+                                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/dev/protocol-emulator-asic-qwen/evidence/G5/g502-formal-2026-11-19/flow/formal_engine.py", line 111, in bit
+    v = self.cell_out(cname, port)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/dev/protocol-emulator-asic-qwen/evidence/G5/g502-formal-2026-11-19/flow/formal_engine.py", line 143, in cell_out
+    return z3.If(self.conn(c, 'S', 1) != 0, B(), A())
+                 ^^^^^^^^^^^^^^^^^^^^
+  File "/home/dev/protocol-emulator-asic-qwen/evidence/G5/g502-formal-2026-11-19/flow/formal_engine.py", line 121, in conn
+    b = z3.BitVecVal(rest[0], 1) if kind == 'c' else self.bit(rest[0], rest[1])
+                                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/dev/protocol-emulator-asic-qwen/evidence/G5/g502-formal-2026-11-19/flow/formal_engine.py", line 111, in bit
+    v = self.cell_out(cname, port)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/dev/protocol-emulator-asic-qwen/evidence/G5/g502-formal-2026-11-19/flow/formal_engine.py", line 156, in cell_out
+    if t == '$logic_or':   return z3.If(z3.Or(A() != 0, B() != 0), one, z3.BitVecVal(0, 1))
+                                              ^^^
+  File "/home/dev/protocol-emulator-asic-qwen/evidence/G5/g502-formal-2026-11-19/flow/formal_engine.py", line 139, in <lambda>
+    A = lambda: self.conn(c, 'A')
+                ^^^^^^^^^^^^^^^^^
+  File "/home/dev/protocol-emulator-asic-qwen/evidence/G5/g502-formal-2026-11-19/flow/formal_engine.py", line 121, in conn
+    b = z3.BitVecVal(rest[0], 1) if kind == 'c' else self.bit(rest[0], rest[1])
+                                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/dev/protocol-emulator-asic-qwen/evidence/G5/g502-formal-2026-11-19/flow/formal_engine.py", line 111, in bit
+    v = self.cell_out(cname, port)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/dev/protocol-emulator-asic-qwen/evidence/G5/g502-formal-2026-11-19/flow/formal_engine.py", line 156, in cell_out
+    if t == '$logic_or':   return z3.If(z3.Or(A() != 0, B() != 0), one, z3.BitVecVal(0, 1))
+                                              ^^^
+  File "/home/dev/protocol-emulator-asic-qwen/evidence/G5/g502-formal-2026-11-19/flow/formal_engine.py", line 139, in <lambda>
+    A = lambda: self.conn(c, 'A')
+                ^^^^^^^^^^^^^^^^^
+  File "/home/dev/protocol-emulator-asic-qwen/evidence/G5/g502-formal-2026-11-19/flow/formal_engine.py", line 121, in conn
+    b = z3.BitVecVal(rest[0], 1) if kind == 'c' else self.bit(rest[0], rest[1])
+                                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/dev/protocol-emulator-asic-qwen/evidence/G5/g502-formal-2026-11-19/flow/formal_engine.py", line 111, in bit
+    v = self.cell_out(cname, port)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/dev/protocol-emulator-asic-qwen/evidence/G5/g502-formal-2026-11-19/flow/formal_engine.py", line 156, in cell_out
+    if t == '$logic_or':   return z3.If(z3.Or(A() != 0, B() != 0), one, z3.BitVecVal(0, 1))
+                                              ^^^
+  File "/home/dev/protocol-emulator-asic-qwen/evidence/G5/g502-formal-2026-11-19/flow/formal_engine.py", line 139, in <lambda>
+    A = lambda: self.conn(c, 'A')
+                ^^^^^^^^^^^^^^^^^
+  File "/home/dev/protocol-emulator-asic-qwen/evidence/G5/g502-formal-2026-11-19/flow/formal_engine.py", line 121, in conn
+    b = z3.BitVecVal(rest[0], 1) if kind == 'c' else self.bit(rest[0], rest[1])
+                                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/dev/protocol-emulator-asic-qwen/evidence/G5/g502-formal-2026-11-19/flow/formal_engine.py", line 111, in bit
+    v = self.cell_out(cname, port)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/dev/protocol-emulator-asic-qwen/evidence/G5/g502-formal-2026-11-19/flow/formal_engine.py", line 156, in cell_out
+    if t == '$logic_or':   return z3.If(z3.Or(A() != 0, B() != 0), one, z3.BitVecVal(0, 1))
+                                              ^^^
+  File "/home/dev/protocol-emulator-asic-qwen/evidence/G5/g502-formal-2026-11-19/flow/formal_engine.py", line 139, in <lambda>
+    A = lambda: self.conn(c, 'A')
+                ^^^^^^^^^^^^^^^^^
+  File "/home/dev/protocol-emulator-asic-qwen/evidence/G5/g502-formal-2026-11-19/flow/formal_engine.py", line 121, in conn
+    b = z3.BitVecVal(rest[0], 1) if kind == 'c' else self.bit(rest[0], rest[1])
+                                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/dev/protocol-emulator-asic-qwen/evidence/G5/g502-formal-2026-11-19/flow/formal_engine.py", line 111, in bit
+    v = self.cell_out(cname, port)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/dev/protocol-emulator-asic-qwen/evidence/G5/g502-formal-2026-11-19/flow/formal_engine.py", line 156, in cell_out
+    if t == '$logic_or':   return z3.If(z3.Or(A() != 0, B() != 0), one, z3.BitVecVal(0, 1))
+                                              ^^^
+  File "/home/dev/protocol-emulator-asic-qwen/evidence/G5/g502-formal-2026-11-19/flow/formal_engine.py", line 139, in <lambda>
+    A = lambda: self.conn(c, 'A')
+                ^^^^^^^^^^^^^^^^^
+  File "/home/dev/protocol-emulator-asic-qwen/evidence/G5/g502-formal-2026-11-19/flow/formal_engine.py", line 121, in conn
+    b = z3.BitVecVal(rest[0], 1) if kind == 'c' else self.bit(rest[0], rest[1])
+                                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/dev/protocol-emulator-asic-qwen/evidence/G5/g502-formal-2026-11-19/flow/formal_engine.py", line 111, in bit
+    v = self.cell_out(cname, port)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/dev/protocol-emulator-asic-qwen/evidence/G5/g502-formal-2026-11-19/flow/formal_engine.py", line 156, in cell_out
+    if t == '$logic_or':   return z3.If(z3.Or(A() != 0, B() != 0), one, z3.BitVecVal(0, 1))
+                                              ^^^
+  File "/home/dev/protocol-emulator-asic-qwen/evidence/G5/g502-formal-2026-11-19/flow/formal_engine.py", line 139, in <lambda>
+    A = lambda: self.conn(c, 'A')
+                ^^^^^^^^^^^^^^^^^
+  File "/home/dev/protocol-emulator-asic-qwen/evidence/G5/g502-formal-2026-11-19/flow/formal_engine.py", line 121, in conn
+    b = z3.BitVecVal(rest[0], 1) if kind == 'c' else self.bit(rest[0], rest[1])
+                                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/dev/protocol-emulator-asic-qwen/evidence/G5/g502-formal-2026-11-19/flow/formal_engine.py", line 111, in bit
+    v = self.cell_out(cname, port)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/dev/protocol-emulator-asic-qwen/evidence/G5/g502-formal-2026-11-19/flow/formal_engine.py", line 156, in cell_out
+    if t == '$logic_or':   return z3.If(z3.Or(A() != 0, B() != 0), one, z3.BitVecVal(0, 1))
+                                              ^^^
+  File "/home/dev/protocol-emulator-asic-qwen/evidence/G5/g502-formal-2026-11-19/flow/formal_engine.py", line 139, in <lambda>
+    A = lambda: self.conn(c, 'A')
+                ^^^^^^^^^^^^^^^^^
+  File "/home/dev/protocol-emulator-asic-qwen/evidence/G5/g502-formal-2026-11-19/flow/formal_engine.py", line 121, in conn
+    b = z3.BitVecVal(rest[0], 1) if kind == 'c' else self.bit(rest[0], rest[1])
+                                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/dev/protocol-emulator-asic-qwen/evidence/G5/g502-formal-2026-11-19/flow/formal_engine.py", line 111, in bit
+    v = self.cell_out(cname, port)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/dev/protocol-emulator-asic-qwen/evidence/G5/g502-formal-2026-11-19/flow/formal_engine.py", line 156, in cell_out
+    if t == '$logic_or':   return z3.If(z3.Or(A() != 0, B() != 0), one, z3.BitVecVal(0, 1))
+                                              ^^^
+  File "/home/dev/protocol-emulator-asic-qwen/evidence/G5/g502-formal-2026-11-19/flow/formal_engine.py", line 139, in <lambda>
+    A = lambda: self.conn(c, 'A')
+                ^^^^^^^^^^^^^^^^^
+  File "/home/dev/protocol-emulator-asic-qwen/evidence/G5/g502-formal-2026-11-19/flow/formal_engine.py", line 121, in conn
+    b = z3.BitVecVal(rest[0], 1) if kind == 'c' else self.bit(rest[0], rest[1])
+                                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/dev/protocol-emulator-asic-qwen/evidence/G5/g502-formal-2026-11-19/flow/formal_engine.py", line 111, in bit
+    v = self.cell_out(cname, port)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/dev/protocol-emulator-asic-qwen/evidence/G5/g502-formal-2026-11-19/flow/formal_engine.py", line 156, in cell_out
+    if t == '$logic_or':   return z3.If(z3.Or(A() != 0, B() != 0), one, z3.BitVecVal(0, 1))
+                                              ^^^
+  File "/home/dev/protocol-emulator-asic-qwen/evidence/G5/g502-formal-2026-11-19/flow/formal_engine.py", line 139, in <lambda>
+    A = lambda: self.conn(c, 'A')
+                ^^^^^^^^^^^^^^^^^
+  File "/home/dev/protocol-emulator-asic-qwen/evidence/G5/g502-formal-2026-11-19/flow/formal_engine.py", line 121, in conn
+    b = z3.BitVecVal(rest[0], 1) if kind == 'c' else self.bit(rest[0], rest[1])
+                                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/dev/protocol-emulator-asic-qwen/evidence/G5/g502-formal-2026-11-19/flow/formal_engine.py", line 111, in bit
+    v = self.cell_out(cname, port)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/dev/protocol-emulator-asic-qwen/evidence/G5/g502-formal-2026-11-19/flow/formal_engine.py", line 156, in cell_out
+    if t == '$logic_or':   return z3.If(z3.Or(A() != 0, B() != 0), one, z3.BitVecVal(0, 1))
+                                              ^^^
+  File "/home/dev/protocol-emulator-asic-qwen/evidence/G5/g502-formal-2026-11-19/flow/formal_engine.py", line 139, in <lambda>
+    A = lambda: self.conn(c, 'A')
+                ^^^^^^^^^^^^^^^^^
+  File "/home/dev/protocol-emulator-asic-qwen/evidence/G5/g502-formal-2026-11-19/flow/formal_engine.py", line 121, in conn
+    b = z3.BitVecVal(rest[0], 1) if kind == 'c' else self.bit(rest[0], rest[1])
+                                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/dev/protocol-emulator-asic-qwen/evidence/G5/g502-formal-2026-11-19/flow/formal_engine.py", line 111, in bit
+    v = self.cell_out(cname, port)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/dev/protocol-emulator-asic-qwen/evidence/G5/g502-formal-2026-11-19/flow/formal_engine.py", line 156, in cell_out
+    if t == '$logic_or':   return z3.If(z3.Or(A() != 0, B() != 0), one, z3.BitVecVal(0, 1))
+                                              ^^^
+  File "/home/dev/protocol-emulator-asic-qwen/evidence/G5/g502-formal-2026-11-19/flow/formal_engine.py", line 139, in <lambda>
+    A = lambda: self.conn(c, 'A')
+                ^^^^^^^^^^^^^^^^^
+  File "/home/dev/protocol-emulator-asic-qwen/evidence/G5/g502-formal-2026-11-19/flow/formal_engine.py", line 121, in conn
+    b = z3.BitVecVal(rest[0], 1) if kind == 'c' else self.bit(rest[0], rest[1])
+                                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/dev/protocol-emulator-asic-qwen/evidence/G5/g502-formal-2026-11-19/flow/formal_engine.py", line 111, in bit
+    v = self.cell_out(cname, port)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/dev/protocol-emulator-asic-qwen/evidence/G5/g502-formal-2026-11-19/flow/formal_engine.py", line 156, in cell_out
+    if t == '$logic_or':   return z3.If(z3.Or(A() != 0, B() != 0), one, z3.BitVecVal(0, 1))
+                                              ^^^
+  File "/home/dev/protocol-emulator-asic-qwen/evidence/G5/g502-formal-2026-11-19/flow/formal_engine.py", line 139, in <lambda>
+    A = lambda: self.conn(c, 'A')
+                ^^^^^^^^^^^^^^^^^
+  File "/home/dev/protocol-emulator-asic-qwen/evidence/G5/g502-formal-2026-11-19/flow/formal_engine.py", line 121, in conn
+    b = z3.BitVecVal(rest[0], 1) if kind == 'c' else self.bit(rest[0], rest[1])
+                                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/dev/protocol-emulator-asic-qwen/evidence/G5/g502-formal-2026-11-19/flow/formal_engine.py", line 111, in bit
+    v = self.cell_out(cname, port)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/dev/protocol-emulator-asic-qwen/evidence/G5/g502-formal-2026-11-19/flow/formal_engine.py", line 156, in cell_out
+    if t == '$logic_or':   return z3.If(z3.Or(A() != 0, B() != 0), one, z3.BitVecVal(0, 1))
+                                              ^^^
+  File "/home/dev/protocol-emulator-asic-qwen/evidence/G5/g502-formal-2026-11-19/flow/formal_engine.py", line 139, in <lambda>
+    A = lambda: self.conn(c, 'A')
+                ^^^^^^^^^^^^^^^^^
+  File "/home/dev/protocol-emulator-asic-qwen/evidence/G5/g502-formal-2026-11-19/flow/formal_engine.py", line 121, in conn
+    b = z3.BitVecVal(rest[0], 1) if kind == 'c' else self.bit(rest[0], rest[1])
+                                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/dev/protocol-emulator-asic-qwen/evidence/G5/g502-formal-2026-11-19/flow/formal_engine.py", line 111, in bit
+    v = self.cell_out(cname, port)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/dev/protocol-emulator-asic-qwen/evidence/G5/g502-formal-2026-11-19/flow/formal_engine.py", line 156, in cell_out
+    if t == '$logic_or':   return z3.If(z3.Or(A() != 0, B() != 0), one, z3.BitVecVal(0, 1))
+                                              ^^^
+  File "/home/dev/protocol-emulator-asic-qwen/evidence/G5/g502-formal-2026-11-19/flow/formal_engine.py", line 139, in <lambda>
+    A = lambda: self.conn(c, 'A')
+                ^^^^^^^^^^^^^^^^^
+  File "/home/dev/protocol-emulator-asic-qwen/evidence/G5/g502-formal-2026-11-19/flow/formal_engine.py", line 121, in conn
+    b = z3.BitVecVal(rest[0], 1) if kind == 'c' else self.bit(rest[0], rest[1])
+                                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/dev/protocol-emulator-asic-qwen/evidence/G5/g502-formal-2026-11-19/flow/formal_engine.py", line 111, in bit
+    v = self.cell_out(cname, port)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/dev/protocol-emulator-asic-qwen/evidence/G5/g502-formal-2026-11-19/flow/formal_engine.py", line 156, in cell_out
+    if t == '$logic_or':   return z3.If(z3.Or(A() != 0, B() != 0), one, z3.BitVecVal(0, 1))
+                                              ^^^
+  File "/home/dev/protocol-emulator-asic-qwen/evidence/G5/g502-formal-2026-11-19/flow/formal_engine.py", line 139, in <lambda>
+    A = lambda: self.conn(c, 'A')
+                ^^^^^^^^^^^^^^^^^
+  File "/home/dev/protocol-emulator-asic-qwen/evidence/G5/g502-formal-2026-11-19/flow/formal_engine.py", line 121, in conn
+    b = z3.BitVecVal(rest[0], 1) if kind == 'c' else self.bit(rest[0], rest[1])
+                                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/dev/protocol-emulator-asic-qwen/evidence/G5/g502-formal-2026-11-19/flow/formal_engine.py", line 111, in bit
+    v = self.cell_out(cname, port)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/dev/protocol-emulator-asic-qwen/evidence/G5/g502-formal-2026-11-19/flow/formal_engine.py", line 162, in cell_out
+    if t == '$gt':   return z3.If(A() > B(), one, z3.BitVecVal(0, 1))
+                                  ^^^^^^^^^
+  File "/home/dev/.local/share/g502-formal/venv/lib/python3.11/site-packages/z3/z3.py", line 4100, in __gt__
+    return BoolRef(Z3_mk_bvsgt(self.ctx_ref(), a.as_ast(), b.as_ast()), self.ctx)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/dev/.local/share/g502-formal/venv/lib/python3.11/site-packages/z3/z3core.py", line 2304, in Z3_mk_bvsgt
+    _elems.Check(a0)
+  File "/home/dev/.local/share/g502-formal/venv/lib/python3.11/site-packages/z3/z3core.py", line 1653, in Check
+    raise self.Exception(self.get_error_message(ctx, err))
+z3.z3types.Z3Exception: b'Argument ((_ zero_extend 31)\n  (bvor #b0\n        (bvshl ((_ extract 0 0) #b1) #b0)\n        (bvshl ((_ extract 0 0) #b0) #b1)\n        (bvshl ((_ extract 0 0) #b0) #b0)\n        (bvshl ((_ extract 0 0) #b0) #b1)\n        (bvshl ((_ extract 0 0) #b0) #b0)\n        (bvshl ((_ extract 0 0) #b0) #b1)\n        (bvshl ((_ extract 0 0) #b0) #b0)\n        (bvshl ((_ extract 0 0) #b0) #b1)\n        (bvshl ((_ extract 0 0) #b0) #b0)\n        (bvshl ((_ extract 0 0) #b0) #b1)\n        (bvshl ((_ extract 0 0) #b0) #b0)\n        (bvshl ((_ extract 0 0) #b0) #b1)\n        (bvshl ((_ extract 0 0) #b0) #b0)\n        (bvshl ((_ extract 0 0) #b0) #b1)\n        (bvshl ((_ extract 0 0) #b0) #b0)\n        (bvshl ((_ extract 0 0) #b0) #b1)\n        (bvshl ((_ extract 0 0) #b0) #b0)\n        (bvshl ((_ extract 0 0) #b0) #b1)\n        (bvshl ((_ extract 0 0) #b0) #b0)\n        (bvshl ((_ extract 0 0) #b0) #b1)\n        (bvshl ((_ extract 0 0) #b0) #b0)\n        (bvshl ((_ extract 0 0) #b0) #b1)\n        (bvshl ((_ extract 0 0) #b0) #b0)\n        (bvshl ((_ extract 0 0) #b0) #b1)\n        (bvshl ((_ extract 0 0) #b0) #b0)\n        (bvshl ((_ extract 0 0) #b0) #b1)\n        (bvshl ((_ extract 0 0) #b0) #b0)\n        (bvshl ((_ extract 0 0) #b0) #b1)\n        (bvshl ((_ extract 0 0) #b0) #b0)\n        (bvshl ((_ extract 0 0) #b0) #b1)\n        (bvshl ((_ extract 0 0) #b0) #b0)\n        (bvshl ((_ extract 0 0) #b0) #b1))) at position 1 has sort (_ BitVec 32) it does not match declaration (declare-fun bvsgt ((_ BitVec 4) (_ BitVec 4)) Bool)'

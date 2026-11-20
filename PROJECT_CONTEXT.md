@@ -1,5 +1,13 @@
 # Current project context
 
+## Current checkpoint — G5.02 open (2026-11-20T09:04:36Z)
+
+- Frozen baseline: `baseline-hw-v0.1` → `57c21a7cb1eef068f5973191520fc33b270c0293`; G4.07 owner decision in `06c1de4`; G5.01 regression report in `8d8c519`.
+- Workspace: `/home/dev/protocol-emulator-asic-qwen`. Owner repo remains reference-only; no remote push requested.
+- Kernel recovered after an external restart. G5.02 smoke failed before solving (bit-vector sort mismatch); no proof, bounded result or reachable cover. See [`CHECKPOINT.md`](evidence/G5/g502-formal-2026-11-19/CHECKPOINT.md).
+- Next permitted verification work: validate the formal wrapper/model and backend without changing the frozen baseline. G5.05 held-out protocol remains an owner decision. No state/status or approval changed by this checkpoint.
+- Older checkpoints below are historical. Current reporting is append-only in Git and Notion.
+
 ## Current qwen work — G4.04 closure audit (2026-11-17)
 
 Active workspace: `/home/dev/protocol-emulator-asic-qwen` (separate from the reference-only owner repository).

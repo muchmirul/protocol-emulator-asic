@@ -1,0 +1,10 @@
+# G5.02 BTOR2 elaboration (frozen baseline RTL, unmodified; wrapper adds formal cells)
+read_verilog -sv -formal /home/dev/chipsim-projects/mcp-workbench/g501-h5crc8/rtl/dut/g2_c128.sv /home/dev/chipsim-projects/mcp-workbench/g501-h5crc8/rtl/dut/g2_record_fetch.sv /home/dev/chipsim-projects/mcp-workbench/g501-h5crc8/rtl/dut/g2_ac_scalar_decode.sv /home/dev/chipsim-projects/mcp-workbench/g501-h5crc8/rtl/dut/g2_ac_serial_payload.sv /home/dev/chipsim-projects/mcp-workbench/g501-h5crc8/rtl/dut/g2_ac_pins.sv /home/dev/protocol-emulator-asic-qwen/evidence/G5/g502-formal-2026-11-19/properties.sv
+hierarchy -top g2_c128_fml
+proc
+flatten
+memory
+opt
+dffunmap
+clk2fflogic
+write_btor /home/dev/protocol-emulator-asic-qwen/evidence/G5/g502-formal-2026-11-19/flow/design.btor

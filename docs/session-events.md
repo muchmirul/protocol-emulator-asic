@@ -1567,3 +1567,27 @@ The enclosing tool block failed an assertion before these call sites. They are n
 - freeze-decision-20261119.md records: G4 gate PASS; tag baseline-hw-v0.1 at 57c21a7cb1eef068f5973191520fc33b270c0293 (deviation from 8d8c519 documented: tag covers red-team + freeze record; baseline byte-identical, 140/140 re-verified at 2026-11-20T00:04:41Z); D1 accept; D2 accept; D3 CD-1 retired, 69.2233% = frozen PPA baseline; operation-config-contract promoted to v1.0 (content unchanged, sha 501a9b6e... valid); candidate-c/ASSEMBLER.md pinned (e5caf894...).
 - Open owner-only items (no recommendation offered): G3 acceptance + CD-1/CD-2 sign-off; G5.05 held-out protocol (post-freeze).
 - G5.02+ unblocked against baseline-hw-v0.1.
+
+## 2026-11-20T09:04:36Z — G5.02 restart and harness event reconciliation
+
+Reference: `G502-20261120-kernel-recovery-checkpoint`. Late entries below use original observed timestamps and IDs; no prior entry is replaced.
+
+- 2026-11-19 05:06Z `a2a3b358-a5d2-4c15-822d-533d3f898ae9` — Compaction; retained the G4.06 physical rerun handoff.
+- 2026-11-19 05:56Z `3051f403-0f14-4d74-a477-820c0767b37e` — Refinement notice: G4.06 evidence-level completion and child result-field handling.
+- 2026-11-19 10:18Z `5203dbaf-dcf0-40e9-90a6-c8d87a97d045` — Compaction during G5.01 preparation; no new engineering result inferred.
+- 2026-11-19 10:21Z `e63f367c-7a5e-4992-a44a-8786b97f2578` — Refinement notice: G5.01 generator/checker semantics and partial state.
+- 2026-11-19 13:31Z `1f5dccae-3b61-4073-bc5d-11770bad2e9a` — Compaction during G5.01; the first in-kernel sweep interruption was previously logged.
+- 2026-11-19 13:41Z `daed5009-a4a6-484f-85e2-974888d007ca` — Refinement notice: G5.01 sweep, heartbeat syntax, reporting references and run handling.
+- 2026-11-19 15:38Z `7988fedf-0507-47f2-bbf2-c1d214dbceee` — Compaction after the G5.01 regression run; 149/149 is sourced to the existing report.
+- 2026-11-19 15:43Z `2afa47ee-f3d0-4665-baf7-9b1f55fb519c` — Refinement notice: G5.01 149/149 completion, detached sweeps, and inline build lesson.
+- 2026-11-19 19:08Z `df95fc8e-9b3a-4249-9d70-6b0980b0450a` — Compaction during G4.07/G5.01 reporting; owner freeze disposition was recorded separately.
+- 2026-11-19 19:12Z `b33087ef-3d60-4b61-a283-c532b3d18293` — Refinement notice: G5.01 corroboration, running search, and then-pending freeze packet.
+- 2026-11-20 06:59Z `988f84e4-f167-419c-b9a8-2bdbb3fd94d0` — Compaction; G5.02 draft preserved, kernel unavailable.
+- 2026-11-20 07:05Z `8453262f-3bd5-49e2-ba9e-319344c8778f` — Refinement notice: local G5.02 draft and kernel recovery memories added. Earlier BTOR assessment is corrected in this checkpoint.
+- 2026-11-20 07:53Z `154f1254` — Compaction did not restore execution.
+- 2026-11-20 07:59Z `ec10484c` — Refinement notice: local G5.02 blocked status and one-probe recovery rule.
+- 2026-11-20 08:17Z `126da5e7` — Compaction did not restore execution.
+- 2026-11-20 08:24Z `2904fbf5` — Refinement notice: stop repeated probing until external restart; subsequent retries did not recover the kernel.
+- 2026-11-20 08:42Z `e0517095-cbc0-422a-97b9-c44180d907c0` — State-restoration notice; owner confirmed external restart and the first substantive cell succeeded.
+
+The repeated interrupted-cell error prevented formal and tracker work until the owner restarted the kernel. The post-restart run failed before solving; build failures and artifact limitations are recorded in `evidence/G5/g502-formal-2026-11-19/CHECKPOINT.md`. The local harness-state API lookup also failed because the restored environment lacked the local state-directory setting; exposed session event IDs were used for reconciliation. Stop probing after a confirmed wedge until external recovery is reported.
