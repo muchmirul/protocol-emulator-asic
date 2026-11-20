@@ -2193,3 +2193,5 @@ Sweep completed (detached attempt 2). 14 first-sweep S1b A/B FAILs = generator e
 
 ## 2026-11-19T18:44:43Z — G4.07 packet + chipsim corroboration 2/2 + red-team search launched
 Owner decision packet prepared (140/140 freeze-manifest hashes re-verified vs HEAD 8d8c51997cbde2aa6e4b847a4e3a8741b332e315; D1-D3 + freeze + format-reference recommendations; D4/D5 owner-only). Chipsim managed-iverilog corroboration of h5-crc8 + h4-seal-zero both PASS the full G5.01 checker (cross-toolchain, separate process tree). pi-durateam red-team evolution search on B17 running (job 4d8c398b). Goal continues: G4.07 owner review is the gate; G5.02 starts on freeze resolution.
+
+## 2026-11-19T~ — red-team search closed: best 14/16, 2 new terminal-reason branches found, archived

@@ -1,0 +1,777 @@
+{
+ "id": "4d8c398b-fb78-4d71-b8fe-864f0e5009d5",
+ "revision": 453,
+ "objective": "Evolve stimulus.json (a red-team host-frame sequence against the B17 protocol-emulator host DUT) to maximize the number of DISTINCT oracle branches observed: distinct host-frame status codes (0,1,2,3,4,5,7,11,13), DUT states (incl. FAULT state 8), run-terminal reasons, and event flags (sticky set/clear, mid-stream reset, image valid, armed, run started and terminated to WAITEND, budget violation, crc-bad frame). The scorer score.py prints a JSON score on stdout. The DUT (referenced read-only via the G5.01 evidence dir) must remain unmodified and the simulation must not hang.",
+ "phase": "blocked",
+ "cwd": "/home/dev/protocol-emulator-asic-qwen/evidence/G5/g501-redteam-evolution-2026-11-19",
+ "round": 0,
+ "correctionsUsed": 3,
+ "criteria": [
+  {
+   "id": "dut-alive",
+   "verdict": "pass",
+   "reason": "Simulation completes within the evaluation timeout and the DUT responds to every candidate frame",
+   "evidence": [
+    "dut-alive: ok",
+    "oracle-branches: 12.0 (min 16.0)"
+   ]
+  },
+  {
+   "id": "oracle-branches",
+   "verdict": "fail",
+   "reason": "Distinct oracle branches (statuses + states + reasons + events) reach at least the minScore of 16",
+   "evidence": [
+    "dut-alive: ok",
+    "oracle-branches: 12.0 (min 16.0)"
+   ]
+  }
+ ],
+ "blocker": "Fresh finalist missed: oracle-branches, minimum score 16",
+ "activeMs": 862692,
+ "limits": {
+  "corrections": 3,
+  "activeMs": 7200000,
+  "externalMs": 86400000,
+  "elapsedMs": 604800000
+ },
+ "publication": {
+  "state": "none"
+ },
+ "mode": "evolution",
+ "evolution": {
+  "stage": "finished",
+  "iteration": 8,
+  "remainingIterations": 12,
+  "remainingActiveMs": 6337308,
+  "deadline": "2026-11-26T18:31:19.491Z",
+  "baseline": {
+   "candidateHash": "c0aba7b184148f2b1163dfc4ec4923c66222b1b55c4feadb9b0938fa2093daef",
+   "score": 12,
+   "checks": {
+    "dut-alive": true,
+    "oracle-branches": false
+   },
+   "evidence": [
+    "dut-alive: ok",
+    "oracle-branches: 12.0 (min 16.0)"
+   ]
+  },
+  "best": {
+   "candidateHash": "c0aba7b184148f2b1163dfc4ec4923c66222b1b55c4feadb9b0938fa2093daef",
+   "score": 12,
+   "checks": {
+    "dut-alive": true,
+    "oracle-branches": false
+   },
+   "evidence": [
+    "dut-alive: ok",
+    "oracle-branches: 12.0 (min 16.0)"
+   ]
+  },
+  "checkpoint": 7,
+  "finalist": {
+   "candidateHash": "c0aba7b184148f2b1163dfc4ec4923c66222b1b55c4feadb9b0938fa2093daef",
+   "score": 12,
+   "checks": {
+    "dut-alive": true,
+    "oracle-branches": false
+   },
+   "evidence": [
+    "dut-alive: ok",
+    "oracle-branches: 12.0 (min 16.0)"
+   ]
+  },
+  "artifact": "/home/dev/.local/state/pi-durable-helper/evolution/4d8c398b-fb78-4d71-b8fe-864f0e5009d5/objects/c0aba7b184148f2b1163dfc4ec4923c66222b1b55c4feadb9b0938fa2093daef",
+  "diff": "/home/dev/.local/state/pi-durable-helper/evolution/4d8c398b-fb78-4d71-b8fe-864f0e5009d5/candidate.diff",
+  "optimizerVersion": "0.4.1"
+ },
+ "model": {
+  "model": "openai-codex/gpt-6.1-sol",
+  "thinking": "high"
+ },
+ "operations": [],
+ "execution": {
+  "candidate": "stimulus.json",
+  "artifact": "/home/dev/.local/state/pi-durable-helper/evolution/4d8c398b-fb78-4d71-b8fe-864f0e5009d5/objects/c0aba7b184148f2b1163dfc4ec4923c66222b1b55c4feadb9b0938fa2093daef",
+  "diff": "/home/dev/.local/state/pi-durable-helper/evolution/4d8c398b-fb78-4d71-b8fe-864f0e5009d5/candidate.diff",
+  "candidateHash": "c0aba7b184148f2b1163dfc4ec4923c66222b1b55c4feadb9b0938fa2093daef",
+  "searchMeasurement": {
+   "candidateHash": "c0aba7b184148f2b1163dfc4ec4923c66222b1b55c4feadb9b0938fa2093daef",
+   "score": 12,
+   "checks": {
+    "dut-alive": true,
+    "oracle-branches": false
+   },
+   "evidence": [
+    "dut-alive: ok",
+    "oracle-branches: 12.0 (min 16.0)"
+   ]
+  },
+  "finalist": {
+   "candidateHash": "c0aba7b184148f2b1163dfc4ec4923c66222b1b55c4feadb9b0938fa2093daef",
+   "score": 12,
+   "checks": {
+    "dut-alive": true,
+    "oracle-branches": false
+   },
+   "evidence": [
+    "dut-alive: ok",
+    "oracle-branches: 12.0 (min 16.0)"
+   ]
+  }
+ },
+ "nextAction": "resolve_blocker",
+ "evidence": {
+  "workerModel": {
+   "model": "openai-codex/gpt-6.1-sol",
+   "thinking": "high"
+  }
+ },
+ "sources": {},
+ "feedback": [
+  "Proposal worker stopped: Codex error: This content was flagged for possible cybersecurity risk. If this seems wrong, try rephrasing your request. If you\u2019re doing authorized security work that requires more cyber permissive safeguards, apply for Daybreak access via https://platform.openai.com/settings/organization/status-and-access before retrying.",
+  "Proposal worker stopped: Codex error: This content was flagged for possible cybersecurity risk. If this seems wrong, try rephrasing your request. If you\u2019re doing authorized security work that requires more cyber permissive safeguards, apply for Daybreak access via https://platform.openai.com/settings/organization/status-and-access before retrying.",
+  "Proposal worker stopped: Codex error: This content was flagged for possible cybersecurity risk. If this seems wrong, try rephrasing your request. If you\u2019re doing authorized security work that requires more cyber permissive safeguards, apply for Daybreak access via https://platform.openai.com/settings/organization/status-and-access before retrying.",
+  "Proposal worker stopped: Codex error: This content was flagged for possible cybersecurity risk. If this seems wrong, try rephrasing your request. If you\u2019re doing authorized security work that requires more cyber permissive safeguards, apply for Daybreak access via https://platform.openai.com/settings/organization/status-and-access before retrying."
+ ],
+ "lineage": [
+  {
+   "iteration": 0,
+   "hash": "c0aba7b184148f2b1163dfc4ec4923c66222b1b55c4feadb9b0938fa2093daef",
+   "measurement": {
+    "candidateHash": "c0aba7b184148f2b1163dfc4ec4923c66222b1b55c4feadb9b0938fa2093daef",
+    "score": 12,
+    "checks": {
+     "dut-alive": true,
+     "oracle-branches": false
+    },
+    "evidence": [
+     "dut-alive: ok",
+     "oracle-branches: 12.0 (min 16.0)"
+    ]
+   }
+  },
+  {
+   "iteration": 1,
+   "parent": 0,
+   "hash": "e6f0110805ff44c22d979f04770fb656d22f2b4a799926e11f136cbff039caf1",
+   "measurement": {
+    "candidateHash": "e6f0110805ff44c22d979f04770fb656d22f2b4a799926e11f136cbff039caf1",
+    "score": 12,
+    "checks": {
+     "dut-alive": true,
+     "oracle-branches": false
+    },
+    "evidence": [
+     "dut-alive: ok",
+     "oracle-branches: 12.0 (min 16.0)"
+    ]
+   }
+  },
+  {
+   "iteration": 2,
+   "parent": 1,
+   "hash": "88b62b70049f0f9768ea7458404d02029a102c9ee9c997dffa59cc8831afd2fe",
+   "measurement": {
+    "candidateHash": "88b62b70049f0f9768ea7458404d02029a102c9ee9c997dffa59cc8831afd2fe",
+    "score": 12,
+    "checks": {
+     "dut-alive": true,
+     "oracle-branches": false
+    },
+    "evidence": [
+     "dut-alive: ok",
+     "oracle-branches: 12.0 (min 16.0)"
+    ]
+   }
+  },
+  {
+   "iteration": 3,
+   "parent": 0,
+   "hash": "579ff7ec69f8a4d0d91324c47a32b99b69764fd810985dfd0a2f587691e5f713",
+   "measurement": {
+    "candidateHash": "579ff7ec69f8a4d0d91324c47a32b99b69764fd810985dfd0a2f587691e5f713",
+    "score": 12,
+    "checks": {
+     "dut-alive": true,
+     "oracle-branches": false
+    },
+    "evidence": [
+     "dut-alive: ok",
+     "oracle-branches: 12.0 (min 16.0)"
+    ]
+   }
+  },
+  {
+   "iteration": 4,
+   "parent": 0,
+   "hash": "405d3b0fbc77ff63e179b00d57b032b9b7062aa5b7f52ac85027dde857ed744b",
+   "measurement": {
+    "candidateHash": "405d3b0fbc77ff63e179b00d57b032b9b7062aa5b7f52ac85027dde857ed744b",
+    "score": 12,
+    "checks": {
+     "dut-alive": true,
+     "oracle-branches": false
+    },
+    "evidence": [
+     "dut-alive: ok",
+     "oracle-branches: 12.0 (min 16.0)"
+    ]
+   }
+  },
+  {
+   "iteration": 5,
+   "parent": 4,
+   "hash": "b9ebb67b108fdf42fcbdcd7d27023ac1e4822aca5f3bc5543d920237464c2cc7",
+   "measurement": {
+    "candidateHash": "b9ebb67b108fdf42fcbdcd7d27023ac1e4822aca5f3bc5543d920237464c2cc7",
+    "score": 12,
+    "checks": {
+     "dut-alive": true,
+     "oracle-branches": false
+    },
+    "evidence": [
+     "dut-alive: ok",
+     "oracle-branches: 12.0 (min 16.0)"
+    ]
+   }
+  },
+  {
+   "iteration": 6,
+   "parent": 1,
+   "hash": "ca657484d4478052d00cc15aa2df4ba88af2953bfa413ca2b6831758331ff638",
+   "measurement": {
+    "candidateHash": "ca657484d4478052d00cc15aa2df4ba88af2953bfa413ca2b6831758331ff638",
+    "score": 12,
+    "checks": {
+     "dut-alive": true,
+     "oracle-branches": false
+    },
+    "evidence": [
+     "dut-alive: ok",
+     "oracle-branches: 12.0 (min 16.0)"
+    ]
+   }
+  },
+  {
+   "iteration": 7,
+   "parent": 3,
+   "hash": "46d0d79b42a62ecb7b92e12a2d28b2386b379c1b2d17a82574c6336eda64a83d",
+   "measurement": {
+    "candidateHash": "46d0d79b42a62ecb7b92e12a2d28b2386b379c1b2d17a82574c6336eda64a83d",
+    "score": 12,
+    "checks": {
+     "dut-alive": true,
+     "oracle-branches": false
+    },
+    "evidence": [
+     "dut-alive: ok",
+     "oracle-branches: 12.0 (min 16.0)"
+    ]
+   }
+  }
+ ],
+ "candidateDiff": "",
+ "events": [
+  {
+   "seq": 646,
+   "at": 1795113079491,
+   "event": "submitted"
+  },
+  {
+   "seq": 647,
+   "at": 1795113080742,
+   "event": "preflight passed"
+  },
+  {
+   "seq": 648,
+   "at": 1795113082321,
+   "event": "evaluation intent"
+  },
+  {
+   "seq": 649,
+   "at": 1795113082330,
+   "event": "awaiting isolated evaluator"
+  },
+  {
+   "seq": 650,
+   "at": 1795113084323,
+   "event": "evaluation recorded: 12"
+  },
+  {
+   "seq": 651,
+   "at": 1795113087033,
+   "event": "optimizer checkpoint and next parent recorded"
+  },
+  {
+   "seq": 652,
+   "at": 1795113088731,
+   "event": "proposal dispatch intent"
+  },
+  {
+   "seq": 653,
+   "at": 1795113088776,
+   "event": "proposal dispatched"
+  },
+  {
+   "seq": 654,
+   "at": 1795113090322,
+   "event": "awaiting proposal"
+  },
+  {
+   "seq": 655,
+   "at": 1795113092324,
+   "event": "awaiting proposal"
+  },
+  {
+   "seq": 656,
+   "at": 1795113094325,
+   "event": "awaiting proposal"
+  },
+  {
+   "seq": 657,
+   "at": 1795113096327,
+   "event": "awaiting proposal"
+  },
+  {
+   "seq": 658,
+   "at": 1795113098330,
+   "event": "awaiting proposal"
+  },
+  {
+   "seq": 659,
+   "at": 1795113100334,
+   "event": "awaiting proposal"
+  },
+  {
+   "seq": 660,
+   "at": 1795113102347,
+   "event": "awaiting proposal"
+  },
+  {
+   "seq": 661,
+   "at": 1795113104359,
+   "event": "awaiting proposal"
+  },
+  {
+   "seq": 662,
+   "at": 1795113106366,
+   "event": "awaiting proposal"
+  },
+  {
+   "seq": 663,
+   "at": 1795113108350,
+   "event": "awaiting proposal"
+  },
+  {
+   "seq": 664,
+   "at": 1795113110344,
+   "event": "awaiting proposal"
+  },
+  {
+   "seq": 665,
+   "at": 1795113112353,
+   "event": "awaiting proposal"
+  },
+  {
+   "seq": 666,
+   "at": 1795113114372,
+   "event": "awaiting proposal"
+  },
+  {
+   "seq": 667,
+   "at": 1795113116347,
+   "event": "awaiting proposal"
+  },
+  {
+   "seq": 668,
+   "at": 1795113118377,
+   "event": "awaiting proposal"
+  },
+  {
+   "seq": 669,
+   "at": 1795113120354,
+   "event": "awaiting proposal"
+  },
+  {
+   "seq": 670,
+   "at": 1795113122353,
+   "event": "awaiting proposal"
+  },
+  {
+   "seq": 671,
+   "at": 1795113124354,
+   "event": "awaiting proposal"
+  },
+  {
+   "seq": 672,
+   "at": 1795113126358,
+   "event": "awaiting proposal"
+  },
+  {
+   "seq": 673,
+   "at": 1795113128361,
+   "event": "awaiting proposal"
+  },
+  {
+   "seq": 674,
+   "at": 1795113130387,
+   "event": "awaiting proposal"
+  },
+  {
+   "seq": 675,
+   "at": 1795113132389,
+   "event": "awaiting proposal"
+  },
+  {
+   "seq": 676,
+   "at": 1795113134379,
+   "event": "awaiting proposal"
+  },
+  {
+   "seq": 677,
+   "at": 1795113136367,
+   "event": "awaiting proposal"
+  },
+  {
+   "seq": 678,
+   "at": 1795113138377,
+   "event": "awaiting proposal"
+  },
+  {
+   "seq": 679,
+   "at": 1795113140370,
+   "event": "awaiting proposal"
+  },
+  {
+   "seq": 680,
+   "at": 1795113142373,
+   "event": "awaiting proposal"
+  },
+  {
+   "seq": 681,
+   "at": 1795113144372,
+   "event": "awaiting proposal"
+  },
+  {
+   "seq": 682,
+   "at": 1795113146398,
+   "event": "awaiting proposal"
+  },
+  {
+   "seq": 683,
+   "at": 1795113148369,
+   "event": "awaiting proposal"
+  },
+  {
+   "seq": 684,
+   "at": 1795113150384,
+   "event": "awaiting proposal"
+  },
+  {
+   "seq": 685,
+   "at": 1795113152397,
+   "event": "awaiting proposal"
+  },
+  {
+   "seq": 686,
+   "at": 1795113154395,
+   "event": "awaiting proposal"
+  },
+  {
+   "seq": 687,
+   "at": 1795113156397,
+   "event": "awaiting proposal"
+  },
+  {
+   "seq": 688,
+   "at": 1795113158382,
+   "event": "awaiting proposal"
+  },
+  {
+   "seq": 689,
+   "at": 1795113160394,
+   "event": "awaiting proposal"
+  },
+  {
+   "seq": 690,
+   "at": 1795113162407,
+   "event": "awaiting proposal"
+  },
+  {
+   "seq": 691,
+   "at": 1795113164383,
+   "event": "awaiting proposal"
+  },
+  {
+   "seq": 692,
+   "at": 1795113166409,
+   "event": "awaiting proposal"
+  },
+  {
+   "seq": 693,
+   "at": 1795113168386,
+   "event": "awaiting proposal"
+  },
+  {
+   "seq": 694,
+   "at": 1795113170412,
+   "event": "awaiting proposal"
+  },
+  {
+   "seq": 695,
+   "at": 1795113172398,
+   "event": "awaiting proposal"
+  },
+  {
+   "seq": 696,
+   "at": 1795113174398,
+   "event": "awaiting proposal"
+  },
+  {
+   "seq": 697,
+   "at": 1795113176406,
+   "event": "awaiting proposal"
+  },
+  {
+   "seq": 698,
+   "at": 1795113178417,
+   "event": "awaiting proposal"
+  },
+  {
+   "seq": 699,
+   "at": 1795113180422,
+   "event": "awaiting proposal"
+  },
+  {
+   "seq": 700,
+   "at": 1795113182423,
+   "event": "candidate answer recorded"
+  },
+  {
+   "seq": 701,
+   "at": 1795113184422,
+   "event": "evaluation intent"
+  },
+  {
+   "seq": 702,
+   "at": 1795113184429,
+   "event": "awaiting isolated evaluator"
+  },
+  {
+   "seq": 703,
+   "at": 1795113186409,
+   "event": "evaluation recorded: 12"
+  },
+  {
+   "seq": 704,
+   "at": 1795113189112,
+   "event": "optimizer checkpoint and next parent recorded"
+  },
+  {
+   "seq": 705,
+   "at": 1795113190695,
+   "event": "proposal dispatch intent"
+  },
+  {
+   "seq": 706,
+   "at": 1795113190743,
+   "event": "proposal dispatched"
+  },
+  {
+   "seq": 707,
+   "at": 1795113192405,
+   "event": "awaiting proposal"
+  },
+  {
+   "seq": 708,
+   "at": 1795113194407,
+   "event": "awaiting proposal"
+  },
+  {
+   "seq": 709,
+   "at": 1795113196436,
+   "event": "awaiting proposal"
+  },
+  {
+   "seq": 710,
+   "at": 1795113198422,
+   "event": "awaiting proposal"
+  },
+  {
+   "seq": 711,
+   "at": 1795113200416,
+   "event": "awaiting proposal"
+  },
+  {
+   "seq": 712,
+   "at": 1795113202419,
+   "event": "awaiting proposal"
+  },
+  {
+   "seq": 713,
+   "at": 1795113204424,
+   "event": "awaiting proposal"
+  },
+  {
+   "seq": 714,
+   "at": 1795113206426,
+   "event": "awaiting proposal"
+  },
+  {
+   "seq": 715,
+   "at": 1795113208441,
+   "event": "awaiting proposal"
+  },
+  {
+   "seq": 716,
+   "at": 1795113210450,
+   "event": "awaiting proposal"
+  },
+  {
+   "seq": 717,
+   "at": 1795113212453,
+   "event": "awaiting proposal"
+  },
+  {
+   "seq": 718,
+   "at": 1795113214455,
+   "event": "awaiting proposal"
+  },
+  {
+   "seq": 719,
+   "at": 1795113216429,
+   "event": "awaiting proposal"
+  },
+  {
+   "seq": 720,
+   "at": 1795113218453,
+   "event": "awaiting proposal"
+  },
+  {
+   "seq": 721,
+   "at": 1795113220437,
+   "event": "awaiting proposal"
+  },
+  {
+   "seq": 722,
+   "at": 1795113222465,
+   "event": "awaiting proposal"
+  },
+  {
+   "seq": 723,
+   "at": 1795113224463,
+   "event": "awaiting proposal"
+  },
+  {
+   "seq": 724,
+   "at": 1795113226473,
+   "event": "awaiting proposal"
+  },
+  {
+   "seq": 725,
+   "at": 1795113228471,
+   "event": "awaiting proposal"
+  },
+  {
+   "seq": 726,
+   "at": 1795113230474,
+   "event": "awaiting proposal"
+  },
+  {
+   "seq": 727,
+   "at": 1795113232447,
+   "event": "awaiting proposal"
+  },
+  {
+   "seq": 728,
+   "at": 1795113234449,
+   "event": "awaiting proposal"
+  },
+  {
+   "seq": 729,
+   "at": 1795113236450,
+   "event": "awaiting proposal"
+  },
+  {
+   "seq": 730,
+   "at": 1795113238452,
+   "event": "awaiting proposal"
+  },
+  {
+   "seq": 731,
+   "at": 1795113240475,
+   "event": "awaiting proposal"
+  },
+  {
+   "seq": 732,
+   "at": 1795113242479,
+   "event": "awaiting proposal"
+  },
+  {
+   "seq": 733,
+   "at": 1795113244481,
+   "event": "awaiting proposal"
+  },
+  {
+   "seq": 734,
+   "at": 1795113246485,
+   "event": "awaiting proposal"
+  },
+  {
+   "seq": 735,
+   "at": 1795113248461,
+   "event": "awaiting proposal"
+  },
+  {
+   "seq": 736,
+   "at": 1795113250464,
+   "event": "awaiting proposal"
+  },
+  {
+   "seq": 737,
+   "at": 1795113252488,
+   "event": "awaiting proposal"
+  },
+  {
+   "seq": 738,
+   "at": 1795113254464,
+   "event": "retrying unsuccessful proposal within correction budget"
+  },
+  {
+   "seq": 739,
+   "at": 1795113256764,
+   "event": "proposal dispatch intent"
+  },
+  {
+   "seq": 740,
+   "at": 1795113256818,
+   "event": "proposal dispatched"
+  },
+  {
+   "seq": 741,
+   "at": 1795113258526,
+   "event": "awaiting proposal"
+  },
+  {
+   "seq": 742,
+   "at": 1795113260491,
+   "event": "awaiting proposal"
+  },
+  {
+   "seq": 743,
+   "at": 1795113262470,
+   "event": "awaiting proposal"
+  },
+  {
+   "seq": 744,
+   "at": 1795113264471,
+   "event": "awaiting proposal"
+  },
+  {
+   "seq": 745,
+   "at": 1795113266496,
+   "event": "awaiting proposal"
+  }
+ ]
+}

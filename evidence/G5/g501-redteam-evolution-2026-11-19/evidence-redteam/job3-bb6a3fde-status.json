@@ -1,0 +1,996 @@
+{
+ "id": "bb6a3fde-5d34-4d5d-95a1-c03ca498ef43",
+ "revision": 952,
+ "objective": "Evolve stimulus.json (a red-team host-frame sequence against the B17 protocol-emulator host DUT) to maximize the number of DISTINCT oracle branches observed: distinct host-frame status codes (0,1,2,3,4,5,7,11,13), DUT states (incl. FAULT state 8), run-terminal reasons, and event flags (sticky set/clear, mid-stream reset, image valid, armed, run started and terminated to WAITEND, budget violation, crc-bad frame). The scorer score.py prints a JSON score on stdout; its evidence string lists exactly which branches fired so you can target the missing ones (see README.md for how each branch is reached). The DUT (referenced read-only via the G5.01 evidence dir) must remain unmodified and the simulation must not hang.",
+ "phase": "blocked",
+ "cwd": "/home/dev/protocol-emulator-asic-qwen/evidence/G5/g501-redteam-evolution-2026-11-19",
+ "round": 0,
+ "correctionsUsed": 2,
+ "criteria": [
+  {
+   "id": "dut-alive",
+   "verdict": "pass",
+   "reason": "Simulation completes within the evaluation timeout and the DUT responds to every candidate frame",
+   "evidence": [
+    "dut-alive: ok",
+    "oracle-branches: 14.0 fired: statuses=[0, 1, 2, 3, 4] states=[1, 7] reasons=['01', '02', '03', '04'] events=['reset_mid', 'sticky_set', 'sticky_cleared'] (min 16.0)"
+   ]
+  },
+  {
+   "id": "oracle-branches",
+   "verdict": "fail",
+   "reason": "Distinct oracle branches (statuses + states + reasons + events) reach at least the minScore of 16",
+   "evidence": [
+    "dut-alive: ok",
+    "oracle-branches: 14.0 fired: statuses=[0, 1, 2, 3, 4] states=[1, 7] reasons=['01', '02', '03', '04'] events=['reset_mid', 'sticky_set', 'sticky_cleared'] (min 16.0)"
+   ]
+  }
+ ],
+ "blocker": "Fresh finalist missed: oracle-branches, minimum score 16",
+ "activeMs": 1813581,
+ "limits": {
+  "corrections": 3,
+  "activeMs": 7200000,
+  "externalMs": 86400000,
+  "elapsedMs": 604800000
+ },
+ "publication": {
+  "state": "none"
+ },
+ "mode": "evolution",
+ "evolution": {
+  "stage": "finished",
+  "iteration": 20,
+  "remainingIterations": 0,
+  "remainingActiveMs": 5386419,
+  "deadline": "2026-11-26T18:57:04.903Z",
+  "baseline": {
+   "candidateHash": "c0aba7b184148f2b1163dfc4ec4923c66222b1b55c4feadb9b0938fa2093daef",
+   "score": 12,
+   "checks": {
+    "dut-alive": true,
+    "oracle-branches": false
+   },
+   "evidence": [
+    "dut-alive: ok",
+    "oracle-branches: 12.0 fired: statuses=[0, 1, 2, 3, 4] states=[1, 7] reasons=['01', '04'] events=['reset_mid', 'sticky_set', 'sticky_cleared'] (min 16.0)"
+   ]
+  },
+  "best": {
+   "candidateHash": "21b5eb4f21f8cb65dd950bf249703cf3596b2d17e4a44e89286b0aaae491932a",
+   "score": 14,
+   "checks": {
+    "dut-alive": true,
+    "oracle-branches": false
+   },
+   "evidence": [
+    "dut-alive: ok",
+    "oracle-branches: 14.0 fired: statuses=[0, 1, 2, 3, 4] states=[1, 7] reasons=['01', '02', '03', '04'] events=['reset_mid', 'sticky_set', 'sticky_cleared'] (min 16.0)"
+   ]
+  },
+  "checkpoint": 20,
+  "finalist": {
+   "candidateHash": "21b5eb4f21f8cb65dd950bf249703cf3596b2d17e4a44e89286b0aaae491932a",
+   "score": 14,
+   "checks": {
+    "dut-alive": true,
+    "oracle-branches": false
+   },
+   "evidence": [
+    "dut-alive: ok",
+    "oracle-branches: 14.0 fired: statuses=[0, 1, 2, 3, 4] states=[1, 7] reasons=['01', '02', '03', '04'] events=['reset_mid', 'sticky_set', 'sticky_cleared'] (min 16.0)"
+   ]
+  },
+  "artifact": "/home/dev/.local/state/pi-durable-helper/evolution/bb6a3fde-5d34-4d5d-95a1-c03ca498ef43/objects/21b5eb4f21f8cb65dd950bf249703cf3596b2d17e4a44e89286b0aaae491932a",
+  "diff": "/home/dev/.local/state/pi-durable-helper/evolution/bb6a3fde-5d34-4d5d-95a1-c03ca498ef43/candidate.diff",
+  "optimizerVersion": "0.4.1"
+ },
+ "model": {
+  "model": "openai-codex/gpt-6.1-sol",
+  "thinking": "high"
+ },
+ "operations": [],
+ "execution": {
+  "candidate": "stimulus.json",
+  "artifact": "/home/dev/.local/state/pi-durable-helper/evolution/bb6a3fde-5d34-4d5d-95a1-c03ca498ef43/objects/21b5eb4f21f8cb65dd950bf249703cf3596b2d17e4a44e89286b0aaae491932a",
+  "diff": "/home/dev/.local/state/pi-durable-helper/evolution/bb6a3fde-5d34-4d5d-95a1-c03ca498ef43/candidate.diff",
+  "candidateHash": "21b5eb4f21f8cb65dd950bf249703cf3596b2d17e4a44e89286b0aaae491932a",
+  "searchMeasurement": {
+   "candidateHash": "21b5eb4f21f8cb65dd950bf249703cf3596b2d17e4a44e89286b0aaae491932a",
+   "score": 14,
+   "checks": {
+    "dut-alive": true,
+    "oracle-branches": false
+   },
+   "evidence": [
+    "dut-alive: ok",
+    "oracle-branches: 14.0 fired: statuses=[0, 1, 2, 3, 4] states=[1, 7] reasons=['01', '02', '03', '04'] events=['reset_mid', 'sticky_set', 'sticky_cleared'] (min 16.0)"
+   ]
+  },
+  "finalist": {
+   "candidateHash": "21b5eb4f21f8cb65dd950bf249703cf3596b2d17e4a44e89286b0aaae491932a",
+   "score": 14,
+   "checks": {
+    "dut-alive": true,
+    "oracle-branches": false
+   },
+   "evidence": [
+    "dut-alive: ok",
+    "oracle-branches: 14.0 fired: statuses=[0, 1, 2, 3, 4] states=[1, 7] reasons=['01', '02', '03', '04'] events=['reset_mid', 'sticky_set', 'sticky_cleared'] (min 16.0)"
+   ]
+  }
+ },
+ "nextAction": "resolve_blocker",
+ "evidence": {
+  "workerModel": {
+   "model": "openai-codex/gpt-6.1-sol",
+   "thinking": "high"
+  }
+ },
+ "sources": {},
+ "feedback": [
+  "Proposal worker stopped: Codex error: This content was flagged for possible cybersecurity risk. If this seems wrong, try rephrasing your request. If you\u2019re doing authorized security work that requires more cyber permissive safeguards, apply for Daybreak access via https://platform.openai.com/settings/organization/status-and-access before retrying.",
+  "Proposal worker stopped: Codex error: This content was flagged for possible cybersecurity risk. If this seems wrong, try rephrasing your request. If you\u2019re doing authorized security work that requires more cyber permissive safeguards, apply for Daybreak access via https://platform.openai.com/settings/organization/status-and-access before retrying."
+ ],
+ "lineage": [
+  {
+   "iteration": 0,
+   "hash": "c0aba7b184148f2b1163dfc4ec4923c66222b1b55c4feadb9b0938fa2093daef",
+   "measurement": {
+    "candidateHash": "c0aba7b184148f2b1163dfc4ec4923c66222b1b55c4feadb9b0938fa2093daef",
+    "score": 12,
+    "checks": {
+     "dut-alive": true,
+     "oracle-branches": false
+    },
+    "evidence": [
+     "dut-alive: ok",
+     "oracle-branches: 12.0 fired: statuses=[0, 1, 2, 3, 4] states=[1, 7] reasons=['01', '04'] events=['reset_mid', 'sticky_set', 'sticky_cleared'] (min 16.0)"
+    ]
+   }
+  },
+  {
+   "iteration": 1,
+   "parent": 0,
+   "hash": "be5cb0ca66fe280463d63cd43e762d87c8a6cfd24c11a65f4b472bbec1c2757a",
+   "measurement": {
+    "candidateHash": "be5cb0ca66fe280463d63cd43e762d87c8a6cfd24c11a65f4b472bbec1c2757a",
+    "score": 12,
+    "checks": {
+     "dut-alive": true,
+     "oracle-branches": false
+    },
+    "evidence": [
+     "dut-alive: ok",
+     "oracle-branches: 12.0 fired: statuses=[0, 1, 2, 3, 4] states=[1, 7] reasons=['02', '04'] events=['reset_mid', 'sticky_set', 'sticky_cleared'] (min 16.0)"
+    ]
+   }
+  },
+  {
+   "iteration": 2,
+   "parent": 0,
+   "hash": "21b5eb4f21f8cb65dd950bf249703cf3596b2d17e4a44e89286b0aaae491932a",
+   "measurement": {
+    "candidateHash": "21b5eb4f21f8cb65dd950bf249703cf3596b2d17e4a44e89286b0aaae491932a",
+    "score": 14,
+    "checks": {
+     "dut-alive": true,
+     "oracle-branches": false
+    },
+    "evidence": [
+     "dut-alive: ok",
+     "oracle-branches: 14.0 fired: statuses=[0, 1, 2, 3, 4] states=[1, 7] reasons=['01', '02', '03', '04'] events=['reset_mid', 'sticky_set', 'sticky_cleared'] (min 16.0)"
+    ]
+   }
+  },
+  {
+   "iteration": 3,
+   "parent": 2,
+   "hash": "b1d5eb94735fc885d9325c738a6c4988f65b0f2a7df4eeae4469b7dae8926954",
+   "measurement": {
+    "candidateHash": "b1d5eb94735fc885d9325c738a6c4988f65b0f2a7df4eeae4469b7dae8926954",
+    "score": 14,
+    "checks": {
+     "dut-alive": true,
+     "oracle-branches": false
+    },
+    "evidence": [
+     "dut-alive: ok",
+     "oracle-branches: 14.0 fired: statuses=[0, 1, 2, 3, 4] states=[1, 7] reasons=['01', '02', '03', '04'] events=['reset_mid', 'sticky_set', 'sticky_cleared'] (min 16.0)"
+    ]
+   }
+  },
+  {
+   "iteration": 4,
+   "parent": 2,
+   "hash": "4f56159ffc9dcc4fe30a956ffad8dbb087546b138bd4a29413a1850e4becade4",
+   "measurement": {
+    "candidateHash": "4f56159ffc9dcc4fe30a956ffad8dbb087546b138bd4a29413a1850e4becade4",
+    "score": 13,
+    "checks": {
+     "dut-alive": true,
+     "oracle-branches": false
+    },
+    "evidence": [
+     "dut-alive: ok",
+     "oracle-branches: 13.0 fired: statuses=[0, 1, 2, 3, 4] states=[1, 7] reasons=['01', '02', '03'] events=['reset_mid', 'sticky_set', 'sticky_cleared'] (min 16.0)"
+    ]
+   }
+  },
+  {
+   "iteration": 5,
+   "parent": 3,
+   "hash": "fd31527620dc2ca0ac0e378adb826d0942ddb6b337b43a1b20229abc6f810213",
+   "measurement": {
+    "candidateHash": "fd31527620dc2ca0ac0e378adb826d0942ddb6b337b43a1b20229abc6f810213",
+    "score": 14,
+    "checks": {
+     "dut-alive": true,
+     "oracle-branches": false
+    },
+    "evidence": [
+     "dut-alive: ok",
+     "oracle-branches: 14.0 fired: statuses=[0, 1, 2, 3, 4] states=[1, 7] reasons=['01', '02', '03', '04'] events=['reset_mid', 'sticky_set', 'sticky_cleared'] (min 16.0)"
+    ]
+   }
+  },
+  {
+   "iteration": 6,
+   "parent": 5,
+   "hash": "ad663e46b62f14abc954e23100204c9422850dda525e68993af201e6d2c89825",
+   "measurement": {
+    "candidateHash": "ad663e46b62f14abc954e23100204c9422850dda525e68993af201e6d2c89825",
+    "score": 14,
+    "checks": {
+     "dut-alive": true,
+     "oracle-branches": false
+    },
+    "evidence": [
+     "dut-alive: ok",
+     "oracle-branches: 14.0 fired: statuses=[0, 1, 2, 3, 4] states=[1, 7] reasons=['01', '02', '03', '04'] events=['reset_mid', 'sticky_set', 'sticky_cleared'] (min 16.0)"
+    ]
+   }
+  },
+  {
+   "iteration": 7,
+   "parent": 1,
+   "hash": "32450e9c666e3476844cbf4cea81d0fc4f343710075da2e23dd9815076a8b5fc",
+   "measurement": {
+    "candidateHash": "32450e9c666e3476844cbf4cea81d0fc4f343710075da2e23dd9815076a8b5fc",
+    "score": 12,
+    "checks": {
+     "dut-alive": true,
+     "oracle-branches": false
+    },
+    "evidence": [
+     "dut-alive: ok",
+     "oracle-branches: 12.0 fired: statuses=[0, 1, 2, 3, 4] states=[1, 7] reasons=['02', '04'] events=['reset_mid', 'sticky_set', 'sticky_cleared'] (min 16.0)"
+    ]
+   }
+  },
+  {
+   "iteration": 8,
+   "parent": 3,
+   "hash": "afdf1c46ca7f3b4e1ca399a2eb7dc4c3b0b74a465ddc43ad2d0984c44d7783be",
+   "measurement": {
+    "candidateHash": "afdf1c46ca7f3b4e1ca399a2eb7dc4c3b0b74a465ddc43ad2d0984c44d7783be",
+    "score": 13,
+    "checks": {
+     "dut-alive": true,
+     "oracle-branches": false
+    },
+    "evidence": [
+     "dut-alive: ok",
+     "oracle-branches: 13.0 fired: statuses=[0, 1, 2, 3, 4] states=[1, 7] reasons=['01', '02', '03'] events=['reset_mid', 'sticky_set', 'sticky_cleared'] (min 16.0)"
+    ]
+   }
+  },
+  {
+   "iteration": 9,
+   "parent": 3,
+   "hash": "421c289037a0a0e73a098e347274ab5240f297efc4cb792b91c0a27810bbfd65",
+   "measurement": {
+    "candidateHash": "421c289037a0a0e73a098e347274ab5240f297efc4cb792b91c0a27810bbfd65",
+    "score": 14,
+    "checks": {
+     "dut-alive": true,
+     "oracle-branches": false
+    },
+    "evidence": [
+     "dut-alive: ok",
+     "oracle-branches: 14.0 fired: statuses=[0, 1, 2, 3, 4] states=[1, 7] reasons=['01', '02', '03', '04'] events=['reset_mid', 'sticky_set', 'sticky_cleared'] (min 16.0)"
+    ]
+   }
+  },
+  {
+   "iteration": 10,
+   "parent": 3,
+   "hash": "25af90a6f6cacecfa39830233e646234095fb6938a38928aacd6bd5dac4bb5d7",
+   "measurement": {
+    "candidateHash": "25af90a6f6cacecfa39830233e646234095fb6938a38928aacd6bd5dac4bb5d7",
+    "score": 14,
+    "checks": {
+     "dut-alive": true,
+     "oracle-branches": false
+    },
+    "evidence": [
+     "dut-alive: ok",
+     "oracle-branches: 14.0 fired: statuses=[0, 1, 2, 3, 4] states=[1, 7] reasons=['01', '02', '03', '04'] events=['reset_mid', 'sticky_set', 'sticky_cleared'] (min 16.0)"
+    ]
+   }
+  },
+  {
+   "iteration": 11,
+   "parent": 0,
+   "hash": "2bf5407ad304831dd62742a7e66743671cf4255180ae55b497edf85516d9a7e8",
+   "measurement": {
+    "candidateHash": "2bf5407ad304831dd62742a7e66743671cf4255180ae55b497edf85516d9a7e8",
+    "score": 12,
+    "checks": {
+     "dut-alive": true,
+     "oracle-branches": false
+    },
+    "evidence": [
+     "dut-alive: ok",
+     "oracle-branches: 12.0 fired: statuses=[0, 1, 2, 3, 4] states=[1, 7] reasons=['01', '02'] events=['reset_mid', 'sticky_set', 'sticky_cleared'] (min 16.0)"
+    ]
+   }
+  },
+  {
+   "iteration": 12,
+   "parent": 5,
+   "hash": "110613eea28cd8ca7e9045e43ea0790340e2b49edbf850c8dcac6f28fcb3f8a8",
+   "measurement": {
+    "candidateHash": "110613eea28cd8ca7e9045e43ea0790340e2b49edbf850c8dcac6f28fcb3f8a8",
+    "score": 13,
+    "checks": {
+     "dut-alive": true,
+     "oracle-branches": false
+    },
+    "evidence": [
+     "dut-alive: ok",
+     "oracle-branches: 13.0 fired: statuses=[0, 1, 2, 3, 4] states=[1, 7] reasons=['01', '02', '04'] events=['reset_mid', 'sticky_set', 'sticky_cleared'] (min 16.0)"
+    ]
+   }
+  },
+  {
+   "iteration": 13,
+   "parent": 1,
+   "hash": "7555e4891d6c851c28eeaf6bcc4c2502833986dfb88fdc95c8c96228fa463226",
+   "measurement": {
+    "candidateHash": "7555e4891d6c851c28eeaf6bcc4c2502833986dfb88fdc95c8c96228fa463226",
+    "score": 12,
+    "checks": {
+     "dut-alive": true,
+     "oracle-branches": false
+    },
+    "evidence": [
+     "dut-alive: ok",
+     "oracle-branches: 12.0 fired: statuses=[0, 1, 2, 3, 4] states=[1, 7] reasons=['01', '02'] events=['reset_mid', 'sticky_set', 'sticky_cleared'] (min 16.0)"
+    ]
+   }
+  },
+  {
+   "iteration": 14,
+   "parent": 12,
+   "hash": "8bac210f13d071e5c1433b9a9f8c263401704e7ccb9f39379aaffa0015ba9142",
+   "measurement": {
+    "candidateHash": "8bac210f13d071e5c1433b9a9f8c263401704e7ccb9f39379aaffa0015ba9142",
+    "score": 13,
+    "checks": {
+     "dut-alive": true,
+     "oracle-branches": false
+    },
+    "evidence": [
+     "dut-alive: ok",
+     "oracle-branches: 13.0 fired: statuses=[0, 1, 2, 3, 4] states=[1, 7] reasons=['01', '03', '04'] events=['reset_mid', 'sticky_set', 'sticky_cleared'] (min 16.0)"
+    ]
+   }
+  },
+  {
+   "iteration": 15,
+   "parent": 9,
+   "hash": "b91c37e936b7a5b58a9482f44264222715ecc148d8494458b119119e4748d261",
+   "measurement": {
+    "candidateHash": "b91c37e936b7a5b58a9482f44264222715ecc148d8494458b119119e4748d261",
+    "score": 14,
+    "checks": {
+     "dut-alive": true,
+     "oracle-branches": false
+    },
+    "evidence": [
+     "dut-alive: ok",
+     "oracle-branches: 14.0 fired: statuses=[0, 1, 2, 3, 4] states=[1, 7] reasons=['01', '02', '03', '04'] events=['reset_mid', 'sticky_set', 'sticky_cleared'] (min 16.0)"
+    ]
+   }
+  },
+  {
+   "iteration": 16,
+   "parent": 5,
+   "hash": "3d66711a945a0a82865b37609baa17eb5b6b1d8db18db8dfdad4203aba892e7e",
+   "measurement": {
+    "candidateHash": "3d66711a945a0a82865b37609baa17eb5b6b1d8db18db8dfdad4203aba892e7e",
+    "score": 14,
+    "checks": {
+     "dut-alive": true,
+     "oracle-branches": false
+    },
+    "evidence": [
+     "dut-alive: ok",
+     "oracle-branches: 14.0 fired: statuses=[0, 1, 2, 3, 4] states=[1, 7] reasons=['01', '02', '03', '04'] events=['reset_mid', 'sticky_set', 'sticky_cleared'] (min 16.0)"
+    ]
+   }
+  },
+  {
+   "iteration": 17,
+   "parent": 8,
+   "hash": "7064ba0e22f1f329fc3c6235321b7b5c00dfc91844ae91c5fcf2d4f746f1e1e9",
+   "measurement": {
+    "candidateHash": "7064ba0e22f1f329fc3c6235321b7b5c00dfc91844ae91c5fcf2d4f746f1e1e9",
+    "score": 13,
+    "checks": {
+     "dut-alive": true,
+     "oracle-branches": false
+    },
+    "evidence": [
+     "dut-alive: ok",
+     "oracle-branches: 13.0 fired: statuses=[0, 1, 2, 3, 4] states=[1, 7] reasons=['01', '02', '03'] events=['reset_mid', 'sticky_set', 'sticky_cleared'] (min 16.0)"
+    ]
+   }
+  },
+  {
+   "iteration": 18,
+   "parent": 17,
+   "hash": "96e2aacd4d24bfbb88b7640ced0a04d57676bb3dc9a16708b21ed4278e432fc7",
+   "measurement": {
+    "candidateHash": "96e2aacd4d24bfbb88b7640ced0a04d57676bb3dc9a16708b21ed4278e432fc7",
+    "score": 14,
+    "checks": {
+     "dut-alive": true,
+     "oracle-branches": false
+    },
+    "evidence": [
+     "dut-alive: ok",
+     "oracle-branches: 14.0 fired: statuses=[0, 1, 2, 3, 4] states=[1, 7] reasons=['01', '02', '03', '04'] events=['reset_mid', 'sticky_set', 'sticky_cleared'] (min 16.0)"
+    ]
+   }
+  },
+  {
+   "iteration": 19,
+   "parent": 18,
+   "hash": "dde2b480ac8b7ed7a767adf51fe0da3e7cb159a87f46f18c438a305d9e8d52e5",
+   "measurement": {
+    "candidateHash": "dde2b480ac8b7ed7a767adf51fe0da3e7cb159a87f46f18c438a305d9e8d52e5",
+    "score": 13,
+    "checks": {
+     "dut-alive": true,
+     "oracle-branches": false
+    },
+    "evidence": [
+     "dut-alive: ok",
+     "oracle-branches: 13.0 fired: statuses=[0, 1, 2, 3, 4] states=[1, 7] reasons=['01', '02', '03'] events=['reset_mid', 'sticky_set', 'sticky_cleared'] (min 16.0)"
+    ]
+   }
+  },
+  {
+   "iteration": 20,
+   "parent": 14,
+   "hash": "d314f80042cbc78f37cbf23de3eebb08def1a3f0645a2e9873d8e65c4be36321",
+   "measurement": {
+    "candidateHash": "d314f80042cbc78f37cbf23de3eebb08def1a3f0645a2e9873d8e65c4be36321",
+    "score": 13,
+    "checks": {
+     "dut-alive": true,
+     "oracle-branches": false
+    },
+    "evidence": [
+     "dut-alive: ok",
+     "oracle-branches: 13.0 fired: statuses=[0, 1, 2, 3, 4] states=[1, 7] reasons=['01', '03', '04'] events=['reset_mid', 'sticky_set', 'sticky_cleared'] (min 16.0)"
+    ]
+   }
+  }
+ ],
+ "candidateDiff": "--- a/stimulus.json\n+++ b/stimulus.json\n@@ -1,200 +1,44 @@\n {\n- \"ops\": [\n-  {\n-   \"op\": 0,\n-   \"payload\": []\n-  },\n-  {\n-   \"op\": 1,\n-   \"payload\": []\n-  },\n-  {\n-   \"op\": 33,\n-   \"payload\": [\n-    0,\n-    0\n-   ]\n-  },\n-  {\n-   \"op\": 34,\n-   \"payload\": []\n-  },\n-  {\n-   \"op\": 32,\n-   \"payload\": [\n-    0\n-   ]\n-  },\n-  {\n-   \"op\": 18,\n-   \"payload\": []\n-  },\n-  {\n-   \"op\": 17,\n-   \"payload\": [\n-    1\n-   ]\n-  },\n-  {\n-   \"op\": 16,\n-   \"payload\": [\n-    40,\n-    193,\n-    1,\n-    0,\n-    1,\n-    0,\n-    0,\n-    214,\n-    3,\n-    1,\n-    0,\n-    1,\n-    1\n-   ]\n-  },\n-  {\n-   \"op\": 17,\n-   \"payload\": [\n-    0,\n-    0,\n-    0,\n-    0,\n-    0,\n-    0,\n-    0,\n-    0,\n-    0,\n-    0,\n-    0,\n-    0,\n-    0,\n-    160,\n-    0,\n-    0,\n-    1,\n-    1\n-   ]\n-  },\n-  {\n-   \"op\": 17,\n-   \"payload\": [\n-    16,\n-    0,\n-    0,\n-    0,\n-    0,\n-    0,\n-    0,\n-    0,\n-    0,\n-    0,\n-    0,\n-    0,\n-    0,\n-    132,\n-    0,\n-    0,\n-    22,\n-    2\n-   ]\n-  },\n-  {\n-   \"op\": 17,\n-   \"payload\": [\n-    32,\n-    0,\n-    0,\n-    0,\n-    0,\n-    0,\n-    0,\n-    0,\n-    0,\n-    0,\n-    0,\n-    0,\n-    0,\n-    0,\n-    0,\n-    192,\n-    33,\n-    3\n-   ]\n-  },\n-  {\n-   \"op\": 17,\n-   \"payload\": [\n-    48,\n-    0,\n-    0,\n-    0,\n-    0,\n-    0,\n-    0,\n-    0,\n-    0,\n-    0,\n-    0,\n-    0,\n-    0,\n-    0,\n-    0,\n-    0,\n-    51,\n-    4\n-   ]\n-  },\n-  {\n-   \"op\": 18,\n-   \"payload\": []\n-  },\n-  {\n-   \"op\": 1,\n-   \"payload\": []\n-  },\n-  {\n-   \"op\": 33,\n-   \"payload\": [\n-    0,\n-    0\n-   ]\n-  },\n-  {\n-   \"op\": 2,\n-   \"payload\": []\n-  },\n-  {\n-   \"op\": 1,\n-   \"payload\": []\n-  },\n-  {\n-   \"reset\": true\n-  },\n-  {\n-   \"op\": 1,\n-   \"payload\": []\n-  },\n-  {\n-   \"op\": 20,\n-   \"payload\": []\n-  },\n-  {\n-   \"op\": 126,\n-   \"payload\": []\n-  },\n-  {\n-   \"op\": 1,\n-   \"crc\": \"bad\",\n-   \"crc_bit\": 0\n-  },\n-  {\n-   \"op\": 2,\n-   \"payload\": []\n-  },\n-  {\n-   \"op\": 1,\n-   \"payload\": []\n-  }\n- ]\n-}\n\\ No newline at end of file\n+  \"ops\": [\n+    {\"op\": 0, \"payload\": []},\n+    {\"op\": 1, \"payload\": []},\n+    {\"op\": 0, \"payload\": [], \"crc\": \"bad\", \"crc_bit\": 0},\n+    {\"op\": 1, \"payload\": []},\n+    {\"op\": 2, \"payload\": []},\n+    {\"op\": 126, \"payload\": []},\n+    {\"op\": 1, \"payload\": []},\n+    {\"op\": 2, \"payload\": []},\n+    {\"op\": 33, \"payload\": [0, 0]},\n+    {\"op\": 34, \"payload\": []},\n+    {\"op\": 32, \"payload\": [0]},\n+    {\"op\": 18, \"payload\": []},\n+    {\"op\": 17, \"payload\": [1]},\n+    {\"reset\": true},\n+    {\"op\": 16, \"payload\": []},\n+    {\"op\": 16, \"payload\": [0]},\n+    {\"op\": 16, \"payload\": [0, 0]},\n+    {\"op\": 16, \"payload\": [0, 0, 0]},\n+    {\"op\": 16, \"payload\": [0, 0, 0, 0]},\n+    {\"op\": 16, \"payload\": [0, 0, 0, 0, 0]},\n+    {\"op\": 16, \"payload\": [0, 0, 0, 0, 0, 0]},\n+    {\"op\": 16, \"payload\": [0, 0, 0, 0, 0, 0, 0]},\n+    {\"op\": 16, \"payload\": [0, 0, 0, 0, 0, 0, 0, 0]},\n+    {\"op\": 1, \"payload\": []},\n+    {\"op\": 2, \"payload\": []},\n+    {\"op\": 16, \"payload\": [16, 0, 1, 0, 1, 0, 0, 0]},\n+    {\"op\": 17, \"payload\": [0, 0, 0]},\n+    {\"op\": 17, \"payload\": [0, 0, 0, 0]},\n+    {\"op\": 17, \"payload\": [0, 0, 0, 0, 0]},\n+    {\"op\": 17, \"payload\": [0, 0, 0, 0, 0, 0]},\n+    {\"op\": 17, \"payload\": [0, 0, 0, 0, 0, 0, 0]},\n+    {\"op\": 17, \"payload\": [0, 0, 0, 0, 0, 0, 0, 0]},\n+    {\"op\": 18, \"payload\": []},\n+    {\"op\": 32, \"payload\": []},\n+    {\"op\": 32, \"payload\": [0, 0]},\n+    {\"op\": 33, \"payload\": [165, 90]},\n+    {\"op\": 20, \"payload\": []},\n+    {\"op\": 1, \"payload\": []},\n+    {\"op\": 2, \"payload\": []},\n+    {\"op\": 1, \"payload\": []}\n+  ]\n+}\n",
+ "events": [
+  {
+   "seq": 1099,
+   "at": 1795114624903,
+   "event": "submitted"
+  },
+  {
+   "seq": 1100,
+   "at": 1795114626084,
+   "event": "preflight passed"
+  },
+  {
+   "seq": 1101,
+   "at": 1795114627773,
+   "event": "evaluation intent"
+  },
+  {
+   "seq": 1102,
+   "at": 1795114627780,
+   "event": "awaiting isolated evaluator"
+  },
+  {
+   "seq": 1103,
+   "at": 1795114629781,
+   "event": "evaluation recorded: 12"
+  },
+  {
+   "seq": 1104,
+   "at": 1795114632446,
+   "event": "optimizer checkpoint and next parent recorded"
+  },
+  {
+   "seq": 1105,
+   "at": 1795114634118,
+   "event": "proposal dispatch intent"
+  },
+  {
+   "seq": 1106,
+   "at": 1795114634168,
+   "event": "proposal dispatched"
+  },
+  {
+   "seq": 1107,
+   "at": 1795114635782,
+   "event": "awaiting proposal"
+  },
+  {
+   "seq": 1108,
+   "at": 1795114637784,
+   "event": "awaiting proposal"
+  },
+  {
+   "seq": 1109,
+   "at": 1795114639761,
+   "event": "awaiting proposal"
+  },
+  {
+   "seq": 1110,
+   "at": 1795114641789,
+   "event": "awaiting proposal"
+  },
+  {
+   "seq": 1111,
+   "at": 1795114643766,
+   "event": "awaiting proposal"
+  },
+  {
+   "seq": 1112,
+   "at": 1795114645794,
+   "event": "awaiting proposal"
+  },
+  {
+   "seq": 1113,
+   "at": 1795114647771,
+   "event": "awaiting proposal"
+  },
+  {
+   "seq": 1114,
+   "at": 1795114649798,
+   "event": "awaiting proposal"
+  },
+  {
+   "seq": 1115,
+   "at": 1795114651772,
+   "event": "awaiting proposal"
+  },
+  {
+   "seq": 1116,
+   "at": 1795114653777,
+   "event": "awaiting proposal"
+  },
+  {
+   "seq": 1117,
+   "at": 1795114655778,
+   "event": "awaiting proposal"
+  },
+  {
+   "seq": 1118,
+   "at": 1795114657797,
+   "event": "awaiting proposal"
+  },
+  {
+   "seq": 1119,
+   "at": 1795114659775,
+   "event": "awaiting proposal"
+  },
+  {
+   "seq": 1120,
+   "at": 1795114661795,
+   "event": "awaiting proposal"
+  },
+  {
+   "seq": 1121,
+   "at": 1795114663798,
+   "event": "awaiting proposal"
+  },
+  {
+   "seq": 1122,
+   "at": 1795114665816,
+   "event": "awaiting proposal"
+  },
+  {
+   "seq": 1123,
+   "at": 1795114667815,
+   "event": "awaiting proposal"
+  },
+  {
+   "seq": 1124,
+   "at": 1795114669794,
+   "event": "awaiting proposal"
+  },
+  {
+   "seq": 1125,
+   "at": 1795114671793,
+   "event": "awaiting proposal"
+  },
+  {
+   "seq": 1126,
+   "at": 1795114673796,
+   "event": "awaiting proposal"
+  },
+  {
+   "seq": 1127,
+   "at": 1795114675799,
+   "event": "awaiting proposal"
+  },
+  {
+   "seq": 1128,
+   "at": 1795114677799,
+   "event": "awaiting proposal"
+  },
+  {
+   "seq": 1129,
+   "at": 1795114679826,
+   "event": "awaiting proposal"
+  },
+  {
+   "seq": 1130,
+   "at": 1795114681802,
+   "event": "awaiting proposal"
+  },
+  {
+   "seq": 1131,
+   "at": 1795114683804,
+   "event": "awaiting proposal"
+  },
+  {
+   "seq": 1132,
+   "at": 1795114685804,
+   "event": "awaiting proposal"
+  },
+  {
+   "seq": 1133,
+   "at": 1795114687823,
+   "event": "awaiting proposal"
+  },
+  {
+   "seq": 1134,
+   "at": 1795114689808,
+   "event": "awaiting proposal"
+  },
+  {
+   "seq": 1135,
+   "at": 1795114691808,
+   "event": "awaiting proposal"
+  },
+  {
+   "seq": 1136,
+   "at": 1795114693838,
+   "event": "awaiting proposal"
+  },
+  {
+   "seq": 1137,
+   "at": 1795114695811,
+   "event": "awaiting proposal"
+  },
+  {
+   "seq": 1138,
+   "at": 1795114697814,
+   "event": "awaiting proposal"
+  },
+  {
+   "seq": 1139,
+   "at": 1795114699816,
+   "event": "awaiting proposal"
+  },
+  {
+   "seq": 1140,
+   "at": 1795114701841,
+   "event": "awaiting proposal"
+  },
+  {
+   "seq": 1141,
+   "at": 1795114703821,
+   "event": "awaiting proposal"
+  },
+  {
+   "seq": 1142,
+   "at": 1795114705823,
+   "event": "awaiting proposal"
+  },
+  {
+   "seq": 1143,
+   "at": 1795114707822,
+   "event": "awaiting proposal"
+  },
+  {
+   "seq": 1144,
+   "at": 1795114709825,
+   "event": "awaiting proposal"
+  },
+  {
+   "seq": 1145,
+   "at": 1795114711828,
+   "event": "awaiting proposal"
+  },
+  {
+   "seq": 1146,
+   "at": 1795114713829,
+   "event": "awaiting proposal"
+  },
+  {
+   "seq": 1147,
+   "at": 1795114715855,
+   "event": "awaiting proposal"
+  },
+  {
+   "seq": 1148,
+   "at": 1795114717836,
+   "event": "awaiting proposal"
+  },
+  {
+   "seq": 1149,
+   "at": 1795114719836,
+   "event": "awaiting proposal"
+  },
+  {
+   "seq": 1150,
+   "at": 1795114721840,
+   "event": "awaiting proposal"
+  },
+  {
+   "seq": 1151,
+   "at": 1795114723839,
+   "event": "awaiting proposal"
+  },
+  {
+   "seq": 1152,
+   "at": 1795114725841,
+   "event": "awaiting proposal"
+  },
+  {
+   "seq": 1153,
+   "at": 1795114727837,
+   "event": "awaiting proposal"
+  },
+  {
+   "seq": 1154,
+   "at": 1795114729845,
+   "event": "candidate answer recorded"
+  },
+  {
+   "seq": 1155,
+   "at": 1795114731847,
+   "event": "evaluation intent"
+  },
+  {
+   "seq": 1156,
+   "at": 1795114731853,
+   "event": "awaiting isolated evaluator"
+  },
+  {
+   "seq": 1157,
+   "at": 1795114733855,
+   "event": "evaluation recorded: 12"
+  },
+  {
+   "seq": 1158,
+   "at": 1795114736533,
+   "event": "optimizer checkpoint and next parent recorded"
+  },
+  {
+   "seq": 1159,
+   "at": 1795114738174,
+   "event": "proposal dispatch intent"
+  },
+  {
+   "seq": 1160,
+   "at": 1795114738227,
+   "event": "proposal dispatched"
+  },
+  {
+   "seq": 1161,
+   "at": 1795114739863,
+   "event": "awaiting proposal"
+  },
+  {
+   "seq": 1162,
+   "at": 1795114741855,
+   "event": "awaiting proposal"
+  },
+  {
+   "seq": 1163,
+   "at": 1795114743857,
+   "event": "awaiting proposal"
+  },
+  {
+   "seq": 1164,
+   "at": 1795114745858,
+   "event": "awaiting proposal"
+  },
+  {
+   "seq": 1165,
+   "at": 1795114747862,
+   "event": "awaiting proposal"
+  },
+  {
+   "seq": 1166,
+   "at": 1795114749863,
+   "event": "awaiting proposal"
+  },
+  {
+   "seq": 1167,
+   "at": 1795114751868,
+   "event": "awaiting proposal"
+  },
+  {
+   "seq": 1168,
+   "at": 1795114753867,
+   "event": "awaiting proposal"
+  },
+  {
+   "seq": 1169,
+   "at": 1795114755869,
+   "event": "awaiting proposal"
+  },
+  {
+   "seq": 1170,
+   "at": 1795114757872,
+   "event": "awaiting proposal"
+  },
+  {
+   "seq": 1171,
+   "at": 1795114759875,
+   "event": "awaiting proposal"
+  },
+  {
+   "seq": 1172,
+   "at": 1795114761876,
+   "event": "awaiting proposal"
+  },
+  {
+   "seq": 1173,
+   "at": 1795114763878,
+   "event": "awaiting proposal"
+  },
+  {
+   "seq": 1174,
+   "at": 1795114765880,
+   "event": "awaiting proposal"
+  },
+  {
+   "seq": 1175,
+   "at": 1795114767880,
+   "event": "awaiting proposal"
+  },
+  {
+   "seq": 1176,
+   "at": 1795114769884,
+   "event": "awaiting proposal"
+  },
+  {
+   "seq": 1177,
+   "at": 1795114771883,
+   "event": "awaiting proposal"
+  },
+  {
+   "seq": 1178,
+   "at": 1795114773912,
+   "event": "awaiting proposal"
+  },
+  {
+   "seq": 1179,
+   "at": 1795114775886,
+   "event": "awaiting proposal"
+  },
+  {
+   "seq": 1180,
+   "at": 1795114777913,
+   "event": "awaiting proposal"
+  },
+  {
+   "seq": 1181,
+   "at": 1795114779888,
+   "event": "awaiting proposal"
+  },
+  {
+   "seq": 1182,
+   "at": 1795114781892,
+   "event": "awaiting proposal"
+  },
+  {
+   "seq": 1183,
+   "at": 1795114783894,
+   "event": "awaiting proposal"
+  },
+  {
+   "seq": 1184,
+   "at": 1795114785893,
+   "event": "awaiting proposal"
+  },
+  {
+   "seq": 1185,
+   "at": 1795114787922,
+   "event": "awaiting proposal"
+  },
+  {
+   "seq": 1186,
+   "at": 1795114789900,
+   "event": "awaiting proposal"
+  },
+  {
+   "seq": 1187,
+   "at": 1795114791899,
+   "event": "awaiting proposal"
+  },
+  {
+   "seq": 1188,
+   "at": 1795114793900,
+   "event": "awaiting proposal"
+  },
+  {
+   "seq": 1189,
+   "at": 1795114795902,
+   "event": "awaiting proposal"
+  },
+  {
+   "seq": 1190,
+   "at": 1795114797906,
+   "event": "awaiting proposal"
+  },
+  {
+   "seq": 1191,
+   "at": 1795114799905,
+   "event": "awaiting proposal"
+  },
+  {
+   "seq": 1192,
+   "at": 1795114801908,
+   "event": "awaiting proposal"
+  },
+  {
+   "seq": 1193,
+   "at": 1795114803912,
+   "event": "awaiting proposal"
+  },
+  {
+   "seq": 1194,
+   "at": 1795114805913,
+   "event": "awaiting proposal"
+  },
+  {
+   "seq": 1195,
+   "at": 1795114807914,
+   "event": "awaiting proposal"
+  },
+  {
+   "seq": 1196,
+   "at": 1795114809942,
+   "event": "awaiting proposal"
+  },
+  {
+   "seq": 1197,
+   "at": 1795114811945,
+   "event": "awaiting proposal"
+  },
+  {
+   "seq": 1198,
+   "at": 1795114813922,
+   "event": "awaiting proposal"
+  }
+ ]
+}
