@@ -2202,3 +2202,7 @@ G5.02+ unblocked. Red-team search closed at best 14/16 with 2 new terminal-reaso
 ## 2026-11-20T09:04:36Z — G5.02 draft checkpoint after kernel recovery
 
 Reference: `G502-20261120-kernel-recovery-checkpoint`. Owner requested a checkpoint in both destinations. Kernel execution recovered after an external restart. Saved G5.02 draft properties, netlists, flow/tool drafts, manifest and the failed smoke log. Five core inputs match the frozen hashes. No solver result; G5.02 stays open. Next: validate model semantics and solver path before another sweep. Details: `evidence/G5/g502-formal-2026-11-19/CHECKPOINT.md`. No remote push requested. Notion publication receipt to follow.
+
+## 2026-11-20T09:05:34Z — G5.02 checkpoint publication verified
+
+Local checkpoint `a101725ac7405858e93b96292688a3fdc6e1e07e`. Notion [G5.02](https://app.notion.com/p/3f8c71b6018381c0b649c49184e41919?pvs=204) and [event history](https://app.notion.com/p/41bc71b6018381b9936ddf4a5315dae0?pvs=204) each show one matching appendix with the commit ID; all 17 event IDs were read back. Receipt: `evidence/G5/g502-formal-2026-11-19/notion-publication-receipt.json`. No remote Git push was made; no engineering or owner acceptance follows.
