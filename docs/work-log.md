@@ -2216,3 +2216,8 @@ Reference: `G502-20261120-white-box-checkpoint`. Owner asked to check local Git 
 ## 2026-11-20T14:24:33Z — G5.02 checkpoint and progress audit completed locally
 
 Reference: `G502-20261120-white-box-checkpoint`. Latest draft sources, netlist, simulation and solver logs, and reproduction steps saved under `evidence/G5/g502-formal-2026-11-19/white-box-checkpoint/`. G1–G4 historical snapshot 478/478; G4.04–G4.07 and G5.01 evidence located in Git and read from Notion. The freeze draft-document checksum discrepancy is documented and the tag unchanged. G5.02 remains open: directed comparison 0 mismatches; 3-frame smoke reached SAT on `as4`; no DUT proof or covers accepted. Local only; fresh Notion readback receipt to follow.
+
+
+## 2026-11-20T14:26:31Z — G5.02 Notion publication verified
+
+Read back one matching appendix with local commit `8082adfbb25cdf3e00f3abb340b4a17eb2595831` on the [G5.02 task](https://app.notion.com/p/3f8c71b6018381c0b649c49184e41919?pvs=204), [event journal](https://app.notion.com/p/41bc71b6018381b9936ddf4a5315dae0?pvs=204), and [progress index](https://app.notion.com/p/41bc71b6018381559afaf8749d4242bf?pvs=204). All 5 newly logged event IDs were present. Receipt: `evidence/G5/g502-formal-2026-11-19/white-box-checkpoint/publication-receipt.json`. No remote push or stage-status update.
