@@ -2221,3 +2221,14 @@ Reference: `G502-20261120-white-box-checkpoint`. Latest draft sources, netlist, 
 ## 2026-11-20T14:26:31Z — G5.02 Notion publication verified
 
 Read back one matching appendix with local commit `8082adfbb25cdf3e00f3abb340b4a17eb2595831` on the [G5.02 task](https://app.notion.com/p/3f8c71b6018381c0b649c49184e41919?pvs=204), [event journal](https://app.notion.com/p/41bc71b6018381b9936ddf4a5315dae0?pvs=204), and [progress index](https://app.notion.com/p/41bc71b6018381559afaf8749d4242bf?pvs=204). All 5 newly logged event IDs were present. Receipt: `evidence/G5/g502-formal-2026-11-19/white-box-checkpoint/publication-receipt.json`. No remote push or stage-status update.
+
+## 2026-11-20T17:42:24Z — G5.02 model audit: anonymous inputs dead, cover workaround, as4 root cause; full sweep launched
+
+Reference: `G502-20261120-white-box-checkpoint`. Read-only audit of `flow/design_fml.btor` (details: `white-box-checkpoint/model-audit.md`):
+
+- **266 anonymous inputs are dead logic.** Corrected reverse-reachability (operand refs only; slice HI/LO and uext N are literals in this writer's dialect) reaches no `next`/`init`/`bad`/`output`. The transition system is a pure function of the 23 named DUT-port inputs + init. Dialect confirmed by probe: op second field is a **sort-table reference**, `uext` is spec zero-extend-by-N. A preliminary buggy pass had claimed 38 feeders into `ao1`; corrected graph disproves it.
+- **Covers:** this yosys build's `write_btor` drops `$cover` cells (probe-proven; cells survive `dffunmap`/`clk2fflogic`). Workaround `properties_fml_cov.sv` asserts the 8 covers (cva_*); cex-on-cover = reachable. `flow/design_fml_cov.btor`: 26 bads, identical transition-system counts.
+- **as4 root cause decoded:** under the writer's clk2fflogic form, a model edge (clk 0→1) commits the previous step's inputs. Both as4 cex traces (bound 3, bound 10) reduce to one hardware event — a clock edge with **clear and stop asserted together** — after which `w_stop=1` but the cleared DUT has `reason=0`. Clear-wins reset priority is documented DUT behavior (as5/ao3, G3.02); as4 v1.0 does not exclude coincident clear. Icarus replay reproduces `stop_safe=0`. Proposed fix: as4 v1.1 `!(w_stop && !w_clear) || stop_safe`; DUT unchanged.
+- **Sweep launched (detached, pid 6336):** per-label safety BMC 10/20/50 (climb stops at first cex), k-induction 1, 8 cover-reachability runs. Per-run timeout 1800 s; unknown-timeout reported, never a pass. Progress: `white-box-checkpoint/sweep-logs/progress.json`.
+
+No gate state, owner field, or frozen artifact changed. Local Git only; no remote push.
