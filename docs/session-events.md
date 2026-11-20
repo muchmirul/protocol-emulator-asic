@@ -1591,3 +1591,14 @@ Reference: `G502-20261120-kernel-recovery-checkpoint`. Late entries below use or
 - 2026-11-20 08:42Z `e0517095-cbc0-422a-97b9-c44180d907c0` — State-restoration notice; owner confirmed external restart and the first substantive cell succeeded.
 
 The repeated interrupted-cell error prevented formal and tracker work until the owner restarted the kernel. The post-restart run failed before solving; build failures and artifact limitations are recorded in `evidence/G5/g502-formal-2026-11-19/CHECKPOINT.md`. The local harness-state API lookup also failed because the restored environment lacked the local state-directory setting; exposed session event IDs were used for reconciliation. Stop probing after a confirmed wedge until external recovery is reported.
+
+
+## 2026-11-20T14:19:56Z — G5.02 white-box checkpoint: session event catch-up
+
+Reference: `G502-20261120-white-box-checkpoint`. Sources: current session compaction records and refinement outcome; no raw transcripts included.
+
+- 2026-11-20T11:15:43Z `4fb30aaf-30cf-4d37-a0e0-ffb5502f4175` — Compaction; resumed transition-model diagnostics. No proof reported.
+- 2026-11-20T12:02:49Z `2e054da7-6f7b-40ee-b639-f086bf5f10f9` — Compaction during formal-engine controls and preliminary model checking. No gate disposition.
+- 2026-11-20T13:28:26Z `8a985e40-059f-48d7-a7b8-9a92b200a80f` — Compaction during white-box port-binding and RTL simulation checks.
+- 2026-11-20T14:16:01Z `2cad4023-f6e4-4b9c-b289-73e644a3d804` — Compaction preserved the candidate model and its unresolved validation work.
+- 2026-11-20T14:18:07Z `refine_20261120141602032` — Completed automatic local refinement; notice recorded creation of `g502-formal-engine-z3-state`. Its older SBV/SLT blocker is a historical snapshot, not a verified current smoke result.

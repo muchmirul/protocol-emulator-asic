@@ -1,0 +1,95 @@
+
+-- Executing script file `repro/r.ys' --
+
+1. Executing Verilog-2005 frontend: repro/inner.sv
+Parsing SystemVerilog input from `repro/inner.sv' to AST representation.
+Generating RTLIL representation for module `\inner'.
+Successfully finished Verilog frontend.
+
+2. Executing Verilog-2005 frontend: repro/top.sv
+Parsing SystemVerilog input from `repro/top.sv' to AST representation.
+Generating RTLIL representation for module `\top'.
+repro/top.sv:4: Warning: Identifier `\u1.out' is implicitly declared.
+Successfully finished Verilog frontend.
+
+3. Executing HIERARCHY pass (managing design hierarchy).
+
+3.1. Analyzing design hierarchy..
+Top module:  \top
+Used module:     \inner
+
+3.2. Analyzing design hierarchy..
+Top module:  \top
+Used module:     \inner
+Removed 0 unused modules.
+
+autoidx 2
+
+attribute \top 1
+attribute \src "repro/top.sv:2.1-6.10"
+module \top
+
+  attribute \src "repro/top.sv:5.17-5.23"
+  wire $ne$repro/top.sv:5$1_Y
+
+  attribute \src "repro/top.sv:4.18-4.24"
+  wire \u1.out
+
+  attribute \src "repro/top.sv:4.14-4.15"
+  wire width 8 \w
+
+  attribute \src "repro/top.sv:2.71-2.74"
+  wire output 4 \bad
+
+  attribute \src "repro/top.sv:2.56-2.57"
+  wire width 8 output 3 \o
+
+  attribute \src "repro/top.sv:2.35-2.36"
+  wire width 8 input 2 \b
+
+  attribute \src "repro/top.sv:2.18-2.21"
+  wire input 1 \clk
+
+  attribute \src "repro/top.sv:5.17-5.23"
+  cell $ne $ne$repro/top.sv:5$1
+    parameter \Y_WIDTH 1
+    parameter \B_WIDTH 8
+    parameter \A_WIDTH 8
+    parameter \B_SIGNED 0
+    parameter \A_SIGNED 0
+    connect \Y $ne$repro/top.sv:5$1_Y
+    connect \B \b
+    connect \A \w
+  end
+
+  attribute \module_not_derived 1
+  attribute \src "repro/top.sv:3.9-3.39"
+  cell \inner \u1
+    connect \out \o
+    connect \b \b
+    connect \clk \clk
+  end
+
+  connect \w { 7'0000000 \u1.out }
+  connect \bad $ne$repro/top.sv:5$1_Y
+end
+
+attribute \src "repro/inner.sv:2.1-4.10"
+module \inner
+
+  attribute \src "repro/inner.sv:2.58-2.61"
+  wire width 8 output 3 \out
+
+  attribute \src "repro/inner.sv:2.37-2.38"
+  wire width 8 input 2 \b
+
+  attribute \src "repro/inner.sv:2.20-2.23"
+  wire input 1 \clk
+
+  connect \out \b
+end
+
+Warnings: 1 unique messages, 1 total
+End of script. Logfile hash: 759b0abcd1, CPU: user 0.00s system 0.00s, MEM: 8.10 MB peak
+Yosys 0.33 (git sha1 2584903a060)
+Time spent: 78% 3x read_verilog (0 sec), 11% 1x dump (0 sec), ...

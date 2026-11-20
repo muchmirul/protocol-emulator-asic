@@ -1,5 +1,11 @@
 # Current project context
 
+## Latest checkpoint — G5.02 open (2026-11-20T14:24:33Z)
+
+- Baseline `baseline-hw-v0.1` remains at `57c21a7`. G5.01 is complete (149/149). No remote push is required.
+- The formal-only port extension matches the original RTL in one directed Icarus lifecycle. The three-frame candidate model reaches the solver and flags `as4`; the model and covers are not qualified. This supersedes the initial smoke-start failure below, not the gate status.
+- See [white-box checkpoint](evidence/G5/g502-formal-2026-11-19/white-box-checkpoint/README.md) for audit coverage, the draft checksum discrepancy, limits and next steps.
+
 ## Current checkpoint — G5.02 open (2026-11-20T09:04:36Z)
 
 - Frozen baseline: `baseline-hw-v0.1` → `57c21a7cb1eef068f5973191520fc33b270c0293`; G4.07 owner decision in `06c1de4`; G5.01 regression report in `8d8c519`.

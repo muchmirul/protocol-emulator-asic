@@ -2206,3 +2206,13 @@ Reference: `G502-20261120-kernel-recovery-checkpoint`. Owner requested a checkpo
 ## 2026-11-20T09:05:34Z — G5.02 checkpoint publication verified
 
 Local checkpoint `a101725ac7405858e93b96292688a3fdc6e1e07e`. Notion [G5.02](https://app.notion.com/p/3f8c71b6018381c0b649c49184e41919?pvs=204) and [event history](https://app.notion.com/p/41bc71b6018381b9936ddf4a5315dae0?pvs=204) each show one matching appendix with the commit ID; all 17 event IDs were read back. Receipt: `evidence/G5/g502-formal-2026-11-19/notion-publication-receipt.json`. No remote Git push was made; no engineering or owner acceptance follows.
+
+
+## 2026-11-20T14:19:56Z — Progress publication audit started
+
+Reference: `G502-20261120-white-box-checkpoint`. Owner asked to check local Git and Notion. Reconcile the G1–G4 historical delivery, G4.07 freeze, G5.01 regression and latest G5.02 draft; record exposed session events and verify any catch-up publication. Freeze and gate status remain unchanged. Local Git only.
+
+
+## 2026-11-20T14:24:33Z — G5.02 checkpoint and progress audit completed locally
+
+Reference: `G502-20261120-white-box-checkpoint`. Latest draft sources, netlist, simulation and solver logs, and reproduction steps saved under `evidence/G5/g502-formal-2026-11-19/white-box-checkpoint/`. G1–G4 historical snapshot 478/478; G4.04–G4.07 and G5.01 evidence located in Git and read from Notion. The freeze draft-document checksum discrepancy is documented and the tag unchanged. G5.02 remains open: directed comparison 0 mismatches; 3-frame smoke reached SAT on `as4`; no DUT proof or covers accepted. Local only; fresh Notion readback receipt to follow.

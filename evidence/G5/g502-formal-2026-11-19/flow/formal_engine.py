@@ -1,391 +1,351 @@
 #!/usr/bin/env python3
-"""G5.02 formal engine (custom): BMC + k-induction over the yosys JSON netlist,
-z3 BitVec theory.
+"""G5.02 formal engine v2: BMC + k-induction over BTOR2.
 
-Model:
-  * All DUT input ports FREE (arbitrary host behavior; no assumptions).
-  * Power-on initial state: all state bits 0 ($ff without init; matches BTOR2
-    `init 0` that this design would export).
-  * Synchronous: one model step = one global-clock posedge (yosys clk2fflogic;
-    $ff D->Q).
-  * $assert (A, EN): EN -> A must hold at every step.
-  * $cover (A, EN): reachability target EN & A.
+Model source: yosys 0.33 `write_btor` of the frozen baseline RTL
+(g2_c128_fml = flatten + memory + clk2fflogic of g2_c128.sv + properties wrapper).
+BTOR2 semantics (formal spec, 2016):
+  * every operator has operands of equal width (uext/sext are explicit ops);
+  * `init` = power-on value; a state without an init line is FREE at t=0;
+  * `bad` = 1-bit error condition; model must keep it 0 on all frames.
 
 Engines:
-  * bmc(N): violation at any step <= N  (CEX) | UNSAT (bounded pass N) | timeout.
-  * k-induction(1-step): base = K+1 steps from init, violation only at last
-    step; step = arbitrary s0,s1 with property(s0) & trans(s0,s1) => property(s1).
-    UNSAT base + UNSAT step = unbounded proof. SAT step whose s0 violates the
-    property = "induction not applicable" (CEX state not guaranteed).
-  * cover(N): reach the cover predicate within N steps.
+  bmc(N): frames 0..N-1 from init; transition per `next`; any `bad` == 1 at any
+          frame is a CEX; UNSAT = property holds on all paths of length <= N.
+  k-induction (K=1): base = K+1 frames from init, bad checked at frame K;
+          step  = two arbitrary consecutive frames, transition, bad(frame 0) == 0
+          assumed; UNSAT step = unbounded proof (the property is an inductive invariant).
+  SAT step where frame 0 violates the property = "induction not applicable" (no verdict).
 
-Custom engine because no off-the-shelf BMC (sby/pono/btormc/abc) was
-installable in this environment; it consumes the yosys 0.33 JSON netlist of
-the unmodified frozen baseline RTL + property wrapper.
+Usage:
+  formal_engine.py <design.btor> <properties.sv> <out_dir> [bmc_bounds] [ind_k] [timeout_ms]
 """
-import json, sys, re, time
+import json, re, sys, time
 import z3
 
-JSON_PATH, PROPS_PATH, OUT = sys.argv[1], sys.argv[2], sys.argv[3]
+BTOR_PATH, PROPS_PATH, OUT = sys.argv[1], sys.argv[2], sys.argv[3]
 BMC_BOUNDS = [int(x) for x in sys.argv[4].split(',')] if len(sys.argv) > 4 else [10, 20, 50]
-KIND_K = int(sys.argv[5]) if len(sys.argv) > 5 else 1
+IND_K = int(sys.argv[5]) if len(sys.argv) > 5 else 1
 TIMEOUT_MS = int(sys.argv[6]) if len(sys.argv) > 6 else 900000
 
-d = json.load(open(JSON_PATH))
-m = d['modules'][list(d['modules'].keys())[0]]
-cells = m['cells']; ports = m['ports']; netnames = m.get('netnames', {})
+import os
+os.makedirs(OUT, exist_ok=True)
+ZERO_UNNAMED = os.environ.get('FMT_ZERO_UNNAMED', '0') == '1'
 
-wbits = {}
-for _wid, _nn in netnames.items():
-    try: _wid = int(_wid)
-    except (ValueError, TypeError): continue
-    wbits[_wid] = _nn.get('bits', 1)
-def conn_bits(c):
-    # descriptors: ('w', wid, bi) wire bit | ('c', 0/1) constant
-    # this yosys build encodes constants as the strings '0'/'1' (and 'x').
-    out = []
-    for el in c:
-        if isinstance(el, int): out.append(('w', el, 0))
-        elif isinstance(el, list): out.append(('w', el[0], el[1]))
-        elif el == '1': out.append(('c', 1))
-        else: out.append(('c', 0))   # '0' and 'x' -> 0 (power-on x=0 assumption)
-    return out
-portwidth = {pname: len(pinfo['bits']) for pname, pinfo in ports.items()}
-for c in cells.values():
-    for port, conn in c.get('connections', {}).items():
-        for kind, *rest in conn_bits(conn):
-            if kind == 'w': wbits[rest[0]] = max(wbits.get(rest[0], 1), rest[1] + 1)
+# ---------------- parse BTOR2 (yosys 0.33 dialect) ----------------
+# yosys dialect notes (verified on this file):
+#   * every operator line is: ID OP RESULTWIDTH ARG... where RESULTWIDTH is a
+#     reference to a previously declared sort line (or a literal if none);
+#   * input/state/const lines: ID KW WIDTHSORT [NAME|BITS];
+#   * init/next lines: ID KW WIDTHSORT STATEID EXPRID;
+#   * bad lines: ID bad EXPRID [NAME];
+#   * output lines: ID output EXPRID [NAME]   (no width field).
+nodes = {}       # id -> ('const', w, bits) | ('input', w, name) | ('state', w, name) | (op, args...)
+sort_widths = {} # sort id -> width
+inputs = []      # (id, width, name)
+states = {}      # id -> (width, name)
+inits = {}       # state id -> const expr id
+nexts = {}       # state id -> expr id
+bads = []        # (label, expr id)
+outputs = []     # (name, expr id)
 
-drivers = {}
-for pname, pinfo in ports.items():
-    if pinfo['direction'] == 'input':
-        for bi, wid in enumerate(pinfo['bits']):
-            drivers[(wid, bi)] = ('input', pname)
-            wbits[wid] = max(wbits.get(wid, 1), bi + 1)
-for cname, c in cells.items():
-    for port, direction in c.get('port_directions', {}).items():
-        if direction != 'output' or port not in c.get('connections', {}): continue
-        for desc in conn_bits(c['connections'][port]):
-            if desc[0] == 'w':
-                drivers[(desc[1], desc[2])] = (cname, port)
+def resolve_n(tok):
+    iv = int(tok)
+    return sort_widths.get(iv, iv)
 
-prop_lines = {}
+def parse_line(line):
+    p = line.split()
+    iid = int(p[0]); kw = p[1]
+    if kw == 'sort':
+        w = int(p[3]); sort_widths[iid] = w
+    elif kw == 'input':
+        w = resolve_n(p[2]); nm = p[3] if len(p) > 3 else ''
+        nodes[iid] = ('input', w, nm); inputs.append((iid, w, nm))
+    elif kw == 'state':
+        w = resolve_n(p[2]); nm = p[3] if len(p) > 3 else ''
+        nodes[iid] = ('state', w, nm); states[iid] = (w, nm)
+    elif kw == 'const':
+        w = resolve_n(p[2]); bits = p[3] if len(p) > 3 else '0'
+        nodes[iid] = ('const', w, bits)
+    elif kw == 'init':
+        inits[int(p[3])] = int(p[4])
+    elif kw == 'next':
+        nexts[int(p[3])] = int(p[4])
+    elif kw == 'bad':
+        eid = int(p[2]); label = p[3] if len(p) > 3 else f'bad{len(bads)}'
+        bads.append((label, eid))
+    elif kw == 'output':
+        nm = p[3] if len(p) > 3 else f'out{len(outputs)}'
+        outputs.append((nm, int(p[2])))
+    else:
+        # operator line: first field is result width (sort ref), then operand ids
+        args = [int(a) for a in p[3:] if a.lstrip('-').isdigit()]
+        if kw == 'slice':
+            nodes[iid] = ('slice', args[0], args[1], args[2])   # (ARG, HI, LO)
+        elif kw in ('uext', 'sext'):
+            nodes[iid] = (kw, args[0], args[1])                 # (ARG, N)
+        else:
+            nodes[iid] = (kw,) + tuple(args)
+
+for line in open(BTOR_PATH):
+    line = line.strip()
+    if not line or line.startswith(';'):
+        continue
+    parse_line(line)
+
+prop_labels = {}
 for ln, line in enumerate(open(PROPS_PATH), 1):
     mm = re.match(r'\s*(\w+):\s*(assert|cover)\s+property', line)
-    if mm: prop_lines[ln] = (mm.group(1), mm.group(2))
-assert_cells, cover_cells = [], []
-for cname, c in cells.items():
-    if c['type'] in ('$assert', '$cover'):
-        src = c.get('attributes', {}).get('src', '')
-        ln = int(src.split(':')[1].split('.')[0]) if ':' in src else -1
-        lab, kind = prop_lines.get(ln, (cname, c['type'][:2]))
-        (assert_cells if c['type'] == '$assert' else cover_cells).append((lab, cname))
-assert_cells = sorted(set(assert_cells)); cover_cells = sorted(set(cover_cells))
-print('asserts:', [l for l, _ in assert_cells], file=sys.stderr)
-print('covers :', [l for l, _ in cover_cells], file=sys.stderr)
+    if mm:
+        prop_labels[ln] = (mm.group(1), mm.group(2))
+assert_labels = sorted(set(lb for lb, eid in bads))
+print('bad labels:', assert_labels, file=sys.stderr)
+print('states:', len(states), 'inputs:', len(inputs), 'inits:', len(inits), file=sys.stderr)
 
-def W(c, name, default=1):
-    v = c.get('parameters', {}).get(name)
-    return int(v, 2) if isinstance(v, str) else (v or default)
+ONE = None
+def one(w): return z3.BitVecVal(1, 1) if w == 1 else None
 
-class Env:
-    """one model step: memoized wire-bit evaluation over a z3 context"""
-    __slots__ = ('val', 'invals', 'state_out')
-    def __init__(self):
-        self.val = {}; self.invals = {}; self.state_out = {}
-    def bit(self, wid, bi):
-        key = (wid, bi)
-        v = self.val.get(key)
-        if v is not None: return v
-        drv = drivers.get(key)
-        if drv is None:
-            v = z3.BitVecVal(0, 1)
-        elif drv[0] == 'input':
-            nm = drv[1]
-            iv = self.invals.get(nm)
-            if iv is None:
-                iv = self.invals[nm] = z3.BitVec(f'in_{nm}', portwidth[nm])
-            v = z3.Extract(bi, bi, iv)
+class Frame:
+    """one model step; memoized expression evaluation in a z3 context"""
+    __slots__ = ('t', 'ins', 'st', 'memo')
+    def __init__(self, t):
+        self.t = t; self.ins = {}; self.st = {}; self.memo = {}
+    def val(self, eid):
+        v = self.memo.get(eid)
+        if v is not None:
+            return v
+        node = nodes[eid]
+        kind = node[0]
+        if kind == 'const':
+            v = z3.BitVecVal(int(node[2], 2) if node[2] not in ('', '0') else 0, node[1])
+        elif kind == 'input':
+            v = self.ins.get(eid)
+            if v is None:
+                if ZERO_UNNAMED and node[2] == '':
+                    v = self.ins[eid] = z3.BitVecVal(0, node[1])
+                else:
+                    v = self.ins[eid] = z3.BitVec(f'in_{eid}_{self.t}', node[1])
+        elif kind == 'state':
+            v = self.st.get(eid)
+            if v is None:
+                v = self.st[eid] = z3.BitVec(f'st_{eid}_{self.t}', node[1])
         else:
-            cname, port = drv
-            v = self.cell_out(cname, port)
-        self.val[key] = v
+            op = node[0]; args = node[1:]
+            if op == 'concat':
+                v = z3.Concat(self.val(args[0]), self.val(args[1]))
+            elif op == 'slice':
+                v = z3.Extract(args[1], args[2], self.val(args[0]))  # (ARG, HI, LO)
+            elif op == 'ite':
+                v = z3.If(self.val(args[0]) != 0, self.val(args[1]), self.val(args[2]))
+            elif op == 'uext':
+                a = self.val(args[0]); v = z3.ZeroExt(args[1], a)  # args[1] = extension count
+            elif op == 'sext':
+                a = self.val(args[0]); v = z3.SignExt(args[1], a)
+            elif op == 'add':
+                v = self.val(args[0]) + self.val(args[1])
+            elif op == 'sub':
+                v = self.val(args[0]) - self.val(args[1])
+            elif op == 'neg':
+                v = -self.val(args[0])
+            elif op == 'not':
+                a = self.val(args[0])
+                if a.size() == 1:
+                    v = z3.If(a == 0, z3.BitVecVal(1, 1), z3.BitVecVal(0, 1))
+                else:  # yosys emits bitwise NOT for $not cells
+                    v = a ^ z3.BitVecVal((1 << a.size()) - 1, a.size())
+            elif op == 'and':
+                v = self.val(args[0]) & self.val(args[1])
+            elif op == 'or':
+                v = self.val(args[0]) | self.val(args[1])
+            elif op == 'xor':
+                v = self.val(args[0]) ^ self.val(args[1])
+            elif op == 'eq':
+                v = z3.If(self.val(args[0]) == self.val(args[1]), z3.BitVecVal(1, 1), z3.BitVecVal(0, 1))
+            elif op == 'neq':
+                v = z3.If(self.val(args[0]) != self.val(args[1]), z3.BitVecVal(1, 1), z3.BitVecVal(0, 1))
+            elif op == 'ult':
+                v = z3.If(z3.ULT(self.val(args[0]), self.val(args[1])), z3.BitVecVal(1, 1), z3.BitVecVal(0, 1))
+            elif op == 'ulte':
+                v = z3.If(z3.ULE(self.val(args[0]), self.val(args[1])), z3.BitVecVal(1, 1), z3.BitVecVal(0, 1))
+            elif op == 'ugt':
+                v = z3.If(z3.UGT(self.val(args[0]), self.val(args[1])), z3.BitVecVal(1, 1), z3.BitVecVal(0, 1))
+            elif op == 'ugte':
+                v = z3.If(z3.UGE(self.val(args[0]), self.val(args[1])), z3.BitVecVal(1, 1), z3.BitVecVal(0, 1))
+            elif op in ('slt', 'sle', 'sgt', 'sge'):
+                a, b = self.val(args[0]), self.val(args[1])
+                mask = z3.BitVecVal((1 << (a.size() - 1)), a.size())
+                ax, bx = a ^ mask, b ^ mask
+                if op == 'slt':  cond = z3.ULT(ax, bx)
+                elif op == 'sle': cond = z3.ULT(ax, bx) | (a == b)
+                elif op == 'sgt': cond = z3.ULT(bx, ax)
+                else:             cond = z3.ULT(bx, ax) | (a == b)
+                v = z3.If(cond, z3.BitVecVal(1, 1), z3.BitVecVal(0, 1))
+            elif op == 'sll':
+                v = self.val(args[0]) << self.val(args[1])
+            elif op == 'srl':
+                v = z3.LShR(self.val(args[0]), self.val(args[1]))
+            elif op == 'sra':
+                a, b = self.val(args[0]), self.val(args[1])
+                w = a.size()
+                s = (a >> (w - 1)) != 0
+                lsr = a >> b
+                fill = z3.BitVecVal(0, w) - (z3.BitVecVal(1, w) << (w - b))
+                v = lsr | z3.If(s, fill, z3.BitVecVal(0, w))
+            elif op == 'redand':
+                a = self.val(args[0]); allones = (1 << a.size()) - 1
+                v = z3.If(a == allones, z3.BitVecVal(1, 1), z3.BitVecVal(0, 1))
+            elif op == 'redor':
+                v = z3.If(self.val(args[0]) != 0, z3.BitVecVal(1, 1), z3.BitVecVal(0, 1))
+            elif op == 'implies':
+                v = z3.If(z3.Or(self.val(args[0]) == 0, self.val(args[1]) != 0), z3.BitVecVal(1, 1), z3.BitVecVal(0, 1))
+            elif op == 'iff':
+                v = z3.If(self.val(args[0]) == self.val(args[1]), z3.BitVecVal(1, 1), z3.BitVecVal(0, 1))
+            elif op == 'bvcomp':
+                v = z3.If(self.val(args[0]) == self.val(args[1]), z3.BitVecVal(1, 1), z3.BitVecVal(0, 1))
+            else:
+                raise ValueError(f'unimplemented btor2 op {op!r} at id {eid}')
+        self.memo[eid] = v
         return v
-    def conn(self, c, name, width=None):
-        els = c['connections'][name]
-        if not els:
-            return z3.BitVecVal(0, width or 1)
-        v = z3.BitVecVal(0, 1)
-        n = 0
-        for kind, *rest in conn_bits(els):
-            b = z3.BitVecVal(rest[0], 1) if kind == 'c' else self.bit(rest[0], rest[1])
-            v = v | (z3.Extract(0, 0, b) << n)
-            n += 1
-        if n == 0:
-            return z3.BitVecVal(0, width or 1)
-        if v.size() < n:
-            v = z3.ZeroExt(n - v.size(), v)
-        if width and width < n:
-            v = z3.Extract(width - 1, 0, v)
-        elif width and width > n:
-            v = z3.ZeroExt(width - n, v)
-        return v
-    def cell_out(self, cname, port):
-        c = cells[cname]; t = c['type']
-        if t == '$ff':
-            return self.state_out[cname]
-        if t in ('$assert', '$cover'):
-            return z3.BitVecVal(0, 1)
-        A = lambda: self.conn(c, 'A')
-        B = lambda: self.conn(c, 'B')
-        one = z3.BitVecVal(1, 1)
-        if t == '$mux':
-            return z3.If(self.conn(c, 'S', 1) != 0, B(), A())
-        if t == '$pmux':
-            w = W(c, 'WIDTH', 1)
-            s = self.conn(c, 'S', 2)
-            a = self.conn(c, 'A', w)
-            return z3.If(s == 0, a, z3.If(s == 1, self.conn(c, 'B', w),
-                   z3.If(s == 2, self.conn(c, 'C', w), self.conn(c, 'D', w))))
-        if t == '$and': return z3.And(A(), B())
-        if t == '$or':  return z3.Or(A(), B())
-        if t == '$xor': return z3.Xor(A(), B())
-        if t == '$not': return z3.Not(A())
-        if t == '$logic_not':  return z3.If(A() == 0, one, z3.BitVecVal(0, 1))
-        if t == '$logic_and':  return z3.If(A() == 0, z3.BitVecVal(0, 1), one)
-        if t == '$logic_or':   return z3.If(z3.Or(A() != 0, B() != 0), one, z3.BitVecVal(0, 1))
-        if t == '$eq':   return z3.If(A() == B(), one, z3.BitVecVal(0, 1))
-        if t == '$eqx':  return z3.If(A() == B(), one, z3.BitVecVal(0, 1))
-        if t == '$ne':   return z3.If(A() != B(), one, z3.BitVecVal(0, 1))
-        if t == '$lt':   return z3.If(A() < B(), one, z3.BitVecVal(0, 1))
-        if t == '$le':   return z3.If(A() <= B(), one, z3.BitVecVal(0, 1))
-        if t == '$gt':   return z3.If(A() > B(), one, z3.BitVecVal(0, 1))
-        if t == '$ge':   return z3.If(A() >= B(), one, z3.BitVecVal(0, 1))
-        if t == '$add':  return A() + B()
-        if t == '$sub':  return A() - B()
-        if t == '$neg':  return -A()
-        if t == '$shift':  return z3.LShL(A(), B())
-        if t == '$shiftx': return z3.LShR(A(), B())
-        if t == '$reduce_and':  return z3.If(A() == 0, z3.BitVecVal(0, 1), one)
-        if t == '$reduce_or':   return z3.If(A() != 0, one, z3.BitVecVal(0, 1))
-        if t == '$reduce_bool': return z3.If(A() != 0, one, z3.BitVecVal(0, 1))
-        raise RuntimeError(f'unsupported cell {t}')
 
-ff_cells = [(cn, c) for cn, c in sorted(cells.items()) if c['type'] == '$ff']
-ff_width = {}
-for cn, c in ff_cells:
-    q = c['connections']['Q']
-    qid, qbi = (q[0], 0) if isinstance(q[0], int) else (q[0][0], q[0][1])
-    ff_width[cn] = wbits.get(qid, 1)
+def apply_init(solver, frame0):
+    for sid in states:
+        w = states[sid][0]
+        frame0.st[sid] = z3.BitVec(f'st_{sid}_0', w)
+        if sid in inits:
+            solver.add(frame0.st[sid] == frame0.val(inits[sid]))
+        else:
+            # power-on assumption: state without reset is zero at t=0
+            solver.add(frame0.st[sid] == 0)
 
-# named signals of interest for witness reporting
-interesting = ['running', 'done', 'fault', 'reason', 'run_ticks', 'stop',
-               'clear_execution', 'start', 'pin_oe', 'pin_value', 'reject_now', 'fire']
-sig_wires = {}
-for wid, nn in netnames.items():
-    nm = nn.get('name', '')
-    if nm in interesting and nm not in sig_wires:
-        try: wid_i = int(wid)
-        except (ValueError, TypeError): continue
-        sig_wires[nm] = (wid_i, nn.get('bits', 1))
+def apply_transition(solver, src, dst):
+    for sid, expr_id in nexts.items():
+        w = states[sid][0]
+        dst.st[sid] = z3.BitVec(f'st_{sid}_{dst.t}', w)
+        solver.add(dst.st[sid] == src.val(expr_id))
 
-def build_step(solver, env, state_vec):
-    env.state_out = dict(state_vec)
-    next_state = {}
-    for cn, c in ff_cells:
-        dconn = c['connections']['D']
-        w = ff_width[cn]
-        v = z3.BitVecVal(0, w)
-        n = 0
-        for kind, *rest in conn_bits(dconn):
-            if n >= w: break
-            b = z3.BitVecVal(rest[0], 1) if kind == 'c' else env.bit(rest[0], rest[1])
-            v = v | (z3.Extract(0, 0, b) << n)
-            n += 1
-        next_state[cn] = v
-    return next_state
-
-def assert_pred(env, label_set=None):
-    """list of (label, EN->A negation predicate) for asserts at this step"""
-    out = []
-    for lab, cn in assert_cells:
-        if label_set is not None and lab not in label_set: continue
-        c = cells[cn]
-        A = env.conn(c, 'A', 1)
-        en_el = c['connections'].get('EN')
-        EN = env.conn(c, 'EN', 1) if en_el else z3.BitVecVal(1, 1)
-        out.append((lab, z3.If(EN != 0, A == 0, z3.BoolVal(False))))
+def decode_trace(model, frames):
+    """evaluate output expressions across frames for a SAT model"""
+    out = {}
+    for nm, eid in outputs:
+        col = []
+        for f in frames:
+            v = model.eval(f.val(eid), model_completion=True)
+            try:
+                col.append(v.as_long())
+            except Exception:
+                col.append(None)
+        out[nm] = col
     return out
 
-def cover_pred(env, label):
-    for lab, cn in cover_cells:
-        if lab != label: continue
-        c = cells[cn]
-        A = env.conn(c, 'A', 1)
-        en_el = c['connections'].get('EN')
-        EN = env.conn(c, 'EN', 1) if en_el else z3.BitVecVal(1, 1)
-        return z3.And(EN != 0, A == 1)
-    raise KeyError(label)
 
-def new_state_vec(step):
-    return {cn: z3.BitVec(f'st_{cn}_{step}', ff_width[cn]) for cn, _ in ff_cells}
+def _bad_terms(frames, tmax, labels):
+    terms = []
+    for t in range(tmax):
+        for lb, eid in bads:
+            if labels is not None and lb not in labels:
+                continue
+            terms.append((t, lb, frames[t].val(eid) != 0))
+    return terms
 
-def bind_inputs(env, step):
-    for pname, pinfo in ports.items():
-        if pinfo['direction'] == 'input':
-            env.invals[pname] = z3.BitVec(f'in_{pname}_{step}', portwidth[pname])
 
-def bmc(n, mode='assert', cover_label=None):
+def bmc(n, labels=None):
     t0 = time.time()
-    solver = z3.Solver()
-    solver.set('timeout', TIMEOUT_MS)
-    envs = [Env() for _ in range(n)]
-    states = [new_state_vec(t) for t in range(n)]
-    for t in range(n):
-        bind_inputs(envs[t], t)
-    # init: all-zero power-on
-    for cn, _ in ff_cells:
-        solver.add(states[0][cn] == z3.BitVecVal(0, ff_width[cn]))
-    viol = []
-    for t in range(n):
-        ns = build_step(solver, envs[t], states[t])
-        for cn, v in ns.items():
-            if t + 1 < n:
-                solver.add(states[t + 1][cn] == v)
-        if mode == 'assert':
-            viol.extend([z3.If(pred, z3.BoolVal(True), z3.BoolVal(False)) for _, pred in assert_pred(envs[t])])
-        else:
-            viol.append(cover_pred(envs[t], cover_label))
-    if mode == 'assert':
-        # violation at any step
-        solver.add(z3.Or(viol)) if viol else solver.add(z3.BoolVal(False))
-    else:
-        solver.add(z3.Or(viol))
-    r = solver.check()
-    dt = time.time() - t0
-    if r == z3.unknown:
-        return {'status': 'unknown-timeout', 'time_s': round(dt, 1), 'bound': n}
-    if r == z3.unsat:
-        return {'status': 'pass' if mode == 'assert' else 'unreachable',
-                'time_s': round(dt, 1), 'bound': n}
-    mdl = solver.model()
-    # find first violating / reaching step
-    ev = Env()
-    trace = []
-    hit = -1
-    for t in range(n):
-        ev.val = {}; ev.invals = {}
-        # decode inputs from model
-        inp_vals = {}
-        for pname, pinfo in ports.items():
-            if pinfo['direction'] == 'input':
-                bv = z3.BitVec(f'in_{pname}_{t}', portwidth[pname])
-                e = mdl.evaluate(bv, model_completion=True)
-                inp_vals[pname] = e.as_long() if e.is_bv_value() else -1
-        # decode interesting signals
-        sigs = {}
-        for nm, (wid, w) in sig_wires.items():
-            b = envs[t].bit(wid, 0)
-            e = mdl.evaluate(b, model_completion=True)
-            sigs[nm] = e.as_long() if e.is_bv_value() else -1
-        # check pred at this step (recompute with model)
-        pred = None
-        if mode == 'assert':
-            for lab, pr in assert_pred(envs[t]):
-                e = mdl.evaluate(pr, model_completion=True)
-                if e.is_true():
-                    pred = lab; break
-        else:
-            e = mdl.evaluate(cover_pred(envs[t], cover_label), model_completion=True)
-            if e.is_true(): pred = cover_label
-        trace.append({'step': t, 'inputs': inp_vals, 'signals': sigs})
-        if pred is not None and hit < 0:
-            hit = t
-            trace[-1]['hit'] = pred
-            break
-    return {'status': 'cex' if mode == 'assert' else 'reachable',
-            'time_s': round(dt, 1), 'bound': n, 'hit_step': hit,
-            'trace': trace}
-
-def k_induction(k, label):
-    t0 = time.time()
-    def one_step(s0, s1, inp):
-        solver = z3.Solver()
-        solver.set('timeout', TIMEOUT_MS)
-        env = Env()
-        env.state_out = s0
-        bind_inputs(env, -1)  # inputs named in_-1
-        ns = build_step(solver, env, s0)
-        for cn, v in ns.items():
-            solver.add(s1[cn] == v)
-        return solver, env
-    # base case: k+1 steps from init, no violation before last, violation at last
     solver = z3.Solver(); solver.set('timeout', TIMEOUT_MS)
-    envs = [Env() for _ in range(k + 1)]
-    states = [new_state_vec(t) for t in range(k + 1)]
-    for t in range(k + 1): bind_inputs(envs[t], t)
-    for cn, _ in ff_cells:
-        solver.add(states[0][cn] == z3.BitVecVal(0, ff_width[cn]))
-    for t in range(k + 1):
-        ns = build_step(solver, envs[t], states[t])
-        for cn, v in ns.items():
-            if t + 1 <= k: solver.add(states[t + 1][cn] == v)
+    frames = [Frame(t) for t in range(n)]
+    apply_init(solver, frames[0])
+    for t in range(n - 1):
+        apply_transition(solver, frames[t], frames[t + 1])
+    terms = _bad_terms(frames, n, labels)
+    if terms:
+        solver.add(z3.Or([bt for _, _, bt in terms]))
+    res = solver.check()
+    dur = time.time() - t0
+    if res == z3.unknown:
+        return {'status': 'unknown-timeout', 'bound': n, 'sec': round(dur, 1)}
+    if res == z3.unsat:
+        return {'status': 'pass', 'bound': n, 'sec': round(dur, 1)}
+    model = solver.model()
+    viol = None
+    for (t, lb, bt) in terms:
+        if model.eval(bt, model_completion=True) == z3.BoolVal(True):
+            viol = (t, lb); break
+    inputs_trace = []
+    for f in frames:
+        row = {}
+        for (iid, w, nm) in inputs:
+            v = model.eval(f.val(iid), model_completion=True)
+            row[nm if nm else f'in_{iid}'] = v.as_long()
+        inputs_trace.append(row)
+    return {'status': 'cex', 'bound': n, 'sec': round(dur, 1),
+            'violation_at_frame': viol[0] if viol else None,
+            'violated': [viol[1]] if viol else [],
+            'inputs': inputs_trace,
+            'trace': decode_trace(model, frames)}
+
+
+def k_induction(k=1):
+    t0 = time.time()
+    out = {}
+    # base: k+1 frames from init; counterexample = some frame violates a bad
+    solver = z3.Solver(); solver.set('timeout', TIMEOUT_MS)
+    frames = [Frame(t) for t in range(k + 1)]
+    apply_init(solver, frames[0])
     for t in range(k):
-        for lab, pr in assert_pred(envs[t], {label}):
-            solver.add(z3.Not(pr))
-    for lab, pr in assert_pred(envs[k], {label}):
-        solver.add(pr)
-    rbase = solver.check()
-    tbase = time.time() - t0
-    # step case: arbitrary s0, s1; property holds at s0; transition; property must hold at s1
-    solver2 = z3.Solver(); solver2.set('timeout', TIMEOUT_MS)
-    env0 = Env(); env0.state_out = new_state_vec('s0')
-    bind_inputs(env0, -1)
-    ns0 = build_step(solver2, env0, env0.state_out)
-    s1 = new_state_vec('s1')
-    for cn, v in ns0.items():
-        solver2.add(s1[cn] == v)
-    for lab, pr in assert_pred(env0, {label}):
-        solver2.add(z3.Not(pr))  # property holds at s0
-    env1 = Env(); env1.state_out = s1
-    for lab, pr in assert_pred(env1, {label}):
-        solver2.add(z3.Not(pr))  # property must hold at s1
-    rstep = solver2.check()
-    dt = time.time() - t0
-    if rbase == z3.unknown or rstep == z3.unknown:
-        return {'status': 'unknown-timeout', 'time_s': round(dt, 1), 'k': k,
-                'base': str(rbase), 'step': str(rstep)}
-    if rbase == z3.unsat and rstep == z3.unsat:
-        return {'status': 'proven-unbounded', 'time_s': round(dt, 1), 'k': k}
-    if rstep == z3.unsat:
-        return {'status': 'base-fail' if rbase == z3.sat else 'inconclusive',
-                'time_s': round(dt, 1), 'k': k, 'base': str(rbase)}
-    # step SAT: check whether s0 actually satisfies the property (it must by
-    # construction — we forced it — so a SAT step case means the transition
-    # from a property-holding state can reach a violation: a REAL 1-step CEX)
-    return {'status': '1-step-cex', 'time_s': round(dt, 1), 'k': k,
-            'note': 'transition from a property-holding state reaches a violation in one step'}
+        apply_transition(solver, frames[t], frames[t + 1])
+    terms = _bad_terms(frames, k + 1, None)
+    if terms:
+        solver.add(z3.Or([bt for _, _, bt in terms]))
+    r = solver.check()
+    out['base'] = {'sat': r == z3.sat, 'unknown': r == z3.unknown}
+    if r == z3.unknown:
+        return {**out, 'status': 'unknown-timeout-base', 'sec': round(time.time() - t0, 1)}
+    if r == z3.sat:
+        model = solver.model()
+        t = None
+        for (tt, lb, bt) in terms:
+            if model.eval(bt, model_completion=True) == z3.BoolVal(True):
+                t = tt; break
+        out.update(status='cex-base', violation_at_frame=t, trace=decode_trace(model, frames),
+                   sec=round(time.time() - t0, 1))
+        return out
+    # step: arbitrary f0 -> f1; premise safe at f0, conclusion bad at f1
+    solver = z3.Solver(); solver.set('timeout', TIMEOUT_MS)
+    f0, f1 = Frame(1000), Frame(1001)
+    apply_transition(solver, f0, f1)
+    for lb, eid in bads:
+        solver.add(f0.val(eid) == 0)
+    step_terms = [f1.val(eid) != 0 for lb, eid in bads]
+    if step_terms:
+        solver.add(z3.Or(step_terms))
+    r = solver.check()
+    out['step'] = {'sat': r == z3.sat, 'unknown': r == z3.unknown}
+    if r == z3.unknown:
+        return {**out, 'status': 'unknown-timeout-step', 'sec': round(time.time() - t0, 1)}
+    if r == z3.sat:
+        out.update(status='not-proved', sec=round(time.time() - t0, 1))
+        return out
+    return {**out, 'status': 'proven-unbounded', 'k': k, 'sec': round(time.time() - t0, 1)}
+
 
 if __name__ == '__main__':
-    import os
-    os.makedirs(OUT, exist_ok=True)
+    mode = sys.argv[7] if len(sys.argv) > 7 else 'all'
+    label = sys.argv[8] if len(sys.argv) > 8 else None
     results = {}
-    for n in BMC_BOUNDS:
-        r = bmc(n, 'assert')
-        results[f'bmc-{n}'] = r
-        with open(f'{OUT}/bmc-{n}.json', 'w') as f: json.dump(r, f, indent=1)
-        print(f'bmc-{n}: {r["status"]} ({r.get("time_s")}s)', file=sys.stderr)
-        if r['status'] == 'cex':
-            break  # found a bug; larger bounds not needed
-    for lab, _ in cover_cells:
-        r = bmc(max(BMC_BOUNDS), 'cover', lab)
-        results[f'cover-{lab}'] = r
-        with open(f'{OUT}/cover-{lab}.json', 'w') as f: json.dump(r, f, indent=1)
-        print(f'cover-{lab}: {r["status"]} ({r.get("time_s")}s)', file=sys.stderr)
-    for lab, _ in assert_cells:
-        r = k_induction(KIND_K, lab)
-        results[f'ind-{lab}'] = r
-        with open(f'{OUT}/ind-{lab}.json', 'w') as f: json.dump(r, f, indent=1)
-        print(f'ind-{lab}: {r["status"]} ({r.get("time_s")}s)', file=sys.stderr)
-    with open(f'{OUT}/results.json', 'w') as f: json.dump(results, f, indent=1)
+    if mode in ('all', 'bmc'):
+        for n in BMC_BOUNDS:
+            r = bmc(n, {label} if label else None)
+            suffix = f'-{label}' if label else ''
+            key = f'bmc-{n}{suffix}'
+            results[key] = r
+            with open(f'{OUT}/{key}.json', 'w') as f:
+                json.dump(r, f, indent=1, default=str)
+            print(key, r['status'], r.get('sec'), r.get('violation_at_frame'), file=sys.stderr)
+    if mode in ('all', 'ind'):
+        r = k_induction(IND_K)
+        key = f'ind-{label}' if label else 'ind-all'
+        results[key] = r
+        with open(f'{OUT}/{key}.json', 'w') as f:
+            json.dump(r, f, indent=1, default=str)
+        print(key, r['status'], r.get('sec'), file=sys.stderr)
+    with open(f'{OUT}/results.json', 'w') as f:
+        json.dump(results, f, indent=1, default=str)
     print('DONE', file=sys.stderr)
