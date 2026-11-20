@@ -1561,3 +1561,9 @@ The enclosing tool block failed an assertion before these call sites. They are n
 - pi-durateam job bb6a3fde-5d34-4d5d-95a1-c03ca498ef43 finished 20/20 generations: best 14 (finalist 21b5eb4f…), minScore 16 not reached ("fresh finalist missed"). Job 4d8c398b (8 gens) plateaued at 12.
 - Independent local re-score of finalist: 14.0, dut-alive, hash matches. Finalist reaches run-terminal reasons 02 and 03 which the hand-crafted baseline stimulus (12 branches) does not. Remaining branches (statuses 5/7/11/13, state 8, full-run events) need coordinated multi-frame structure not discovered by mutation.
 - Evidence: evidence/G5/g501-redteam-evolution-2026-11-19/evidence-redteam/FINDINGS.md + artifacts. Baseline stimulus restored and re-scored 12.
+
+## 2026-11-20T00:04:41Z — G4.07 GATE CLOSED: owner accepted all recommendations; baseline-hw-v0.1 frozen at 57c21a7cb1eef068f5973191520fc33b270c0293
+- Owner in-session acceptance (2026-11-19): "i accept all recommendation" applied to owner-decision-packet-20261119.md.
+- freeze-decision-20261119.md records: G4 gate PASS; tag baseline-hw-v0.1 at 57c21a7cb1eef068f5973191520fc33b270c0293 (deviation from 8d8c519 documented: tag covers red-team + freeze record; baseline byte-identical, 140/140 re-verified at 2026-11-20T00:04:41Z); D1 accept; D2 accept; D3 CD-1 retired, 69.2233% = frozen PPA baseline; operation-config-contract promoted to v1.0 (content unchanged, sha 501a9b6e... valid); candidate-c/ASSEMBLER.md pinned (e5caf894...).
+- Open owner-only items (no recommendation offered): G3 acceptance + CD-1/CD-2 sign-off; G5.05 held-out protocol (post-freeze).
+- G5.02+ unblocked against baseline-hw-v0.1.
