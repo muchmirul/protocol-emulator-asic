@@ -2314,3 +2314,11 @@ Reconcile D05/V21 against the frozen B17 evidence and record draft gaps; no G5.0
 ## 2026-11-21T04:17:30Z — G5.04 traceability audit checkpoint (G504-20261121-must-traceability)
 
 `evidence/G5/g504-sensitivity-2026-11-21/traceability-2026-11-21/must-matrix.md` maps all 26 Musts to retained evidence and named limits, not 26 passes. The offline hash-bound UART re-decode shows MSB-first mismatch in the retained B16 fixture; B17 mode-0 SPI has 16 CS windows, and retained I²C clean NACK has no STOP. These findings qualify older fixture results without changing G4 acceptance or attributing the protocol fixture gaps to incapable RTL. D07 reset/STOP remains separate. G5.02 addendum reconciles the later historical watchdog validator and directed B17 fallback evidence, not a formal proof. No design, constants, gate states or protocol selection changed.
+
+## 2026-11-21T04:19:52Z — G5.02 input origin audit in flight (G502-20261121-input-origin-start)
+
+Read-only frozen inputs; reproduce Yosys export into scratch with metadata and tightly capped runtime to identify anonymous BTOR2 input origins. No solver sweep, frozen RTL change, project constant change or disposition.
+
+## 2026-11-21T04:30:50Z — G5.02 formal input provenance (G502-20261121-input-origin)
+
+Mapped 266/266 anonymous BTOR inputs to lowered X sites with canonical export identity; 259 mux consumers, seven alias-only entries. Provenance is not reachable masking. The archive elaborates a 128-byte core rather than the 256-byte B17 configuration. A capped directed core bench demonstrates the original `ab2` crosses RX count/ARM epochs and can fail without an RX overflow. See `evidence/G5/g502-formal-2026-11-19/origin-audit-2026-11-21/report.md`. No solver rerun, RTL/constant changes, or fallback approval.

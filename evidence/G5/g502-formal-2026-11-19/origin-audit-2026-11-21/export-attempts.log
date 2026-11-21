@@ -1,0 +1,18 @@
+Initial attempt: -v -x -i -ywmap in a single export. Exit 1; bare export completed first.
+ERROR: Assert `chunk.is_wire()' failed in backends/btor/btor.cc:171.
+
+Verified export: cd /home/dev/protocol-emulator-asic-qwen && /usr/bin/time -f 'wall_s=%e peak_rss_kib=%M' python3 -B evidence/G5/g502-formal-2026-11-19/origin-audit-2026-11-21/audit_origin.py /tmp/g502-origin-sd2lkq_h/repro2 > /tmp/g502-origin-sd2lkq_h/origin-map.json 2> /tmp/g502-origin-sd2lkq_h/origin-run2.log
+Exit: 0
+wall_s=4.23 peak_rss_kib=122516
+
+Yosys tail:
+
+20.1. Executing BMUXMAP pass.
+
+20.2. Executing DEMUXMAP pass.
+
+20.3. Executing BWMUXMAP pass.
+
+End of script. Logfile hash: 772634f0cb, CPU: user 3.74s system 0.04s, MEM: 78.36 MB peak
+Yosys 0.33 (git sha1 2584903a060)
+Time spent: 22% 6x opt_expr (0 sec), 13% 6x opt_clean (0 sec), ...

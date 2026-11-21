@@ -1673,3 +1673,7 @@ The previous kernel reported an interrupted cell; engineering writes/checks stop
 ## 2026-11-21T04:17:30Z — Traceability audit readback (G504-20261121-must-traceability)
 
 Both independent reviews landed and were archived, four parent-reviewed rows added, all 26 plan IDs and local artifact links verified, and the static trace audit exited 0. Retained evidence only; no newly simulated HDL or heavy work.
+
+## 2026-11-21T04:30:50Z — G5.02 provenance audit and projection (G502-20261121-input-origin)
+
+Retained failed annotation export and first JSON bit-ID assumption, then verified the corrected origin map. Independent source review and parent Icarus projection reproduced an RX assertion-epoch mistake at the 128-byte core interface. Heavy work remains paused.
