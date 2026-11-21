@@ -2366,3 +2366,7 @@ Follow the peer-limit audit: frozen integrated B17, unchanged normal UART RX ima
 ## 2026-11-21T05:11:30Z — UART no-start deadline missed in frozen B17 replay (G503-20261121-uart-no-start-deadline)
 
 `evidence/G5/g503-cdc-2026-11-21/uart-no-start-2026-11-21/report.md`: unchanged normal RX load remains RUN at +202,000 and +240,000 clocks from both accepted START-OK and actual core RUN. No RX, reason or OE; armed limit 1,048,574 was observed, not run to expiry. Tail wire STATUS confirms RUN at 240,033. All 21 reply CRCs and seven source hashes checked. Scoped loaded-control finding for REQ-009/016, separate from D07 reset/STOP/FAULT issues; no fix, release claim, heavy run or gate advance.
+
+## 2026-11-21T05:16:22Z — G5 progress reconciled and downstream authority checked (G5-20261121-progress-reconcile-downstream)
+
+`evidence/tracking/g5-progress-reconciliation-2026-11-21/report.md`: audited 11 existing G5 receipt files and 55 recorded heading checks across seven pages. Seven task result sections were missing because the old substring check matched `-start`; appended all seven and verified exact headings and intended artifact commits. Preserved earlier receipts and starts. Separate live audit of 17 G5.05–G7 cards and three stage pages found no evidence of downstream execution or owner disposition. No new simulation, physical work, gate decision or held-out choice.

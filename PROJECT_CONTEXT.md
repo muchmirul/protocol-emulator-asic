@@ -865,3 +865,7 @@ Scoped evidence only on unchanged B17 at the UART receive deadlines. G5.02 fallb
 ## 2026-11-21T05:11:30Z — G5.03 UART no-start deadline gap confirmed
 
 `evidence/G5/g503-cdc-2026-11-21/uart-no-start-2026-11-21/report.md`: frozen B17 with the retained normal RX load stays RUN past both sampled deadlines. No full expiry measured; OE stayed off. Owner review of loaded-control/workload correction separate from already-open D07 RTL/platform items. G5.02–G5.04 remain open, G5.05 unselected, heavy runs paused.
+
+## 2026-11-21T05:16:22Z — Progress tracking reconciled; G5.05–G7 not started
+
+`evidence/tracking/g5-progress-reconciliation-2026-11-21/report.md`: seven missing task completion notes appended and verified, all 55 audited headings now present. Downstream authority checklist is read-only. G5.02–G5.04 stay open; G5.05 waits for prerequisite disposition and owner selection. Heavy jobs remain paused.

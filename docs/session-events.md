@@ -1705,3 +1705,11 @@ Provenance and exact differences checked in capped simulations; retained nondisc
 ## 2026-11-21T05:11:30Z — Finalized interrupted UART evidence handoff (G503-20261121-uart-no-start-deadline)
 
 The capped UART replay finished before the user asked about the black screen. Resumed from the saved result without rerunning it; checked source/bench hashes and archived the explicit epoch, deadline and tail STATUS witnesses. The earlier hardware-health hold still applies to heavy jobs.
+
+## 2026-11-21T05:13:07Z — Progress readback and downstream audit in flight (G5-20261121-progress-reconcile-downstream-start)
+
+After the owner requested complete local and Notion tracking, checked the saved G5 markers against live pages. Archive the separate read-only G5.05–G7 review and the scope of the receipt check. No tests, approval, held-out selection, or gate change by this audit.
+
+## 2026-11-21T05:16:22Z — Exact Notion result reconciliation (G5-20261121-progress-reconcile-downstream)
+
+Corrected seven previously false-positive local receipts via append-only task notes and validated exact heading/commit pairs. Archived the independent downstream gate audit and scope in `evidence/tracking/g5-progress-reconciliation-2026-11-21`. No user settings, frozen files or gate statuses changed.
