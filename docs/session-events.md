@@ -1661,3 +1661,7 @@ The harness reported creating local memory `g504-b17-fault-injection-race-and-is
 ## 2026-11-21T04:03:49Z — Loader integrity test attempts (G504-20261121-image-validity)
 
 Initial source-path lookup, pre-reset monitor scope and STATUS decode errors were corrected and are retained in the attempt log. Verified clean/mutant/restore took 8.53 s, peaked at 18,488 KiB RSS, and used time/memory caps. No heavy jobs, tag, or RTL changes.
+
+## 2026-11-21T04:07:16Z — Capped SPI timing run (G504-20261121-spi-interior-timing)
+
+Archived independent read-only timing review and validated the exact predicted interior-edge discrepancy in three capped sequential simulations (1.46 s, 19,188 KiB peak RSS), plus verified the patch and restored source. No heavy solver/physical work, no held-out protocol selection and no gate status change.

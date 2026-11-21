@@ -1,0 +1,7 @@
+--- g2_c128.sv
++++ g2_c128.sv.mutant
+@@ -278 +278,3 @@
+-     phase_finish=old_gate_open&&(Now==(old_origin+{6'd0,selected_phase[47:32]}));
++     // Test-only: row 5 of the retained SPI mode-0 image, from 10/10 to 11/9.
++     phase_finish=old_gate_open&&(Now==(old_origin+{6'd0,selected_phase[47:32]}
++       + ((pc==8'h50 && selected_phase[47:32]==16'd10) ? (phase ? -22'd1 : 22'd1) : 22'd0)));

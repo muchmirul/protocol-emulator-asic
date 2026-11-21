@@ -817,3 +817,7 @@ B17 host no-progress timeout confirmed at exactly 65,536 eligible edges in selec
 ## 2026-11-21T04:03:49Z — G5.04 loader validity discrimination; still open
 
 `evidence/G5/g504-sensitivity-2026-11-21/image-validity-2026-11-21/report.md`: real invalid image test with clean rejection, a scratch checksum-guard bypass that reaches RUN/OE, and passing hash-verified restore. Timing and broader coverage remain open. G5.02 fallback and D07 owner decisions pending; G5.05 still owner-gated.
+
+## 2026-11-21T04:07:16Z — G5.04 timing sensitivity implemented; evidence review remains open
+
+`evidence/G5/g504-sensitivity-2026-11-21/spi-timing-2026-11-21/coverage-addendum.md`: native timing/branch/data/loader faults are now detected in selected cases. Same-terminal SPI fault escaped the legacy check but was caught by the independent pin calendar. D05/V21 traceability and broader gaps are still open, as are G5.02 fallback and D07 owner decisions. Baseline and G5.05 unchanged.

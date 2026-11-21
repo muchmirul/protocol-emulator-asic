@@ -2302,3 +2302,7 @@ Recorded `evidence/G5/g504-sensitivity-2026-11-21/native-faults-2026-11-21/repor
 ## 2026-11-21T04:03:49Z — G5.04 image-integrity negative control (G504-20261121-image-validity)
 
 `evidence/G5/g504-sensitivity-2026-11-21/image-validity-2026-11-21/report.md`: after a previously valid image, a complete replacement with wrong declared image CRC stayed invalid; COMMIT/ARM/START rejected and no RUN or OE observed. Removing only the CRC check in scratch B17 made the same image valid and able to run and drive pins; the named detector caught it. Original and restore matched. This is an integrated digital result for one invalidity class, not a gate or silicon pass. G5.04 stays open.
+
+## 2026-11-21T04:07:16Z — G5.04 same-terminal SPI timing detection (G504-20261121-spi-interior-timing)
+
+`evidence/G5/g504-sensitivity-2026-11-21/spi-timing-2026-11-21/report.md`: mode-0 scratch phase split delayed only SCK rises by one tick, with identical terminal, CSn calendar and data. The legacy checker passed the mutant; the new raw SCK assertion failed it and recovered on restored B17. All four fault categories have a selected native witness; D05/V21 evidence mapping and exclusions remain open. No frozen RTL or constants changed.

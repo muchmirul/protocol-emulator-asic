@@ -1,0 +1,7 @@
+Command: cd /home/dev/protocol-emulator-asic-qwen && /usr/bin/time -f 'wall_s=%e peak_rss_kib=%M' python3 -B evidence/G5/g504-sensitivity-2026-11-21/spi-timing-2026-11-21/run_spi_timing.py /tmp/g504-image-crc-fsg4plhg/spi-trial
+Tools: Icarus 12.0, Python 3.12.3
+Exit: 0
+clean first CS SCK: [124, 134, 144, 154, 164, 174, 184, 194, 204, 214, 224, 234, 244, 254, 264] named timing verdict: {'first_cs_sck_matches_10_10': True} legacy True
+mutant first CS SCK: [125, 134, 145, 154, 165, 174, 185, 194, 205, 214, 225, 234, 245, 254, 265] named timing verdict: {'first_cs_sck_matches_10_10': False} legacy True
+restored first CS SCK: [124, 134, 144, 154, 164, 174, 184, 194, 204, 214, 224, 234, 244, 254, 264] named timing verdict: {'first_cs_sck_matches_10_10': True} legacy True
+wall_s=1.46 peak_rss_kib=19188
