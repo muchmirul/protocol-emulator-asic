@@ -789,3 +789,11 @@ Evidence: evidence/G4/g406-hardening-2026-11-18/runtime-diagnosis-20261118T0743Z
 Current goal record b899d5a1 reports harness status error; project objective is
 not complete. Continue the user's goal without claiming a harness reset or G7
 completion. No remote push required. No new numerical/design constants changed.
+
+## Current handoff — 2026-11-21: G5.02 evidence qualified; G5.03 discrepancy open
+
+Active scope: evidence-only work against `baseline-hw-v0.1` at `57c21a7`. G4.07 was accepted by the owner; G5.01 is complete at evidence level (149/149). Notion remains the decision authority. This handoff supersedes historical “in flight” process and gate summaries above; it does not revise history or the frozen baseline.
+
+- G5.02 remains OPEN. At `4397c75`, independent review corrected live anonymous BTOR dependencies and limited all bounded formal outcomes to model diagnostics. Directed Icarus corroborated concurrent clear/stop priority. The proposed simulation/inspection fallback is in `evidence/G5/g502-formal-2026-11-19/review-2026-11-21/report.md`, pending review. No unbounded proof.
+- G5.03 remains OPEN. `evidence/G5/g503-cdc-2026-11-21/report.md` records timing arguments and a directed B17 integrated check. During driving RUN all three of reset, deselect and physical STOP leave OE asserted through the first sampled edge and clear it on the next; host ready returns after the fourth edge. This is an open RTL/contract discrepancy; the existing target is stronger. No platform-isolation or signed contract disposition is on file.
+- Continue read-only/small evidence checks against the frozen design. No heavy formal or physical jobs on this PC pending storage diagnosis and resource limits (`e17896d`). Consult the owner on the D07 reset/STOP decision before an RTL change or release qualification. G5.05 still requires G5.04 and owner protocol selection. G5 is not reviewed; G6/G7 not passed. Local Git only; Notion readback is recorded under `evidence/tracking/g5-qualification-2026-11-21/`.

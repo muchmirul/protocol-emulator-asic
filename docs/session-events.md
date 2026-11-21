@@ -1629,3 +1629,7 @@ Read-only method and gate reviews landed; parent reproduced the anonymous depend
 ## 2026-11-21T03:04:58Z — G5.03 integrated edge check (`G503-20261121-static-audit-start`)
 
 Independent source inventory returned; the small integrated Icarus check observed the reset/deselect/STOP OE edge discrepancy. First harness failure (wrong response drain count) and corrected result preserved separately. No change to frozen hardware, Notion Status, or heavy-job pause.
+
+## 2026-11-21T03:04:58Z — G5.02 harness correction requested (`G502-20261121-refine-request`)
+
+Request purpose: supersede any previous all-dead/sound-model handoff with the reproduced anonymous-input dependency audit and correct induction/cover scope; retain the heavy-job pause and the owner/D07 boundary. Source checkpoint `4397c75`. This is a request, not a completed refinement.
