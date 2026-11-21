@@ -2348,3 +2348,13 @@ Use capped integrated B17 RTL and an isolated one-site edge mutation; independen
 `evidence/G5/g504-sensitivity-2026-11-21/spi-sample-edge-2026-11-21/report.md`: 128 samples moved 10 ticks earlier using one scratch condition; all 16 READ_RX bytes wrong with identical CS/SCK, wire MOSI/rising MISO, terminal and valid host CRCs. Clean and restored match. Failed early anchors/condition retained. D05/V10 named example only, G5.04 open.
 
 Read-only G3 authority review at `evidence/tracking/g3-owner-receipt-review-2026-11-21/report.md`: G3 self-review and CD-1/CD-2 engineering rationale are recorded, but no separate owner acceptance/sign-off found; the G4 owner decision explicitly excludes them. Ask the owner to point to or record their G3 disposition.
+
+## 2026-11-21T04:59:12Z — UART receive sample-shift check in flight (G504-20261121-uart-sample-shift-start)
+
+Use a bounded, test-only B17 wrapper replay with one scoped receive scheduling mutation and unchanged loaded image and peer. Check raw receive samples, pin stimulus, wire RX and terminal independently. Earlier F1 peer-shift evidence remains distinct. No design change, physical work, or gate disposition.
+
+## 2026-11-21T05:04:04Z — UART sample-shift negative and peer-limit source audit (G504-20261121-uart-sample-shift)
+
+`evidence/G5/g504-sensitivity-2026-11-21/uart-sample-shift-2026-11-21/report.md`: same B17 image/peer across clean, +86-cycle receipt mutation and restored. Independent bit-center oracle sees 15/16 bytes wrong only in the mutant; equal terminals and valid CRC across 66 response frames. Preserve initial post-reset setup failure and 174-tick non-discriminating attempt. D05/V09 example only.
+
+`evidence/G5/g503-cdc-2026-11-21/timeout-bounds-2026-11-21/peer-limit-audit-2026-11-21.md` (G503-20261121-peer-limits): UART RX normal image programs a 1,048,574-tick global wait limit; static review predicts no-start misses both the 202,000-tick observation and nominal 12 ms completion bounds. Distinguish also unproven single-CS SPI deadline and I²C acquisition/stretch limits. No new G5.03 simulation in this record.

@@ -1,0 +1,16 @@
+sent[0]=8'h00;
+sent[1]=8'hff;
+sent[2]=8'ha5;
+sent[3]=8'h5a;
+sent[4]=8'h0f;
+sent[5]=8'hf0;
+sent[6]=8'h81;
+sent[7]=8'h7e;
+sent[8]=8'h3c;
+sent[9]=8'hc3;
+sent[10]=8'h55;
+sent[11]=8'haa;
+sent[12]=8'h01;
+sent[13]=8'hfe;
+sent[14]=8'h2d;
+sent[15]=8'hd2;

@@ -1,0 +1,17 @@
+# G5.04 — UART receive sample-shift sensitivity
+
+**G504-20261121-uart-sample-shift · 2026-11-21T05:04:04Z · G5.04 OPEN.** Frozen B17 TT user-module wrapper, the retained 256-byte F1-clean UART RX image and a single scratch RTL timing change. Bench drives the real wrapper's direct digital receive input; no extra sampled-pad register, no board or pad model.
+
+The fixed peer sends 16 adjacent 8N1 **MSB-first** bytes at 173 system ticks per cell, following the retained G4.01 peer-rate control. This matches the retained image convention, **not** the G1 LSB-first interoperability requirement. The bench records pin level and cell boundaries, pre-update accepted receive-shift bit and post-update RUN/OE. The Python oracle decodes bit centers separately from the shift monitor and compares the raw host READ_RX bytes; it separately checks accepted shifts against the piecewise-constant pin history and recomputes every reply CRC. Stimulus is driven on falling system edges and all shifts are sampled on rising edges. The three final runs use the same bench, same driven waveform, host requests, and loaded image.
+
+| Variant | First accepted sample | Host RX (hex) | Pin-center oracle |
+|---|---:|---|---|
+| Clean frozen B17 | 561 | `00ffa55a0ff0817e3cc355aa01fe2dd2` | Match |
+| Scratch +86 sample ticks | 647 | `01ff4bb51fe103fd7987ab5503fd5ba5` | **Mismatch (15/16)** |
+| Restored B17 | 561 | `00ffa55a0ff0817e3cc355aa01fe2dd2` | Match |
+
+The single scratch patch delays row `0x40`'s PHASE receive shift by 86 ticks (87→173 ticks within a 174-tick phase). All 128 observed mutant samples are 86 ticks later and land 2–9 system tick indices after the following peer cell's boundary. The first sample moves from tick 561 to 647 while the next cell begins at the falling edge after tick 645. Each byte changes to `(byte << 1) | 1` truncated to 8 bits: data from the following cell, then the high stop cell fills the last bit. `ff` is invariant to that displacement. All variants finish DONE `0x01` at 27,932 RUN ticks, TX=0/RX=16, with no sampled output drive during RUN and 22 valid response frames each. Only the copied core file differs in the mutant; all seven frozen source hashes match before and after, and the restored record equals clean. No frozen design constant changes.
+
+The first attempt incorrectly asserted OE known before driven reset. The second, with a 174-tick peer, exercised the delay but saw the old value at a same-index cell boundary (posedge capture before the following negedge launch), therefore **did not detect a data error**. Both outcomes are retained. Selecting a 173-tick peer for both positive and negative final controls separates those events rather than relying on process ordering. It is not a phase sweep.
+
+Run from the repo: `python3 -B evidence/G5/g504-sensitivity-2026-11-21/uart-sample-shift-2026-11-21/run_uart_sample_shift.py /tmp/<new-empty-dir>`. The sequential final triplet ran in 5.75 s with 18,600 KiB peak RSS (Icarus 12.0, Python 3.12.3); each subprocess was capped at 8 s / 512 MiB. [Runner](run_uart_sample_shift.py), [bench](tb_uart_sample_shift.sv), [results and failed attempts](results/), [machine verdict](results/observations.json). This adds one D05/V09 wrong-sample negative, separate from F1 peer perturbation and the prior host readback-bit mutation. It does not qualify G1 bit order, one-to-sixteen-byte coverage, stop-error behavior, full clock/phase/jitter or external timing, and does not close G5.04.

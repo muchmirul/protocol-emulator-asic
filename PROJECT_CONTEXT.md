@@ -849,3 +849,11 @@ Selected digital checker discrimination only, no frozen changes; G5.02 and D07 o
 ## 2026-11-21T04:57:04Z — G5.04 direct receive-edge negative; G3 owner gap identified
 
 `evidence/G5/g504-sensitivity-2026-11-21/spi-sample-edge-2026-11-21/report.md`: named mode-0 receive-edge check qualifies only one selected fixture. Pending G5.02 fallback or revised methodology and G5.03 D07 decision; G5.04 not closed, held-out not selected. G3 engineering PASS is self-review; separate owner acceptance and CD-1/CD-2 sign-off are not evidenced by the G4.07 acceptance. Heavy work remains paused.
+
+## 2026-11-21T04:59:12Z — G5.04 UART receive sample shift in flight
+
+Capped scratch checker discrimination only, plus parallel read-only G5.03 peer-limit review. No owner/freeze or gate changes.
+
+## 2026-11-21T05:04:04Z — UART sample-shift evidence and peer deadlines
+
+`evidence/G5/g504-sensitivity-2026-11-21/uart-sample-shift-2026-11-21/report.md` adds the selected wrong UART sample sensitivity negative; result not G1 interoperability. `evidence/G5/g503-cdc-2026-11-21/timeout-bounds-2026-11-21/peer-limit-audit-2026-11-21.md` identifies static UART no-start bound discrepancy and SPI/I²C workload gaps. G5.02 fallback and D07 decisions remain open, G5.04 not closed; no held-out selection.

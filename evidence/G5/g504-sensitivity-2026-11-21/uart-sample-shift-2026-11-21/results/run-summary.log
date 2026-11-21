@@ -1,0 +1,8 @@
+Command: cd /home/dev/protocol-emulator-asic-qwen && /usr/bin/time -f 'wall_s=%e peak_rss_kib=%M' python3 -B evidence/G5/g504-sensitivity-2026-11-21/uart-sample-shift-2026-11-21/run_uart_sample_shift.py /tmp/g504-uart-edge-8kjstf2s/final
+Tools: Icarus 12.0, Python 3.12.3
+Exit: 0
+clean first shift ticks: [561, 735, 909, 1083, 1257, 1431, 1605, 1779] host RX: 00ffa55a0ff0817e3cc355aa01fe2dd2 center oracle match: True
+mutant first shift ticks: [647, 821, 995, 1169, 1343, 1517, 1691, 1865] host RX: 01ff4bb51fe103fd7987ab5503fd5ba5 center oracle match: False
+restored first shift ticks: [561, 735, 909, 1083, 1257, 1431, 1605, 1779] host RX: 00ffa55a0ff0817e3cc355aa01fe2dd2 center oracle match: True
+wall_s=5.75 peak_rss_kib=18600
+Patch check against clean scratch source: exit 0

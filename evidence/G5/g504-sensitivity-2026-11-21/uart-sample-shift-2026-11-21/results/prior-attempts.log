@@ -1,0 +1,30 @@
+Command: cd /home/dev/protocol-emulator-asic-qwen && /usr/bin/time -f 'wall_s=%e peak_rss_kib=%M' python3 -B evidence/G5/g504-sensitivity-2026-11-21/uart-sample-shift-2026-11-21/run_uart_sample_shift.py /tmp/g504-uart-edge-8kjstf2s/attempt1
+Exit: 1
+Traceback (most recent call last):
+  File "/home/dev/protocol-emulator-asic-qwen/evidence/G5/g504-sensitivity-2026-11-21/uart-sample-shift-2026-11-21/run_uart_sample_shift.py", line 151, in <module>
+    main(Path(sys.argv[1]).resolve())
+  File "/home/dev/protocol-emulator-asic-qwen/evidence/G5/g504-sensitivity-2026-11-21/uart-sample-shift-2026-11-21/run_uart_sample_shift.py", line 134, in main
+    capped(d,'native','vvp',exe)
+  File "/home/dev/protocol-emulator-asic-qwen/evidence/G5/g504-sensitivity-2026-11-21/uart-sample-shift-2026-11-21/run_uart_sample_shift.py", line 33, in capped
+    subprocess.run(['timeout','8s','prlimit','--as=536870912','--',*map(str,args)],
+  File "/usr/lib/python3.12/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['timeout', '8s', 'prlimit', '--as=536870912', '--', 'vvp', '/tmp/g504-uart-edge-8kjstf2s/attempt1/clean/uart.vvp']' returned non-zero exit status 1.
+Command exited with non-zero status 1
+wall_s=0.13 peak_rss_kib=31200
+
+Command: cd /home/dev/protocol-emulator-asic-qwen && /usr/bin/time -f 'wall_s=%e peak_rss_kib=%M' python3 -B evidence/G5/g504-sensitivity-2026-11-21/uart-sample-shift-2026-11-21/run_uart_sample_shift.py /tmp/g504-uart-edge-8kjstf2s/attempt2
+Exit: 1
+clean first shift ticks: [561, 735, 909, 1083, 1257, 1431, 1605, 1779] host RX: 00ffa55a0ff0817e3cc355aa01fe2dd2 center oracle match: True
+Traceback (most recent call last):
+  File "/home/dev/protocol-emulator-asic-qwen/evidence/G5/g504-sensitivity-2026-11-21/uart-sample-shift-2026-11-21/run_uart_sample_shift.py", line 151, in <module>
+    main(Path(sys.argv[1]).resolve())
+  File "/home/dev/protocol-emulator-asic-qwen/evidence/G5/g504-sensitivity-2026-11-21/uart-sample-shift-2026-11-21/run_uart_sample_shift.py", line 137, in main
+    assert matches==(variant!='mutant'), obs['host_rx']
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: [0, 255, 165, 90, 15, 240, 129, 126, 60, 195, 85, 170, 1, 254, 45, 210]
+Command exited with non-zero status 1
+wall_s=3.77 peak_rss_kib=31484
+
+FATAL: /home/dev/protocol-emulator-asic-qwen/evidence/G5/g504-sensitivity-2026-11-21/uart-sample-shift-2026-11-21/tb_uart_sample_shift.sv:60: unexpected output drive on RX-only workload
+       Time: 26000  Scope: tb_uart_sample_shift

@@ -1693,3 +1693,11 @@ Three capped final replays validated with source hashes, wire readback and accep
 ## 2026-11-21T04:57:04Z — Local handoff refinement requested (G5-20261121-handoff-refinement-request)
 
 On the exposed auto-refinement instruction, queued a focused local update to `g502-model-audit-g503-b17-handoff` (verified digital open-drain result at `56701b7` / `76c6b83`; separate FAULT image-valid discrepancy). Existing G5.02/G5.03 blockers and authority preserved. Request observed, application not yet observed.
+
+## 2026-11-21T05:04:04Z — UART sample-shift replay and independent peer audit (G504-20261121-uart-sample-shift)
+
+Provenance and exact differences checked in capped simulations; retained nondiscriminating first peer-rate attempt. Independent G5.03 static review archived. No heavy test or status change.
+
+## 2026-11-21T05:04:04Z — Prior local refinement readback not visible (G5-20261121-handoff-refinement-readback-pending)
+
+`G5-20261121-handoff-refinement-request` was queued last turn. Current `refine.status()` is not pending/in-flight, but no applied-edit notification or readable local harness state was exposed through the current kernel. This is not a successful memory readback; canonical local/Notion engineering handoff at `56701b7` and `76c6b83` remains available. Reconcile when an applied result is visible.
