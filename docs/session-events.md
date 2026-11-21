@@ -1721,3 +1721,7 @@ The reconciliation at `38b9ee5` verified a recurring false-positive: substring m
 ## 2026-11-21T05:18:24Z — Exact Notion readback prompt created (G5-20261121-exact-notion-refinement-applied)
 
 An exposed `[self-refinement]` applied-edit notice records local prompt `asic-qwen-notion-exact-result-readback` (one prompt, exact standalone result heading and expected evidence in that section). This resolves the exact-readback refinement request recorded at `38b9ee5`/`573cf72`. Notification is the observed receipt; the current REPL search does not expose this local entry independently. No global setting, gate or design change.
+## 2026-11-21T17:53:53Z — Advisory receipt: owner-blockers confirmed
+
+Two advisors (`advisor-owner-blockers`, `advisor-next-steps`) agree: D07 A/B/C, G5.02 fallback sign-off, G5.05 selection, fault-image-valid, G3 CD-1/CD-2, and post-freeze host authorization are owner-only. File receipts under `/tmp/g502-advisor-13oe4ssf/`. G5.04 fetch-span does not close any gate. No gate, status or contract changed; baseline frozen at `57c21a7`.
+

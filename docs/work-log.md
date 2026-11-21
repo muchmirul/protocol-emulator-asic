@@ -2382,3 +2382,6 @@ Run a capped B17-identical 256-byte record-fetch unit diagnostic at the final 16
 ## 2026-11-21T17:31:40Z — G5.02 fallback and D07 platform check in flight
 
 Record the delegated G5.02 fallback as a choice of method, not a formal PASS. Pursue D07 option A on frozen B17: trace the integration boundary and test reset/deselect during a halted user clock, with a sampled-reset control. Small isolated simulation only; no heavy job or hardware change.
+## 2026-11-21T17:53:53Z — Advisory receipt: remaining items are owner-only
+
+Two read-only advisors confirmed the same six open items (D07 A/B/C, G5.05 hold-out selection, G5.02 fallback sign-off, fault-image-valid, G3 CD-1/CD-2, correct post-freeze host authorization). No item is agent-decidable. G5.04 fetch-span kills one unit-level bounds mutant only. Advisor reports preserved under `/tmp/g502-advisor-13oe4ssf/`. Repo clean; no status, gate or contract changed.
