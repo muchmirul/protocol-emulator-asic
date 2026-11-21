@@ -1,0 +1,20 @@
+Timestamp UTC: 2026-11-21T03:45:07Z
+Icarus Verilog version 12.0 (stable) ()
+Icarus Verilog runtime version 12.0 (stable) ()
+Python 3.12.3
+git version 2.43.0
+Compile (15 s / 512 MiB address space cap):
+cd /home/dev/protocol-emulator-asic-qwen && timeout 15s prlimit --as=536870912 -- iverilog -g2012 -s tb_timeout -I /tmp/g503-bounds-7mrdo44t -o /tmp/g503-bounds-7mrdo44t/tb_timeout.vvp evidence/G5/g503-cdc-2026-11-21/timeout-bounds-2026-11-21/tb_timeout.sv /home/dev/protocol-emulator-asic-g3-physical/g406-hardening-20261118/c128/src/tt_um_g3_c128_256.v /home/dev/protocol-emulator-asic-g3-physical/g406-hardening-20261118/c128/src/g303_nibble_host.sv /home/dev/protocol-emulator-asic-g3-physical/g406-hardening-20261118/c128/src/g2_c128.sv /home/dev/protocol-emulator-asic-g3-physical/g406-hardening-20261118/c128/src/g2_record_fetch.sv /home/dev/protocol-emulator-asic-g3-physical/g406-hardening-20261118/c128/src/g2_ac_scalar_decode.sv /home/dev/protocol-emulator-asic-g3-physical/g406-hardening-20261118/c128/src/g2_ac_serial_payload.sv /home/dev/protocol-emulator-asic-g3-physical/g406-hardening-20261118/c128/src/g2_ac_pins.sv
+Run (20 s / 512 MiB address space cap):
+/usr/bin/time -f 'wall_s=%e peak_kib=%M' timeout 20s prlimit --as=536870912 -- vvp /tmp/g503-bounds-7mrdo44t/tb_timeout.vvp
+Exit: 0
+IDLE no timeout at +65537
+REQUEST at +65535 still ready; accept at +65536 resets count
+REQUEST after last progress: blocks exactly at +65536 and ignores requests
+RECOVERY physical STOP restored framing; DISCOVER accepted
+RESPONSE valid at +65535; accept at +65536 resets count; after no progress blocks exactly at +65536
+START_PENDING final response nibble: no RUN; timeout at +65536 invalidates image and arm, OE=0
+CONTROL complete START reply enters RUN and drives P0
+PASS no-progress boundary checks
+evidence/G5/g503-cdc-2026-11-21/timeout-bounds-2026-11-21/tb_timeout.sv:127: $finish called at 19782876000 (1ps)
+wall_s=1.97 peak_kib=8444

@@ -805,3 +805,7 @@ Active scope: evidence-only work against `baseline-hw-v0.1` at `57c21a7`. G4.07 
 ## 2026-11-21T03:23:40Z — Current G5 handoff: review decisions pending
 
 D07 reset/STOP decision packet: `evidence/G5/g503-cdc-2026-11-21/d07-reset-stop-2026-11-21/proposal.md`. Recommended next disposition is evidence-only hold of B17 until the platform isolation path is verified. It does not settle first-edge physical STOP, reset-release CDC or the readiness bound. G5.02 fallback and G5.03 remain OPEN. G5.04 has qualified offline checker results in `evidence/G5/g504-sensitivity-2026-11-21/report.md`; no closure and no G5.05 protocol choice yet. Baseline, constants and gate state unchanged.
+
+## 2026-11-21T03:46:46Z — G5.03 timing qualification progressed; gate open
+
+B17 host no-progress timeout confirmed at exactly 65,536 eligible edges in selected integrated tests. The earlier 2M-core watchdog result is hash-matched to the B17 core, not full B17 retesting. Retained I²C fixtures do not establish 22,000 edges or the approximately 52.8 ms addressed workload; owner D07 reset/STOP disposition and unresolved timing/crossing items remain. Evidence: `evidence/G5/g503-cdc-2026-11-21/timeout-bounds-2026-11-21`. Heavy jobs paused, no baseline change.

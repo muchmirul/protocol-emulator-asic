@@ -1637,3 +1637,11 @@ Request purpose: supersede any previous all-dead/sound-model handoff with the re
 ## 2026-11-21T03:15:10Z — Observed G5 handoff refinement (G5-20261121-refinement-outcome)
 
 The harness reported creation of local memory `g502-model-audit-g503-b17-handoff`: the corrected G5.02 model qualification and G5.03 B17 timing discrepancy supersede stale handoffs. This is the outcome of the previously logged request; it does not confer new engineering evidence or owner approval. Checkpoints `4397c75` and `f680ada`.
+
+## 2026-11-21T03:45:07Z — G5.03 timeout follow-up (G503-20261121-host-timeout-boundary)
+
+Recorded the bounded B17 replay and watchdog source/hash audit. Test compiled with a 15 s wall cap and ran with a 20 s cap, both limited to 512 MiB address space. Measured about 2 s and 8.3 MiB peak RSS; no heavy job scheduled. Did not modify gate status or baseline.
+
+## 2026-11-21T03:46:46Z — Retained I²C evidence reviewed (G503-20261121-i2c-claim-reconciliation)
+
+Read-only worker reviewed the frozen core, fixture images and digital traces; parent reproduced the three image hashes, Fast SCL widths and missing STOP in s3's NACK path. No new DUT job for I²C. Historical test successes stay on record with narrower scope.
