@@ -1,0 +1,6 @@
+Command: cd /home/dev/protocol-emulator-asic-qwen && /usr/bin/time -f 'wall_s=%e peak_rss_kib=%M' python3 -B evidence/G5/g504-sensitivity-2026-11-21/image-validity-2026-11-21/run_image_validity.py /tmp/g504-image-crc-fsg4plhg/verified
+Exit: 0
+clean {'pre': {'runs': 0, 'drive_edges': 0}, 'bad': {'runs': 0, 'drive_edges': 0}, 'good': {'runs': 1, 'drive_edges': 29113}} []
+mutant {'pre': {'runs': 0, 'drive_edges': 0}, 'bad': {'runs': 1, 'drive_edges': 29113}, 'good': {'runs': 1, 'drive_edges': 29113}} ['bad_commit: unexpected response status', 'bad_status: unexpected state/flags/reason/accepted', 'bad_arm: unexpected response status', 'bad_start: unexpected response status', 'bad_terminal: unexpected state/flags/reason/accepted', 'bad phase: invalid image executed']
+restored {'pre': {'runs': 0, 'drive_edges': 0}, 'bad': {'runs': 0, 'drive_edges': 0}, 'good': {'runs': 1, 'drive_edges': 29113}} []
+wall_s=8.53 peak_rss_kib=18488

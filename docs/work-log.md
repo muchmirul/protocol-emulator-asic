@@ -2298,3 +2298,7 @@ Independent review and parent read-only reproduction show the retained I²C stre
 ## 2026-11-21T03:55:24Z — G5.04 native branch/data fault injection (G504-20261121-native-branch-data)
 
 Recorded `evidence/G5/g504-sensitivity-2026-11-21/native-faults-2026-11-21/report.md`. Independent digital cases exercised both I²C ACK/NACK polarities with a swapped branch successor, and UART READ_RX with a one-bit host capture error. All three clean and restored cases passed; each faulty case was rejected for its named failure. All 213 raw response frame CRCs validated; the data mutant changed the valid CRC value but did not change terminal or digital pad timing. Preserved the harness race and inter-case bus-state failures before the passing isolated runs. G5.04 remains open for timing, valid-gate and other coverage. No design, constant, gate or held-out selection changes.
+
+## 2026-11-21T04:03:49Z — G5.04 image-integrity negative control (G504-20261121-image-validity)
+
+`evidence/G5/g504-sensitivity-2026-11-21/image-validity-2026-11-21/report.md`: after a previously valid image, a complete replacement with wrong declared image CRC stayed invalid; COMMIT/ARM/START rejected and no RUN or OE observed. Removing only the CRC check in scratch B17 made the same image valid and able to run and drive pins; the named detector caught it. Original and restore matched. This is an integrated digital result for one invalidity class, not a gate or silicon pass. G5.04 stays open.

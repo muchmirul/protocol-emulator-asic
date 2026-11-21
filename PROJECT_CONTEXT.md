@@ -813,3 +813,7 @@ B17 host no-progress timeout confirmed at exactly 65,536 eligible edges in selec
 ## 2026-11-21T03:55:24Z — G5.04 native checker sensitivity advanced; remains open
 
 `evidence/G5/g504-sensitivity-2026-11-21/native-faults-2026-11-21/report.md`: native wrong I²C branch and data-only UART host readback mutation rejected, with independent PC/peer/data witnesses; clean/restored controls matched. Pending timing/valid-gate and broader coverage mapping. G5.02 fallback review and G5.03 D07 pending; G5.05 not selected. Frozen B17 unchanged. Heavy jobs still paused.
+
+## 2026-11-21T04:03:49Z — G5.04 loader validity discrimination; still open
+
+`evidence/G5/g504-sensitivity-2026-11-21/image-validity-2026-11-21/report.md`: real invalid image test with clean rejection, a scratch checksum-guard bypass that reaches RUN/OE, and passing hash-verified restore. Timing and broader coverage remain open. G5.02 fallback and D07 owner decisions pending; G5.05 still owner-gated.

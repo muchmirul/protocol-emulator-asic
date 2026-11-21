@@ -1653,3 +1653,11 @@ Independent review completed; parent reproduced both branch outcomes and isolate
 ## 2026-11-21T03:57:15Z — Verify native evidence packaging (G504-20261121-patch-packaging)
 
 Initial staged whitespace check flagged context-only blank lines in the branch patches. Re-exported zero-context diffs, reran the same nine capped cases, and matched the previous observation receipt exactly. All three retained diffs pass `git apply --check --unidiff-zero -p0` against the corresponding scratch originals. The frozen files and archived native results were not changed by patch validation.
+
+## 2026-11-21T04:03:49Z — G5.04 memory refinement outcome (G504-20261121-refinement-outcome)
+
+The harness reported creating local memory `g504-b17-fault-injection-race-and-isolation` after the prior request. It records falling-edge stimulus, holding it through rising-edge updates, fresh reset per polarity, named failure witnesses and hash-verified restores from `6b8f8b3`. The first local memory lookup failed because this REPL has no implicit local state path; the structured creation notice is the record, not a second creation. No project scope or approval changed.
+
+## 2026-11-21T04:03:49Z — Loader integrity test attempts (G504-20261121-image-validity)
+
+Initial source-path lookup, pre-reset monitor scope and STATUS decode errors were corrected and are retained in the attempt log. Verified clean/mutant/restore took 8.53 s, peaked at 18,488 KiB RSS, and used time/memory caps. No heavy jobs, tag, or RTL changes.

@@ -1,0 +1,46 @@
+Attempt 1: wrong repository parent, no simulation.
+Traceback (most recent call last):
+  File "/home/dev/protocol-emulator-asic-qwen/evidence/G5/g504-sensitivity-2026-11-21/image-validity-2026-11-21/run_image_validity.py", line 179, in <module>
+    main(Path(sys.argv[1]).resolve())
+  File "/home/dev/protocol-emulator-asic-qwen/evidence/G5/g504-sensitivity-2026-11-21/image-validity-2026-11-21/run_image_validity.py", line 125, in main
+    assert sha(FREEZE) == 'ca9f768f07dd85534beb9587417f84092f8996d705b84d77f17b331c2bb89f82'
+           ^^^^^^^^^^^
+  File "/home/dev/protocol-emulator-asic-qwen/evidence/G5/g504-sensitivity-2026-11-21/image-validity-2026-11-21/run_image_validity.py", line 22, in sha
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+                          ^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/pathlib.py", line 1021, in read_bytes
+    with self.open(mode='rb') as f:
+         ^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/pathlib.py", line 1015, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/home/dev/evidence/G4/g407-freeze-20261118/freeze-manifest.json'
+Command exited with non-zero status 1
+wall_s=0.09 peak_rss_kib=31212
+
+Attempt 2: checker counted pre-reset unknown OE and assumed the byte-aligned STATUS layout.
+Traceback (most recent call last):
+  File "/home/dev/protocol-emulator-asic-qwen/evidence/G5/g504-sensitivity-2026-11-21/image-validity-2026-11-21/run_image_validity.py", line 179, in <module>
+    main(Path(sys.argv[1]).resolve())
+  File "/home/dev/protocol-emulator-asic-qwen/evidence/G5/g504-sensitivity-2026-11-21/image-validity-2026-11-21/run_image_validity.py", line 157, in main
+    errors = classify(responses, phases)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/dev/protocol-emulator-asic-qwen/evidence/G5/g504-sensitivity-2026-11-21/image-validity-2026-11-21/run_image_validity.py", line 106, in classify
+    assert phases['pre'] == {'runs':0,'drive_edges':0}
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError
+Command exited with non-zero status 1
+wall_s=2.27 peak_rss_kib=31324
+
+Attempt 3: STATUS accepted-byte field still shifted eight bits too far.
+Traceback (most recent call last):
+  File "/home/dev/protocol-emulator-asic-qwen/evidence/G5/g504-sensitivity-2026-11-21/image-validity-2026-11-21/run_image_validity.py", line 187, in <module>
+    main(Path(sys.argv[1]).resolve())
+  File "/home/dev/protocol-emulator-asic-qwen/evidence/G5/g504-sensitivity-2026-11-21/image-validity-2026-11-21/run_image_validity.py", line 179, in main
+    assert not errors, (kind,errors)
+           ^^^^^^^^^^
+AssertionError: ('clean', ['original_ready: unexpected state/flags/reason/accepted', 'replacement_load: unexpected state/flags/reason/accepted', 'bad_status: unexpected state/flags/reason/accepted', 'bad_terminal: unexpected state/flags/reason/accepted', 'good_terminal: unexpected state/flags/reason/accepted'])
+Command exited with non-zero status 1
+wall_s=2.27 peak_rss_kib=31392
+
+Final: start counting after sampled reset/release; decode actual packed B17 STATUS with accepted-byte offset 44.
