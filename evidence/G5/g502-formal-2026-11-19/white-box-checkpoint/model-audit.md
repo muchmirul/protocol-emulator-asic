@@ -95,3 +95,7 @@ intermediate frames; the previous single-step step was the weakest form).
   (`sweep-logs/safety-ab1-b50/`). Both recorded as infeasible-on-host, not pass.
   A bound-15 attempt is planned after the cover batch.
 
+
+## 2026-11-21T03:04:58Z — Independent review correction (`G502-20261121-evidence-qualification`)
+
+The live successor is `review-2026-11-21/report.md`. The original notes above are historical. The reproducible operand walk finds 259/266 anonymous inputs in assertion/output cones through state (38 directly in bad cones); §1's all-dead/model-sound finding is retracted. Forced-zero omitted init is an assumption. Old cover-assert verdicts are invalid; the corrected covers reach only a fault witness within 10 model frames. Only k=1 is ordinary induction; longer experiments lack intermediate hypotheses. The stop/clear coincidence is corroborated by a race-free directed simulation, not a full trace replay. No solver-derived bounded RTL pass or proof is accepted, no heavy rerun, and G5.02 remains open with a simulation/inspection fallback proposed for review.

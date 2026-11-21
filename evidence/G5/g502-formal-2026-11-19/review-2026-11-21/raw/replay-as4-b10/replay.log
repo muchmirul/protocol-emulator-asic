@@ -1,0 +1,7 @@
+iverilog -g2012 -o replay.vvp tb_replay.sv g2_ac_pins.sv g2_ac_scalar_decode.sv g2_ac_serial_payload.sv g2_c128.sv g2_record_fetch.sv
+
+FRAME8 running=0 reason=00 done=0 fault=0 w_stop=1 w_clear=1
+stop_safe=0
+as4_v1.0  = 0  (0 = VIOLATED, reproduces cex)
+as4_v1.1  = 1  (1 = HOLDS, fix validated)
+/home/dev/.local/share/g502-formal/replay-as4-b10/tb_replay.sv:59: $finish called at 26000000000000 (1ps)
