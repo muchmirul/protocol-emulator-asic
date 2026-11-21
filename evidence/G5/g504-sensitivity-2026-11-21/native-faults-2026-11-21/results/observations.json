@@ -1,0 +1,508 @@
+{
+  "branch-i2cack-clean": {
+    "source_sha256": {
+      "tt_um_g3_c128_256.v": "d205a9e07bcdcb10cbcb5b8ca8a1858bf57e0c98105be934d1c06a2e6b26a751",
+      "g303_nibble_host.sv": "5d9b29037c153e718d553506e7579ceac16d752f86402f229dcf5d8472181e10",
+      "g2_c128.sv": "1ff81bd578b7334f0573c4c83f8de8d17367d7932b4acc80924ac247ee89a253",
+      "g2_record_fetch.sv": "197b805d23d834724d05fde53a02679e79c5635fc63e7b20d31e87be57815150",
+      "g2_ac_scalar_decode.sv": "a7c3c95166c83d1dea9d067e2cadf1fdf7cc4369b8b5f895196ae9c62394b7e4",
+      "g2_ac_serial_payload.sv": "647f631c7a39e278e787f81fd95ab49093946767b72924be250293c6135acf84",
+      "g2_ac_pins.sv": "00c2aee19a1d8e23af1893825e36dc217cda977d7ff1d99c5d750587029d19f4"
+    },
+    "bench_sha256": "93baa865976cac17cb0baea7f0bb43f2903671eb24a47040d06dac351ced26da",
+    "legacy": {
+      "pass": true,
+      "errors": [],
+      "frames": 23,
+      "runs": 1,
+      "crc_bad": 0
+    },
+    "witness": {
+      "frames_recomputed": 23,
+      "rx": [],
+      "digital_pin_events_sha256": "966c03aa285da099b5fb2a32ad9fd9e67a5c27e2bd3315b62f5efea9db73b97a",
+      "digital_pin_event_count": 77,
+      "pcs": [
+        "90"
+      ],
+      "cap": [
+        [
+          "i2cack",
+          "0",
+          "05"
+        ]
+      ],
+      "ack": [
+        [
+          "i2cack",
+          "0",
+          "0"
+        ]
+      ],
+      "stops": [
+        [
+          "i2cack",
+          "1"
+        ]
+      ],
+      "terminals": [
+        [
+          "run_i2cack",
+          "676",
+          "01"
+        ]
+      ]
+    }
+  },
+  "branch-i2cack-mutant": {
+    "source_sha256": {
+      "tt_um_g3_c128_256.v": "d205a9e07bcdcb10cbcb5b8ca8a1858bf57e0c98105be934d1c06a2e6b26a751",
+      "g303_nibble_host.sv": "5d9b29037c153e718d553506e7579ceac16d752f86402f229dcf5d8472181e10",
+      "g2_c128.sv": "1ff81bd578b7334f0573c4c83f8de8d17367d7932b4acc80924ac247ee89a253",
+      "g2_record_fetch.sv": "197b805d23d834724d05fde53a02679e79c5635fc63e7b20d31e87be57815150",
+      "g2_ac_scalar_decode.sv": "5809b6cc76cab1ba0288a1f28869693b30690aa24e66d6d9a80505fbe680f39d",
+      "g2_ac_serial_payload.sv": "647f631c7a39e278e787f81fd95ab49093946767b72924be250293c6135acf84",
+      "g2_ac_pins.sv": "00c2aee19a1d8e23af1893825e36dc217cda977d7ff1d99c5d750587029d19f4"
+    },
+    "bench_sha256": "93baa865976cac17cb0baea7f0bb43f2903671eb24a47040d06dac351ced26da",
+    "legacy": {
+      "pass": false,
+      "errors": [
+        "segment run_i2cack: STATUS ticks=596 expected=676 (B17 wire check)",
+        "run_i2cack ticks: actual=596 expected=676 (must_detect: deviation recorded)",
+        "run_i2cack reason: actual=02 expected=01",
+        "pin p_i2cack raw: actual=11111101 expected=11111111"
+      ],
+      "frames": 23,
+      "runs": 1,
+      "crc_bad": 0
+    },
+    "witness": {
+      "frames_recomputed": 23,
+      "rx": [],
+      "digital_pin_events_sha256": "600c149399f6ab2b83001df0720b174419c7d90f7347f5c91cf23b5e36c4c630",
+      "digital_pin_event_count": 62,
+      "pcs": [
+        "e0"
+      ],
+      "cap": [
+        [
+          "i2cack",
+          "0",
+          "05"
+        ]
+      ],
+      "ack": [
+        [
+          "i2cack",
+          "0",
+          "0"
+        ]
+      ],
+      "stops": [],
+      "terminals": [
+        [
+          "run_i2cack",
+          "596",
+          "02"
+        ]
+      ]
+    }
+  },
+  "branch-i2cack-restored": {
+    "source_sha256": {
+      "tt_um_g3_c128_256.v": "d205a9e07bcdcb10cbcb5b8ca8a1858bf57e0c98105be934d1c06a2e6b26a751",
+      "g303_nibble_host.sv": "5d9b29037c153e718d553506e7579ceac16d752f86402f229dcf5d8472181e10",
+      "g2_c128.sv": "1ff81bd578b7334f0573c4c83f8de8d17367d7932b4acc80924ac247ee89a253",
+      "g2_record_fetch.sv": "197b805d23d834724d05fde53a02679e79c5635fc63e7b20d31e87be57815150",
+      "g2_ac_scalar_decode.sv": "a7c3c95166c83d1dea9d067e2cadf1fdf7cc4369b8b5f895196ae9c62394b7e4",
+      "g2_ac_serial_payload.sv": "647f631c7a39e278e787f81fd95ab49093946767b72924be250293c6135acf84",
+      "g2_ac_pins.sv": "00c2aee19a1d8e23af1893825e36dc217cda977d7ff1d99c5d750587029d19f4"
+    },
+    "bench_sha256": "93baa865976cac17cb0baea7f0bb43f2903671eb24a47040d06dac351ced26da",
+    "legacy": {
+      "pass": true,
+      "errors": [],
+      "frames": 23,
+      "runs": 1,
+      "crc_bad": 0
+    },
+    "witness": {
+      "frames_recomputed": 23,
+      "rx": [],
+      "digital_pin_events_sha256": "966c03aa285da099b5fb2a32ad9fd9e67a5c27e2bd3315b62f5efea9db73b97a",
+      "digital_pin_event_count": 77,
+      "pcs": [
+        "90"
+      ],
+      "cap": [
+        [
+          "i2cack",
+          "0",
+          "05"
+        ]
+      ],
+      "ack": [
+        [
+          "i2cack",
+          "0",
+          "0"
+        ]
+      ],
+      "stops": [
+        [
+          "i2cack",
+          "1"
+        ]
+      ],
+      "terminals": [
+        [
+          "run_i2cack",
+          "676",
+          "01"
+        ]
+      ]
+    }
+  },
+  "branch-i2cnk-clean": {
+    "source_sha256": {
+      "tt_um_g3_c128_256.v": "d205a9e07bcdcb10cbcb5b8ca8a1858bf57e0c98105be934d1c06a2e6b26a751",
+      "g303_nibble_host.sv": "5d9b29037c153e718d553506e7579ceac16d752f86402f229dcf5d8472181e10",
+      "g2_c128.sv": "1ff81bd578b7334f0573c4c83f8de8d17367d7932b4acc80924ac247ee89a253",
+      "g2_record_fetch.sv": "197b805d23d834724d05fde53a02679e79c5635fc63e7b20d31e87be57815150",
+      "g2_ac_scalar_decode.sv": "a7c3c95166c83d1dea9d067e2cadf1fdf7cc4369b8b5f895196ae9c62394b7e4",
+      "g2_ac_serial_payload.sv": "647f631c7a39e278e787f81fd95ab49093946767b72924be250293c6135acf84",
+      "g2_ac_pins.sv": "00c2aee19a1d8e23af1893825e36dc217cda977d7ff1d99c5d750587029d19f4"
+    },
+    "bench_sha256": "c2d848484e784320b8d0ae552147d2544e9980c9cb4056a87cd3d6113f7b268b",
+    "legacy": {
+      "pass": true,
+      "errors": [],
+      "frames": 23,
+      "runs": 1,
+      "crc_bad": 0
+    },
+    "witness": {
+      "frames_recomputed": 23,
+      "rx": [],
+      "digital_pin_events_sha256": "e58baeed5c1907a2db0d31046a8d2304d7e2bb52fa11d907547e326b143913fa",
+      "digital_pin_event_count": 61,
+      "pcs": [
+        "e0"
+      ],
+      "cap": [
+        [
+          "i2cnk",
+          "0",
+          "05"
+        ]
+      ],
+      "ack": [
+        [
+          "i2cnk",
+          "0",
+          "1"
+        ]
+      ],
+      "stops": [],
+      "terminals": [
+        [
+          "run_i2cnk",
+          "596",
+          "02"
+        ]
+      ]
+    }
+  },
+  "branch-i2cnk-mutant": {
+    "source_sha256": {
+      "tt_um_g3_c128_256.v": "d205a9e07bcdcb10cbcb5b8ca8a1858bf57e0c98105be934d1c06a2e6b26a751",
+      "g303_nibble_host.sv": "5d9b29037c153e718d553506e7579ceac16d752f86402f229dcf5d8472181e10",
+      "g2_c128.sv": "1ff81bd578b7334f0573c4c83f8de8d17367d7932b4acc80924ac247ee89a253",
+      "g2_record_fetch.sv": "197b805d23d834724d05fde53a02679e79c5635fc63e7b20d31e87be57815150",
+      "g2_ac_scalar_decode.sv": "5809b6cc76cab1ba0288a1f28869693b30690aa24e66d6d9a80505fbe680f39d",
+      "g2_ac_serial_payload.sv": "647f631c7a39e278e787f81fd95ab49093946767b72924be250293c6135acf84",
+      "g2_ac_pins.sv": "00c2aee19a1d8e23af1893825e36dc217cda977d7ff1d99c5d750587029d19f4"
+    },
+    "bench_sha256": "c2d848484e784320b8d0ae552147d2544e9980c9cb4056a87cd3d6113f7b268b",
+    "legacy": {
+      "pass": false,
+      "errors": [
+        "segment run_i2cnk: STATUS ticks=676 expected=596 (B17 wire check)",
+        "run_i2cnk ticks: actual=676 expected=596 (must_detect: deviation recorded)",
+        "run_i2cnk reason: actual=01 expected=02"
+      ],
+      "frames": 23,
+      "runs": 1,
+      "crc_bad": 0
+    },
+    "witness": {
+      "frames_recomputed": 23,
+      "rx": [],
+      "digital_pin_events_sha256": "2725866a14f8fa57f3e4d053ceaea2accacb7be414498ef9f02da847f7d71175",
+      "digital_pin_event_count": 75,
+      "pcs": [
+        "90"
+      ],
+      "cap": [
+        [
+          "i2cnk",
+          "0",
+          "05"
+        ]
+      ],
+      "ack": [
+        [
+          "i2cnk",
+          "0",
+          "1"
+        ]
+      ],
+      "stops": [
+        [
+          "i2cnk",
+          "1"
+        ]
+      ],
+      "terminals": [
+        [
+          "run_i2cnk",
+          "676",
+          "01"
+        ]
+      ]
+    }
+  },
+  "branch-i2cnk-restored": {
+    "source_sha256": {
+      "tt_um_g3_c128_256.v": "d205a9e07bcdcb10cbcb5b8ca8a1858bf57e0c98105be934d1c06a2e6b26a751",
+      "g303_nibble_host.sv": "5d9b29037c153e718d553506e7579ceac16d752f86402f229dcf5d8472181e10",
+      "g2_c128.sv": "1ff81bd578b7334f0573c4c83f8de8d17367d7932b4acc80924ac247ee89a253",
+      "g2_record_fetch.sv": "197b805d23d834724d05fde53a02679e79c5635fc63e7b20d31e87be57815150",
+      "g2_ac_scalar_decode.sv": "a7c3c95166c83d1dea9d067e2cadf1fdf7cc4369b8b5f895196ae9c62394b7e4",
+      "g2_ac_serial_payload.sv": "647f631c7a39e278e787f81fd95ab49093946767b72924be250293c6135acf84",
+      "g2_ac_pins.sv": "00c2aee19a1d8e23af1893825e36dc217cda977d7ff1d99c5d750587029d19f4"
+    },
+    "bench_sha256": "c2d848484e784320b8d0ae552147d2544e9980c9cb4056a87cd3d6113f7b268b",
+    "legacy": {
+      "pass": true,
+      "errors": [],
+      "frames": 23,
+      "runs": 1,
+      "crc_bad": 0
+    },
+    "witness": {
+      "frames_recomputed": 23,
+      "rx": [],
+      "digital_pin_events_sha256": "e58baeed5c1907a2db0d31046a8d2304d7e2bb52fa11d907547e326b143913fa",
+      "digital_pin_event_count": 61,
+      "pcs": [
+        "e0"
+      ],
+      "cap": [
+        [
+          "i2cnk",
+          "0",
+          "05"
+        ]
+      ],
+      "ack": [
+        [
+          "i2cnk",
+          "0",
+          "1"
+        ]
+      ],
+      "stops": [],
+      "terminals": [
+        [
+          "run_i2cnk",
+          "596",
+          "02"
+        ]
+      ]
+    }
+  },
+  "data-clean": {
+    "source_sha256": {
+      "tt_um_g3_c128_256.v": "d205a9e07bcdcb10cbcb5b8ca8a1858bf57e0c98105be934d1c06a2e6b26a751",
+      "g303_nibble_host.sv": "5d9b29037c153e718d553506e7579ceac16d752f86402f229dcf5d8472181e10",
+      "g2_c128.sv": "1ff81bd578b7334f0573c4c83f8de8d17367d7932b4acc80924ac247ee89a253",
+      "g2_record_fetch.sv": "197b805d23d834724d05fde53a02679e79c5635fc63e7b20d31e87be57815150",
+      "g2_ac_scalar_decode.sv": "a7c3c95166c83d1dea9d067e2cadf1fdf7cc4369b8b5f895196ae9c62394b7e4",
+      "g2_ac_serial_payload.sv": "647f631c7a39e278e787f81fd95ab49093946767b72924be250293c6135acf84",
+      "g2_ac_pins.sv": "00c2aee19a1d8e23af1893825e36dc217cda977d7ff1d99c5d750587029d19f4"
+    },
+    "bench_sha256": "6f93b5ec79e7e08c768862f4cdc4b14719e5889398205b36c67fc849a4f58972",
+    "legacy": {
+      "pass": true,
+      "errors": [],
+      "frames": 25,
+      "runs": 1,
+      "crc_bad": 0
+    },
+    "witness": {
+      "frames_recomputed": 25,
+      "rx": [
+        {
+          "frame": 22,
+          "len": 16,
+          "status": 0,
+          "data": [
+            0,
+            255,
+            165,
+            90,
+            15,
+            240,
+            129,
+            126,
+            60,
+            195,
+            85,
+            170,
+            1,
+            254,
+            45,
+            210
+          ]
+        }
+      ],
+      "digital_pin_events_sha256": "a7fe720bfb87b8cb3efdfb9766378fad95472e281d510c8ca3d7221d483375f7",
+      "digital_pin_event_count": 82,
+      "pcs": [],
+      "cap": [],
+      "ack": [],
+      "stops": [],
+      "terminals": [
+        [
+          "run_uart_rx",
+          "28084",
+          "01"
+        ]
+      ]
+    }
+  },
+  "data-mutant": {
+    "source_sha256": {
+      "tt_um_g3_c128_256.v": "d205a9e07bcdcb10cbcb5b8ca8a1858bf57e0c98105be934d1c06a2e6b26a751",
+      "g303_nibble_host.sv": "a938b4073c412f3d93548023a5eb6d3e4e8070c0c32c03106054a411694d4f8f",
+      "g2_c128.sv": "1ff81bd578b7334f0573c4c83f8de8d17367d7932b4acc80924ac247ee89a253",
+      "g2_record_fetch.sv": "197b805d23d834724d05fde53a02679e79c5635fc63e7b20d31e87be57815150",
+      "g2_ac_scalar_decode.sv": "a7c3c95166c83d1dea9d067e2cadf1fdf7cc4369b8b5f895196ae9c62394b7e4",
+      "g2_ac_serial_payload.sv": "647f631c7a39e278e787f81fd95ab49093946767b72924be250293c6135acf84",
+      "g2_ac_pins.sv": "00c2aee19a1d8e23af1893825e36dc217cda977d7ff1d99c5d750587029d19f4"
+    },
+    "bench_sha256": "6f93b5ec79e7e08c768862f4cdc4b14719e5889398205b36c67fc849a4f58972",
+    "legacy": {
+      "pass": false,
+      "errors": [
+        "run_uart_rx READRX: got ['0x1', '0xfe', '0xa4', '0x5b', '0xe', '0xf1'].. expected ['0x0', '0xff', '0xa5', '0x5a', '0xf', '0xf0'].."
+      ],
+      "frames": 25,
+      "runs": 1,
+      "crc_bad": 0
+    },
+    "witness": {
+      "frames_recomputed": 25,
+      "rx": [
+        {
+          "frame": 22,
+          "len": 16,
+          "status": 0,
+          "data": [
+            1,
+            254,
+            164,
+            91,
+            14,
+            241,
+            128,
+            127,
+            61,
+            194,
+            84,
+            171,
+            0,
+            255,
+            44,
+            211
+          ]
+        }
+      ],
+      "digital_pin_events_sha256": "a7fe720bfb87b8cb3efdfb9766378fad95472e281d510c8ca3d7221d483375f7",
+      "digital_pin_event_count": 82,
+      "pcs": [],
+      "cap": [],
+      "ack": [],
+      "stops": [],
+      "terminals": [
+        [
+          "run_uart_rx",
+          "28084",
+          "01"
+        ]
+      ]
+    }
+  },
+  "data-restored": {
+    "source_sha256": {
+      "tt_um_g3_c128_256.v": "d205a9e07bcdcb10cbcb5b8ca8a1858bf57e0c98105be934d1c06a2e6b26a751",
+      "g303_nibble_host.sv": "5d9b29037c153e718d553506e7579ceac16d752f86402f229dcf5d8472181e10",
+      "g2_c128.sv": "1ff81bd578b7334f0573c4c83f8de8d17367d7932b4acc80924ac247ee89a253",
+      "g2_record_fetch.sv": "197b805d23d834724d05fde53a02679e79c5635fc63e7b20d31e87be57815150",
+      "g2_ac_scalar_decode.sv": "a7c3c95166c83d1dea9d067e2cadf1fdf7cc4369b8b5f895196ae9c62394b7e4",
+      "g2_ac_serial_payload.sv": "647f631c7a39e278e787f81fd95ab49093946767b72924be250293c6135acf84",
+      "g2_ac_pins.sv": "00c2aee19a1d8e23af1893825e36dc217cda977d7ff1d99c5d750587029d19f4"
+    },
+    "bench_sha256": "6f93b5ec79e7e08c768862f4cdc4b14719e5889398205b36c67fc849a4f58972",
+    "legacy": {
+      "pass": true,
+      "errors": [],
+      "frames": 25,
+      "runs": 1,
+      "crc_bad": 0
+    },
+    "witness": {
+      "frames_recomputed": 25,
+      "rx": [
+        {
+          "frame": 22,
+          "len": 16,
+          "status": 0,
+          "data": [
+            0,
+            255,
+            165,
+            90,
+            15,
+            240,
+            129,
+            126,
+            60,
+            195,
+            85,
+            170,
+            1,
+            254,
+            45,
+            210
+          ]
+        }
+      ],
+      "digital_pin_events_sha256": "a7fe720bfb87b8cb3efdfb9766378fad95472e281d510c8ca3d7221d483375f7",
+      "digital_pin_event_count": 82,
+      "pcs": [],
+      "cap": [],
+      "ack": [],
+      "stops": [],
+      "terminals": [
+        [
+          "run_uart_rx",
+          "28084",
+          "01"
+        ]
+      ]
+    }
+  }
+}

@@ -2294,3 +2294,7 @@ Reproduced the exact 65,536-edge B17 host timeout in a ~2 s capped Icarus test: 
 ## 2026-11-21T03:46:46Z — G5.03 I²C claim correction (G503-20261121-i2c-claim-reconciliation)
 
 Independent review and parent read-only reproduction show the retained I²C stretch fixture uses a 100,000 RUN-tick absolute limit, not a 22,000-edge release-relative timer. The approximate 52.8 ms successful-workload claim is not a measured bound. Retained Fast digital width and NACK-without-STOP evidence are labeled fixture gaps. See `evidence/G5/g503-cdc-2026-11-21/timeout-bounds-2026-11-21/independent-i2c-review.md` and `i2c-retained-audit.json`; preserve old reports.
+
+## 2026-11-21T03:55:24Z — G5.04 native branch/data fault injection (G504-20261121-native-branch-data)
+
+Recorded `evidence/G5/g504-sensitivity-2026-11-21/native-faults-2026-11-21/report.md`. Independent digital cases exercised both I²C ACK/NACK polarities with a swapped branch successor, and UART READ_RX with a one-bit host capture error. All three clean and restored cases passed; each faulty case was rejected for its named failure. All 213 raw response frame CRCs validated; the data mutant changed the valid CRC value but did not change terminal or digital pad timing. Preserved the harness race and inter-case bus-state failures before the passing isolated runs. G5.04 remains open for timing, valid-gate and other coverage. No design, constant, gate or held-out selection changes.

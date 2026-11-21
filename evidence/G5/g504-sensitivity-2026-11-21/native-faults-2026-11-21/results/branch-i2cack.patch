@@ -1,0 +1,5 @@
+--- g2_ac_scalar_decode.sv
++++ g2_ac_scalar_decode.sv.mutant
+@@ -57 +57 @@
+-    assign successor_row = (op == 5'h0e) ? (condition_value ? branch_row : next_row)
++    assign successor_row = (op == 5'h0e) ? (condition_value ? next_row : branch_row)

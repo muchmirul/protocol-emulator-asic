@@ -1645,3 +1645,11 @@ Recorded the bounded B17 replay and watchdog source/hash audit. Test compiled wi
 ## 2026-11-21T03:46:46Z — Retained I²C evidence reviewed (G503-20261121-i2c-claim-reconciliation)
 
 Read-only worker reviewed the frozen core, fixture images and digital traces; parent reproduced the three image hashes, Fast SCL widths and missing STOP in s3's NACK path. No new DUT job for I²C. Historical test successes stay on record with narrower scope.
+
+## 2026-11-21T03:55:24Z — G5.04 attempt and review record (G504-20261121-native-branch-data)
+
+Independent review completed; parent reproduced both branch outcomes and isolated payload corruption in capped sequential Icarus runs. Attempt 1 raced the sample edge and failed before test execution; attempt 2 corrupted the shared test bus state when the first mutant path did not emit STOP. Both retained; reset-separated cases then passed all clean/mutant/restore expectations. Requested local refinement `G504-20261121-simulation-refinement-request` on stable stimulus phase, reset isolation and named, hash-matched replays. The refinement was scheduled, not yet observed.
+
+## 2026-11-21T03:57:15Z — Verify native evidence packaging (G504-20261121-patch-packaging)
+
+Initial staged whitespace check flagged context-only blank lines in the branch patches. Re-exported zero-context diffs, reran the same nine capped cases, and matched the previous observation receipt exactly. All three retained diffs pass `git apply --check --unidiff-zero -p0` against the corresponding scratch originals. The frozen files and archived native results were not changed by patch validation.

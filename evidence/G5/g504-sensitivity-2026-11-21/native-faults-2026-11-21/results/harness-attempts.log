@@ -1,0 +1,18 @@
+Attempt 1 (exit 1): clean request harness raced the DUT.
+Traceback (most recent call last):
+  File "/home/dev/protocol-emulator-asic-qwen/evidence/G5/g504-sensitivity-2026-11-21/native-faults-2026-11-21/run_native_faults.py", line 197, in <module>
+    main(Path(sys.argv[1]).resolve())
+  File "/home/dev/protocol-emulator-asic-qwen/evidence/G5/g504-sensitivity-2026-11-21/native-faults-2026-11-21/run_native_faults.py", line 182, in main
+    raise RuntimeError((family, variant, 'simulate', run.returncode, run.stdout[-1800:]))
+RuntimeError: ('branch', 'clean', 'simulate', 1, 'BUDGET 0 cyc=80 lim=16 ok=0\nFATAL: /tmp/g504-native-dimg9wgu/trial/branch-clean/tb.sv:47: recv: no rvalid\n       Time: 30005100000  Scope: tb.recv_byte\n')
+
+Attempt 2 (exit 1): first mutant missing STOP contaminated the second run on the same bus.
+branch-clean: legacy=True; {'frames_recomputed': 44, 'rx': [], 'pcs': ['90', 'e0'], 'cap': [('i2cack', '0', '05'), ('i2cnk', '0', '05')], 'ack': [('i2cack', '0', '0'), ('i2cnk', '0', '1')], 'stops': [('i2cack', '1')], 'terminals': [('run_i2cack', '676', '01'), ('run_i2cnk', '596', '02')]}
+Traceback (most recent call last):
+  File "/home/dev/protocol-emulator-asic-qwen/evidence/G5/g504-sensitivity-2026-11-21/native-faults-2026-11-21/run_native_faults.py", line 198, in <module>
+    main(Path(sys.argv[1]).resolve())
+  File "/home/dev/protocol-emulator-asic-qwen/evidence/G5/g504-sensitivity-2026-11-21/native-faults-2026-11-21/run_native_faults.py", line 189, in main
+    check_expected(family, variant, verdict, observed)
+  File "/home/dev/protocol-emulator-asic-qwen/evidence/G5/g504-sensitivity-2026-11-21/native-faults-2026-11-21/run_native_faults.py", line 122, in check_expected
+    raise ValueError(f'Unexpected branch PC: {observed}')
+ValueError: Unexpected branch PC: {'frames_recomputed': 44, 'rx': [], 'pcs': ['e0', 'e0'], 'cap': [('i2cack', '0', '05')], 'ack': [('i2cack', '0', '0')], 'stops': [], 'terminals': [('run_i2cack', '596', '02'), ('run_i2cnk', '596', '02')]}

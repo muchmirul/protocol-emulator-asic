@@ -1,0 +1,5 @@
+--- g303_nibble_host.sv
++++ g303_nibble_host.sv.mutant
+@@ -616 +616 @@
+-         if(core_rxre) resp_ram[3 + a_i - 5'd1] <= core_rxdata;
++         if(core_rxre) resp_ram[3 + a_i - 5'd1] <= core_rxdata ^ 8'h01;

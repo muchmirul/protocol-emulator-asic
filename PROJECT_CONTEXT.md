@@ -809,3 +809,7 @@ D07 reset/STOP decision packet: `evidence/G5/g503-cdc-2026-11-21/d07-reset-stop-
 ## 2026-11-21T03:46:46Z — G5.03 timing qualification progressed; gate open
 
 B17 host no-progress timeout confirmed at exactly 65,536 eligible edges in selected integrated tests. The earlier 2M-core watchdog result is hash-matched to the B17 core, not full B17 retesting. Retained I²C fixtures do not establish 22,000 edges or the approximately 52.8 ms addressed workload; owner D07 reset/STOP disposition and unresolved timing/crossing items remain. Evidence: `evidence/G5/g503-cdc-2026-11-21/timeout-bounds-2026-11-21`. Heavy jobs paused, no baseline change.
+
+## 2026-11-21T03:55:24Z — G5.04 native checker sensitivity advanced; remains open
+
+`evidence/G5/g504-sensitivity-2026-11-21/native-faults-2026-11-21/report.md`: native wrong I²C branch and data-only UART host readback mutation rejected, with independent PC/peer/data witnesses; clean/restored controls matched. Pending timing/valid-gate and broader coverage mapping. G5.02 fallback review and G5.03 D07 pending; G5.05 not selected. Frozen B17 unchanged. Heavy jobs still paused.
