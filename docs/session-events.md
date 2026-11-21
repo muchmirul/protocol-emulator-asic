@@ -1665,3 +1665,11 @@ Initial source-path lookup, pre-reset monitor scope and STATUS decode errors wer
 ## 2026-11-21T04:07:16Z — Capped SPI timing run (G504-20261121-spi-interior-timing)
 
 Archived independent read-only timing review and validated the exact predicted interior-edge discrepancy in three capped sequential simulations (1.46 s, 19,188 KiB peak RSS), plus verified the patch and restored source. No heavy solver/physical work, no held-out protocol selection and no gate status change.
+
+## 2026-11-21T04:14:24Z — Resume interrupted G5.04 read-only audit (G504-20261121-trace-kernel-resume)
+
+The previous kernel reported an interrupted cell; engineering writes/checks stopped. On resumption the two independent reports were available under the saved scratch directory, and Git was clean at `b32b446`. No claim about the method of recovery. Resume by reconciling their 22 rows with four parent-reviewed rows; static audit only, no solver, DUT/physical run, owner disposition or gate change.
+
+## 2026-11-21T04:17:30Z — Traceability audit readback (G504-20261121-must-traceability)
+
+Both independent reviews landed and were archived, four parent-reviewed rows added, all 26 plan IDs and local artifact links verified, and the static trace audit exited 0. Retained evidence only; no newly simulated HDL or heavy work.

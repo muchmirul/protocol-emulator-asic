@@ -2306,3 +2306,11 @@ Recorded `evidence/G5/g504-sensitivity-2026-11-21/native-faults-2026-11-21/repor
 ## 2026-11-21T04:07:16Z — G5.04 same-terminal SPI timing detection (G504-20261121-spi-interior-timing)
 
 `evidence/G5/g504-sensitivity-2026-11-21/spi-timing-2026-11-21/report.md`: mode-0 scratch phase split delayed only SCK rises by one tick, with identical terminal, CSn calendar and data. The legacy checker passed the mutant; the new raw SCK assertion failed it and recovered on restored B17. All four fault categories have a selected native witness; D05/V21 evidence mapping and exclusions remain open. No frozen RTL or constants changed.
+
+## 2026-11-21T04:14:24Z — G5.04 traceability audit resumption (G504-20261121-must-traceability-start)
+
+Reconcile D05/V21 against the frozen B17 evidence and record draft gaps; no G5.06 start or release pass. Live G5.05 depends on G4.07/G5.04, G5.06 on G5.02–G5.05, G5.07 on G5.06.
+
+## 2026-11-21T04:17:30Z — G5.04 traceability audit checkpoint (G504-20261121-must-traceability)
+
+`evidence/G5/g504-sensitivity-2026-11-21/traceability-2026-11-21/must-matrix.md` maps all 26 Musts to retained evidence and named limits, not 26 passes. The offline hash-bound UART re-decode shows MSB-first mismatch in the retained B16 fixture; B17 mode-0 SPI has 16 CS windows, and retained I²C clean NACK has no STOP. These findings qualify older fixture results without changing G4 acceptance or attributing the protocol fixture gaps to incapable RTL. D07 reset/STOP remains separate. G5.02 addendum reconciles the later historical watchdog validator and directed B17 fallback evidence, not a formal proof. No design, constants, gate states or protocol selection changed.

@@ -821,3 +821,11 @@ B17 host no-progress timeout confirmed at exactly 65,536 eligible edges in selec
 ## 2026-11-21T04:07:16Z — G5.04 timing sensitivity implemented; evidence review remains open
 
 `evidence/G5/g504-sensitivity-2026-11-21/spi-timing-2026-11-21/coverage-addendum.md`: native timing/branch/data/loader faults are now detected in selected cases. Same-terminal SPI fault escaped the legacy check but was caught by the independent pin calendar. D05/V21 traceability and broader gaps are still open, as are G5.02 fallback and D07 owner decisions. Baseline and G5.05 unchanged.
+
+## 2026-11-21T04:14:24Z — G5.04 read-only evidence reconciliation resumed
+
+Interruption recorded at `G504-20261121-trace-kernel-resume`. Reconciling all 26 Must rows with exact evidence and named gaps; owner-gated stages remain paused.
+
+## 2026-11-21T04:17:30Z — G5.04 Must map recorded; no closure
+
+`evidence/G5/g504-sensitivity-2026-11-21/traceability-2026-11-21/must-matrix.md`: all 26 Musts indexed with explicit gaps. UART bit order, SPI CS sequence and I²C termination/workload gaps narrow earlier claimed scope; do not change frozen fixtures without review. G5.02 fallback and D07 decisions remain open. G5.05 not selected; G5.06 and later gates not started. No heavy jobs.
