@@ -1701,3 +1701,7 @@ Provenance and exact differences checked in capped simulations; retained nondisc
 ## 2026-11-21T05:04:04Z — Prior local refinement readback not visible (G5-20261121-handoff-refinement-readback-pending)
 
 `G5-20261121-handoff-refinement-request` was queued last turn. Current `refine.status()` is not pending/in-flight, but no applied-edit notification or readable local harness state was exposed through the current kernel. This is not a successful memory readback; canonical local/Notion engineering handoff at `56701b7` and `76c6b83` remains available. Reconcile when an applied result is visible.
+
+## 2026-11-21T05:11:30Z — Finalized interrupted UART evidence handoff (G503-20261121-uart-no-start-deadline)
+
+The capped UART replay finished before the user asked about the black screen. Resumed from the saved result without rerunning it; checked source/bench hashes and archived the explicit epoch, deadline and tail STATUS witnesses. The earlier hardware-health hold still applies to heavy jobs.

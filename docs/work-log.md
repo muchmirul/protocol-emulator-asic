@@ -2358,3 +2358,11 @@ Use a bounded, test-only B17 wrapper replay with one scoped receive scheduling m
 `evidence/G5/g504-sensitivity-2026-11-21/uart-sample-shift-2026-11-21/report.md`: same B17 image/peer across clean, +86-cycle receipt mutation and restored. Independent bit-center oracle sees 15/16 bytes wrong only in the mutant; equal terminals and valid CRC across 66 response frames. Preserve initial post-reset setup failure and 174-tick non-discriminating attempt. D05/V09 example only.
 
 `evidence/G5/g503-cdc-2026-11-21/timeout-bounds-2026-11-21/peer-limit-audit-2026-11-21.md` (G503-20261121-peer-limits): UART RX normal image programs a 1,048,574-tick global wait limit; static review predicts no-start misses both the 202,000-tick observation and nominal 12 ms completion bounds. Distinguish also unproven single-CS SPI deadline and I²C acquisition/stretch limits. No new G5.03 simulation in this record.
+
+## 2026-11-21T05:05:34Z — UART no-start boundary replay in flight (G503-20261121-uart-no-start-deadline-start)
+
+Follow the peer-limit audit: frozen integrated B17, unchanged normal UART RX image, ideal idle-high RX, no host traffic between START and sampled boundaries. Cap one digital replay; stop shortly past 12 ms nominal, with no full expiry, board, solver, physical or corrective changes.
+
+## 2026-11-21T05:11:30Z — UART no-start deadline missed in frozen B17 replay (G503-20261121-uart-no-start-deadline)
+
+`evidence/G5/g503-cdc-2026-11-21/uart-no-start-2026-11-21/report.md`: unchanged normal RX load remains RUN at +202,000 and +240,000 clocks from both accepted START-OK and actual core RUN. No RX, reason or OE; armed limit 1,048,574 was observed, not run to expiry. Tail wire STATUS confirms RUN at 240,033. All 21 reply CRCs and seven source hashes checked. Scoped loaded-control finding for REQ-009/016, separate from D07 reset/STOP/FAULT issues; no fix, release claim, heavy run or gate advance.

@@ -857,3 +857,11 @@ Capped scratch checker discrimination only, plus parallel read-only G5.03 peer-l
 ## 2026-11-21T05:04:04Z — UART sample-shift evidence and peer deadlines
 
 `evidence/G5/g504-sensitivity-2026-11-21/uart-sample-shift-2026-11-21/report.md` adds the selected wrong UART sample sensitivity negative; result not G1 interoperability. `evidence/G5/g503-cdc-2026-11-21/timeout-bounds-2026-11-21/peer-limit-audit-2026-11-21.md` identifies static UART no-start bound discrepancy and SPI/I²C workload gaps. G5.02 fallback and D07 decisions remain open, G5.04 not closed; no held-out selection.
+
+## 2026-11-21T05:05:34Z — G5.03 UART idle-high boundary replay in flight
+
+Scoped evidence only on unchanged B17 at the UART receive deadlines. G5.02 fallback and D07 owner review remain pending.
+
+## 2026-11-21T05:11:30Z — G5.03 UART no-start deadline gap confirmed
+
+`evidence/G5/g503-cdc-2026-11-21/uart-no-start-2026-11-21/report.md`: frozen B17 with the retained normal RX load stays RUN past both sampled deadlines. No full expiry measured; OE stayed off. Owner review of loaded-control/workload correction separate from already-open D07 RTL/platform items. G5.02–G5.04 remain open, G5.05 unselected, heavy runs paused.
