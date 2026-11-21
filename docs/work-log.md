@@ -2276,3 +2276,13 @@ Local Git only; no remote push; no gate or Status change.
 `G503-20261121-static-audit-start`: Live Notion G5.03 depends on G5.01, not G5.02. Started static review of the frozen B17 timing and clock/reset crossings; all seven physical-flow RTL digests matched the freeze manifest. Heavy runs remain paused on this host. No gate or Status change and no remote push.
 
 - G5.03 directed update: integrated B17 simulation corroborated four-edge H_READY release and two-edge protocol OE removal for reset, `ena` loss, and physical STOP. The stronger reset/STOP timing contract is not met at this RTL boundary. The first bench attempt mis-drained the response and is preserved; corrected run confirms the design behavior, not compliance. See `evidence/G5/g503-cdc-2026-11-21/report.md`; owner/D07 disposition pending.
+
+## 2026-11-21T03:15:10Z — G5.03 D07 and G5.04 evidence scope
+
+`G503-20261121-D07-reset-stop`: prepare a decision packet for the B17 reset/STOP finding under D07. Proposal only; no design, tag, or requirements change. `G504-20261121-checker-sensitivity`: live G5.04 depends on G5.01; test independent checkers using isolated copies of retained logs. No DUT changes, heavy formal or physical jobs, protocol selection, or owner status updates.
+
+## 2026-11-21T03:23:40Z — D07 decision packet and G5.04 checker sensitivity checkpoint
+
+- `G503-20261121-D07-reset-stop`: [D07 proposal](evidence/G5/g503-cdc-2026-11-21/d07-reset-stop-2026-11-21/proposal.md) preserves frozen B17. Recommends holding the baseline and checking the exact external isolation path first; narrowly scoped corrective candidate or qualified contract change requires an owner disposition. G5.03 remains open.
+- `G504-20261121-checker-sensitivity`: [checker sensitivity report](evidence/G5/g504-sensitivity-2026-11-21/report.md). Eight isolated checker-input changes rejected by old or supplemental checks; three legacy budget blind spots reproduced. Requalified three retained clean/fault pairs by named differences rather than a generic must-detect verdict. Shifted-peer, loader-trap and start-dispatch pairs all detected. The initial budget scan hit the seeds-only fixture; the corrected scan covers 149 logs / 42,720 rows with no reported numeric budget discrepancy. No new DUT mutation, and branch/data end-to-end and other coverage gaps remain open.
+- Heavy solver/physical runs remain paused. No owner status, frozen source, numerical constant, protocol selection or remote changed.

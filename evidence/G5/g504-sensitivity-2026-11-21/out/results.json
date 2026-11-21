@@ -1,0 +1,278 @@
+{
+  "scope": "Checker-input sensitivity only; no RTL fault injection or new simulation.",
+  "sources": {
+    "seal": {
+      "evidence/G5/g501-adversarial-seeded-2026-11-19/out/h4-seal-zero/scenario.json": "73a3dfb102824f3dc11bd41055be652355e5be5de2d8cc20cfe04ca7de115dd1",
+      "evidence/G5/g501-adversarial-seeded-2026-11-19/out/h4-seal-zero/native.log": "4e7dddf8ea8dd85127daf9ad8657fe26227e3660bb8795268a008ac4e83bb6e0",
+      "evidence/G5/g501-adversarial-seeded-2026-11-19/tb/check_g501.py": "8d4a3ef29eca14def0afa12cf22bd2420d4faa477ba6f79adfef8896feaf9089",
+      "evidence/G5/g501-adversarial-seeded-2026-11-19/tb/build_g501.py": "6c50839cfacc50b1267c561ae7d1a37f770ad4afd82c135fe5d28bb0d3ba20ad"
+    },
+    "nack": {
+      "evidence/G4/g403-i2c-2026-11-17/out/s3-i2c-nack/scenario.json": "b9bd4d89a87d0a7074a1832a68a4f95224a0097911970f1984cff2eeaf7bfd5c",
+      "evidence/G4/g403-i2c-2026-11-17/out/s3-i2c-nack/native.log": "6c93337cfb7d898ce28b8615939506404bec63ebe00a204e8089199beb2942e7",
+      "evidence/G4/g403-i2c-2026-11-17/tb/check_g403.py": "51ba89d2baada2c1a6543ee9fb166425e993ade85a6fbe4711710bcce27aae47",
+      "evidence/G5/g504-sensitivity-2026-11-21/fixtures/s3-i2c-nack.vcd.txt": "f08801ccac2ac35ab82f56bac8d052015ee3831b8a76d2c20c4d14be99033e55"
+    }
+  },
+  "controls": {
+    "seal": {
+      "legacy": {
+        "pass": true,
+        "errors": [],
+        "frames": 8,
+        "runs": 0,
+        "crc_bad": 0
+      },
+      "budget_crosscheck_errors": []
+    },
+    "nack": {
+      "legacy": {
+        "pass": true,
+        "errors": [],
+        "frames": 21,
+        "caps": 1,
+        "reads_n": 21,
+        "wire_starts": null
+      },
+      "budget_crosscheck_errors": []
+    }
+  },
+  "mutations": {
+    "timing-flag": {
+      "case": "seal",
+      "legacy": {
+        "pass": false,
+        "errors": [
+          "budget 0: exceeded"
+        ],
+        "frames": 8,
+        "runs": 0,
+        "crc_bad": 0
+      },
+      "budget_crosscheck_errors": [
+        "budget 0: 17 additional edges exceed 16"
+      ],
+      "expected_outcomes_observed": true
+    },
+    "timing-stale-ok": {
+      "case": "seal",
+      "legacy": {
+        "pass": true,
+        "errors": [],
+        "frames": 8,
+        "runs": 0,
+        "crc_bad": 0
+      },
+      "budget_crosscheck_errors": [
+        "budget 0: 17 additional edges exceed 16",
+        "budget 0: inconsistent ok bit"
+      ],
+      "expected_outcomes_observed": true
+    },
+    "timing-wrong-limit": {
+      "case": "seal",
+      "legacy": {
+        "pass": true,
+        "errors": [],
+        "frames": 8,
+        "runs": 0,
+        "crc_bad": 0
+      },
+      "budget_crosscheck_errors": [
+        "budget 0: 17 additional edges exceed 16",
+        "budget 0: reported limit 256, expected 16"
+      ],
+      "expected_outcomes_observed": true
+    },
+    "timing-duplicate-index": {
+      "case": "seal",
+      "legacy": {
+        "pass": true,
+        "errors": [],
+        "frames": 8,
+        "runs": 0,
+        "crc_bad": 0
+      },
+      "budget_crosscheck_errors": [
+        "budget row 1: reported index 0"
+      ],
+      "expected_outcomes_observed": true
+    },
+    "branch-terminal": {
+      "case": "nack",
+      "legacy": {
+        "pass": false,
+        "errors": [
+          "terminal run reason: actual=01 expected=02"
+        ],
+        "frames": 21,
+        "caps": 1,
+        "reads_n": 21,
+        "wire_starts": null
+      },
+      "budget_crosscheck_errors": [],
+      "expected_outcomes_observed": true
+    },
+    "branch-peer-witness": {
+      "case": "nack",
+      "legacy": {
+        "pass": false,
+        "errors": [
+          "ACKS byte 0: actual=0 expected=1"
+        ],
+        "frames": 21,
+        "caps": 1,
+        "reads_n": 21,
+        "wire_starts": null
+      },
+      "budget_crosscheck_errors": [],
+      "expected_outcomes_observed": true
+    },
+    "data-peer": {
+      "case": "nack",
+      "legacy": {
+        "pass": false,
+        "errors": [
+          "CAP byte 0: actual=04 expected=05"
+        ],
+        "frames": 21,
+        "caps": 1,
+        "reads_n": 21,
+        "wire_starts": null
+      },
+      "budget_crosscheck_errors": [],
+      "expected_outcomes_observed": true
+    },
+    "loader-post-seal": {
+      "case": "seal",
+      "legacy": {
+        "pass": false,
+        "errors": [
+          "status frame 4: state=08 flags=05 expected state=08 flags=04"
+        ],
+        "frames": 8,
+        "runs": 0,
+        "crc_bad": 0
+      },
+      "budget_crosscheck_errors": [],
+      "expected_outcomes_observed": true
+    }
+  },
+  "retained_pairs": {
+    "timing-peer": {
+      "clean": {
+        "pass": true,
+        "errors": [],
+        "frames": 25,
+        "runs": 1,
+        "crc_bad": 0
+      },
+      "mutated": {
+        "pass": true,
+        "errors": [
+          "segment run_f1shift: STATUS ticks=28865 expected=28084 (B17 wire check)",
+          "run_f1shift ticks: actual=28865 expected=28084 (must_detect: deviation recorded)",
+          "run_f1shift READRX: got ['0x0', '0xff', '0xa5', '0x5a', '0xf', '0xf0'].. expected ['0x0', '0xff', '0xa5', '0x5a', '0xf', '0xf0'].."
+        ],
+        "frames": 25,
+        "runs": 1,
+        "crc_bad": 0
+      },
+      "named_diagnostics": [
+        "run_f1shift ticks: actual=28865 expected=28084"
+      ],
+      "detected": true
+    },
+    "loader-trap": {
+      "clean": {
+        "pass": true,
+        "errors": [],
+        "frames": 7,
+        "runs": 0,
+        "crc_bad": 0
+      },
+      "mutated": {
+        "pass": true,
+        "errors": [
+          "status frame 4: state=02 flags=04 expected state=08 flags=04"
+        ],
+        "frames": 7,
+        "runs": 0,
+        "crc_bad": 0
+      },
+      "named_diagnostics": [
+        "status frame 4: state=02 flags=04 expected state=08 flags=04"
+      ],
+      "detected": true
+    },
+    "start-dispatch": {
+      "clean": {
+        "pass": true,
+        "errors": [],
+        "frames": 24,
+        "runs": 1,
+        "crc_bad": 0
+      },
+      "mutated": {
+        "pass": true,
+        "errors": [
+          "frame 21 status: actual=02 expected=00",
+          "run count: starts=0 terminals=1 expected=1",
+          "segment run_f3mut: STATUS ticks=0 expected=29113 (B17 wire check)",
+          "run_f3mut done: actual=0 expected=1 (must_detect: deviation recorded)",
+          "run_f3mut ticks: actual=0 expected=29113 (must_detect: deviation recorded)",
+          "run_f3mut tx: actual=0 expected=16 (must_detect: deviation recorded)",
+          "run_f3mut reason: actual=00 expected=01",
+          "run_f3mut CAP: got [].. expected [0, 255, 165, 90, 15, 240].. (n=0/16 off=0)"
+        ],
+        "frames": 24,
+        "runs": 1,
+        "crc_bad": 0
+      },
+      "named_diagnostics": [
+        "run count: starts=0 terminals=1 expected=1",
+        "run_f3mut done: actual=0 expected=1"
+      ],
+      "detected": true
+    }
+  },
+  "negative_control_qualification": {
+    "legacy_clean_log_marked_as_mutation": {
+      "pass": true,
+      "errors": [
+        "must_detect ['f2-mut']: NOT detected \u2014 zero checker errors (mutation/fault went undetected)"
+      ],
+      "frames": 7,
+      "runs": 0,
+      "crc_bad": 0
+    },
+    "named_detector_detects_clean": false,
+    "named_detector_detects_unrelated_error": false,
+    "source_hashes": {
+      "f1-clean": {
+        "evidence/G5/g501-adversarial-seeded-2026-11-19/out/f1-clean/scenario.json": "f18fcde9da93ad278447367065603177cd9a9eb358d6dbd8f43acc44447b170a",
+        "evidence/G5/g501-adversarial-seeded-2026-11-19/out/f1-clean/native.log": "c9a06046ca968b3810c7abacc53b15f2e1093efc791e5ba96b3039f6834b10c8"
+      },
+      "f1-shift": {
+        "evidence/G5/g501-adversarial-seeded-2026-11-19/out/f1-shift/scenario.json": "b778876ebd2a586e520f76f05bdcb3cd09fb2236ccb15d82e2b50559dae78baa",
+        "evidence/G5/g501-adversarial-seeded-2026-11-19/out/f1-shift/native.log": "558e4e12b20aa5aea8fcc20b08f35cdf6cd445a18c59042e8fdbf578d3177d9b"
+      },
+      "f2-clean": {
+        "evidence/G5/g501-adversarial-seeded-2026-11-19/out/f2-clean/scenario.json": "616818d0b25c722b71ff0fe61dc58ce20b2e7ee288aa08239d5993352bf6b0dc",
+        "evidence/G5/g501-adversarial-seeded-2026-11-19/out/f2-clean/native.log": "e1603f43f47250d5822e1bcbaa8ab51a65219e209a8e8734a04e8ad111842275"
+      },
+      "f2-mut": {
+        "evidence/G5/g501-adversarial-seeded-2026-11-19/out/f2-mut/scenario.json": "fa68b7eb44363f0ffa0f21b8872a7e2b7ccca6f8157416b17b2358659f689c4f",
+        "evidence/G5/g501-adversarial-seeded-2026-11-19/out/f2-mut/native.log": "161796ce62d944f3c7583ff611f3fe963b0880ef05a9379654cafd8ae42b497b"
+      },
+      "f3-clean": {
+        "evidence/G5/g501-adversarial-seeded-2026-11-19/out/f3-clean/scenario.json": "191405cc478ca42ab3651addedb7cb46afc067648ad13a739a6ac6f309ab502e",
+        "evidence/G5/g501-adversarial-seeded-2026-11-19/out/f3-clean/native.log": "1bc0afca98165d17ed11e66ce60d550b8df5bdc05fd61c34581534f5b774b811"
+      },
+      "f3-mut": {
+        "evidence/G5/g501-adversarial-seeded-2026-11-19/out/f3-mut/scenario.json": "c5da4c1083c2231805fbd7b0f86c8f1c832c4155695c7310d47ee74c79eae089",
+        "evidence/G5/g501-adversarial-seeded-2026-11-19/out/f3-mut/native.log": "5ca6162e61827d4c25a573395b5c14197a9596e47cbcbab4475f33d1c8987429"
+      }
+    }
+  }
+}

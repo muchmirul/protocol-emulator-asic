@@ -1633,3 +1633,7 @@ Independent source inventory returned; the small integrated Icarus check observe
 ## 2026-11-21T03:04:58Z — G5.02 harness correction requested (`G502-20261121-refine-request`)
 
 Request purpose: supersede any previous all-dead/sound-model handoff with the reproduced anonymous-input dependency audit and correct induction/cover scope; retain the heavy-job pause and the owner/D07 boundary. Source checkpoint `4397c75`. This is a request, not a completed refinement.
+
+## 2026-11-21T03:15:10Z — Observed G5 handoff refinement (G5-20261121-refinement-outcome)
+
+The harness reported creation of local memory `g502-model-audit-g503-b17-handoff`: the corrected G5.02 model qualification and G5.03 B17 timing discrepancy supersede stale handoffs. This is the outcome of the previously logged request; it does not confer new engineering evidence or owner approval. Checkpoints `4397c75` and `f680ada`.

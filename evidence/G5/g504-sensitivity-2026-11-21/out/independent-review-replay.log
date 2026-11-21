@@ -1,0 +1,12 @@
+Command: python3 -B evidence/G5/g504-sensitivity-2026-11-21/replay_independent_review.py
+Exit: 0
+clean s3-full-baseline {'pass': True, 'errors': [], 'frames': 332, 'runs': 15, 'crc_bad': 0}
+clean h4-seal-zero {'pass': True, 'errors': [], 'frames': 8, 'runs': 0, 'crc_bad': 0}
+timing segment run_i2cack: STATUS ticks=677 expected=676 (B17 wire check)
+branch run_i2cack reason: actual=02 expected=01
+data run_i2cack CAP: got [4].. expected [5].. (n=1/1)
+loader-valid status frame 4: state=08 flags=05 expected state=08 flags=04
+missed raw budget overrun: s3-full-baseline
+missed raw budget overrun: h4-seal-zero
+must_detect false positive on clean evidence: ["must_detect ['f2-mut']: NOT detected — zero checker errors (mutation/fault went undetected)"]
+interior timing mismatch: index 4 delta +1; terminal unchanged

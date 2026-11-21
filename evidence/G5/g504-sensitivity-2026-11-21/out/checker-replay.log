@@ -1,0 +1,13 @@
+Command: python3 -B evidence/G5/g504-sensitivity-2026-11-21/run_checker_sensitivity.py <scratch-out>
+Exit: 0
+Unexpected outcomes: []
+Retained named-diagnostic pairs: {'timing-peer': True, 'loader-trap': True, 'start-dispatch': True}
+Legacy false pass reproduced; named detector rejected both clean and unrelated-error controls.
+timing-flag legacy: reject budget: ['budget 0: 17 additional edges exceed 16']
+timing-stale-ok legacy: accept budget: ['budget 0: 17 additional edges exceed 16', 'budget 0: inconsistent ok bit']
+timing-wrong-limit legacy: accept budget: ['budget 0: 17 additional edges exceed 16', 'budget 0: reported limit 256, expected 16']
+timing-duplicate-index legacy: accept budget: ['budget row 1: reported index 0']
+branch-terminal legacy: reject budget: []
+branch-peer-witness legacy: reject budget: []
+data-peer legacy: reject budget: []
+loader-post-seal legacy: reject budget: []
