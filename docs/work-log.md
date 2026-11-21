@@ -2338,3 +2338,13 @@ Use the frozen integrated B17 sources, a generated test-only image and a one-con
 ## 2026-11-21T04:47:58Z — Integrated open-drain negative control (G504-20261121-open-drain-policy)
 
 `evidence/G5/g504-sensitivity-2026-11-21/open-drain-policy-2026-11-21/report.md`: frozen and restored B17 reject a requested drive-high on an open-drain bit (`0x15`, zero high samples); removing that condition only in scratch made the illegal drive observable for 19 samples and the checker detected it. The frozen wire also reports image-valid still set after the execution fault, although START is blocked and RECOVER clears it. New D07 item `D07-20261121-fault-image-valid`, no change or waiver. Independent review mapped scoped existing bounds negatives and left wrong sample edge, bounds bypass and disabled-watchdog injection explicit. No gate change or heavy job.
+
+## 2026-11-21T04:51:13Z — G5.04 wrong SPI receive edge in flight (G504-20261121-spi-sample-edge-start)
+
+Use capped integrated B17 RTL and an isolated one-site edge mutation; independently hold mode-0 CS/SCK, peer wave and framing fixed. No frozen image/RTL changes, heavy runs, owner approval, or gate advance. In parallel, read-only search for G3 acceptance/CD-1/CD-2 receipts.
+
+## 2026-11-21T04:57:04Z — Mode-0 wrong receive edge detected (G504-20261121-spi-sample-edge)
+
+`evidence/G5/g504-sensitivity-2026-11-21/spi-sample-edge-2026-11-21/report.md`: 128 samples moved 10 ticks earlier using one scratch condition; all 16 READ_RX bytes wrong with identical CS/SCK, wire MOSI/rising MISO, terminal and valid host CRCs. Clean and restored match. Failed early anchors/condition retained. D05/V10 named example only, G5.04 open.
+
+Read-only G3 authority review at `evidence/tracking/g3-owner-receipt-review-2026-11-21/report.md`: G3 self-review and CD-1/CD-2 engineering rationale are recorded, but no separate owner acceptance/sign-off found; the G4 owner decision explicitly excludes them. Ask the owner to point to or record their G3 disposition.

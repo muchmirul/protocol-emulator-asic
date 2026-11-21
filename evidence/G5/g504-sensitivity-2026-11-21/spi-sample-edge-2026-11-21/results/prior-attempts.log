@@ -1,0 +1,40 @@
+Command: cd /home/dev/protocol-emulator-asic-qwen && /usr/bin/time -f 'wall_s=%e peak_rss_kib=%M' python3 -B evidence/G5/g504-sensitivity-2026-11-21/spi-sample-edge-2026-11-21/run_spi_sample_edge.py /tmp/g504-spi-sample-0_wrxi46/attempt1
+Exit: 1
+Traceback (most recent call last):
+  File "/home/dev/protocol-emulator-asic-qwen/evidence/G5/g504-sensitivity-2026-11-21/spi-sample-edge-2026-11-21/run_spi_sample_edge.py", line 164, in <module>
+    main(Path(sys.argv[1]).resolve())
+  File "/home/dev/protocol-emulator-asic-qwen/evidence/G5/g504-sensitivity-2026-11-21/spi-sample-edge-2026-11-21/run_spi_sample_edge.py", line 123, in main
+    ops,image=stimulus(out)
+              ^^^^^^^^^^^^^
+  File "/home/dev/protocol-emulator-asic-qwen/evidence/G5/g504-sensitivity-2026-11-21/spi-sample-edge-2026-11-21/run_spi_sample_edge.py", line 44, in stimulus
+    assert len(image)==256 and crc(image)==0x0b68
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError
+Command exited with non-zero status 1
+wall_s=0.09 peak_rss_kib=31596
+
+Command: cd /home/dev/protocol-emulator-asic-qwen && /usr/bin/time -f 'wall_s=%e peak_rss_kib=%M' python3 -B evidence/G5/g504-sensitivity-2026-11-21/spi-sample-edge-2026-11-21/run_spi_sample_edge.py /tmp/g504-spi-sample-0_wrxi46/attempt2
+Exit: 1
+clean first shift tick: 124 first SCK rise: 124 host RX: 808182838485868788898a8b8c8d8e8f rising edge oracle match: True
+Traceback (most recent call last):
+  File "/home/dev/protocol-emulator-asic-qwen/evidence/G5/g504-sensitivity-2026-11-21/spi-sample-edge-2026-11-21/run_spi_sample_edge.py", line 164, in <module>
+    main(Path(sys.argv[1]).resolve())
+  File "/home/dev/protocol-emulator-asic-qwen/evidence/G5/g504-sensitivity-2026-11-21/spi-sample-edge-2026-11-21/run_spi_sample_edge.py", line 133, in main
+    assert before.count(BEFORE)==1
+           ^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError
+Command exited with non-zero status 1
+wall_s=0.53 peak_rss_kib=31464
+
+Command: cd /home/dev/protocol-emulator-asic-qwen && /usr/bin/time -f 'wall_s=%e peak_rss_kib=%M' python3 -B evidence/G5/g504-sensitivity-2026-11-21/spi-sample-edge-2026-11-21/run_spi_sample_edge.py /tmp/g504-spi-sample-0_wrxi46/attempt3
+Exit: 1
+clean first shift tick: 124 first SCK rise: 124 host RX: 808182838485868788898a8b8c8d8e8f rising edge oracle match: True
+Traceback (most recent call last):
+  File "/home/dev/protocol-emulator-asic-qwen/evidence/G5/g504-sensitivity-2026-11-21/spi-sample-edge-2026-11-21/run_spi_sample_edge.py", line 164, in <module>
+    main(Path(sys.argv[1]).resolve())
+  File "/home/dev/protocol-emulator-asic-qwen/evidence/G5/g504-sensitivity-2026-11-21/spi-sample-edge-2026-11-21/run_spi_sample_edge.py", line 149, in main
+    assert not matches and shifts==[t-10 for t in rises]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError
+Command exited with non-zero status 1
+wall_s=0.98 peak_rss_kib=31604

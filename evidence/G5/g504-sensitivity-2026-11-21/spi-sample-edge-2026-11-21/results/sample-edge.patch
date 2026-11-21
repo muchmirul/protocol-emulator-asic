@@ -1,0 +1,5 @@
+--- g2_c128.sv
++++ g2_c128.sv.mutant
+@@ -311 +311 @@
+-     if((selected_phase[23:16]!=255)&&(Now==selected_origin+{14'd0,selected_phase[23:16]})) begin
++     if((pc==8'h50) ? (!phase_select && entering) : ((selected_phase[23:16]!=255)&&(Now==selected_origin+{14'd0,selected_phase[23:16]}))) begin

@@ -1685,3 +1685,11 @@ Independent read-only cover review archived. Strengthened bench to distinguish p
 ## 2026-11-21T04:47:58Z — Open-drain replay and separate FAULT observation (G504-20261121-open-drain-policy)
 
 Capped paired replay and clean restore verified. Expanded initial observation with independent decoded STATUS, attempted restart and RECOVER to separate an image-valid reporting mismatch from actual restart. Independent remaining-control review archived. RTL, constants and tag unchanged.
+
+## 2026-11-21T04:57:04Z — SPI replay and owner receipt review (G504-20261121-spi-sample-edge)
+
+Three capped final replays validated with source hashes, wire readback and accepted shift timing. Earlier failed setup/non-discriminating control retained; G3 read-only local/Notion search found the explicit G4.07 exclusion, not an owner receipt. No freeze/constant/status or heavy-run change.
+
+## 2026-11-21T04:57:04Z — Local handoff refinement requested (G5-20261121-handoff-refinement-request)
+
+On the exposed auto-refinement instruction, queued a focused local update to `g502-model-audit-g503-b17-handoff` (verified digital open-drain result at `56701b7` / `76c6b83`; separate FAULT image-valid discrepancy). Existing G5.02/G5.03 blockers and authority preserved. Request observed, application not yet observed.

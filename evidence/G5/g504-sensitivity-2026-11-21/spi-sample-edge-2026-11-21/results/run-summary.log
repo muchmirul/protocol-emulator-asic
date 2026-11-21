@@ -1,0 +1,9 @@
+Command: cd /home/dev/protocol-emulator-asic-qwen && /usr/bin/time -f 'wall_s=%e peak_rss_kib=%M' python3 -B evidence/G5/g504-sensitivity-2026-11-21/spi-sample-edge-2026-11-21/run_spi_sample_edge.py /tmp/g504-spi-sample-0_wrxi46/attempt4
+Tools: Icarus 12.0, Python 3.12.3
+Exit: 0
+clean first shift tick: 124 first SCK rise: 124 host RX: 808182838485868788898a8b8c8d8e8f rising edge oracle match: True
+mutant first shift tick: 114 first SCK rise: 124 host RX: c0c0c1c1c2c2c3c3c4c4c5c5c6c6c7c7 rising edge oracle match: False
+restored first shift tick: 124 first SCK rise: 124 host RX: 808182838485868788898a8b8c8d8e8f rising edge oracle match: True
+wall_s=1.37 peak_rss_kib=19244
+
+Clean scratch git apply --check -p0 --unidiff-zero: exit 0

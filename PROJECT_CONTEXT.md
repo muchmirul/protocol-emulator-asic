@@ -841,3 +841,11 @@ Interruption recorded at `G504-20261121-trace-kernel-resume`. Reconciling all 26
 ## 2026-11-21T04:47:58Z — G5.04 open-drain witness and FAULT invalidation gap
 
 `evidence/G5/g504-sensitivity-2026-11-21/open-drain-policy-2026-11-21/report.md`: new fault-negative checker sensitivity; observed STATUS image-valid still set after PIN_POLICY FAULT, START rejected. D07 must disposition this separately from reset/deselect/STOP timing. G5.02 fallback and G5.03/04 remain open, G5.05 unselected.
+
+## 2026-11-21T04:51:13Z — G5.04 mode-0 wrong-sample-edge check in flight
+
+Selected digital checker discrimination only, no frozen changes; G5.02 and D07 owner decisions remain open. G3 owner record search is read-only.
+
+## 2026-11-21T04:57:04Z — G5.04 direct receive-edge negative; G3 owner gap identified
+
+`evidence/G5/g504-sensitivity-2026-11-21/spi-sample-edge-2026-11-21/report.md`: named mode-0 receive-edge check qualifies only one selected fixture. Pending G5.02 fallback or revised methodology and G5.03 D07 decision; G5.04 not closed, held-out not selected. G3 engineering PASS is self-review; separate owner acceptance and CD-1/CD-2 sign-off are not evidenced by the G4.07 acceptance. Heavy work remains paused.
