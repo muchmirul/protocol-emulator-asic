@@ -1713,3 +1713,7 @@ After the owner requested complete local and Notion tracking, checked the saved 
 ## 2026-11-21T05:16:22Z — Exact Notion result reconciliation (G5-20261121-progress-reconcile-downstream)
 
 Corrected seven previously false-positive local receipts via append-only task notes and validated exact heading/commit pairs. Archived the independent downstream gate audit and scope in `evidence/tracking/g5-progress-reconciliation-2026-11-21`. No user settings, frozen files or gate statuses changed.
+
+## 2026-11-21T05:16:52Z — Exact Notion readback refinement requested (G5-20261121-progress-reconcile-downstream-refinement-request)
+
+The reconciliation at `38b9ee5` verified a recurring false-positive: substring matching confused seven `-start` markers with their task result markers. Request a small local workflow refinement for exact heading and corresponding result commit verification. Application will require a separate observed receipt.
