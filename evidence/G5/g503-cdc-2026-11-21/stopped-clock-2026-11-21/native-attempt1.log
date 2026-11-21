@@ -1,0 +1,12 @@
+RESET_RELEASE: edge3 ready=0; edge4 ready=1
+HALT mode=0 elapsed_ns=1000 rising_edges=0 oe=01 host_run_valid_ready=000 ticks=1
+CONTROL mode=0 sampled_reset_oe=01,00 release4 ready=1 run=0 image_valid=0
+RESET_RELEASE: edge3 ready=0; edge4 ready=1
+HALT mode=1 elapsed_ns=1000 rising_edges=0 oe=01 host_run_valid_ready=000 ticks=1
+RESELECT_WITHOUT_RESET old_RUN_visible_before_clock=1 oe=01 new_START=0
+RESUMED_WITHOUT_RESET ticks=1->5 new_START=0
+RESET_RELEASE: edge3 ready=0; edge4 ready=1
+HALT mode=2 elapsed_ns=1000 rising_edges=0 oe=01 host_run_valid_ready=000 ticks=1
+CONTROL mode=2 sampled_reset_oe=01,00 release4 ready=1 run=0 image_valid=0
+OBSERVED: stopped user clock; macro boundary only
+/home/dev/protocol-emulator-asic-qwen/evidence/G5/g503-cdc-2026-11-21/stopped-clock-2026-11-21/tb_stopped_clock.sv:111: $finish called at 196976000 (1ps)

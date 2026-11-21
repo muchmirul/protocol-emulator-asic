@@ -877,3 +877,7 @@ Capped unit replay and one scratch comparison removal. Preserve B17; no heavy jo
 ## 2026-11-21T05:50:18Z — Fetch span sensitivity observed; G5 remains open
 
 `evidence/G5/g504-sensitivity-2026-11-21/fetch-span-2026-11-21/report.md` covers one scratch bounds comparison in an isolated hash-matched unit. No formal proof or integration sign-off. Owner dispositions and G5.05 selection remain pending.
+
+## 2026-11-21T17:31:40Z — G5.02 fallback and D07 platform check in flight
+
+Record the delegated G5.02 fallback as a choice of method, not a formal PASS. Pursue D07 option A on frozen B17: trace the integration boundary and test reset/deselect during a halted user clock, with a sampled-reset control. Small isolated simulation only; no heavy job or hardware change.

@@ -2378,3 +2378,7 @@ Run a capped B17-identical 256-byte record-fetch unit diagnostic at the final 16
 ## 2026-11-21T05:50:18Z — Record-fetch span guard negative (G504-20261121-fetch-span-guard)
 
 `evidence/G5/g504-sensitivity-2026-11-21/fetch-span-2026-11-21/report.md`: frozen and restored 256-byte unit veto base 240 at a sealed count of 240; scratch removal allows 16 reads beyond loaded extent. The equality and full-store positives match across variants. Unit sensitivity only. No baseline, timing constant, owner or gate change.
+
+## 2026-11-21T17:31:40Z — G5.02 fallback and D07 platform check in flight
+
+Record the delegated G5.02 fallback as a choice of method, not a formal PASS. Pursue D07 option A on frozen B17: trace the integration boundary and test reset/deselect during a halted user clock, with a sampled-reset control. Small isolated simulation only; no heavy job or hardware change.

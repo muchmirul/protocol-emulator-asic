@@ -1,0 +1,19 @@
+# Stopped-clock reset and deselection at the frozen B17 user boundary
+
+2026-11-21T17:33:33Z · D07 option A · baseline `57c21a7` · **discrepancy observed; platform isolation not established.**
+
+The earlier [edge test](../report.md) kept the clock running. This test freezes `clk` low while a loaded UART program is driving P0. It distinguishes immediate masking of the host handshake from releasing protocol OE and from discarding a live execution. It neither simulates nor assumes an external pad or mux.
+
+| Fresh RUN case | At 1 µs, zero rising edges | Subsequent observation |
+|---|---|---|
+| Assert reset; keep it asserted when clock returns | OE `01`; host RUN/valid/ready `000`; ticks held at 1 | OE `01` after reset edge 1, `00` after edge 2. After six sampled reset edges, release: ready at edge 4, RUN=0, image-valid=0. |
+| Deselect; **negative control** reselect with no reset | Same | RUN reappears **before** the next clock; after four edges the old count advances 1→5. No new host request or START. This restart sequence is expressly forbidden by the operating contract. |
+| Deselect; assert reset before reselection, restart under reset | Same | Same sampled-reset and release results as row 1. This control shows why post-reselection reset matters; it does not cure OE during the preceding stopped interval. |
+
+**Oracle and limits.** Testbench uses the setup prefix from `../tb_release_edges.sv`, starts each case after reset and a new load, holds host valid and response-ready low during the interruption, counts rising edges, and monitors OE changes through the hold. No hierarchical force or DUT edit. Host interface bits and `uio_oe` are top-level; `run_ticks` and `image_valid` are internal RTL observations. Reset held for time alone is not equivalent to the four sampled reset edges required by `docs/reset-recovery.md:46–50`. The requirement that OE release without clock applies regardless. This is digital simulation at one starting point; not a pad-voltage measurement, setup/hold analysis or proof for arbitrary clock phases. STOP is synchronous and was not tested here.
+
+**Provenance.** All seven RTL inputs matched their G4.07 freeze hashes. The wrapper `tt_um_g3_c128_256.v:18–32` connects `ena`/`rst_n` to the host and assigns `pin_oe` directly to `uio_oe`. Host `g303_nibble_host.sv:76–80,144–153,653–657` gates visible RUN with `up` but routes the core pin enables to the wrapper. The G4.06 screening SDC explicitly excludes pad/board qualification. Root `info.yaml` identifies the counter smoke fixture, not B17. None of these artifacts identifies an instantiated B17 shuttle selector/pad-to-board isolation path. A TT-style port name or assumed external pull is not evidence for it.
+
+**Decision and next input.** Keep B17 unchanged; do not release on the assumption that selection isolates the actual pins. To credit a platform remedy, identify the exact target/shuttle and board revisions, selector/pad-enable netlist and clock/reset sequence, prove the deselected **and selected-under-reset** paths without a user clock, and establish that the old RUN cannot resume. An output mux alone cannot clear internal state. If this evidence is unavailable or insufficient, a separately authorized correction and re-freeze would be needed for hardware changes. First-edge STOP, release synchronization, ready timing and FAULT image validity remain separate. No gate or contract change.
+
+Reproduce: `python3 -B evidence/G5/g503-cdc-2026-11-21/stopped-clock-2026-11-21/replay.py` on a host with Icarus 12.0 and the manifest's physical-source paths. Compile and simulate serially with a 512 MiB address cap and 15 s timeout per invocation. Two runs (including the archived runner) produced identical [output](native-attempt1.log). The 1 µs hold is a test stimulus, not a changed design constant.
