@@ -1,0 +1,8 @@
+Command: cd /home/dev/protocol-emulator-asic-qwen && /usr/bin/time -f 'wall_s=%e peak_rss_kib=%M' python3 -B evidence/G5/g504-sensitivity-2026-11-21/open-drain-policy-2026-11-21/run_od_policy.py /tmp/g504-od-ybne_98o/final
+Exit: 0
+clean {'good': {'run_entries': 1, 'low_edges': 19, 'high_edges': 0, 'status': (6, 1, 1, 32, 38), 'restart_status': 4, 'recovered': (1, 0, 0, 0, 0)}, 'bad': {'run_entries': 1, 'low_edges': 19, 'high_edges': 0, 'status': (8, 9, 21, 32, 19), 'restart_status': 4, 'recovered': (1, 0, 0, 0, 0)}} forbidden_high_detected= False
+mutant {'good': {'run_entries': 1, 'low_edges': 19, 'high_edges': 0, 'status': (6, 1, 1, 32, 38), 'restart_status': 4, 'recovered': (1, 0, 0, 0, 0)}, 'bad': {'run_entries': 1, 'low_edges': 19, 'high_edges': 19, 'status': (6, 1, 1, 32, 38), 'restart_status': 4, 'recovered': (1, 0, 0, 0, 0)}} forbidden_high_detected= True
+restored {'good': {'run_entries': 1, 'low_edges': 19, 'high_edges': 0, 'status': (6, 1, 1, 32, 38), 'restart_status': 4, 'recovered': (1, 0, 0, 0, 0)}, 'bad': {'run_entries': 1, 'low_edges': 19, 'high_edges': 0, 'status': (8, 9, 21, 32, 19), 'restart_status': 4, 'recovered': (1, 0, 0, 0, 0)}} forbidden_high_detected= False
+wall_s=0.34 peak_rss_kib=19132
+
+Patch check: git apply --check --unidiff-zero -p0; exit 0 against the clean scratch original.

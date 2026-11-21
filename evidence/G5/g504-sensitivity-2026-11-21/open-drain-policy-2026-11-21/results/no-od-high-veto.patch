@@ -1,0 +1,6 @@
+--- g2_ac_pins.sv
++++ g2_ac_pins.sv.mutant
+@@ -85,2 +85 @@
+-        if (running && (((proposed_oe & ~drive_allow) != 0) ||
+-                        ((proposed_oe & proposed_value & open_drain) != 0)))
++        if (running && ((proposed_oe & ~drive_allow) != 0))

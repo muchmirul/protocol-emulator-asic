@@ -2330,3 +2330,11 @@ Use a separate observation-only derivative of the previous wrapper; cap new elab
 ## 2026-11-21T04:40:10Z — G5.02 capacity-correct cover diagnostics (G502-20261121-core256-covers)
 
 `evidence/G5/g502-formal-2026-11-19/cover256-2026-11-21/report.md`: explicit 256-byte core and resolved fetch/decoder capacity, eight one-bit outputs exported and all eight observed with driven reset and selected reference-matched Icarus stimulus. Covers are not safety proofs; long RUN is only at tick 1,001. First reject level was not a sampled reject until the monitor was tightened; attempts retained. No formal run, frozen RTL or constant changes. G5.02 remains open.
+
+## 2026-11-21T04:41:41Z — G5.04 open-drain fault check in flight (G504-20261121-open-drain-policy-start)
+
+Use the frozen integrated B17 sources, a generated test-only image and a one-condition scratch fault; no frozen image/RTL change. Check sampled reject, terminal and drive behavior, no heavy run or owner disposition.
+
+## 2026-11-21T04:47:58Z — Integrated open-drain negative control (G504-20261121-open-drain-policy)
+
+`evidence/G5/g504-sensitivity-2026-11-21/open-drain-policy-2026-11-21/report.md`: frozen and restored B17 reject a requested drive-high on an open-drain bit (`0x15`, zero high samples); removing that condition only in scratch made the illegal drive observable for 19 samples and the checker detected it. The frozen wire also reports image-valid still set after the execution fault, although START is blocked and RECOVER clears it. New D07 item `D07-20261121-fault-image-valid`, no change or waiver. Independent review mapped scoped existing bounds negatives and left wrong sample edge, bounds bypass and disabled-watchdog injection explicit. No gate change or heavy job.

@@ -837,3 +837,7 @@ Interruption recorded at `G504-20261121-trace-kernel-resume`. Reconciling all 26
 ## 2026-11-21T04:40:10Z — G5.02 256-byte core cover checkpoint, still open
 
 `evidence/G5/g502-formal-2026-11-19/cover256-2026-11-21/report.md`: separate capacity-correct core wrapper, eight directed cover witnesses; no formal proof and no frozen changes. Owner G5.02 fallback review and G5.03 D07 remain pending; G5.05 not selected.
+
+## 2026-11-21T04:47:58Z — G5.04 open-drain witness and FAULT invalidation gap
+
+`evidence/G5/g504-sensitivity-2026-11-21/open-drain-policy-2026-11-21/report.md`: new fault-negative checker sensitivity; observed STATUS image-valid still set after PIN_POLICY FAULT, START rejected. D07 must disposition this separately from reset/deselect/STOP timing. G5.02 fallback and G5.03/04 remain open, G5.05 unselected.

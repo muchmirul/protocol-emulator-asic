@@ -1681,3 +1681,7 @@ Retained failed annotation export and first JSON bit-ID assumption, then verifie
 ## 2026-11-21T04:40:10Z — G5.02 cover witness checkpoint (G502-20261121-core256-covers)
 
 Independent read-only cover review archived. Strengthened bench to distinguish pre-edge commands and post-edge states, and retained the failed first concatenated unknown-value check before validating the reduction-X check and exact sampled reject-to-FAULT pair. Final capped simulation and elaboration succeeded. No heavy run.
+
+## 2026-11-21T04:47:58Z — Open-drain replay and separate FAULT observation (G504-20261121-open-drain-policy)
+
+Capped paired replay and clean restore verified. Expanded initial observation with independent decoded STATUS, attempted restart and RECOVER to separate an image-valid reporting mismatch from actual restart. Independent remaining-control review archived. RTL, constants and tag unchanged.

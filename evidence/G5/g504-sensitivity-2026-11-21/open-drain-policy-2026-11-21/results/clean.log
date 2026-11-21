@@ -1,0 +1,23 @@
+REPLY good_begin 90 00 00 a5 b4
+REPLY good_write0 91 00 00 95 83
+REPLY good_write1 91 00 00 95 83
+REPLY good_commit 92 00 00 c5 da
+REPLY good_arm a0 00 00 00 71
+REPLY good_start a1 00 00 30 46
+REPLY good_status 81 10 00 16 10 00 00 02 00 02 00 00 00 26 00 00 00 00 00 fa c0
+REPLY good_restart a1 00 04 b4 06
+REPLY good_recover 82 00 00 a6 99
+REPLY good_empty 81 10 00 01 00 40 00 00 00 00 00 00 00 00 00 00 00 00 00 d3 8e
+REPLY bad_begin 90 00 00 a5 b4
+REPLY bad_write0 91 00 00 95 83
+REPLY bad_write1 91 00 00 95 83
+REPLY bad_commit 92 00 00 c5 da
+REPLY bad_arm a0 00 00 00 71
+REPLY bad_start a1 00 00 30 46
+REPLY bad_status 81 10 00 98 50 01 00 02 00 02 00 00 00 13 00 00 00 00 00 50 24
+REPLY bad_restart a1 00 04 b4 06
+REPLY bad_recover 82 00 00 a6 99
+REPLY bad_empty 81 10 00 01 00 40 00 00 00 00 00 00 00 00 00 00 00 00 00 d3 8e
+DRIVE case=0 run_entries=1 lows=19 highs=0
+DRIVE case=1 run_entries=1 lows=19 highs=0
+/home/dev/protocol-emulator-asic-qwen/evidence/G5/g504-sensitivity-2026-11-21/open-drain-policy-2026-11-21/tb_od_policy.sv:80: $finish called at 48500000 (1ps)
