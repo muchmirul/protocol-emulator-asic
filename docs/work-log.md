@@ -2370,3 +2370,11 @@ Follow the peer-limit audit: frozen integrated B17, unchanged normal UART RX ima
 ## 2026-11-21T05:16:22Z — G5 progress reconciled and downstream authority checked (G5-20261121-progress-reconcile-downstream)
 
 `evidence/tracking/g5-progress-reconciliation-2026-11-21/report.md`: audited 11 existing G5 receipt files and 55 recorded heading checks across seven pages. Seven task result sections were missing because the old substring check matched `-start`; appended all seven and verified exact headings and intended artifact commits. Preserved earlier receipts and starts. Separate live audit of 17 G5.05–G7 cards and three stage pages found no evidence of downstream execution or owner disposition. No new simulation, physical work, gate decision or held-out choice.
+
+## 2026-11-21T05:18:38Z — Fetch span guard sensitivity in flight (G504-20261121-fetch-span-guard-start)
+
+Run a capped B17-identical 256-byte record-fetch unit diagnostic at the final 16-byte row. Test equal-end valid versus aligned out-of-loaded-extent request; remove only the span comparison in a scratch copy. Separate evidence of guard sensitivity, not integrated core/host coverage or proof. No frozen edits, new constants or gate advance.
+
+## 2026-11-21T05:50:18Z — Record-fetch span guard negative (G504-20261121-fetch-span-guard)
+
+`evidence/G5/g504-sensitivity-2026-11-21/fetch-span-2026-11-21/report.md`: frozen and restored 256-byte unit veto base 240 at a sealed count of 240; scratch removal allows 16 reads beyond loaded extent. The equality and full-store positives match across variants. Unit sensitivity only. No baseline, timing constant, owner or gate change.

@@ -1717,3 +1717,7 @@ Corrected seven previously false-positive local receipts via append-only task no
 ## 2026-11-21T05:16:52Z — Exact Notion readback refinement requested (G5-20261121-progress-reconcile-downstream-refinement-request)
 
 The reconciliation at `38b9ee5` verified a recurring false-positive: substring matching confused seven `-start` markers with their task result markers. Request a small local workflow refinement for exact heading and corresponding result commit verification. Application will require a separate observed receipt.
+
+## 2026-11-21T05:18:24Z — Exact Notion readback prompt created (G5-20261121-exact-notion-refinement-applied)
+
+An exposed `[self-refinement]` applied-edit notice records local prompt `asic-qwen-notion-exact-result-readback` (one prompt, exact standalone result heading and expected evidence in that section). This resolves the exact-readback refinement request recorded at `38b9ee5`/`573cf72`. Notification is the observed receipt; the current REPL search does not expose this local entry independently. No global setting, gate or design change.

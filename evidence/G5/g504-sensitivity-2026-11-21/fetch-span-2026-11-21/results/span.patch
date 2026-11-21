@@ -1,0 +1,6 @@
+--- g2_record_fetch.sv
++++ g2_record_fetch.sv.mutant
+@@ -59,2 +59 @@
+-    wire fetch_entry_valid = (fetch_address[LANE_WIDTH-1:0] == '0)
+-                            && (fetch_end <= loaded_count);
++    wire fetch_entry_valid = (fetch_address[LANE_WIDTH-1:0] == '0);

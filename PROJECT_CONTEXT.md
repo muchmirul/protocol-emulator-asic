@@ -869,3 +869,11 @@ Scoped evidence only on unchanged B17 at the UART receive deadlines. G5.02 fallb
 ## 2026-11-21T05:16:22Z — Progress tracking reconciled; G5.05–G7 not started
 
 `evidence/tracking/g5-progress-reconciliation-2026-11-21/report.md`: seven missing task completion notes appended and verified, all 55 audited headings now present. Downstream authority checklist is read-only. G5.02–G5.04 stay open; G5.05 waits for prerequisite disposition and owner selection. Heavy jobs remain paused.
+
+## 2026-11-21T05:18:38Z — G5.04 fetch-span discriminator in flight
+
+Capped unit replay and one scratch comparison removal. Preserve B17; no heavy jobs or owner decision inferred.
+
+## 2026-11-21T05:50:18Z — Fetch span sensitivity observed; G5 remains open
+
+`evidence/G5/g504-sensitivity-2026-11-21/fetch-span-2026-11-21/report.md` covers one scratch bounds comparison in an isolated hash-matched unit. No formal proof or integration sign-off. Owner dispositions and G5.05 selection remain pending.
