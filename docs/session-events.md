@@ -1602,3 +1602,16 @@ Reference: `G502-20261120-white-box-checkpoint`. Sources: current session compac
 - 2026-11-20T13:28:26Z `8a985e40-059f-48d7-a7b8-9a92b200a80f` — Compaction during white-box port-binding and RTL simulation checks.
 - 2026-11-20T14:16:01Z `2cad4023-f6e4-4b9c-b289-73e644a3d804` — Compaction preserved the candidate model and its unresolved validation work.
 - 2026-11-20T14:18:07Z `refine_20261120141602032` — Completed automatic local refinement; notice recorded creation of `g502-formal-engine-z3-state`. Its older SBV/SLT blocker is a historical snapshot, not a verified current smoke result.
+
+## 2026-11-21T01:45:21Z — G5.02 sweep incidents: host reboot, kernel restoration, OOM
+
+- 2026-11-21 ~03:37Z — Host went down (boot record: 2026-11-21 05:39 boot after 2026-11-21 01:04 boot). The first detached G5.02 sweep (pid 6336) was killed mid ab1-b20; no partial result survives.
+- 2026-11-21 (this turn) — Python kernel state restored from the previous session; active goal 82c21411 confirmed intact. No harness refinement or compaction event in this segment so far.
+- 2026-11-21 — Sweep script filename bug (label-mode `bmc-1-events.json`) found and fixed; resumability added; sweep relaunched detached (pid 11342).
+- 2026-11-21 — OOM incident: parallel foreground as4 v1.1 b20 run and sweep ab1-b20 run SIGKILLed (exit 137, ~916 s) after exhausting 15 GB RAM together; sweep recorded ab1-b20 as engine-error and continued (ab1-b50 in flight). Follow-up pass will re-run failed bounds. Policy: one heavy z3 run at a time on this host.
+
+Details and as4 v1.1 construction: `docs/work-log.md` entry of the same timestamp and `evidence/G5/g502-formal-2026-11-19/white-box-checkpoint/model-audit.md`. No gate, owner field, or Status changed; local Git only.
+
+## 2026-11-21T02:12:13Z — Evidence-file incident: G4.07 freeze-manifest.json truncated in working tree, restored from git
+
+Working-tree copy of `evidence/G4/g407-freeze-20261118/freeze-manifest.json` was 0 bytes (mtime inside the host-down window 2026-11-21); committed blob `aad49516` (65,057 B) intact. Repo-wide scan: only affected file. Restored via `git checkout -- <path>`; content verified (size, JSON parse, six sets). No freeze, tag, or hash altered. Sweep v2 (multi-label BMC) launched in the same window; sweep v1 stopped by design. Details: `docs/work-log.md` (2026-11-21T02:12:13Z entry).

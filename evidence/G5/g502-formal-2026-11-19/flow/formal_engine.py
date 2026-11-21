@@ -328,20 +328,24 @@ def k_induction(k=1):
 
 if __name__ == '__main__':
     mode = sys.argv[7] if len(sys.argv) > 7 else 'all'
-    label = sys.argv[8] if len(sys.argv) > 8 else None
+    labarg = sys.argv[8] if len(sys.argv) > 8 else None
+    if labarg is None:
+        labelset, labelkey = None, ''
+    else:
+        labelset = set(labarg.split(','))
+        labelkey = '-' + labarg.replace(',', '+')
     results = {}
     if mode in ('all', 'bmc'):
         for n in BMC_BOUNDS:
-            r = bmc(n, {label} if label else None)
-            suffix = f'-{label}' if label else ''
-            key = f'bmc-{n}{suffix}'
+            r = bmc(n, labelset)
+            key = f'bmc-{n}{labelkey}'
             results[key] = r
             with open(f'{OUT}/{key}.json', 'w') as f:
                 json.dump(r, f, indent=1, default=str)
             print(key, r['status'], r.get('sec'), r.get('violation_at_frame'), file=sys.stderr)
     if mode in ('all', 'ind'):
         r = k_induction(IND_K)
-        key = f'ind-{label}' if label else 'ind-all'
+        key = f'ind{labelkey}' if labelkey else 'ind-all'
         results[key] = r
         with open(f'{OUT}/{key}.json', 'w') as f:
             json.dump(r, f, indent=1, default=str)

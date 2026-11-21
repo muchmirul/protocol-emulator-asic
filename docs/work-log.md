@@ -2232,3 +2232,23 @@ Reference: `G502-20261120-white-box-checkpoint`. Read-only audit of `flow/design
 - **Sweep launched (detached, pid 6336):** per-label safety BMC 10/20/50 (climb stops at first cex), k-induction 1, 8 cover-reachability runs. Per-run timeout 1800 s; unknown-timeout reported, never a pass. Progress: `white-box-checkpoint/sweep-logs/progress.json`.
 
 No gate state, owner field, or frozen artifact changed. Local Git only; no remote push.
+
+## 2026-11-21T01:44:39Z — Host reboot killed first sweep; OOM incident; sweep relaunched (fixed) + as4 v1.1 variant built
+
+Environment/harness events (both recorded per project rule; no gate state changed):
+
+- **Host reboot:** machine booted 2026-11-21 05:39 (prior boot 01:04 ended ~03:37). The first detached sweep (pid 6336, launched 2026-11-20T14:24:33Z after the white-box checkpoint) was killed by the reboot mid-run (ab1-b20 incomplete, no result).
+- **Sweep script bug + fix:** label-mode engine output is `bmc-1-events.json`; the first script read `bmc-1.json` and would have recorded every run as engine-error. Fixed, and runs are now resumable (valid pass/cex/unknown-timeout results are skipped on relaunch). Relaunched detached as pid 11342.
+- **OOM incident:** while the relaunched sweep ran ab1-b20, a parallel foreground as4 v1.1 b20 check was also started; the two z3 processes together exhausted RAM and both b20 runs were SIGKILLed (exit 137, ~916 s). The sweep recorded ab1-b20 as engine-error and moved on; it will be re-run by the follow-up pass (resumability). Lesson: **only one heavy z3 run at a time on this 15 GB host** — all subsequent as4 v1.1 higher-bound runs are deferred until the sweep finishes.
+- **as4 v1.1 variant (prepared, partially checked):** RTL confirms the as4 cex class — `g2_c128.sv` L367-381: `clear_execution` has top priority (clear+stop coincident → clear wins, `reason=0`), and stop on an idle machine still sets `reason=3` (so no other exception is needed). Revised property `as4: assert property (!(w_stop && !w_clear) || stop_safe)` in `properties_fml_as4v11.sv`; elaborated to `flow/design_fml_as4v11.btor` (transition counts identical; logic delta exactly +1 and +1 not = the new clause). **as4 v1.1 PASS at bound 10 (7.8 s).** Bounds 20/50 deferred (see OOM).
+- Sweep status at logging: ab1-b10 pass, ab1-b20 engine-error (re-run pending), ab1-b50 in flight (single-process memory being watched).
+
+Local Git only; no remote push; no gate or Status change.
+
+## 2026-11-21T02:12:13Z — G4.07 freeze-manifest.json working-tree truncation discovered and restored; sweep v2 launched
+
+- **Incident:** `evidence/G4/g407-freeze-20261118/freeze-manifest.json` was found **0 bytes** in the working tree (mtime 2026-11-21 01:12:33Z, during the host-down window) while its committed blob (`aad49516`, 65,057 B) was intact. A full tracked-file scan showed this was the only non-empty committed file with a zero-byte working-tree copy (all other zero-size tracked files are committed-as-empty logs; `tt` is a G0.01 gitlink artifact, untouched). Restored with `git checkout -- <path>`; size matches the committed blob and the JSON parses with all six sets. No hashes, tags, or frozen content changed; git history untouched. Cause not attributable to any agent action in this session; recorded for the owner.
+- **Sweep v2 launched (pid in sweep2.pid):** the per-label sweep v1 was stopped by design (a single b20 UNSAT run uses ~6.5 GB and would cost 17+ such runs). Engine CLI extended with multi-label BMC (`bmc-N-l1+l2+...json`), verified on a 3-frame control (cex `as4` frame 1 with label set as4,ab1). v2 design: all-bads b10 → per-label b10 enumeration → multi-label b20 on the still-passing set (UNSAT ⇒ all pass at 20 in one run) → k-induction → 8 cover-reachability runs (b10 then b20). Bound 50 is documented as infeasible on this host (single-process b50 UNSAT OOM-killed at wall 1084 s, evidence `sweep-logs/safety-ab1-b50/`) — no bound-50 pass claim is made.
+- **as4 v1.1** (see previous entry): bound-10 PASS archived; b20/b50 will be taken from the sweep2-style runs on the as4-v1.1 model after the main sweep finishes (one heavy z3 run at a time).
+
+Local Git only; no remote push; no gate or Status change.

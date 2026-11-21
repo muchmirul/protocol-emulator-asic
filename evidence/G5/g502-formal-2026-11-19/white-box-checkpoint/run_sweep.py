@@ -14,11 +14,19 @@ BOUNDS = [10, 20, 50]
 TIMEOUT = 1800000
 def run(btor, props, out, bound, label, timeout=TIMEOUT):
     out.mkdir(parents=True, exist_ok=True)
+    jf0 = out / (f'bmc-{bound}-{label}.json' if label else f'bmc-{bound}.json')
+    if jf0.exists():
+        try:
+            j = json.loads(jf0.read_text())
+            if j.get('status') in ('pass','cex','unknown-timeout'):
+                return j
+        except Exception:
+            pass
     cmd = [PY, '-B', str(EV/'flow/formal_engine.py'), str(btor), str(props), str(out), str(bound), '1', str(timeout), 'bmc', label]
     t0 = time.time()
     p = subprocess.run(cmd, capture_output=True, text=True, timeout=timeout/1000 + 120)
     dur = round(time.time() - t0, 1)
-    jf = out / f'bmc-{bound}.json'
+    jf = out / (f'bmc-{bound}-{label}.json' if label else f'bmc-{bound}.json')
     try:
         j = json.loads(jf.read_text())
     except Exception:

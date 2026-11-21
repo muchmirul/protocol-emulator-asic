@@ -1,0 +1,14 @@
+# G5.02 BTOR2 elaboration — FIXED (2026-11-20): white-box port extension.
+# DUT: dut_fml/ (logic-identical copy of frozen g2_c128 with 13 internal
+# signals exposed as output ports; directed simulation in rtl-identity/).
+# Wrapper: properties_fml_as4v11.sv (explicit port connections; no hierarchical refs,
+# which this yosys build cannot resolve — they became free inputs).
+read_verilog -sv -formal /home/dev/protocol-emulator-asic-qwen/evidence/G5/g502-formal-2026-11-19/dut_fml/g2_c128.sv /home/dev/protocol-emulator-asic-qwen/evidence/G5/g502-formal-2026-11-19/dut_fml/g2_record_fetch.sv /home/dev/protocol-emulator-asic-qwen/evidence/G5/g502-formal-2026-11-19/dut_fml/g2_ac_scalar_decode.sv /home/dev/protocol-emulator-asic-qwen/evidence/G5/g502-formal-2026-11-19/dut_fml/g2_ac_serial_payload.sv /home/dev/protocol-emulator-asic-qwen/evidence/G5/g502-formal-2026-11-19/dut_fml/g2_ac_pins.sv /home/dev/protocol-emulator-asic-qwen/evidence/G5/g502-formal-2026-11-19/properties_fml_as4v11.sv
+hierarchy -top g2_c128_fml
+proc
+flatten
+memory
+opt
+dffunmap
+clk2fflogic
+write_btor /home/dev/protocol-emulator-asic-qwen/evidence/G5/g502-formal-2026-11-19/flow/design_fml_as4v11.btor
