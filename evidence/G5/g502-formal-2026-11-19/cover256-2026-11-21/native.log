@@ -1,0 +1,14 @@
+COVER id=0 scenario=0 edge=261 phase=pre ticks=0 run=0 reason=00
+COVER id=2 scenario=0 edge=262 phase=post ticks=0 run=1 reason=00
+COVER id=1 scenario=0 edge=643 phase=post ticks=381 run=1 reason=00
+COVER id=7 scenario=0 edge=1263 phase=post ticks=1001 run=1 reason=00
+COVER id=4 scenario=0 edge=1382 phase=post ticks=1120 run=0 reason=01
+NORMAL load=256 row=15 reason=01 ticks=1120 rx=ff
+COVER id=5 scenario=1 edge=1645 phase=pre ticks=0 run=1 reason=00
+STOP reason=03 oe=00
+COVER id=6 scenario=2 edge=1908 phase=pre ticks=0 run=1 reason=00
+COVER id=3 scenario=2 edge=1909 phase=post ticks=1 run=0 reason=13
+REJECT reason=13 oe=00
+PASS cover bitmap=ff, sampled reference outputs match
+/home/dev/protocol-emulator-asic-qwen/evidence/G5/g502-formal-2026-11-19/cover256-2026-11-21/tb_cover_256.sv:152: $finish called at 95500000 (1ps)
+wall_s=0.11 peak_rss_kib=8872

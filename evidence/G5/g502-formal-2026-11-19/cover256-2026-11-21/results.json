@@ -1,0 +1,168 @@
+{
+  "scope": "256-byte diagnostic core, not full integration, no solver",
+  "image_sha256": "31ccb0551e7f1b3893fd09ef0a877bc9cff3cef4315be0c356934ab8540db308",
+  "model_counts": {
+    "sort": 31,
+    "input": 289,
+    "state": 7134,
+    "const": 132,
+    "init": 4756,
+    "concat": 5030,
+    "eq": 2515,
+    "ite": 5899,
+    "output": 21,
+    "redor": 97,
+    "and": 2871,
+    "not": 142,
+    "ugte": 15,
+    "slice": 215,
+    "ulte": 8,
+    "or": 165,
+    "add": 44,
+    "uext": 749,
+    "srl": 20,
+    "ult": 8,
+    "sub": 6,
+    "neg": 19,
+    "sll": 15,
+    "slt": 15,
+    "xor": 3,
+    "neq": 81,
+    "ugt": 29,
+    "bad": 18,
+    "next": 7134,
+    "redand": 45,
+    "sext": 2
+  },
+  "export_sha256": "274ccdd483c0478ced3f634a378550968ef1f70b7577520c63716065598e7612",
+  "canonical_btor_sha256": "a81498e2cdeb56907095d270621773febbb785007b98052b09bc88a13b218aa5",
+  "anonymous_input_count": 266,
+  "core_image_bytes": 256,
+  "resolved_parameters": {
+    "fetch_unit": {
+      "RECORD_BYTES": 16,
+      "STORE_BYTES": 256
+    },
+    "scalar_decode": {
+      "C_SCALAR": 1,
+      "STORE_BYTES": 256
+    }
+  },
+  "native_testbench_sha256": "be0549e3dd30d17316ceb49740256d6d24cd0033bba962091a0aef8b31daf116",
+  "coverage": {
+    "cv_valid_o": {
+      "scenario": 0,
+      "completed_edges": 261,
+      "phase": "pre",
+      "run_ticks": 0,
+      "running": 0,
+      "reason": "00"
+    },
+    "cv_oe_o": {
+      "scenario": 0,
+      "completed_edges": 262,
+      "phase": "post",
+      "run_ticks": 0,
+      "running": 1,
+      "reason": "00"
+    },
+    "cv_bounds_o": {
+      "scenario": 0,
+      "completed_edges": 643,
+      "phase": "post",
+      "run_ticks": 381,
+      "running": 1,
+      "reason": "00"
+    },
+    "cv_watch_o": {
+      "scenario": 0,
+      "completed_edges": 1263,
+      "phase": "post",
+      "run_ticks": 1001,
+      "running": 1,
+      "reason": "00"
+    },
+    "cv_state2_o": {
+      "scenario": 0,
+      "completed_edges": 1382,
+      "phase": "post",
+      "run_ticks": 1120,
+      "running": 0,
+      "reason": "01"
+    },
+    "cv_state3_o": {
+      "scenario": 1,
+      "completed_edges": 1645,
+      "phase": "pre",
+      "run_ticks": 0,
+      "running": 1,
+      "reason": "00"
+    },
+    "cv_stop_o": {
+      "scenario": 2,
+      "completed_edges": 1908,
+      "phase": "pre",
+      "run_ticks": 0,
+      "running": 1,
+      "reason": "00"
+    },
+    "cv_state_o": {
+      "scenario": 2,
+      "completed_edges": 1909,
+      "phase": "post",
+      "run_ticks": 1,
+      "running": 0,
+      "reason": "13"
+    }
+  },
+  "frozen_source_hashes": [
+    {
+      "name": "g2_c128.sv",
+      "path": "/home/dev/protocol-emulator-asic-g3-physical/g406-hardening-20261118/c128/src/g2_c128.sv",
+      "path_repo_relative_flow": "g406-hardening-20261118/c128/src/g2_c128.sv",
+      "sha256": "1ff81bd578b7334f0573c4c83f8de8d17367d7932b4acc80924ac247ee89a253",
+      "verified_against_input_manifest": true,
+      "provenance_note": "frozen C128 core set (sha256-identical to G3.06/G3.03 evidence)"
+    },
+    {
+      "name": "g2_record_fetch.sv",
+      "path": "/home/dev/protocol-emulator-asic-g3-physical/g406-hardening-20261118/c128/src/g2_record_fetch.sv",
+      "path_repo_relative_flow": "g406-hardening-20261118/c128/src/g2_record_fetch.sv",
+      "sha256": "197b805d23d834724d05fde53a02679e79c5635fc63e7b20d31e87be57815150",
+      "verified_against_input_manifest": true,
+      "provenance_note": "frozen C128 core set"
+    },
+    {
+      "name": "g2_ac_scalar_decode.sv",
+      "path": "/home/dev/protocol-emulator-asic-g3-physical/g406-hardening-20261118/c128/src/g2_ac_scalar_decode.sv",
+      "path_repo_relative_flow": "g406-hardening-20261118/c128/src/g2_ac_scalar_decode.sv",
+      "sha256": "a7c3c95166c83d1dea9d067e2cadf1fdf7cc4369b8b5f895196ae9c62394b7e4",
+      "verified_against_input_manifest": true,
+      "provenance_note": "frozen C128 core set"
+    },
+    {
+      "name": "g2_ac_serial_payload.sv",
+      "path": "/home/dev/protocol-emulator-asic-g3-physical/g406-hardening-20261118/c128/src/g2_ac_serial_payload.sv",
+      "path_repo_relative_flow": "g406-hardening-20261118/c128/src/g2_ac_serial_payload.sv",
+      "sha256": "647f631c7a39e278e787f81fd95ab49093946767b72924be250293c6135acf84",
+      "verified_against_input_manifest": true,
+      "provenance_note": "frozen C128 core set"
+    },
+    {
+      "name": "g2_ac_pins.sv",
+      "path": "/home/dev/protocol-emulator-asic-g3-physical/g406-hardening-20261118/c128/src/g2_ac_pins.sv",
+      "path_repo_relative_flow": "g406-hardening-20261118/c128/src/g2_ac_pins.sv",
+      "sha256": "00c2aee19a1d8e23af1893825e36dc217cda977d7ff1d99c5d750587029d19f4",
+      "verified_against_input_manifest": true,
+      "provenance_note": "frozen C128 core set"
+    }
+  ],
+  "instrumented_sources_sha256": {
+    "evidence/G5/g502-formal-2026-11-19/dut_fml/g2_c128.sv": "5abd976d7df5472e025cd4cc9c069f9f8385d577bba9ec8f197420f4f5ff3b44",
+    "evidence/G5/g502-formal-2026-11-19/dut_fml/g2_record_fetch.sv": "197b805d23d834724d05fde53a02679e79c5635fc63e7b20d31e87be57815150",
+    "evidence/G5/g502-formal-2026-11-19/dut_fml/g2_ac_scalar_decode.sv": "a7c3c95166c83d1dea9d067e2cadf1fdf7cc4369b8b5f895196ae9c62394b7e4",
+    "evidence/G5/g502-formal-2026-11-19/dut_fml/g2_ac_serial_payload.sv": "647f631c7a39e278e787f81fd95ab49093946767b72924be250293c6135acf84",
+    "evidence/G5/g502-formal-2026-11-19/dut_fml/g2_ac_pins.sv": "00c2aee19a1d8e23af1893825e36dc217cda977d7ff1d99c5d750587029d19f4",
+    "evidence/G5/g502-formal-2026-11-19/cover256-2026-11-21/properties_256.sv": "8b9718f4f642cefc5ebc2adf4c13a0344e04a8efce772ec3ae9e8e27e57d851b"
+  }
+}

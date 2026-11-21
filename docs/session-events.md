@@ -1677,3 +1677,7 @@ Both independent reviews landed and were archived, four parent-reviewed rows add
 ## 2026-11-21T04:30:50Z — G5.02 provenance audit and projection (G502-20261121-input-origin)
 
 Retained failed annotation export and first JSON bit-ID assumption, then verified the corrected origin map. Independent source review and parent Icarus projection reproduced an RX assertion-epoch mistake at the 128-byte core interface. Heavy work remains paused.
+
+## 2026-11-21T04:40:10Z — G5.02 cover witness checkpoint (G502-20261121-core256-covers)
+
+Independent read-only cover review archived. Strengthened bench to distinguish pre-edge commands and post-edge states, and retained the failed first concatenated unknown-value check before validating the reduction-X check and exact sampled reject-to-FAULT pair. Final capped simulation and elaboration succeeded. No heavy run.

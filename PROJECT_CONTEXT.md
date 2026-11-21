@@ -833,3 +833,7 @@ Interruption recorded at `G504-20261121-trace-kernel-resume`. Reconciling all 26
 ## 2026-11-21T04:30:50Z — G5.02 origin audit checkpoint
 
 `evidence/G5/g502-formal-2026-11-19/origin-audit-2026-11-21/report.md`: anonymous origin mapped to lowered X, legal masking not proved. Archived model is 128-byte core, not 256-byte B17. Directed `ab2` property counterexample does not show an integrated device defect. G5.02 remains open for owner fallback review or qualified new methodology; D07 and held-out gates unchanged.
+
+## 2026-11-21T04:40:10Z — G5.02 256-byte core cover checkpoint, still open
+
+`evidence/G5/g502-formal-2026-11-19/cover256-2026-11-21/report.md`: separate capacity-correct core wrapper, eight directed cover witnesses; no formal proof and no frozen changes. Owner G5.02 fallback review and G5.03 D07 remain pending; G5.05 not selected.

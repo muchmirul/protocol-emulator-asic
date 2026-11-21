@@ -2322,3 +2322,11 @@ Read-only frozen inputs; reproduce Yosys export into scratch with metadata and t
 ## 2026-11-21T04:30:50Z — G5.02 formal input provenance (G502-20261121-input-origin)
 
 Mapped 266/266 anonymous BTOR inputs to lowered X sites with canonical export identity; 259 mux consumers, seven alias-only entries. Provenance is not reachable masking. The archive elaborates a 128-byte core rather than the 256-byte B17 configuration. A capped directed core bench demonstrates the original `ab2` crosses RX count/ARM epochs and can fail without an RX overflow. See `evidence/G5/g502-formal-2026-11-19/origin-audit-2026-11-21/report.md`. No solver rerun, RTL/constant changes, or fallback approval.
+
+## 2026-11-21T04:33:06Z — 256-byte core cover witness work in flight (G502-20261121-core256-covers-start)
+
+Use a separate observation-only derivative of the previous wrapper; cap new elaboration and directed simulations. No solver, design, contract or gate changes.
+
+## 2026-11-21T04:40:10Z — G5.02 capacity-correct cover diagnostics (G502-20261121-core256-covers)
+
+`evidence/G5/g502-formal-2026-11-19/cover256-2026-11-21/report.md`: explicit 256-byte core and resolved fetch/decoder capacity, eight one-bit outputs exported and all eight observed with driven reset and selected reference-matched Icarus stimulus. Covers are not safety proofs; long RUN is only at tick 1,001. First reject level was not a sampled reject until the monitor was tightened; attempts retained. No formal run, frozen RTL or constant changes. G5.02 remains open.

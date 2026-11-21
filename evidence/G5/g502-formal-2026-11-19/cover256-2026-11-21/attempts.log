@@ -1,0 +1,26 @@
+Initial replay: all eight cover levels seen, but first reject level was post-START, before any intended reject edge. Not credited as a sampled rejection.
+
+Second replay: stronger observation and pre-/post-edge checks.
+FATAL: /home/dev/protocol-emulator-asic-qwen/evidence/G5/g502-formal-2026-11-19/cover256-2026-11-21/tb_cover_256.sv:71: unknown defined observation at edge 1
+       Time: 101000  Scope: tb.compare_outputs
+Command exited with non-zero status 1
+wall_s=0.01 peak_rss_kib=8864
+
+The final bench uses a reduction-X check for the concatenated observations and checks pre-edge reject against the ensuing FAULT.
+
+Final command: cd /home/dev/protocol-emulator-asic-qwen && python3 -B evidence/G5/g502-formal-2026-11-19/cover256-2026-11-21/run_cover_256.py /tmp/g502-256-rttf12ss/pack-verified
+Exit: 0
+
+Yosys tail:
+16. Executing BTOR backend.
+
+16.1. Executing BMUXMAP pass.
+
+16.2. Executing DEMUXMAP pass.
+
+16.3. Executing BWMUXMAP pass.
+
+End of script. Logfile hash: 13b3c5f525, CPU: user 4.42s system 0.04s, MEM: 98.74 MB peak
+Yosys 0.33 (git sha1 2584903a060)
+Time spent: 25% 6x opt_expr (1 sec), 14% 6x opt_clean (0 sec), ...
+wall_s=4.50 peak_rss_kib=102312
