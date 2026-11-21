@@ -282,6 +282,45 @@ def bmc(n, labels=None):
             'trace': decode_trace(model, frames)}
 
 
+def cover_reach(n, outname):
+    """Reachability of a top-level output predicate: SAT over frames 0..n-1
+    of init + transitions + exists t: output(frame_t) != 0."""
+    oeid = None
+    for name, eid in outputs:
+        if name == outname:
+            oeid = eid; break
+    if oeid is None:
+        return {'status': 'unknown-output', 'name': outname, 'outputs': [nm for nm, _ in outputs]}
+    t0 = time.time()
+    solver = z3.Solver(); solver.set('timeout', TIMEOUT_MS)
+    frames = [Frame(t) for t in range(n)]
+    apply_init(solver, frames[0])
+    for tt in range(n - 1):
+        apply_transition(solver, frames[tt], frames[tt + 1])
+    solver.add(z3.Or([frames[tt].val(oeid) != 0 for tt in range(n)]))
+    res = solver.check()
+    dur = time.time() - t0
+    if res == z3.unknown:
+        return {'status': 'unknown-timeout', 'bound': n, 'sec': round(dur, 1), 'cover': outname}
+    if res == z3.unsat:
+        return {'status': 'not-reached', 'bound': n, 'sec': round(dur, 1), 'cover': outname}
+    model = solver.model()
+    t_hit = None
+    for tt in range(n):
+        if model.eval(frames[tt].val(oeid), model_completion=True).as_long() != 0:
+            t_hit = tt; break
+    inputs_trace = []
+    for f in frames:
+        row = {}
+        for (iid, w, nm) in inputs:
+            v = model.eval(f.val(iid), model_completion=True)
+            row[nm if nm else f'in_{iid}'] = v.as_long()
+        inputs_trace.append(row)
+    return {'status': 'reachable', 'bound': n, 'sec': round(dur, 1), 'cover': outname,
+            'first_frame': t_hit, 'inputs': inputs_trace,
+            'trace': decode_trace(model, frames)}
+
+
 def k_induction(k=1):
     t0 = time.time()
     out = {}
@@ -307,13 +346,16 @@ def k_induction(k=1):
         out.update(status='cex-base', violation_at_frame=t, trace=decode_trace(model, frames),
                    sec=round(time.time() - t0, 1))
         return out
-    # step: arbitrary f0 -> f1; premise safe at f0, conclusion bad at f1
+    # step (proper k-induction): arbitrary f0..fk with k transitions;
+    # premise: all bads == 0 at f0; counterexample: some bad != 0 at fk.
+    # UNSAT step = the property set is an inductive invariant (unbounded proof).
     solver = z3.Solver(); solver.set('timeout', TIMEOUT_MS)
-    f0, f1 = Frame(1000), Frame(1001)
-    apply_transition(solver, f0, f1)
+    sf = [Frame(1000 + i) for i in range(k + 1)]
+    for i in range(k):
+        apply_transition(solver, sf[i], sf[i + 1])
     for lb, eid in bads:
-        solver.add(f0.val(eid) == 0)
-    step_terms = [f1.val(eid) != 0 for lb, eid in bads]
+        solver.add(sf[0].val(eid) == 0)
+    step_terms = [sf[k].val(eid) != 0 for lb, eid in bads]
     if step_terms:
         solver.add(z3.Or(step_terms))
     r = solver.check()
@@ -328,6 +370,13 @@ def k_induction(k=1):
 
 if __name__ == '__main__':
     mode = sys.argv[7] if len(sys.argv) > 7 else 'all'
+    if mode == 'cover':
+        cname = sys.argv[8]
+        r = cover_reach(BMC_BOUNDS[0], cname)
+        with open(f'{OUT}/cover-{cname}.json', 'w') as f:
+            json.dump(r, f, indent=1, default=str)
+        print('cover', cname, r['status'], r.get('sec'), r.get('first_frame'), file=sys.stderr)
+        sys.exit(0)
     labarg = sys.argv[8] if len(sys.argv) > 8 else None
     if labarg is None:
         labelset, labelkey = None, ''

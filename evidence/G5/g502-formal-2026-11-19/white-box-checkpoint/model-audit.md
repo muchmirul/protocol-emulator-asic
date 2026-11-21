@@ -56,3 +56,42 @@ DUT behavior unchanged. The 3-frame and 10-frame engine traces are archived in
 at first cex bound), k-induction 1 (all bads), and per-cover reachability on the cov variant.
 Per-run timeout 1800 s; `unknown-timeout` is a reported outcome, not a pass. Results in
 `sweep-logs/progress.json` / `results.json`.
+
+## 5. Sweep results (sweep v2, 2026-11-21) — bound-10 classification, induction ladder, covers
+
+Engine additions (all in `flow/formal_engine.py`, verified by self-test controls):
+multi-label BMC (label set as CLI arg), `cover` mode (reachability of a 1-bit top
+output within a bound), and a proper k-step induction step (k arbitrary
+intermediate frames; the previous single-step step was the weakest form).
+
+- **Safety BMC bound 10 (all 18 properties, per-label):** 17 PASS, **as4 cex**
+  (frame 8). The only violated property is as4 (v1.0) — the coincident clear+stop
+  class. Evidence: `sweep2/S1-all-b10/`, `sweep2/S2-*-b10/`.
+- **as4 v1.1** (`properties_fml_as4v11.sv`, `flow/design_fml_as4v11.btor`): PASS at
+  bound 10 (7.8 s). The transition system is identical to the main model; the logic
+  delta is exactly the new clause (+1 and, +1 not).
+- **as4 cex exact replay (Icarus, `replay-as4-b10/` in the z3 workdir):** the
+  bound-10 trace maps to three DUT edges (model clk 0→1 steps committing the
+  previous step's inputs); edge 3 carries coincident `clear_execution`+`stop`.
+  Replay from the power-on state: `running=0 reason=00 done=0 fault=0 w_stop=1
+  w_clear=1 stop_safe=0` → as4 v1.0 = 0 (violated, cex reproduced), as4 v1.1 = 1
+  (holds, fix validated). Log: `replay-as4-b10/replay.log`.
+- **k-induction on the as4 v1.1 model (all 18 properties together):** base UNSAT
+  for all k; step SAT for k = 1..10 → **not closed** (expected: unbounded counters
+  such as `run_ticks`/`Now` admit spurious inductive paths without mined
+  invariants). No unbounded claim is made.
+- **Covers (corrected method):** the cover-assert variant's verdicts are INVALID
+  (asserting X: a cex means X is false — the 8 frame-0 "reachable" hits were
+  trivially X=0 at the zero-init state). Rebuilt as 1-bit top outputs
+  (`properties_fml_covers.sv`, `flow/design_fml_covers.btor`, 21 outputs) with
+  engine `cover` mode. Bound 10: **cv_state_o (fault) reachable at frame 7**; the
+  other 7 are proven not-reached within 10. Bound-20 batch running
+  (`cov-b20/`, pid in `cov-b20.pid`). Covers for running/terminal states require
+  the full load sequence (256+ image bytes) and are expected to stay
+  not-reached within 20; bounded formal therefore does not witness them —
+  non-vacuity for those paths is carried by the G5.01 149/149 simulation suite.
+- **Bound 20/50 (safety):** b20 multi-label OOM-killed (exit -9, wall 261 s,
+  `sweep2/S3-remaining-b20/`); b50 single-process OOM at wall 1084 s
+  (`sweep-logs/safety-ab1-b50/`). Both recorded as infeasible-on-host, not pass.
+  A bound-15 attempt is planned after the cover batch.
+

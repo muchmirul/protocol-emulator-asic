@@ -99,11 +99,234 @@
    "sec": 5.1
   }
  },
- "safety_b20": {},
+ "safety_b20": {
+  "remaining_all": {
+   "status": "engine-error",
+   "violated": null,
+   "frame": null,
+   "sec": null,
+   "n_labels": 17
+  },
+  "ab1": {
+   "status": "engine-error",
+   "note": "multi-label run did not terminate decisively"
+  },
+  "ab2": {
+   "status": "engine-error",
+   "note": "multi-label run did not terminate decisively"
+  },
+  "ab3": {
+   "status": "engine-error",
+   "note": "multi-label run did not terminate decisively"
+  },
+  "ab4": {
+   "status": "engine-error",
+   "note": "multi-label run did not terminate decisively"
+  },
+  "ab5": {
+   "status": "engine-error",
+   "note": "multi-label run did not terminate decisively"
+  },
+  "ao1": {
+   "status": "engine-error",
+   "note": "multi-label run did not terminate decisively"
+  },
+  "ao2": {
+   "status": "engine-error",
+   "note": "multi-label run did not terminate decisively"
+  },
+  "ao3": {
+   "status": "engine-error",
+   "note": "multi-label run did not terminate decisively"
+  },
+  "as1": {
+   "status": "engine-error",
+   "note": "multi-label run did not terminate decisively"
+  },
+  "as2": {
+   "status": "engine-error",
+   "note": "multi-label run did not terminate decisively"
+  },
+  "as3": {
+   "status": "engine-error",
+   "note": "multi-label run did not terminate decisively"
+  },
+  "av1": {
+   "status": "engine-error",
+   "note": "multi-label run did not terminate decisively"
+  },
+  "av2": {
+   "status": "engine-error",
+   "note": "multi-label run did not terminate decisively"
+  },
+  "av3": {
+   "status": "engine-error",
+   "note": "multi-label run did not terminate decisively"
+  },
+  "sp1": {
+   "status": "engine-error",
+   "note": "multi-label run did not terminate decisively"
+  },
+  "sp2": {
+   "status": "engine-error",
+   "note": "multi-label run did not terminate decisively"
+  },
+  "sp3": {
+   "status": "engine-error",
+   "note": "multi-label run did not terminate decisively"
+  }
+ },
  "safety_b50": {
   "note": "not run: b50 UNSAT OOMs on this host (evidence safety-ab1-b50, wall 1084s SIGKILL)",
-  "verdicts": {}
+  "verdicts": {
+   "ab1": "unknown (bound-50 run infeasible on this host)",
+   "ab2": "unknown (bound-50 run infeasible on this host)",
+   "ab3": "unknown (bound-50 run infeasible on this host)",
+   "ab4": "unknown (bound-50 run infeasible on this host)",
+   "ab5": "unknown (bound-50 run infeasible on this host)",
+   "ao1": "unknown (bound-50 run infeasible on this host)",
+   "ao2": "unknown (bound-50 run infeasible on this host)",
+   "ao3": "unknown (bound-50 run infeasible on this host)",
+   "as1": "unknown (bound-50 run infeasible on this host)",
+   "as2": "unknown (bound-50 run infeasible on this host)",
+   "as3": "unknown (bound-50 run infeasible on this host)",
+   "as4": "cex (certificate within bound 10; bound-50 run infeasible, same trace is valid at 50)",
+   "av1": "unknown (bound-50 run infeasible on this host)",
+   "av2": "unknown (bound-50 run infeasible on this host)",
+   "av3": "unknown (bound-50 run infeasible on this host)",
+   "sp1": "unknown (bound-50 run infeasible on this host)",
+   "sp2": "unknown (bound-50 run infeasible on this host)",
+   "sp3": "unknown (bound-50 run infeasible on this host)"
+  }
  },
- "induction": {},
- "cover": {}
+ "induction": {
+  "base": {
+   "sat": true,
+   "unknown": false
+  },
+  "status": "cex-base",
+  "violation_at_frame": 1,
+  "trace": {
+   "consumed_tx": [
+    0,
+    0
+   ],
+   "done": [
+    0,
+    0
+   ],
+   "fault": [
+    0,
+    0
+   ],
+   "fire": [
+    0,
+    0
+   ],
+   "pin_oe": [
+    0,
+    0
+   ],
+   "pin_value": [
+    0,
+    0
+   ],
+   "reason": [
+    0,
+    0
+   ],
+   "reject_now": [
+    0,
+    0
+   ],
+   "run_ticks": [
+    0,
+    0
+   ],
+   "running": [
+    0,
+    0
+   ],
+   "rx_count": [
+    0,
+    0
+   ],
+   "rx_read_data": [
+    0,
+    0
+   ],
+   "rx_read_valid": [
+    0,
+    0
+   ]
+  },
+  "sec": 0.8,
+  "wall_sec": 1.1
+ },
+ "cover": {
+  "cva_valid": {
+   "b10": {
+    "reachable": true,
+    "status": "cex",
+    "frame": 0
+   },
+   "verdict": "reachable (bound <= 10)"
+  },
+  "cva_bounds": {
+   "b10": {
+    "reachable": true,
+    "status": "cex",
+    "frame": 0
+   },
+   "verdict": "reachable (bound <= 10)"
+  },
+  "cva_oe": {
+   "b10": {
+    "reachable": true,
+    "status": "cex",
+    "frame": 0
+   },
+   "verdict": "reachable (bound <= 10)"
+  },
+  "cva_state": {
+   "b10": {
+    "reachable": true,
+    "status": "cex",
+    "frame": 0
+   },
+   "verdict": "reachable (bound <= 10)"
+  },
+  "cva_state2": {
+   "b10": {
+    "reachable": true,
+    "status": "cex",
+    "frame": 0
+   },
+   "verdict": "reachable (bound <= 10)"
+  },
+  "cva_state3": {
+   "b10": {
+    "reachable": true,
+    "status": "cex",
+    "frame": 0
+   },
+   "verdict": "reachable (bound <= 10)"
+  },
+  "cva_stop": {
+   "b10": {
+    "reachable": true,
+    "status": "cex",
+    "frame": 0
+   },
+   "verdict": "reachable (bound <= 10)"
+  },
+  "cva_watch": {
+   "b10": {
+    "reachable": true,
+    "status": "cex",
+    "frame": 0
+   },
+   "verdict": "reachable (bound <= 10)"
+  }
+ }
 }

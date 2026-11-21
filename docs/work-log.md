@@ -2252,3 +2252,13 @@ Local Git only; no remote push; no gate or Status change.
 - **as4 v1.1** (see previous entry): bound-10 PASS archived; b20/b50 will be taken from the sweep2-style runs on the as4-v1.1 model after the main sweep finishes (one heavy z3 run at a time).
 
 Local Git only; no remote push; no gate or Status change.
+
+## 2026-11-21T02:36:20Z — G5.02: bound-10 classification complete (17/18 pass, as4 cex), induction ladder, cover method fixed, as4 replay validates v1.1
+
+- **BMC bound 10 (per-label, sweep2):** 17/18 PASS; only **as4 v1.0 cex** (frame 8, coincident clear+stop edge). as4 v1.1 model: PASS at bound 10.
+- **as4 cex exact Icarus replay** (`replay-as4-b10/replay.log`): 3-edge trace from the b10 cex; final edge carries clear+stop; from power-on state `w_stop=1 w_clear=1 stop_safe=0` → **as4 v1.0 violated (cex reproduced), as4 v1.1 holds (fix validated)**.
+- **k-induction (as4 v1.1 model, proper k-step added to engine):** base UNSAT ∀k; step SAT k=1..10 → not closed; no unbounded claim.
+- **Cover method corrected:** the cover-assert variant was semantically inverted (frame-0 "reachable" hits = X false at init, trivial). Rebuilt as 1-bit outputs + engine `cover` mode (`design_fml_covers.btor`, 21 outputs). Bound 10: fault cover reachable at frame 7; other 7 proven not-reached within 10. Bound-20 batch running (relaunched after the same log-dir redirect trap; pid in `cov-b20.pid`).
+- **b20/b50 safety:** b20 multi-label OOM (exit -9, wall 261 s); b50 single-process OOM (wall 1084 s) — recorded as infeasible-on-host (15 GB RAM + 4 GB swap), never as pass. Bound-15 attempt queued after the cover batch (one heavy z3 run at a time).
+
+Local Git only; no remote push; no gate or Status change.
