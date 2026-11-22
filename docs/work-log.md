@@ -2545,3 +2545,7 @@ Decode retained G4.03 B16 digital I2C traces from bus levels and RUN only; class
 ## 2026-11-22T11:39:58Z — G504-I2C-bus-transcript
 
 Seven B16 I2C transcripts reproduced from archived raw VCDs. Reads NACK all 16 bytes and lack address+R. Repeated START is real, but second field lacks ninth clock; clean NACK exit has no wire STOP. Each write trace has eight shared SDA pull-downs at the ninth clock. REQ-011 remains open. No new simulation, RTL, constants or gate change. `evidence/G5/g504-sensitivity-2026-11-21/i2c-bus-transcript/report.md`.
+
+## 2026-11-22T11:40:19Z — G504-I2C-bus-transcript-publication
+
+Local commit `99b9e72`. Exact result verified on G5.04 and history. Receipt: `evidence/G5/g504-sensitivity-2026-11-21/i2c-bus-transcript/tracking-receipt.json`. No push.
