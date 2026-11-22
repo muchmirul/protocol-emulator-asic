@@ -1740,3 +1740,8 @@ Saved session record `47a3927f` (2026-11-22T03:51:46.221Z) reports 138,041 token
 ## 2026-11-22T07:17:31Z — Advisor approval recorded (G5-20261122-advisor-approval-faa24c3)
 
 Owner approval scope: advisor checklist at `faa24c3`; evidence-only work, no release and no gate sign-off. See `evidence/tracking/g5-advisor-approval-2026-11-22/report.md` and carried-forward blockers/G5.04 gaps. No gate/status/contract/design change.
+
+
+## 2026-11-22T07:19:38Z — Owner-approved G5.04 evidence reconciliation (G5-20261122-g504-approved-reconciliation)
+
+`evidence/G5/g504-sensitivity-2026-11-21/traceability-2026-11-21/approved-reconciliation-2026-11-22.md`: static audit exit 0; four selected kills inspected; 26-Must matrix re-read; no task changed or passed. See prior `785248f`/`61533e5` evidence chain. Release remains held and G5.04 remains OPEN.
