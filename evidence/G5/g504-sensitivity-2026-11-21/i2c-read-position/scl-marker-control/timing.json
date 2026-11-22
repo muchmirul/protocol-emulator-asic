@@ -1,0 +1,1215 @@
+{
+  "read_hex": [
+    "c3",
+    "69"
+  ],
+  "profile": "docs/workloads.md \u00a76.4 Standard, no stretch",
+  "ppm_label": 0,
+  "coverage": {
+    "scope": "Digital timestamps on resolved ideal open-drain pins of one no-stretch transfer. ppm is a run label, never a scale factor.",
+    "period": "95..100 kHz, checked as integer ps. 17 + 26 rise-to-rise intervals between adjacent data/ninth clocks within legs. No interval crosses Sr or uses a setup-only rise.",
+    "width": "All complete fall-to-rise lows and rise-to-fall highs from START through STOP, including Sr setup/hold inside one continuous high. Idle at trace boundaries is not a pulse.",
+    "special": "START/Sr SDA fall to next SCL fall for hold; preceding SCL rise to Sr/STOP SDA edge for setup.",
+    "ordering": "Each controller SDA low-drive/release change for a data/ninth slot, including masked handoffs: strictly after its SCL fall AND strictly before its sample rise. S/Sr/P and the two setup-only slots are excluded.",
+    "data": "For each data/ninth slot with a resolved SDA transition, use the final transition to the sampled value (either driver, including handoff glitches). tVD_DAT/ACK: SCL fall to that transition. tSU_DAT: transition to SCL sample rise. No new wire edge is attributed to a constant SDA level.",
+    "not_tested": "No STOP-to-next-START tBUF interval, acquisition, stretching, stuck-bus/timeout, input observation latency, analog thresholds/edge rates, pad/load effects, or Fast-mode qualification."
+  },
+  "trace_sha256": "fe0e8fdfd953d906f45f1b09a4e7d4952e9702505298aa9739d774806cc017ed",
+  "events_ps": {
+    "START": 56525000,
+    "Sr": 267325000,
+    "STOP": 568425000
+  },
+  "checks": {
+    "period": {
+      "min_bound_ps": 10000000,
+      "max_bound_ps": 10526315,
+      "samples": [
+        [
+          76575000,
+          86825000,
+          "leg1.byte1.bit6"
+        ],
+        [
+          86825000,
+          97075000,
+          "leg1.byte1.bit5"
+        ],
+        [
+          97075000,
+          107325000,
+          "leg1.byte1.bit4"
+        ],
+        [
+          107325000,
+          117575000,
+          "leg1.byte1.bit3"
+        ],
+        [
+          117575000,
+          127825000,
+          "leg1.byte1.bit2"
+        ],
+        [
+          127825000,
+          138075000,
+          "leg1.byte1.bit1"
+        ],
+        [
+          138075000,
+          148325000,
+          "leg1.byte1.bit0"
+        ],
+        [
+          148325000,
+          158575000,
+          "leg1.byte1.ninth"
+        ],
+        [
+          158575000,
+          168825000,
+          "leg1.byte2.bit7"
+        ],
+        [
+          168825000,
+          179075000,
+          "leg1.byte2.bit6"
+        ],
+        [
+          179075000,
+          189325000,
+          "leg1.byte2.bit5"
+        ],
+        [
+          189325000,
+          199575000,
+          "leg1.byte2.bit4"
+        ],
+        [
+          199575000,
+          209825000,
+          "leg1.byte2.bit3"
+        ],
+        [
+          209825000,
+          220075000,
+          "leg1.byte2.bit2"
+        ],
+        [
+          220075000,
+          230325000,
+          "leg1.byte2.bit1"
+        ],
+        [
+          230325000,
+          240575000,
+          "leg1.byte2.bit0"
+        ],
+        [
+          240575000,
+          250825000,
+          "leg1.byte2.ninth"
+        ],
+        [
+          280225000,
+          290475000,
+          "leg2.byte1.bit6"
+        ],
+        [
+          290475000,
+          300725000,
+          "leg2.byte1.bit5"
+        ],
+        [
+          300725000,
+          310975000,
+          "leg2.byte1.bit4"
+        ],
+        [
+          310975000,
+          321225000,
+          "leg2.byte1.bit3"
+        ],
+        [
+          321225000,
+          331475000,
+          "leg2.byte1.bit2"
+        ],
+        [
+          331475000,
+          341725000,
+          "leg2.byte1.bit1"
+        ],
+        [
+          341725000,
+          351975000,
+          "leg2.byte1.bit0"
+        ],
+        [
+          351975000,
+          362225000,
+          "leg2.byte1.ninth"
+        ],
+        [
+          362225000,
+          372525000,
+          "leg2.byte2.bit7"
+        ],
+        [
+          372525000,
+          382625000,
+          "leg2.byte2.bit6"
+        ],
+        [
+          382625000,
+          392725000,
+          "leg2.byte2.bit5"
+        ],
+        [
+          392725000,
+          402825000,
+          "leg2.byte2.bit4"
+        ],
+        [
+          402825000,
+          412925000,
+          "leg2.byte2.bit3"
+        ],
+        [
+          412925000,
+          423025000,
+          "leg2.byte2.bit2"
+        ],
+        [
+          423025000,
+          433125000,
+          "leg2.byte2.bit1"
+        ],
+        [
+          433125000,
+          443225000,
+          "leg2.byte2.bit0"
+        ],
+        [
+          443225000,
+          454525000,
+          "leg2.byte2.ninth"
+        ],
+        [
+          454525000,
+          464825000,
+          "leg2.byte3.bit7"
+        ],
+        [
+          464825000,
+          474925000,
+          "leg2.byte3.bit6"
+        ],
+        [
+          474925000,
+          485025000,
+          "leg2.byte3.bit5"
+        ],
+        [
+          485025000,
+          495125000,
+          "leg2.byte3.bit4"
+        ],
+        [
+          495125000,
+          505225000,
+          "leg2.byte3.bit3"
+        ],
+        [
+          505225000,
+          515325000,
+          "leg2.byte3.bit2"
+        ],
+        [
+          515325000,
+          525425000,
+          "leg2.byte3.bit1"
+        ],
+        [
+          525425000,
+          535525000,
+          "leg2.byte3.bit0"
+        ],
+        [
+          535525000,
+          546825000,
+          "leg2.byte3.ninth"
+        ]
+      ],
+      "failure_count": 2,
+      "first_failure": {
+        "check": "period",
+        "slot": "leg2.byte2.ninth",
+        "reference_ps": 443225000,
+        "edge_ps": 454525000,
+        "measured_ps": 11300000
+      },
+      "count": 43,
+      "min_measured_ps": 10100000,
+      "max_measured_ps": 11300000
+    },
+    "tLOW": {
+      "min_bound_ps": 4900000,
+      "max_bound_ps": null,
+      "samples": [
+        [
+          68575000,
+          76575000,
+          "SCL"
+        ],
+        [
+          80875000,
+          86825000,
+          "SCL"
+        ],
+        [
+          91125000,
+          97075000,
+          "SCL"
+        ],
+        [
+          101375000,
+          107325000,
+          "SCL"
+        ],
+        [
+          111625000,
+          117575000,
+          "SCL"
+        ],
+        [
+          121875000,
+          127825000,
+          "SCL"
+        ],
+        [
+          132125000,
+          138075000,
+          "SCL"
+        ],
+        [
+          142375000,
+          148325000,
+          "SCL"
+        ],
+        [
+          153575000,
+          158575000,
+          "SCL"
+        ],
+        [
+          162875000,
+          168825000,
+          "SCL"
+        ],
+        [
+          173125000,
+          179075000,
+          "SCL"
+        ],
+        [
+          183375000,
+          189325000,
+          "SCL"
+        ],
+        [
+          193625000,
+          199575000,
+          "SCL"
+        ],
+        [
+          203875000,
+          209825000,
+          "SCL"
+        ],
+        [
+          214125000,
+          220075000,
+          "SCL"
+        ],
+        [
+          224375000,
+          230325000,
+          "SCL"
+        ],
+        [
+          234625000,
+          240575000,
+          "SCL"
+        ],
+        [
+          245825000,
+          250825000,
+          "SCL"
+        ],
+        [
+          257025000,
+          262175000,
+          "SCL"
+        ],
+        [
+          272325000,
+          280225000,
+          "SCL"
+        ],
+        [
+          284525000,
+          290475000,
+          "SCL"
+        ],
+        [
+          294775000,
+          300725000,
+          "SCL"
+        ],
+        [
+          305025000,
+          310975000,
+          "SCL"
+        ],
+        [
+          315275000,
+          321225000,
+          "SCL"
+        ],
+        [
+          325525000,
+          331475000,
+          "SCL"
+        ],
+        [
+          335775000,
+          341725000,
+          "SCL"
+        ],
+        [
+          346025000,
+          351975000,
+          "SCL"
+        ],
+        [
+          357225000,
+          362225000,
+          "SCL"
+        ],
+        [
+          366675000,
+          372525000,
+          "SCL"
+        ],
+        [
+          376775000,
+          382625000,
+          "SCL"
+        ],
+        [
+          386875000,
+          392725000,
+          "SCL"
+        ],
+        [
+          396975000,
+          402825000,
+          "SCL"
+        ],
+        [
+          407075000,
+          412925000,
+          "SCL"
+        ],
+        [
+          417175000,
+          423025000,
+          "SCL"
+        ],
+        [
+          427275000,
+          433125000,
+          "SCL"
+        ],
+        [
+          437375000,
+          443225000,
+          "SCL"
+        ],
+        [
+          447475000,
+          454525000,
+          "SCL"
+        ],
+        [
+          458975000,
+          464825000,
+          "SCL"
+        ],
+        [
+          469075000,
+          474925000,
+          "SCL"
+        ],
+        [
+          479175000,
+          485025000,
+          "SCL"
+        ],
+        [
+          489275000,
+          495125000,
+          "SCL"
+        ],
+        [
+          499375000,
+          505225000,
+          "SCL"
+        ],
+        [
+          509475000,
+          515325000,
+          "SCL"
+        ],
+        [
+          519575000,
+          525425000,
+          "SCL"
+        ],
+        [
+          529675000,
+          535525000,
+          "SCL"
+        ],
+        [
+          539775000,
+          546825000,
+          "SCL"
+        ],
+        [
+          553275000,
+          563425000,
+          "SCL"
+        ]
+      ],
+      "failure_count": 0,
+      "first_failure": null,
+      "count": 47,
+      "min_measured_ps": 5000000,
+      "max_measured_ps": 10150000
+    },
+    "tHIGH": {
+      "min_bound_ps": 4200000,
+      "max_bound_ps": null,
+      "samples": [
+        [
+          76575000,
+          80875000,
+          "SCL"
+        ],
+        [
+          86825000,
+          91125000,
+          "SCL"
+        ],
+        [
+          97075000,
+          101375000,
+          "SCL"
+        ],
+        [
+          107325000,
+          111625000,
+          "SCL"
+        ],
+        [
+          117575000,
+          121875000,
+          "SCL"
+        ],
+        [
+          127825000,
+          132125000,
+          "SCL"
+        ],
+        [
+          138075000,
+          142375000,
+          "SCL"
+        ],
+        [
+          148325000,
+          153575000,
+          "SCL"
+        ],
+        [
+          158575000,
+          162875000,
+          "SCL"
+        ],
+        [
+          168825000,
+          173125000,
+          "SCL"
+        ],
+        [
+          179075000,
+          183375000,
+          "SCL"
+        ],
+        [
+          189325000,
+          193625000,
+          "SCL"
+        ],
+        [
+          199575000,
+          203875000,
+          "SCL"
+        ],
+        [
+          209825000,
+          214125000,
+          "SCL"
+        ],
+        [
+          220075000,
+          224375000,
+          "SCL"
+        ],
+        [
+          230325000,
+          234625000,
+          "SCL"
+        ],
+        [
+          240575000,
+          245825000,
+          "SCL"
+        ],
+        [
+          250825000,
+          257025000,
+          "SCL"
+        ],
+        [
+          262175000,
+          272325000,
+          "SCL"
+        ],
+        [
+          280225000,
+          284525000,
+          "SCL"
+        ],
+        [
+          290475000,
+          294775000,
+          "SCL"
+        ],
+        [
+          300725000,
+          305025000,
+          "SCL"
+        ],
+        [
+          310975000,
+          315275000,
+          "SCL"
+        ],
+        [
+          321225000,
+          325525000,
+          "SCL"
+        ],
+        [
+          331475000,
+          335775000,
+          "SCL"
+        ],
+        [
+          341725000,
+          346025000,
+          "SCL"
+        ],
+        [
+          351975000,
+          357225000,
+          "SCL"
+        ],
+        [
+          362225000,
+          366675000,
+          "SCL"
+        ],
+        [
+          372525000,
+          376775000,
+          "SCL"
+        ],
+        [
+          382625000,
+          386875000,
+          "SCL"
+        ],
+        [
+          392725000,
+          396975000,
+          "SCL"
+        ],
+        [
+          402825000,
+          407075000,
+          "SCL"
+        ],
+        [
+          412925000,
+          417175000,
+          "SCL"
+        ],
+        [
+          423025000,
+          427275000,
+          "SCL"
+        ],
+        [
+          433125000,
+          437375000,
+          "SCL"
+        ],
+        [
+          443225000,
+          447475000,
+          "SCL"
+        ],
+        [
+          454525000,
+          458975000,
+          "SCL"
+        ],
+        [
+          464825000,
+          469075000,
+          "SCL"
+        ],
+        [
+          474925000,
+          479175000,
+          "SCL"
+        ],
+        [
+          485025000,
+          489275000,
+          "SCL"
+        ],
+        [
+          495125000,
+          499375000,
+          "SCL"
+        ],
+        [
+          505225000,
+          509475000,
+          "SCL"
+        ],
+        [
+          515325000,
+          519575000,
+          "SCL"
+        ],
+        [
+          525425000,
+          529675000,
+          "SCL"
+        ],
+        [
+          535525000,
+          539775000,
+          "SCL"
+        ],
+        [
+          546825000,
+          553275000,
+          "SCL"
+        ]
+      ],
+      "failure_count": 0,
+      "first_failure": null,
+      "count": 46,
+      "min_measured_ps": 4250000,
+      "max_measured_ps": 10150000
+    },
+    "tHD_STA": {
+      "min_bound_ps": 4200000,
+      "max_bound_ps": null,
+      "samples": [
+        [
+          56525000,
+          68575000,
+          "START"
+        ],
+        [
+          267325000,
+          272325000,
+          "Sr"
+        ]
+      ],
+      "failure_count": 0,
+      "first_failure": null,
+      "count": 2,
+      "min_measured_ps": 5000000,
+      "max_measured_ps": 12050000
+    },
+    "tSU_STA": {
+      "min_bound_ps": 4900000,
+      "max_bound_ps": null,
+      "samples": [
+        [
+          262175000,
+          267325000,
+          "Sr"
+        ]
+      ],
+      "failure_count": 0,
+      "first_failure": null,
+      "count": 1,
+      "min_measured_ps": 5150000,
+      "max_measured_ps": 5150000
+    },
+    "tSU_STO": {
+      "min_bound_ps": 4200000,
+      "max_bound_ps": null,
+      "samples": [
+        [
+          563425000,
+          568425000,
+          "STOP"
+        ]
+      ],
+      "failure_count": 0,
+      "first_failure": null,
+      "count": 1,
+      "min_measured_ps": 5000000,
+      "max_measured_ps": 5000000
+    },
+    "controller_SDA_after_fall": {
+      "min_bound_ps": 1,
+      "max_bound_ps": null,
+      "samples": [
+        [
+          68575000,
+          70725000,
+          "leg1.byte1.bit7"
+        ],
+        [
+          80875000,
+          80975000,
+          "leg1.byte1.bit6"
+        ],
+        [
+          91125000,
+          91225000,
+          "leg1.byte1.bit5"
+        ],
+        [
+          101375000,
+          101475000,
+          "leg1.byte1.bit4"
+        ],
+        [
+          121875000,
+          121975000,
+          "leg1.byte1.bit2"
+        ],
+        [
+          132125000,
+          132225000,
+          "leg1.byte1.bit1"
+        ],
+        [
+          153575000,
+          153675000,
+          "leg1.byte1.ninth"
+        ],
+        [
+          162875000,
+          162975000,
+          "leg1.byte2.bit7"
+        ],
+        [
+          183375000,
+          183475000,
+          "leg1.byte2.bit5"
+        ],
+        [
+          224375000,
+          224475000,
+          "leg1.byte2.bit1"
+        ],
+        [
+          245825000,
+          245925000,
+          "leg1.byte2.ninth"
+        ],
+        [
+          272325000,
+          274275000,
+          "leg2.byte1.bit7"
+        ],
+        [
+          284525000,
+          284625000,
+          "leg2.byte1.bit6"
+        ],
+        [
+          294775000,
+          294875000,
+          "leg2.byte1.bit5"
+        ],
+        [
+          305025000,
+          305125000,
+          "leg2.byte1.bit4"
+        ],
+        [
+          325525000,
+          325625000,
+          "leg2.byte1.bit2"
+        ],
+        [
+          335775000,
+          335875000,
+          "leg2.byte1.bit1"
+        ],
+        [
+          346025000,
+          346125000,
+          "leg2.byte1.bit0"
+        ],
+        [
+          447475000,
+          449775000,
+          "leg2.byte2.ninth"
+        ],
+        [
+          458975000,
+          459125000,
+          "leg2.byte3.bit7"
+        ]
+      ],
+      "failure_count": 0,
+      "first_failure": null,
+      "count": 20,
+      "min_measured_ps": 100000,
+      "max_measured_ps": 2300000
+    },
+    "tSU_DAT": {
+      "min_bound_ps": 300000,
+      "max_bound_ps": null,
+      "samples": [
+        [
+          70725000,
+          76575000,
+          "leg1.byte1.bit7"
+        ],
+        [
+          80975000,
+          86825000,
+          "leg1.byte1.bit6"
+        ],
+        [
+          91225000,
+          97075000,
+          "leg1.byte1.bit5"
+        ],
+        [
+          101475000,
+          107325000,
+          "leg1.byte1.bit4"
+        ],
+        [
+          121975000,
+          127825000,
+          "leg1.byte1.bit2"
+        ],
+        [
+          132225000,
+          138075000,
+          "leg1.byte1.bit1"
+        ],
+        [
+          162975000,
+          168825000,
+          "leg1.byte2.bit7"
+        ],
+        [
+          183475000,
+          189325000,
+          "leg1.byte2.bit5"
+        ],
+        [
+          224475000,
+          230325000,
+          "leg1.byte2.bit1"
+        ],
+        [
+          274275000,
+          280225000,
+          "leg2.byte1.bit7"
+        ],
+        [
+          284625000,
+          290475000,
+          "leg2.byte1.bit6"
+        ],
+        [
+          294875000,
+          300725000,
+          "leg2.byte1.bit5"
+        ],
+        [
+          305125000,
+          310975000,
+          "leg2.byte1.bit4"
+        ],
+        [
+          325625000,
+          331475000,
+          "leg2.byte1.bit2"
+        ],
+        [
+          335875000,
+          341725000,
+          "leg2.byte1.bit1"
+        ],
+        [
+          346125000,
+          351975000,
+          "leg2.byte1.bit0"
+        ],
+        [
+          360225000,
+          362225000,
+          "leg2.byte1.ninth"
+        ],
+        [
+          366675001,
+          372525000,
+          "leg2.byte2.bit7"
+        ],
+        [
+          386875001,
+          392725000,
+          "leg2.byte2.bit5"
+        ],
+        [
+          427275001,
+          433125000,
+          "leg2.byte2.bit1"
+        ],
+        [
+          449775000,
+          454525000,
+          "leg2.byte2.ninth"
+        ],
+        [
+          469075001,
+          474925000,
+          "leg2.byte3.bit6"
+        ],
+        [
+          489275001,
+          495125000,
+          "leg2.byte3.bit4"
+        ],
+        [
+          499375001,
+          505225000,
+          "leg2.byte3.bit3"
+        ],
+        [
+          509475001,
+          515325000,
+          "leg2.byte3.bit2"
+        ],
+        [
+          529675001,
+          535525000,
+          "leg2.byte3.bit0"
+        ]
+      ],
+      "failure_count": 0,
+      "first_failure": null,
+      "count": 26,
+      "min_measured_ps": 2000000,
+      "max_measured_ps": 5950000
+    },
+    "tVD_DAT": {
+      "min_bound_ps": 0,
+      "max_bound_ps": 3000000,
+      "samples": [
+        [
+          68575000,
+          70725000,
+          "leg1.byte1.bit7"
+        ],
+        [
+          80875000,
+          80975000,
+          "leg1.byte1.bit6"
+        ],
+        [
+          91125000,
+          91225000,
+          "leg1.byte1.bit5"
+        ],
+        [
+          101375000,
+          101475000,
+          "leg1.byte1.bit4"
+        ],
+        [
+          121875000,
+          121975000,
+          "leg1.byte1.bit2"
+        ],
+        [
+          132125000,
+          132225000,
+          "leg1.byte1.bit1"
+        ],
+        [
+          162875000,
+          162975000,
+          "leg1.byte2.bit7"
+        ],
+        [
+          183375000,
+          183475000,
+          "leg1.byte2.bit5"
+        ],
+        [
+          224375000,
+          224475000,
+          "leg1.byte2.bit1"
+        ],
+        [
+          272325000,
+          274275000,
+          "leg2.byte1.bit7"
+        ],
+        [
+          284525000,
+          284625000,
+          "leg2.byte1.bit6"
+        ],
+        [
+          294775000,
+          294875000,
+          "leg2.byte1.bit5"
+        ],
+        [
+          305025000,
+          305125000,
+          "leg2.byte1.bit4"
+        ],
+        [
+          325525000,
+          325625000,
+          "leg2.byte1.bit2"
+        ],
+        [
+          335775000,
+          335875000,
+          "leg2.byte1.bit1"
+        ],
+        [
+          346025000,
+          346125000,
+          "leg2.byte1.bit0"
+        ],
+        [
+          366675000,
+          366675001,
+          "leg2.byte2.bit7"
+        ],
+        [
+          386875000,
+          386875001,
+          "leg2.byte2.bit5"
+        ],
+        [
+          427275000,
+          427275001,
+          "leg2.byte2.bit1"
+        ],
+        [
+          469075000,
+          469075001,
+          "leg2.byte3.bit6"
+        ],
+        [
+          489275000,
+          489275001,
+          "leg2.byte3.bit4"
+        ],
+        [
+          499375000,
+          499375001,
+          "leg2.byte3.bit3"
+        ],
+        [
+          509475000,
+          509475001,
+          "leg2.byte3.bit2"
+        ],
+        [
+          529675000,
+          529675001,
+          "leg2.byte3.bit0"
+        ]
+      ],
+      "failure_count": 0,
+      "first_failure": null,
+      "count": 24,
+      "min_measured_ps": 1,
+      "max_measured_ps": 2150000
+    },
+    "tVD_ACK": {
+      "min_bound_ps": 0,
+      "max_bound_ps": 3000000,
+      "samples": [
+        [
+          357225000,
+          360225000,
+          "leg2.byte1.ninth"
+        ],
+        [
+          447475000,
+          449775000,
+          "leg2.byte2.ninth"
+        ]
+      ],
+      "failure_count": 0,
+      "first_failure": null,
+      "count": 2,
+      "min_measured_ps": 2300000,
+      "max_measured_ps": 3000000
+    }
+  },
+  "sample_columns": [
+    "reference_ps",
+    "edge_ps",
+    "slot_ending_here"
+  ],
+  "failure_count": 2,
+  "first_failure": {
+    "check": "period",
+    "slot": "leg2.byte2.ninth",
+    "reference_ps": 443225000,
+    "edge_ps": 454525000,
+    "measured_ps": 11300000
+  },
+  "pass": false
+}

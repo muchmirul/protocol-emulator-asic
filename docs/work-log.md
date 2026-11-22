@@ -2601,3 +2601,7 @@ Bounded G5.04 digital test: separate program-only fix for the proven legal delay
 ## 2026-11-22T13:11:10Z — read-address ACK boundary on earlier image
 
 At three clocks, ACK at 20 ticks minus 1 ps passed; at exactly 20 ticks and 1 ps later the read stopped after C3. All nine A5 ninths were target-only ACKs; 6/9 short reads, not timing violations by the peer. No RTL change. Evidence: `evidence/G5/g504-sensitivity-2026-11-21/i2c-read-position/old-boundary/report.md`.
+
+## 2026-11-22T14:18:32Z — B17 read position: functional pass, pulse-width failure
+
+The constant-flag program returned both peer bytes in 36/36 transfers and stopped on the intended ninth in 9/9 refusal controls. All 981 reply CRCs were valid. Every two-byte trace missed three controller pulse-width guards; at exactly 3.45 µs the target also exceeded the project ACK-valid budget. A distinct SCL-marker trial had two period failures. Keep the original images and frozen B17. No gate advanced. Report: `evidence/G5/g504-sensitivity-2026-11-21/i2c-read-position/report.md`.
