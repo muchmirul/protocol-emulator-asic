@@ -1,0 +1,44 @@
+{
+  "synthetic_combined": "PASS",
+  "early_nack_release": "PASS",
+  "wrong_address_then_retry": "PASS",
+  "dut": {
+    "b16-original": {
+      "combined_conformance": "FAIL",
+      "mismatches": [
+        "leg 0 complete bytes ['05'] != ['a4', '3c']",
+        "leg 0 ninth levels/owners differ",
+        "leg 1 complete bytes [] != ['a5', 'c3', '69']",
+        "leg 1 ninth levels/owners differ",
+        "leg 1 partial group differs from Sr/STOP setup"
+      ],
+      "host_frames": 21,
+      "witness_reproduced": true
+    },
+    "b17-original": {
+      "combined_conformance": "FAIL",
+      "mismatches": [
+        "leg 0 complete bytes ['05'] != ['a4', '3c']",
+        "leg 0 ninth levels/owners differ",
+        "leg 1 complete bytes [] != ['a5', 'c3', '69']",
+        "leg 1 ninth levels/owners differ",
+        "leg 1 partial group differs from Sr/STOP setup"
+      ],
+      "host_frames": 21,
+      "witness_reproduced": true
+    },
+    "b17-address-fields": {
+      "combined_conformance": "FAIL",
+      "mismatches": [
+        "expected START, Sr, STOP",
+        "leg 0 complete bytes ['a4'] != ['a4', '3c']",
+        "leg 0 ninth levels/owners differ",
+        "leg 1 complete bytes [] != ['a5', 'c3', '69']",
+        "leg 1 ninth levels/owners differ",
+        "leg 1 partial group differs from Sr/STOP setup"
+      ],
+      "host_frames": 21,
+      "witness_reproduced": true
+    }
+  }
+}

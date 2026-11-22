@@ -1,0 +1,37 @@
+VCD info: dumpfile control.vcd opened for output.
+CASE 1: write 0x3c to 0x52, repeated START, two-byte read, STOP
+40001 control_tb.peer START
+240001 control_tb.peer addr=52 rw=0 ACK
+  TX a4 -> peer ACK
+465001 control_tb.peer W data=3c ACK
+  TX 3c -> peer ACK
+525001 control_tb.peer Sr
+725001 control_tb.peer addr=52 rw=1 ACK
+  TX a5 -> peer ACK
+975001 control_tb.peer R data=c3 controller ACK
+  RX c3 -> controller ACK
+1200001 control_tb.peer R data=69 controller NACK (SDA=1)
+  RX 69 -> controller NACK
+1235001 control_tb.peer STOP
+PASS case 1
+CASE 2: early NACK, then eight extra clocks with controller SDA released
+1265001 control_tb.peer START
+1465001 control_tb.peer addr=52 rw=1 ACK
+  TX a5 -> peer ACK
+1715001 control_tb.peer R data=c3 controller NACK (SDA=1)
+  RX c3 -> controller NACK
+1950001 control_tb.peer STOP
+PASS case 2: peer released on all eight clocks
+CASE 3: wrong address 0x53, ignored data looks like own address, fresh retry
+1980001 control_tb.peer START
+2180001 control_tb.peer addr=53 rw=0 NACK (ignored)
+  TX a6 -> peer NACK
+  TX a4 -> peer NACK
+2465001 control_tb.peer STOP
+2495001 control_tb.peer START
+2695001 control_tb.peer addr=52 rw=0 ACK
+  TX a4 -> peer ACK
+2755001 control_tb.peer STOP
+PASS case 3
+PASS control_tb
+/home/dev/protocol-emulator-asic-qwen/evidence/G5/g504-sensitivity-2026-11-21/i2c-addressed-peer/control_tb.sv:117: $finish called at 2765000 (1ps)
