@@ -2400,3 +2400,13 @@ See `evidence/tracking/g5-d07-advisor-handoff-2026-11-22/report.md`. The advisor
 ## 2026-11-22T03:54:31Z — G5 resume checkpoint (G5-20261122-local-resume-checkpoint)
 
 Checked clean `ce81dfb` and the unchanged `57c21a7` freeze. No local ASIC job detected; existing heartbeats cancelled. Goal `82c21411` reports `error`, not completion. See `evidence/tracking/g5-resume-checkpoint-2026-11-22/report.md` for scan scope, evidence paths and the next D07 owner input. No gate, design, job, heartbeat, or model change.
+
+
+## 2026-11-22T04:00:37Z — Read-only freeze integrity check (G5-20261122-freeze-integrity-start)
+
+Check the 140 input/evidence entries in the historical G4.07 scope, resolve deck paths against the physical project, and distinguish manifest/copy checks from mapped-run provenance. Start from `ce18f74`. No build, simulation, RTL change, owner approval, or release decision.
+
+
+## 2026-11-22T04:02:53Z — Freeze integrity audited (G5-20261122-freeze-integrity-result)
+
+`evidence/tracking/g5-freeze-integrity-2026-11-22/report.md` and `audit.json`: 140/140 historical artifact entries matched; 94 repo paths unchanged from the tag. The draft sidecar's review-record hash identifies the pre-addendum blob, not the current append-only file. Nine mapped metadata rows agree with the retained run receipt, not a new run. No local job detected or launched. No gate, design or owner decision changed. D07 platform evidence remains the next input; release stays held.
