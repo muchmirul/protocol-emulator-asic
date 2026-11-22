@@ -2525,3 +2525,11 @@ One pin-only regression command now checks the four known D07 defects. Candidate
 ## 2026-11-22T11:27:31Z — D07-wire-regression-four-findings-publication
 
 Local engineering commit `3353b4e`. Exact result verified on g504, d07, history. Readback errors: none. [Receipt](../evidence/G5/d07-candidate-v1/wire-regression/tracking-receipt.json). No push.
+
+## 2026-11-22T11:28:22Z — Glasgow-C3-cross-stage-planning-start
+
+Planning only: identify the frozen G4 SPI mode-0 vector, expected comparison and G7 bring-up handoff for the optional Glasgow C3 prototype. No changes to stage criteria and no builds, hardware access or runs.
+
+## 2026-11-22T11:29:10Z — Glasgow-C3-cross-stage-planning
+
+Optional Glasgow C3 plan relayed to advisor. Linked frozen B17 SPI mode-0 payload and expected loopback (echo TX, not scripted peer 80..8f). G3 separate-wrapper fit, G4 vector reuse, G5 optional comparison, G7.04 future bring-up reuse. Board enumeration and stock UART build reported only; no emulator build/run, capture, gate or signoff. Evidence: `evidence/G5/glasgow-c3-planning/report.md`.

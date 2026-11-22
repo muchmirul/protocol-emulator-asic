@@ -1778,3 +1778,7 @@ Four SPI loopback runs on 27a4448: RX capacities 0/1/15 faulted on the first exc
 ## 2026-11-22T11:27:08Z — D07-wire-regression-four-findings
 
 One pin-only regression command now checks the four known D07 defects. Candidate 27a4448 returned exit 1: six negative cases reproduced all four findings, four controls passed. Public replies/STATUS/IO only; not full qualification. No RTL, constants or gate change; separate implementation approval pending. Evidence: `evidence/G5/d07-candidate-v1/wire-regression/report.md`.
+
+## 2026-11-22T11:29:10Z — Glasgow-C3-cross-stage-planning
+
+Optional Glasgow C3 plan relayed to advisor. Linked frozen B17 SPI mode-0 payload and expected loopback (echo TX, not scripted peer 80..8f). G3 separate-wrapper fit, G4 vector reuse, G5 optional comparison, G7.04 future bring-up reuse. Board enumeration and stock UART build reported only; no emulator build/run, capture, gate or signoff. Evidence: `evidence/G5/glasgow-c3-planning/report.md`.
