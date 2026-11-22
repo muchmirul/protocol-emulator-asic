@@ -1754,3 +1754,7 @@ Append-only corrections: (1) SPI wrong-edge sensitivity did not alter CS, SCK or
 ## 2026-11-22T10:54:43Z — D07-session-handoffs-de1dec56
 
 On resumption, session 01a1be9e-3365-7110-88b3-f11dee226227 JSONL confirms compaction(s) e5daf4db at 2026-11-22T07:28:19.574Z, 43c9edf4 at 2026-11-22T10:26:05.216Z, de1dec56 at 2026-11-22T10:53:59.077Z. The latest handoff retained the separate candidate and digital-only scope. Git 86aaafc contains the candidate tracking receipt. This records continuity only, not new engineering results.
+
+## 2026-11-22T11:00:09Z — D07-handoff-refinement-after-G404-b56474e
+
+Observed the automatic refinement notification for `local:g5-d07-target-records-absent-hold`: it describes the separate candidate, full G4.04 replay, and continuing G5 regressions rather than a board-record prerequisite. B17 remains frozen. This records the observed notification, not independent persistence verification. New G5.01 results are recorded separately.

@@ -1,0 +1,10 @@
+Run ID / date: h1-spi-midrun / 2026-11-22T10:58:12.989022+00:00
+Requirements / test IDs: G5.01-H1 run_spi0
+Model revision: N/A (RTL simulation, model-first phase) | RTL revision: rtl/g303_nibble_host.sv sha256=20f18bc4dba18f2fb4cf54fea518f7ffaab021c18ad29dfa3bbcc79b0d9f9a41 | program hash: see scenario frames | config: scenarios/h1-spi-midrun.json
+Claim checked: model contract (B17 RTL behavior under legal/extreme stimulus)
+Tool versions: iverilog: Icarus Verilog version 12.0 (stable) () | seed: n/a | command: python3 tb/run_g501.py scenarios/h1-spi-midrun.json
+Environment and timing assumptions: tick-based, 1 tick = 1 core cycle (50 ns) at the 20.002 MHz model; peers share the clock; dual-drive = X = fail.
+Result: pass
+Coverage and excluded cases: family cases per design.md; phase-dur variants excluded (oracle semantics not pinned — recorded coverage hole)
+Artifacts / logs / waveform: out/h1-spi-midrun/native.log, out/h1-spi-midrun/trace.vcd, out/h1-spi-midrun/sim.vvp
+Reviewer / defects / disposition: AGENT SELF-REVIEW (qwen session) — disclosed per D05 closure rule; defects: none

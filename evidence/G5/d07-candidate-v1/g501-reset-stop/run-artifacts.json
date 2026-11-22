@@ -1,0 +1,358 @@
+{
+  "candidate": "27a4448",
+  "frozen": "57c21a7",
+  "inputs": {
+    "h1-i2c-midrun": {
+      "archived_tb": "evidence/G5/g501-adversarial-seeded-2026-11-19/out/h1-i2c-midrun/tb.sv",
+      "sha256": "73c1c98e87307297661cf924ead1d683b61330b026b84b377593489335e320fd",
+      "without_dump_sha256": "c47a8fb17b5aff3af53a2db425ad53706537284ccaefae2e60745a04955d471d",
+      "scenario": "evidence/G5/g501-adversarial-seeded-2026-11-19/out/h1-i2c-midrun/scenario.json",
+      "scenario_sha256": "d1840a5eaad1f2d28d66a23c1f131053757e76d24dd7be81b6dafb9e0e36e086"
+    },
+    "h1-midload": {
+      "archived_tb": "evidence/G5/g501-adversarial-seeded-2026-11-19/out/h1-midload/tb.sv",
+      "sha256": "5f4f226ad78d5742e90d5b22f727ef08be4ffb8580ebb6dd85c83ef980ea6880",
+      "without_dump_sha256": "bcded61920ca3ed45e03b704501248999784a5994ed8f411a15213f1a61ae167",
+      "scenario": "evidence/G5/g501-adversarial-seeded-2026-11-19/out/h1-midload/scenario.json",
+      "scenario_sha256": "35140078a6afdac1326cb374435d51593a81e2cb20363761eac46d0cb9b5ce7e"
+    },
+    "h1-spi-midrun": {
+      "archived_tb": "evidence/G5/g501-adversarial-seeded-2026-11-19/out/h1-spi-midrun/tb.sv",
+      "sha256": "22c2af485e83c11c9bfd67ae2bccf1c0fca8027dd117270031c341abb574c95f",
+      "without_dump_sha256": "2d639ef278bdb7893a5badd8c0a024e70649e3acf21358a16678460b3e93625a",
+      "scenario": "evidence/G5/g501-adversarial-seeded-2026-11-19/out/h1-spi-midrun/scenario.json",
+      "scenario_sha256": "182bc8cbbc20738ad42adc79406d4136f2005e4c2acd799dc161291adfcae5f5"
+    },
+    "h1-uart-midrun": {
+      "archived_tb": "evidence/G5/g501-adversarial-seeded-2026-11-19/out/h1-uart-midrun/tb.sv",
+      "sha256": "8d76993e21e89ae013d2cf418535075a82522e8fe0c3a7293ce5650c30ee7e39",
+      "without_dump_sha256": "151aba3a637dbc8431c9cdedf4aabc4378633542fe0d023a1430233a77ea13ce",
+      "scenario": "evidence/G5/g501-adversarial-seeded-2026-11-19/out/h1-uart-midrun/scenario.json",
+      "scenario_sha256": "6d366a6a6c624c24a594d4bd08c79f31959c8e5c50a0a22b3204a04a23322b78"
+    },
+    "h5-afterstop": {
+      "archived_tb": "evidence/G5/g501-adversarial-seeded-2026-11-19/out/h5-afterstop/tb.sv",
+      "sha256": "2683988a1d8d4fd0539d362710820beee9ed3d1dfec57b5c680eeac826e875ab",
+      "without_dump_sha256": "7f593406e6b589af886a461d22ba7ad5af8b6d2d28ebe45a643355e9799b3a67",
+      "scenario": "evidence/G5/g501-adversarial-seeded-2026-11-19/out/h5-afterstop/scenario.json",
+      "scenario_sha256": "4ce4a5920c4609881458a6642c1d203b8e9625fb971d530e3ae829e0ac039d4a"
+    }
+  },
+  "candidate_sha256": {
+    "tt_um_g3_c128_256.v": "d205a9e07bcdcb10cbcb5b8ca8a1858bf57e0c98105be934d1c06a2e6b26a751",
+    "g303_nibble_host.sv": "20f18bc4dba18f2fb4cf54fea518f7ffaab021c18ad29dfa3bbcc79b0d9f9a41",
+    "g2_c128.sv": "9f42798685a98b57e895612a2123b01f618f7c4320a5ab7bee503666dd512f5b",
+    "g2_record_fetch.sv": "c643205ed7fe85873466a24a195c689a8c681b81aa7c9935f0e1a3567c76a5e8",
+    "g2_ac_scalar_decode.sv": "a7c3c95166c83d1dea9d067e2cadf1fdf7cc4369b8b5f895196ae9c62394b7e4",
+    "g2_ac_serial_payload.sv": "647f631c7a39e278e787f81fd95ab49093946767b72924be250293c6135acf84",
+    "g2_ac_pins.sv": "00c2aee19a1d8e23af1893825e36dc217cda977d7ff1d99c5d750587029d19f4"
+  },
+  "checkers_sha256": {
+    "build_g501.py": "6c50839cfacc50b1267c561ae7d1a37f770ad4afd82c135fe5d28bb0d3ba20ad",
+    "check_g501.py": "8d4a3ef29eca14def0afa12cf22bd2420d4faa477ba6f79adfef8896feaf9089",
+    "check_wrapper.py": "f47967e5212a61305587342bee38fa73d7bf12f6512def89da47242eb882dcdb"
+  },
+  "fixture_verdicts": {
+    "h1-i2c-midrun": {
+      "pass": true,
+      "errors": [],
+      "frames": 45,
+      "runs": 2,
+      "crc_bad": 0,
+      "ordered_budgets": true,
+      "supplement": [
+        {
+          "interruption_order_and_state": true
+        }
+      ],
+      "overall_pass": true
+    },
+    "h1-midload": {
+      "pass": true,
+      "errors": [],
+      "frames": 30,
+      "runs": 1,
+      "crc_bad": 0,
+      "ordered_budgets": true,
+      "supplement": [
+        {
+          "post_reset_empty_status": true
+        }
+      ],
+      "overall_pass": true
+    },
+    "h1-spi-midrun": {
+      "pass": true,
+      "errors": [],
+      "frames": 45,
+      "runs": 2,
+      "crc_bad": 0,
+      "ordered_budgets": true,
+      "supplement": [
+        {
+          "interruption_order_and_state": true
+        }
+      ],
+      "overall_pass": true
+    },
+    "h1-uart-midrun": {
+      "pass": true,
+      "errors": [],
+      "frames": 44,
+      "runs": 2,
+      "crc_bad": 0,
+      "ordered_budgets": true,
+      "supplement": [
+        {
+          "interruption_order_and_state": true
+        }
+      ],
+      "overall_pass": true
+    },
+    "h5-afterstop": {
+      "pass": true,
+      "errors": [],
+      "frames": 26,
+      "runs": 1,
+      "crc_bad": 0,
+      "ordered_budgets": true,
+      "supplement": [],
+      "overall_pass": true
+    }
+  },
+  "observations": [
+    {
+      "name": "h1-i2c-midrun",
+      "witnesses": [
+        "RUNSTART tick=1289",
+        "RUNWAIT wr_run_i2c_w100 tick=2 running=1",
+        "RESETMID rm_run_i2c_w100 ticks=8",
+        "WAITEND int_run_i2c_w100 wt=2000 running=0 done=0 fault=0 ticks=0 tx=0 rx=0 reason=00",
+        "RUNSTART tick=4966",
+        "WAITEND rerun_run_i2c_w100 wt=27973 running=0 done=1 fault=0 ticks=27971 tx=16 rx=16 reason=01"
+      ]
+    },
+    {
+      "name": "h1-midload",
+      "witnesses": [
+        "RESETMID rm_midload ticks=8",
+        "RUNSTART tick=1653",
+        "WAITEND run_uart_tx wt=29115 running=0 done=1 fault=0 ticks=29113 tx=16 rx=0 reason=01"
+      ]
+    },
+    {
+      "name": "h1-spi-midrun",
+      "witnesses": [
+        "RUNSTART tick=1289",
+        "RUNWAIT wr_run_spi0 tick=2 running=1",
+        "RESETMID rm_run_spi0 ticks=8",
+        "WAITEND int_run_spi0 wt=2000 running=0 done=0 fault=0 ticks=0 tx=0 rx=0 reason=00",
+        "RUNSTART tick=4616",
+        "WAITEND rerun_run_spi0 wt=5051 running=0 done=1 fault=0 ticks=5049 tx=16 rx=16 reason=01"
+      ]
+    },
+    {
+      "name": "h1-uart-midrun",
+      "witnesses": [
+        "RUNSTART tick=1289",
+        "RUNWAIT wr_run_uart_tx tick=2 running=1",
+        "RESETMID rm_run_uart_tx ticks=8",
+        "WAITEND int_run_uart_tx wt=2000 running=0 done=0 fault=0 ticks=0 tx=0 rx=0 reason=00",
+        "RUNSTART tick=4966",
+        "WAITEND rerun_run_uart_tx wt=29115 running=0 done=1 fault=0 ticks=29113 tx=16 rx=0 reason=01"
+      ]
+    },
+    {
+      "name": "h5-afterstop",
+      "witnesses": [
+        "RUNSTART tick=1289",
+        "WAITEND run_uart_tx wt=29115 running=0 done=1 fault=0 ticks=29113 tx=16 rx=0 reason=01"
+      ]
+    }
+  ],
+  "h5_final_two_frames": [
+    "FRAME 24 status=04 len=00 result=0000000000000000000000000000000000000000000000 crcok=1",
+    "FRAME 25 status=00 len=10 result=47304000000010002104b9710000000000000000000000 crcok=1"
+  ],
+  "post_reset_midload_status": [
+    "FRAME 7 status=00 len=10 result=0100000000000000000000000000000000000000000000 crcok=1"
+  ],
+  "toolchain": "/home/dev/.local/bin/iverilog\n/home/dev/.local/bin/vvp\n/usr/bin/python3\nIcarus Verilog version 12.0 (stable) ()\nIcarus Verilog runtime version 12.0 (stable) ()\nPython 3.12.3\n",
+  "build_scope": "G501: unchanged checker and builder copied to scratch tb/ with candidate RTL in sibling rtl/. No dump paths used. Only host+5 core files elaborated; post-start uses all seven files at user-module top. No foundry work.",
+  "source_hash_checks": {
+    "tt_um_g3_c128_256.v": true,
+    "g303_nibble_host.sv": true,
+    "g2_c128.sv": true,
+    "g2_record_fetch.sv": true,
+    "g2_ac_scalar_decode.sv": true,
+    "g2_ac_serial_payload.sv": true,
+    "g2_ac_pins.sv": true
+  },
+  "host_checker_source_note": "build_g501 and check_g501 were copied byte-for-byte from the archived tb directory, which was not written. check_wrapper calls check and then adds ID/order and reset checks.",
+  "post_start_mutation": {
+    "scratch_only": true,
+    "file": "g303_nibble_host.sv",
+    "from": "partial_rx <= running || core_start || partial_rx;",
+    "to": "partial_rx <= running || partial_rx;",
+    "mutated_sha256": "1dd394e26a491efa8ff0b6aac5480c82599dc0841a2ad2f7718b90ef8f956bea"
+  },
+  "commands": [
+    {
+      "name": "h1-i2c-midrun",
+      "phase": "compile",
+      "command": "cd /home/dev/protocol-emulator-asic-qwen && ulimit -v 524288 && timeout 20s iverilog -g2012 -s tb -o /tmp/d07-switch-review-0mxd_puh/g501/h1-i2c-midrun/sim.vvp /tmp/d07-switch-review-0mxd_puh/g501/h1-i2c-midrun/tb.sv /tmp/d07-switch-review-0mxd_puh/g501/rtl/g303_nibble_host.sv /tmp/d07-switch-review-0mxd_puh/g501/rtl/g2_c128.sv /tmp/d07-switch-review-0mxd_puh/g501/rtl/g2_record_fetch.sv /tmp/d07-switch-review-0mxd_puh/g501/rtl/g2_ac_scalar_decode.sv /tmp/d07-switch-review-0mxd_puh/g501/rtl/g2_ac_serial_payload.sv /tmp/d07-switch-review-0mxd_puh/g501/rtl/g2_ac_pins.sv > /home/dev/protocol-emulator-asic-qwen/evidence/G5/d07-candidate-v1/g501-reset-stop/h1-i2c-midrun/compile.log 2>&1",
+      "rc": 0,
+      "seconds": 0.04768259900447447,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "h1-i2c-midrun",
+      "phase": "simulate",
+      "command": "cd /home/dev/protocol-emulator-asic-qwen && ulimit -v 524288 && timeout 20s vvp /tmp/d07-switch-review-0mxd_puh/g501/h1-i2c-midrun/sim.vvp > /home/dev/protocol-emulator-asic-qwen/evidence/G5/d07-candidate-v1/g501-reset-stop/h1-i2c-midrun/native.log 2>&1",
+      "rc": 0,
+      "seconds": 2.0156096659993636,
+      "log_sha256": "db1f62dacc9c56b6ed7d4a9ca3779972acb3a571b06e9f2dbd3b15eceeeb2a0e"
+    },
+    {
+      "name": "h1-i2c-midrun",
+      "phase": "check",
+      "command": "cd /home/dev/protocol-emulator-asic-qwen && ulimit -v 524288 && timeout 20s python3 -B /tmp/d07-switch-review-0mxd_puh/g501/tb/check_wrapper.py /home/dev/protocol-emulator-asic-qwen/evidence/G5/g501-adversarial-seeded-2026-11-19/out/h1-i2c-midrun/scenario.json /home/dev/protocol-emulator-asic-qwen/evidence/G5/d07-candidate-v1/g501-reset-stop/h1-i2c-midrun > /home/dev/protocol-emulator-asic-qwen/evidence/G5/d07-candidate-v1/g501-reset-stop/h1-i2c-midrun/verdict.json 2>&1",
+      "rc": 0,
+      "seconds": 0.0455572819992085,
+      "log_sha256": "93706f9c50f70cb2de5c5e9aee6008cb4fdfcbc5d16d96cc10e4133a022ed9af"
+    },
+    {
+      "name": "h1-midload",
+      "phase": "compile",
+      "command": "cd /home/dev/protocol-emulator-asic-qwen && ulimit -v 524288 && timeout 20s iverilog -g2012 -s tb -o /tmp/d07-switch-review-0mxd_puh/g501/h1-midload/sim.vvp /tmp/d07-switch-review-0mxd_puh/g501/h1-midload/tb.sv /tmp/d07-switch-review-0mxd_puh/g501/rtl/g303_nibble_host.sv /tmp/d07-switch-review-0mxd_puh/g501/rtl/g2_c128.sv /tmp/d07-switch-review-0mxd_puh/g501/rtl/g2_record_fetch.sv /tmp/d07-switch-review-0mxd_puh/g501/rtl/g2_ac_scalar_decode.sv /tmp/d07-switch-review-0mxd_puh/g501/rtl/g2_ac_serial_payload.sv /tmp/d07-switch-review-0mxd_puh/g501/rtl/g2_ac_pins.sv > /home/dev/protocol-emulator-asic-qwen/evidence/G5/d07-candidate-v1/g501-reset-stop/h1-midload/compile.log 2>&1",
+      "rc": 0,
+      "seconds": 0.035460166996927,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "h1-midload",
+      "phase": "simulate",
+      "command": "cd /home/dev/protocol-emulator-asic-qwen && ulimit -v 524288 && timeout 20s vvp /tmp/d07-switch-review-0mxd_puh/g501/h1-midload/sim.vvp > /home/dev/protocol-emulator-asic-qwen/evidence/G5/d07-candidate-v1/g501-reset-stop/h1-midload/native.log 2>&1",
+      "rc": 0,
+      "seconds": 1.9249715249970905,
+      "log_sha256": "0c1faf385d3ff472299c9e1e907edce6ef8324baadce59e96cb28f5fb1268fa7"
+    },
+    {
+      "name": "h1-midload",
+      "phase": "check",
+      "command": "cd /home/dev/protocol-emulator-asic-qwen && ulimit -v 524288 && timeout 20s python3 -B /tmp/d07-switch-review-0mxd_puh/g501/tb/check_wrapper.py /home/dev/protocol-emulator-asic-qwen/evidence/G5/g501-adversarial-seeded-2026-11-19/out/h1-midload/scenario.json /home/dev/protocol-emulator-asic-qwen/evidence/G5/d07-candidate-v1/g501-reset-stop/h1-midload > /home/dev/protocol-emulator-asic-qwen/evidence/G5/d07-candidate-v1/g501-reset-stop/h1-midload/verdict.json 2>&1",
+      "rc": 0,
+      "seconds": 0.045489055999496486,
+      "log_sha256": "3812453cd60ffac1066048e416a58a32c89a316994a2b710a8e2365889bec6ed"
+    },
+    {
+      "name": "h1-spi-midrun",
+      "phase": "compile",
+      "command": "cd /home/dev/protocol-emulator-asic-qwen && ulimit -v 524288 && timeout 20s iverilog -g2012 -s tb -o /tmp/d07-switch-review-0mxd_puh/g501/h1-spi-midrun/sim.vvp /tmp/d07-switch-review-0mxd_puh/g501/h1-spi-midrun/tb.sv /tmp/d07-switch-review-0mxd_puh/g501/rtl/g303_nibble_host.sv /tmp/d07-switch-review-0mxd_puh/g501/rtl/g2_c128.sv /tmp/d07-switch-review-0mxd_puh/g501/rtl/g2_record_fetch.sv /tmp/d07-switch-review-0mxd_puh/g501/rtl/g2_ac_scalar_decode.sv /tmp/d07-switch-review-0mxd_puh/g501/rtl/g2_ac_serial_payload.sv /tmp/d07-switch-review-0mxd_puh/g501/rtl/g2_ac_pins.sv > /home/dev/protocol-emulator-asic-qwen/evidence/G5/d07-candidate-v1/g501-reset-stop/h1-spi-midrun/compile.log 2>&1",
+      "rc": 0,
+      "seconds": 0.04221497600519797,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "h1-spi-midrun",
+      "phase": "simulate",
+      "command": "cd /home/dev/protocol-emulator-asic-qwen && ulimit -v 524288 && timeout 20s vvp /tmp/d07-switch-review-0mxd_puh/g501/h1-spi-midrun/sim.vvp > /home/dev/protocol-emulator-asic-qwen/evidence/G5/d07-candidate-v1/g501-reset-stop/h1-spi-midrun/native.log 2>&1",
+      "rc": 0,
+      "seconds": 0.5397534690055181,
+      "log_sha256": "d2149c182445d234af4e993f579b55fc16c150b7ddd64eac3e497fe3beafd609"
+    },
+    {
+      "name": "h1-spi-midrun",
+      "phase": "check",
+      "command": "cd /home/dev/protocol-emulator-asic-qwen && ulimit -v 524288 && timeout 20s python3 -B /tmp/d07-switch-review-0mxd_puh/g501/tb/check_wrapper.py /home/dev/protocol-emulator-asic-qwen/evidence/G5/g501-adversarial-seeded-2026-11-19/out/h1-spi-midrun/scenario.json /home/dev/protocol-emulator-asic-qwen/evidence/G5/d07-candidate-v1/g501-reset-stop/h1-spi-midrun > /home/dev/protocol-emulator-asic-qwen/evidence/G5/d07-candidate-v1/g501-reset-stop/h1-spi-midrun/verdict.json 2>&1",
+      "rc": 0,
+      "seconds": 0.04635975599376252,
+      "log_sha256": "93706f9c50f70cb2de5c5e9aee6008cb4fdfcbc5d16d96cc10e4133a022ed9af"
+    },
+    {
+      "name": "h1-uart-midrun",
+      "phase": "compile",
+      "command": "cd /home/dev/protocol-emulator-asic-qwen && ulimit -v 524288 && timeout 20s iverilog -g2012 -s tb -o /tmp/d07-switch-review-0mxd_puh/g501/h1-uart-midrun/sim.vvp /tmp/d07-switch-review-0mxd_puh/g501/h1-uart-midrun/tb.sv /tmp/d07-switch-review-0mxd_puh/g501/rtl/g303_nibble_host.sv /tmp/d07-switch-review-0mxd_puh/g501/rtl/g2_c128.sv /tmp/d07-switch-review-0mxd_puh/g501/rtl/g2_record_fetch.sv /tmp/d07-switch-review-0mxd_puh/g501/rtl/g2_ac_scalar_decode.sv /tmp/d07-switch-review-0mxd_puh/g501/rtl/g2_ac_serial_payload.sv /tmp/d07-switch-review-0mxd_puh/g501/rtl/g2_ac_pins.sv > /home/dev/protocol-emulator-asic-qwen/evidence/G5/d07-candidate-v1/g501-reset-stop/h1-uart-midrun/compile.log 2>&1",
+      "rc": 0,
+      "seconds": 0.04543135199492099,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "h1-uart-midrun",
+      "phase": "simulate",
+      "command": "cd /home/dev/protocol-emulator-asic-qwen && ulimit -v 524288 && timeout 20s vvp /tmp/d07-switch-review-0mxd_puh/g501/h1-uart-midrun/sim.vvp > /home/dev/protocol-emulator-asic-qwen/evidence/G5/d07-candidate-v1/g501-reset-stop/h1-uart-midrun/native.log 2>&1",
+      "rc": 0,
+      "seconds": 2.0151147979995585,
+      "log_sha256": "f0894be61aead29e7c49d93ec3e5aef94171a06cdca6aec08a9f066f44234f17"
+    },
+    {
+      "name": "h1-uart-midrun",
+      "phase": "check",
+      "command": "cd /home/dev/protocol-emulator-asic-qwen && ulimit -v 524288 && timeout 20s python3 -B /tmp/d07-switch-review-0mxd_puh/g501/tb/check_wrapper.py /home/dev/protocol-emulator-asic-qwen/evidence/G5/g501-adversarial-seeded-2026-11-19/out/h1-uart-midrun/scenario.json /home/dev/protocol-emulator-asic-qwen/evidence/G5/d07-candidate-v1/g501-reset-stop/h1-uart-midrun > /home/dev/protocol-emulator-asic-qwen/evidence/G5/d07-candidate-v1/g501-reset-stop/h1-uart-midrun/verdict.json 2>&1",
+      "rc": 0,
+      "seconds": 0.04492086199752521,
+      "log_sha256": "640c5fcfad7e54287713d4483a096f3ef53b7b0d3d4b19531f7ce39d77a4f740"
+    },
+    {
+      "name": "h5-afterstop",
+      "phase": "compile",
+      "command": "cd /home/dev/protocol-emulator-asic-qwen && ulimit -v 524288 && timeout 20s iverilog -g2012 -s tb -o /tmp/d07-switch-review-0mxd_puh/g501/h5-afterstop/sim.vvp /tmp/d07-switch-review-0mxd_puh/g501/h5-afterstop/tb.sv /tmp/d07-switch-review-0mxd_puh/g501/rtl/g303_nibble_host.sv /tmp/d07-switch-review-0mxd_puh/g501/rtl/g2_c128.sv /tmp/d07-switch-review-0mxd_puh/g501/rtl/g2_record_fetch.sv /tmp/d07-switch-review-0mxd_puh/g501/rtl/g2_ac_scalar_decode.sv /tmp/d07-switch-review-0mxd_puh/g501/rtl/g2_ac_serial_payload.sv /tmp/d07-switch-review-0mxd_puh/g501/rtl/g2_ac_pins.sv > /home/dev/protocol-emulator-asic-qwen/evidence/G5/d07-candidate-v1/g501-reset-stop/h5-afterstop/compile.log 2>&1",
+      "rc": 0,
+      "seconds": 0.03386500800115755,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "h5-afterstop",
+      "phase": "simulate",
+      "command": "cd /home/dev/protocol-emulator-asic-qwen && ulimit -v 524288 && timeout 20s vvp /tmp/d07-switch-review-0mxd_puh/g501/h5-afterstop/sim.vvp > /home/dev/protocol-emulator-asic-qwen/evidence/G5/d07-candidate-v1/g501-reset-stop/h5-afterstop/native.log 2>&1",
+      "rc": 0,
+      "seconds": 1.910134758996719,
+      "log_sha256": "2555cfb16388052a0cc28bad68f03c22d16d1c9a5a9850a79e61d7f1f60f7e35"
+    },
+    {
+      "name": "h5-afterstop",
+      "phase": "check",
+      "command": "cd /home/dev/protocol-emulator-asic-qwen && ulimit -v 524288 && timeout 20s python3 -B /tmp/d07-switch-review-0mxd_puh/g501/tb/check_wrapper.py /home/dev/protocol-emulator-asic-qwen/evidence/G5/g501-adversarial-seeded-2026-11-19/out/h5-afterstop/scenario.json /home/dev/protocol-emulator-asic-qwen/evidence/G5/d07-candidate-v1/g501-reset-stop/h5-afterstop > /home/dev/protocol-emulator-asic-qwen/evidence/G5/d07-candidate-v1/g501-reset-stop/h5-afterstop/verdict.json 2>&1",
+      "rc": 0,
+      "seconds": 0.0449378510020324,
+      "log_sha256": "ff4e961e16e1b950a781338f915a82552094d6126e00d1f9acf0ee59e901134c"
+    },
+    {
+      "name": "post-start",
+      "phase": "compile",
+      "command": "cd /home/dev/protocol-emulator-asic-qwen && ulimit -v 524288 && timeout 20s iverilog -g2012 -s post_start_tb -o /tmp/d07-switch-review-0mxd_puh/g501/post-start.vvp /home/dev/protocol-emulator-asic-qwen/evidence/G5/d07-candidate-v1/g501-reset-stop/post_start_tb.sv /home/dev/protocol-emulator-asic-qwen/candidates/d07-v1/src/tt_um_g3_c128_256.v /home/dev/protocol-emulator-asic-qwen/candidates/d07-v1/src/g303_nibble_host.sv /home/dev/protocol-emulator-asic-qwen/candidates/d07-v1/src/g2_c128.sv /home/dev/protocol-emulator-asic-qwen/candidates/d07-v1/src/g2_record_fetch.sv /home/dev/protocol-emulator-asic-qwen/candidates/d07-v1/src/g2_ac_scalar_decode.sv /home/dev/protocol-emulator-asic-qwen/candidates/d07-v1/src/g2_ac_serial_payload.sv /home/dev/protocol-emulator-asic-qwen/candidates/d07-v1/src/g2_ac_pins.sv > /home/dev/protocol-emulator-asic-qwen/evidence/G5/d07-candidate-v1/g501-reset-stop/post-start-compile.log 2>&1",
+      "rc": 0,
+      "seconds": 0.027738921999116428,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "post-start",
+      "phase": "simulate",
+      "command": "cd /home/dev/protocol-emulator-asic-qwen && ulimit -v 524288 && timeout 20s vvp /tmp/d07-switch-review-0mxd_puh/g501/post-start.vvp > /home/dev/protocol-emulator-asic-qwen/evidence/G5/d07-candidate-v1/g501-reset-stop/post-start-run.log 2>&1",
+      "rc": 0,
+      "seconds": 0.15743776300223544,
+      "log_sha256": "5e526f5937111685bc227089198cf8d18c5fb1dc91cd670ea92764db4983e114"
+    },
+    {
+      "name": "negative-drop-core-start",
+      "phase": "compile",
+      "command": "cd /home/dev/protocol-emulator-asic-qwen && ulimit -v 524288 && timeout 20s iverilog -g2012 -s post_start_tb -o /tmp/d07-switch-review-0mxd_puh/g501/negative-drop-core-start.vvp /home/dev/protocol-emulator-asic-qwen/evidence/G5/d07-candidate-v1/g501-reset-stop/post_start_tb.sv /tmp/d07-switch-review-0mxd_puh/g501/post-mutant/tt_um_g3_c128_256.v /tmp/d07-switch-review-0mxd_puh/g501/post-mutant/g303_nibble_host.sv /tmp/d07-switch-review-0mxd_puh/g501/post-mutant/g2_c128.sv /tmp/d07-switch-review-0mxd_puh/g501/post-mutant/g2_record_fetch.sv /tmp/d07-switch-review-0mxd_puh/g501/post-mutant/g2_ac_scalar_decode.sv /tmp/d07-switch-review-0mxd_puh/g501/post-mutant/g2_ac_serial_payload.sv /tmp/d07-switch-review-0mxd_puh/g501/post-mutant/g2_ac_pins.sv > /home/dev/protocol-emulator-asic-qwen/evidence/G5/d07-candidate-v1/g501-reset-stop/negative-drop-core-start-compile.log 2>&1",
+      "rc": 0,
+      "seconds": 0.022946231998503208,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "negative-drop-core-start",
+      "phase": "simulate",
+      "command": "cd /home/dev/protocol-emulator-asic-qwen && ulimit -v 524288 && timeout 20s vvp /tmp/d07-switch-review-0mxd_puh/g501/negative-drop-core-start.vvp > /home/dev/protocol-emulator-asic-qwen/evidence/G5/d07-candidate-v1/g501-reset-stop/negative-drop-core-start-run.log 2>&1",
+      "rc": 1,
+      "seconds": 0.16121043100429233,
+      "log_sha256": "db2e429c48aa47f54595c08117aaaefea0c45e0dcf8faac5e40a3233577b4628"
+    }
+  ],
+  "post_start_rc": {
+    "post-start": 0,
+    "negative-drop-core-start": 1
+  },
+  "post_start_tb_sha256": "c4996b55b8a8174c6cd2b58a12ded8661a60a69ccaae6918b2584d56b2020198"
+}

@@ -2449,3 +2449,11 @@ Replay the five remaining G4.04 scenarios on candidate 27a4448, serial bounded d
 ## 2026-11-22T10:56:57Z — D07-candidate-v1-G404-replay
 
 Candidate 27a4448 passes remaining five G4.04 scenarios (550 frames/22 terminals); with the prior s1 result: 6/6, 620 frames/25 terminals, zero bad response CRCs. All 28 differing FRAME records versus B17 were STATUS reason fields only. No design/constant, baseline or release change. Evidence: `evidence/G5/d07-candidate-v1/g404-replay/report.md`.
+
+## 2026-11-22T10:57:35Z — D07-candidate-v1-reset-replay-start
+
+Run the five selected legacy G5.01 host fixtures (H1 reset and H5 framed after-STOP) and one paired next-edge START/physical STOP test on 27a4448, not the seeded sweep. Serial digital tests only; unchanged candidate and baseline.
+
+## 2026-11-22T11:00:09Z — D07-candidate-v1-reset-replay
+
+Candidate 27a4448 passed five selected G5.01 cases: 190 frames, eight starts (three intentionally interrupted). Physical STOP just after a completed START reply vetoed execution on the next edge and reported partial RX with zero bytes. Removing that condition failed as expected. No RTL or gate changed. Evidence: `evidence/G5/d07-candidate-v1/g501-reset-stop/report.md`.
