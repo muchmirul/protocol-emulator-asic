@@ -2561,3 +2561,11 @@ Address-aware I2C target passed a synthetic combined write/read and two rejectio
 ## 2026-11-22T11:47:46Z — G504-addressed-I2C-peer-publication
 
 Local bench/report `103bc66`, raw evidence `ace3e47`. Verified the result section on G5.04 and history. Receipt `evidence/G5/g504-sensitivity-2026-11-21/i2c-addressed-peer/tracking-receipt.json`. No push or gate change.
+
+## 2026-11-22T11:48:41Z — G504-I2C-loadable-program-fit-start
+
+Attempt a separate diagnostic loadable program on unchanged B17 for address 52 write 3c / repeated START / read c3 69. Count and check row/encoding/transaction constraints before claiming fit. No change to frozen workload/RTL, target or gate.
+
+## 2026-11-22T12:04:54Z — G504-I2C-loadable-program-fit
+
+A new 16-row/256-byte loadable program on unchanged B17 passed five addressed I²C functional cases. Peer-only address/write ACKs, controller ACK then NACK, STOP and host RX verified from raw wire/host evidence. Complemented peer response changed C3 69 to 3C 96. All three target refusals stopped with reason 02 and no RX. Standard timing fails: 3.0 µs START hold vs 4.2 µs minimum; eight long periods and 14 coincident SDA/SCL transitions. Preserve as timing control; next test a separate Standard scheduling image. REQ-011 open; no gate, RTL or frozen workload change. `evidence/G5/g504-sensitivity-2026-11-21/i2c-program-fit/report.md`.
