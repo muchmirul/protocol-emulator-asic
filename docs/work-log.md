@@ -2533,3 +2533,7 @@ Planning only: identify the frozen G4 SPI mode-0 vector, expected comparison and
 ## 2026-11-22T11:29:10Z — Glasgow-C3-cross-stage-planning
 
 Optional Glasgow C3 plan relayed to advisor. Linked frozen B17 SPI mode-0 payload and expected loopback (echo TX, not scripted peer 80..8f). G3 separate-wrapper fit, G4 vector reuse, G5 optional comparison, G7.04 future bring-up reuse. Board enumeration and stock UART build reported only; no emulator build/run, capture, gate or signoff. Evidence: `evidence/G5/glasgow-c3-planning/report.md`.
+
+## 2026-11-22T11:29:46Z — Glasgow-C3-cross-stage-planning-publication
+
+Local commit `4aeefb0`. Verified Notion result on glasgow-g5, history. Publication errors: none. Advisor delivery `agentmsg_bc703eb3-48cd-4bf8-ad35-ba68da231606`. Evidence: `evidence/G5/glasgow-c3-planning/tracking-receipt.json`. No hardware job or remote push.
