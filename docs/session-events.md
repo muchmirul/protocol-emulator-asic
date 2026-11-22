@@ -1794,3 +1794,7 @@ Address-aware I2C target passed a synthetic combined write/read and two rejectio
 ## 2026-11-22T12:04:54Z — G504-I2C-loadable-program-fit
 
 A new 16-row/256-byte loadable program on unchanged B17 passed five addressed I²C functional cases. Peer-only address/write ACKs, controller ACK then NACK, STOP and host RX verified from raw wire/host evidence. Complemented peer response changed C3 69 to 3C 96. All three target refusals stopped with reason 02 and no RX. Standard timing fails: 3.0 µs START hold vs 4.2 µs minimum; eight long periods and 14 coincident SDA/SCL transitions. Preserve as timing control; next test a separate Standard scheduling image. REQ-011 open; no gate, RTL or frozen workload change. `evidence/G5/g504-sensitivity-2026-11-21/i2c-program-fit/report.md`.
+
+## 2026-11-22T12:44:05Z — Glasgow C3 SPI loopback scheduled
+
+Simulation dispatched for frozen B17 SPI mode 0. FPGA operator accepted the offline fit only, in /home/dev/glasgow-c3-b17-offline-fit-20261122; no pin drive or physical booking. First progress check 13:00 UTC, then every 20 minutes. Hardware capture remains conditional on fit, matching simulation, board access and wiring. Notion G5/history read back; see `evidence/G5/glasgow-c3-planning/spi-loopback/schedule.md` (4c28562).
