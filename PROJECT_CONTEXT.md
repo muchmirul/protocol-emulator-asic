@@ -1077,3 +1077,7 @@ The constant-flag program returned both peer bytes in 36/36 transfers and stoppe
 ## 2026-11-22T14:52:47Z — B17 timed two-byte I²C read and refusal paths
 
 Stable-sample program: 36/36 two-byte reads and 9/9 refusals passed on the direct-input frozen top, with a matching registered matrix. In each matrix all 39 in-profile waveforms passed; the six 3.45 µs probes exceeded only the target ACK-valid budget. All 981 reply CRCs passed per matrix. A different fall-sampling mask image passed the same external tests but a probe found seven mismatched pin-source samples. No gate advanced. Report: `evidence/G5/g504-sensitivity-2026-11-21/i2c-phase-fit/report.md`.
+
+## 2026-11-22T16:25:03Z — B17 row bounds and validity
+
+Frozen B17 row bounds: both the chosen and unchosen out-of-range successors stopped the GPIO action at 19 ticks; no consume, PC advance or pin drive. Legal GPIO drove P0 for 19 ticks; legal last rows ended at 240 and 256. Post-FAULT both host and core valid bits stayed set; separate ARM/START attempts returned 04. RECOVER cleared both. See `evidence/G5/g504-sensitivity-2026-11-21/integrated-row-bounds/report.md`. Directed evidence; no gate accepted or RTL changed.

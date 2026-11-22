@@ -1,0 +1,85 @@
+{
+  "bench_sha256": "41968f7051224d4aa796805e28ec91e7d87ab107b0e271167537a580f1078f0e",
+  "sources_sha256": {
+    "tt_um_g3_c128_256.v": "d205a9e07bcdcb10cbcb5b8ca8a1858bf57e0c98105be934d1c06a2e6b26a751",
+    "g303_nibble_host.sv": "5d9b29037c153e718d553506e7579ceac16d752f86402f229dcf5d8472181e10",
+    "g2_c128.sv": "1ff81bd578b7334f0573c4c83f8de8d17367d7932b4acc80924ac247ee89a253",
+    "g2_record_fetch.sv": "197b805d23d834724d05fde53a02679e79c5635fc63e7b20d31e87be57815150",
+    "g2_ac_scalar_decode.sv": "a7c3c95166c83d1dea9d067e2cadf1fdf7cc4369b8b5f895196ae9c62394b7e4",
+    "g2_ac_serial_payload.sv": "647f631c7a39e278e787f81fd95ab49093946767b72924be250293c6135acf84",
+    "g2_ac_pins.sv": "00c2aee19a1d8e23af1893825e36dc217cda977d7ff1d99c5d750587029d19f4"
+  },
+  "commands": [
+    {
+      "argv": [
+        "iverilog",
+        "-g2012",
+        "-s",
+        "bounds_tb",
+        "-o",
+        "/tmp/b17-bounds-lc0cr0w_/verified-2/tb.vvp",
+        "/home/dev/protocol-emulator-asic-qwen/evidence/G5/g504-sensitivity-2026-11-21/integrated-row-bounds/bounds_tb.sv",
+        "/home/dev/protocol-emulator-asic-qwen/evidence/G5/glasgow-c3-planning/spi-loopback/sim/rtl/g2_ac_pins.sv",
+        "/home/dev/protocol-emulator-asic-qwen/evidence/G5/glasgow-c3-planning/spi-loopback/sim/rtl/g2_ac_scalar_decode.sv",
+        "/home/dev/protocol-emulator-asic-qwen/evidence/G5/glasgow-c3-planning/spi-loopback/sim/rtl/g2_ac_serial_payload.sv",
+        "/home/dev/protocol-emulator-asic-qwen/evidence/G5/glasgow-c3-planning/spi-loopback/sim/rtl/g2_c128.sv",
+        "/home/dev/protocol-emulator-asic-qwen/evidence/G5/glasgow-c3-planning/spi-loopback/sim/rtl/g2_record_fetch.sv",
+        "/home/dev/protocol-emulator-asic-qwen/evidence/G5/glasgow-c3-planning/spi-loopback/sim/rtl/g303_nibble_host.sv",
+        "/home/dev/protocol-emulator-asic-qwen/evidence/G5/glasgow-c3-planning/spi-loopback/sim/rtl/tt_um_g3_c128_256.v"
+      ],
+      "cwd": "/tmp/b17-bounds-lc0cr0w_/verified-2",
+      "exit": 0,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "vvp",
+        "/tmp/b17-bounds-lc0cr0w_/verified-2/tb.vvp",
+        "+CASE=0"
+      ],
+      "cwd": "/tmp/b17-bounds-lc0cr0w_/verified-2/0",
+      "exit": 0,
+      "log_sha256": "fbb95aea4788fc5b3637970270568464efa42e91d072e7508d9b906e68d6828e"
+    },
+    {
+      "argv": [
+        "vvp",
+        "/tmp/b17-bounds-lc0cr0w_/verified-2/tb.vvp",
+        "+CASE=1"
+      ],
+      "cwd": "/tmp/b17-bounds-lc0cr0w_/verified-2/1",
+      "exit": 0,
+      "log_sha256": "28e7bf15c1f464637c85fac46bee4ad50d760a003742f97e3d9188a30b5e78b0"
+    },
+    {
+      "argv": [
+        "vvp",
+        "/tmp/b17-bounds-lc0cr0w_/verified-2/tb.vvp",
+        "+CASE=3"
+      ],
+      "cwd": "/tmp/b17-bounds-lc0cr0w_/verified-2/3",
+      "exit": 0,
+      "log_sha256": "fafb8795ecc7b4dcce2f2d76b150637f3d39193d24a363e46a8faedebab7d09a"
+    },
+    {
+      "argv": [
+        "vvp",
+        "/tmp/b17-bounds-lc0cr0w_/verified-2/tb.vvp",
+        "+CASE=4"
+      ],
+      "cwd": "/tmp/b17-bounds-lc0cr0w_/verified-2/4",
+      "exit": 0,
+      "log_sha256": "a666018ae14bd3216590e9bda8adf211e7bcd12e86c0a76c841e8cc8beb78fd5"
+    },
+    {
+      "argv": [
+        "vvp",
+        "/tmp/b17-bounds-lc0cr0w_/verified-2/tb.vvp",
+        "+CASE=5"
+      ],
+      "cwd": "/tmp/b17-bounds-lc0cr0w_/verified-2/5",
+      "exit": 0,
+      "log_sha256": "a5cdeb2c41203e24bf14369177b11f646e8d20d3df784c9e4362c51640274703"
+    }
+  ]
+}

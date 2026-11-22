@@ -11,3 +11,7 @@
 | P-STOP | [Watchdog lineage](../../g503-cdc-2026-11-21/timeout-bounds-2026-11-21/report.md#core-run-watchdog-qualified-legacy-evidence) supersedes the earlier use of the initial rejection alone: the accepted later validator matched the native producer and all five core source hashes. Core-only exact 2M-edge expiry plus 325 independent paired landmarks; initial checker failures preserved. | Not a full integrated watchdog or disabled-watchdog negative, not independent full state at all edges, and not a remedy for first-sampled-edge physical STOP. |
 
 Requested disposition is to record formal as inconclusive and decide whether to use explicitly scoped simulation/inspection where appropriate. **Must** evidence stays separate; no requirement is waived. Full traceability and dependencies are in [the G5.04 map](must-matrix.md).
+
+### Directed P-BOUNDS and P-STATE addendum on frozen B17
+
+Both rejected successors stopped the GPIO action before pin drive or retirement. A legal final row at the exclusive 256-byte end was fetched without wrap. Host and core valid flags nevertheless remained set after FAULT; state guards denied the two fresh attempts (ARM or keyed START). [Report and five integrated cases](../integrated-row-bounds/report.md). This narrows the simulation fallback; it does not close the formal item or satisfy FAULT invalidation.
