@@ -1,0 +1,34 @@
+VCD info: dumpfile trace.vcd opened for output.
+FRAME 0 op=10 tag=90 status=00 len=00 result= crcok=1
+FRAME 1 op=11 tag=91 status=00 len=00 result= crcok=1
+FRAME 2 op=11 tag=91 status=00 len=00 result= crcok=1
+FRAME 3 op=11 tag=91 status=00 len=00 result= crcok=1
+FRAME 4 op=11 tag=91 status=00 len=00 result= crcok=1
+FRAME 5 op=11 tag=91 status=00 len=00 result= crcok=1
+FRAME 6 op=11 tag=91 status=00 len=00 result= crcok=1
+FRAME 7 op=11 tag=91 status=00 len=00 result= crcok=1
+FRAME 8 op=11 tag=91 status=00 len=00 result= crcok=1
+FRAME 9 op=11 tag=91 status=00 len=00 result= crcok=1
+FRAME 10 op=11 tag=91 status=00 len=00 result= crcok=1
+FRAME 11 op=11 tag=91 status=00 len=00 result= crcok=1
+FRAME 12 op=11 tag=91 status=00 len=00 result= crcok=1
+FRAME 13 op=11 tag=91 status=00 len=00 result= crcok=1
+FRAME 14 op=11 tag=91 status=00 len=00 result= crcok=1
+FRAME 15 op=11 tag=91 status=00 len=00 result= crcok=1
+FRAME 16 op=11 tag=91 status=00 len=00 result= crcok=1
+FRAME 17 op=12 tag=92 status=00 len=00 result= crcok=1
+FRAME 18 op=20 tag=a0 status=00 len=00 result= crcok=1
+FRAME 19 op=21 tag=a1 status=00 len=00 result= crcok=1
+56519348 tb.target START
+147360263 tb.target addr=52 rw=0 ACK
+239451053 tb.target W data=3c ACK
+266998298 tb.target Sr
+350689928 tb.target addr=52 rw=1 ACK
+452279768 tb.target R data=c3 controller NACK (SDA=1)
+473877608 tb.target STOP
+WAITEND run wt=8368 running=0 done=1 fault=0 ticks=8367 tx=2 rx=1 reason=02
+FRAME 20 op=01 tag=81 status=00 len=10 result=16200000100010208408af2000000000 crcok=1
+STATUS state=6 reason=02 ticks=8367 tx=2 rx=1
+FRAME 21 op=22 tag=a2 status=05 len=00 result= crcok=1
+FATAL: tb.sv:105: invalid reply op=22 received CRC=4fc5 calculated=4fc5 expected LEN=2
+       Time: 478452150  Scope: tb.exchange

@@ -1810,3 +1810,7 @@ The full frozen DUT alone used 12,761 of 7,680 HX8K logic cells (166%, 5,081 ove
 ## 2026-11-22T12:48:28Z — Glasgow-C3-B17-loopback-result
 
 SPI loopback simulation passed: 16 CS windows, all 128 bits matched, 24 reply CRCs valid; READ_RX echoed TX, DONE/01, 16/16 and 5049 ticks. Fresh replay matched. Direct C3 run blocked on tested fit; no board capture. Monitor paused; larger FPGA DUT needed. Evidence: `evidence/G5/glasgow-c3-planning/spi-loopback/result.md`.
+
+## 2026-11-22T13:11:10Z — read-address ACK boundary on earlier image
+
+At three clocks, ACK at 20 ticks minus 1 ps passed; at exactly 20 ticks and 1 ps later the read stopped after C3. All nine A5 ninths were target-only ACKs; 6/9 short reads, not timing violations by the peer. No RTL change. Evidence: `evidence/G5/g504-sensitivity-2026-11-21/i2c-read-position/old-boundary/report.md`.
