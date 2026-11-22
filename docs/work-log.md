@@ -2521,3 +2521,7 @@ Package one local native regression using only externally visible TT pins. Repro
 ## 2026-11-22T11:27:08Z — D07-wire-regression-four-findings
 
 One pin-only regression command now checks the four known D07 defects. Candidate 27a4448 returned exit 1: six negative cases reproduced all four findings, four controls passed. Public replies/STATUS/IO only; not full qualification. No RTL, constants or gate change; separate implementation approval pending. Evidence: `evidence/G5/d07-candidate-v1/wire-regression/report.md`.
+
+## 2026-11-22T11:27:31Z — D07-wire-regression-four-findings-publication
+
+Local engineering commit `3353b4e`. Exact result verified on g504, d07, history. Readback errors: none. [Receipt](../evidence/G5/d07-candidate-v1/wire-regression/tracking-receipt.json). No push.
