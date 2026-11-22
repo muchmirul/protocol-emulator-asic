@@ -1021,3 +1021,11 @@ Decode retained G4.03 B16 digital I2C traces from bus levels and RUN only; class
 ## 2026-11-22T11:39:58Z — G504-I2C-bus-transcript
 
 Seven B16 I2C transcripts reproduced from archived raw VCDs. Reads NACK all 16 bytes and lack address+R. Repeated START is real, but second field lacks ninth clock; clean NACK exit has no wire STOP. Each write trace has eight shared SDA pull-downs at the ninth clock. REQ-011 remains open. No new simulation, RTL, constants or gate change. `evidence/G5/g504-sensitivity-2026-11-21/i2c-bus-transcript/report.md`.
+
+## 2026-11-22T11:41:11Z — G504-addressed-I2C-peer-start
+
+Bounded digital test only: address-aware I2C target on the existing repeated-START fixture, with independent synthetic controller controls. Keep B16 and B17 RTL/images unchanged; inspect actual bus and host outcome. No physical job or gate promotion.
+
+## 2026-11-22T11:47:17Z — G504-addressed-I2C-peer
+
+Address-aware I2C target passed a synthetic combined write/read and two rejection controls. B16 and B17 original programs continued after a wrong-address NACK; correct address bytes alone on B17 still produced no read or wire STOP. All three DUT runs ended DONE 01, TX=2/RX=0. Conformance exit 1; REQ-011 remains open. No RTL, frozen image, product constant or gate change. `evidence/G5/g504-sensitivity-2026-11-21/i2c-addressed-peer/report.md`.
