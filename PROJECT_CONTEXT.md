@@ -1053,3 +1053,7 @@ Simulation dispatched for frozen B17 SPI mode 0. FPGA operator accepted the offl
 ## 2026-11-22T12:44:50Z — B17 I²C retiming and delayed read-address ACK
 
 Immediate ACK: five functional cases; pin checks passed at 50005/50000/49995 ps. Only delaying the A5 ACK to +2.000001 µs produced a target-only wire ACK, then C3 NACK and STOP. DONE/02, TX/RX 2/1; two-byte READ_RX rejected. No REQ-011 closure. Fresh replay reproduced the expected failure. See `evidence/G5/g504-sensitivity-2026-11-21/i2c-standard-retiming/report.md`. No RTL or gate change.
+
+## 2026-11-22T12:46:24Z — Glasgow C3 offline fit blocks direct bench run
+
+The full frozen DUT alone used 12,761 of 7,680 HX8K logic cells (166%, 5,081 over) before adding the Glasgow wrapper. This blocks the tested mapping; there is no placed/routed frequency, bitstream, board capture or reserved bench window. No device programmed or driven. The 20 MHz argument is a target, not a measurement. Next operator action: identify a larger FPGA board with a compatible interface for C3 to analyze; report its model and availability before scheduling pin work. Exact identities and logs: `evidence/G5/glasgow-c3-planning/spi-loopback/fit-result.md`. Separate SPI loopback simulation dispatched; no gate change.

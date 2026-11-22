@@ -10,3 +10,5 @@ Scheduled 2026-11-22T12:41:45.265Z (UTC). This is the first vector in the [Glasg
 | If no fit, timing failure or unsafe/unavailable bench | Stop. Record blocker; no silent switch of design, clock or fixture. Offer the proposed external analyzer/peer role only with a named separate DUT and its own checked wiring. | No board result or signoff inferred. |
 
 Progress check: every 20 minutes (`*/20 * * * *`); first due **2026-11-22T13:00:00.000Z**. This is a scheduler check, not a promised start time for hardware. Stop checks after a verified result or pause on a documented operator blocker. Archive follow-ups here and on Notion G5/history. No held-out selection, re-freeze, acceptance, remote push, or silicon claims.
+
+**Update: direct board run blocked.** See [resource check](fit-result.md). The software simulation continues separately. Do not repeat this fit or schedule a pin-driving attempt on this mapping. No larger DUT board is confirmed.
