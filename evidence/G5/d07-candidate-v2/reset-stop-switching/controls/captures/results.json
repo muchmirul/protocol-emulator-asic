@@ -1,0 +1,123 @@
+{
+  "candidate": {
+    "g2_ac_pins.sv": "00c2aee19a1d8e23af1893825e36dc217cda977d7ff1d99c5d750587029d19f4",
+    "g2_ac_scalar_decode.sv": "a7c3c95166c83d1dea9d067e2cadf1fdf7cc4369b8b5f895196ae9c62394b7e4",
+    "g2_ac_serial_payload.sv": "647f631c7a39e278e787f81fd95ab49093946767b72924be250293c6135acf84",
+    "g2_c128.sv": "c36a5bef01152c15c50bd116f77ddfa8391d310d7489f4782758a610006d7d79",
+    "g2_record_fetch.sv": "b06f115ea22895b3866c1ac9104e7158f7fcb5a288d924b05df04a94c5512cc7",
+    "g303_nibble_host.sv": "5a3ece45a9954836cceaf5a3e72e8682db4b9483aa0121d9c33fe9b76351a2c6",
+    "tt_um_g3_c128_256.v": "d205a9e07bcdcb10cbcb5b8ca8a1858bf57e0c98105be934d1c06a2e6b26a751"
+  },
+  "benches": {
+    "reset_tb.sv": "68f6a4f3a4bf79ba772238e29429bb036436bc992ddb854ad136dba8edbcf124",
+    "edge_tb.sv": "892840b1cb0baad7f71cade6a24e08086e3207c5705022b8d8c7de986282032f",
+    "stop_tb.sv": "5368a408f52f521d868748b3c397dffb1599f242781316950569c7f11bdb644c"
+  },
+  "tests": {
+    "reset_tb": {
+      "commands": [
+        {
+          "argv": [
+            "iverilog",
+            "-g2012",
+            "-s",
+            "reset_tb",
+            "-o",
+            "/tmp/d07-v2-broader-a1r232ca/controls/reset_tb.vvp",
+            "/home/dev/protocol-emulator-asic-qwen/evidence/G5/d07-candidate-v1/reset_tb.sv",
+            "/home/dev/protocol-emulator-asic-qwen/candidates/d07-v2/src/g2_ac_pins.sv",
+            "/home/dev/protocol-emulator-asic-qwen/candidates/d07-v2/src/g2_ac_scalar_decode.sv",
+            "/home/dev/protocol-emulator-asic-qwen/candidates/d07-v2/src/g2_ac_serial_payload.sv",
+            "/home/dev/protocol-emulator-asic-qwen/candidates/d07-v2/src/g2_c128.sv",
+            "/home/dev/protocol-emulator-asic-qwen/candidates/d07-v2/src/g2_record_fetch.sv",
+            "/home/dev/protocol-emulator-asic-qwen/candidates/d07-v2/src/g303_nibble_host.sv",
+            "/home/dev/protocol-emulator-asic-qwen/candidates/d07-v2/src/tt_um_g3_c128_256.v"
+          ],
+          "exit": 0,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "argv": [
+            "vvp",
+            "/tmp/d07-v2-broader-a1r232ca/controls/reset_tb.vvp"
+          ],
+          "exit": 0,
+          "log_sha256": "b4a12ff312d14f0d5ce848333cc69ba0fadbaff5490fe3392ecc6c613a76b473"
+        }
+      ],
+      "reference": "reset-final-run.log",
+      "reference_sha256": "b4a12ff312d14f0d5ce848333cc69ba0fadbaff5490fe3392ecc6c613a76b473",
+      "same_transcript": true
+    },
+    "edge_tb": {
+      "commands": [
+        {
+          "argv": [
+            "iverilog",
+            "-g2012",
+            "-s",
+            "edge_tb",
+            "-o",
+            "/tmp/d07-v2-broader-a1r232ca/controls/edge_tb.vvp",
+            "/home/dev/protocol-emulator-asic-qwen/evidence/G5/d07-candidate-v1/edge_tb.sv",
+            "/home/dev/protocol-emulator-asic-qwen/candidates/d07-v2/src/g2_ac_pins.sv",
+            "/home/dev/protocol-emulator-asic-qwen/candidates/d07-v2/src/g2_ac_scalar_decode.sv",
+            "/home/dev/protocol-emulator-asic-qwen/candidates/d07-v2/src/g2_ac_serial_payload.sv",
+            "/home/dev/protocol-emulator-asic-qwen/candidates/d07-v2/src/g2_c128.sv",
+            "/home/dev/protocol-emulator-asic-qwen/candidates/d07-v2/src/g2_record_fetch.sv",
+            "/home/dev/protocol-emulator-asic-qwen/candidates/d07-v2/src/g303_nibble_host.sv",
+            "/home/dev/protocol-emulator-asic-qwen/candidates/d07-v2/src/tt_um_g3_c128_256.v"
+          ],
+          "exit": 0,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "argv": [
+            "vvp",
+            "/tmp/d07-v2-broader-a1r232ca/controls/edge_tb.vvp"
+          ],
+          "exit": 0,
+          "log_sha256": "5404c774c3f94e71798a4f4f0c84a63d35db6357fdc6a25c71cf9bd017a2a036"
+        }
+      ],
+      "reference": "edge-final-run.log",
+      "reference_sha256": "5404c774c3f94e71798a4f4f0c84a63d35db6357fdc6a25c71cf9bd017a2a036",
+      "same_transcript": true
+    },
+    "stop_tb": {
+      "commands": [
+        {
+          "argv": [
+            "iverilog",
+            "-g2012",
+            "-s",
+            "stop_tb",
+            "-o",
+            "/tmp/d07-v2-broader-a1r232ca/controls/stop_tb.vvp",
+            "/home/dev/protocol-emulator-asic-qwen/evidence/G5/d07-candidate-v1/stop_tb.sv",
+            "/home/dev/protocol-emulator-asic-qwen/candidates/d07-v2/src/g2_ac_pins.sv",
+            "/home/dev/protocol-emulator-asic-qwen/candidates/d07-v2/src/g2_ac_scalar_decode.sv",
+            "/home/dev/protocol-emulator-asic-qwen/candidates/d07-v2/src/g2_ac_serial_payload.sv",
+            "/home/dev/protocol-emulator-asic-qwen/candidates/d07-v2/src/g2_c128.sv",
+            "/home/dev/protocol-emulator-asic-qwen/candidates/d07-v2/src/g2_record_fetch.sv",
+            "/home/dev/protocol-emulator-asic-qwen/candidates/d07-v2/src/g303_nibble_host.sv",
+            "/home/dev/protocol-emulator-asic-qwen/candidates/d07-v2/src/tt_um_g3_c128_256.v"
+          ],
+          "exit": 0,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "argv": [
+            "vvp",
+            "/tmp/d07-v2-broader-a1r232ca/controls/stop_tb.vvp"
+          ],
+          "exit": 0,
+          "log_sha256": "e6801e61ec0397405d15c9130eb922a47e4b6e9951f52fe87cf884b4871da52a"
+        }
+      ],
+      "reference": "stop_tb-run.log",
+      "reference_sha256": "e6801e61ec0397405d15c9130eb922a47e4b6e9951f52fe87cf884b4871da52a",
+      "same_transcript": true
+    }
+  }
+}

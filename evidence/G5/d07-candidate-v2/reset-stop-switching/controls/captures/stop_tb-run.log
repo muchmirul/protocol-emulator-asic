@@ -1,0 +1,33 @@
+D07 stop_tb group 1 start
+loader collide=0 checked first core RAM WE + next host shadow byte
+loader collide=1 checked first core RAM WE + next host shadow byte
+interrupted host half-byte discarded; DISCOVER aligned
+D07 stop_tb group 1 PASS
+D07 stop_tb group 2 start
+pending START collide=0 checked final response handshake
+pending START collide=1 checked final response handshake
+D07 stop_tb group 2 PASS
+D07 stop_tb group 3 start
+pin collide=0 proposed value/OE=08/0b, observed=08/0b
+pin collide=1 proposed value/OE=08/0b, observed=00/00
+D07 stop_tb group 3 PASS
+D07 stop_tb group 4 start
+RX collide=0 count=2 prefix=00 slot1=00 partial=0
+RX collide=1 count=1 prefix=ff slot1=00 partial=1
+D07 stop_tb group 4 PASS
+D07 stop_tb group 5 start
+terminal overflow=0 wire_STOP=0 state=6 reason=01
+terminal overflow=0 wire_STOP=1 state=7 reason=03
+D07 stop_tb group 5 PASS
+D07 stop_tb group 6 start
+terminal overflow=1 wire_STOP=0 state=8 reason=17
+terminal overflow=1 wire_STOP=1 state=7 reason=03
+D07 stop_tb group 6 PASS
+D07 stop_tb group 7 start
+framed BAD_CRC/BAD_LEN then valid dispatch, OK response and new aligned DISCOVER
+D07 stop_tb group 7 PASS
+D07 stop_tb group 8 start
+framed STOP coincident with RX overflow returned OK but retained FAULT/17
+D07 stop_tb group 8 PASS
+D07 stop_tb PASS selected=0 (bounded directed RTL only)
+/home/dev/protocol-emulator-asic-qwen/evidence/G5/d07-candidate-v1/stop_tb.sv:306: $finish called at 1424676000 (1ps)

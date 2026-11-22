@@ -1838,3 +1838,7 @@ The local candidate must clear both validity flags on FAULT before recovery or a
 ## 2026-11-22T17:08:10Z — D07-v2 local candidate results
 
 D07-v2 local candidate: all 10 wire tests, five integrated address tests and ten receive-prefix tests passed. Both validity flags cleared on the tested faults; the cap-15 overflow kept exactly 15 readable bytes. This is simulation evidence, not promotion. B17 and D07-v1 remain unchanged. Report: `evidence/G5/d07-candidate-v2/report.md`.
+
+## 2026-11-22T17:12:46Z — D07-v2 reset/STOP replay
+
+D07-v2 matched the three original reset/STOP transcripts: all four stopped-clock sequences, first-edge STOP and all eight collision groups passed. No constants or freeze changed. Evidence: `evidence/G5/d07-candidate-v2/reset-stop-switching/controls/report.md`.
