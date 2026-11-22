@@ -961,3 +961,7 @@ Test stale image/arm/start after physical STOP, framed STOP or selected reset an
 ## 2026-11-22T11:07:51Z — D07-candidate-v1-image-and-buffer-boundaries
 
 Candidate 27a4448: nine stale-image trials and six payload boundary cases passed. Two independent failures: host acknowledged a non-executable 17-byte image through COMMIT/ARM/START, and STATUS retained image-valid after address fault 14 on a whole-row image. No out-of-range fetch or execution from the malformed image observed. Hold promotion; request separate correction approval. No RTL/constant or status change. ChipSim bound to unrelated fixture, no run; Pi Durable read-only review 734bbe64-393d-43ad-a889-d57806cf332a submitted (not sign-off). Evidence: `evidence/G5/d07-candidate-v1/image-buffer-boundaries/report.md`.
+
+## 2026-11-22T11:08:35Z — D07-image-boundary-external-review-status
+
+Pi Durable read-only review `734bbe64-393d-43ad-a889-d57806cf332a` (llama-cpp/inkling-2-mini, high) read project evidence, but its result could not be parsed; job blocked, zero criteria verified. No Pi verification or release credit. ChipSim MCP points to programmable-fixture rather than D07 and no job was run there. The measured failures in `1121ae4` and separate-change decision stand. Evidence: `evidence/G5/d07-candidate-v1/image-buffer-boundaries/pi-review-outcome.json`.

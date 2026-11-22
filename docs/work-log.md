@@ -2469,3 +2469,7 @@ Candidate 27a4448: nine stale-image trials and six payload boundary cases passed
 ## 2026-11-22T11:08:12Z — D07-candidate-v1-image-and-buffer-boundaries publication
 
 Local engineering commit `1121ae4`; append-only Notion note verified on d07, g504, history. Receipts: `evidence/G5/d07-candidate-v1/image-buffer-boundaries/tracking-receipt.json`. No remote push.
+
+## 2026-11-22T11:08:35Z — D07-image-boundary-external-review-status
+
+Pi Durable read-only review `734bbe64-393d-43ad-a889-d57806cf332a` (llama-cpp/inkling-2-mini, high) read project evidence, but its result could not be parsed; job blocked, zero criteria verified. No Pi verification or release credit. ChipSim MCP points to programmable-fixture rather than D07 and no job was run there. The measured failures in `1121ae4` and separate-change decision stand. Evidence: `evidence/G5/d07-candidate-v1/image-buffer-boundaries/pi-review-outcome.json`.
