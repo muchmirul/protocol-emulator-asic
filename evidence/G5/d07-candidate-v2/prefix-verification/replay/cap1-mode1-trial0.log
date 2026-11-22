@@ -1,0 +1,12 @@
+GRANT cycle=1262 host_valid=1 fetch_unit.executable_valid=1 host_arm=1 core_arm=1
+RUN cycle=1286 host_valid=1 fetch_unit.executable_valid=1
+FIRST_FAULT cycle=1910 permissions=000000 oe=00 effects=00000000 reason=17 partial=1
+terminal cap=1 state=8 reason=17 valid=0 armed=0 partial=1 TX_consumed= 2 RX_count= 1 commit_edges=          1 overflow_edges=          1
+READ_RX off=0 len=1 status=00 RAM_reads=1 data=00
+READ_RX off=0 len=1 status=00 RAM_reads=1 data=00
+READ_RX off=1 len=1 status=05 RAM_reads=0 data=
+FINAL_TERMINAL cap=1 trial=0 first_fault_cycle=1910 fault_samples=171 commits=1 RAM_reads=2
+after RECOVER: state=1 flags=0 accepted=    0 init_TX= 0 consumed_TX= 0 RX_capacity= 0 RX_count= 0 core_init_TX= 0 core_capacity= 0 core_rx_count= 0
+READ_RX off=0 len=1 status=04 RAM_reads=0 data=
+PASS cap=1 mode=1 trial=0
+/home/dev/protocol-emulator-asic-qwen/evidence/G5/d07-candidate-v2/prefix-verification/prefix_tb.sv:180: $finish called at 108526000 (1ps)

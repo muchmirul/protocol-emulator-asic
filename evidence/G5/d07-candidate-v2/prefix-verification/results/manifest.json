@@ -1,0 +1,196 @@
+{
+  "limits": {
+    "wall_seconds": 20,
+    "address_space_bytes": 536870912
+  },
+  "sha256": {
+    "src/g2_ac_pins.sv": "00c2aee19a1d8e23af1893825e36dc217cda977d7ff1d99c5d750587029d19f4",
+    "src/g2_ac_scalar_decode.sv": "a7c3c95166c83d1dea9d067e2cadf1fdf7cc4369b8b5f895196ae9c62394b7e4",
+    "src/g2_ac_serial_payload.sv": "647f631c7a39e278e787f81fd95ab49093946767b72924be250293c6135acf84",
+    "src/g2_c128.sv": "c36a5bef01152c15c50bd116f77ddfa8391d310d7489f4782758a610006d7d79",
+    "src/g2_record_fetch.sv": "b06f115ea22895b3866c1ac9104e7158f7fcb5a288d924b05df04a94c5512cc7",
+    "src/g303_nibble_host.sv": "5a3ece45a9954836cceaf5a3e72e8682db4b9483aa0121d9c33fe9b76351a2c6",
+    "src/tt_um_g3_c128_256.v": "d205a9e07bcdcb10cbcb5b8ca8a1858bf57e0c98105be934d1c06a2e6b26a751",
+    "prefix_tb.sv": "37a72102a1f151640f6fdbf0f546a5cf2a4d6eb8f4a2b19c4018cb3d09095d7c",
+    "fault_monitor.svh": "697446118bd300ef6bc4b46852c35e3dccafb4c69c372137173820217b83cd47",
+    "run.py": "3dfa4b9b485fc332011a35b8e9ea7f8caf2ec39f1629fc7eeb9b201a50494c2c"
+  },
+  "invocations": [
+    {
+      "name": "compile",
+      "argv": [
+        "iverilog",
+        "-g2012",
+        "-I",
+        "/tmp/d07-v2-local-h9akd13f/prefix-verification",
+        "-s",
+        "prefix_tb",
+        "-o",
+        "/tmp/d07-v2-local-h9akd13f/prefix-verification/results/prefix.vvp",
+        "/tmp/d07-v2-local-h9akd13f/prefix-verification/prefix_tb.sv",
+        "/tmp/d07-v2-local-h9akd13f/prefix-verification/src/g2_ac_pins.sv",
+        "/tmp/d07-v2-local-h9akd13f/prefix-verification/src/g2_ac_scalar_decode.sv",
+        "/tmp/d07-v2-local-h9akd13f/prefix-verification/src/g2_ac_serial_payload.sv",
+        "/tmp/d07-v2-local-h9akd13f/prefix-verification/src/g2_c128.sv",
+        "/tmp/d07-v2-local-h9akd13f/prefix-verification/src/g2_record_fetch.sv",
+        "/tmp/d07-v2-local-h9akd13f/prefix-verification/src/g303_nibble_host.sv",
+        "/tmp/d07-v2-local-h9akd13f/prefix-verification/src/tt_um_g3_c128_256.v"
+      ],
+      "log": "compile.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "status": 0,
+      "seconds": 0.025,
+      "passed": true
+    },
+    {
+      "name": "cap0-mode1-trial0",
+      "argv": [
+        "vvp",
+        "/tmp/d07-v2-local-h9akd13f/prefix-verification/results/prefix.vvp",
+        "+CAP=0",
+        "+MODE=1",
+        "+TRIAL=0"
+      ],
+      "log": "cap0-mode1-trial0.log",
+      "log_sha256": "ac31b2f61678db09fc4a912245af28b1229d9312b5da62448a74e98f8e7b3a60",
+      "status": 0,
+      "seconds": 0.124,
+      "passed": true
+    },
+    {
+      "name": "cap1-mode1-trial0",
+      "argv": [
+        "vvp",
+        "/tmp/d07-v2-local-h9akd13f/prefix-verification/results/prefix.vvp",
+        "+CAP=1",
+        "+MODE=1",
+        "+TRIAL=0"
+      ],
+      "log": "cap1-mode1-trial0.log",
+      "log_sha256": "3ebd5e8b1b552280c359fa79da544281fccf27f83ed0101c7916822fb04bcedd",
+      "status": 0,
+      "seconds": 0.155,
+      "passed": true
+    },
+    {
+      "name": "cap15-mode1-trial0",
+      "argv": [
+        "vvp",
+        "/tmp/d07-v2-local-h9akd13f/prefix-verification/results/prefix.vvp",
+        "+CAP=15",
+        "+MODE=1",
+        "+TRIAL=0"
+      ],
+      "log": "cap15-mode1-trial0.log",
+      "log_sha256": "1f01e5ce69d2597c2582e3b48a5c139b307643a6573b0c4268accd36a3920bcb",
+      "status": 0,
+      "seconds": 0.467,
+      "passed": true
+    },
+    {
+      "name": "cap16-mode1-trial0",
+      "argv": [
+        "vvp",
+        "/tmp/d07-v2-local-h9akd13f/prefix-verification/results/prefix.vvp",
+        "+CAP=16",
+        "+MODE=1",
+        "+TRIAL=0"
+      ],
+      "log": "cap16-mode1-trial0.log",
+      "log_sha256": "64dd72740a925e8040f4fbf4688cfe52c11639d1751723bd2aefd9927f49aeaf",
+      "status": 0,
+      "seconds": 0.474,
+      "passed": true
+    },
+    {
+      "name": "cap0-mode2-trial0",
+      "argv": [
+        "vvp",
+        "/tmp/d07-v2-local-h9akd13f/prefix-verification/results/prefix.vvp",
+        "+CAP=0",
+        "+MODE=2",
+        "+TRIAL=0"
+      ],
+      "log": "cap0-mode2-trial0.log",
+      "log_sha256": "d7e903d3ed9af73c7f7e693e3455774dcfb1ee32a7f3218e9d6ff6f4622dec1b",
+      "status": 0,
+      "seconds": 0.124,
+      "passed": true
+    },
+    {
+      "name": "cap1-mode2-trial0",
+      "argv": [
+        "vvp",
+        "/tmp/d07-v2-local-h9akd13f/prefix-verification/results/prefix.vvp",
+        "+CAP=1",
+        "+MODE=2",
+        "+TRIAL=0"
+      ],
+      "log": "cap1-mode2-trial0.log",
+      "log_sha256": "0c7f4ddf0e22cc8f4bc10a6570b9e97fab25578249b26377e64b25a46ea29b2d",
+      "status": 0,
+      "seconds": 0.15,
+      "passed": true
+    },
+    {
+      "name": "cap15-mode2-trial0",
+      "argv": [
+        "vvp",
+        "/tmp/d07-v2-local-h9akd13f/prefix-verification/results/prefix.vvp",
+        "+CAP=15",
+        "+MODE=2",
+        "+TRIAL=0"
+      ],
+      "log": "cap15-mode2-trial0.log",
+      "log_sha256": "4a15b63fb05a310c6097a4c678e87c63c35480f5f50f5f3901683e598722cc8d",
+      "status": 0,
+      "seconds": 0.461,
+      "passed": true
+    },
+    {
+      "name": "cap16-mode2-trial0",
+      "argv": [
+        "vvp",
+        "/tmp/d07-v2-local-h9akd13f/prefix-verification/results/prefix.vvp",
+        "+CAP=16",
+        "+MODE=2",
+        "+TRIAL=0"
+      ],
+      "log": "cap16-mode2-trial0.log",
+      "log_sha256": "a9585a884f5f6d40b83ad486df599e4295a6cd2d49d49e8cfd47dbb1c4c00070",
+      "status": 0,
+      "seconds": 0.486,
+      "passed": true
+    },
+    {
+      "name": "cap15-mode1-trial1",
+      "argv": [
+        "vvp",
+        "/tmp/d07-v2-local-h9akd13f/prefix-verification/results/prefix.vvp",
+        "+CAP=15",
+        "+MODE=1",
+        "+TRIAL=1"
+      ],
+      "log": "cap15-mode1-trial1.log",
+      "log_sha256": "fb011b20466fdaf120ad42ffe37a37052a454238be61ba9adeb95f0ae6b92f58",
+      "status": 0,
+      "seconds": 0.46,
+      "passed": true
+    },
+    {
+      "name": "cap15-mode1-trial2",
+      "argv": [
+        "vvp",
+        "/tmp/d07-v2-local-h9akd13f/prefix-verification/results/prefix.vvp",
+        "+CAP=15",
+        "+MODE=1",
+        "+TRIAL=2"
+      ],
+      "log": "cap15-mode1-trial2.log",
+      "log_sha256": "c592075b40dd3048342393122b752ff8e9602cffeb393be0e60fcddb663ba834",
+      "status": 0,
+      "seconds": 0.48,
+      "passed": true
+    }
+  ]
+}

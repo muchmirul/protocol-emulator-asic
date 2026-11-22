@@ -1,0 +1,196 @@
+{
+  "limits": {
+    "wall_seconds": 20,
+    "address_space_bytes": 536870912
+  },
+  "sha256": {
+    "g2_ac_pins.sv": "00c2aee19a1d8e23af1893825e36dc217cda977d7ff1d99c5d750587029d19f4",
+    "g2_ac_scalar_decode.sv": "a7c3c95166c83d1dea9d067e2cadf1fdf7cc4369b8b5f895196ae9c62394b7e4",
+    "g2_ac_serial_payload.sv": "647f631c7a39e278e787f81fd95ab49093946767b72924be250293c6135acf84",
+    "g2_c128.sv": "c36a5bef01152c15c50bd116f77ddfa8391d310d7489f4782758a610006d7d79",
+    "g2_record_fetch.sv": "b06f115ea22895b3866c1ac9104e7158f7fcb5a288d924b05df04a94c5512cc7",
+    "g303_nibble_host.sv": "5a3ece45a9954836cceaf5a3e72e8682db4b9483aa0121d9c33fe9b76351a2c6",
+    "tt_um_g3_c128_256.v": "d205a9e07bcdcb10cbcb5b8ca8a1858bf57e0c98105be934d1c06a2e6b26a751",
+    "prefix_tb.sv": "37a72102a1f151640f6fdbf0f546a5cf2a4d6eb8f4a2b19c4018cb3d09095d7c",
+    "fault_monitor.svh": "697446118bd300ef6bc4b46852c35e3dccafb4c69c372137173820217b83cd47",
+    "run.py": "cbf9612d9da4ab1722615b1a6fdfddcbeae3448898144d3ef2c0c84b85258cc5"
+  },
+  "invocations": [
+    {
+      "name": "compile",
+      "argv": [
+        "iverilog",
+        "-g2012",
+        "-I",
+        "/home/dev/protocol-emulator-asic-qwen/evidence/G5/d07-candidate-v2/prefix-verification",
+        "-s",
+        "prefix_tb",
+        "-o",
+        "/tmp/d07-v2-local-h9akd13f/parent-prefix-replay/prefix.vvp",
+        "/home/dev/protocol-emulator-asic-qwen/evidence/G5/d07-candidate-v2/prefix-verification/prefix_tb.sv",
+        "/home/dev/protocol-emulator-asic-qwen/candidates/d07-v2/src/g2_ac_pins.sv",
+        "/home/dev/protocol-emulator-asic-qwen/candidates/d07-v2/src/g2_ac_scalar_decode.sv",
+        "/home/dev/protocol-emulator-asic-qwen/candidates/d07-v2/src/g2_ac_serial_payload.sv",
+        "/home/dev/protocol-emulator-asic-qwen/candidates/d07-v2/src/g2_c128.sv",
+        "/home/dev/protocol-emulator-asic-qwen/candidates/d07-v2/src/g2_record_fetch.sv",
+        "/home/dev/protocol-emulator-asic-qwen/candidates/d07-v2/src/g303_nibble_host.sv",
+        "/home/dev/protocol-emulator-asic-qwen/candidates/d07-v2/src/tt_um_g3_c128_256.v"
+      ],
+      "log": "compile.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "status": 0,
+      "seconds": 0.03,
+      "passed": true
+    },
+    {
+      "name": "cap0-mode1-trial0",
+      "argv": [
+        "vvp",
+        "/tmp/d07-v2-local-h9akd13f/parent-prefix-replay/prefix.vvp",
+        "+CAP=0",
+        "+MODE=1",
+        "+TRIAL=0"
+      ],
+      "log": "cap0-mode1-trial0.log",
+      "log_sha256": "2b8155f84926cec30885d4c95bf520c9bf2f17cb608dfd4eac2bda4ed63aab89",
+      "status": 0,
+      "seconds": 0.125,
+      "passed": true
+    },
+    {
+      "name": "cap1-mode1-trial0",
+      "argv": [
+        "vvp",
+        "/tmp/d07-v2-local-h9akd13f/parent-prefix-replay/prefix.vvp",
+        "+CAP=1",
+        "+MODE=1",
+        "+TRIAL=0"
+      ],
+      "log": "cap1-mode1-trial0.log",
+      "log_sha256": "54343b2ec27760c1bb10c1aa59c7d97e886a37557f58d6779e63301ca598fd7c",
+      "status": 0,
+      "seconds": 0.147,
+      "passed": true
+    },
+    {
+      "name": "cap15-mode1-trial0",
+      "argv": [
+        "vvp",
+        "/tmp/d07-v2-local-h9akd13f/parent-prefix-replay/prefix.vvp",
+        "+CAP=15",
+        "+MODE=1",
+        "+TRIAL=0"
+      ],
+      "log": "cap15-mode1-trial0.log",
+      "log_sha256": "e1b412f80007601ea146044812ead10f842abd39b67aa190685fc43eab9c06d2",
+      "status": 0,
+      "seconds": 0.481,
+      "passed": true
+    },
+    {
+      "name": "cap16-mode1-trial0",
+      "argv": [
+        "vvp",
+        "/tmp/d07-v2-local-h9akd13f/parent-prefix-replay/prefix.vvp",
+        "+CAP=16",
+        "+MODE=1",
+        "+TRIAL=0"
+      ],
+      "log": "cap16-mode1-trial0.log",
+      "log_sha256": "490496edd89bd690896a0a00f8c5ba77ca773fa068bc6faea95a70f7e1655faf",
+      "status": 0,
+      "seconds": 0.468,
+      "passed": true
+    },
+    {
+      "name": "cap0-mode2-trial0",
+      "argv": [
+        "vvp",
+        "/tmp/d07-v2-local-h9akd13f/parent-prefix-replay/prefix.vvp",
+        "+CAP=0",
+        "+MODE=2",
+        "+TRIAL=0"
+      ],
+      "log": "cap0-mode2-trial0.log",
+      "log_sha256": "2aa659e1da7ea55ad2f2deded14560b5ea380ef743739dd0f649c22c4b05e597",
+      "status": 0,
+      "seconds": 0.126,
+      "passed": true
+    },
+    {
+      "name": "cap1-mode2-trial0",
+      "argv": [
+        "vvp",
+        "/tmp/d07-v2-local-h9akd13f/parent-prefix-replay/prefix.vvp",
+        "+CAP=1",
+        "+MODE=2",
+        "+TRIAL=0"
+      ],
+      "log": "cap1-mode2-trial0.log",
+      "log_sha256": "928f9845cd4d5a08ab68bd013ed9a3b88a4e9cfe9c12310a95119a0a10e9eae2",
+      "status": 0,
+      "seconds": 0.151,
+      "passed": true
+    },
+    {
+      "name": "cap15-mode2-trial0",
+      "argv": [
+        "vvp",
+        "/tmp/d07-v2-local-h9akd13f/parent-prefix-replay/prefix.vvp",
+        "+CAP=15",
+        "+MODE=2",
+        "+TRIAL=0"
+      ],
+      "log": "cap15-mode2-trial0.log",
+      "log_sha256": "3a6cabf1242c1b8d19698f3cc8a878e24dbaf68bc7c64a966e8df6a101eff7fa",
+      "status": 0,
+      "seconds": 0.475,
+      "passed": true
+    },
+    {
+      "name": "cap16-mode2-trial0",
+      "argv": [
+        "vvp",
+        "/tmp/d07-v2-local-h9akd13f/parent-prefix-replay/prefix.vvp",
+        "+CAP=16",
+        "+MODE=2",
+        "+TRIAL=0"
+      ],
+      "log": "cap16-mode2-trial0.log",
+      "log_sha256": "39e3df076ac011dbdcbf01d7a8967b205d7dab0504d2a6bfdf31a11e3f7f580a",
+      "status": 0,
+      "seconds": 0.485,
+      "passed": true
+    },
+    {
+      "name": "cap15-mode1-trial1",
+      "argv": [
+        "vvp",
+        "/tmp/d07-v2-local-h9akd13f/parent-prefix-replay/prefix.vvp",
+        "+CAP=15",
+        "+MODE=1",
+        "+TRIAL=1"
+      ],
+      "log": "cap15-mode1-trial1.log",
+      "log_sha256": "81d05336eebe7ba40f70145facf31d6ae4aacbb57eb7a3c87e8c1c69744e9df2",
+      "status": 0,
+      "seconds": 0.474,
+      "passed": true
+    },
+    {
+      "name": "cap15-mode1-trial2",
+      "argv": [
+        "vvp",
+        "/tmp/d07-v2-local-h9akd13f/parent-prefix-replay/prefix.vvp",
+        "+CAP=15",
+        "+MODE=1",
+        "+TRIAL=2"
+      ],
+      "log": "cap15-mode1-trial2.log",
+      "log_sha256": "19786972483dba2b93aa9db88cfb68106e3cd89991e3336bc2822d5c1be1eb51",
+      "status": 0,
+      "seconds": 0.497,
+      "passed": true
+    }
+  ]
+}

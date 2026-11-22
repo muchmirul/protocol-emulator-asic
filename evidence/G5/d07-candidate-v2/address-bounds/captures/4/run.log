@@ -1,0 +1,87 @@
+VCD info: dumpfile bounds_4.vcd opened for output.
+CASE id=4 len=32 entry=0 image_crc=2b6f
+REQUEST empty 01 00 3e 2e
+REPLY empty 81 10 00 01 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 6c a5
+STATUS empty bits=00000000000000000000000000000001 state=1 flags=0 reason=00 sticky=00 declared=0 accepted=0 ticks=0 exec_valid=0 loaded=0 host_valid=0
+REQUEST begin 10 0d 28 c1 01 20 00 00 00 6f 2b 01 00 00 00 e0 d6
+REPLY begin 90 00 00 a5 b4
+REQUEST write 11 12 00 00 00 00 00 00 00 00 00 00 00 00 00 60 00 80 00 01 bd 06
+REPLY write 91 00 00 95 83
+REQUEST write 11 12 10 00 00 00 00 00 00 00 00 00 00 00 00 04 00 80 1a 01 20 88
+REPLY write 91 00 00 95 83
+REQUEST commit 12 00 1e 78
+REPLY commit 92 00 00 c5 da
+REQUEST sealed 01 00 3e 2e
+REPLY sealed 81 10 00 13 00 00 00 02 00 02 00 00 00 00 00 00 00 00 00 6f 1e
+STATUS sealed bits=00000000000000000002000200000013 state=3 flags=1 reason=00 sticky=00 declared=32 accepted=32 ticks=0 exec_valid=0 loaded=32 host_valid=1
+REQUEST arm 20 02 00 00 ee dd
+REPLY arm a0 00 00 00 71
+GRANT cycle=323 host_valid=1 fetch_unit.executable_valid=1 host_arm=1 core_arm=1
+REQUEST start 21 02 c3 3c 82 1f
+REPLY start a1 00 00 30 46
+RUN cycle=347 level=1
+RUN cycle=347 host_valid=1 fetch_unit.executable_valid=1
+READ cycle=349 issued=1 addr=00
+READ cycle=350 issued=1 addr=01
+READ cycle=351 issued=1 addr=02
+READ cycle=352 issued=1 addr=03
+READ cycle=353 issued=1 addr=04
+READ cycle=354 issued=1 addr=05
+READ cycle=355 issued=1 addr=06
+READ cycle=356 issued=1 addr=07
+READ cycle=357 issued=1 addr=08
+READ cycle=358 issued=1 addr=09
+READ cycle=359 issued=1 addr=0a
+READ cycle=360 issued=1 addr=0b
+READ cycle=361 issued=1 addr=0c
+READ cycle=362 issued=1 addr=0d
+READ cycle=363 issued=1 addr=0e
+READ cycle=364 issued=1 addr=0f
+HELD pc=00 bounds=0 reject=0 reason=00 gpio=1 fire=1 pin_fire=1 reg_oe=00 reg_value=00
+DRIVE cycle=366 oe=01 out=01
+DRIVE cycle=367 oe=01 out=01
+READ cycle=368 issued=1 addr=10
+DRIVE cycle=368 oe=01 out=01
+READ cycle=369 issued=1 addr=11
+DRIVE cycle=369 oe=01 out=01
+READ cycle=370 issued=1 addr=12
+DRIVE cycle=370 oe=01 out=01
+READ cycle=371 issued=1 addr=13
+DRIVE cycle=371 oe=01 out=01
+READ cycle=372 issued=1 addr=14
+DRIVE cycle=372 oe=01 out=01
+READ cycle=373 issued=1 addr=15
+DRIVE cycle=373 oe=01 out=01
+READ cycle=374 issued=1 addr=16
+DRIVE cycle=374 oe=01 out=01
+READ cycle=375 issued=1 addr=17
+DRIVE cycle=375 oe=01 out=01
+READ cycle=376 issued=1 addr=18
+DRIVE cycle=376 oe=01 out=01
+READ cycle=377 issued=1 addr=19
+DRIVE cycle=377 oe=01 out=01
+READ cycle=378 issued=1 addr=1a
+DRIVE cycle=378 oe=01 out=01
+READ cycle=379 issued=1 addr=1b
+DRIVE cycle=379 oe=01 out=01
+READ cycle=380 issued=1 addr=1c
+DRIVE cycle=380 oe=01 out=01
+READ cycle=381 issued=1 addr=1d
+DRIVE cycle=381 oe=01 out=01
+READ cycle=382 issued=1 addr=1e
+DRIVE cycle=382 oe=01 out=01
+READ cycle=383 issued=1 addr=1f
+DRIVE cycle=383 oe=01 out=01
+DRIVE cycle=384 oe=01 out=01
+HELD pc=10 bounds=0 reject=0 reason=00 gpio=0 fire=1 pin_fire=0 reg_oe=01 reg_value=01
+RUN cycle=385 level=0
+REQUEST settled 01 00 3e 2e
+REPLY settled 81 10 00 16 10 00 00 02 00 02 00 00 00 26 00 00 00 00 00 fa c0
+STATUS settled bits=00000000002600000002000200001016 state=6 flags=1 reason=01 sticky=00 declared=32 accepted=32 ticks=38 exec_valid=1 loaded=32 host_valid=1
+SUMMARY case=4 reads=32 drive_cycles=19 run_cycles=38 run=0 oe=00 out=00
+REQUEST recover 02 00 6d 7b
+REPLY recover 82 00 00 a6 99
+REQUEST recovered 01 00 3e 2e
+REPLY recovered 81 10 00 01 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 6c a5
+STATUS recovered bits=00000000000000000000000000000001 state=1 flags=0 reason=00 sticky=00 declared=0 accepted=0 ticks=0 exec_valid=0 loaded=0 host_valid=0
+/home/dev/protocol-emulator-asic-qwen/evidence/G5/d07-candidate-v2/address-bounds/bounds_tb.sv:171: $finish called at 29576000 (1ps)

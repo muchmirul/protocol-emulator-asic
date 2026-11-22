@@ -1,0 +1,125 @@
+{
+  "sha256": {
+    "tt_um_g3_c128_256.v": "d205a9e07bcdcb10cbcb5b8ca8a1858bf57e0c98105be934d1c06a2e6b26a751",
+    "g303_nibble_host.sv": "5a3ece45a9954836cceaf5a3e72e8682db4b9483aa0121d9c33fe9b76351a2c6",
+    "g2_c128.sv": "c36a5bef01152c15c50bd116f77ddfa8391d310d7489f4782758a610006d7d79",
+    "g2_record_fetch.sv": "b06f115ea22895b3866c1ac9104e7158f7fcb5a288d924b05df04a94c5512cc7",
+    "g2_ac_scalar_decode.sv": "a7c3c95166c83d1dea9d067e2cadf1fdf7cc4369b8b5f895196ae9c62394b7e4",
+    "g2_ac_serial_payload.sv": "647f631c7a39e278e787f81fd95ab49093946767b72924be250293c6135acf84",
+    "g2_ac_pins.sv": "00c2aee19a1d8e23af1893825e36dc217cda977d7ff1d99c5d750587029d19f4",
+    "wire_tb.sv": "7ce07bcf3ed789d6419e73fa6146122bbffc1bfe101c890b750da6d3686e1508",
+    "run.py": "69fe49a5eb446982055e4494a715a54430c55b003ee126232ab4734a06599610"
+  },
+  "results": {
+    "compile": {
+      "argv": [
+        "iverilog",
+        "-g2012",
+        "-s",
+        "wire_tb",
+        "-o",
+        "/tmp/tmpehifb8so/wire.vvp",
+        "/home/dev/protocol-emulator-asic-qwen/evidence/G5/d07-candidate-v1/wire-regression/wire_tb.sv",
+        "/tmp/d07-v2-local-h9akd13f/impl/src/tt_um_g3_c128_256.v",
+        "/tmp/d07-v2-local-h9akd13f/impl/src/g303_nibble_host.sv",
+        "/tmp/d07-v2-local-h9akd13f/impl/src/g2_c128.sv",
+        "/tmp/d07-v2-local-h9akd13f/impl/src/g2_record_fetch.sv",
+        "/tmp/d07-v2-local-h9akd13f/impl/src/g2_ac_scalar_decode.sv",
+        "/tmp/d07-v2-local-h9akd13f/impl/src/g2_ac_serial_payload.sv",
+        "/tmp/d07-v2-local-h9akd13f/impl/src/g2_ac_pins.sv"
+      ],
+      "exit": 0,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "whole-row-entry0": {
+      "argv": [
+        "vvp",
+        "/tmp/tmpehifb8so/wire.vvp",
+        "+CASE=0"
+      ],
+      "exit": 0,
+      "log_sha256": "70b3d46c969bdf5b5e5d6e22856e39609fd7659b5d47114815fb53f7f78634c4"
+    },
+    "truncated-entry16": {
+      "argv": [
+        "vvp",
+        "/tmp/tmpehifb8so/wire.vvp",
+        "+CASE=1"
+      ],
+      "exit": 0,
+      "log_sha256": "851a03d4c7fff792820ed43e48d915887280d160de46e0c4fbe6349aea4a4ed4"
+    },
+    "address-fault-valid": {
+      "argv": [
+        "vvp",
+        "/tmp/tmpehifb8so/wire.vvp",
+        "+CASE=2"
+      ],
+      "exit": 0,
+      "log_sha256": "84854f4b9dfa7137b80e0987232314fa450ce5ff19935fc97908ec1556265377"
+    },
+    "incomplete-reason": {
+      "argv": [
+        "vvp",
+        "/tmp/tmpehifb8so/wire.vvp",
+        "+CASE=3"
+      ],
+      "exit": 0,
+      "log_sha256": "d0f5238178122b8e078ed59edec08126a8f40d6044306accac7c379f3bb078d7"
+    },
+    "image-crc-reason": {
+      "argv": [
+        "vvp",
+        "/tmp/tmpehifb8so/wire.vvp",
+        "+CASE=4"
+      ],
+      "exit": 0,
+      "log_sha256": "6026ee6835e5ddb62a7f90639cc2dca159ac599a07d700959e901275e69b1ccc"
+    },
+    "recover-counts": {
+      "argv": [
+        "vvp",
+        "/tmp/tmpehifb8so/wire.vvp",
+        "+CASE=5"
+      ],
+      "exit": 0,
+      "log_sha256": "af87f811c16464c0722ba4d4fdec7254c98240f91bd72da7364f6380d4036ffb"
+    },
+    "valid-entry-end": {
+      "argv": [
+        "vvp",
+        "/tmp/tmpehifb8so/wire.vvp",
+        "+CASE=6"
+      ],
+      "exit": 0,
+      "log_sha256": "cf1f1276573daf1dd077432e7f61dc8464639ecaa047df31be863ef2bfdbd0de"
+    },
+    "transport-priority": {
+      "argv": [
+        "vvp",
+        "/tmp/tmpehifb8so/wire.vvp",
+        "+CASE=7"
+      ],
+      "exit": 0,
+      "log_sha256": "36d1e24d27b266bba72f9cf64bd0fc4be9251f628b717cd1107fa4ece404b6e4"
+    },
+    "spi-prefix": {
+      "argv": [
+        "vvp",
+        "/tmp/tmpehifb8so/wire.vvp",
+        "+CASE=8"
+      ],
+      "exit": 0,
+      "log_sha256": "bee87a5b8e8172ad99f7867443fad989749dc626ef9f29924887b3b44bb750ef"
+    },
+    "recover-fresh-reload": {
+      "argv": [
+        "vvp",
+        "/tmp/tmpehifb8so/wire.vvp",
+        "+CASE=9"
+      ],
+      "exit": 0,
+      "log_sha256": "407dea32710f973be0943f481d348c629573caf7ea280c37e473f516f8a53813"
+    }
+  }
+}

@@ -1834,3 +1834,7 @@ Frozen B17 one-byte RX prefix: two consecutive reads returned C3 without consumi
 ## 2026-11-22T16:58:54Z — D07-v2 validation: check execution permission and saved RX bytes in the same faulted run
 
 The local candidate must clear both validity flags on FAULT before recovery or any attempted restart, retain the fault reason, and leave exactly the completed receive bytes readable. A refusal to restart is not proof the flags cleared. The validation plan also covers whole rows, COMMIT errors, recovery metadata, switching and STOP. This is a plan, not a test result. See `evidence/G5/d07-candidate-v2/validation-plan.md`.
+
+## 2026-11-22T17:08:10Z — D07-v2 local candidate results
+
+D07-v2 local candidate: all 10 wire tests, five integrated address tests and ten receive-prefix tests passed. Both validity flags cleared on the tested faults; the cap-15 overflow kept exactly 15 readable bytes. This is simulation evidence, not promotion. B17 and D07-v1 remain unchanged. Report: `evidence/G5/d07-candidate-v2/report.md`.
