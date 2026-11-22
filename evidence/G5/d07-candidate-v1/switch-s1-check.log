@@ -1,0 +1,17 @@
+Traceback (most recent call last):
+  File "/home/dev/protocol-emulator-asic-qwen/evidence/G4/g404-switching-2026-11-17/tb/check_g404.py", line 270, in <module>
+    v = check(sp, Path(sys.argv[2]))
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/dev/protocol-emulator-asic-qwen/evidence/G4/g404-switching-2026-11-17/tb/check_g404.py", line 118, in check
+    log = parse_log(outdir / "native.log")
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/dev/protocol-emulator-asic-qwen/evidence/G4/g404-switching-2026-11-17/tb/check_g404.py", line 39, in parse_log
+    for line in Path(log_path).read_text().splitlines():
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/pathlib.py", line 1029, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/pathlib.py", line 1015, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+NotADirectoryError: [Errno 20] Not a directory: '/home/dev/protocol-emulator-asic-qwen/evidence/G5/d07-candidate-v1/switch-s1-native.log/native.log'

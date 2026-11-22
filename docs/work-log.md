@@ -2433,3 +2433,11 @@ Scope: owner asked to search the Internet and use another approach if it cannot 
 ## 2026-11-22T10:39:16+00:00 — D07-public-platform-and-module-oracles-20261122
 
 Online organizer + Tiny Tapeout sources explicitly say deselection powers down the design and requires reload. No public B17 slot binding found; selected reset with stopped clock and sampled STOP remain module discrepancies, not board claims. Board-independent corrective brief and acceptance criteria prepared with advisor; not implemented/tested, no release. Evidence: evidence/G5/g503-cdc-2026-11-21/public-platform-2026-11-22/report.md.
+
+## 2026-11-22T10:41:36Z — D07-separate-candidate-v1-start
+
+Owner explicitly authorized the recommended separate corrected version and tests. Implement D07 reset/deselect session isolation, synchronized ready and first-edge physical STOP; run small serial digital simulations only. Freeze 57c21a7, other decisions, heavy-run hold and release hold unchanged.
+
+## 2026-11-22T10:52:03Z — D07-separate-candidate-v1
+
+D07: separate RTL candidate implemented and tested. Four reset/lockout sequences, eight STOP collision groups and one 70-frame three-protocol switching regression passed; both deliberate regressions detected. Baseline 57c21a7 unchanged. No mapping, re-freeze, release or status change. Evidence: `evidence/G5/d07-candidate-v1/report.md`.

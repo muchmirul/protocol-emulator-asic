@@ -1,0 +1,234 @@
+{
+  "baseline": "57c21a7cb1eef068f5973191520fc33b270c0293",
+  "source_hashes": {
+    "tt_um_g3_c128_256.v": {
+      "baseline": "d205a9e07bcdcb10cbcb5b8ca8a1858bf57e0c98105be934d1c06a2e6b26a751",
+      "candidate": "d205a9e07bcdcb10cbcb5b8ca8a1858bf57e0c98105be934d1c06a2e6b26a751"
+    },
+    "g303_nibble_host.sv": {
+      "baseline": "5d9b29037c153e718d553506e7579ceac16d752f86402f229dcf5d8472181e10",
+      "candidate": "20f18bc4dba18f2fb4cf54fea518f7ffaab021c18ad29dfa3bbcc79b0d9f9a41"
+    },
+    "g2_c128.sv": {
+      "baseline": "1ff81bd578b7334f0573c4c83f8de8d17367d7932b4acc80924ac247ee89a253",
+      "candidate": "9f42798685a98b57e895612a2123b01f618f7c4320a5ab7bee503666dd512f5b"
+    },
+    "g2_record_fetch.sv": {
+      "baseline": "197b805d23d834724d05fde53a02679e79c5635fc63e7b20d31e87be57815150",
+      "candidate": "c643205ed7fe85873466a24a195c689a8c681b81aa7c9935f0e1a3567c76a5e8"
+    },
+    "g2_ac_scalar_decode.sv": {
+      "baseline": "a7c3c95166c83d1dea9d067e2cadf1fdf7cc4369b8b5f895196ae9c62394b7e4",
+      "candidate": "a7c3c95166c83d1dea9d067e2cadf1fdf7cc4369b8b5f895196ae9c62394b7e4"
+    },
+    "g2_ac_serial_payload.sv": {
+      "baseline": "647f631c7a39e278e787f81fd95ab49093946767b72924be250293c6135acf84",
+      "candidate": "647f631c7a39e278e787f81fd95ab49093946767b72924be250293c6135acf84"
+    },
+    "g2_ac_pins.sv": {
+      "baseline": "00c2aee19a1d8e23af1893825e36dc217cda977d7ff1d99c5d750587029d19f4",
+      "candidate": "00c2aee19a1d8e23af1893825e36dc217cda977d7ff1d99c5d750587029d19f4"
+    }
+  },
+  "final_benches": {
+    "reset_tb.sv": "68f6a4f3a4bf79ba772238e29429bb036436bc992ddb854ad136dba8edbcf124",
+    "edge_tb.sv": "892840b1cb0baad7f71cade6a24e08086e3207c5705022b8d8c7de986282032f",
+    "stop_tb.sv": "5368a408f52f521d868748b3c397dffb1599f242781316950569c7f11bdb644c"
+  },
+  "mutations": [
+    [
+      "negative-remove-session-lock",
+      "g303_nibble_host.sv",
+      "else release_pipe <= {release_pipe[1:0], selected_reset_seen};",
+      "else release_pipe <= {release_pipe[1:0], 1'b1};"
+    ],
+    [
+      "negative-delay-stop",
+      "g303_nibble_host.sv",
+      ".stop(wire_stop)",
+      ".stop(stop_sampled)"
+    ]
+  ],
+  "commands": [
+    {
+      "label": "reset_tb",
+      "phase": "compile",
+      "command": "cd /home/dev/protocol-emulator-asic-qwen && ulimit -v 524288 && timeout 20s iverilog -g2012 -s reset_tb -o /tmp/d07-local-candidate-j0iwyit9/reset_tb.vvp /home/dev/protocol-emulator-asic-qwen/evidence/G5/d07-candidate-v1/reset_tb.sv /home/dev/protocol-emulator-asic-qwen/candidates/d07-v1/src/tt_um_g3_c128_256.v /home/dev/protocol-emulator-asic-qwen/candidates/d07-v1/src/g303_nibble_host.sv /home/dev/protocol-emulator-asic-qwen/candidates/d07-v1/src/g2_c128.sv /home/dev/protocol-emulator-asic-qwen/candidates/d07-v1/src/g2_record_fetch.sv /home/dev/protocol-emulator-asic-qwen/candidates/d07-v1/src/g2_ac_scalar_decode.sv /home/dev/protocol-emulator-asic-qwen/candidates/d07-v1/src/g2_ac_serial_payload.sv /home/dev/protocol-emulator-asic-qwen/candidates/d07-v1/src/g2_ac_pins.sv",
+      "rc": 0,
+      "seconds": 0.03417859700130066,
+      "out": "reset_tb-compile.log"
+    },
+    {
+      "label": "reset_tb",
+      "phase": "run",
+      "command": "cd /home/dev/protocol-emulator-asic-qwen && ulimit -v 524288 && timeout 20s vvp /tmp/d07-local-candidate-j0iwyit9/reset_tb.vvp",
+      "rc": 0,
+      "seconds": 0.305962256003113,
+      "out": "reset_tb-run.log"
+    },
+    {
+      "label": "edge_tb",
+      "phase": "compile",
+      "command": "cd /home/dev/protocol-emulator-asic-qwen && ulimit -v 524288 && timeout 20s iverilog -g2012 -s edge_tb -o /tmp/d07-local-candidate-j0iwyit9/edge_tb.vvp /home/dev/protocol-emulator-asic-qwen/evidence/G5/d07-candidate-v1/edge_tb.sv /home/dev/protocol-emulator-asic-qwen/candidates/d07-v1/src/tt_um_g3_c128_256.v /home/dev/protocol-emulator-asic-qwen/candidates/d07-v1/src/g303_nibble_host.sv /home/dev/protocol-emulator-asic-qwen/candidates/d07-v1/src/g2_c128.sv /home/dev/protocol-emulator-asic-qwen/candidates/d07-v1/src/g2_record_fetch.sv /home/dev/protocol-emulator-asic-qwen/candidates/d07-v1/src/g2_ac_scalar_decode.sv /home/dev/protocol-emulator-asic-qwen/candidates/d07-v1/src/g2_ac_serial_payload.sv /home/dev/protocol-emulator-asic-qwen/candidates/d07-v1/src/g2_ac_pins.sv",
+      "rc": 0,
+      "seconds": 0.028463169001042843,
+      "out": "edge_tb-compile.log"
+    },
+    {
+      "label": "edge_tb",
+      "phase": "run",
+      "command": "cd /home/dev/protocol-emulator-asic-qwen && ulimit -v 524288 && timeout 20s vvp /tmp/d07-local-candidate-j0iwyit9/edge_tb.vvp",
+      "rc": 0,
+      "seconds": 0.08977978700568201,
+      "out": "edge_tb-run.log"
+    },
+    {
+      "label": "negative-remove-session-lock",
+      "phase": "compile",
+      "command": "cd /home/dev/protocol-emulator-asic-qwen && ulimit -v 524288 && timeout 20s iverilog -g2012 -s reset_tb -o /tmp/d07-local-candidate-j0iwyit9/negative-remove-session-lock.vvp /home/dev/protocol-emulator-asic-qwen/evidence/G5/d07-candidate-v1/reset_tb.sv /tmp/d07-local-candidate-j0iwyit9/mask-only-negative/tt_um_g3_c128_256.v /tmp/d07-local-candidate-j0iwyit9/mask-only-negative/g303_nibble_host.sv /tmp/d07-local-candidate-j0iwyit9/mask-only-negative/g2_c128.sv /tmp/d07-local-candidate-j0iwyit9/mask-only-negative/g2_record_fetch.sv /tmp/d07-local-candidate-j0iwyit9/mask-only-negative/g2_ac_scalar_decode.sv /tmp/d07-local-candidate-j0iwyit9/mask-only-negative/g2_ac_serial_payload.sv /tmp/d07-local-candidate-j0iwyit9/mask-only-negative/g2_ac_pins.sv",
+      "rc": 0,
+      "seconds": 0.027368225004465785,
+      "out": "negative-remove-session-lock-compile.log"
+    },
+    {
+      "label": "negative-remove-session-lock",
+      "phase": "run",
+      "command": "cd /home/dev/protocol-emulator-asic-qwen && ulimit -v 524288 && timeout 20s vvp /tmp/d07-local-candidate-j0iwyit9/negative-remove-session-lock.vvp",
+      "rc": 1,
+      "seconds": 0.16029665200039744,
+      "out": "negative-remove-session-lock-run.log"
+    },
+    {
+      "label": "negative-delay-stop",
+      "phase": "compile",
+      "command": "cd /home/dev/protocol-emulator-asic-qwen && ulimit -v 524288 && timeout 20s iverilog -g2012 -s edge_tb -o /tmp/d07-local-candidate-j0iwyit9/negative-delay-stop.vvp /home/dev/protocol-emulator-asic-qwen/evidence/G5/d07-candidate-v1/edge_tb.sv /tmp/d07-local-candidate-j0iwyit9/stop-delay-negative/tt_um_g3_c128_256.v /tmp/d07-local-candidate-j0iwyit9/stop-delay-negative/g303_nibble_host.sv /tmp/d07-local-candidate-j0iwyit9/stop-delay-negative/g2_c128.sv /tmp/d07-local-candidate-j0iwyit9/stop-delay-negative/g2_record_fetch.sv /tmp/d07-local-candidate-j0iwyit9/stop-delay-negative/g2_ac_scalar_decode.sv /tmp/d07-local-candidate-j0iwyit9/stop-delay-negative/g2_ac_serial_payload.sv /tmp/d07-local-candidate-j0iwyit9/stop-delay-negative/g2_ac_pins.sv",
+      "rc": 0,
+      "seconds": 0.02238541399856331,
+      "out": "negative-delay-stop-compile.log"
+    },
+    {
+      "label": "negative-delay-stop",
+      "phase": "run",
+      "command": "cd /home/dev/protocol-emulator-asic-qwen && ulimit -v 524288 && timeout 20s vvp /tmp/d07-local-candidate-j0iwyit9/negative-delay-stop.vvp",
+      "rc": 1,
+      "seconds": 0.08605579499999294,
+      "out": "negative-delay-stop-run.log"
+    },
+    {
+      "label": "reset-final",
+      "phase": "compile",
+      "command": "cd /home/dev/protocol-emulator-asic-qwen && ulimit -v 524288 && timeout 20s iverilog -g2012 -s reset_tb -o /tmp/d07-local-candidate-j0iwyit9/reset-final.vvp /home/dev/protocol-emulator-asic-qwen/evidence/G5/d07-candidate-v1/reset_tb.sv /home/dev/protocol-emulator-asic-qwen/candidates/d07-v1/src/tt_um_g3_c128_256.v /home/dev/protocol-emulator-asic-qwen/candidates/d07-v1/src/g303_nibble_host.sv /home/dev/protocol-emulator-asic-qwen/candidates/d07-v1/src/g2_c128.sv /home/dev/protocol-emulator-asic-qwen/candidates/d07-v1/src/g2_record_fetch.sv /home/dev/protocol-emulator-asic-qwen/candidates/d07-v1/src/g2_ac_scalar_decode.sv /home/dev/protocol-emulator-asic-qwen/candidates/d07-v1/src/g2_ac_serial_payload.sv /home/dev/protocol-emulator-asic-qwen/candidates/d07-v1/src/g2_ac_pins.sv",
+      "rc": 0,
+      "seconds": 0.028548120004415978,
+      "out": "reset-final-compile.log"
+    },
+    {
+      "label": "reset-final",
+      "phase": "run",
+      "command": "cd /home/dev/protocol-emulator-asic-qwen && ulimit -v 524288 && timeout 20s vvp /tmp/d07-local-candidate-j0iwyit9/reset-final.vvp",
+      "rc": 0,
+      "seconds": 0.3853799110002001,
+      "out": "reset-final-run.log"
+    },
+    {
+      "label": "edge-final",
+      "phase": "compile",
+      "command": "cd /home/dev/protocol-emulator-asic-qwen && ulimit -v 524288 && timeout 20s iverilog -g2012 -s edge_tb -o /tmp/d07-local-candidate-j0iwyit9/edge-final.vvp /home/dev/protocol-emulator-asic-qwen/evidence/G5/d07-candidate-v1/edge_tb.sv /home/dev/protocol-emulator-asic-qwen/candidates/d07-v1/src/tt_um_g3_c128_256.v /home/dev/protocol-emulator-asic-qwen/candidates/d07-v1/src/g303_nibble_host.sv /home/dev/protocol-emulator-asic-qwen/candidates/d07-v1/src/g2_c128.sv /home/dev/protocol-emulator-asic-qwen/candidates/d07-v1/src/g2_record_fetch.sv /home/dev/protocol-emulator-asic-qwen/candidates/d07-v1/src/g2_ac_scalar_decode.sv /home/dev/protocol-emulator-asic-qwen/candidates/d07-v1/src/g2_ac_serial_payload.sv /home/dev/protocol-emulator-asic-qwen/candidates/d07-v1/src/g2_ac_pins.sv",
+      "rc": 0,
+      "seconds": 0.023229715996421874,
+      "out": "edge-final-compile.log"
+    },
+    {
+      "label": "edge-final",
+      "phase": "run",
+      "command": "cd /home/dev/protocol-emulator-asic-qwen && ulimit -v 524288 && timeout 20s vvp /tmp/d07-local-candidate-j0iwyit9/edge-final.vvp",
+      "rc": 0,
+      "seconds": 0.08958863400039263,
+      "out": "edge-final-run.log"
+    },
+    {
+      "label": "switch-s1",
+      "phase": "compile",
+      "command": "cd /tmp/d07-local-candidate-j0iwyit9/s1 && ulimit -v 524288 && timeout 20s iverilog -g2012 -s tb -o /tmp/d07-local-candidate-j0iwyit9/s1/s1.vvp /tmp/d07-local-candidate-j0iwyit9/s1/tb.sv /home/dev/protocol-emulator-asic-qwen/candidates/d07-v1/src/tt_um_g3_c128_256.v /home/dev/protocol-emulator-asic-qwen/candidates/d07-v1/src/g303_nibble_host.sv /home/dev/protocol-emulator-asic-qwen/candidates/d07-v1/src/g2_c128.sv /home/dev/protocol-emulator-asic-qwen/candidates/d07-v1/src/g2_record_fetch.sv /home/dev/protocol-emulator-asic-qwen/candidates/d07-v1/src/g2_ac_scalar_decode.sv /home/dev/protocol-emulator-asic-qwen/candidates/d07-v1/src/g2_ac_serial_payload.sv /home/dev/protocol-emulator-asic-qwen/candidates/d07-v1/src/g2_ac_pins.sv",
+      "rc": 0,
+      "seconds": 0.05853922199457884,
+      "out": "switch-s1-compile.log"
+    },
+    {
+      "label": "switch-s1",
+      "phase": "run",
+      "command": "cd /tmp/d07-local-candidate-j0iwyit9/s1 && ulimit -v 524288 && timeout 20s vvp /tmp/d07-local-candidate-j0iwyit9/s1/s1.vvp",
+      "rc": 0,
+      "seconds": 4.1691595609954675,
+      "out": "switch-s1-native.log"
+    },
+    {
+      "label": "switch-s1",
+      "phase": "check",
+      "command": "cd /tmp/d07-local-candidate-j0iwyit9/s1 && ulimit -v 524288 && timeout 20s python3 -B /home/dev/protocol-emulator-asic-qwen/evidence/G4/g404-switching-2026-11-17/tb/check_g404.py /home/dev/protocol-emulator-asic-qwen/evidence/G4/g404-switching-2026-11-17/out/s1-forward-sweep/scenario.json /home/dev/protocol-emulator-asic-qwen/evidence/G5/d07-candidate-v1/switch-s1-native.log",
+      "rc": 1,
+      "seconds": 0.09310066200123401,
+      "out": "switch-s1-check.log"
+    },
+    {
+      "label": "switch-s1",
+      "phase": "recheck",
+      "command": "cd /home/dev/protocol-emulator-asic-qwen && ulimit -v 524288 && timeout 20s python3 -B /home/dev/protocol-emulator-asic-qwen/evidence/G4/g404-switching-2026-11-17/tb/check_g404.py /home/dev/protocol-emulator-asic-qwen/evidence/G4/g404-switching-2026-11-17/out/s1-forward-sweep/scenario.json /tmp/d07-local-candidate-j0iwyit9/s1",
+      "rc": 0,
+      "seconds": 0.03386319000128424,
+      "out": "switch-s1-recheck.log"
+    },
+    {
+      "label": "stop_tb",
+      "phase": "compile",
+      "command": "cd /home/dev/protocol-emulator-asic-qwen && ulimit -v 524288 && timeout 20s iverilog -g2012 -s stop_tb -o /tmp/d07-local-candidate-j0iwyit9/stop_tb.vvp /home/dev/protocol-emulator-asic-qwen/evidence/G5/d07-candidate-v1/stop_tb.sv /home/dev/protocol-emulator-asic-qwen/candidates/d07-v1/src/tt_um_g3_c128_256.v /home/dev/protocol-emulator-asic-qwen/candidates/d07-v1/src/g303_nibble_host.sv /home/dev/protocol-emulator-asic-qwen/candidates/d07-v1/src/g2_c128.sv /home/dev/protocol-emulator-asic-qwen/candidates/d07-v1/src/g2_record_fetch.sv /home/dev/protocol-emulator-asic-qwen/candidates/d07-v1/src/g2_ac_scalar_decode.sv /home/dev/protocol-emulator-asic-qwen/candidates/d07-v1/src/g2_ac_serial_payload.sv /home/dev/protocol-emulator-asic-qwen/candidates/d07-v1/src/g2_ac_pins.sv",
+      "rc": 0,
+      "seconds": 0.025199347001034766,
+      "out": "stop_tb-compile.log"
+    },
+    {
+      "label": "stop_tb",
+      "phase": "run",
+      "command": "cd /home/dev/protocol-emulator-asic-qwen && ulimit -v 524288 && timeout 20s vvp /tmp/d07-local-candidate-j0iwyit9/stop_tb.vvp",
+      "rc": 0,
+      "seconds": 1.683109533994866,
+      "out": "stop_tb-run.log"
+    },
+    {
+      "label": "negative-remove-session-lock-final",
+      "phase": "compile",
+      "command": "cd /home/dev/protocol-emulator-asic-qwen && ulimit -v 524288 && timeout 20s iverilog -g2012 -s reset_tb -o /tmp/d07-local-candidate-j0iwyit9/negative-remove-session-lock-final.vvp /home/dev/protocol-emulator-asic-qwen/evidence/G5/d07-candidate-v1/reset_tb.sv /tmp/d07-local-candidate-j0iwyit9/negative-remove-session-lock-final/tt_um_g3_c128_256.v /tmp/d07-local-candidate-j0iwyit9/negative-remove-session-lock-final/g303_nibble_host.sv /tmp/d07-local-candidate-j0iwyit9/negative-remove-session-lock-final/g2_c128.sv /tmp/d07-local-candidate-j0iwyit9/negative-remove-session-lock-final/g2_record_fetch.sv /tmp/d07-local-candidate-j0iwyit9/negative-remove-session-lock-final/g2_ac_scalar_decode.sv /tmp/d07-local-candidate-j0iwyit9/negative-remove-session-lock-final/g2_ac_serial_payload.sv /tmp/d07-local-candidate-j0iwyit9/negative-remove-session-lock-final/g2_ac_pins.sv",
+      "rc": 0,
+      "seconds": 0.027549018996069208,
+      "out": "negative-remove-session-lock-final-compile.log"
+    },
+    {
+      "label": "negative-remove-session-lock-final",
+      "phase": "run",
+      "command": "cd /home/dev/protocol-emulator-asic-qwen && ulimit -v 524288 && timeout 20s vvp /tmp/d07-local-candidate-j0iwyit9/negative-remove-session-lock-final.vvp",
+      "rc": 1,
+      "seconds": 0.16720554899802664,
+      "out": "negative-remove-session-lock-final-run.log"
+    },
+    {
+      "label": "negative-delay-stop-final",
+      "phase": "compile",
+      "command": "cd /home/dev/protocol-emulator-asic-qwen && ulimit -v 524288 && timeout 20s iverilog -g2012 -s edge_tb -o /tmp/d07-local-candidate-j0iwyit9/negative-delay-stop-final.vvp /home/dev/protocol-emulator-asic-qwen/evidence/G5/d07-candidate-v1/edge_tb.sv /tmp/d07-local-candidate-j0iwyit9/negative-delay-stop-final/tt_um_g3_c128_256.v /tmp/d07-local-candidate-j0iwyit9/negative-delay-stop-final/g303_nibble_host.sv /tmp/d07-local-candidate-j0iwyit9/negative-delay-stop-final/g2_c128.sv /tmp/d07-local-candidate-j0iwyit9/negative-delay-stop-final/g2_record_fetch.sv /tmp/d07-local-candidate-j0iwyit9/negative-delay-stop-final/g2_ac_scalar_decode.sv /tmp/d07-local-candidate-j0iwyit9/negative-delay-stop-final/g2_ac_serial_payload.sv /tmp/d07-local-candidate-j0iwyit9/negative-delay-stop-final/g2_ac_pins.sv",
+      "rc": 0,
+      "seconds": 0.023209040002257098,
+      "out": "negative-delay-stop-final-compile.log"
+    },
+    {
+      "label": "negative-delay-stop-final",
+      "phase": "run",
+      "command": "cd /home/dev/protocol-emulator-asic-qwen && ulimit -v 524288 && timeout 20s vvp /tmp/d07-local-candidate-j0iwyit9/negative-delay-stop-final.vvp",
+      "rc": 1,
+      "seconds": 0.09030292100214865,
+      "out": "negative-delay-stop-final-run.log"
+    }
+  ],
+  "switch_replay": {
+    "tb": "evidence/G4/g404-switching-2026-11-17/out/s1-forward-sweep/tb.sv",
+    "transformation": "Removed only the dumpfile/dumpvars line, ran unchanged checker. Initial checker invocation failed because it expects the containing directory."
+  }
+}
