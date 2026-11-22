@@ -1826,3 +1826,7 @@ Stable-sample program: 36/36 two-byte reads and 9/9 refusals passed on the direc
 ## 2026-11-22T16:25:03Z — B17 row bounds and validity
 
 Frozen B17 row bounds: both the chosen and unchosen out-of-range successors stopped the GPIO action at 19 ticks; no consume, PC advance or pin drive. Legal GPIO drove P0 for 19 ticks; legal last rows ended at 240 and 256. Post-FAULT both host and core valid bits stayed set; separate ARM/START attempts returned 04. RECOVER cleared both. See `evidence/G5/g504-sensitivity-2026-11-21/integrated-row-bounds/report.md`. Directed evidence; no gate accepted or RTL changed.
+
+## 2026-11-22T16:34:49Z — B17 host reads of the single initialized byte
+
+Frozen B17 one-byte RX prefix: two consecutive reads returned C3 without consuming it. Both requests past the initialized byte returned RANGE/05 with zero payload RAM reads. 70 CRC-valid request/reply pairs across three fresh processes, all independently replayed. The prior short I2C transfer still lacks a second byte; this is buffer evidence, not a timing fix. Report: `evidence/G5/g504-sensitivity-2026-11-21/single-byte-rx-prefix/report.md`. No RTL or clock/peer constant changed.

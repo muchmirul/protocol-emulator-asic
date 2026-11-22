@@ -15,3 +15,7 @@ Requested disposition is to record formal as inconclusive and decide whether to 
 ### Directed P-BOUNDS and P-STATE addendum on frozen B17
 
 Both rejected successors stopped the GPIO action before pin drive or retirement. A legal final row at the exclusive 256-byte end was fetched without wrap. Host and core valid flags nevertheless remained set after FAULT; state guards denied the two fresh attempts (ARM or keyed START). [Report and five integrated cases](../integrated-row-bounds/report.md). This narrows the simulation fallback; it does not close the formal item or satisfy FAULT invalidation.
+
+### Directed initialized RX prefix on frozen B17
+
+[Repeated legal read and two range controls](../single-byte-rx-prefix/report.md): with one stored byte, the host read offset 0/count 1 twice (C3 each time). Offset 0/count 2 and offset 255/count 1 each returned RANGE before a RAM read. No broader buffer or formal claim.

@@ -1,0 +1,182 @@
+{
+  "format": "C128-v0 (image v1)",
+  "byte_order": "little-endian (16-byte rows, u16 header fields)",
+  "capacity_bytes": 256,
+  "size_bytes": 256,
+  "row_count": 16,
+  "image_sha256": "b30ab33367211938c588d436cdf2769d63050d0ddbbacbe2e5deaf6fbfbf688c",
+  "canonical_source_sha256": "e0893ca067a9262b07205cbc289a318bacf524d8ca1e6fead57ee308246e182b",
+  "rows": [
+    {
+      "index": 0,
+      "byte_offset": 0,
+      "label": "od_sda_on_initial_start",
+      "kind": "SCALAR",
+      "next": 6,
+      "alt": 6,
+      "word_hex": "06610000c40000000000000000000000",
+      "bytes_hex": "0000000000000000000000c400006106"
+    },
+    {
+      "index": 1,
+      "byte_offset": 16,
+      "label": "load_write_field_from_tx",
+      "kind": "BYTE",
+      "next": 2,
+      "alt": 2,
+      "word_hex": "22220000000000000000000000000000",
+      "bytes_hex": "00000000000000000000000000002222"
+    },
+    {
+      "index": 2,
+      "byte_offset": 32,
+      "label": "send_eight_bits_dispatch_by_write_leg",
+      "kind": "PHASE",
+      "next": 3,
+      "alt": 8,
+      "word_hex": "13871a810064020508440069ffff1800",
+      "bytes_hex": "0018ffff6900440805026400811a8713"
+    },
+    {
+      "index": 3,
+      "byte_offset": 48,
+      "label": "write_ninth_peer_ack",
+      "kind": "PHASE",
+      "next": 5,
+      "alt": 12,
+      "word_hex": "15c018c0005102ff0800002affff1800",
+      "bytes_hex": "0018ffff2a000008ff025100c018c015"
+    },
+    {
+      "index": 4,
+      "byte_offset": 64,
+      "label": "arm_or_commit_nonfinal_read_byte",
+      "kind": "BYTE",
+      "next": 9,
+      "alt": 9,
+      "word_hex": "29953fc0000000000000000000000000",
+      "bytes_hex": "000000000000000000000000c03f9529"
+    },
+    {
+      "index": 5,
+      "byte_offset": 80,
+      "label": "another_write_byte",
+      "kind": "SCALAR",
+      "next": 12,
+      "alt": 1,
+      "word_hex": "0c170000340000000000000000000000",
+      "bytes_hex": "0000000000000000000000340000170c"
+    },
+    {
+      "index": 6,
+      "byte_offset": 96,
+      "label": "hold_initial_or_repeat_start_then_select_tx",
+      "kind": "PHASE",
+      "next": 7,
+      "alt": 1,
+      "word_hex": "17101b410067ff0a18600064ffff0008",
+      "bytes_hex": "0800ffff640060180aff6700411b1017"
+    },
+    {
+      "index": 7,
+      "byte_offset": 112,
+      "label": "read_address_literal",
+      "kind": "BYTE",
+      "next": 2,
+      "alt": 2,
+      "word_hex": "22242940000000000000000000000000",
+      "bytes_hex": "00000000000000000000000040292422"
+    },
+    {
+      "index": 8,
+      "byte_offset": 128,
+      "label": "read_address_and_final_nack_ninth",
+      "kind": "PHASE",
+      "next": 4,
+      "alt": 12,
+      "word_hex": "14c018c00051050208600032ffff1800",
+      "bytes_hex": "0018ffff3200600802055100c018c014"
+    },
+    {
+      "index": 9,
+      "byte_offset": 144,
+      "label": "read_octet_dispatch_first_or_last_via_flag",
+      "kind": "PHASE",
+      "next": 10,
+      "alt": 11,
+      "word_hex": "1ab71a81007503ff08000055ff0a1800",
+      "bytes_hex": "00180aff55000008ff037500811ab71a"
+    },
+    {
+      "index": 10,
+      "byte_offset": 160,
+      "label": "commit_first_and_prepare_controller_ack",
+      "kind": "BYTE",
+      "next": 8,
+      "alt": 8,
+      "word_hex": "288c0000000000000000000000000000",
+      "bytes_hex": "00000000000000000000000000008c28"
+    },
+    {
+      "index": 11,
+      "byte_offset": 176,
+      "label": "commit_last_and_prepare_controller_nack",
+      "kind": "BYTE",
+      "next": 8,
+      "alt": 8,
+      "word_hex": "288c3fc0000000000000000000000000",
+      "bytes_hex": "000000000000000000000000c03f8c28"
+    },
+    {
+      "index": 12,
+      "byte_offset": 192,
+      "label": "fall_after_terminal_or_pre_sr_ninth",
+      "kind": "PHASE",
+      "next": 6,
+      "alt": 14,
+      "word_hex": "16e01a80003cff0a00600054ffff0800",
+      "bytes_hex": "0008ffff540060000aff3c00801ae016"
+    },
+    {
+      "index": 13,
+      "byte_offset": 208,
+      "label": "peer_nack",
+      "kind": "SCALAR",
+      "next": 13,
+      "alt": 13,
+      "word_hex": "0dda8000080000000000000000000000",
+      "bytes_hex": "0000000000000000000000080080da0d"
+    },
+    {
+      "index": 14,
+      "byte_offset": 224,
+      "label": "stop_sda_low_then_scl_high_then_sda_high",
+      "kind": "PHASE",
+      "next": 15,
+      "alt": 13,
+      "word_hex": "1fd01b870064ffff08080064ffff1800",
+      "bytes_hex": "0018ffff64000808ffff6400871bd01f"
+    },
+    {
+      "index": 15,
+      "byte_offset": 240,
+      "label": "end",
+      "kind": "SCALAR",
+      "next": 15,
+      "alt": 15,
+      "word_hex": "0ffa8000040000000000000000000000",
+      "bytes_hex": "0000000000000000000000040080fa0f"
+    }
+  ],
+  "image_v1_sha256": "444ab331c1ad53c38ed9122e3462189a0c232d7f7a56590db1ad48dffed37d1b",
+  "source_sha256": "8a2d0f19de56efd95654a16410e88916566b3fed67a6d939c6ba1e63a80e3f21",
+  "source_path": "/home/dev/protocol-emulator-asic-qwen/evidence/G5/g504-sensitivity-2026-11-21/i2c-standard-retiming/program.json",
+  "header": {
+    "format_version": 1,
+    "row_count": 16,
+    "image_bytes": 256,
+    "entry_row": 0,
+    "tx_count": 2,
+    "rx_capacity": 2
+  }
+}
