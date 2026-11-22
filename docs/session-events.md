@@ -1745,3 +1745,8 @@ Owner approval scope: advisor checklist at `faa24c3`; evidence-only work, no rel
 ## 2026-11-22T07:19:38Z — Owner-approved G5.04 evidence reconciliation (G5-20261122-g504-approved-reconciliation)
 
 `evidence/G5/g504-sensitivity-2026-11-21/traceability-2026-11-21/approved-reconciliation-2026-11-22.md`: static audit exit 0; four selected kills inspected; 26-Must matrix re-read; no task changed or passed. See prior `785248f`/`61533e5` evidence chain. Release remains held and G5.04 remains OPEN.
+
+
+## 2026-11-22T07:56:55Z — G5.04 erratum and G5.02 delta cross-reference (G5-20261122-reporting-erratum)
+
+Append-only corrections: (1) SPI wrong-edge sensitivity did not alter CS, SCK or terminal state; host READ-RX bytes changed and output 128..143 became 192..199 (restored state exactly). (2) retained 16 CS windows remains a separate fact. (3) G5.02 delta cross-reference names fetch-span and stopped-clock as boundary limits. See `evidence/tracking/g5-g504-reporting-erratum-2026-11-22/report.md` and `evidence/G5/g502-formal-2026-11-19/review-2026-11-21/delta-crossreference-2026-11-22.md`. No gate advanced.
