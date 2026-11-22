@@ -1,0 +1,650 @@
+{
+  "candidate_commit": "27a4448",
+  "frozen_tag_commit": "57c21a7cb1eef068f5973191520fc33b270c0293",
+  "candidate_sources": {
+    "tt_um_g3_c128_256.v": {
+      "baseline": "d205a9e07bcdcb10cbcb5b8ca8a1858bf57e0c98105be934d1c06a2e6b26a751",
+      "candidate": "d205a9e07bcdcb10cbcb5b8ca8a1858bf57e0c98105be934d1c06a2e6b26a751"
+    },
+    "g303_nibble_host.sv": {
+      "baseline": "5d9b29037c153e718d553506e7579ceac16d752f86402f229dcf5d8472181e10",
+      "candidate": "20f18bc4dba18f2fb4cf54fea518f7ffaab021c18ad29dfa3bbcc79b0d9f9a41"
+    },
+    "g2_c128.sv": {
+      "baseline": "1ff81bd578b7334f0573c4c83f8de8d17367d7932b4acc80924ac247ee89a253",
+      "candidate": "9f42798685a98b57e895612a2123b01f618f7c4320a5ab7bee503666dd512f5b"
+    },
+    "g2_record_fetch.sv": {
+      "baseline": "197b805d23d834724d05fde53a02679e79c5635fc63e7b20d31e87be57815150",
+      "candidate": "c643205ed7fe85873466a24a195c689a8c681b81aa7c9935f0e1a3567c76a5e8"
+    },
+    "g2_ac_scalar_decode.sv": {
+      "baseline": "a7c3c95166c83d1dea9d067e2cadf1fdf7cc4369b8b5f895196ae9c62394b7e4",
+      "candidate": "a7c3c95166c83d1dea9d067e2cadf1fdf7cc4369b8b5f895196ae9c62394b7e4"
+    },
+    "g2_ac_serial_payload.sv": {
+      "baseline": "647f631c7a39e278e787f81fd95ab49093946767b72924be250293c6135acf84",
+      "candidate": "647f631c7a39e278e787f81fd95ab49093946767b72924be250293c6135acf84"
+    },
+    "g2_ac_pins.sv": {
+      "baseline": "00c2aee19a1d8e23af1893825e36dc217cda977d7ff1d99c5d750587029d19f4",
+      "candidate": "00c2aee19a1d8e23af1893825e36dc217cda977d7ff1d99c5d750587029d19f4"
+    }
+  },
+  "tool_identity": "/home/dev/.local/bin/iverilog\n/home/dev/.local/bin/vvp\n/usr/bin/python3\nIcarus Verilog version 12.0 (stable) ()\nIcarus Verilog runtime version 12.0 (stable) ()\nPython 3.12.3\n",
+  "checker_dependencies": {
+    "evidence/G4/g404-switching-2026-11-17/tb/check_g404.py": "357ff66395ffd67079abac3bd6c302a3030e121d698c10bb16d195a413d5445c",
+    "evidence/G4/g404-switching-2026-11-17/tb/build_g404.py": "1fd067005b5ba348f3afff6ffe5b5a551332840e7e3e201591935fde7242557d"
+  },
+  "inputs": {
+    "s2-reverse-sweep": {
+      "original_tb": "evidence/G4/g404-switching-2026-11-17/out/s2-reverse-sweep/tb.sv",
+      "tb_sha256": "55010c5cff9b2adb07125420adde26a23664649e44072c0560b32b98f8122e1b",
+      "without_dump_sha256": "dc4987c42fe55d514b396fb3320ebd67ede96154ae0cc8f2997d83292f31b569",
+      "removed": "$dumpfile(\"out/s2-reverse-sweep/trace.vcd\"); $dumpvars(1, tb.raw_pins, tb.pin_value, tb.pin_oe, tb.peer_oe, tb.peer_val, tb.observed_pins_g, tb.uo, tb.hready, tb.rvalid, tb.rnib, tb.hnib, tb.hvalid, tb.alert, tb.pin_od_mode, tb.rst_n, tb.ena);",
+      "scenario": "evidence/G4/g404-switching-2026-11-17/out/s2-reverse-sweep/scenario.json",
+      "scenario_sha256": "e6571a6e20f6c13ede0a451b4ca1e57ff2dc7a5e05c9299f26984fb0b6abc830",
+      "archived_verdict": {
+        "pass": true,
+        "errors": [],
+        "frames": 70,
+        "runs": 3,
+        "crc_bad": 0
+      }
+    },
+    "s3-full-baseline": {
+      "original_tb": "evidence/G4/g404-switching-2026-11-17/out/s3-full-baseline/tb.sv",
+      "tb_sha256": "fd56126b94702af8508e01afb610ba6051ccc8ef7204de9fa9d731d55abd59ad",
+      "without_dump_sha256": "70e2f9e3a0f9d7aa2d7a08e4ca050e74b383712543a05fe93f4162aa454d2d4b",
+      "removed": "$dumpfile(\"out/s3-full-baseline/trace.vcd\"); $dumpvars(1, tb.raw_pins, tb.pin_value, tb.pin_oe, tb.peer_oe, tb.peer_val, tb.observed_pins_g, tb.uo, tb.hready, tb.rvalid, tb.rnib, tb.hnib, tb.hvalid, tb.alert, tb.pin_od_mode, tb.rst_n, tb.ena);",
+      "scenario": "evidence/G4/g404-switching-2026-11-17/out/s3-full-baseline/scenario.json",
+      "scenario_sha256": "1761748d8806b831e7b803bda01b81b9910ec8b75df98ddb001366b7984d5f1a",
+      "archived_verdict": {
+        "pass": true,
+        "errors": [],
+        "frames": 332,
+        "runs": 15,
+        "crc_bad": 0
+      }
+    },
+    "s4-invalid-requests": {
+      "original_tb": "evidence/G4/g404-switching-2026-11-17/out/s4-invalid-requests/tb.sv",
+      "tb_sha256": "dfa91bb4e18813ab1b30b6625b4c03239fa4cc5ebf402f710d4d75c5eb850d0d",
+      "without_dump_sha256": "62dff8d2575ebb49b90208b10ef92d0a292dbbb76f0ddf83a18fbe54c2cf2a8f",
+      "removed": "$dumpfile(\"out/s4-invalid-requests/trace.vcd\"); $dumpvars(1, tb.raw_pins, tb.pin_value, tb.pin_oe, tb.peer_oe, tb.peer_val, tb.observed_pins_g, tb.uo, tb.hready, tb.rvalid, tb.rnib, tb.hnib, tb.hvalid, tb.alert, tb.pin_od_mode, tb.rst_n, tb.ena);",
+      "scenario": "evidence/G4/g404-switching-2026-11-17/out/s4-invalid-requests/scenario.json",
+      "scenario_sha256": "1693feb8d4d5e8bf1a98ecf7932a712cbea3a963061b08960d74352c0b086003",
+      "archived_verdict": {
+        "pass": true,
+        "errors": [],
+        "frames": 56,
+        "runs": 1,
+        "crc_bad": 0
+      }
+    },
+    "s5-interrupted-loads": {
+      "original_tb": "evidence/G4/g404-switching-2026-11-17/out/s5-interrupted-loads/tb.sv",
+      "tb_sha256": "726259d81059fcbe51a8eb92e77a058965a2b1bdc0e84d70b3a108196cd893b5",
+      "without_dump_sha256": "4200ec75916b7a4738beda68e9d8f05dc9c83b975011b4fd91d675d11efc409a",
+      "removed": "$dumpfile(\"out/s5-interrupted-loads/trace.vcd\"); $dumpvars(1, tb.raw_pins, tb.pin_value, tb.pin_oe, tb.peer_oe, tb.peer_val, tb.observed_pins_g, tb.uo, tb.hready, tb.rvalid, tb.rnib, tb.hnib, tb.hvalid, tb.alert, tb.pin_od_mode, tb.rst_n, tb.ena);",
+      "scenario": "evidence/G4/g404-switching-2026-11-17/out/s5-interrupted-loads/scenario.json",
+      "scenario_sha256": "fa1d2fed1e1d087fb4a37b34829b31dc203d273d19a660577edd41c1598b7932",
+      "archived_verdict": {
+        "pass": true,
+        "errors": [],
+        "frames": 41,
+        "runs": 1,
+        "crc_bad": 0
+      }
+    },
+    "s6-busy-run": {
+      "original_tb": "evidence/G4/g404-switching-2026-11-17/out/s6-busy-run/tb.sv",
+      "tb_sha256": "64fb76ea5966a839b18ceb6ee27e98cabfc32852b9b643dea72ef392c3f2323a",
+      "without_dump_sha256": "ba816ad6a69e3bae6c4d8ad7a483cbf83bab9ab831c4ea57e04e7e34518eca76",
+      "removed": "$dumpfile(\"out/s6-busy-run/trace.vcd\"); $dumpvars(1, tb.raw_pins, tb.pin_value, tb.pin_oe, tb.peer_oe, tb.peer_val, tb.observed_pins_g, tb.uo, tb.hready, tb.rvalid, tb.rnib, tb.hnib, tb.hvalid, tb.alert, tb.pin_od_mode, tb.rst_n, tb.ena);",
+      "scenario": "evidence/G4/g404-switching-2026-11-17/out/s6-busy-run/scenario.json",
+      "scenario_sha256": "b2076775394d16c5622a12c7e677471406f3ab30c695fb813f20d1eda35e0e4a",
+      "archived_verdict": {
+        "pass": true,
+        "errors": [],
+        "frames": 51,
+        "runs": 2,
+        "crc_bad": 0
+      }
+    }
+  },
+  "commands": [
+    {
+      "case": "s2-reverse-sweep",
+      "phase": "compile",
+      "command": "cd /home/dev/protocol-emulator-asic-qwen && ulimit -v 524288 && timeout 20s iverilog -g2012 -s tb -o /tmp/d07-switch-review-0mxd_puh/s2-reverse-sweep/sim.vvp /tmp/d07-switch-review-0mxd_puh/s2-reverse-sweep/tb.sv /home/dev/protocol-emulator-asic-qwen/candidates/d07-v1/src/tt_um_g3_c128_256.v /home/dev/protocol-emulator-asic-qwen/candidates/d07-v1/src/g303_nibble_host.sv /home/dev/protocol-emulator-asic-qwen/candidates/d07-v1/src/g2_c128.sv /home/dev/protocol-emulator-asic-qwen/candidates/d07-v1/src/g2_record_fetch.sv /home/dev/protocol-emulator-asic-qwen/candidates/d07-v1/src/g2_ac_scalar_decode.sv /home/dev/protocol-emulator-asic-qwen/candidates/d07-v1/src/g2_ac_serial_payload.sv /home/dev/protocol-emulator-asic-qwen/candidates/d07-v1/src/g2_ac_pins.sv > /home/dev/protocol-emulator-asic-qwen/evidence/G5/d07-candidate-v1/g404-replay/s2-reverse-sweep/compile.log 2>&1",
+      "rc": 0,
+      "seconds": 0.05742718299734406,
+      "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "case": "s2-reverse-sweep",
+      "phase": "simulate",
+      "command": "cd /home/dev/protocol-emulator-asic-qwen && ulimit -v 524288 && timeout 20s vvp /tmp/d07-switch-review-0mxd_puh/s2-reverse-sweep/sim.vvp > /home/dev/protocol-emulator-asic-qwen/evidence/G5/d07-candidate-v1/g404-replay/s2-reverse-sweep/native.log 2>&1",
+      "rc": 0,
+      "seconds": 4.152766195002187,
+      "output_sha256": "c3968750058bc26dc92863b8ba4f00bc8f1b12425452d2be1d3d73086d63d21a"
+    },
+    {
+      "case": "s2-reverse-sweep",
+      "phase": "check",
+      "command": "cd /home/dev/protocol-emulator-asic-qwen && ulimit -v 524288 && timeout 20s python3 -B /home/dev/protocol-emulator-asic-qwen/evidence/G4/g404-switching-2026-11-17/tb/check_g404.py /home/dev/protocol-emulator-asic-qwen/evidence/G4/g404-switching-2026-11-17/out/s2-reverse-sweep/scenario.json /home/dev/protocol-emulator-asic-qwen/evidence/G5/d07-candidate-v1/g404-replay/s2-reverse-sweep > /home/dev/protocol-emulator-asic-qwen/evidence/G5/d07-candidate-v1/g404-replay/s2-reverse-sweep/check.log 2>&1",
+      "rc": 0,
+      "seconds": 0.030152753002766985,
+      "output_sha256": "c26de83abdc9496cd1301470918ec39ecca1cf389ef0ae1c6504da1800d1c431"
+    },
+    {
+      "case": "s3-full-baseline",
+      "phase": "compile",
+      "command": "cd /home/dev/protocol-emulator-asic-qwen && ulimit -v 524288 && timeout 20s iverilog -g2012 -s tb -o /tmp/d07-switch-review-0mxd_puh/s3-full-baseline/sim.vvp /tmp/d07-switch-review-0mxd_puh/s3-full-baseline/tb.sv /home/dev/protocol-emulator-asic-qwen/candidates/d07-v1/src/tt_um_g3_c128_256.v /home/dev/protocol-emulator-asic-qwen/candidates/d07-v1/src/g303_nibble_host.sv /home/dev/protocol-emulator-asic-qwen/candidates/d07-v1/src/g2_c128.sv /home/dev/protocol-emulator-asic-qwen/candidates/d07-v1/src/g2_record_fetch.sv /home/dev/protocol-emulator-asic-qwen/candidates/d07-v1/src/g2_ac_scalar_decode.sv /home/dev/protocol-emulator-asic-qwen/candidates/d07-v1/src/g2_ac_serial_payload.sv /home/dev/protocol-emulator-asic-qwen/candidates/d07-v1/src/g2_ac_pins.sv > /home/dev/protocol-emulator-asic-qwen/evidence/G5/d07-candidate-v1/g404-replay/s3-full-baseline/compile.log 2>&1",
+      "rc": 0,
+      "seconds": 0.1920219370003906,
+      "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "case": "s3-full-baseline",
+      "phase": "simulate",
+      "command": "cd /home/dev/protocol-emulator-asic-qwen && ulimit -v 524288 && timeout 20s vvp /tmp/d07-switch-review-0mxd_puh/s3-full-baseline/sim.vvp > /home/dev/protocol-emulator-asic-qwen/evidence/G5/d07-candidate-v1/g404-replay/s3-full-baseline/native.log 2>&1",
+      "rc": 0,
+      "seconds": 18.335258074002923,
+      "output_sha256": "0001799d0561270eb3659f85021519b96e55cca7f16fc6ca07917bec41ae6211"
+    },
+    {
+      "case": "s3-full-baseline",
+      "phase": "check",
+      "command": "cd /home/dev/protocol-emulator-asic-qwen && ulimit -v 524288 && timeout 20s python3 -B /home/dev/protocol-emulator-asic-qwen/evidence/G4/g404-switching-2026-11-17/tb/check_g404.py /home/dev/protocol-emulator-asic-qwen/evidence/G4/g404-switching-2026-11-17/out/s3-full-baseline/scenario.json /home/dev/protocol-emulator-asic-qwen/evidence/G5/d07-candidate-v1/g404-replay/s3-full-baseline > /home/dev/protocol-emulator-asic-qwen/evidence/G5/d07-candidate-v1/g404-replay/s3-full-baseline/check.log 2>&1",
+      "rc": 0,
+      "seconds": 0.03635614799713949,
+      "output_sha256": "c26de83abdc9496cd1301470918ec39ecca1cf389ef0ae1c6504da1800d1c431"
+    },
+    {
+      "case": "s4-invalid-requests",
+      "phase": "compile",
+      "command": "cd /home/dev/protocol-emulator-asic-qwen && ulimit -v 524288 && timeout 20s iverilog -g2012 -s tb -o /tmp/d07-switch-review-0mxd_puh/s4-invalid-requests/sim.vvp /tmp/d07-switch-review-0mxd_puh/s4-invalid-requests/tb.sv /home/dev/protocol-emulator-asic-qwen/candidates/d07-v1/src/tt_um_g3_c128_256.v /home/dev/protocol-emulator-asic-qwen/candidates/d07-v1/src/g303_nibble_host.sv /home/dev/protocol-emulator-asic-qwen/candidates/d07-v1/src/g2_c128.sv /home/dev/protocol-emulator-asic-qwen/candidates/d07-v1/src/g2_record_fetch.sv /home/dev/protocol-emulator-asic-qwen/candidates/d07-v1/src/g2_ac_scalar_decode.sv /home/dev/protocol-emulator-asic-qwen/candidates/d07-v1/src/g2_ac_serial_payload.sv /home/dev/protocol-emulator-asic-qwen/candidates/d07-v1/src/g2_ac_pins.sv > /home/dev/protocol-emulator-asic-qwen/evidence/G5/d07-candidate-v1/g404-replay/s4-invalid-requests/compile.log 2>&1",
+      "rc": 0,
+      "seconds": 0.04814987100689905,
+      "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "case": "s4-invalid-requests",
+      "phase": "simulate",
+      "command": "cd /home/dev/protocol-emulator-asic-qwen && ulimit -v 524288 && timeout 20s vvp /tmp/d07-switch-review-0mxd_puh/s4-invalid-requests/sim.vvp > /home/dev/protocol-emulator-asic-qwen/evidence/G5/d07-candidate-v1/g404-replay/s4-invalid-requests/native.log 2>&1",
+      "rc": 0,
+      "seconds": 1.9911336090008263,
+      "output_sha256": "f960568bd0124673f82b580f8d5776962e78b7305f5adc3c7a80da7569f6527e"
+    },
+    {
+      "case": "s4-invalid-requests",
+      "phase": "check",
+      "command": "cd /home/dev/protocol-emulator-asic-qwen && ulimit -v 524288 && timeout 20s python3 -B /home/dev/protocol-emulator-asic-qwen/evidence/G4/g404-switching-2026-11-17/tb/check_g404.py /home/dev/protocol-emulator-asic-qwen/evidence/G4/g404-switching-2026-11-17/out/s4-invalid-requests/scenario.json /home/dev/protocol-emulator-asic-qwen/evidence/G5/d07-candidate-v1/g404-replay/s4-invalid-requests > /home/dev/protocol-emulator-asic-qwen/evidence/G5/d07-candidate-v1/g404-replay/s4-invalid-requests/check.log 2>&1",
+      "rc": 0,
+      "seconds": 0.030075406000833027,
+      "output_sha256": "c26de83abdc9496cd1301470918ec39ecca1cf389ef0ae1c6504da1800d1c431"
+    },
+    {
+      "case": "s5-interrupted-loads",
+      "phase": "compile",
+      "command": "cd /home/dev/protocol-emulator-asic-qwen && ulimit -v 524288 && timeout 20s iverilog -g2012 -s tb -o /tmp/d07-switch-review-0mxd_puh/s5-interrupted-loads/sim.vvp /tmp/d07-switch-review-0mxd_puh/s5-interrupted-loads/tb.sv /home/dev/protocol-emulator-asic-qwen/candidates/d07-v1/src/tt_um_g3_c128_256.v /home/dev/protocol-emulator-asic-qwen/candidates/d07-v1/src/g303_nibble_host.sv /home/dev/protocol-emulator-asic-qwen/candidates/d07-v1/src/g2_c128.sv /home/dev/protocol-emulator-asic-qwen/candidates/d07-v1/src/g2_record_fetch.sv /home/dev/protocol-emulator-asic-qwen/candidates/d07-v1/src/g2_ac_scalar_decode.sv /home/dev/protocol-emulator-asic-qwen/candidates/d07-v1/src/g2_ac_serial_payload.sv /home/dev/protocol-emulator-asic-qwen/candidates/d07-v1/src/g2_ac_pins.sv > /home/dev/protocol-emulator-asic-qwen/evidence/G5/d07-candidate-v1/g404-replay/s5-interrupted-loads/compile.log 2>&1",
+      "rc": 0,
+      "seconds": 0.03991461099940352,
+      "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "case": "s5-interrupted-loads",
+      "phase": "simulate",
+      "command": "cd /home/dev/protocol-emulator-asic-qwen && ulimit -v 524288 && timeout 20s vvp /tmp/d07-switch-review-0mxd_puh/s5-interrupted-loads/sim.vvp > /home/dev/protocol-emulator-asic-qwen/evidence/G5/d07-candidate-v1/g404-replay/s5-interrupted-loads/native.log 2>&1",
+      "rc": 0,
+      "seconds": 1.9143778509969707,
+      "output_sha256": "7e862ab201dff1cf06571928ec7da584e1bb4543fefda2cbd1b5b1bb597f80da"
+    },
+    {
+      "case": "s5-interrupted-loads",
+      "phase": "check",
+      "command": "cd /home/dev/protocol-emulator-asic-qwen && ulimit -v 524288 && timeout 20s python3 -B /home/dev/protocol-emulator-asic-qwen/evidence/G4/g404-switching-2026-11-17/tb/check_g404.py /home/dev/protocol-emulator-asic-qwen/evidence/G4/g404-switching-2026-11-17/out/s5-interrupted-loads/scenario.json /home/dev/protocol-emulator-asic-qwen/evidence/G5/d07-candidate-v1/g404-replay/s5-interrupted-loads > /home/dev/protocol-emulator-asic-qwen/evidence/G5/d07-candidate-v1/g404-replay/s5-interrupted-loads/check.log 2>&1",
+      "rc": 0,
+      "seconds": 0.029636760002176743,
+      "output_sha256": "c26de83abdc9496cd1301470918ec39ecca1cf389ef0ae1c6504da1800d1c431"
+    },
+    {
+      "case": "s6-busy-run",
+      "phase": "compile",
+      "command": "cd /home/dev/protocol-emulator-asic-qwen && ulimit -v 524288 && timeout 20s iverilog -g2012 -s tb -o /tmp/d07-switch-review-0mxd_puh/s6-busy-run/sim.vvp /tmp/d07-switch-review-0mxd_puh/s6-busy-run/tb.sv /home/dev/protocol-emulator-asic-qwen/candidates/d07-v1/src/tt_um_g3_c128_256.v /home/dev/protocol-emulator-asic-qwen/candidates/d07-v1/src/g303_nibble_host.sv /home/dev/protocol-emulator-asic-qwen/candidates/d07-v1/src/g2_c128.sv /home/dev/protocol-emulator-asic-qwen/candidates/d07-v1/src/g2_record_fetch.sv /home/dev/protocol-emulator-asic-qwen/candidates/d07-v1/src/g2_ac_scalar_decode.sv /home/dev/protocol-emulator-asic-qwen/candidates/d07-v1/src/g2_ac_serial_payload.sv /home/dev/protocol-emulator-asic-qwen/candidates/d07-v1/src/g2_ac_pins.sv > /home/dev/protocol-emulator-asic-qwen/evidence/G5/d07-candidate-v1/g404-replay/s6-busy-run/compile.log 2>&1",
+      "rc": 0,
+      "seconds": 0.04540174800058594,
+      "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "case": "s6-busy-run",
+      "phase": "simulate",
+      "command": "cd /home/dev/protocol-emulator-asic-qwen && ulimit -v 524288 && timeout 20s vvp /tmp/d07-switch-review-0mxd_puh/s6-busy-run/sim.vvp > /home/dev/protocol-emulator-asic-qwen/evidence/G5/d07-candidate-v1/g404-replay/s6-busy-run/native.log 2>&1",
+      "rc": 0,
+      "seconds": 2.387538338000013,
+      "output_sha256": "a628c85acc3e8aa07f8c4595342702b09b5514a8e196788483ead3e219ac150f"
+    },
+    {
+      "case": "s6-busy-run",
+      "phase": "check",
+      "command": "cd /home/dev/protocol-emulator-asic-qwen && ulimit -v 524288 && timeout 20s python3 -B /home/dev/protocol-emulator-asic-qwen/evidence/G4/g404-switching-2026-11-17/tb/check_g404.py /home/dev/protocol-emulator-asic-qwen/evidence/G4/g404-switching-2026-11-17/out/s6-busy-run/scenario.json /home/dev/protocol-emulator-asic-qwen/evidence/G5/d07-candidate-v1/g404-replay/s6-busy-run > /home/dev/protocol-emulator-asic-qwen/evidence/G5/d07-candidate-v1/g404-replay/s6-busy-run/check.log 2>&1",
+      "rc": 0,
+      "seconds": 0.02973999999812804,
+      "output_sha256": "c26de83abdc9496cd1301470918ec39ecca1cf389ef0ae1c6504da1800d1c431"
+    }
+  ],
+  "results_this_replay": {
+    "s2-reverse-sweep": {
+      "compile_sim_check_pass": true,
+      "frames": 70,
+      "terminals": 3,
+      "crc_bad": 0
+    },
+    "s3-full-baseline": {
+      "compile_sim_check_pass": true,
+      "frames": 332,
+      "terminals": 15,
+      "crc_bad": 0
+    },
+    "s4-invalid-requests": {
+      "compile_sim_check_pass": true,
+      "frames": 56,
+      "terminals": 1,
+      "crc_bad": 0
+    },
+    "s5-interrupted-loads": {
+      "compile_sim_check_pass": true,
+      "frames": 41,
+      "terminals": 1,
+      "crc_bad": 0
+    },
+    "s6-busy-run": {
+      "compile_sim_check_pass": true,
+      "frames": 51,
+      "terminals": 2,
+      "crc_bad": 0
+    }
+  },
+  "prior_s1": {
+    "reference": "../switch-s1-native.log",
+    "sha256": "8b9e329e3f391b5f18e3f5a18f876ac41979f6dcaff5ea462c437ca622470506",
+    "checker": "../switch-s1-recheck.log"
+  },
+  "status_differences_vs_archived_B17": [
+    {
+      "scenario": "s1-forward-sweep",
+      "frame": 23,
+      "reason": [
+        1,
+        3
+      ],
+      "sticky_reason": [
+        0,
+        0
+      ],
+      "outside_reason_mask": "0x0"
+    },
+    {
+      "scenario": "s1-forward-sweep",
+      "frame": 46,
+      "reason": [
+        1,
+        3
+      ],
+      "sticky_reason": [
+        0,
+        0
+      ],
+      "outside_reason_mask": "0x0"
+    },
+    {
+      "scenario": "s1-forward-sweep",
+      "frame": 69,
+      "reason": [
+        1,
+        3
+      ],
+      "sticky_reason": [
+        0,
+        0
+      ],
+      "outside_reason_mask": "0x0"
+    },
+    {
+      "scenario": "s2-reverse-sweep",
+      "frame": 24,
+      "reason": [
+        1,
+        3
+      ],
+      "sticky_reason": [
+        0,
+        0
+      ],
+      "outside_reason_mask": "0x0"
+    },
+    {
+      "scenario": "s2-reverse-sweep",
+      "frame": 47,
+      "reason": [
+        1,
+        3
+      ],
+      "sticky_reason": [
+        0,
+        0
+      ],
+      "outside_reason_mask": "0x0"
+    },
+    {
+      "scenario": "s2-reverse-sweep",
+      "frame": 69,
+      "reason": [
+        1,
+        3
+      ],
+      "sticky_reason": [
+        0,
+        0
+      ],
+      "outside_reason_mask": "0x0"
+    },
+    {
+      "scenario": "s3-full-baseline",
+      "frame": 23,
+      "reason": [
+        1,
+        3
+      ],
+      "sticky_reason": [
+        0,
+        0
+      ],
+      "outside_reason_mask": "0x0"
+    },
+    {
+      "scenario": "s3-full-baseline",
+      "frame": 46,
+      "reason": [
+        1,
+        3
+      ],
+      "sticky_reason": [
+        0,
+        0
+      ],
+      "outside_reason_mask": "0x0"
+    },
+    {
+      "scenario": "s3-full-baseline",
+      "frame": 69,
+      "reason": [
+        1,
+        3
+      ],
+      "sticky_reason": [
+        0,
+        0
+      ],
+      "outside_reason_mask": "0x0"
+    },
+    {
+      "scenario": "s3-full-baseline",
+      "frame": 92,
+      "reason": [
+        1,
+        3
+      ],
+      "sticky_reason": [
+        0,
+        0
+      ],
+      "outside_reason_mask": "0x0"
+    },
+    {
+      "scenario": "s3-full-baseline",
+      "frame": 115,
+      "reason": [
+        1,
+        3
+      ],
+      "sticky_reason": [
+        0,
+        0
+      ],
+      "outside_reason_mask": "0x0"
+    },
+    {
+      "scenario": "s3-full-baseline",
+      "frame": 138,
+      "reason": [
+        1,
+        3
+      ],
+      "sticky_reason": [
+        0,
+        0
+      ],
+      "outside_reason_mask": "0x0"
+    },
+    {
+      "scenario": "s3-full-baseline",
+      "frame": 161,
+      "reason": [
+        1,
+        3
+      ],
+      "sticky_reason": [
+        0,
+        0
+      ],
+      "outside_reason_mask": "0x0"
+    },
+    {
+      "scenario": "s3-full-baseline",
+      "frame": 184,
+      "reason": [
+        1,
+        3
+      ],
+      "sticky_reason": [
+        0,
+        0
+      ],
+      "outside_reason_mask": "0x0"
+    },
+    {
+      "scenario": "s3-full-baseline",
+      "frame": 205,
+      "reason": [
+        1,
+        3
+      ],
+      "sticky_reason": [
+        0,
+        0
+      ],
+      "outside_reason_mask": "0x0"
+    },
+    {
+      "scenario": "s3-full-baseline",
+      "frame": 224,
+      "reason": [
+        1,
+        3
+      ],
+      "sticky_reason": [
+        0,
+        0
+      ],
+      "outside_reason_mask": "0x0"
+    },
+    {
+      "scenario": "s3-full-baseline",
+      "frame": 264,
+      "reason": [
+        1,
+        3
+      ],
+      "sticky_reason": [
+        0,
+        0
+      ],
+      "outside_reason_mask": "0x0"
+    },
+    {
+      "scenario": "s3-full-baseline",
+      "frame": 285,
+      "reason": [
+        2,
+        3
+      ],
+      "sticky_reason": [
+        0,
+        0
+      ],
+      "outside_reason_mask": "0x0"
+    },
+    {
+      "scenario": "s3-full-baseline",
+      "frame": 308,
+      "reason": [
+        1,
+        3
+      ],
+      "sticky_reason": [
+        0,
+        0
+      ],
+      "outside_reason_mask": "0x0"
+    },
+    {
+      "scenario": "s3-full-baseline",
+      "frame": 331,
+      "reason": [
+        1,
+        3
+      ],
+      "sticky_reason": [
+        0,
+        0
+      ],
+      "outside_reason_mask": "0x0"
+    },
+    {
+      "scenario": "s4-invalid-requests",
+      "frame": 9,
+      "reason": [
+        0,
+        0
+      ],
+      "sticky_reason": [
+        3,
+        0
+      ],
+      "outside_reason_mask": "0x0"
+    },
+    {
+      "scenario": "s4-invalid-requests",
+      "frame": 32,
+      "reason": [
+        0,
+        0
+      ],
+      "sticky_reason": [
+        13,
+        0
+      ],
+      "outside_reason_mask": "0x0"
+    },
+    {
+      "scenario": "s4-invalid-requests",
+      "frame": 53,
+      "reason": [
+        0,
+        0
+      ],
+      "sticky_reason": [
+        13,
+        0
+      ],
+      "outside_reason_mask": "0x0"
+    },
+    {
+      "scenario": "s4-invalid-requests",
+      "frame": 55,
+      "reason": [
+        1,
+        3
+      ],
+      "sticky_reason": [
+        13,
+        0
+      ],
+      "outside_reason_mask": "0x0"
+    },
+    {
+      "scenario": "s5-interrupted-loads",
+      "frame": 17,
+      "reason": [
+        0,
+        0
+      ],
+      "sticky_reason": [
+        7,
+        0
+      ],
+      "outside_reason_mask": "0x0"
+    },
+    {
+      "scenario": "s5-interrupted-loads",
+      "frame": 40,
+      "reason": [
+        1,
+        3
+      ],
+      "sticky_reason": [
+        7,
+        0
+      ],
+      "outside_reason_mask": "0x0"
+    },
+    {
+      "scenario": "s6-busy-run",
+      "frame": 27,
+      "reason": [
+        1,
+        3
+      ],
+      "sticky_reason": [
+        11,
+        0
+      ],
+      "outside_reason_mask": "0x0"
+    },
+    {
+      "scenario": "s6-busy-run",
+      "frame": 50,
+      "reason": [
+        1,
+        3
+      ],
+      "sticky_reason": [
+        11,
+        0
+      ],
+      "outside_reason_mask": "0x0"
+    }
+  ],
+  "baseline_native_log_sha256": {
+    "s1-forward-sweep": "3f60a6966b366744cde832d83558145902d3bde71f727de116ec5c8f7c187beb",
+    "s2-reverse-sweep": "b6fe2ea2cd24f6a88f8ada9059e5abdfff558e930b11b431b6955007eabd2e91",
+    "s3-full-baseline": "e3a02dc04fed5775e4f3b10ad46e0443adbc6249bd82e7d726110600ba07738f",
+    "s4-invalid-requests": "da955a5410751ccca3edb6ec90abcbc660a22866af0ded2fdc42c98310c79d36",
+    "s5-interrupted-loads": "ec4d86d882400e60d56bce48a52d23efa35db8f030589530caba12ed064261f8",
+    "s6-busy-run": "728b9a616a7d0508b2489a2321338be3cfd33c8db2e1b56c2c66df67ec492bb5"
+  },
+  "limits": "20 s per invocation, 512 MiB virtual memory, no parallel simulator jobs, no waveforms; checked FRAME records not whole logs"
+}

@@ -937,3 +937,11 @@ Owner explicitly authorized the recommended separate corrected version and tests
 ## 2026-11-22T10:52:03Z — D07-separate-candidate-v1
 
 D07: separate RTL candidate implemented and tested. Four reset/lockout sequences, eight STOP collision groups and one 70-frame three-protocol switching regression passed; both deliberate regressions detected. Baseline 57c21a7 unchanged. No mapping, re-freeze, release or status change. Evidence: `evidence/G5/d07-candidate-v1/report.md`.
+
+## 2026-11-22T10:54:43Z — D07-candidate-v1-G404-replay-start
+
+Replay the five remaining G4.04 scenarios on candidate 27a4448, serial bounded digital simulation only, unchanged independent checker and scenario inputs. Record exact identities and any failures. No RTL or frozen edits, no gate or release authority.
+
+## 2026-11-22T10:56:57Z — D07-candidate-v1-G404-replay
+
+Candidate 27a4448 passes remaining five G4.04 scenarios (550 frames/22 terminals); with the prior s1 result: 6/6, 620 frames/25 terminals, zero bad response CRCs. All 28 differing FRAME records versus B17 were STATUS reason fields only. No design/constant, baseline or release change. Evidence: `evidence/G5/d07-candidate-v1/g404-replay/report.md`.

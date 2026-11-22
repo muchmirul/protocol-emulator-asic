@@ -1750,3 +1750,7 @@ Owner approval scope: advisor checklist at `faa24c3`; evidence-only work, no rel
 ## 2026-11-22T07:56:55Z — G5.04 erratum and G5.02 delta cross-reference (G5-20261122-reporting-erratum)
 
 Append-only corrections: (1) SPI wrong-edge sensitivity did not alter CS, SCK or terminal state; host READ-RX bytes changed and output 128..143 became 192..199 (restored state exactly). (2) retained 16 CS windows remains a separate fact. (3) G5.02 delta cross-reference names fetch-span and stopped-clock as boundary limits. See `evidence/tracking/g5-g504-reporting-erratum-2026-11-22/report.md` and `evidence/G5/g502-formal-2026-11-19/review-2026-11-21/delta-crossreference-2026-11-22.md`. No gate advanced.
+
+## 2026-11-22T10:54:43Z — D07-session-handoffs-de1dec56
+
+On resumption, session 01a1be9e-3365-7110-88b3-f11dee226227 JSONL confirms compaction(s) e5daf4db at 2026-11-22T07:28:19.574Z, 43c9edf4 at 2026-11-22T10:26:05.216Z, de1dec56 at 2026-11-22T10:53:59.077Z. The latest handoff retained the separate candidate and digital-only scope. Git 86aaafc contains the candidate tracking receipt. This records continuity only, not new engineering results.
