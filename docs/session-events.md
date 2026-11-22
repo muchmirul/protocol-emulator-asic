@@ -1725,3 +1725,8 @@ An exposed `[self-refinement]` applied-edit notice records local prompt `asic-qw
 
 Two advisors (`advisor-owner-blockers`, `advisor-next-steps`) agree: D07 A/B/C, G5.02 fallback sign-off, G5.05 selection, fault-image-valid, G3 CD-1/CD-2, and post-freeze host authorization are owner-only. File receipts under `/tmp/g502-advisor-13oe4ssf/`. G5.04 fetch-span does not close any gate. No gate, status or contract changed; baseline frozen at `57c21a7`.
 
+
+
+## 2026-11-22T03:29:28Z — Advisor reply and session events (G5-20261122-session-event-reconciliation)
+
+See `evidence/tracking/g5-d07-advisor-handoff-2026-11-22/report.md` for seven observed compactions, two paired refinement notices and the advisor reply, indexed by session record: `d4e34628`, `dde643d6`, `22dbf6d0`, `00d7db43`, `382c6666`, `f1599375`, `434b61e5`, `61df0ad6`, `401fc566`, `352dec6f`, `aef0c093`, `597627ce`. Inkling saved default is 197,000, not a verified live-session cap. No project or release decision.

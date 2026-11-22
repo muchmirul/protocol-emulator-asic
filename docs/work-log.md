@@ -2385,3 +2385,13 @@ Record the delegated G5.02 fallback as a choice of method, not a formal PASS. Pu
 ## 2026-11-21T17:53:53Z — Advisory receipt: remaining items are owner-only
 
 Two read-only advisors confirmed the same six open items (D07 A/B/C, G5.05 hold-out selection, G5.02 fallback sign-off, fault-image-valid, G3 CD-1/CD-2, correct post-freeze host authorization). No item is agent-decidable. G5.04 fetch-span kills one unit-level bounds mutant only. Advisor reports preserved under `/tmp/g502-advisor-13oe4ssf/`. Repo clean; no status, gate or contract changed.
+
+
+## 2026-11-22T03:27:21Z — D07 advisory handoff in flight (G5-20261122-d07-advisor-handoff-start)
+
+Reconcile the completed fallback and stopped-clock inspection at `d406b0a`, the earlier advisory checkpoint `af00cf8`, and the separately received advisor reply. Reconcile exposed session events. Tracking and evidence request only; no RTL edit, heavy run, owner decision, or gate change.
+
+
+## 2026-11-22T03:29:28Z — D07 advisory handoff (G5-20261122-d07-advisor-handoff-complete)
+
+See `evidence/tracking/g5-d07-advisor-handoff-2026-11-22/report.md`. The advisor identified the immediate evidence request: exact shuttle/slot and board revisions, selector/pad-enable wiring, and clock/reset/reselection sequence. Release remains on hold until isolation and no old RUN resume can be established. G5.02 scoped method already chosen; formal inconclusive, gate review pending. G5.04 open; defer G5.05 selection. No new test, owner decision, design change, gate/status change or push.

@@ -881,3 +881,13 @@ Capped unit replay and one scratch comparison removal. Preserve B17; no heavy jo
 ## 2026-11-21T17:31:40Z — G5.02 fallback and D07 platform check in flight
 
 Record the delegated G5.02 fallback as a choice of method, not a formal PASS. Pursue D07 option A on frozen B17: trace the integration boundary and test reset/deselect during a halted user clock, with a sampled-reset control. Small isolated simulation only; no heavy job or hardware change.
+
+
+## 2026-11-22T03:27:21Z — D07 advisory handoff in flight (G5-20261122-d07-advisor-handoff-start)
+
+Reconcile the completed fallback and stopped-clock inspection at `d406b0a`, the earlier advisory checkpoint `af00cf8`, and the separately received advisor reply. Reconcile exposed session events. Tracking and evidence request only; no RTL edit, heavy run, owner decision, or gate change.
+
+
+## 2026-11-22T03:29:28Z — D07 advisory handoff (G5-20261122-d07-advisor-handoff-complete)
+
+See `evidence/tracking/g5-d07-advisor-handoff-2026-11-22/report.md`. The advisor identified the immediate evidence request: exact shuttle/slot and board revisions, selector/pad-enable wiring, and clock/reset/reselection sequence. Release remains on hold until isolation and no old RUN resume can be established. G5.02 scoped method already chosen; formal inconclusive, gate review pending. G5.04 open; defer G5.05 selection. No new test, owner decision, design change, gate/status change or push.
