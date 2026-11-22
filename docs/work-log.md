@@ -2497,3 +2497,7 @@ Test retained SPI0 loopback image with TX count 16 and short RX capacity, recove
 ## 2026-11-22T11:19:10Z — D07-v1-RX-overflow-prefix
 
 Four SPI loopback runs on 27a4448: RX capacities 0/1/15 faulted on the first excess byte with reason 17, 16 completed normally. Only completed bytes were returned, with no RAM read past the initialized prefix. FAULT still advertised image-valid. Additional failure: RECOVER cleared core buffer metadata but EMPTY STATUS kept old initialized TX count and armed RX capacity (16/15 after clean FAULT; 16/16 after clean DONE). Old READ_RX correctly rejected. Added separate-candidate owner decision for four findings; no RTL, constants or gates changed. Evidence: `evidence/G5/d07-candidate-v1/rx-overflow-prefix/report.md`.
+
+## 2026-11-22T11:19:40Z — D07-v1-RX-overflow-prefix-publication
+
+Result `742e7e0` published and read back on d07, g504, history. Publication errors: none. Receipt: `evidence/G5/d07-candidate-v1/rx-overflow-prefix/tracking-receipt.json`. Local Git only; no push or change to task state.
