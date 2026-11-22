@@ -921,3 +921,11 @@ Owner approval scope: advisor checklist at `faa24c3`; evidence-only work, no rel
 ## 2026-11-22T07:56:55Z — G5.04 erratum and G5.02 delta cross-reference (G5-20261122-reporting-erratum)
 
 Append-only corrections: (1) SPI wrong-edge sensitivity did not alter CS, SCK or terminal state; host READ-RX bytes changed and output 128..143 became 192..199 (restored state exactly). (2) retained 16 CS windows remains a separate fact. (3) G5.02 delta cross-reference names fetch-span and stopped-clock as boundary limits. See `evidence/tracking/g5-g504-reporting-erratum-2026-11-22/report.md` and `evidence/G5/g502-formal-2026-11-19/review-2026-11-21/delta-crossreference-2026-11-22.md`. No gate advanced.
+
+## 2026-11-22T10:38:05+00:00 — D07-public-platform-and-module-oracles-20261122-start
+
+Scope: owner asked to search the Internet and use another approach if it cannot identify the target. Direct-source review begun; prepare a board-independent module acceptance plan, not an RTL change or D07 disposition.
+
+## 2026-11-22T10:39:16+00:00 — D07-public-platform-and-module-oracles-20261122
+
+Online organizer + Tiny Tapeout sources explicitly say deselection powers down the design and requires reload. No public B17 slot binding found; selected reset with stopped clock and sampled STOP remain module discrepancies, not board claims. Board-independent corrective brief and acceptance criteria prepared with advisor; not implemented/tested, no release. Evidence: evidence/G5/g503-cdc-2026-11-21/public-platform-2026-11-22/report.md.

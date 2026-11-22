@@ -1,0 +1,14 @@
+# D07 — what the public target contract tells us, and what it does not
+
+Owner requested internet research and an alternate approach. Baseline B17 `57c21a7` remains unchanged. See [source URLs, verbatim excerpts and retrieval results](sources.json). On the official Jane Street FAQ and Tiny Tapeout competition page, deselection powers the design down and the host must reload the program. Reset is still required to establish known state after power-up. The public schedule selects winners after submission. A pre-assigned physical slot is not listed as a submission prerequisite. The linked ETR page supplies public board schematics, not a B17 pin-to-pad binding. When checked, the IHP 27a staging repository returned HTTP 409, “Git Repository is empty.” Generic multiplexer RTL and a factory-test project are not a B17 installation. No claim is made that private records do not exist.
+
+| Question | Result and boundary |
+|---|---|
+| Must the host reload after full deselection? | **Supported** by organizer/platform docs. The retained-register forbidden-reselect simulation is a digital robustness check, not evidence that a powered-down chip resumes. Do not model power cycling as zero-initializing flops. |
+| Are actual physical pads isolated throughout deselection and while still selected under reset, without a user clock? | **Unknown** for an installed B17. Steady-state power loss does not specify transition timing or isolation under selected reset. |
+| Does the frozen module stop driving on selected reset with zero clock edges? | **Contradicted** at the digital interface in the recorded test: host handshake/RUN zero but `uio_oe=01` after 1 µs; OE zero only on reset edge 2. No pad measurement. |
+| Is physical STOP effective at B17's outputs on its first sampled edge? | **Contradicted** for OE in the separate running-clock test (`01` after edge 1, `00` after edge 2). The FAQ does not alter STOP priority. Suppression of every other possible simultaneous side effect has not been shown. |
+
+**Change of approach:** do not wait for a board number to resolve module-level behavior. See [board-independent correction and acceptance plan](candidate-brief.md), reviewed by a separate advisor. Use module pins, validity and actual commit strobes as the oracle; check reset-without-clock, reselect without a new session, and first-edge physical STOP against normal controls. Keep CRC-validated framed STOP separate. This is a design brief, not a new implementation or test result. If implementation is authorized, make a separate candidate, do not edit the frozen tag, and later requalify the changed design. Silicon/board qualification remains separate. No changed constants, heavy runs, push, or gate approval.
+
+Retained digital evidence (no rerun): [zero-edge log](../stopped-clock-2026-11-21/native-attempt1.log), [separate edge log](../release-edges.log), [D07 proposal](../d07-reset-stop-2026-11-21/proposal.md).
