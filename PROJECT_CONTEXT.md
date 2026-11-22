@@ -906,3 +906,8 @@ Check the 140 input/evidence entries in the historical G4.07 scope, resolve deck
 ## 2026-11-22T04:02:53Z — Freeze integrity audited (G5-20261122-freeze-integrity-result)
 
 `evidence/tracking/g5-freeze-integrity-2026-11-22/report.md` and `audit.json`: 140/140 historical artifact entries matched; 94 repo paths unchanged from the tag. The draft sidecar's review-record hash identifies the pre-addendum blob, not the current append-only file. Nine mapped metadata rows agree with the retained run receipt, not a new run. No local job detected or launched. No gate, design or owner decision changed. D07 platform evidence remains the next input; release stays held.
+
+
+## 2026-11-22T07:17:31Z — Advisor approval recorded (G5-20261122-advisor-approval-faa24c3)
+
+Owner approval scope: advisor checklist at `faa24c3`; evidence-only work, no release and no gate sign-off. See `evidence/tracking/g5-advisor-approval-2026-11-22/report.md` and carried-forward blockers/G5.04 gaps. No gate/status/contract/design change.

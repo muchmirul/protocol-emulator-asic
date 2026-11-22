@@ -1735,3 +1735,8 @@ See `evidence/tracking/g5-d07-advisor-handoff-2026-11-22/report.md` for seven ob
 ## 2026-11-22T03:54:31Z — Observed resume compaction (G5-20261122-compaction-47a3927f)
 
 Saved session record `47a3927f` (2026-11-22T03:51:46.221Z) reports 138,041 tokens before compaction. The retained handoff was checked against `ce81dfb`; no cap or model change inferred. See `evidence/tracking/g5-resume-checkpoint-2026-11-22/report.md`.
+
+
+## 2026-11-22T07:17:31Z — Advisor approval recorded (G5-20261122-advisor-approval-faa24c3)
+
+Owner approval scope: advisor checklist at `faa24c3`; evidence-only work, no release and no gate sign-off. See `evidence/tracking/g5-advisor-approval-2026-11-22/report.md` and carried-forward blockers/G5.04 gaps. No gate/status/contract/design change.
