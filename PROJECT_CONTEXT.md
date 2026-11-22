@@ -989,3 +989,11 @@ Test retained SPI0 loopback image with TX count 16 and short RX capacity, recove
 ## 2026-11-22T11:19:10Z — D07-v1-RX-overflow-prefix
 
 Four SPI loopback runs on 27a4448: RX capacities 0/1/15 faulted on the first excess byte with reason 17, 16 completed normally. Only completed bytes were returned, with no RAM read past the initialized prefix. FAULT still advertised image-valid. Additional failure: RECOVER cleared core buffer metadata but EMPTY STATUS kept old initialized TX count and armed RX capacity (16/15 after clean FAULT; 16/16 after clean DONE). Old READ_RX correctly rejected. Added separate-candidate owner decision for four findings; no RTL, constants or gates changed. Evidence: `evidence/G5/d07-candidate-v1/rx-overflow-prefix/report.md`.
+
+## 2026-11-22T11:21:02Z — D07-watchdog-fault-priority-boundary-start
+
+Check exact digital watchdog comparator and priority against a genuine RX overflow and sampled physical STOP in bounded D07-v1 simulation. Synthetic counter precondition in bench only, no full 2M replay, product edits, new clocks/constants, formal or physical work. Run unchanged and scratch disabled-watchdog mutant with negative controls. Owner decisions remain open.
+
+## 2026-11-22T11:23:21Z — D07-watchdog-fault-priority-boundary
+
+27a4448: five bounded watchdog/RX overflow/physical STOP priority cases passed. At tick 2,000,000 watchdog reason 10 beat real RX overflow 17; one tick earlier 17 won; physical STOP yielded 03 over both. Disabling watchdog in scratch failed two relevant cases and left three controls unchanged. Testbench deposited the counter near deadline, not a 2M-clock run or proof. Known FAULT/image-valid discrepancy remains. No product or gate change. Evidence: `evidence/G5/d07-candidate-v1/watchdog-priority/report.md`.

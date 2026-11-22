@@ -1,0 +1,11 @@
+--- a/candidates/d07-v1/src/g2_c128.sv
++++ b/candidates/d07-v1/src/g2_c128.sv
+@@ -358,7 +358,7 @@
+   if(running&&((limit_valid&&Now>={1'b0,L})||gate_expired))
+    if(independent_reason==0||(wait_busy_reason?8'h12:8'h11)<independent_reason)
+     independent_reason=wait_busy_reason?8'h12:8'h11;
+-  if(running&&Now>=22'd2000000) independent_reason=8'h10;
++  // Test-only mutation: suppress the independent run watchdog.
+   reject_reason=independent_reason;
+   if(fetch_reject&&(reject_reason==0||reject_reason>(running?8'h14:8'h13)))
+    reject_reason=running?8'h14:8'h13;

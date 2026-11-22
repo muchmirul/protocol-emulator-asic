@@ -1,0 +1,118 @@
+{
+  "source_rev": "27a4448",
+  "source_sha256": {
+    "tt_um_g3_c128_256.v": "d205a9e07bcdcb10cbcb5b8ca8a1858bf57e0c98105be934d1c06a2e6b26a751",
+    "g303_nibble_host.sv": "20f18bc4dba18f2fb4cf54fea518f7ffaab021c18ad29dfa3bbcc79b0d9f9a41",
+    "g2_c128.sv": "9f42798685a98b57e895612a2123b01f618f7c4320a5ab7bee503666dd512f5b",
+    "g2_record_fetch.sv": "c643205ed7fe85873466a24a195c689a8c681b81aa7c9935f0e1a3567c76a5e8",
+    "g2_ac_scalar_decode.sv": "a7c3c95166c83d1dea9d067e2cadf1fdf7cc4369b8b5f895196ae9c62394b7e4",
+    "g2_ac_serial_payload.sv": "647f631c7a39e278e787f81fd95ab49093946767b72924be250293c6135acf84",
+    "g2_ac_pins.sv": "00c2aee19a1d8e23af1893825e36dc217cda977d7ff1d99c5d750587029d19f4"
+  },
+  "bench": {
+    "watchdog_tb.sv": "e677c2114b7da5e2a952780707965fbcee21fac7d38128bbf6ba3d9b5d610380"
+  },
+  "compiler": "Icarus Verilog version 12.0 (stable) ()\nIcarus Verilog runtime version 12.0 (stable) ()",
+  "scope": "No waveform or long-run qualification. All trials native Icarus, 20 s and 512 MiB per invocation; see exact commands. Clock 50 ns, unchanged threshold 2000000; only injected state variable run_ticks. CASE=1 no injection.",
+  "scenarios": {
+    "0": "no overflow, cross last two cycles under ordinary counter update after deposit",
+    "1": "natural overflow; no deposit",
+    "2": "watchdog + overflow",
+    "3": "physical STOP + watchdog + overflow",
+    "4": "one tick earlier + overflow"
+  },
+  "mutation": {
+    "original": "  if(running&&Now>=22'd2000000) independent_reason=8'h10;",
+    "replacement": "  // Test-only mutation: suppress the independent run watchdog.",
+    "before_sha256": "9f42798685a98b57e895612a2123b01f618f7c4320a5ab7bee503666dd512f5b",
+    "after_sha256": "4b0c2271a993e79c88da5fbae07eaca4f6f7008ae5e037b1125fe8ff3d580c69",
+    "applies_only_to": "scratch copy of g2_c128.sv",
+    "patch": "disable-watchdog.patch"
+  },
+  "runs": [
+    {
+      "label": "compile",
+      "command": "cd /home/dev/protocol-emulator-asic-qwen && ulimit -v 524288 && timeout 20s iverilog -g2012 -s watchdog_tb -o /tmp/d07-wd-priority-iyrvu37e/clean.vvp /home/dev/protocol-emulator-asic-qwen/evidence/G5/d07-candidate-v1/watchdog-priority/watchdog_tb.sv /home/dev/protocol-emulator-asic-qwen/candidates/d07-v1/src/tt_um_g3_c128_256.v /home/dev/protocol-emulator-asic-qwen/candidates/d07-v1/src/g303_nibble_host.sv /home/dev/protocol-emulator-asic-qwen/candidates/d07-v1/src/g2_c128.sv /home/dev/protocol-emulator-asic-qwen/candidates/d07-v1/src/g2_record_fetch.sv /home/dev/protocol-emulator-asic-qwen/candidates/d07-v1/src/g2_ac_scalar_decode.sv /home/dev/protocol-emulator-asic-qwen/candidates/d07-v1/src/g2_ac_serial_payload.sv /home/dev/protocol-emulator-asic-qwen/candidates/d07-v1/src/g2_ac_pins.sv > /home/dev/protocol-emulator-asic-qwen/evidence/G5/d07-candidate-v1/watchdog-priority/compile.log 2>&1",
+      "rc": 0,
+      "duration_s": 0.03051211399724707,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "case0",
+      "command": "cd /home/dev/protocol-emulator-asic-qwen && ulimit -v 524288 && timeout 20s vvp /tmp/d07-wd-priority-iyrvu37e/clean.vvp +CASE=0 > /home/dev/protocol-emulator-asic-qwen/evidence/G5/d07-candidate-v1/watchdog-priority/case0.log 2>&1",
+      "rc": 0,
+      "duration_s": 0.09394971199799329,
+      "log_sha256": "fc409047ab48811d1352b7ff418f3d2b8a3e69bd59da953dc657674ba71f7215"
+    },
+    {
+      "label": "case1",
+      "command": "cd /home/dev/protocol-emulator-asic-qwen && ulimit -v 524288 && timeout 20s vvp /tmp/d07-wd-priority-iyrvu37e/clean.vvp +CASE=1 > /home/dev/protocol-emulator-asic-qwen/evidence/G5/d07-candidate-v1/watchdog-priority/case1.log 2>&1",
+      "rc": 0,
+      "duration_s": 0.13217783899744973,
+      "log_sha256": "777f3277fe3c1348bb6566a866c56a181265a488a9ab6a94e75dda188e4f7c55"
+    },
+    {
+      "label": "case2",
+      "command": "cd /home/dev/protocol-emulator-asic-qwen && ulimit -v 524288 && timeout 20s vvp /tmp/d07-wd-priority-iyrvu37e/clean.vvp +CASE=2 > /home/dev/protocol-emulator-asic-qwen/evidence/G5/d07-candidate-v1/watchdog-priority/case2.log 2>&1",
+      "rc": 0,
+      "duration_s": 0.1320133459958015,
+      "log_sha256": "08bb3fc3c4786cff4958d5587e8ef97ce41bba922207ad0da4550a5fa2fa0433"
+    },
+    {
+      "label": "case3",
+      "command": "cd /home/dev/protocol-emulator-asic-qwen && ulimit -v 524288 && timeout 20s vvp /tmp/d07-wd-priority-iyrvu37e/clean.vvp +CASE=3 > /home/dev/protocol-emulator-asic-qwen/evidence/G5/d07-candidate-v1/watchdog-priority/case3.log 2>&1",
+      "rc": 0,
+      "duration_s": 0.1340863730001729,
+      "log_sha256": "5dd3bbd77dee3207705da61ee3dc857f91a0aecf1bea9d08068b9f82951f732f"
+    },
+    {
+      "label": "case4",
+      "command": "cd /home/dev/protocol-emulator-asic-qwen && ulimit -v 524288 && timeout 20s vvp /tmp/d07-wd-priority-iyrvu37e/clean.vvp +CASE=4 > /home/dev/protocol-emulator-asic-qwen/evidence/G5/d07-candidate-v1/watchdog-priority/case4.log 2>&1",
+      "rc": 0,
+      "duration_s": 0.1332994699914707,
+      "log_sha256": "bdf56fccef8435339cc996c2e5007728e0ff819792a1c026ff54380d0079beb3"
+    },
+    {
+      "label": "disabled-compile",
+      "command": "cd /home/dev/protocol-emulator-asic-qwen && ulimit -v 524288 && timeout 20s iverilog -g2012 -s watchdog_tb -o /tmp/d07-wd-priority-iyrvu37e/disabled.vvp /home/dev/protocol-emulator-asic-qwen/evidence/G5/d07-candidate-v1/watchdog-priority/watchdog_tb.sv /home/dev/protocol-emulator-asic-qwen/candidates/d07-v1/src/tt_um_g3_c128_256.v /home/dev/protocol-emulator-asic-qwen/candidates/d07-v1/src/g303_nibble_host.sv /tmp/d07-wd-priority-iyrvu37e/g2_c128.sv /home/dev/protocol-emulator-asic-qwen/candidates/d07-v1/src/g2_record_fetch.sv /home/dev/protocol-emulator-asic-qwen/candidates/d07-v1/src/g2_ac_scalar_decode.sv /home/dev/protocol-emulator-asic-qwen/candidates/d07-v1/src/g2_ac_serial_payload.sv /home/dev/protocol-emulator-asic-qwen/candidates/d07-v1/src/g2_ac_pins.sv > /home/dev/protocol-emulator-asic-qwen/evidence/G5/d07-candidate-v1/watchdog-priority/disabled-compile.log 2>&1",
+      "rc": 0,
+      "duration_s": 0.025179300995660014,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "disabled-case0",
+      "command": "cd /home/dev/protocol-emulator-asic-qwen && ulimit -v 524288 && timeout 20s vvp /tmp/d07-wd-priority-iyrvu37e/disabled.vvp +CASE=0 > /home/dev/protocol-emulator-asic-qwen/evidence/G5/d07-candidate-v1/watchdog-priority/disabled-case0.log 2>&1",
+      "rc": 1,
+      "duration_s": 0.10111868700187188,
+      "log_sha256": "c9bdecd6838db032b1419f653ad87af5ae286c15028ceca4c4d278e0ce6c0e03"
+    },
+    {
+      "label": "disabled-case1",
+      "command": "cd /home/dev/protocol-emulator-asic-qwen && ulimit -v 524288 && timeout 20s vvp /tmp/d07-wd-priority-iyrvu37e/disabled.vvp +CASE=1 > /home/dev/protocol-emulator-asic-qwen/evidence/G5/d07-candidate-v1/watchdog-priority/disabled-case1.log 2>&1",
+      "rc": 0,
+      "duration_s": 0.13531072599289473,
+      "log_sha256": "777f3277fe3c1348bb6566a866c56a181265a488a9ab6a94e75dda188e4f7c55"
+    },
+    {
+      "label": "disabled-case2",
+      "command": "cd /home/dev/protocol-emulator-asic-qwen && ulimit -v 524288 && timeout 20s vvp /tmp/d07-wd-priority-iyrvu37e/disabled.vvp +CASE=2 > /home/dev/protocol-emulator-asic-qwen/evidence/G5/d07-candidate-v1/watchdog-priority/disabled-case2.log 2>&1",
+      "rc": 1,
+      "duration_s": 0.1346994409977924,
+      "log_sha256": "76ae9f11c3b50ef49b4dde02c610f4e68db79994c808a812bbc7fecf98bc6942"
+    },
+    {
+      "label": "disabled-case3",
+      "command": "cd /home/dev/protocol-emulator-asic-qwen && ulimit -v 524288 && timeout 20s vvp /tmp/d07-wd-priority-iyrvu37e/disabled.vvp +CASE=3 > /home/dev/protocol-emulator-asic-qwen/evidence/G5/d07-candidate-v1/watchdog-priority/disabled-case3.log 2>&1",
+      "rc": 0,
+      "duration_s": 0.13585855400015134,
+      "log_sha256": "fa357b1a388977cded2c7aa0de0a6d81f1b5ee7c80f7e33fd2047f5e7b46a5f1"
+    },
+    {
+      "label": "disabled-case4",
+      "command": "cd /home/dev/protocol-emulator-asic-qwen && ulimit -v 524288 && timeout 20s vvp /tmp/d07-wd-priority-iyrvu37e/disabled.vvp +CASE=4 > /home/dev/protocol-emulator-asic-qwen/evidence/G5/d07-candidate-v1/watchdog-priority/disabled-case4.log 2>&1",
+      "rc": 0,
+      "duration_s": 0.13329360999341588,
+      "log_sha256": "bdf56fccef8435339cc996c2e5007728e0ff819792a1c026ff54380d0079beb3"
+    }
+  ]
+}
