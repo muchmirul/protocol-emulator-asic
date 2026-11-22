@@ -2605,3 +2605,11 @@ At three clocks, ACK at 20 ticks minus 1 ps passed; at exactly 20 ticks and 1 ps
 ## 2026-11-22T14:18:32Z — B17 read position: functional pass, pulse-width failure
 
 The constant-flag program returned both peer bytes in 36/36 transfers and stopped on the intended ninth in 9/9 refusal controls. All 981 reply CRCs were valid. Every two-byte trace missed three controller pulse-width guards; at exactly 3.45 µs the target also exceeded the project ACK-valid budget. A distinct SCL-marker trial had two period failures. Keep the original images and frozen B17. No gate advanced. Report: `evidence/G5/g504-sensitivity-2026-11-21/i2c-read-position/report.md`.
+
+## 2026-11-22T14:23:02Z — B17 pulse scheduling and refusal timing
+
+Try separate program-only phase scheduling and timing of all three refusal paths. Keep b242160 and prior controls intact. No RTL, physical claim, or gate transition.
+
+## 2026-11-22T14:52:47Z — B17 timed two-byte I²C read and refusal paths
+
+Stable-sample program: 36/36 two-byte reads and 9/9 refusals passed on the direct-input frozen top, with a matching registered matrix. In each matrix all 39 in-profile waveforms passed; the six 3.45 µs probes exceeded only the target ACK-valid budget. All 981 reply CRCs passed per matrix. A different fall-sampling mask image passed the same external tests but a probe found seven mismatched pin-source samples. No gate advanced. Report: `evidence/G5/g504-sensitivity-2026-11-21/i2c-phase-fit/report.md`.
