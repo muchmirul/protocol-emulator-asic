@@ -1,0 +1,37 @@
+{
+  "bench_sha256": "f065d072e1d7a7b237cda46107b4ef1524ce67d3c5208329c205b579869c5409",
+  "jobs": [
+    {
+      "args": [
+        "iverilog",
+        "-g2012",
+        "-s",
+        "tb",
+        "-o",
+        "sim.vvp",
+        "tb.sv",
+        "/home/dev/protocol-emulator-asic-qwen/candidates/d07-v2/src/g2_ac_pins.sv",
+        "/home/dev/protocol-emulator-asic-qwen/candidates/d07-v2/src/g2_ac_scalar_decode.sv",
+        "/home/dev/protocol-emulator-asic-qwen/candidates/d07-v2/src/g2_ac_serial_payload.sv",
+        "/home/dev/protocol-emulator-asic-qwen/candidates/d07-v2/src/g2_c128.sv",
+        "/home/dev/protocol-emulator-asic-qwen/candidates/d07-v2/src/g2_record_fetch.sv",
+        "/home/dev/protocol-emulator-asic-qwen/candidates/d07-v2/src/g303_nibble_host.sv",
+        "/home/dev/protocol-emulator-asic-qwen/candidates/d07-v2/src/tt_um_g3_c128_256.v"
+      ],
+      "log": "compile.log",
+      "rc": 0,
+      "seconds": 0.0472,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "args": [
+        "vvp",
+        "sim.vvp"
+      ],
+      "log": "native.log",
+      "rc": 0,
+      "seconds": 2.1458,
+      "sha256": "5d8542631102b15ccb116ac5f8f5b2acc69666546af4afe25306662c74a669ad"
+    }
+  ]
+}

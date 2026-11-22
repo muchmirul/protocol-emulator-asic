@@ -1,0 +1,10 @@
+Run ID / date: h1-uart-midrun / 2026-11-22T17:13:17.313294+00:00
+Requirements / test IDs: G5.01-H1 run_uart_tx
+Model revision: N/A (RTL simulation, model-first phase) | RTL revision: rtl/g303_nibble_host.sv sha256=5a3ece45a9954836cceaf5a3e72e8682db4b9483aa0121d9c33fe9b76351a2c6 | program hash: see scenario frames | config: scenarios/h1-uart-midrun.json
+Claim checked: model contract (B17 RTL behavior under legal/extreme stimulus)
+Tool versions: iverilog: Icarus Verilog version 12.0 (stable) () | seed: n/a | command: python3 tb/run_g501.py scenarios/h1-uart-midrun.json
+Environment and timing assumptions: tick-based, 1 tick = 1 core cycle (50 ns) at the 20.002 MHz model; peers share the clock; dual-drive = X = fail.
+Result: pass
+Coverage and excluded cases: family cases per design.md; phase-dur variants excluded (oracle semantics not pinned — recorded coverage hole)
+Artifacts / logs / waveform: out/h1-uart-midrun/native.log, out/h1-uart-midrun/trace.vcd, out/h1-uart-midrun/sim.vvp
+Reviewer / defects / disposition: AGENT SELF-REVIEW (qwen session) — disclosed per D05 closure rule; defects: none

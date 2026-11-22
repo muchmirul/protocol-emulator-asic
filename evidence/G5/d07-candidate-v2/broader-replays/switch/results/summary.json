@@ -1,0 +1,480 @@
+{
+  "cases": [
+    {
+      "case": "s1-forward-sweep",
+      "check_sha256": "c26de83abdc9496cd1301470918ec39ecca1cf389ef0ae1c6504da1800d1c431",
+      "compile_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "deltas": [],
+      "expected_internal_respend_deltas": 0,
+      "frames": 70,
+      "intentionally_bad_request_crc": 0,
+      "native_sha256": "c645b4aaa3eba03654cb03e123410a5642a2f0b57c4b7cd837f5732eaf963b1d",
+      "released_pin_probes": [
+        "p_uart",
+        "p_spi0",
+        "p_i2c"
+      ],
+      "response_crc_pass": 70,
+      "stimulus_frames": 70,
+      "terminals": [
+        {
+          "done": "1",
+          "fault": "0",
+          "kind": "uart_tx16",
+          "label": "run_uart",
+          "reason": "01",
+          "running": "0",
+          "rx": "0",
+          "ticks": "29113",
+          "tx": "16",
+          "wt": "29115"
+        },
+        {
+          "done": "1",
+          "fault": "0",
+          "kind": "spi0_16",
+          "label": "run_spi0",
+          "reason": "01",
+          "running": "0",
+          "rx": "16",
+          "ticks": "5049",
+          "tx": "16",
+          "wt": "5051"
+        },
+        {
+          "done": "1",
+          "fault": "0",
+          "kind": "i2c_w16_100",
+          "label": "run_i2c",
+          "reason": "01",
+          "running": "0",
+          "rx": "16",
+          "ticks": "27971",
+          "tx": "16",
+          "wt": "27973"
+        }
+      ],
+      "v1_equal_nonframe_events": 310,
+      "v1_native_sha256": "8b9e329e3f391b5f18e3f5a18f876ac41979f6dcaff5ea462c437ca622470506",
+      "verdict": "PASS"
+    },
+    {
+      "case": "s2-reverse-sweep",
+      "check_sha256": "c26de83abdc9496cd1301470918ec39ecca1cf389ef0ae1c6504da1800d1c431",
+      "compile_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "deltas": [],
+      "expected_internal_respend_deltas": 0,
+      "frames": 70,
+      "intentionally_bad_request_crc": 0,
+      "native_sha256": "0031b4a08498f2e8894e18e06808c5b6f193dea36172d10783f566e4f1a5e0b2",
+      "released_pin_probes": [
+        "p_i2c",
+        "p_spi0",
+        "p_uart"
+      ],
+      "response_crc_pass": 70,
+      "stimulus_frames": 70,
+      "terminals": [
+        {
+          "done": "1",
+          "fault": "0",
+          "kind": "i2c_w16_100",
+          "label": "run_i2c",
+          "reason": "01",
+          "running": "0",
+          "rx": "16",
+          "ticks": "27971",
+          "tx": "16",
+          "wt": "27973"
+        },
+        {
+          "done": "1",
+          "fault": "0",
+          "kind": "spi0_16",
+          "label": "run_spi0",
+          "reason": "01",
+          "running": "0",
+          "rx": "16",
+          "ticks": "5049",
+          "tx": "16",
+          "wt": "5051"
+        },
+        {
+          "done": "1",
+          "fault": "0",
+          "kind": "uart_tx16",
+          "label": "run_uart",
+          "reason": "01",
+          "running": "0",
+          "rx": "0",
+          "ticks": "29113",
+          "tx": "16",
+          "wt": "29115"
+        }
+      ],
+      "v1_equal_nonframe_events": 310,
+      "v1_native_sha256": "c3968750058bc26dc92863b8ba4f00bc8f1b12425452d2be1d3d73086d63d21a",
+      "verdict": "PASS"
+    },
+    {
+      "case": "s3-full-baseline",
+      "check_sha256": "c26de83abdc9496cd1301470918ec39ecca1cf389ef0ae1c6504da1800d1c431",
+      "compile_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "deltas": [
+        {
+          "change": "RECOVER clears armed TX 2->0",
+          "frame": 243,
+          "v1": "0100000000000020000000000000000000000000000000",
+          "v2": "0100000000000000000000000000000000000000000000"
+        }
+      ],
+      "expected_internal_respend_deltas": 19,
+      "frames": 332,
+      "intentionally_bad_request_crc": 0,
+      "native_sha256": "7d93ec33c98c197d2ec1fd6027053911a038a1a962ffd8812e6399e7582654ab",
+      "released_pin_probes": [
+        "p_uart_tx",
+        "p_uart_rx",
+        "p_spi0",
+        "p_spi1",
+        "p_spi2",
+        "p_spi3",
+        "p_i2c_w100",
+        "p_i2c_w400",
+        "p_i2c_rs",
+        "p_i2c_st",
+        "p_sto_fault",
+        "p_sto_recover",
+        "p_i2cack",
+        "p_i2cnk",
+        "p_i2c_r100",
+        "p_i2c_r400"
+      ],
+      "response_crc_pass": 332,
+      "stimulus_frames": 332,
+      "terminals": [
+        {
+          "done": "1",
+          "fault": "0",
+          "kind": "uart_tx16",
+          "label": "run_uart_tx",
+          "reason": "01",
+          "running": "0",
+          "rx": "0",
+          "ticks": "29113",
+          "tx": "16",
+          "wt": "29115"
+        },
+        {
+          "done": "1",
+          "fault": "0",
+          "kind": "uart_rx16",
+          "label": "run_uart_rx",
+          "reason": "01",
+          "running": "0",
+          "rx": "16",
+          "ticks": "28084",
+          "tx": "0",
+          "wt": "28086"
+        },
+        {
+          "done": "1",
+          "fault": "0",
+          "kind": "spi0_16",
+          "label": "run_spi0",
+          "reason": "01",
+          "running": "0",
+          "rx": "16",
+          "ticks": "5049",
+          "tx": "16",
+          "wt": "5051"
+        },
+        {
+          "done": "1",
+          "fault": "0",
+          "kind": "spi1_16",
+          "label": "run_spi1",
+          "reason": "01",
+          "running": "0",
+          "rx": "16",
+          "ticks": "5049",
+          "tx": "16",
+          "wt": "5051"
+        },
+        {
+          "done": "1",
+          "fault": "0",
+          "kind": "spi2_16",
+          "label": "run_spi2",
+          "reason": "01",
+          "running": "0",
+          "rx": "16",
+          "ticks": "5353",
+          "tx": "16",
+          "wt": "5355"
+        },
+        {
+          "done": "1",
+          "fault": "0",
+          "kind": "spi3_16",
+          "label": "run_spi3",
+          "reason": "01",
+          "running": "0",
+          "rx": "16",
+          "ticks": "5049",
+          "tx": "16",
+          "wt": "5051"
+        },
+        {
+          "done": "1",
+          "fault": "0",
+          "kind": "i2c_w16_100",
+          "label": "run_i2c_w100",
+          "reason": "01",
+          "running": "0",
+          "rx": "16",
+          "ticks": "27971",
+          "tx": "16",
+          "wt": "27973"
+        },
+        {
+          "done": "1",
+          "fault": "0",
+          "kind": "i2c_w16_400",
+          "label": "run_i2c_w400",
+          "reason": "01",
+          "running": "0",
+          "rx": "16",
+          "ticks": "8771",
+          "tx": "16",
+          "wt": "8773"
+        },
+        {
+          "done": "1",
+          "fault": "0",
+          "kind": "i2c_rs",
+          "label": "run_i2c_rs",
+          "reason": "01",
+          "running": "0",
+          "rx": "0",
+          "ticks": "3499",
+          "tx": "2",
+          "wt": "3501"
+        },
+        {
+          "done": "1",
+          "fault": "0",
+          "kind": "i2c_stretch_ok",
+          "label": "run_i2c_st",
+          "reason": "01",
+          "running": "0",
+          "rx": "0",
+          "ticks": "1521",
+          "tx": "2",
+          "wt": "1523"
+        },
+        {
+          "done": "0",
+          "fault": "1",
+          "kind": "i2c_stretch_to",
+          "label": "run_i2c_sto",
+          "reason": "11",
+          "running": "0",
+          "rx": "0",
+          "ticks": "100000",
+          "tx": "1",
+          "wt": "100002"
+        },
+        {
+          "done": "1",
+          "fault": "0",
+          "kind": "i2cack",
+          "label": "run_i2cack",
+          "reason": "01",
+          "running": "0",
+          "rx": "0",
+          "ticks": "676",
+          "tx": "1",
+          "wt": "678"
+        },
+        {
+          "done": "1",
+          "fault": "0",
+          "kind": "i2cnk",
+          "label": "run_i2cnk",
+          "reason": "02",
+          "running": "0",
+          "rx": "0",
+          "ticks": "596",
+          "tx": "1",
+          "wt": "598"
+        },
+        {
+          "done": "1",
+          "fault": "0",
+          "kind": "i2c_r16_100",
+          "label": "run_i2c_r100",
+          "reason": "01",
+          "running": "0",
+          "rx": "16",
+          "ticks": "27654",
+          "tx": "0",
+          "wt": "27656"
+        },
+        {
+          "done": "1",
+          "fault": "0",
+          "kind": "i2c_r16_400",
+          "label": "run_i2c_r400",
+          "reason": "01",
+          "running": "0",
+          "rx": "16",
+          "ticks": "8454",
+          "tx": "0",
+          "wt": "8456"
+        }
+      ],
+      "v1_equal_nonframe_events": 1497,
+      "v1_native_sha256": "0001799d0561270eb3659f85021519b96e55cca7f16fc6ca07917bec41ae6211",
+      "verdict": "PASS"
+    },
+    {
+      "case": "s4-invalid-requests",
+      "check_sha256": "c26de83abdc9496cd1301470918ec39ecca1cf389ef0ae1c6504da1800d1c431",
+      "compile_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "deltas": [
+        {
+          "change": "RECOVER clears armed TX and RX 16->0",
+          "frame": 32,
+          "v1": "0100000000000000010400000000000000000000000000",
+          "v2": "0100000000000000000000000000000000000000000000"
+        }
+      ],
+      "expected_internal_respend_deltas": 20,
+      "frames": 56,
+      "intentionally_bad_request_crc": 1,
+      "native_sha256": "5d8542631102b15ccb116ac5f8f5b2acc69666546af4afe25306662c74a669ad",
+      "released_pin_probes": [
+        "p_badcrc",
+        "p_ooo",
+        "p_recover",
+        "p_final"
+      ],
+      "response_crc_pass": 56,
+      "stimulus_frames": 56,
+      "terminals": [
+        {
+          "done": "1",
+          "fault": "0",
+          "kind": "uart_tx16",
+          "label": "run_valid",
+          "reason": "01",
+          "running": "0",
+          "rx": "0",
+          "ticks": "29113",
+          "tx": "16",
+          "wt": "29064"
+        }
+      ],
+      "v1_equal_nonframe_events": 80,
+      "v1_native_sha256": "f960568bd0124673f82b580f8d5776962e78b7305f5adc3c7a80da7569f6527e",
+      "verdict": "PASS"
+    },
+    {
+      "case": "s5-interrupted-loads",
+      "check_sha256": "c26de83abdc9496cd1301470918ec39ecca1cf389ef0ae1c6504da1800d1c431",
+      "compile_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "deltas": [
+        {
+          "change": "incomplete COMMIT: reason 00->19, sticky 07 retained",
+          "frame": 15,
+          "v1": "4800700000000200000000000000000000000000000000",
+          "v2": "4890710000000200000000000000000000000000000000"
+        }
+      ],
+      "expected_internal_respend_deltas": 2,
+      "frames": 41,
+      "intentionally_bad_request_crc": 0,
+      "native_sha256": "b1f73a6fb1d5c43a8b9b1da737e077e80bce2fce477650a338a920dcd6836f5a",
+      "released_pin_probes": [
+        "p_reset",
+        "p_ep1",
+        "p_ep2",
+        "p_rec",
+        "p_i2c"
+      ],
+      "response_crc_pass": 41,
+      "stimulus_frames": 41,
+      "terminals": [
+        {
+          "done": "1",
+          "fault": "0",
+          "kind": "i2c_w16_100",
+          "label": "run_i2c",
+          "reason": "01",
+          "running": "0",
+          "rx": "16",
+          "ticks": "27971",
+          "tx": "16",
+          "wt": "27973"
+        }
+      ],
+      "v1_equal_nonframe_events": 86,
+      "v1_native_sha256": "7e862ab201dff1cf06571928ec7da584e1bb4543fefda2cbd1b5b1bb597f80da",
+      "verdict": "PASS"
+    },
+    {
+      "case": "s6-busy-run",
+      "check_sha256": "c26de83abdc9496cd1301470918ec39ecca1cf389ef0ae1c6504da1800d1c431",
+      "compile_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "deltas": [],
+      "expected_internal_respend_deltas": 0,
+      "frames": 51,
+      "intentionally_bad_request_crc": 0,
+      "native_sha256": "47d2679eb44bc76885f9d75a3f22f6442573fe2c688e2701df93eb7031a8e785",
+      "released_pin_probes": [
+        "p_i2c",
+        "p_spi0"
+      ],
+      "response_crc_pass": 51,
+      "stimulus_frames": 51,
+      "terminals": [
+        {
+          "done": "1",
+          "fault": "0",
+          "kind": "i2c_w16_100",
+          "label": "run_i2c",
+          "reason": "01",
+          "running": "0",
+          "rx": "16",
+          "ticks": "27971",
+          "tx": "16",
+          "wt": "27833"
+        },
+        {
+          "done": "1",
+          "fault": "0",
+          "kind": "spi0_16",
+          "label": "run_spi0",
+          "reason": "01",
+          "running": "0",
+          "rx": "16",
+          "ticks": "5049",
+          "tx": "16",
+          "wt": "5051"
+        }
+      ],
+      "v1_equal_nonframe_events": 271,
+      "v1_native_sha256": "a628c85acc3e8aa07f8c4595342702b09b5514a8e196788483ead3e219ac150f",
+      "verdict": "PASS"
+    }
+  ],
+  "expected_frame_deltas": 3,
+  "frames": 620,
+  "intentionally_bad_request_crc": 1,
+  "passed": 6,
+  "released_pin_probes": 33,
+  "response_crc_pass": 620,
+  "terminals": 25,
+  "verdict": "PASS"
+}

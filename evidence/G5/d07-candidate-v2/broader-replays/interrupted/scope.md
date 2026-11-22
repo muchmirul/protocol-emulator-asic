@@ -1,0 +1,1 @@
+In flight: D07-v2 ffe5f64 scratch-only replay, five selected G5.01 legacy fixtures and paired post-START from D07-v1. No repository/RTL edits. Serialize through shared native.lock, 20s and 512 MiB per invocation. Stop at discrepancy. Parent coordinates tracker.
