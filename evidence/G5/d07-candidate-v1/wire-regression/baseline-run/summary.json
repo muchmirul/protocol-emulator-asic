@@ -1,0 +1,125 @@
+{
+  "sha256": {
+    "tt_um_g3_c128_256.v": "d205a9e07bcdcb10cbcb5b8ca8a1858bf57e0c98105be934d1c06a2e6b26a751",
+    "g303_nibble_host.sv": "20f18bc4dba18f2fb4cf54fea518f7ffaab021c18ad29dfa3bbcc79b0d9f9a41",
+    "g2_c128.sv": "9f42798685a98b57e895612a2123b01f618f7c4320a5ab7bee503666dd512f5b",
+    "g2_record_fetch.sv": "c643205ed7fe85873466a24a195c689a8c681b81aa7c9935f0e1a3567c76a5e8",
+    "g2_ac_scalar_decode.sv": "a7c3c95166c83d1dea9d067e2cadf1fdf7cc4369b8b5f895196ae9c62394b7e4",
+    "g2_ac_serial_payload.sv": "647f631c7a39e278e787f81fd95ab49093946767b72924be250293c6135acf84",
+    "g2_ac_pins.sv": "00c2aee19a1d8e23af1893825e36dc217cda977d7ff1d99c5d750587029d19f4",
+    "wire_tb.sv": "7ce07bcf3ed789d6419e73fa6146122bbffc1bfe101c890b750da6d3686e1508",
+    "run.py": "69fe49a5eb446982055e4494a715a54430c55b003ee126232ab4734a06599610"
+  },
+  "results": {
+    "compile": {
+      "argv": [
+        "iverilog",
+        "-g2012",
+        "-s",
+        "wire_tb",
+        "-o",
+        "/tmp/tmpvfve0w7o/wire.vvp",
+        "/home/dev/protocol-emulator-asic-qwen/evidence/G5/d07-candidate-v1/wire-regression/wire_tb.sv",
+        "/home/dev/protocol-emulator-asic-qwen/candidates/d07-v1/src/tt_um_g3_c128_256.v",
+        "/home/dev/protocol-emulator-asic-qwen/candidates/d07-v1/src/g303_nibble_host.sv",
+        "/home/dev/protocol-emulator-asic-qwen/candidates/d07-v1/src/g2_c128.sv",
+        "/home/dev/protocol-emulator-asic-qwen/candidates/d07-v1/src/g2_record_fetch.sv",
+        "/home/dev/protocol-emulator-asic-qwen/candidates/d07-v1/src/g2_ac_scalar_decode.sv",
+        "/home/dev/protocol-emulator-asic-qwen/candidates/d07-v1/src/g2_ac_serial_payload.sv",
+        "/home/dev/protocol-emulator-asic-qwen/candidates/d07-v1/src/g2_ac_pins.sv"
+      ],
+      "exit": 0,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "whole-row-entry0": {
+      "argv": [
+        "vvp",
+        "/tmp/tmpvfve0w7o/wire.vvp",
+        "+CASE=0"
+      ],
+      "exit": 1,
+      "log_sha256": "e402ca56fb8a7511fc76d73c5d697db9e55f0dbb43dee3a4275d06dc4edca944"
+    },
+    "truncated-entry16": {
+      "argv": [
+        "vvp",
+        "/tmp/tmpvfve0w7o/wire.vvp",
+        "+CASE=1"
+      ],
+      "exit": 1,
+      "log_sha256": "e402ca56fb8a7511fc76d73c5d697db9e55f0dbb43dee3a4275d06dc4edca944"
+    },
+    "address-fault-valid": {
+      "argv": [
+        "vvp",
+        "/tmp/tmpvfve0w7o/wire.vvp",
+        "+CASE=2"
+      ],
+      "exit": 1,
+      "log_sha256": "a115ac9ee14e8cf3cd640b577e4a810c96f81f419761d530b367ea4911580e62"
+    },
+    "incomplete-reason": {
+      "argv": [
+        "vvp",
+        "/tmp/tmpvfve0w7o/wire.vvp",
+        "+CASE=3"
+      ],
+      "exit": 1,
+      "log_sha256": "c7ed0194b3279a8ddd6c69d76e58177e0bcced6db0bc012b0a96d9ba08613b2f"
+    },
+    "image-crc-reason": {
+      "argv": [
+        "vvp",
+        "/tmp/tmpvfve0w7o/wire.vvp",
+        "+CASE=4"
+      ],
+      "exit": 1,
+      "log_sha256": "b8f9178860fcf678525aa67d935139d6ac953755e188d8b4d49c2bba8a5fcc9c"
+    },
+    "recover-counts": {
+      "argv": [
+        "vvp",
+        "/tmp/tmpvfve0w7o/wire.vvp",
+        "+CASE=5"
+      ],
+      "exit": 1,
+      "log_sha256": "8220ac9cf46b2530870c86b8f7d9952dcde9e778c2ce77e59a981e632bb01773"
+    },
+    "valid-entry-end": {
+      "argv": [
+        "vvp",
+        "/tmp/tmpvfve0w7o/wire.vvp",
+        "+CASE=6"
+      ],
+      "exit": 0,
+      "log_sha256": "cf1f1276573daf1dd077432e7f61dc8464639ecaa047df31be863ef2bfdbd0de"
+    },
+    "transport-priority": {
+      "argv": [
+        "vvp",
+        "/tmp/tmpvfve0w7o/wire.vvp",
+        "+CASE=7"
+      ],
+      "exit": 0,
+      "log_sha256": "36d1e24d27b266bba72f9cf64bd0fc4be9251f628b717cd1107fa4ece404b6e4"
+    },
+    "spi-prefix": {
+      "argv": [
+        "vvp",
+        "/tmp/tmpvfve0w7o/wire.vvp",
+        "+CASE=8"
+      ],
+      "exit": 0,
+      "log_sha256": "74035918434f90e3fd524746f3422faf81faaa551c172155fbb8192613697c56"
+    },
+    "recover-fresh-reload": {
+      "argv": [
+        "vvp",
+        "/tmp/tmpvfve0w7o/wire.vvp",
+        "+CASE=9"
+      ],
+      "exit": 0,
+      "log_sha256": "407dea32710f973be0943f481d348c629573caf7ea280c37e473f516f8a53813"
+    }
+  }
+}

@@ -2513,3 +2513,11 @@ Check exact digital watchdog comparator and priority against a genuine RX overfl
 ## 2026-11-22T11:23:46Z — D07-watchdog-fault-priority-boundary-publication
 
 Engineering commit `503ae5f`. Notion result verified on g504, d07, history. Readback errors: none. [Receipt](../evidence/G5/d07-candidate-v1/watchdog-priority/tracking-receipt.json). No remote push.
+
+## 2026-11-22T11:24:42Z — D07-wire-regression-four-findings-start
+
+Package one local native regression using only externally visible TT pins. Reproduce the four known D07-v1 failures vs controls, make candidate source directory selectable for a future separately approved revision. Candidate packed STATUS layout assumed, not ABI approval; no RTL, physical or gate changes.
+
+## 2026-11-22T11:27:08Z — D07-wire-regression-four-findings
+
+One pin-only regression command now checks the four known D07 defects. Candidate 27a4448 returned exit 1: six negative cases reproduced all four findings, four controls passed. Public replies/STATUS/IO only; not full qualification. No RTL, constants or gate change; separate implementation approval pending. Evidence: `evidence/G5/d07-candidate-v1/wire-regression/report.md`.

@@ -1774,3 +1774,7 @@ Four SPI loopback runs on 27a4448: RX capacities 0/1/15 faulted on the first exc
 ## 2026-11-22T11:23:21Z — D07-watchdog-fault-priority-boundary
 
 27a4448: five bounded watchdog/RX overflow/physical STOP priority cases passed. At tick 2,000,000 watchdog reason 10 beat real RX overflow 17; one tick earlier 17 won; physical STOP yielded 03 over both. Disabling watchdog in scratch failed two relevant cases and left three controls unchanged. Testbench deposited the counter near deadline, not a 2M-clock run or proof. Known FAULT/image-valid discrepancy remains. No product or gate change. Evidence: `evidence/G5/d07-candidate-v1/watchdog-priority/report.md`.
+
+## 2026-11-22T11:27:08Z — D07-wire-regression-four-findings
+
+One pin-only regression command now checks the four known D07 defects. Candidate 27a4448 returned exit 1: six negative cases reproduced all four findings, four controls passed. Public replies/STATUS/IO only; not full qualification. No RTL, constants or gate change; separate implementation approval pending. Evidence: `evidence/G5/d07-candidate-v1/wire-regression/report.md`.
