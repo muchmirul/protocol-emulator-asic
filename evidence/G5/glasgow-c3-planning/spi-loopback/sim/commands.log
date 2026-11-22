@@ -1,0 +1,12 @@
++ set -eu
++ dirname replay.sh
++ cd .
++ export TMPDIR=/tmp/glasgow-b17-spi-awj2ezb7/sim PYTHONDONTWRITEBYTECODE=1
++ unset PYTHONOPTIMIZE
++ timeout -s KILL 20s prlimit --as=536870912 -- sha256sum -c source.sha256
++ timeout -s KILL 20s prlimit --as=536870912 -- iverilog -V
++ timeout -s KILL 20s prlimit --as=536870912 -- vvp -V
++ timeout -s KILL 20s prlimit --as=536870912 -- python3 -B extract.py
++ timeout -s KILL 20s prlimit --as=536870912 -- iverilog -g2012 -s tb -o sim.vvp rtl/tt_um_g3_c128_256.v rtl/g303_nibble_host.sv rtl/g2_c128.sv rtl/g2_record_fetch.sv rtl/g2_ac_scalar_decode.sv rtl/g2_ac_serial_payload.sv rtl/g2_ac_pins.sv tb.sv
++ timeout -s KILL 20s prlimit --as=536870912 -- vvp -n sim.vvp
++ timeout -s KILL 20s prlimit --as=536870912 -- python3 -B check.py

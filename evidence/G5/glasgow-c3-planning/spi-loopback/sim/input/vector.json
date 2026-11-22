@@ -1,0 +1,27 @@
+{
+  "source_tag": "baseline-hw-v0.1",
+  "tag_commit": "57c21a7cb1eef068f5973191520fc33b270c0293",
+  "reference_case": "spi-m0",
+  "source_artifacts_sha256": {
+    "evidence/G4/g402-spi-2026-11-16/tools/goldens/spi_mode0/img.bin": "a3fa7a84e398e765a3d3c17459e368bc070d4f6224cf32bcac4972f7f83ca1b0",
+    "evidence/G4/g402-spi-2026-11-16/tools/goldens/spi_mode0/img.img": "af541dcf71bd58f165d83c931b467026475ff0cc6e57c6f17884c10546cf9ede",
+    "evidence/G4/g402-spi-2026-11-16/scenarios/s1-mode0-16.json": "e6f9d290417784d51ba7bb988c6e14f50c7256ac0174e3625944090c1352489f",
+    "evidence/G4/g402-spi-2026-11-16/tools/goldens/spi_mode0/program.json": "1df6fdecfb61905fcbf3a72b5fee451d4035e22a42103398ccb99a564cf4a038",
+    "evidence/G4/g405-budgets-2026-11-17/recon-spi-m0.json": "7bbcef0716bbdf13fd5d340b66af83b6d69d59683bf6109dddce30a9d9abfca3"
+  },
+  "write_image_payload_bytes": 256,
+  "arm_tx_bytes_hex": "00 ff a5 5a 0f f0 81 7e 3c c3 55 aa 01 fe 2d d2",
+  "expected_rx_physical_loopback_hex": "00 ff a5 5a 0f f0 81 7e 3c c3 55 aa 01 fe 2d d2",
+  "reference_terminal": {
+    "segment": "run_spi0",
+    "kind": "spi0_16",
+    "terminal_ticks": 5049,
+    "done": 1,
+    "fault": 0,
+    "tx": 16,
+    "rx": 16,
+    "reason": "01"
+  },
+  "original_peer_not_loopback": "MISO is 0x80 through 0x8f; this is not the expected MISO for a jumper loopback.",
+  "board_build_and_capture": null
+}

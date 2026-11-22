@@ -2589,3 +2589,7 @@ Immediate ACK: five functional cases; pin checks passed at 50005/50000/49995 ps.
 ## 2026-11-22T12:46:24Z — Glasgow C3 offline fit blocks direct bench run
 
 The full frozen DUT alone used 12,761 of 7,680 HX8K logic cells (166%, 5,081 over) before adding the Glasgow wrapper. This blocks the tested mapping; there is no placed/routed frequency, bitstream, board capture or reserved bench window. No device programmed or driven. The 20 MHz argument is a target, not a measurement. Next operator action: identify a larger FPGA board with a compatible interface for C3 to analyze; report its model and availability before scheduling pin work. Exact identities and logs: `evidence/G5/glasgow-c3-planning/spi-loopback/fit-result.md`. Separate SPI loopback simulation dispatched; no gate change.
+
+## 2026-11-22T12:48:28Z — Glasgow-C3-B17-loopback-result
+
+SPI loopback simulation passed: 16 CS windows, all 128 bits matched, 24 reply CRCs valid; READ_RX echoed TX, DONE/01, 16/16 and 5049 ticks. Fresh replay matched. Direct C3 run blocked on tested fit; no board capture. Monitor paused; larger FPGA DUT needed. Evidence: `evidence/G5/glasgow-c3-planning/spi-loopback/result.md`.

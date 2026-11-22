@@ -1,0 +1,10 @@
+timeout -s KILL 20s prlimit --as=536870912 -- git --no-optional-locks -C /home/dev/protocol-emulator-asic-qwen rev-parse baseline-hw-v0.1^{commit}
+57c21a7cb1eef068f5973191520fc33b270c0293
+timeout -s KILL 20s prlimit --as=536870912 -- git --no-optional-locks -C /home/dev/protocol-emulator-asic-qwen ls-tree -r 57c21a7cb1eef068f5973191520fc33b270c0293 -- evidence/G4/g407-freeze-20261118/freeze-manifest.json evidence/G4/g402-spi-2026-11-16/out/s1-mode0-16/tb.sv evidence/G4/g402-spi-2026-11-16/tools/goldens/spi_mode0/img.bin evidence/G4/g402-spi-2026-11-16/tools/goldens/spi_mode0/img.img evidence/G4/g402-spi-2026-11-16/scenarios/s1-mode0-16.json evidence/G4/g402-spi-2026-11-16/tools/goldens/spi_mode0/program.json evidence/G4/g405-budgets-2026-11-17/recon-spi-m0.json
+100644 blob de6a48566d306e769189c47bb6e01d02bd62b58a	evidence/G4/g402-spi-2026-11-16/out/s1-mode0-16/tb.sv
+100644 blob 21710b6f8635d1b067059236f9e43e6019bea20d	evidence/G4/g402-spi-2026-11-16/scenarios/s1-mode0-16.json
+100644 blob 610be0f82d381c2fb072add79f01a83727a385d6	evidence/G4/g402-spi-2026-11-16/tools/goldens/spi_mode0/img.bin
+100644 blob e1ae338838bd30cbf5e07c08deee716e5770d886	evidence/G4/g402-spi-2026-11-16/tools/goldens/spi_mode0/img.img
+100644 blob e2d4225adcfafe5a94020d1585a70c7ff894f576	evidence/G4/g402-spi-2026-11-16/tools/goldens/spi_mode0/program.json
+100644 blob 46246a16d47ca0b45acf8561da86c1d1fe7d6ee5	evidence/G4/g405-budgets-2026-11-17/recon-spi-m0.json
+100644 blob aad495169f605805bb01f72b044aee7fe6e5025c	evidence/G4/g407-freeze-20261118/freeze-manifest.json
