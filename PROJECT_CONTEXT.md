@@ -891,3 +891,8 @@ Reconcile the completed fallback and stopped-clock inspection at `d406b0a`, the 
 ## 2026-11-22T03:29:28Z — D07 advisory handoff (G5-20261122-d07-advisor-handoff-complete)
 
 See `evidence/tracking/g5-d07-advisor-handoff-2026-11-22/report.md`. The advisor identified the immediate evidence request: exact shuttle/slot and board revisions, selector/pad-enable wiring, and clock/reset/reselection sequence. Release remains on hold until isolation and no old RUN resume can be established. G5.02 scoped method already chosen; formal inconclusive, gate review pending. G5.04 open; defer G5.05 selection. No new test, owner decision, design change, gate/status change or push.
+
+
+## 2026-11-22T03:54:31Z — G5 resume checkpoint (G5-20261122-local-resume-checkpoint)
+
+Checked clean `ce81dfb` and the unchanged `57c21a7` freeze. No local ASIC job detected; existing heartbeats cancelled. Goal `82c21411` reports `error`, not completion. See `evidence/tracking/g5-resume-checkpoint-2026-11-22/report.md` for scan scope, evidence paths and the next D07 owner input. No gate, design, job, heartbeat, or model change.
