@@ -1782,3 +1782,7 @@ One pin-only regression command now checks the four known D07 defects. Candidate
 ## 2026-11-22T11:29:10Z — Glasgow-C3-cross-stage-planning
 
 Optional Glasgow C3 plan relayed to advisor. Linked frozen B17 SPI mode-0 payload and expected loopback (echo TX, not scripted peer 80..8f). G3 separate-wrapper fit, G4 vector reuse, G5 optional comparison, G7.04 future bring-up reuse. Board enumeration and stock UART build reported only; no emulator build/run, capture, gate or signoff. Evidence: `evidence/G5/glasgow-c3-planning/report.md`.
+
+## 2026-11-22T11:39:58Z — G504-I2C-bus-transcript
+
+Seven B16 I2C transcripts reproduced from archived raw VCDs. Reads NACK all 16 bytes and lack address+R. Repeated START is real, but second field lacks ninth clock; clean NACK exit has no wire STOP. Each write trace has eight shared SDA pull-downs at the ninth clock. REQ-011 remains open. No new simulation, RTL, constants or gate change. `evidence/G5/g504-sensitivity-2026-11-21/i2c-bus-transcript/report.md`.

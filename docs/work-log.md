@@ -2537,3 +2537,11 @@ Optional Glasgow C3 plan relayed to advisor. Linked frozen B17 SPI mode-0 payloa
 ## 2026-11-22T11:29:46Z — Glasgow-C3-cross-stage-planning-publication
 
 Local commit `4aeefb0`. Verified Notion result on glasgow-g5, history. Publication errors: none. Advisor delivery `agentmsg_bc703eb3-48cd-4bf8-ad35-ba68da231606`. Evidence: `evidence/G5/glasgow-c3-planning/tracking-receipt.json`. No hardware job or remote push.
+
+## 2026-11-22T11:31:18Z — G504-I2C-bus-transcript-start
+
+Decode retained G4.03 B16 digital I2C traces from bus levels and RUN only; classify acknowledge slots, address/direction, STOP and repeated START. No new simulation, baseline edit, or G5 gate acceptance. Compare prior fixtures to REQ-011; rerunnable command and results in local Git.
+
+## 2026-11-22T11:39:58Z — G504-I2C-bus-transcript
+
+Seven B16 I2C transcripts reproduced from archived raw VCDs. Reads NACK all 16 bytes and lack address+R. Repeated START is real, but second field lacks ninth clock; clean NACK exit has no wire STOP. Each write trace has eight shared SDA pull-downs at the ninth clock. REQ-011 remains open. No new simulation, RTL, constants or gate change. `evidence/G5/g504-sensitivity-2026-11-21/i2c-bus-transcript/report.md`.
