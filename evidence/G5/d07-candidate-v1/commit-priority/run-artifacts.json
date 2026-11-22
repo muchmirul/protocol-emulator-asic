@@ -1,0 +1,100 @@
+{
+  "candidate": "27a4448",
+  "source_dir": "candidates/d07-v1/src",
+  "source_sha256": {
+    "tt_um_g3_c128_256.v": "d205a9e07bcdcb10cbcb5b8ca8a1858bf57e0c98105be934d1c06a2e6b26a751",
+    "g303_nibble_host.sv": "20f18bc4dba18f2fb4cf54fea518f7ffaab021c18ad29dfa3bbcc79b0d9f9a41",
+    "g2_c128.sv": "9f42798685a98b57e895612a2123b01f618f7c4320a5ab7bee503666dd512f5b",
+    "g2_record_fetch.sv": "c643205ed7fe85873466a24a195c689a8c681b81aa7c9935f0e1a3567c76a5e8",
+    "g2_ac_scalar_decode.sv": "a7c3c95166c83d1dea9d067e2cadf1fdf7cc4369b8b5f895196ae9c62394b7e4",
+    "g2_ac_serial_payload.sv": "647f631c7a39e278e787f81fd95ab49093946767b72924be250293c6135acf84",
+    "g2_ac_pins.sv": "00c2aee19a1d8e23af1893825e36dc217cda977d7ff1d99c5d750587029d19f4"
+  },
+  "bench_sha256": "0432b6699425c569c870e5babad5cf1970038352eba874d7df6f1ddc3a0a192a",
+  "tool": "Icarus Verilog version 12.0 (stable) ()\nIcarus Verilog runtime version 12.0 (stable) ()",
+  "invocations": [
+    {
+      "phase": "compile",
+      "label": "compile",
+      "cmd": "cd /home/dev/protocol-emulator-asic-qwen && ulimit -v 524288 && timeout 20s iverilog -g2012 -s commit_tb -o /tmp/d07-commit-kqtxmc6q/commit.vvp /home/dev/protocol-emulator-asic-qwen/evidence/G5/d07-candidate-v1/commit-priority/commit_tb.sv /home/dev/protocol-emulator-asic-qwen/candidates/d07-v1/src/tt_um_g3_c128_256.v /home/dev/protocol-emulator-asic-qwen/candidates/d07-v1/src/g303_nibble_host.sv /home/dev/protocol-emulator-asic-qwen/candidates/d07-v1/src/g2_c128.sv /home/dev/protocol-emulator-asic-qwen/candidates/d07-v1/src/g2_record_fetch.sv /home/dev/protocol-emulator-asic-qwen/candidates/d07-v1/src/g2_ac_scalar_decode.sv /home/dev/protocol-emulator-asic-qwen/candidates/d07-v1/src/g2_ac_serial_payload.sv /home/dev/protocol-emulator-asic-qwen/candidates/d07-v1/src/g2_ac_pins.sv > /home/dev/protocol-emulator-asic-qwen/evidence/G5/d07-candidate-v1/commit-priority/compile.log 2>&1",
+      "rc": 0,
+      "seconds": 0.029393859003903344,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "phase": "simulate",
+      "label": "case0",
+      "cmd": "cd /home/dev/protocol-emulator-asic-qwen && ulimit -v 524288 && timeout 20s vvp /tmp/d07-commit-kqtxmc6q/commit.vvp +CASE=0 > /home/dev/protocol-emulator-asic-qwen/evidence/G5/d07-candidate-v1/commit-priority/case0.log 2>&1",
+      "rc": 0,
+      "seconds": 0.03328541600785684,
+      "sha256": "3362a962cfac40a382644370c61e8b0f136f65c16c79268f8db097daf1d1752f"
+    },
+    {
+      "phase": "simulate",
+      "label": "case1",
+      "cmd": "cd /home/dev/protocol-emulator-asic-qwen && ulimit -v 524288 && timeout 20s vvp /tmp/d07-commit-kqtxmc6q/commit.vvp +CASE=1 > /home/dev/protocol-emulator-asic-qwen/evidence/G5/d07-candidate-v1/commit-priority/case1.log 2>&1",
+      "rc": 0,
+      "seconds": 0.032048383000073954,
+      "sha256": "59f807565dde8adaacedb03dc20780d193b0ebfd7ce5c10e23875b753952b538"
+    },
+    {
+      "phase": "simulate",
+      "label": "case2",
+      "cmd": "cd /home/dev/protocol-emulator-asic-qwen && ulimit -v 524288 && timeout 20s vvp /tmp/d07-commit-kqtxmc6q/commit.vvp +CASE=2 > /home/dev/protocol-emulator-asic-qwen/evidence/G5/d07-candidate-v1/commit-priority/case2.log 2>&1",
+      "rc": 0,
+      "seconds": 0.02269623099709861,
+      "sha256": "477fe07b62b2e11323bfe884eb976b79ba9d54b6ae8014533743d192e5497738"
+    },
+    {
+      "phase": "simulate",
+      "label": "case3",
+      "cmd": "cd /home/dev/protocol-emulator-asic-qwen && ulimit -v 524288 && timeout 20s vvp /tmp/d07-commit-kqtxmc6q/commit.vvp +CASE=3 > /home/dev/protocol-emulator-asic-qwen/evidence/G5/d07-candidate-v1/commit-priority/case3.log 2>&1",
+      "rc": 1,
+      "seconds": 0.029614596991450526,
+      "sha256": "766b12659e24fc7018dcb2bba94ed6dc27c6feba106d1ac6a45d6232dfd40868"
+    },
+    {
+      "phase": "simulate",
+      "label": "case4",
+      "cmd": "cd /home/dev/protocol-emulator-asic-qwen && ulimit -v 524288 && timeout 20s vvp /tmp/d07-commit-kqtxmc6q/commit.vvp +CASE=4 > /home/dev/protocol-emulator-asic-qwen/evidence/G5/d07-candidate-v1/commit-priority/case4.log 2>&1",
+      "rc": 1,
+      "seconds": 0.03345368299051188,
+      "sha256": "1b103f6f0cb972325fbcb881e82ba7a6bd1b7b4c2b09e3423dd495ecf9a2cf64"
+    },
+    {
+      "phase": "simulate",
+      "label": "case5",
+      "cmd": "cd /home/dev/protocol-emulator-asic-qwen && ulimit -v 524288 && timeout 20s vvp /tmp/d07-commit-kqtxmc6q/commit.vvp +CASE=5 > /home/dev/protocol-emulator-asic-qwen/evidence/G5/d07-candidate-v1/commit-priority/case5.log 2>&1",
+      "rc": 0,
+      "seconds": 0.036103288002777845,
+      "sha256": "1c9d6f0b6fe9aed54662035bb28ddc60098abdbe43a8d1de3f1890df3d128bc0"
+    },
+    {
+      "phase": "simulate",
+      "label": "case6",
+      "cmd": "cd /home/dev/protocol-emulator-asic-qwen && ulimit -v 524288 && timeout 20s vvp /tmp/d07-commit-kqtxmc6q/commit.vvp +CASE=6 > /home/dev/protocol-emulator-asic-qwen/evidence/G5/d07-candidate-v1/commit-priority/case6.log 2>&1",
+      "rc": 0,
+      "seconds": 0.03462504000344779,
+      "sha256": "33a51fcfba1f8f0cab117d62927906d632584446f635054bf4d0f19eef8b610c"
+    }
+  ],
+  "case_order": [
+    "bad-frame-CRC-before-bad-length",
+    "bad-length-before-incomplete",
+    "wrong-state",
+    "incomplete-before-wrong-image-CRC",
+    "wrong-image-CRC",
+    "valid-commit",
+    "sticky-error-before-valid-commit"
+  ],
+  "exit_codes": {
+    "bad-frame-CRC-before-bad-length": 0,
+    "bad-length-before-incomplete": 0,
+    "wrong-state": 0,
+    "incomplete-before-wrong-image-CRC": 1,
+    "wrong-image-CRC": 1,
+    "valid-commit": 0,
+    "sticky-error-before-valid-commit": 0
+  },
+  "scope": "Finite, separate clean starts and bounded frames; no simultaneous reset/stop, formal, physical or RTL changes."
+}

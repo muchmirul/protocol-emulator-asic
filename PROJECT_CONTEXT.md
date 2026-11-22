@@ -965,3 +965,19 @@ Candidate 27a4448: nine stale-image trials and six payload boundary cases passed
 ## 2026-11-22T11:08:35Z — D07-image-boundary-external-review-status
 
 Pi Durable read-only review `734bbe64-393d-43ad-a889-d57806cf332a` (llama-cpp/inkling-2-mini, high) read project evidence, but its result could not be parsed; job blocked, zero criteria verified. No Pi verification or release credit. ChipSim MCP points to programmable-fixture rather than D07 and no job was run there. The measured failures in `1121ae4` and separate-change decision stand. Evidence: `evidence/G5/d07-candidate-v1/image-buffer-boundaries/pi-review-outcome.json`.
+
+## 2026-11-22T11:09:25Z — D07-v1-COMMIT-priority-start
+
+Run a directed, candidate-only COMMIT transport/semantic error-priority matrix and check wire STATUS including LOAD_INVALID. No RTL edits or new authorization assumed. No gate, tag, or remote changes.
+
+## 2026-11-22T11:11:13Z — Challenge-rules-and-submission-source-refresh-start
+
+Owner asked for updated challenge information: recheck organizer rules/FAQ, competition and submission links. Distinguish deadline and entry requirements from physical shuttle timing, and public evidence from unpublished information. No submission or RTL edits.
+
+## 2026-11-22T11:15:00Z — Challenge-rules-and-submission-source-refresh
+
+Organizer email matches both public competition pages: deadline January 18, 2027; final 8x4 on target March 2027 CMOS5L shuttle; use template main. Repo already sets 8x4 and ihp-sg13cmos5l. Sign-up is not final submission. Final form and exact cutoff time not posted on the checked pages. Flexible reprogramming is the main judging criterion, without fixed weights. Evidence: `evidence/tracking/competition-source-refresh-20261122/report.md`.
+
+## 2026-11-22T11:15:00Z — D07-v1-COMMIT-priority
+
+Candidate 27a4448: seven independent COMMIT cases; five passed. Incomplete+wrong image CRC and complete+wrong CRC correctly returned 07/08 and entered FAULT, but wire STATUS execution reason was 00, not 19 LOAD_INVALID. RECOVER worked in both. Static review agrees. Hold candidate; add reason handling to the owner decision for a separate correction. Evidence: `evidence/G5/d07-candidate-v1/commit-priority/report.md`.

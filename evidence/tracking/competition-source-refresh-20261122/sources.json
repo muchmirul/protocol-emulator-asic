@@ -1,0 +1,98 @@
+{
+  "retrieval_session_utc": "2026-11-22T11:14:33Z",
+  "responses": [
+    {
+      "url": "https://blog.janestreet.com/protocol-emulator-asic-competition/",
+      "http_status": 200,
+      "sha256": "293db5d6dac0639e08057052d4cf25fa4df34fc92b42e81072f60f2e755fa686"
+    },
+    {
+      "url": "https://tinytapeout.com/competitions/jane-street-tt-protocol-emulator/",
+      "http_status": 200,
+      "sha256": "ee6c6bafc37c42ed1d48b29160a5046f0275030a12040944f5286376441c253c"
+    },
+    {
+      "url": "https://api.github.com/repos/TinyTapeout/ttihp-verilog-template/commits/main",
+      "http_status": 200,
+      "sha256": "1cd080616a9ea072e5afddfc68aeca222cbbbcf344d6bd9936e49a238819cef1"
+    },
+    {
+      "url": "https://blog.janestreet.com/feed.xml",
+      "http_status": 200,
+      "sha256": "c139c4abe1397a2c406c965a13c6c984561c9fc43629bc2f8f428385813a51de"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/TinyTapeout/ttihp-verilog-template/4b1204ab387b5ab94db1d57067051d8d89a2f83c/.github/workflows/gds.yaml",
+      "http_status": 200,
+      "sha256": "72b449d7e552a92814f3adba428550a84b88aa4373b9f5d9743d2080876eb729"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/TinyTapeout/ttihp-verilog-template/4b1204ab387b5ab94db1d57067051d8d89a2f83c/info.yaml",
+      "http_status": 200,
+      "sha256": "183c4b9bc7dde9f0ee335f61e5654664f2cb5ba6df204eeff2cbdbac750c1d2e"
+    }
+  ],
+  "template_main_sha": "4b1204ab387b5ab94db1d57067051d8d89a2f83c",
+  "pinned_template_fields": {
+    "https://raw.githubusercontent.com/TinyTapeout/ttihp-verilog-template/4b1204ab387b5ab94db1d57067051d8d89a2f83c/.github/workflows/gds.yaml": [
+      [
+        19,
+        "pdk: ihp-sg13cmos5l # or ihp-sg13g2"
+      ]
+    ],
+    "https://raw.githubusercontent.com/TinyTapeout/ttihp-verilog-template/4b1204ab387b5ab94db1d57067051d8d89a2f83c/info.yaml": [
+      [
+        11,
+        "tiles: \"1x1\"          # Valid values: 1x1, 1x2, 2x2, 3x2, 4x2, 6x2, 8x2, 3x4, 4x4, 5x4, 6x4 or 8x4"
+      ]
+    ]
+  },
+  "local_fields_at_f3b8de0": {
+    "info.yaml": [
+      [
+        11,
+        "# The pinned CMOS5L support-tools tile table includes this size."
+      ],
+      [
+        12,
+        "tiles: \"8x4\""
+      ],
+      [
+        15,
+        "top_module:  \"tt_um_muchmirul_js_challenge\""
+      ]
+    ],
+    "gds.yaml": [
+      [
+        17,
+        "uses: TinyTapeout/tt-gds-action@3412659307918422f3f0727917cf9b499aaca588 # ihp-cmos5l"
+      ],
+      [
+        19,
+        "pdk: ihp-sg13cmos5l"
+      ],
+      [
+        28,
+        "uses: TinyTapeout/tt-gds-action/precheck@3412659307918422f3f0727917cf9b499aaca588"
+      ],
+      [
+        42,
+        "uses: TinyTapeout/tt-gds-action/gl_test@3412659307918422f3f0727917cf9b499aaca588"
+      ]
+    ],
+    "fpga.yaml": [
+      [
+        19,
+        "uses: TinyTapeout/tt-gds-action/fpga/ice40up5k@ihp-cmos5l"
+      ]
+    ],
+    "test.yaml": [],
+    "docs.yaml": [
+      [
+        17,
+        "uses: TinyTapeout/tt-gds-action/docs@3412659307918422f3f0727917cf9b499aaca588"
+      ]
+    ]
+  },
+  "search_scope": "Read the organizer pages and checked Jane Street feed titles. General web index unavailable; no private mail accessed. RSS entries may omit edits to an existing post."
+}

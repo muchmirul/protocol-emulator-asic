@@ -1758,3 +1758,11 @@ On resumption, session 01a1be9e-3365-7110-88b3-f11dee226227 JSONL confirms compa
 ## 2026-11-22T11:00:09Z — D07-handoff-refinement-after-G404-b56474e
 
 Observed the automatic refinement notification for `local:g5-d07-target-records-absent-hold`: it describes the separate candidate, full G4.04 replay, and continuing G5 regressions rather than a board-record prerequisite. B17 remains frozen. This records the observed notification, not independent persistence verification. New G5.01 results are recorded separately.
+
+## 2026-11-22T11:15:00Z — Challenge-rules-and-submission-source-refresh
+
+Organizer email matches both public competition pages: deadline January 18, 2027; final 8x4 on target March 2027 CMOS5L shuttle; use template main. Repo already sets 8x4 and ihp-sg13cmos5l. Sign-up is not final submission. Final form and exact cutoff time not posted on the checked pages. Flexible reprogramming is the main judging criterion, without fixed weights. Evidence: `evidence/tracking/competition-source-refresh-20261122/report.md`.
+
+## 2026-11-22T11:15:00Z — D07-v1-COMMIT-priority
+
+Candidate 27a4448: seven independent COMMIT cases; five passed. Incomplete+wrong image CRC and complete+wrong CRC correctly returned 07/08 and entered FAULT, but wire STATUS execution reason was 00, not 19 LOAD_INVALID. RECOVER worked in both. Static review agrees. Hold candidate; add reason handling to the owner decision for a separate correction. Evidence: `evidence/G5/d07-candidate-v1/commit-priority/report.md`.
