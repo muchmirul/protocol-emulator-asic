@@ -2457,3 +2457,11 @@ Run the five selected legacy G5.01 host fixtures (H1 reset and H5 framed after-S
 ## 2026-11-22T11:00:09Z — D07-candidate-v1-reset-replay
 
 Candidate 27a4448 passed five selected G5.01 cases: 190 frames, eight starts (three intentionally interrupted). Physical STOP just after a completed START reply vetoed execution on the next edge and reported partial RX with zero bytes. Removing that condition failed as expected. No RTL or gate changed. Evidence: `evidence/G5/d07-candidate-v1/g501-reset-stop/report.md`.
+
+## 2026-11-22T11:01:28Z — D07-candidate-v1-image-and-buffer-boundaries-start
+
+Test stale image/arm/start after physical STOP, framed STOP or selected reset and fresh reload; check selected image and payload boundaries on 27a4448. Bounded serial RTL only, no design or frozen changes, no held-out selection.
+
+## 2026-11-22T11:07:51Z — D07-candidate-v1-image-and-buffer-boundaries
+
+Candidate 27a4448: nine stale-image trials and six payload boundary cases passed. Two independent failures: host acknowledged a non-executable 17-byte image through COMMIT/ARM/START, and STATUS retained image-valid after address fault 14 on a whole-row image. No out-of-range fetch or execution from the malformed image observed. Hold promotion; request separate correction approval. No RTL/constant or status change. ChipSim bound to unrelated fixture, no run; Pi Durable read-only review 734bbe64-393d-43ad-a889-d57806cf332a submitted (not sign-off). Evidence: `evidence/G5/d07-candidate-v1/image-buffer-boundaries/report.md`.

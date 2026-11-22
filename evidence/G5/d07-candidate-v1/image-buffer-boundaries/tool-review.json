@@ -1,0 +1,72 @@
+{
+  "pi": {
+    "brief": {
+      "requestId": "d07-27a4448-faults-evidence-review-01",
+      "brief": {
+        "objective": "Review two separately observed host/core failures in the D07 image/buffer evidence. Confirm or dispute the claimed behaviors from native logs, the published C128 image format, G1 interfaces/reset rules and relevant candidate logic. Return a concise owner-action note distinguishing required outcomes from recommended codes and finite safety evidence from proof. Do not edit anything.",
+        "kind": "review",
+        "cwd": "/home/dev/protocol-emulator-asic-qwen",
+        "inputs": [
+          "evidence/G5/d07-candidate-v1/image-buffer-boundaries/report.md",
+          "evidence/G5/d07-candidate-v1/image-buffer-boundaries/partial-observation-run.log",
+          "evidence/G5/d07-candidate-v1/image-buffer-boundaries/aligned-fault-invalidation-run.log",
+          "evidence/G5/d07-candidate-v1/image-buffer-boundaries/owner-decision.md",
+          "candidates/d07-v1/src/",
+          "docs/interfaces.md",
+          "docs/reset-recovery.md",
+          "evidence/G3/g303-2026-11-12/tools/README.md"
+        ],
+        "constraints": [
+          "Read only. No simulation, synthesis, formal, shell commands, file edits, remote publication, Notion, approval or external MCP. Only listed project evidence/format/RTL. Limit response to 450 words."
+        ],
+        "authorizedActions": [
+          "read"
+        ],
+        "tools": [
+          "read",
+          "grep",
+          "find",
+          "ls"
+        ],
+        "connections": [],
+        "criteria": [
+          {
+            "id": "separate-findings",
+            "description": "Cite both logs and source paths, distinguish host false-success from address fault invalidation and state what pins/fetch evidence cannot prove."
+          },
+          {
+            "id": "owner-decision",
+            "description": "State the owner decision and a small validation matrix with rejected and accepted lengths/entries and checks for fault state. Do not call the design fixed or approved."
+          }
+        ],
+        "limits": {
+          "corrections": 0,
+          "activeMs": 240000,
+          "elapsedMs": 480000,
+          "externalMs": 60000
+        }
+      }
+    },
+    "status_as_observed": {
+      "id": "734bbe64-393d-43ad-a889-d57806cf332a",
+      "revision": 27,
+      "phase": "working",
+      "model": {
+        "model": "llama-cpp/inkling-2-mini",
+        "thinking": "high"
+      },
+      "criteria": [],
+      "nextAction": "wait"
+    },
+    "not_a_test_or_approval": true
+  },
+  "chipsim_project": {
+    "root": "/home/dev/chipsim-projects/mcp-workbench",
+    "id": "programmable-fixture",
+    "name": "Four-word programmable control fixture",
+    "revision": "be18fc8c95185d50fc4fad3c6c8342374fba4516a89a45783d312aaee849b9bc",
+    "serverVersion": "0.3.0"
+  },
+  "chipsim_job_started": false,
+  "reason": "MCP binding is an unrelated programmable-fixture project, not D07."
+}

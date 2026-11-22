@@ -1,0 +1,15 @@
+READ_RX off=0 count=16 checked all bytes and CRC; final=d2
+READ_RX off=15 count=1 checked all bytes and CRC; final=d2
+D07 buffer_tb case=1 PASS
+ARM_DATA tx=17 rx=16 supplied=17 LEN=19 status=02; old DONE buffers unchanged
+D07 buffer_tb case=2 PASS
+ARM_DATA tx=16 rx=17 supplied=16 LEN=18 status=05; old DONE buffers unchanged
+D07 buffer_tb case=3 PASS
+ARM_DATA tx=17 rx=16 supplied=16 LEN=18 status=02; old DONE buffers unchanged
+D07 buffer_tb case=4 PASS
+READ_RX off=15 count=2 RANGE, empty error reply; no core read/count change
+D07 buffer_tb case=5 PASS
+READ_RX off=16 count=1 RANGE, empty error reply; no core read/count change
+D07 buffer_tb case=6 PASS
+D07 buffer_tb PASS selected=0 (directed SPI0 loopback, not a general bounds proof)
+/home/dev/protocol-emulator-asic-qwen/evidence/G5/d07-candidate-v1/image-buffer-boundaries/buffer_tb.sv:201: $finish called at 1916150000 (1ps)

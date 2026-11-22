@@ -1,0 +1,23 @@
+# D07 candidate: image and payload boundary tests
+
+**Hold promotion: two independent failures on candidate `27a4448`.** The host acknowledged an unusable 17-byte image. Separately, a real address fault stopped the core, but STATUS still reported that image as valid. Neither failure is evidence of an out-of-bounds read or a driven-pin violation. All inputs entered over the public nibble interface; internal probes distinguished actual RAM, fetch, pin and validity behavior from host responses. B17 was only inspected and hash checked.
+
+| Image test | Result |
+|---|---|
+| Declared 257 bytes; aligned entry one past 32; misaligned entry 15 | Rejected: RANGE, BAD_ENTRY, BAD_ENTRY respectively. [Case 0](image-case0-run.log). |
+| 32-byte image, entry at last complete row (16) | Fetched exactly bytes 16–31 and ended with reason 01 from that row rather than the distinct reason in row 0. [Case 1](image-case1-run.log). |
+| GPIO instruction with successor starting at 32, versus legal successor at 16 | Invalid successor: FAULT 14, one in-range row fetched, zero pin commits, OE released. Legal control: instruction reached pin commit. [Invalid](image-case2-run.log), [legal](image-case3-run.log). No arbitrary-state bounds proof. |
+| Exactly 256 image bytes followed by an extra byte at offset 256 | Rejected RANGE without a core write pulse, count change or wrap to byte 0. Both ends of shadow and store unchanged. [Log](one-past-write-run.log). |
+| 17 bytes, entry 16 | **FAIL:** correctly framed COMMIT returned OK instead of rejecting the truncated entry. [Original failed test](image-case4-run.log). |
+| 17 bytes, entries 16 and 0; follow through ARM and START | Both probes got COMMIT, ARM and START OK although core seal rejected the non-whole image. Core never ran, fetched or enabled OE during the observed interval; host ultimately FAULT, execution reason 13 and image-valid=1. [Truncated entry](partial-observation-run.log), [valid first entry, partial trailing row](partial-earlier-entry-run.log). Exit 0 on these diagnostic scripts means the observations were recorded, not conformance. |
+| 32 bytes, execution fault without malformed image length | **FAIL:** after bounds fault 14, STATUS byte 0 was `98`: FAULT with partial RX **and image-valid=1**. Arm was clear, core executable permission still set, OE=0. This reproduces the validity defect independently of the 17-byte case. [Failed test](aligned-fault-invalidation-run.log). |
+
+Evidence basis: `docs/interfaces.md` §5; `docs/reset-recovery.md` §§5–6 and execution-reason table; `evidence/G2/g201-connected-model-2026-10-30/search-report-support/candidate-ac-control-formats.md:9–10`. The current host tests byte offset and nibble alignment but not a whole-image multiple or full entry span; core seal requires full rows. A core execution fault updates host state/partial flag without clearing the host image-valid flag. This evidence concerns the public interface of the separate RTL candidate, not mapped or installed hardware. See [decision requested](owner-decision.md).
+
+## Stale images and 16-byte buffers
+
+[Stale-image bench](stale_tb-all-run.log): three events × three independent trials passed. Physical STOP, valid framed STOP, and selected reset each revoked an armed SPI image. First-error stale ARM and keyed START were refused, and a distinct freshly loaded UART program could start. Removing only `fetch.invalidate_session` in scratch left count=256/executable=1 on both STOP paths; both mutants failed, while selected reset still passed. These checks are distinct from the execution-FAULT invalidation failure above.
+
+[Buffer bench](buffer_tb-all-run.log): six directed cases passed. The SPI0 loopback returned the 16 distinct expected bytes, including byte 15 (`d2`). Both an overlength 17-TX-byte request and a mismatched count/length returned BAD_LENGTH; RX capacity 17 returned RANGE. READ_RX crossing the end or starting one past the end returned RANGE and no data. In these rejected cases the existing DONE buffers and counts did not change. This is a selected finite boundary test, not a full bounds proof.
+
+Source references: `evidence/G3/g303-2026-11-12/tools/README.md:5–23` (C128 row count, entry, on-wire image bytes); candidate `g303_nibble_host.sv:308–318,335–349,569–603` (validation versus deferred seal); `g2_record_fetch.sv:59–69,79–85` (whole-row seal/extent). [Invocation and hash manifest](run-artifacts.json) includes all failed runs. No timing or encoding constants changed. These were serial, bounded digital simulations on the seven-source user-module candidate; no mapping or silicon tests.

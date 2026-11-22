@@ -1,0 +1,307 @@
+{
+  "candidate": "27a4448",
+  "baseline_tag": "baseline-hw-v0.1",
+  "baseline": "57c21a7cb1eef068f5973191520fc33b270c0293",
+  "toolchain": "Icarus Verilog version 12.0 (stable) ()\nIcarus Verilog runtime version 12.0 (stable) ()\n",
+  "scope": "candidate-only Icarus, 512 MiB and 20 s per invocation, serial; frozen files hash-checked, not simulated",
+  "sources": {
+    "tt_um_g3_c128_256.v": {
+      "baseline": "d205a9e07bcdcb10cbcb5b8ca8a1858bf57e0c98105be934d1c06a2e6b26a751",
+      "candidate": "d205a9e07bcdcb10cbcb5b8ca8a1858bf57e0c98105be934d1c06a2e6b26a751"
+    },
+    "g303_nibble_host.sv": {
+      "baseline": "5d9b29037c153e718d553506e7579ceac16d752f86402f229dcf5d8472181e10",
+      "candidate": "20f18bc4dba18f2fb4cf54fea518f7ffaab021c18ad29dfa3bbcc79b0d9f9a41"
+    },
+    "g2_c128.sv": {
+      "baseline": "1ff81bd578b7334f0573c4c83f8de8d17367d7932b4acc80924ac247ee89a253",
+      "candidate": "9f42798685a98b57e895612a2123b01f618f7c4320a5ab7bee503666dd512f5b"
+    },
+    "g2_record_fetch.sv": {
+      "baseline": "197b805d23d834724d05fde53a02679e79c5635fc63e7b20d31e87be57815150",
+      "candidate": "c643205ed7fe85873466a24a195c689a8c681b81aa7c9935f0e1a3567c76a5e8"
+    },
+    "g2_ac_scalar_decode.sv": {
+      "baseline": "a7c3c95166c83d1dea9d067e2cadf1fdf7cc4369b8b5f895196ae9c62394b7e4",
+      "candidate": "a7c3c95166c83d1dea9d067e2cadf1fdf7cc4369b8b5f895196ae9c62394b7e4"
+    },
+    "g2_ac_serial_payload.sv": {
+      "baseline": "647f631c7a39e278e787f81fd95ab49093946767b72924be250293c6135acf84",
+      "candidate": "647f631c7a39e278e787f81fd95ab49093946767b72924be250293c6135acf84"
+    },
+    "g2_ac_pins.sv": {
+      "baseline": "00c2aee19a1d8e23af1893825e36dc217cda977d7ff1d99c5d750587029d19f4",
+      "candidate": "00c2aee19a1d8e23af1893825e36dc217cda977d7ff1d99c5d750587029d19f4"
+    }
+  },
+  "benches": {
+    "image_tb.sv": "a041b98f662f1e6a57e9e8b39f297e0ed0b41bfc288026f38919369691fa7e1e",
+    "partial_probe.sv": "e0060419e924d5e8a9affcb63ed9c7bab15a49f81cef89093792c2706624378d",
+    "write_tb.sv": "33d6e1d8939b6065fdd8abc4eddca11391e447d82bc7692555b45671630c14e4",
+    "partial_zero.sv": "6c48a008116b59462a4307b332688884e3c4b47dc655384fa8e558931bb70c9f",
+    "fault_valid.sv": "898630d30c7e428aef2b4b833bd3dc17636c7858b86a5fa1adcd629632dd9e7e",
+    "stale_tb.sv": "d563eeb5d0c664a1d53bc2c16640860ae5968256378a4a2d30bc27967cf4983c",
+    "buffer_tb.sv": "f189b28858e95eb3f182ed715f718fdc816cd88a731ad3d67423e643dcde44e3"
+  },
+  "commands": [
+    {
+      "label": "image-case0",
+      "phase": "compile",
+      "rc": 0,
+      "command": "cd /home/dev/protocol-emulator-asic-qwen && ulimit -v 524288 && timeout 20s iverilog -g2012 -s image_tb -o /tmp/d07-stale-buffer-qwo7h53r/image-case0.vvp /home/dev/protocol-emulator-asic-qwen/evidence/G5/d07-candidate-v1/image-buffer-boundaries/image_tb.sv /home/dev/protocol-emulator-asic-qwen/candidates/d07-v1/src/tt_um_g3_c128_256.v /home/dev/protocol-emulator-asic-qwen/candidates/d07-v1/src/g303_nibble_host.sv /home/dev/protocol-emulator-asic-qwen/candidates/d07-v1/src/g2_c128.sv /home/dev/protocol-emulator-asic-qwen/candidates/d07-v1/src/g2_record_fetch.sv /home/dev/protocol-emulator-asic-qwen/candidates/d07-v1/src/g2_ac_scalar_decode.sv /home/dev/protocol-emulator-asic-qwen/candidates/d07-v1/src/g2_ac_serial_payload.sv /home/dev/protocol-emulator-asic-qwen/candidates/d07-v1/src/g2_ac_pins.sv > /home/dev/protocol-emulator-asic-qwen/evidence/G5/d07-candidate-v1/image-buffer-boundaries/image-case0-compile.log 2>&1",
+      "seconds": 0.026413831998070236,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "image-case0",
+      "phase": "run",
+      "rc": 0,
+      "command": "cd /home/dev/protocol-emulator-asic-qwen && ulimit -v 524288 && timeout 20s vvp /tmp/d07-stale-buffer-qwo7h53r/image-case0.vvp +CASE=0 > /home/dev/protocol-emulator-asic-qwen/evidence/G5/d07-candidate-v1/image-buffer-boundaries/image-case0-run.log 2>&1",
+      "seconds": 0.029689864997635596,
+      "log_sha256": "713477a889bc969baa8ecaf4af3199af260476cb28efc861d5b4985d8fcf2cab"
+    },
+    {
+      "label": "image-case1",
+      "phase": "compile",
+      "rc": 0,
+      "command": "cd /home/dev/protocol-emulator-asic-qwen && ulimit -v 524288 && timeout 20s iverilog -g2012 -s image_tb -o /tmp/d07-stale-buffer-qwo7h53r/image-case1.vvp /home/dev/protocol-emulator-asic-qwen/evidence/G5/d07-candidate-v1/image-buffer-boundaries/image_tb.sv /home/dev/protocol-emulator-asic-qwen/candidates/d07-v1/src/tt_um_g3_c128_256.v /home/dev/protocol-emulator-asic-qwen/candidates/d07-v1/src/g303_nibble_host.sv /home/dev/protocol-emulator-asic-qwen/candidates/d07-v1/src/g2_c128.sv /home/dev/protocol-emulator-asic-qwen/candidates/d07-v1/src/g2_record_fetch.sv /home/dev/protocol-emulator-asic-qwen/candidates/d07-v1/src/g2_ac_scalar_decode.sv /home/dev/protocol-emulator-asic-qwen/candidates/d07-v1/src/g2_ac_serial_payload.sv /home/dev/protocol-emulator-asic-qwen/candidates/d07-v1/src/g2_ac_pins.sv > /home/dev/protocol-emulator-asic-qwen/evidence/G5/d07-candidate-v1/image-buffer-boundaries/image-case1-compile.log 2>&1",
+      "seconds": 0.024205977999372408,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "image-case1",
+      "phase": "run",
+      "rc": 0,
+      "command": "cd /home/dev/protocol-emulator-asic-qwen && ulimit -v 524288 && timeout 20s vvp /tmp/d07-stale-buffer-qwo7h53r/image-case1.vvp +CASE=1 > /home/dev/protocol-emulator-asic-qwen/evidence/G5/d07-candidate-v1/image-buffer-boundaries/image-case1-run.log 2>&1",
+      "seconds": 0.034007529000518844,
+      "log_sha256": "59c409b6abef4b4a23ba777a682892502a665f5a8d4d8fc30dcb32e5e1b07ff3"
+    },
+    {
+      "label": "image-case2",
+      "phase": "compile",
+      "rc": 0,
+      "command": "cd /home/dev/protocol-emulator-asic-qwen && ulimit -v 524288 && timeout 20s iverilog -g2012 -s image_tb -o /tmp/d07-stale-buffer-qwo7h53r/image-case2.vvp /home/dev/protocol-emulator-asic-qwen/evidence/G5/d07-candidate-v1/image-buffer-boundaries/image_tb.sv /home/dev/protocol-emulator-asic-qwen/candidates/d07-v1/src/tt_um_g3_c128_256.v /home/dev/protocol-emulator-asic-qwen/candidates/d07-v1/src/g303_nibble_host.sv /home/dev/protocol-emulator-asic-qwen/candidates/d07-v1/src/g2_c128.sv /home/dev/protocol-emulator-asic-qwen/candidates/d07-v1/src/g2_record_fetch.sv /home/dev/protocol-emulator-asic-qwen/candidates/d07-v1/src/g2_ac_scalar_decode.sv /home/dev/protocol-emulator-asic-qwen/candidates/d07-v1/src/g2_ac_serial_payload.sv /home/dev/protocol-emulator-asic-qwen/candidates/d07-v1/src/g2_ac_pins.sv > /home/dev/protocol-emulator-asic-qwen/evidence/G5/d07-candidate-v1/image-buffer-boundaries/image-case2-compile.log 2>&1",
+      "seconds": 0.02795623700512806,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "image-case2",
+      "phase": "run",
+      "rc": 0,
+      "command": "cd /home/dev/protocol-emulator-asic-qwen && ulimit -v 524288 && timeout 20s vvp /tmp/d07-stale-buffer-qwo7h53r/image-case2.vvp +CASE=2 > /home/dev/protocol-emulator-asic-qwen/evidence/G5/d07-candidate-v1/image-buffer-boundaries/image-case2-run.log 2>&1",
+      "seconds": 0.03656469299312448,
+      "log_sha256": "2a21ff8061d6ec21631e674ba317479300554affc8c412c135de7b2222fb7bfa"
+    },
+    {
+      "label": "image-case3",
+      "phase": "compile",
+      "rc": 0,
+      "command": "cd /home/dev/protocol-emulator-asic-qwen && ulimit -v 524288 && timeout 20s iverilog -g2012 -s image_tb -o /tmp/d07-stale-buffer-qwo7h53r/image-case3.vvp /home/dev/protocol-emulator-asic-qwen/evidence/G5/d07-candidate-v1/image-buffer-boundaries/image_tb.sv /home/dev/protocol-emulator-asic-qwen/candidates/d07-v1/src/tt_um_g3_c128_256.v /home/dev/protocol-emulator-asic-qwen/candidates/d07-v1/src/g303_nibble_host.sv /home/dev/protocol-emulator-asic-qwen/candidates/d07-v1/src/g2_c128.sv /home/dev/protocol-emulator-asic-qwen/candidates/d07-v1/src/g2_record_fetch.sv /home/dev/protocol-emulator-asic-qwen/candidates/d07-v1/src/g2_ac_scalar_decode.sv /home/dev/protocol-emulator-asic-qwen/candidates/d07-v1/src/g2_ac_serial_payload.sv /home/dev/protocol-emulator-asic-qwen/candidates/d07-v1/src/g2_ac_pins.sv > /home/dev/protocol-emulator-asic-qwen/evidence/G5/d07-candidate-v1/image-buffer-boundaries/image-case3-compile.log 2>&1",
+      "seconds": 0.02388912199967308,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "image-case3",
+      "phase": "run",
+      "rc": 0,
+      "command": "cd /home/dev/protocol-emulator-asic-qwen && ulimit -v 524288 && timeout 20s vvp /tmp/d07-stale-buffer-qwo7h53r/image-case3.vvp +CASE=3 > /home/dev/protocol-emulator-asic-qwen/evidence/G5/d07-candidate-v1/image-buffer-boundaries/image-case3-run.log 2>&1",
+      "seconds": 0.033738615005859174,
+      "log_sha256": "f9980776592e913a8a90c83689d11d979a9d7146d340f8c2521bf10930bf9a99"
+    },
+    {
+      "label": "image-case4",
+      "phase": "compile",
+      "rc": 0,
+      "command": "cd /home/dev/protocol-emulator-asic-qwen && ulimit -v 524288 && timeout 20s iverilog -g2012 -s image_tb -o /tmp/d07-stale-buffer-qwo7h53r/image-case4.vvp /home/dev/protocol-emulator-asic-qwen/evidence/G5/d07-candidate-v1/image-buffer-boundaries/image_tb.sv /home/dev/protocol-emulator-asic-qwen/candidates/d07-v1/src/tt_um_g3_c128_256.v /home/dev/protocol-emulator-asic-qwen/candidates/d07-v1/src/g303_nibble_host.sv /home/dev/protocol-emulator-asic-qwen/candidates/d07-v1/src/g2_c128.sv /home/dev/protocol-emulator-asic-qwen/candidates/d07-v1/src/g2_record_fetch.sv /home/dev/protocol-emulator-asic-qwen/candidates/d07-v1/src/g2_ac_scalar_decode.sv /home/dev/protocol-emulator-asic-qwen/candidates/d07-v1/src/g2_ac_serial_payload.sv /home/dev/protocol-emulator-asic-qwen/candidates/d07-v1/src/g2_ac_pins.sv > /home/dev/protocol-emulator-asic-qwen/evidence/G5/d07-candidate-v1/image-buffer-boundaries/image-case4-compile.log 2>&1",
+      "seconds": 0.022993929000222124,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "image-case4",
+      "phase": "run",
+      "rc": 1,
+      "command": "cd /home/dev/protocol-emulator-asic-qwen && ulimit -v 524288 && timeout 20s vvp /tmp/d07-stale-buffer-qwo7h53r/image-case4.vvp +CASE=4 > /home/dev/protocol-emulator-asic-qwen/evidence/G5/d07-candidate-v1/image-buffer-boundaries/image-case4-run.log 2>&1",
+      "seconds": 0.027166714004124515,
+      "log_sha256": "d622e0e9ae012a2b3944f51e6e62fd9b2a7ba5d1952f7331dd2c191adffd38ef"
+    },
+    {
+      "label": "partial-observation",
+      "phase": "compile",
+      "rc": 0,
+      "command": "cd /home/dev/protocol-emulator-asic-qwen && ulimit -v 524288 && timeout 20s iverilog -g2012 -s partial_probe -o /tmp/d07-stale-buffer-qwo7h53r/partial-observation.vvp /home/dev/protocol-emulator-asic-qwen/evidence/G5/d07-candidate-v1/image-buffer-boundaries/partial_probe.sv /home/dev/protocol-emulator-asic-qwen/candidates/d07-v1/src/tt_um_g3_c128_256.v /home/dev/protocol-emulator-asic-qwen/candidates/d07-v1/src/g303_nibble_host.sv /home/dev/protocol-emulator-asic-qwen/candidates/d07-v1/src/g2_c128.sv /home/dev/protocol-emulator-asic-qwen/candidates/d07-v1/src/g2_record_fetch.sv /home/dev/protocol-emulator-asic-qwen/candidates/d07-v1/src/g2_ac_scalar_decode.sv /home/dev/protocol-emulator-asic-qwen/candidates/d07-v1/src/g2_ac_serial_payload.sv /home/dev/protocol-emulator-asic-qwen/candidates/d07-v1/src/g2_ac_pins.sv > /home/dev/protocol-emulator-asic-qwen/evidence/G5/d07-candidate-v1/image-buffer-boundaries/partial-observation-compile.log 2>&1",
+      "seconds": 0.026336965995142236,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "partial-observation",
+      "phase": "run",
+      "rc": 0,
+      "command": "cd /home/dev/protocol-emulator-asic-qwen && ulimit -v 524288 && timeout 20s vvp /tmp/d07-stale-buffer-qwo7h53r/partial-observation.vvp > /home/dev/protocol-emulator-asic-qwen/evidence/G5/d07-candidate-v1/image-buffer-boundaries/partial-observation-run.log 2>&1",
+      "seconds": 0.03247483100130921,
+      "log_sha256": "fb36a8a4891000856c17d438a616cc9cf92e43e156f5953c815eab24fbf64a1f"
+    },
+    {
+      "label": "partial-earlier-entry",
+      "phase": "compile",
+      "rc": 0,
+      "command": "cd /home/dev/protocol-emulator-asic-qwen && ulimit -v 524288 && timeout 20s iverilog -g2012 -s partial_zero -o /tmp/d07-stale-buffer-qwo7h53r/partial-earlier-entry.vvp /home/dev/protocol-emulator-asic-qwen/evidence/G5/d07-candidate-v1/image-buffer-boundaries/partial_zero.sv /home/dev/protocol-emulator-asic-qwen/candidates/d07-v1/src/tt_um_g3_c128_256.v /home/dev/protocol-emulator-asic-qwen/candidates/d07-v1/src/g303_nibble_host.sv /home/dev/protocol-emulator-asic-qwen/candidates/d07-v1/src/g2_c128.sv /home/dev/protocol-emulator-asic-qwen/candidates/d07-v1/src/g2_record_fetch.sv /home/dev/protocol-emulator-asic-qwen/candidates/d07-v1/src/g2_ac_scalar_decode.sv /home/dev/protocol-emulator-asic-qwen/candidates/d07-v1/src/g2_ac_serial_payload.sv /home/dev/protocol-emulator-asic-qwen/candidates/d07-v1/src/g2_ac_pins.sv > /home/dev/protocol-emulator-asic-qwen/evidence/G5/d07-candidate-v1/image-buffer-boundaries/partial-earlier-entry-compile.log 2>&1",
+      "seconds": 0.026867299995501526,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "partial-earlier-entry",
+      "phase": "run",
+      "rc": 0,
+      "command": "cd /home/dev/protocol-emulator-asic-qwen && ulimit -v 524288 && timeout 20s vvp /tmp/d07-stale-buffer-qwo7h53r/partial-earlier-entry.vvp > /home/dev/protocol-emulator-asic-qwen/evidence/G5/d07-candidate-v1/image-buffer-boundaries/partial-earlier-entry-run.log 2>&1",
+      "seconds": 0.034119246003683656,
+      "log_sha256": "a08086c5f617d61b138a9962cb36ebab0229dbbb9c0f0a25061f3c7d52cae035"
+    },
+    {
+      "label": "one-past-write",
+      "phase": "compile",
+      "rc": 0,
+      "command": "cd /home/dev/protocol-emulator-asic-qwen && ulimit -v 524288 && timeout 20s iverilog -g2012 -s write_tb -o /tmp/d07-stale-buffer-qwo7h53r/one-past-write.vvp /home/dev/protocol-emulator-asic-qwen/evidence/G5/d07-candidate-v1/image-buffer-boundaries/write_tb.sv /home/dev/protocol-emulator-asic-qwen/candidates/d07-v1/src/tt_um_g3_c128_256.v /home/dev/protocol-emulator-asic-qwen/candidates/d07-v1/src/g303_nibble_host.sv /home/dev/protocol-emulator-asic-qwen/candidates/d07-v1/src/g2_c128.sv /home/dev/protocol-emulator-asic-qwen/candidates/d07-v1/src/g2_record_fetch.sv /home/dev/protocol-emulator-asic-qwen/candidates/d07-v1/src/g2_ac_scalar_decode.sv /home/dev/protocol-emulator-asic-qwen/candidates/d07-v1/src/g2_ac_serial_payload.sv /home/dev/protocol-emulator-asic-qwen/candidates/d07-v1/src/g2_ac_pins.sv > /home/dev/protocol-emulator-asic-qwen/evidence/G5/d07-candidate-v1/image-buffer-boundaries/one-past-write-compile.log 2>&1",
+      "seconds": 0.027869887002452742,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "one-past-write",
+      "phase": "run",
+      "rc": 0,
+      "command": "cd /home/dev/protocol-emulator-asic-qwen && ulimit -v 524288 && timeout 20s vvp /tmp/d07-stale-buffer-qwo7h53r/one-past-write.vvp > /home/dev/protocol-emulator-asic-qwen/evidence/G5/d07-candidate-v1/image-buffer-boundaries/one-past-write-run.log 2>&1",
+      "seconds": 0.07978922800248256,
+      "log_sha256": "ab5da1ad457e46412e21cdf76251a9ce5542c5449061ffa6d8af6572874ed208"
+    },
+    {
+      "label": "aligned-fault-invalidation",
+      "phase": "compile",
+      "rc": 0,
+      "command": "cd /home/dev/protocol-emulator-asic-qwen && ulimit -v 524288 && timeout 20s iverilog -g2012 -s fault_valid -o /tmp/d07-stale-buffer-qwo7h53r/aligned-fault-invalidation.vvp /home/dev/protocol-emulator-asic-qwen/evidence/G5/d07-candidate-v1/image-buffer-boundaries/fault_valid.sv /home/dev/protocol-emulator-asic-qwen/candidates/d07-v1/src/tt_um_g3_c128_256.v /home/dev/protocol-emulator-asic-qwen/candidates/d07-v1/src/g303_nibble_host.sv /home/dev/protocol-emulator-asic-qwen/candidates/d07-v1/src/g2_c128.sv /home/dev/protocol-emulator-asic-qwen/candidates/d07-v1/src/g2_record_fetch.sv /home/dev/protocol-emulator-asic-qwen/candidates/d07-v1/src/g2_ac_scalar_decode.sv /home/dev/protocol-emulator-asic-qwen/candidates/d07-v1/src/g2_ac_serial_payload.sv /home/dev/protocol-emulator-asic-qwen/candidates/d07-v1/src/g2_ac_pins.sv > /home/dev/protocol-emulator-asic-qwen/evidence/G5/d07-candidate-v1/image-buffer-boundaries/aligned-fault-invalidation-compile.log 2>&1",
+      "seconds": 0.02808704099879833,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "aligned-fault-invalidation",
+      "phase": "run",
+      "rc": 1,
+      "command": "cd /home/dev/protocol-emulator-asic-qwen && ulimit -v 524288 && timeout 20s vvp /tmp/d07-stale-buffer-qwo7h53r/aligned-fault-invalidation.vvp > /home/dev/protocol-emulator-asic-qwen/evidence/G5/d07-candidate-v1/image-buffer-boundaries/aligned-fault-invalidation-run.log 2>&1",
+      "seconds": 0.041744458001630846,
+      "log_sha256": "ef6d20787ef6e2f8c46d3dfe30b133ab3ef99d45f26e36ec12d9285aee4f6bc2"
+    },
+    {
+      "label": "stale_tb-all",
+      "phase": "compile",
+      "rc": 0,
+      "command": "cd /home/dev/protocol-emulator-asic-qwen && ulimit -v 524288 && timeout 20s iverilog -g2012 -s stale_tb -o /tmp/d07-stale-buffer-qwo7h53r/stale_tb-all.vvp /home/dev/protocol-emulator-asic-qwen/evidence/G5/d07-candidate-v1/image-buffer-boundaries/stale_tb.sv /home/dev/protocol-emulator-asic-qwen/candidates/d07-v1/src/tt_um_g3_c128_256.v /home/dev/protocol-emulator-asic-qwen/candidates/d07-v1/src/g303_nibble_host.sv /home/dev/protocol-emulator-asic-qwen/candidates/d07-v1/src/g2_c128.sv /home/dev/protocol-emulator-asic-qwen/candidates/d07-v1/src/g2_record_fetch.sv /home/dev/protocol-emulator-asic-qwen/candidates/d07-v1/src/g2_ac_scalar_decode.sv /home/dev/protocol-emulator-asic-qwen/candidates/d07-v1/src/g2_ac_serial_payload.sv /home/dev/protocol-emulator-asic-qwen/candidates/d07-v1/src/g2_ac_pins.sv > /home/dev/protocol-emulator-asic-qwen/evidence/G5/d07-candidate-v1/image-buffer-boundaries/stale_tb-all-compile.log 2>&1",
+      "seconds": 0.02789377999579301,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "stale_tb-all",
+      "phase": "run",
+      "rc": 0,
+      "command": "cd /home/dev/protocol-emulator-asic-qwen && ulimit -v 524288 && timeout 20s vvp /tmp/d07-stale-buffer-qwo7h53r/stale_tb-all.vvp > /home/dev/protocol-emulator-asic-qwen/evidence/G5/d07-candidate-v1/image-buffer-boundaries/stale_tb-all-run.log 2>&1",
+      "seconds": 0.9210240359971067,
+      "log_sha256": "952150d4ab260157cbb50458c48f62c6c973d6360d14a881b0f3a63812befe6d"
+    },
+    {
+      "label": "buffer_tb-all",
+      "phase": "compile",
+      "rc": 0,
+      "command": "cd /home/dev/protocol-emulator-asic-qwen && ulimit -v 524288 && timeout 20s iverilog -g2012 -s buffer_tb -o /tmp/d07-stale-buffer-qwo7h53r/buffer_tb-all.vvp /home/dev/protocol-emulator-asic-qwen/evidence/G5/d07-candidate-v1/image-buffer-boundaries/buffer_tb.sv /home/dev/protocol-emulator-asic-qwen/candidates/d07-v1/src/tt_um_g3_c128_256.v /home/dev/protocol-emulator-asic-qwen/candidates/d07-v1/src/g303_nibble_host.sv /home/dev/protocol-emulator-asic-qwen/candidates/d07-v1/src/g2_c128.sv /home/dev/protocol-emulator-asic-qwen/candidates/d07-v1/src/g2_record_fetch.sv /home/dev/protocol-emulator-asic-qwen/candidates/d07-v1/src/g2_ac_scalar_decode.sv /home/dev/protocol-emulator-asic-qwen/candidates/d07-v1/src/g2_ac_serial_payload.sv /home/dev/protocol-emulator-asic-qwen/candidates/d07-v1/src/g2_ac_pins.sv > /home/dev/protocol-emulator-asic-qwen/evidence/G5/d07-candidate-v1/image-buffer-boundaries/buffer_tb-all-compile.log 2>&1",
+      "seconds": 0.024970764003228396,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "buffer_tb-all",
+      "phase": "run",
+      "rc": 0,
+      "command": "cd /home/dev/protocol-emulator-asic-qwen && ulimit -v 524288 && timeout 20s vvp /tmp/d07-stale-buffer-qwo7h53r/buffer_tb-all.vvp > /home/dev/protocol-emulator-asic-qwen/evidence/G5/d07-candidate-v1/image-buffer-boundaries/buffer_tb-all-run.log 2>&1",
+      "seconds": 2.544770692002203,
+      "log_sha256": "fb53c8078e16afa4bef93cf020129708f0f1744a97e59128e0a3856115b0d43c"
+    },
+    {
+      "label": "mut-invalidate-case1",
+      "phase": "compile",
+      "rc": 0,
+      "command": "cd /home/dev/protocol-emulator-asic-qwen && ulimit -v 524288 && timeout 20s iverilog -g2012 -s stale_tb -o /tmp/d07-stale-buffer-qwo7h53r/mut-invalidate-case1.vvp /home/dev/protocol-emulator-asic-qwen/evidence/G5/d07-candidate-v1/image-buffer-boundaries/stale_tb.sv /tmp/d07-stale-buffer-qwo7h53r/no-fetch-invalidation/tt_um_g3_c128_256.v /tmp/d07-stale-buffer-qwo7h53r/no-fetch-invalidation/g303_nibble_host.sv /tmp/d07-stale-buffer-qwo7h53r/no-fetch-invalidation/g2_c128.sv /tmp/d07-stale-buffer-qwo7h53r/no-fetch-invalidation/g2_record_fetch.sv /tmp/d07-stale-buffer-qwo7h53r/no-fetch-invalidation/g2_ac_scalar_decode.sv /tmp/d07-stale-buffer-qwo7h53r/no-fetch-invalidation/g2_ac_serial_payload.sv /tmp/d07-stale-buffer-qwo7h53r/no-fetch-invalidation/g2_ac_pins.sv > /home/dev/protocol-emulator-asic-qwen/evidence/G5/d07-candidate-v1/image-buffer-boundaries/mut-invalidate-case1-compile.log 2>&1",
+      "seconds": 0.023630747993593104,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "mut-invalidate-case1",
+      "phase": "run",
+      "rc": 1,
+      "command": "cd /home/dev/protocol-emulator-asic-qwen && ulimit -v 524288 && timeout 20s vvp /tmp/d07-stale-buffer-qwo7h53r/mut-invalidate-case1.vvp +CASE=1 > /home/dev/protocol-emulator-asic-qwen/evidence/G5/d07-candidate-v1/image-buffer-boundaries/mut-invalidate-case1-run.log 2>&1",
+      "seconds": 0.08504356599587481,
+      "log_sha256": "3b1080faecc2c77423e61c71097d6f51aca19ed05559bea3d851ebe9cd212d1e"
+    },
+    {
+      "label": "mut-invalidate-case2",
+      "phase": "compile",
+      "rc": 0,
+      "command": "cd /home/dev/protocol-emulator-asic-qwen && ulimit -v 524288 && timeout 20s iverilog -g2012 -s stale_tb -o /tmp/d07-stale-buffer-qwo7h53r/mut-invalidate-case2.vvp /home/dev/protocol-emulator-asic-qwen/evidence/G5/d07-candidate-v1/image-buffer-boundaries/stale_tb.sv /tmp/d07-stale-buffer-qwo7h53r/no-fetch-invalidation/tt_um_g3_c128_256.v /tmp/d07-stale-buffer-qwo7h53r/no-fetch-invalidation/g303_nibble_host.sv /tmp/d07-stale-buffer-qwo7h53r/no-fetch-invalidation/g2_c128.sv /tmp/d07-stale-buffer-qwo7h53r/no-fetch-invalidation/g2_record_fetch.sv /tmp/d07-stale-buffer-qwo7h53r/no-fetch-invalidation/g2_ac_scalar_decode.sv /tmp/d07-stale-buffer-qwo7h53r/no-fetch-invalidation/g2_ac_serial_payload.sv /tmp/d07-stale-buffer-qwo7h53r/no-fetch-invalidation/g2_ac_pins.sv > /home/dev/protocol-emulator-asic-qwen/evidence/G5/d07-candidate-v1/image-buffer-boundaries/mut-invalidate-case2-compile.log 2>&1",
+      "seconds": 0.02536361399688758,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "mut-invalidate-case2",
+      "phase": "run",
+      "rc": 1,
+      "command": "cd /home/dev/protocol-emulator-asic-qwen && ulimit -v 524288 && timeout 20s vvp /tmp/d07-stale-buffer-qwo7h53r/mut-invalidate-case2.vvp +CASE=2 > /home/dev/protocol-emulator-asic-qwen/evidence/G5/d07-candidate-v1/image-buffer-boundaries/mut-invalidate-case2-run.log 2>&1",
+      "seconds": 0.08914043500408297,
+      "log_sha256": "34ba501b9decacb36e7e5ddf3733dbfa57bb1f55f8bd7315b088380fff4a5bf5"
+    },
+    {
+      "label": "mut-invalidate-case3",
+      "phase": "compile",
+      "rc": 0,
+      "command": "cd /home/dev/protocol-emulator-asic-qwen && ulimit -v 524288 && timeout 20s iverilog -g2012 -s stale_tb -o /tmp/d07-stale-buffer-qwo7h53r/mut-invalidate-case3.vvp /home/dev/protocol-emulator-asic-qwen/evidence/G5/d07-candidate-v1/image-buffer-boundaries/stale_tb.sv /tmp/d07-stale-buffer-qwo7h53r/no-fetch-invalidation/tt_um_g3_c128_256.v /tmp/d07-stale-buffer-qwo7h53r/no-fetch-invalidation/g303_nibble_host.sv /tmp/d07-stale-buffer-qwo7h53r/no-fetch-invalidation/g2_c128.sv /tmp/d07-stale-buffer-qwo7h53r/no-fetch-invalidation/g2_record_fetch.sv /tmp/d07-stale-buffer-qwo7h53r/no-fetch-invalidation/g2_ac_scalar_decode.sv /tmp/d07-stale-buffer-qwo7h53r/no-fetch-invalidation/g2_ac_serial_payload.sv /tmp/d07-stale-buffer-qwo7h53r/no-fetch-invalidation/g2_ac_pins.sv > /home/dev/protocol-emulator-asic-qwen/evidence/G5/d07-candidate-v1/image-buffer-boundaries/mut-invalidate-case3-compile.log 2>&1",
+      "seconds": 0.023287269999855198,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "mut-invalidate-case3",
+      "phase": "run",
+      "rc": 0,
+      "command": "cd /home/dev/protocol-emulator-asic-qwen && ulimit -v 524288 && timeout 20s vvp /tmp/d07-stale-buffer-qwo7h53r/mut-invalidate-case3.vvp +CASE=3 > /home/dev/protocol-emulator-asic-qwen/evidence/G5/d07-candidate-v1/image-buffer-boundaries/mut-invalidate-case3-run.log 2>&1",
+      "seconds": 0.3042649960043491,
+      "log_sha256": "c6b56a45fe1aad61c178d7668d0a474ac276f39a54fc2b8399812c316e3e1624"
+    }
+  ],
+  "exit_codes": {
+    "image-case0": 0,
+    "image-case1": 0,
+    "image-case2": 0,
+    "image-case3": 0,
+    "image-case4": 1,
+    "partial-observation": 0,
+    "partial-earlier-entry": 0,
+    "one-past-write": 0,
+    "aligned-fault-invalidation": 1,
+    "stale_tb-all": 0,
+    "buffer_tb-all": 0,
+    "mut-invalidate-case1": 1,
+    "mut-invalidate-case2": 1,
+    "mut-invalidate-case3": 0
+  },
+  "diagnostics_only": [
+    "partial-observation",
+    "partial-earlier-entry"
+  ],
+  "candidate_conformance_failures": [
+    "image-case4",
+    "aligned-fault-invalidation"
+  ],
+  "mutation": {
+    "file": "g2_c128.sv",
+    "from": ".invalidate_session(stop||framed_stop)",
+    "to": ".invalidate_session(1'b0)",
+    "mutated_sha256": "cf784783e689fa38ab5395e8e531aab1d9b60fb613427c55aaad14b23b283178",
+    "expected_failures": [
+      "mut-invalidate-case1",
+      "mut-invalidate-case2"
+    ],
+    "unaffected_control": "mut-invalidate-case3"
+  }
+}
