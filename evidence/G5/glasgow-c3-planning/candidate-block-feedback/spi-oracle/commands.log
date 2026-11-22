@@ -1,0 +1,28 @@
++ set -eu
++ dirname replay.sh
++ cd .
++ export TMPDIR=/tmp/c3-usb-loopback-lme00ybn/candidate-oracle PYTHONDONTWRITEBYTECODE=1
++ unset PYTHONOPTIMIZE
++ timeout -s KILL 20s prlimit --as=536870912 -- sha256sum -c sources.sha256
++ cd frozen
++ timeout -s KILL 20s prlimit --as=536870912 -- python3 -B extract.py
++ cd .
++ timeout -s KILL 20s prlimit --as=536870912 -- python3 -B prepare.py
++ cd .
++ timeout -s KILL 20s prlimit --as=536870912 -- iverilog -V
++ cd .
++ timeout -s KILL 20s prlimit --as=536870912 -- vvp -V
++ timeout -s KILL 20s prlimit --as=536870912 -- python3 -B make_expected.py
++ cd cap16
++ timeout -s KILL 20s prlimit --as=536870912 -- iverilog -g2012 -I . -I ../reference -s tb -o sim.vvp ../rtl/g2_ac_pins.sv ../rtl/g2_ac_scalar_decode.sv ../rtl/g2_ac_serial_payload.sv ../rtl/g2_c128.sv ../rtl/g2_record_fetch.sv ../rtl/g303_nibble_host.sv ../rtl/tt_um_g3_c128_256.v ../tb.sv
++ cd cap16
++ timeout -s KILL 20s prlimit --as=536870912 -- vvp -n sim.vvp
++ cd cap15
++ timeout -s KILL 20s prlimit --as=536870912 -- iverilog -g2012 -I . -I ../reference -s tb -o sim.vvp ../rtl/g2_ac_pins.sv ../rtl/g2_ac_scalar_decode.sv ../rtl/g2_ac_serial_payload.sv ../rtl/g2_c128.sv ../rtl/g2_record_fetch.sv ../rtl/g303_nibble_host.sv ../rtl/tt_um_g3_c128_256.v ../tb.sv
++ cd cap15
++ timeout -s KILL 20s prlimit --as=536870912 -- vvp -n sim.vvp
++ cd cap16
++ timeout -s KILL 20s prlimit --as=536870912 -- python3 -B ../decode_pins.py
++ cd cap15
++ timeout -s KILL 20s prlimit --as=536870912 -- python3 -B ../decode_pins.py
++ timeout -s KILL 20s prlimit --as=536870912 -- python3 -B check.py

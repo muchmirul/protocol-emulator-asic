@@ -1,0 +1,1 @@
+In progress: read-only git object extraction of ffe5f64 D07-v2 seven-file TT top and saved Glasgow mode-0 simulation fixture, then bounded cap16/cap15 software simulations; local temporary evidence only. No RTL edits, hardware or repository writes.

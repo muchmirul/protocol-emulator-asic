@@ -1109,3 +1109,7 @@ Owner asked to try the physical Glasgow C3. Check the stock benchmark with a vol
 ## 2026-11-22T17:27:56Z — C3 physical transport loopback
 
 Physical Glasgow C3 USB-to-FPGA loopback passed for 65,536 bytes and two distinct 16-byte vectors; each short transfer had counter delta 16. No external pins or DUT RTL tested. Ports A/B read 0.000 V before and after; no EEPROM flash. See `evidence/G5/glasgow-c3-planning/usb-fpga-loopback/report.md`.
+
+## 2026-11-22T17:35:02Z — D07-v2 C3 block-test handoff
+
+The two D07-v2 simulations shifted the same 16 SPI bytes; cap15 faulted only at the final RX commit. An unchanged record-fetch block passed its directed simulation and fit the C3 (689/7680 LC at a 48 MHz requirement). Block hardware NOT RUN pending confirmation of USB-only connections to the sole operator. See `evidence/G5/glasgow-c3-planning/candidate-block-feedback/report.md`.

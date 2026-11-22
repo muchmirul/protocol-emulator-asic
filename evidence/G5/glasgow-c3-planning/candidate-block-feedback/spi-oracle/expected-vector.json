@@ -1,0 +1,687 @@
+{
+  "schema": "tt-spi-digital-oracle-1",
+  "commit": "ffe5f64e50abe89df5508f5fe8ece600c89cee1c",
+  "rtl_sha256": {
+    "g2_ac_pins.sv": "00c2aee19a1d8e23af1893825e36dc217cda977d7ff1d99c5d750587029d19f4",
+    "g2_ac_scalar_decode.sv": "a7c3c95166c83d1dea9d067e2cadf1fdf7cc4369b8b5f895196ae9c62394b7e4",
+    "g2_ac_serial_payload.sv": "647f631c7a39e278e787f81fd95ab49093946767b72924be250293c6135acf84",
+    "g2_c128.sv": "c36a5bef01152c15c50bd116f77ddfa8391d310d7489f4782758a610006d7d79",
+    "g2_record_fetch.sv": "b06f115ea22895b3866c1ac9104e7158f7fcb5a288d924b05df04a94c5512cc7",
+    "g303_nibble_host.sv": "5a3ece45a9954836cceaf5a3e72e8682db4b9483aa0121d9c33fe9b76351a2c6",
+    "tt_um_g3_c128_256.v": "d205a9e07bcdcb10cbcb5b8ca8a1858bf57e0c98105be934d1c06a2e6b26a751"
+  },
+  "top": "tt_um_g3_c128_256",
+  "image_sha256": "a3fa7a84e398e765a3d3c17459e368bc070d4f6224cf32bcac4972f7f83ca1b0",
+  "model": {
+    "board_run": false,
+    "ena": 1,
+    "clk_hz": 20000000,
+    "wire": "P1 MOSI <-> P2 MISO, ideal zero-delay tran, tri1 pullups; P0 SCK, P3 CS_n",
+    "sck_within_byte_hz": 1000000,
+    "active_oe_mask": 11,
+    "sample": "positive SCK transition with CS_n low; MSB first. No P2 output enable after reset."
+  },
+  "host": {
+    "request": "OP LEN PAYLOAD... CRC_LO CRC_HI",
+    "reply": "OP|0x80 LEN STATUS RESULT... CRC_LO CRC_HI",
+    "crc": "CRC-16/CCITT-FALSE, init FFFF poly 1021 no final xor. CRC covers all preceding bytes of each frame. LEN excludes status and CRC.",
+    "handshake": "rst_n low for 8 falling edges, then high; wait 4 falling edges. For each byte send/receive low nibble then high, transfer on rising clk; req UI[4] valid, UO[4] ready, UI[3:0] data; reply UI[5] ready UO[5] valid UO[3:0] data. After START reply wait for UO[6] high then low and two falling clock edges before next frame."
+  },
+  "pins": {
+    "cs_windows": 16,
+    "rising_samples": 128,
+    "rising_samples_per_window": [
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8
+    ],
+    "mosi_hex": "00ffa55a0ff0817e3cc355aa01fe2dd2",
+    "miso_hex": "00ffa55a0ff0817e3cc355aa01fe2dd2",
+    "sck_at_cs_assertion": [
+      0,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "time_origin": "ps relative to first falling CS edge, for this exact simulated clock/fixture only",
+    "windows": [
+      {
+        "index": 0,
+        "cs_fall_ps": 0,
+        "cs_rise_ps": 11800000,
+        "rising_ps": [
+          3350000,
+          4350000,
+          5350000,
+          6350000,
+          7350000,
+          8350000,
+          9350000,
+          10350000
+        ],
+        "sample_bits_msb_first": "00000000"
+      },
+      {
+        "index": 1,
+        "cs_fall_ps": 15600000,
+        "cs_rise_ps": 27400000,
+        "rising_ps": [
+          18950000,
+          19950000,
+          20950000,
+          21950000,
+          22950000,
+          23950000,
+          24950000,
+          25950000
+        ],
+        "sample_bits_msb_first": "11111111"
+      },
+      {
+        "index": 2,
+        "cs_fall_ps": 31200000,
+        "cs_rise_ps": 43000000,
+        "rising_ps": [
+          34550000,
+          35550000,
+          36550000,
+          37550000,
+          38550000,
+          39550000,
+          40550000,
+          41550000
+        ],
+        "sample_bits_msb_first": "10100101"
+      },
+      {
+        "index": 3,
+        "cs_fall_ps": 46800000,
+        "cs_rise_ps": 58600000,
+        "rising_ps": [
+          50150000,
+          51150000,
+          52150000,
+          53150000,
+          54150000,
+          55150000,
+          56150000,
+          57150000
+        ],
+        "sample_bits_msb_first": "01011010"
+      },
+      {
+        "index": 4,
+        "cs_fall_ps": 62400000,
+        "cs_rise_ps": 74200000,
+        "rising_ps": [
+          65750000,
+          66750000,
+          67750000,
+          68750000,
+          69750000,
+          70750000,
+          71750000,
+          72750000
+        ],
+        "sample_bits_msb_first": "00001111"
+      },
+      {
+        "index": 5,
+        "cs_fall_ps": 78000000,
+        "cs_rise_ps": 89800000,
+        "rising_ps": [
+          81350000,
+          82350000,
+          83350000,
+          84350000,
+          85350000,
+          86350000,
+          87350000,
+          88350000
+        ],
+        "sample_bits_msb_first": "11110000"
+      },
+      {
+        "index": 6,
+        "cs_fall_ps": 93600000,
+        "cs_rise_ps": 105400000,
+        "rising_ps": [
+          96950000,
+          97950000,
+          98950000,
+          99950000,
+          100950000,
+          101950000,
+          102950000,
+          103950000
+        ],
+        "sample_bits_msb_first": "10000001"
+      },
+      {
+        "index": 7,
+        "cs_fall_ps": 109200000,
+        "cs_rise_ps": 121000000,
+        "rising_ps": [
+          112550000,
+          113550000,
+          114550000,
+          115550000,
+          116550000,
+          117550000,
+          118550000,
+          119550000
+        ],
+        "sample_bits_msb_first": "01111110"
+      },
+      {
+        "index": 8,
+        "cs_fall_ps": 124800000,
+        "cs_rise_ps": 136600000,
+        "rising_ps": [
+          128150000,
+          129150000,
+          130150000,
+          131150000,
+          132150000,
+          133150000,
+          134150000,
+          135150000
+        ],
+        "sample_bits_msb_first": "00111100"
+      },
+      {
+        "index": 9,
+        "cs_fall_ps": 140400000,
+        "cs_rise_ps": 152200000,
+        "rising_ps": [
+          143750000,
+          144750000,
+          145750000,
+          146750000,
+          147750000,
+          148750000,
+          149750000,
+          150750000
+        ],
+        "sample_bits_msb_first": "11000011"
+      },
+      {
+        "index": 10,
+        "cs_fall_ps": 156000000,
+        "cs_rise_ps": 167800000,
+        "rising_ps": [
+          159350000,
+          160350000,
+          161350000,
+          162350000,
+          163350000,
+          164350000,
+          165350000,
+          166350000
+        ],
+        "sample_bits_msb_first": "01010101"
+      },
+      {
+        "index": 11,
+        "cs_fall_ps": 171600000,
+        "cs_rise_ps": 183400000,
+        "rising_ps": [
+          174950000,
+          175950000,
+          176950000,
+          177950000,
+          178950000,
+          179950000,
+          180950000,
+          181950000
+        ],
+        "sample_bits_msb_first": "10101010"
+      },
+      {
+        "index": 12,
+        "cs_fall_ps": 187200000,
+        "cs_rise_ps": 199000000,
+        "rising_ps": [
+          190550000,
+          191550000,
+          192550000,
+          193550000,
+          194550000,
+          195550000,
+          196550000,
+          197550000
+        ],
+        "sample_bits_msb_first": "00000001"
+      },
+      {
+        "index": 13,
+        "cs_fall_ps": 202800000,
+        "cs_rise_ps": 214600000,
+        "rising_ps": [
+          206150000,
+          207150000,
+          208150000,
+          209150000,
+          210150000,
+          211150000,
+          212150000,
+          213150000
+        ],
+        "sample_bits_msb_first": "11111110"
+      },
+      {
+        "index": 14,
+        "cs_fall_ps": 218400000,
+        "cs_rise_ps": 230200000,
+        "rising_ps": [
+          221750000,
+          222750000,
+          223750000,
+          224750000,
+          225750000,
+          226750000,
+          227750000,
+          228750000
+        ],
+        "sample_bits_msb_first": "00101101"
+      },
+      {
+        "index": 15,
+        "cs_fall_ps": 234000000,
+        "cs_rise_ps": 245800000,
+        "rising_ps": [
+          237350000,
+          238350000,
+          239350000,
+          240350000,
+          241350000,
+          242350000,
+          243350000,
+          244350000
+        ],
+        "sample_bits_msb_first": "11010010"
+      }
+    ]
+  },
+  "cases": {
+    "16": {
+      "capacity": 16,
+      "frames": [
+        {
+          "frame": 0,
+          "request_hex": "00000f1d",
+          "expected_reply_hex": "8017000128c101000110101800d0310180841e00f05500000100175a"
+        },
+        {
+          "frame": 1,
+          "request_hex": "100d28c1010001000000680b000b0a7474",
+          "expected_reply_hex": "900000a5b4"
+        },
+        {
+          "frame": 2,
+          "request_hex": "111200000000000000000000000000a40000010168b4",
+          "expected_reply_hex": "9100009583"
+        },
+        {
+          "frame": 3,
+          "request_hex": "1112100000000000000000000000008400001602a4e4",
+          "expected_reply_hex": "9100009583"
+        },
+        {
+          "frame": 4,
+          "request_hex": "1112200000000000000000000000004c008020035956",
+          "expected_reply_hex": "9100009583"
+        },
+        {
+          "frame": 5,
+          "request_hex": "11123000000000000000000000000000000032044910",
+          "expected_reply_hex": "9100009583"
+        },
+        {
+          "frame": 6,
+          "request_hex": "1112400000000000000000000000000400804205d246",
+          "expected_reply_hex": "9100009583"
+        },
+        {
+          "frame": 7,
+          "request_hex": "11125000001000ff0a000008ff000a0000205716e723",
+          "expected_reply_hex": "9100009583"
+        },
+        {
+          "frame": 8,
+          "request_hex": "1112600000000000000000000000006c008060073ae8",
+          "expected_reply_hex": "9100009583"
+        },
+        {
+          "frame": 9,
+          "request_hex": "1112700000000000000000000000000000007408308d",
+          "expected_reply_hex": "9100009583"
+        },
+        {
+          "frame": 10,
+          "request_hex": "1112800000000000000000000000000000008009b459",
+          "expected_reply_hex": "9100009583"
+        },
+        {
+          "frame": 11,
+          "request_hex": "111290000000000000000000000000040080260f09ce",
+          "expected_reply_hex": "9100009583"
+        },
+        {
+          "frame": 12,
+          "request_hex": "1112a0000000000000000000000000000000a00f4bca",
+          "expected_reply_hex": "9100009583"
+        },
+        {
+          "frame": 13,
+          "request_hex": "1112b0000000000000000000000000000000b00fc73b",
+          "expected_reply_hex": "9100009583"
+        },
+        {
+          "frame": 14,
+          "request_hex": "1112c0000000000000000000000000000000c00f21cf",
+          "expected_reply_hex": "9100009583"
+        },
+        {
+          "frame": 15,
+          "request_hex": "1112d0000000000000000000000000000000d00fad3e",
+          "expected_reply_hex": "9100009583"
+        },
+        {
+          "frame": 16,
+          "request_hex": "1112e0000000000000000000000000000000e00f183c",
+          "expected_reply_hex": "9100009583"
+        },
+        {
+          "frame": 17,
+          "request_hex": "1112f0000000000000000000000000040080fa0f0390",
+          "expected_reply_hex": "9100009583"
+        },
+        {
+          "frame": 18,
+          "request_hex": "12001e78",
+          "expected_reply_hex": "920000c5da"
+        },
+        {
+          "frame": 19,
+          "request_hex": "2012101000ffa55a0ff0817e3cc355aa01fe2dd2bfe2",
+          "expected_reply_hex": "a000000071"
+        },
+        {
+          "frame": 20,
+          "request_hex": "2102c33c821f",
+          "expected_reply_hex": "a100003046",
+          "wait_after_reply": "run_high_then_low"
+        },
+        {
+          "frame": 21,
+          "request_hex": "01003e2e",
+          "expected_reply_hex": "81100016100000100010002184b91300000000f70c",
+          "expected_status_fields": {
+            "state": 6,
+            "image_valid": 1,
+            "armed": 0,
+            "sticky": 0,
+            "partial_rx": 0,
+            "reason": 1,
+            "sticky_reason": 0,
+            "declared_len": 256,
+            "accepted_len": 256,
+            "armed_tx": 16,
+            "consumed_tx": 16,
+            "armed_rx": 16,
+            "initialized_rx": 16,
+            "run_ticks": 5049
+          }
+        },
+        {
+          "frame": 22,
+          "request_hex": "22020010b722",
+          "expected_reply_hex": "a2100000ffa55a0ff0817e3cc355aa01fe2dd2efad",
+          "offset": 0,
+          "count": 16,
+          "expected_read_status": 0,
+          "expected_read_hex": "00ffa55a0ff0817e3cc355aa01fe2dd2",
+          "expected_RAM_reads": 16
+        },
+        {
+          "frame": 23,
+          "request_hex": "7f006805",
+          "expected_reply_hex": "ff0000ff03"
+        }
+      ],
+      "expected_terminal": {
+        "done": 1,
+        "fault": 0,
+        "ticks": 5049,
+        "reason": 1,
+        "completed_rx_bytes": 16,
+        "consumed_tx_bytes": 16
+      },
+      "expected_rx_commit_edges": 16,
+      "expected_rx_overflow_edges": 0,
+      "expected_shifted_bytes": 16,
+      "expected_readable_prefix_hex": "00ffa55a0ff0817e3cc355aa01fe2dd2"
+    },
+    "15": {
+      "capacity": 15,
+      "frames": [
+        {
+          "frame": 0,
+          "request_hex": "00000f1d",
+          "expected_reply_hex": "8017000128c101000110101800d0310180841e00f05500000100175a"
+        },
+        {
+          "frame": 1,
+          "request_hex": "100d28c1010001000000680b000b0a7474",
+          "expected_reply_hex": "900000a5b4"
+        },
+        {
+          "frame": 2,
+          "request_hex": "111200000000000000000000000000a40000010168b4",
+          "expected_reply_hex": "9100009583"
+        },
+        {
+          "frame": 3,
+          "request_hex": "1112100000000000000000000000008400001602a4e4",
+          "expected_reply_hex": "9100009583"
+        },
+        {
+          "frame": 4,
+          "request_hex": "1112200000000000000000000000004c008020035956",
+          "expected_reply_hex": "9100009583"
+        },
+        {
+          "frame": 5,
+          "request_hex": "11123000000000000000000000000000000032044910",
+          "expected_reply_hex": "9100009583"
+        },
+        {
+          "frame": 6,
+          "request_hex": "1112400000000000000000000000000400804205d246",
+          "expected_reply_hex": "9100009583"
+        },
+        {
+          "frame": 7,
+          "request_hex": "11125000001000ff0a000008ff000a0000205716e723",
+          "expected_reply_hex": "9100009583"
+        },
+        {
+          "frame": 8,
+          "request_hex": "1112600000000000000000000000006c008060073ae8",
+          "expected_reply_hex": "9100009583"
+        },
+        {
+          "frame": 9,
+          "request_hex": "1112700000000000000000000000000000007408308d",
+          "expected_reply_hex": "9100009583"
+        },
+        {
+          "frame": 10,
+          "request_hex": "1112800000000000000000000000000000008009b459",
+          "expected_reply_hex": "9100009583"
+        },
+        {
+          "frame": 11,
+          "request_hex": "111290000000000000000000000000040080260f09ce",
+          "expected_reply_hex": "9100009583"
+        },
+        {
+          "frame": 12,
+          "request_hex": "1112a0000000000000000000000000000000a00f4bca",
+          "expected_reply_hex": "9100009583"
+        },
+        {
+          "frame": 13,
+          "request_hex": "1112b0000000000000000000000000000000b00fc73b",
+          "expected_reply_hex": "9100009583"
+        },
+        {
+          "frame": 14,
+          "request_hex": "1112c0000000000000000000000000000000c00f21cf",
+          "expected_reply_hex": "9100009583"
+        },
+        {
+          "frame": 15,
+          "request_hex": "1112d0000000000000000000000000000000d00fad3e",
+          "expected_reply_hex": "9100009583"
+        },
+        {
+          "frame": 16,
+          "request_hex": "1112e0000000000000000000000000000000e00f183c",
+          "expected_reply_hex": "9100009583"
+        },
+        {
+          "frame": 17,
+          "request_hex": "1112f0000000000000000000000000040080fa0f0390",
+          "expected_reply_hex": "9100009583"
+        },
+        {
+          "frame": 18,
+          "request_hex": "12001e78",
+          "expected_reply_hex": "920000c5da"
+        },
+        {
+          "frame": 19,
+          "request_hex": "2012100f00ffa55a0ff0817e3cc355aa01fe2dd20009",
+          "expected_reply_hex": "a000000071"
+        },
+        {
+          "frame": 20,
+          "request_hex": "2102c33c821f",
+          "expected_reply_hex": "a100003046",
+          "wait_after_reply": "run_high_then_low"
+        },
+        {
+          "frame": 21,
+          "request_hex": "01003e2e",
+          "expected_reply_hex": "8110008870010000001000e17b801300000000d0c4",
+          "expected_status_fields": {
+            "state": 8,
+            "image_valid": 0,
+            "armed": 0,
+            "sticky": 0,
+            "partial_rx": 1,
+            "reason": 23,
+            "sticky_reason": 0,
+            "declared_len": 0,
+            "accepted_len": 256,
+            "armed_tx": 16,
+            "consumed_tx": 16,
+            "armed_rx": 15,
+            "initialized_rx": 15,
+            "run_ticks": 4992
+          }
+        },
+        {
+          "frame": 22,
+          "request_hex": "2202000f69c1",
+          "expected_reply_hex": "a20f0000ffa55a0ff0817e3cc355aa01fe2de336",
+          "offset": 0,
+          "count": 15,
+          "expected_read_status": 0,
+          "expected_read_hex": "00ffa55a0ff0817e3cc355aa01fe2d",
+          "expected_RAM_reads": 15
+        },
+        {
+          "frame": 23,
+          "request_hex": "22020e01a803",
+          "expected_reply_hex": "a201002d2141",
+          "offset": 14,
+          "count": 1,
+          "expected_read_status": 0,
+          "expected_read_hex": "2d",
+          "expected_RAM_reads": 1
+        },
+        {
+          "frame": 24,
+          "request_hex": "22020f019930",
+          "expected_reply_hex": "a20005c54f",
+          "offset": 15,
+          "count": 1,
+          "expected_read_status": 5,
+          "expected_read_hex": "",
+          "expected_RAM_reads": 0
+        },
+        {
+          "frame": 25,
+          "request_hex": "01003e2e",
+          "expected_reply_hex": "811000c870510000001000e17b801300000000b0a5",
+          "expected_status_fields": {
+            "state": 8,
+            "image_valid": 0,
+            "armed": 0,
+            "sticky": 1,
+            "partial_rx": 1,
+            "reason": 23,
+            "sticky_reason": 5,
+            "declared_len": 0,
+            "accepted_len": 256,
+            "armed_tx": 16,
+            "consumed_tx": 16,
+            "armed_rx": 15,
+            "initialized_rx": 15,
+            "run_ticks": 4992
+          }
+        }
+      ],
+      "expected_terminal": {
+        "done": 0,
+        "fault": 1,
+        "ticks": 4992,
+        "reason": 23,
+        "completed_rx_bytes": 15,
+        "consumed_tx_bytes": 16
+      },
+      "expected_rx_commit_edges": 15,
+      "expected_rx_overflow_edges": 1,
+      "expected_shifted_bytes": 16,
+      "expected_readable_prefix_hex": "00ffa55a0ff0817e3cc355aa01fe2d"
+    }
+  }
+}

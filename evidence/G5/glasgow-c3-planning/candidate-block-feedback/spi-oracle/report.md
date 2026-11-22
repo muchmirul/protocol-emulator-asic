@@ -1,0 +1,25 @@
+# D07-v2 mode-0 digital oracle — PASS
+
+The exact seven-file `tt_um_g3_c128_256` top at `ffe5f64e50abe89df5508f5fe8ece600c89cee1c` passed two directed Icarus 12.0 full-chip simulations. This is the candidate top, not B17 and not a synthesis of a submodule. No RTL or repository edits; no hardware, timing closure, general SPI conformance or gate claim.
+
+| ARM RX capacity | Valid host frames / replies | CS windows × rising samples | Terminal (RUN ticks) | TX consumed / RX committed | Readable bytes |
+|---|---:|---:|---|---|---|
+| 16 | 24 / 24 | 16 × 8 | DONE `01` (5049) | 16 / 16 | `00 ff a5 5a 0f f0 81 7e 3c c3 55 aa 01 fe 2d d2` |
+| 15 | 26 / 26 | 16 × 8 | FAULT `17` (4992) | 16 / 15 | `00 ff a5 5a 0f f0 81 7e 3c c3 55 aa 01 fe 2d` |
+
+**Pin traffic is not the RX count.** In both runs MOSI and looped MISO contained all 16 bytes, including `d2`, on 128 rising SCK samples while CS was low. Both lists of CS bounds, sample times and bit values match the frozen simulation exactly. The fault was on attempting the 16th RX commit: one overflow, no write on that edge. The core had already consumed all 16 TX bytes. On first settled FAULT, host validity, executable permission, both arms, both running signals, execution effects, and output enables were zero; partial RX was set. On the wire, cap15 READ_RX(0,15) returned the prefix, READ_RX(14,1) returned `2d`, and READ_RX(15,1) returned `05` with no result. Internal read counts were respectively 15, 1 and 0. The one-past denial set sticky reason `05` without changing fault reason `17` or the prefix length.
+
+## Handoff
+
+- `expected-vector.json`: portable expected request/reply bytes in order, decoded status fields, readable slices, per-CS sample bits and relative timestamps, both cases, SPI model/host handshake, RTL and image hashes. SHA256 `42a0511b1721194d0c31e871ba1d9f1f86c72573a0df6f2ef348a037969274dc`.
+- `result.json`: checked verdict. `cap{15,16}/host-wire.json`, `windows.json`, `rising-edges.csv` and `pins.vcd`: decoded host buses, sampled windows, individual edges and raw trace. `native.stdout` retains replies and monitor lines; `pins.csv` is a falling-core-edge sample, not the transition trace.
+- `source-identities.json`: original Git path, commit, blob ID and SHA256 per extracted input. `rtl/` contains unmodified candidate sources, verified against `reference/candidate-source-sha256.json`. `frozen/` is the **stimulus/reference**, originally for B17 `57c21a7`; its embedded source tag is not the tested DUT identity. The image is the 256-byte `img.bin`, SHA256 `a3fa7a84e398e765a3d3c17459e368bc070d4f6224cf32bcac4972f7f83ca1b0`.
+- `reference/cap*-mode1-trial0.log` are earlier same-revision corroborating results, not today's captures. `tb.sv` is ported from `frozen/tb.sv`; the attached fault monitor has read-only hierarchical taps. The host drives the complete image, ARM, START and all checks at the top pins. No internal forcing or external SPI slave.
+
+## Method and limits
+
+Cap16 preserves all 24 frozen request frames and all 24 actual reply bytestrings. For cap15 only the pre-START ARM capacity byte and its CRC change. After START the test requests STATUS, the full valid prefix, its last byte, one-past, then STATUS instead of the cap16 READ_RX and STOP tail. The core clock stays 20 MHz; P1 and P2 are connected with a zero-delay `tran` and undriven pins have ideal pull-ups. P2 is never driven by the DUT after reset. SCK samples are spaced 1 µs within each byte. SCK is low at the first CS assertion and high at later assertions; do not use this as a universal idle/timing requirement on hardware.
+
+`frozen/extract.py` validates the frozen requests, CRCs and exact WRITE image. The checker validates both request/reply CRCs, reconstructs accepted low-nibble-first words from ready/valid on the rising core clock in the VCD, then compares wires to the expected frames. It independently decodes CS windows and requires MOSI=MISO stable across each rising edge, OE `0b` in every window, and exact frozen bit values. Cap16 expectations are from the frozen B17 fixture. Cap15 permission and RX prefix expectations are corroborated by the prior D07-v2 fixture; the precise cap15 tick value 4992 was recorded from this candidate run and checked again in a fresh simulation, not taken as an independent architectural specification. Machine-readable expected content is generated before reruns, never by reading the active candidate simulator output. Absolute VCD time depends on this host schedule; the portable vector expresses time from the first CS assertion.
+
+To reproduce, copy the directory to a writable scratch location and run `sh -x replay.sh >replay.stdout 2>commands.log`. Requires Python 3 standard library, GNU timeout, Linux prlimit, sha256sum and Icarus/VVP 12. All native steps bounded by 20 s wall / 512 MiB address space; bench watchdog 15,000 clocks. Independent repeat produced identical vector, verdict, both native logs and both window files. `manifest.sha256` fingerprints the delivered files; VCD date header may differ on rerun. No ChipSim review was attempted; VCD and exact sources are included for later review.
