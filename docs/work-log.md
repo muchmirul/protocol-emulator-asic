@@ -2557,3 +2557,7 @@ Bounded digital test only: address-aware I2C target on the existing repeated-STA
 ## 2026-11-22T11:47:17Z — G504-addressed-I2C-peer
 
 Address-aware I2C target passed a synthetic combined write/read and two rejection controls. B16 and B17 original programs continued after a wrong-address NACK; correct address bytes alone on B17 still produced no read or wire STOP. All three DUT runs ended DONE 01, TX=2/RX=0. Conformance exit 1; REQ-011 remains open. No RTL, frozen image, product constant or gate change. `evidence/G5/g504-sensitivity-2026-11-21/i2c-addressed-peer/report.md`.
+
+## 2026-11-22T11:47:46Z — G504-addressed-I2C-peer-publication
+
+Local bench/report `103bc66`, raw evidence `ace3e47`. Verified the result section on G5.04 and history. Receipt `evidence/G5/g504-sensitivity-2026-11-21/i2c-addressed-peer/tracking-receipt.json`. No push or gate change.
