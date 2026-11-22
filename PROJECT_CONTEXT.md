@@ -1085,3 +1085,7 @@ Frozen B17 row bounds: both the chosen and unchosen out-of-range successors stop
 ## 2026-11-22T16:34:49Z — B17 host reads of the single initialized byte
 
 Frozen B17 one-byte RX prefix: two consecutive reads returned C3 without consuming it. Both requests past the initialized byte returned RANGE/05 with zero payload RAM reads. 70 CRC-valid request/reply pairs across three fresh processes, all independently replayed. The prior short I2C transfer still lacks a second byte; this is buffer evidence, not a timing fix. Report: `evidence/G5/g504-sensitivity-2026-11-21/single-byte-rx-prefix/report.md`. No RTL or clock/peer constant changed.
+
+## 2026-11-22T16:58:54Z — D07-v2 validation: check execution permission and saved RX bytes in the same faulted run
+
+The local candidate must clear both validity flags on FAULT before recovery or any attempted restart, retain the fault reason, and leave exactly the completed receive bytes readable. A refusal to restart is not proof the flags cleared. The validation plan also covers whole rows, COMMIT errors, recovery metadata, switching and STOP. This is a plan, not a test result. See `evidence/G5/d07-candidate-v2/validation-plan.md`.
