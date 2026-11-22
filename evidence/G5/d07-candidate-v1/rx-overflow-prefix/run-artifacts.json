@@ -1,0 +1,195 @@
+{
+  "candidate": "27a4448",
+  "baseline_unchanged": "57c21a7cb1eef068f5973191520fc33b270c0293",
+  "source_sha256": {
+    "tt_um_g3_c128_256.v": "d205a9e07bcdcb10cbcb5b8ca8a1858bf57e0c98105be934d1c06a2e6b26a751",
+    "g303_nibble_host.sv": "20f18bc4dba18f2fb4cf54fea518f7ffaab021c18ad29dfa3bbcc79b0d9f9a41",
+    "g2_c128.sv": "9f42798685a98b57e895612a2123b01f618f7c4320a5ab7bee503666dd512f5b",
+    "g2_record_fetch.sv": "c643205ed7fe85873466a24a195c689a8c681b81aa7c9935f0e1a3567c76a5e8",
+    "g2_ac_scalar_decode.sv": "a7c3c95166c83d1dea9d067e2cadf1fdf7cc4369b8b5f895196ae9c62394b7e4",
+    "g2_ac_serial_payload.sv": "647f631c7a39e278e787f81fd95ab49093946767b72924be250293c6135acf84",
+    "g2_ac_pins.sv": "00c2aee19a1d8e23af1893825e36dc217cda977d7ff1d99c5d750587029d19f4"
+  },
+  "bench_sha256": {
+    "overflow_tb.sv": "58cd21803436259141614513bc45f43f1e3fe7575260aebc1ac7665e92464497",
+    "clean-recovery/clean_recovery_tb.sv": "39d2d8f88be9377926896e9a3830c86981f6bfa6abd5cf78e2595b9faef0139e"
+  },
+  "tool": "Icarus Verilog version 12.0 (stable) ()\nIcarus Verilog runtime version 12.0 (stable) ()",
+  "cwd": "/home/dev/protocol-emulator-asic-qwen",
+  "invocation_prefix": "ulimit -v 524288 && timeout 20s",
+  "invocations": [
+    {
+      "label": "compile",
+      "argv": [
+        "iverilog",
+        "-g2012",
+        "-s",
+        "overflow_tb",
+        "-o",
+        "/tmp/d07-overflow-wcvmpuji/over.vvp",
+        "/home/dev/protocol-emulator-asic-qwen/evidence/G5/d07-candidate-v1/rx-overflow-prefix/overflow_tb.sv",
+        "/home/dev/protocol-emulator-asic-qwen/candidates/d07-v1/src/tt_um_g3_c128_256.v",
+        "/home/dev/protocol-emulator-asic-qwen/candidates/d07-v1/src/g303_nibble_host.sv",
+        "/home/dev/protocol-emulator-asic-qwen/candidates/d07-v1/src/g2_c128.sv",
+        "/home/dev/protocol-emulator-asic-qwen/candidates/d07-v1/src/g2_record_fetch.sv",
+        "/home/dev/protocol-emulator-asic-qwen/candidates/d07-v1/src/g2_ac_scalar_decode.sv",
+        "/home/dev/protocol-emulator-asic-qwen/candidates/d07-v1/src/g2_ac_serial_payload.sv",
+        "/home/dev/protocol-emulator-asic-qwen/candidates/d07-v1/src/g2_ac_pins.sv"
+      ],
+      "seconds": 0.0827341480035102,
+      "rc": 0,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "prefix-0",
+      "argv": [
+        "vvp",
+        "/tmp/d07-overflow-wcvmpuji/over.vvp",
+        "+CAP=0",
+        "+MODE=0"
+      ],
+      "seconds": 0.12974323499656748,
+      "rc": 0,
+      "log_sha256": "a995c07237a8079eb66132c9021519a170a0909f5fb9d914d0155d99ff5da627"
+    },
+    {
+      "label": "prefix-1",
+      "argv": [
+        "vvp",
+        "/tmp/d07-overflow-wcvmpuji/over.vvp",
+        "+CAP=1",
+        "+MODE=0"
+      ],
+      "seconds": 0.17858760700619314,
+      "rc": 0,
+      "log_sha256": "29702a875c93a3fa573092fac19f14481f84efa9b8f3d9d60e786bd86a077657"
+    },
+    {
+      "label": "prefix-15",
+      "argv": [
+        "vvp",
+        "/tmp/d07-overflow-wcvmpuji/over.vvp",
+        "+CAP=15",
+        "+MODE=0"
+      ],
+      "seconds": 0.4863248470064718,
+      "rc": 0,
+      "log_sha256": "7bb98065c670c87e3e1a0e72efb9b2b507d8b2e630324cd0be18e9725126014f"
+    },
+    {
+      "label": "prefix-16",
+      "argv": [
+        "vvp",
+        "/tmp/d07-overflow-wcvmpuji/over.vvp",
+        "+CAP=16",
+        "+MODE=0"
+      ],
+      "seconds": 0.44551335100550205,
+      "rc": 0,
+      "log_sha256": "9e951eaa646028ba1f561ee259b3c9197dbc142ec44278198f09ac08ba9f70bf"
+    },
+    {
+      "label": "conformance-15-mode1",
+      "argv": [
+        "vvp",
+        "/tmp/d07-overflow-wcvmpuji/over.vvp",
+        "+CAP=15",
+        "+MODE=1"
+      ],
+      "seconds": 0.4671028339944314,
+      "rc": 1,
+      "log_sha256": "7b34166748a2d9cc7576651e27225e3ed75bddeef903b6eedb4c5657f9b5699a"
+    },
+    {
+      "label": "conformance-16-mode1",
+      "argv": [
+        "vvp",
+        "/tmp/d07-overflow-wcvmpuji/over.vvp",
+        "+CAP=16",
+        "+MODE=1"
+      ],
+      "seconds": 0.4894528269942384,
+      "rc": 0,
+      "log_sha256": "f5ea13b324e6b1d0753ace86aa9f780e77611d8ad729e1c546a9046364585395"
+    },
+    {
+      "label": "conformance-15-mode2",
+      "argv": [
+        "vvp",
+        "/tmp/d07-overflow-wcvmpuji/over.vvp",
+        "+CAP=15",
+        "+MODE=2"
+      ],
+      "seconds": 0.4478583379968768,
+      "rc": 1,
+      "log_sha256": "ce74e0725e5ee87ffcc70367e92695481d5c3353dda49f776a399bb1daf2a8de"
+    },
+    {
+      "label": "conformance-16-mode2",
+      "argv": [
+        "vvp",
+        "/tmp/d07-overflow-wcvmpuji/over.vvp",
+        "+CAP=16",
+        "+MODE=2"
+      ],
+      "seconds": 0.4611741569970036,
+      "rc": 1,
+      "log_sha256": "7d82fc93a403e3cceb943a135c33ffc8354b1c2291dae7448c3e7eae80a0c52c"
+    },
+    {
+      "label": "clean-compile",
+      "argv": [
+        "iverilog",
+        "-g2012",
+        "-s",
+        "clean_recovery_tb",
+        "-o",
+        "/tmp/d07-overflow-wcvmpuji/clean.vvp",
+        "/home/dev/protocol-emulator-asic-qwen/evidence/G5/d07-candidate-v1/rx-overflow-prefix/clean-recovery/clean_recovery_tb.sv",
+        "/home/dev/protocol-emulator-asic-qwen/candidates/d07-v1/src/tt_um_g3_c128_256.v",
+        "/home/dev/protocol-emulator-asic-qwen/candidates/d07-v1/src/g303_nibble_host.sv",
+        "/home/dev/protocol-emulator-asic-qwen/candidates/d07-v1/src/g2_c128.sv",
+        "/home/dev/protocol-emulator-asic-qwen/candidates/d07-v1/src/g2_record_fetch.sv",
+        "/home/dev/protocol-emulator-asic-qwen/candidates/d07-v1/src/g2_ac_scalar_decode.sv",
+        "/home/dev/protocol-emulator-asic-qwen/candidates/d07-v1/src/g2_ac_serial_payload.sv",
+        "/home/dev/protocol-emulator-asic-qwen/candidates/d07-v1/src/g2_ac_pins.sv"
+      ],
+      "seconds": 0.028405015007592738,
+      "rc": 0,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "clean-RECOVER-15",
+      "argv": [
+        "vvp",
+        "/tmp/d07-overflow-wcvmpuji/clean.vvp",
+        "+CAP=15",
+        "+MODE=2"
+      ],
+      "seconds": 0.46851357200648636,
+      "rc": 1,
+      "log_sha256": "505c9dcfa8bf3a3e571cbcbfa541762e6e1f6b766da4e013f458e006729d88bc"
+    },
+    {
+      "label": "clean-RECOVER-16",
+      "argv": [
+        "vvp",
+        "/tmp/d07-overflow-wcvmpuji/clean.vvp",
+        "+CAP=16",
+        "+MODE=2"
+      ],
+      "seconds": 0.46807011700002477,
+      "rc": 1,
+      "log_sha256": "3568f9ee48d4549ce176540a8be8e99144e71b31dbfc97d18bc8f92bbb4f6c8e"
+    }
+  ],
+  "prefix_tests_check_data_only": [
+    "prefix-0",
+    "prefix-1",
+    "prefix-15",
+    "prefix-16"
+  ],
+  "conformance_mode_1": "terminal image-valid revoked on fault, retained on done",
+  "conformance_mode_2": "initialized TX count and RX capacity zero on EMPTY after RECOVER",
+  "note": "Every simulation compiled the original seven user-module sources or used a binary from that compile. No assertion is an assumption about silicon."
+}

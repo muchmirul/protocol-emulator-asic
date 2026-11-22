@@ -981,3 +981,11 @@ Organizer email matches both public competition pages: deadline January 18, 2027
 ## 2026-11-22T11:15:00Z — D07-v1-COMMIT-priority
 
 Candidate 27a4448: seven independent COMMIT cases; five passed. Incomplete+wrong image CRC and complete+wrong CRC correctly returned 07/08 and entered FAULT, but wire STATUS execution reason was 00, not 19 LOAD_INVALID. RECOVER worked in both. Static review agrees. Hold candidate; add reason handling to the owner decision for a separate correction. Evidence: `evidence/G5/d07-candidate-v1/commit-priority/report.md`.
+
+## 2026-11-22T11:16:39Z — D07-v1-RX-overflow-prefix-start
+
+Test retained SPI0 loopback image with TX count 16 and short RX capacity, recover and inspect CRC-checked public READ_RX/STATUS across real overflow. Candidate 27a4448 only, serial bounded native simulation. Do not change RTL, select a held-out protocol, approve, push or change Notion status.
+
+## 2026-11-22T11:19:10Z — D07-v1-RX-overflow-prefix
+
+Four SPI loopback runs on 27a4448: RX capacities 0/1/15 faulted on the first excess byte with reason 17, 16 completed normally. Only completed bytes were returned, with no RAM read past the initialized prefix. FAULT still advertised image-valid. Additional failure: RECOVER cleared core buffer metadata but EMPTY STATUS kept old initialized TX count and armed RX capacity (16/15 after clean FAULT; 16/16 after clean DONE). Old READ_RX correctly rejected. Added separate-candidate owner decision for four findings; no RTL, constants or gates changed. Evidence: `evidence/G5/d07-candidate-v1/rx-overflow-prefix/report.md`.
