@@ -1,0 +1,70 @@
+{
+  "board": "C3-20261009T151921Z",
+  "benchmark_source_sha256": "364ded10ccf4f82391bee80580d303fc0329ff70dc894395c984388070c971bc",
+  "applet": "benchmark (no external ports requested)",
+  "bitstream_sha256": "1a93be2acf126932a47c9644301835d9a7ac4c8d4531fe0879256b15b1d6d5cf",
+  "bitstream_bytes": 135108,
+  "bitstream_id": "4c18fcc4132fbc26",
+  "expected_vector_source": "../vector.json",
+  "vector_source_sha256": "f9b6b45ab3931e4ba6c473542f3ede114f9a29c6d90ec3af02f2bbae11e8b221",
+  "results": {
+    "enumerate": {
+      "command": "timeout 10s glasgow list",
+      "exit": 0,
+      "seconds": 0.23908599100832362,
+      "sha256": "a1cecff72545352b19cf5bda14144b4f6b475d2b477e07df685b7626b91fe73b"
+    },
+    "voltage-before": {
+      "command": "timeout 10s glasgow --serial C3-20261009T151921Z voltage AB",
+      "exit": 0,
+      "seconds": 0.2625174400018295,
+      "sha256": "964f8977109c99e8800df7cb5a7dce3216accb7321798ad076e22680be79c417"
+    },
+    "build": {
+      "command": "cd /tmp/c3-usb-loopback-lme00ybn && timeout -k 3s 75s env RAYON_NUM_THREADS=2 glasgow -v build --rev C3 -f /tmp/c3-usb-loopback-lme00ybn/benchmark.bin benchmark",
+      "exit": 0,
+      "seconds": 5.213222569000209,
+      "sha256": "979a64d012be850615f3e2e4ced17b1fa88529dc8a3928abbff76a3abe90c5b7"
+    },
+    "benchmark-loopback": {
+      "command": "timeout -k 2s 20s glasgow --serial C3-20261009T151921Z -v run --prebuilt-at /tmp/c3-usb-loopback-lme00ybn/benchmark.bin benchmark -c 65536 loopback",
+      "exit": 0,
+      "seconds": 1.805142828001408,
+      "sha256": "76b1bea4b1fc159fa2ab9528af3d3192609a9bd8b20dcd9487fef0d88f322e87"
+    },
+    "voltage-intermediate": {
+      "command": "timeout 10s glasgow --serial C3-20261009T151921Z voltage AB",
+      "exit": 0,
+      "seconds": 0.24623921599413734,
+      "sha256": "964f8977109c99e8800df7cb5a7dce3216accb7321798ad076e22680be79c417"
+    },
+    "vector-loopback": {
+      "command": "timeout -k 2s 20s glasgow --serial C3-20261009T151921Z -v script --prebuilt-at /tmp/c3-usb-loopback-lme00ybn/benchmark.bin /tmp/c3-usb-loopback-lme00ybn/vector_loopback.py benchmark",
+      "exit": 0,
+      "seconds": 0.7309633670083713,
+      "sha256": "0ff5beab19521d97fc97a08869a7568e61ff5daabce3f7485efbb5439e66fa8f"
+    },
+    "voltage-after": {
+      "command": "timeout 10s glasgow --serial C3-20261009T151921Z voltage AB",
+      "exit": 0,
+      "seconds": 0.24853629499557428,
+      "sha256": "964f8977109c99e8800df7cb5a7dce3216accb7321798ad076e22680be79c417"
+    }
+  },
+  "compared_vectors": [
+    [
+      "spi-fixture-bytes",
+      "00ffa55a0ff0817e3cc355aa01fe2dd2",
+      "00ffa55a0ff0817e3cc355aa01fe2dd2",
+      "16"
+    ],
+    [
+      "distinct-control",
+      "606162636465666768696a6b6c6d6e6f",
+      "606162636465666768696a6b6c6d6e6f",
+      "16"
+    ]
+  ],
+  "DUT_hardware": false,
+  "header_capture": false
+}

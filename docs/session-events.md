@@ -1846,3 +1846,7 @@ D07-v2 matched the three original reset/STOP transcripts: all four stopped-clock
 ## 2026-11-22T17:21:25Z — D07-v2 directed replay handoff
 
 D07-v2 passed the planned directed digital checks: six switching scenarios (620 CRC-valid replies, three intended STATUS differences vs v1), six interrupted/START fixtures (234 verified pairs), and 25 load/reload trials including new SPI bytes after recovery without reset. Glasgow C3 was not driven; B17 direct fit exceeded capacity and no qualified external DUT is recorded. No gate accepted or candidate promoted. See `evidence/G5/d07-candidate-v2/broader-replays/report.md`.
+
+## 2026-11-22T17:27:56Z — C3 physical transport loopback
+
+Physical Glasgow C3 USB-to-FPGA loopback passed for 65,536 bytes and two distinct 16-byte vectors; each short transfer had counter delta 16. No external pins or DUT RTL tested. Ports A/B read 0.000 V before and after; no EEPROM flash. See `evidence/G5/glasgow-c3-planning/usb-fpga-loopback/report.md`.
