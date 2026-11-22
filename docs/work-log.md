@@ -2465,3 +2465,7 @@ Test stale image/arm/start after physical STOP, framed STOP or selected reset an
 ## 2026-11-22T11:07:51Z — D07-candidate-v1-image-and-buffer-boundaries
 
 Candidate 27a4448: nine stale-image trials and six payload boundary cases passed. Two independent failures: host acknowledged a non-executable 17-byte image through COMMIT/ARM/START, and STATUS retained image-valid after address fault 14 on a whole-row image. No out-of-range fetch or execution from the malformed image observed. Hold promotion; request separate correction approval. No RTL/constant or status change. ChipSim bound to unrelated fixture, no run; Pi Durable read-only review 734bbe64-393d-43ad-a889-d57806cf332a submitted (not sign-off). Evidence: `evidence/G5/d07-candidate-v1/image-buffer-boundaries/report.md`.
+
+## 2026-11-22T11:08:12Z — D07-candidate-v1-image-and-buffer-boundaries publication
+
+Local engineering commit `1121ae4`; append-only Notion note verified on d07, g504, history. Receipts: `evidence/G5/d07-candidate-v1/image-buffer-boundaries/tracking-receipt.json`. No remote push.
