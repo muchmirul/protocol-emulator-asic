@@ -1,0 +1,26 @@
+{
+  "scope": "archive-only, no DUT execution",
+  "cwd": "evidence/G5/g503-cdc-2026-11-21/protocol-input-aperture",
+  "initial_exploratory_lookup_errors": [
+    "FileNotFoundError: i2c400r/image.bin; freeze manifest actually names img.img, containing img.bin after the 7-byte header. No DUT command.",
+    "FileNotFoundError: observe-stable/native.log; probe record is run.log. No DUT command."
+  ],
+  "checks": [
+    {
+      "argv": "python3 -B audit.py --require-rejection (first check)",
+      "exit_code": 2,
+      "stdout_sha256": "6566d5006a7ff853be55f654a888c578604490f9eda0b38eda993ccfb0d8e374"
+    },
+    {
+      "argv": "python3 -B audit.py --require-rejection",
+      "exit_code": 2,
+      "stdout_sha256": "6566d5006a7ff853be55f654a888c578604490f9eda0b38eda993ccfb0d8e374"
+    },
+    {
+      "argv": "python3 -B audit.py",
+      "exit_code": 0,
+      "stdout_sha256": "6566d5006a7ff853be55f654a888c578604490f9eda0b38eda993ccfb0d8e374"
+    }
+  ],
+  "unchanged_output_after_improving_off_edge_control": true
+}

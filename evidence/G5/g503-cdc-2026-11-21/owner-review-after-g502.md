@@ -52,4 +52,6 @@ The [WRITE path audit](host-write-crc-path/report.md) separates the image CRC up
 
 [Legal adjacent UART stream](uart-rx-adjacent-start/report.md): the second start supplies only 154 of the required 156 consecutive low observations on P0 image `1f6d`. The derived outcome is 15/16 bytes and FAULT/11 before 12 ms; the six earlier tests stand. No new DUT run or P1 claim.
 
+[B17 SDA spike at a data shift](protocol-input-aperture/report.md): a 48 ns low can meet the three modeled SDA timing apertures and enter an RX byte. This is not an observed corrupted read. The Fast-mode ≤50 ns rejection and ≤250 ns input-observation claims still need revision-bound front-end evidence.
+
 **Recommended disposition:** retain the timing bounds only under their documented assumptions. Keep the B17 first-edge/reset and UART findings open, not passed or waived. If installed-target records exist, review them before making any pad claim. Otherwise keep that qualification deferred explicitly; neither withholding the claim nor accepting G5.02 accepts G5.03 or promotes D07-v2.
