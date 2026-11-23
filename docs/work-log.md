@@ -2701,3 +2701,7 @@ Test whether withholding reply acceptance through T+276 affects the maximum-size
 ## 2026-11-23T03:48:47Z — G5.03 timing bounds reconciled
 
 Reconciled the G5.03 timing table with retained traces. The 65,536-edge host boundary was measured on the integrated top; the 2,000,000-edge watchdog witness is core-only. Maximum ARM service and eligible next requests are not deadlines for draining a reply. Frozen UART failures and the separate program results remain distinct. Installed isolation and peer bounds stay open. Table: `evidence/G5/g503-cdc-2026-11-21/timing-claims.md`.
+
+## 2026-11-23T03:50:18Z — Maximum ARM reload under host backpressure
+
+With ARM_DATA reply acceptance stalled, maximum reload still completed at T+276. All ten reply nibbles transferred +277…286, and the next START actually began at +287. Both payloads matched, 54 CRCs checked. G5.03 remains open. Report: `evidence/G5/g503-cdc-2026-11-21/arm-reload-backpressure/report.md`.

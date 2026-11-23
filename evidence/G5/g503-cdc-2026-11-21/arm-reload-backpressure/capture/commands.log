@@ -1,0 +1,35 @@
++ exec
++ flock -xn 9
++ echo 'exclusive nonblocking flock acquired: /tmp/b17-uart-deadline-image-vox5w74i/native.lock'
++ cd /home/dev/protocol-emulator-asic-qwen/evidence/G5/glasgow-c3-planning/spi-loopback/sim
++ run source-check sha256sum -c /tmp/b17-arm-backpressure-cr2lxush/bench/source.sha256
++ local name=source-check rc=0
++ shift
++ /usr/bin/time -o /tmp/b17-arm-backpressure-cr2lxush/bench/capture/source-check.time -f 'elapsed_s=%e user_s=%U sys_s=%S maxrss_KiB=%M status=%x' timeout -s KILL 20s prlimit --as=536870912 -- sha256sum -c /tmp/b17-arm-backpressure-cr2lxush/bench/source.sha256
++ echo 0
++ return 0
++ run prepare python3 -B /tmp/b17-arm-backpressure-cr2lxush/bench/prepare.py /home/dev/protocol-emulator-asic-qwen/evidence/G5/glasgow-c3-planning/spi-loopback/sim
++ local name=prepare rc=0
++ shift
++ /usr/bin/time -o /tmp/b17-arm-backpressure-cr2lxush/bench/capture/prepare.time -f 'elapsed_s=%e user_s=%U sys_s=%S maxrss_KiB=%M status=%x' timeout -s KILL 20s prlimit --as=536870912 -- python3 -B /tmp/b17-arm-backpressure-cr2lxush/bench/prepare.py /home/dev/protocol-emulator-asic-qwen/evidence/G5/glasgow-c3-planning/spi-loopback/sim
++ echo 0
++ return 0
++ R=/home/dev/protocol-emulator-asic-qwen/evidence/G5/glasgow-c3-planning/spi-loopback/sim/rtl
++ run compile iverilog -g2012 -s tb -I /tmp/b17-arm-backpressure-cr2lxush/bench/capture -o sim.vvp /home/dev/protocol-emulator-asic-qwen/evidence/G5/glasgow-c3-planning/spi-loopback/sim/rtl/tt_um_g3_c128_256.v /home/dev/protocol-emulator-asic-qwen/evidence/G5/glasgow-c3-planning/spi-loopback/sim/rtl/g303_nibble_host.sv /home/dev/protocol-emulator-asic-qwen/evidence/G5/glasgow-c3-planning/spi-loopback/sim/rtl/g2_c128.sv /home/dev/protocol-emulator-asic-qwen/evidence/G5/glasgow-c3-planning/spi-loopback/sim/rtl/g2_record_fetch.sv /home/dev/protocol-emulator-asic-qwen/evidence/G5/glasgow-c3-planning/spi-loopback/sim/rtl/g2_ac_scalar_decode.sv /home/dev/protocol-emulator-asic-qwen/evidence/G5/glasgow-c3-planning/spi-loopback/sim/rtl/g2_ac_serial_payload.sv /home/dev/protocol-emulator-asic-qwen/evidence/G5/glasgow-c3-planning/spi-loopback/sim/rtl/g2_ac_pins.sv /tmp/b17-arm-backpressure-cr2lxush/bench/tb.sv
++ local name=compile rc=0
++ shift
++ /usr/bin/time -o /tmp/b17-arm-backpressure-cr2lxush/bench/capture/compile.time -f 'elapsed_s=%e user_s=%U sys_s=%S maxrss_KiB=%M status=%x' timeout -s KILL 20s prlimit --as=536870912 -- iverilog -g2012 -s tb -I /tmp/b17-arm-backpressure-cr2lxush/bench/capture -o sim.vvp /home/dev/protocol-emulator-asic-qwen/evidence/G5/glasgow-c3-planning/spi-loopback/sim/rtl/tt_um_g3_c128_256.v /home/dev/protocol-emulator-asic-qwen/evidence/G5/glasgow-c3-planning/spi-loopback/sim/rtl/g303_nibble_host.sv /home/dev/protocol-emulator-asic-qwen/evidence/G5/glasgow-c3-planning/spi-loopback/sim/rtl/g2_c128.sv /home/dev/protocol-emulator-asic-qwen/evidence/G5/glasgow-c3-planning/spi-loopback/sim/rtl/g2_record_fetch.sv /home/dev/protocol-emulator-asic-qwen/evidence/G5/glasgow-c3-planning/spi-loopback/sim/rtl/g2_ac_scalar_decode.sv /home/dev/protocol-emulator-asic-qwen/evidence/G5/glasgow-c3-planning/spi-loopback/sim/rtl/g2_ac_serial_payload.sv /home/dev/protocol-emulator-asic-qwen/evidence/G5/glasgow-c3-planning/spi-loopback/sim/rtl/g2_ac_pins.sv /tmp/b17-arm-backpressure-cr2lxush/bench/tb.sv
++ echo 0
++ return 0
++ run native vvp -n sim.vvp
++ local name=native rc=0
++ shift
++ /usr/bin/time -o /tmp/b17-arm-backpressure-cr2lxush/bench/capture/native.time -f 'elapsed_s=%e user_s=%U sys_s=%S maxrss_KiB=%M status=%x' timeout -s KILL 20s prlimit --as=536870912 -- vvp -n sim.vvp
++ echo 0
++ return 0
++ run check python3 -B /tmp/b17-arm-backpressure-cr2lxush/bench/check.py /home/dev/protocol-emulator-asic-qwen/evidence/G5/glasgow-c3-planning/spi-loopback/sim .
++ local name=check rc=0
++ shift
++ /usr/bin/time -o /tmp/b17-arm-backpressure-cr2lxush/bench/capture/check.time -f 'elapsed_s=%e user_s=%U sys_s=%S maxrss_KiB=%M status=%x' timeout -s KILL 20s prlimit --as=536870912 -- python3 -B /tmp/b17-arm-backpressure-cr2lxush/bench/check.py /home/dev/protocol-emulator-asic-qwen/evidence/G5/glasgow-c3-planning/spi-loopback/sim .
++ echo 0
++ return 0
