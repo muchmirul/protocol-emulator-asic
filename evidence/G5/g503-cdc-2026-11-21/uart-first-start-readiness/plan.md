@@ -1,0 +1,7 @@
+# G5.03: can a UART start immediately after arming?
+
+This check addresses the first legal start, not the latest one. The [corrected UART program](../uart-rx-bit-order-image/report.md) passed with the peer starting 1001.5 clocks after the final START-OK transfer and just before 10 ms. Neither case tests an immediate start. `docs/workloads.md` §§4.2–4.3 require idle high before arming and a first start within 10 ms; they specify no minimum post-arming delay. In B17 the last START-OK transfer and the first internal RUN edge are a clock apart. Report both; a start after RUN is not before arming under either interpretation.
+
+Use the same 256-byte program (SHA `9e2181390f3ecd264d3fd2b88d89fc379cd0a133ec973b0e35c37084b222d9ee`), unchanged frozen digital top, idle-high P0 and 174-clock adjacent 8N1 frames. Prefer a first byte whose LSB is 1: long strings of zero bits can hide a missed start. Record the first P0 transition relative to both the accepted response and RUN. Compare received byte 0 and subsequent commits, terminal/count/reason, and post-terminal host bytes against the pin decoder; DONE alone is not success. Compare with the existing delayed-start captures, not a new simulation of those controls. Preserve the first failure without retry or repair. Source review is a prediction, not a substitute for a raw trace.
+
+No change to program constants, RTL, golden, board or gate state. G5.03 remains open. This check addresses digital readiness only, not arbitrary UART phase, malformed data, pad timing or a further revision.
