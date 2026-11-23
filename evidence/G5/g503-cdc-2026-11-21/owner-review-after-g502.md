@@ -42,6 +42,8 @@ A [fixed capture-clock shift](host-input-clock-shift/report.md) cannot satisfy t
 
 The [WRITE path audit](host-write-crc-path/report.md) separates the image CRC update on the dispatch edge from later RAM writes. The archived legal transaction is not evidence for a timing exception or a measured path delay.
 
+[DISCOVER framing and clock](discover-clock-field/report.md): all 24 payload bytes are present, but LEN omits STATUS. The clock field says 20,041,728 Hz, not 20,000,000 Hz. Neither the valid B17 CRC nor matching timer counts prove adapter compatibility or clock frequency.
+
 [Decision requested: host receiver study or hold](host-timing-decision/proposal.md). A study would preserve the host contract and end with an edge schedule and feasibility verdict, not an implementation. The separate UART and installed-platform decisions are unchanged.
 
 [Legal adjacent UART stream](uart-rx-adjacent-start/report.md): the second start supplies only 154 of the required 156 consecutive low observations on P0 image `1f6d`. The derived outcome is 15/16 bytes and FAULT/11 before 12 ms; the six earlier tests stand. No new DUT run or P1 claim.
