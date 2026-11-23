@@ -1,0 +1,38 @@
+--- original/program.json
++++ candidate/program.json
+@@ -3,11 +3,11 @@
+   {
+    "kind": "SCALAR",
+    "op": "LIMITEVT",
+-   "offset": 1048574,
++   "offset": 201960,
+    "stamp": 0,
+    "next": 1,
+    "alt": 0,
+-   "label": "lim_global"
++   "label": "lim_first"
+   },
+   {
+    "kind": "SCALAR",
+@@ -98,11 +98,12 @@
+   },
+   {
+    "kind": "SCALAR",
+-   "op": "NOP",
++   "op": "LIMITEVT",
++   "offset": 239950,
+    "stamp": 0,
+    "next": 8,
+    "alt": 7,
+-   "label": "commit_pad"
++   "label": "lim_complete"
+   },
+   {
+    "kind": "SCALAR",
+@@ -173,4 +174,4 @@
+    "label": "end"
+   }
+  ]
+-}
+\ No newline at end of file
++}

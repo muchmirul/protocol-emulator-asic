@@ -12,4 +12,6 @@
 
 **Measured since initial review:** [One valid frame followed by silence](uart-missing-later-frame/report.md): frozen B17 stored A5 once and was still RUN at +240000 and +240025 ticks from RUN entry; final wire STATUS count 1, reason 00. The normal image also misses the 12 ms complete-or-fault deadline when later frames are missing. [Maximum ARM reload](arm-reload-service/report.md) finished internally at T+276, not at the first reply transfer (T+1).
 
+[Separate UART deadline image](uart-rx-deadline-image/report.md): bounded silence faults and late full-run completion verified; both full runs reversed 0x96 to 0x69. Not a fix to the frozen golden or a protocol pass.
+
 **Recommended disposition:** retain the timing bounds only under their documented assumptions. Keep the B17 first-edge/reset and UART findings open, not passed or waived. If installed-target records exist, review them before making any pad claim. Otherwise keep that qualification deferred explicitly; neither withholding the claim nor accepting G5.02 accepts G5.03 or promotes D07-v2.

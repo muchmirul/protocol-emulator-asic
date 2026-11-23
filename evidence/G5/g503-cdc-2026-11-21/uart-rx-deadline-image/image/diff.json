@@ -1,0 +1,71 @@
+{
+  "assembler": {
+    "path": "examples/g2-connected-model/candidate-c/assemble.py",
+    "sha256": "2a4aa29d7991dff221676094aa6576c0438672f1b42213aa481fa21d7ff41c4e"
+  },
+  "control": {
+    "path": "evidence/G4/g401-uart-2026-11-16/tools/goldens/uart_rx",
+    "source_sha256": "c49ac0508107476bcce1b80c43e4b42b8ade234116033f051967289ba8ba7859",
+    "sha256": "b7f6bbb9b2cb6b65c45a64b2109956cbea5771d64e7ad205fa6aa2fa5c017396",
+    "crc16_ccitt_false": "d57a"
+  },
+  "candidate": {
+    "source_sha256": "c6237ee5ba82c761c80e03cee5ae909b67cc1be5a2597f8c5760781b53c27223",
+    "sha256": "bb1fc9d49806d8a8cc68fd5fbf165808902817fcf95f681f05b3221e20c4194e",
+    "crc16_ccitt_false": "fda0"
+  },
+  "image_bytes": 256,
+  "row_count": 16,
+  "entry_byte_offset": 0,
+  "tx_count": 0,
+  "rx_capacity": 16,
+  "row_diff": [
+    {
+      "row": 0,
+      "original_word_hex": "01093ffff80000000000000000000000",
+      "candidate_word_hex": "01090c53a00000000000000000000000"
+    },
+    {
+      "row": 7,
+      "original_word_hex": "08700000000000000000000000000000",
+      "candidate_word_hex": "08790ea5380000000000000000000000"
+    }
+  ],
+  "byte_diff": [
+    {
+      "byte_offset": 11,
+      "old_hex": "f8",
+      "new_hex": "a0"
+    },
+    {
+      "byte_offset": 12,
+      "old_hex": "ff",
+      "new_hex": "53"
+    },
+    {
+      "byte_offset": 13,
+      "old_hex": "3f",
+      "new_hex": "0c"
+    },
+    {
+      "byte_offset": 123,
+      "old_hex": "00",
+      "new_hex": "38"
+    },
+    {
+      "byte_offset": 124,
+      "old_hex": "00",
+      "new_hex": "a5"
+    },
+    {
+      "byte_offset": 125,
+      "old_hex": "00",
+      "new_hex": "0e"
+    },
+    {
+      "byte_offset": 126,
+      "old_hex": "70",
+      "new_hex": "79"
+    }
+  ]
+}

@@ -2669,3 +2669,7 @@ Frozen B17 received A5 then stayed RUN with count 1 and reason 00 through +24002
 ## 2026-11-23T02:54:45Z — Separate UART RX deadline image authorized
 
 Owner authorized a separate UART RX deadline program and directed tests on the frozen B17 simulation. Original RTL/goldens unchanged. Controls include zero/one byte and both early and late legal full messages. Scope: `evidence/G5/g503-cdc-2026-11-21/uart-rx-deadline-image/plan.md`.
+
+## 2026-11-23T03:03:44Z — Separate UART deadline image: timing and data verdicts
+
+Separate UART RX candidate: both silence cases meet the directed deadlines, and both full runs finish before 12 ms. Strict UART data fails: P0 0x96 became RAM/READ_RX 0x69 at offset 9. Frozen B17 and original golden unchanged. G5.03 remains open. Report: `evidence/G5/g503-cdc-2026-11-21/uart-rx-deadline-image/report.md`.

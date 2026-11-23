@@ -1,0 +1,16 @@
+# Separate UART receive image: timing passes; byte order fails
+
+The candidate met the directed first-start and complete-or-fault deadlines on the frozen B17 digital top. It did **not** return every UART byte correctly. The [original no-start](../uart-no-start-2026-11-21/report.md) and [one-byte failures](../uart-missing-later-frame/report.md) remain results for the original image; neither that golden nor B17 RTL changed.
+
+| Input on P0 (8N1, LSB first) | First terminal, clocks from core RUN | Time from final START-OK at 19,998,000 Hz | Host-visible result |
+|---|---:|---:|---|
+| Idle high, no start | FAULT/11, 201960 | 10.099060 ms | STATUS count 0 |
+| One A5, then idle high | FAULT/11, 239950 | 11.998750 ms | STATUS count 1; READ_RX returned A5 |
+| 16 adjacent frames, early start | DONE/01, 28783 | 1.439344 ms | 16 bytes; offset 9 wrong |
+| 16 adjacent frames, start at 9.999875 ms | DONE/01, 227759 | 11.389139 ms | 16 bytes; same offset wrong |
+
+The final START-OK transfer was edge 1126; core RUN entry was edge 1127. The clock period in simulation was 50.005000 ns (rounded slow corner). At exactly −100 ppm, 12 ms is 239976 clocks. The one-byte timeout used 239951 clocks from START-OK, leaving 25 clocks of margin even with that earlier reference. On an uninterrupted clock, the image sets a first limit of 201960 instead of 1048574. After a byte it sets 239950 in the former NOP row. Both limits are measured from RUN entry, so additional bytes cannot extend the deadline. Only seven bytes in two of sixteen rows changed. See [design and build](image/design.md) and [independent source review](independent-review.md).
+
+**Data check.** On both 16-byte runs the raw P0 waveform decoded to `00 18 24 3c 42 5a 66 7e 81 96 a5 bd c3 db e7 ff`. At zero-based offset 9, the receive logic committed `69` to RAM and host READ_RX returned `69`, not the transmitted `96`. The other 15 values read the same in either bit order. Returning the predicted bit reversal is not a correct receive. The bit-sampling row was not changed by this deadline fix. The test exercised the program’s actual P0 input, not the documented P1 alias. It did not test malformed stop bits, jitter, all clock/peer phases, pads or target hardware. At FAULT, STATUS still advertised image-valid and partial (including RX count 0); this image does not repair B17 fault invalidation or reset/STOP.
+
+**Evidence.** [Decoded edges, pin levels and host frames](capture/observations.json); raw logs for [no start](capture/idle.log), [one byte](capture/one.log), [early](capture/early.log), [late](capture/late.log). All seven frozen source hashes matched; all 87 request/reply pairs (174 CRCs) checked. Four serial native runs completed on their first attempt. The parent rebuilt the image and compared it byte-for-byte, then re-scored the retained captures without another simulation. `python3 -B tests/score.py capture` reproduces the observations (exit 0). Add `--strict-data` to require wire-to-host byte equality (exit 2). To rerun native tests, copy `image/` and `tests/` together to scratch and run `python3 -B tests/run.py /tmp/<new-output-directory>` there with the checkout and freeze-manifest source paths present. These are candidate results, not a new freeze, promotion or G5.03 acceptance.
