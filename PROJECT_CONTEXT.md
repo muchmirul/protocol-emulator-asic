@@ -1181,3 +1181,7 @@ Audited the three Musts linked on G5.03. REQ-016: measured host service, failed 
 ## 2026-11-23T04:05:25Z — External review ended without verification
 
 The independent Pi review exhausted its 240 s active budget; no criteria were verified. ChipSim remains a source comparison only. Tool feedback committed locally in chipsim/feedback.md (12b13d7) and pi-durateam/feedback.md (4e84c0e). No change to the three-Must decision or G5.03 status. Record: `evidence/G5/g503-cdc-2026-11-21/requirements-review/pi-review-outcome.json`.
+
+## 2026-11-23T04:08:23Z — UART image for the documented P1 input
+
+Prepared the separate UART P1 mapping image. Four selector bytes changed; 256 bytes, CRC fa82. The G3 raw-row validator passed; this is not yet an integrated pin result. Test plan keeps P0 idle high, applies the full walking/complement stream to P1, and checks all outputs disabled. Report: `evidence/G5/g503-cdc-2026-11-21/uart-p1-mapping/plan.md`.

@@ -1,0 +1,69 @@
+{
+  "reference": "evidence/G5/g503-cdc-2026-11-21/uart-rx-first-byte-fit/image",
+  "reference_sha256": "e6c9004bc8e2e46df659433df4e24b91c8cc32ef91702ce15497e2138ba5f111",
+  "sha256": "e838c380005672ef929d7422a34c4a7c49411826b466ba8faf6c309565857960",
+  "crc16_ccitt_false": "fa82",
+  "size": 256,
+  "source_delta": [
+    {
+      "row": 3,
+      "field": "cond",
+      "before": 2,
+      "after": 3
+    },
+    {
+      "row": 4,
+      "field": "input_src",
+      "before": 2,
+      "after": 3
+    },
+    {
+      "row": 5,
+      "field": "cond",
+      "before": 2,
+      "after": 3
+    },
+    {
+      "row": 10,
+      "field": "cond",
+      "before": 2,
+      "after": 3
+    }
+  ],
+  "binary_delta": [
+    [
+      59,
+      136,
+      140
+    ],
+    [
+      77,
+      144,
+      152
+    ],
+    [
+      91,
+      8,
+      12
+    ],
+    [
+      171,
+      136,
+      140
+    ]
+  ],
+  "assembler_and_validator": [
+    "python3 -B /home/dev/protocol-emulator-asic-qwen/examples/g2-connected-model/candidate-c/assemble.py program.json --capacity 256 --output-prefix image",
+    "python3 -B /home/dev/protocol-emulator-asic-qwen/evidence/G3/g303-2026-11-12/tools/assembler.py validate image.bin --capacity 256"
+  ],
+  "exit_code": 0,
+  "output": "legal: raw rows 16 rows (256 bytes)\n",
+  "files": {
+    "image.bin": "e838c380005672ef929d7422a34c4a7c49411826b466ba8faf6c309565857960",
+    "image.hex": "dc767f7fb2da0718625ce634b5962dea3a8d7d6f9a995531235a5443673f3a6a",
+    "image.lst": "02495265e7e622a219be6ec1ed80586ca735026b4a212b378c6ef23a841632ba",
+    "image.meta.json": "ae3be502e4646194e69ed98bce12e241008e9b56fdb2b66b7daf9e043caddb46",
+    "image.rows.hex": "a382026e8861dfff2fe2c79a0d96a91e79107768777eeec2bdbf791819a5f5bf",
+    "program.json": "4a8595830d12923bf4a6388db1f11885aa1ebd8831a1ec2c795947c08c913e26"
+  }
+}

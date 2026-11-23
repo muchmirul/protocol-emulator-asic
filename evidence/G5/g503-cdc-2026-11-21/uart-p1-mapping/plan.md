@@ -1,0 +1,5 @@
+# Does the receive program work on the documented P1 input?
+
+On the frozen B17 top, direct the separate first-byte program to `uio_in[1]` instead of `[0]`. Change only the scalar pin condition on the two start WAITs and stop WAIT, and the PHASE serial input selector. Use the existing assembler and row validator. Verify the source/binary delta, seven RTL hashes, and unchanged instruction timing. Do not edit B17, the frozen golden or the P0 control.
+
+One test: send the 16 adjacent walking/complement 8N1 frames at internal RUN+0.5 on P1, 174 clocks/cell; P0 stays idle high. Observe both top input pins independently, require all DUT OEs low, and score P1, all 16 commits, RAM, terminal DONE/01, and CRC-checked host READ_RX. An accidental P0 receiver sees no start and cannot satisfy the checker. Compare with the saved same-schedule P0 control; do not rerun it. Retain the first failure, no retry. Shared nonblocking lock, 20 s/512 MiB per native process. Host-only; no board access. This will not establish stop-error handling, baud/jitter coverage, installed pad timing or gate acceptance.
