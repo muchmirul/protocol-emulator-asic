@@ -4,6 +4,7 @@
 
 | Claim | Evidence on the stated path | Limit on the claim |
 |---|---|---|
+| External reset or deselect with clock stopped | [B17 mapped reset audit](mapped-reset/report.md): all 5,611 flop reset pins tied high; both controls reach host outputs but not protocol OE without a clocked stage. | Cell recovery/removal entries are not external reset checks. Installed selector/pad isolation remains unverified. |
 | Host clock high/low ≥20 ns at package pin | [B17 clock-width audit](clock-pulse-width/report.md): the flow assumed 24.997499/24.997500 ns. Each corner SDF contains 5,611 pairs of internal width requirements; largest slow high/low 0.252/0.328 ns. | No reported pulse-width slack or installed-pin waveform. Neither a package pass nor a measured violation. |
 | Host inputs: 10 ns setup / 5 ns hold at the capturing rising edge | [B17 macro input constraints and a saved path](host-input-budget/report.md): 28/42 setup checks need more than 10 ns; worst 36.19862 ns (slow request bit 0 rising). All 42 hold checks fit 5 ns in the model. | The positive screened path slack assumes arrival 5 ns after the **previous** edge. Neither setup nor hold is qualified at installed pins. |
 | Host outputs valid within 15 ns of the generating rising edge | [Saved B17 macro models](host-output-budget/report.md): all 336 clock-to-output entries below 15 ns. Worst 12.12635 ns, slow data [0] rising at 300 fF. | Macro threshold only. No installed clock, selector, pad, package or board delay; not package-level qualification. |

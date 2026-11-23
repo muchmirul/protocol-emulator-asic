@@ -1,0 +1,9 @@
+Archive reader, initial attempt: python3 -B audit.py, exit 1. Not a DUT failure.
+Original script sha256: 55c8dae25fee5c467cc1f4948da22d54f18ffe7fb53d7a358f19caa74dbd6654
+Traceback (most recent call last):
+  File "/home/dev/protocol-emulator-asic-qwen/evidence/G5/g503-cdc-2026-11-21/mapped-reset/audit.py", line 46, in <module>
+    assert not pins or (set(pins) == {'A'} and 'antenna' in cell)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError
+
+The parser assumed every cell with just an A connection was an antenna cell. Some clkload* buffer/inverter instances deliberately have no output connection. The corrected reader checks the type and instance name as well as the pin set; it adds no fan-out and skips no connected output. No DUT test, STA or hardware run was attempted.

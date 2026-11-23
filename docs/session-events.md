@@ -1964,3 +1964,5 @@ Across 45 saved B17 addressed cases, all 1,866 SCL releases coincided with line 
 2026-11-23T06:07:18Z — G5.03 clock review in progress. Check the 20 ns high and low host clock requirement in docs/interfaces.md §3 using only the saved B17 post-route reports, timing models and clock constraints. Separate the nominal waveform and internal modeled pulse limits from the installed clock and pads. No STA, physical, simulation, board or design run, and no budget change. `evidence/G5/g503-cdc-2026-11-21/clock-pulse-width/scope.md`.
 
 2026-11-23T06:19:22Z — B17 post-route clock duty cycle was assumed, not measured: 24.997499 ns high, 24.997500 ns low. The SDF has cell width limits but the reports do not verify the package 20 ns minima. No run or contract change. G5.03 open. `evidence/G5/g503-cdc-2026-11-21/clock-pulse-width/report.md`.
+
+2026-11-23T06:27:05Z — All 5,611 B17 flop reset pins are tied inactive. External reset and deselection affect clocked data and host outputs, not protocol OE without an edge. Recovery/removal checks are not installed isolation evidence. REQ-019 and G5.03 remain open. `evidence/G5/g503-cdc-2026-11-21/mapped-reset/report.md`.
