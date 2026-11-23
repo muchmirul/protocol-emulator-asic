@@ -1948,3 +1948,5 @@ Across 45 saved B17 addressed cases, all 1,866 SCL releases coincided with line 
 **UART RX bad-stop audit.** The B16 break trace shows two bytes counted, a low third stop, then FAULT/11 at RUN+200000, 9.728325 ms after the bad-stop center. The expected framing reason was 18 hex. STATUS was partial with image_valid still set; no prefix READ_RX before RECOVER. A fresh run returned 16 bytes. This is not a B17 P1 run. Report: `evidence/G5/g503-cdc-2026-11-21/uart-rx-bad-stop/report.md`. G5.03 remains open.
 
 **G5.03 owner decision requested:** hold or authorize one separate TX16 program on frozen B17. The proposed nominal tests require exact LSB-first payload, adjacent frames, a full final stop and the existing deadline. Not authorization or a result. `evidence/G5/g503-cdc-2026-11-21/uart-tx16-decision.md`.
+
+**G5.03 host reply lifetime.** From dispatch to final transfer or link blocking: at most 3,670,016 clock edges for the longest frozen B17 reply (DISCOVER). Source-derived, not a successful-delivery deadline or a full-length measurement. `evidence/G5/g503-cdc-2026-11-21/host-response-lifetime/report.md`. TX16 authorization remains pending.
