@@ -1,0 +1,66 @@
+{
+  "scope_publications": [
+    {
+      "page": "3f8c71b601838179963feb5c89ec05c9",
+      "heading": "Check what the archived B17 flow established about clock pulse width",
+      "commit": "3a67653",
+      "exact_heading_count": 1,
+      "commit_in_section": true,
+      "at": "2026-11-23T06:07:21Z"
+    },
+    {
+      "page": "41bc71b6-0183-8155-9afa-f8749d4242bf",
+      "heading": "Check what the archived B17 flow established about clock pulse width",
+      "commit": "3a67653",
+      "exact_heading_count": 1,
+      "commit_in_section": true,
+      "at": "2026-11-23T06:07:22Z"
+    }
+  ],
+  "result_publications": [
+    {
+      "page": "3f8c71b601838179963feb5c89ec05c9",
+      "heading": "B17 clock models assume a 50% duty cycle; the package pulse widths remain unverified",
+      "commit": "14a007a",
+      "exact_heading_count": 1,
+      "commit_in_section": true,
+      "at": "2026-11-23T06:19:36Z"
+    },
+    {
+      "page": "41bc71b6-0183-8155-9afa-f8749d4242bf",
+      "heading": "B17 clock models assume a 50% duty cycle; the package pulse widths remain unverified",
+      "commit": "14a007a",
+      "exact_heading_count": 1,
+      "commit_in_section": true,
+      "at": "2026-11-23T06:19:37Z"
+    }
+  ],
+  "verified_sections": {
+    "g503": {
+      "scope": true,
+      "result": true
+    },
+    "history": {
+      "scope": true,
+      "result": true
+    }
+  },
+  "readback": {
+    "g503": {
+      "scope": [
+        "## Check what the archived B17 flow established about clock pulse width\n\nCheck the 20 ns high and low host clock requirement in docs/[interfaces.md](http://interfaces.md) \u00a73 using only the saved B17 post-route reports, timing models and clock constraints. Separate the nominal waveform and internal modeled pulse limits from the installed clock and pads. No STA, physical, simulation, board or design run, and no budget change. Scope: <code>evidence/G5/g503-cdc-2026-11-21/clock-pulse-width/scope.md</code>. Local Git: <code>3a67653</code>.\n\n"
+      ],
+      "result": [
+        "## B17 clock models assume a 50% duty cycle; the package pulse widths remain unverified\n\nThe retained reports assume 24.997499 ns high and 24.997500 ns low. Each corner SDF contains high and low requirements for 5,611 internal clock pins, not measured widths. The largest slow-corner cell minima are 0.252 ns high and 0.328 ns low. There is no reported minimum-pulse-width slack or installed-pin measurement demonstrating the two 20 ns minima. No observed short package pulse, new run or contract change. G5.03 remains open. Report: <code>evidence/G5/g503-cdc-2026-11-21/clock-pulse-width/report.md</code>. Local Git: <code>14a007a</code>.\n"
+      ]
+    },
+    "history": {
+      "scope": [
+        "## Check what the archived B17 flow established about clock pulse width\n\nCheck the 20 ns high and low host clock requirement in docs/[interfaces.md](http://interfaces.md) \u00a73 using only the saved B17 post-route reports, timing models and clock constraints. Separate the nominal waveform and internal modeled pulse limits from the installed clock and pads. No STA, physical, simulation, board or design run, and no budget change. Scope: <code>evidence/G5/g503-cdc-2026-11-21/clock-pulse-width/scope.md</code>. Local Git: <code>3a67653</code>.\n\n"
+      ],
+      "result": [
+        "## B17 clock models assume a 50% duty cycle; the package pulse widths remain unverified\n\nThe retained reports assume 24.997499 ns high and 24.997500 ns low. Each corner SDF contains high and low requirements for 5,611 internal clock pins, not measured widths. The largest slow-corner cell minima are 0.252 ns high and 0.328 ns low. There is no reported minimum-pulse-width slack or installed-pin measurement demonstrating the two 20 ns minima. No observed short package pulse, new run or contract change. G5.03 remains open. Report: <code>evidence/G5/g503-cdc-2026-11-21/clock-pulse-width/report.md</code>. Local Git: <code>14a007a</code>.\n"
+      ]
+    }
+  }
+}
