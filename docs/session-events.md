@@ -1986,3 +1986,5 @@ Across 45 saved B17 addressed cases, all 1,866 SCL releases coincided with line 
 2026-11-23T07:40:12Z — Frozen B17: all eight OE drivers match the DEF and LEF macro terminals. No installed pad mapping or reset/isolation result. G5.03 open. `evidence/G5/g503-cdc-2026-11-21/slot-identity/oe-terminals/report.md`.
 
 2026-11-23T07:59:32Z — A legal adjacent UART stream on P0 image 1f6d leaves 154/156 low observations at the second start. Predicted 15 bytes and FAULT/11; exact edge arithmetic and independent review, not a new simulation. G5.03 open. `evidence/G5/g503-cdc-2026-11-21/uart-rx-adjacent-start/report.md`.
+
+2026-11-23T08:09:48Z — From the first accepted request nibble to final reply transfer or link block: at most 4,128,768 more edges for successful command shapes and 4,259,840 including rejections. Frozen-source bound; no new hardware or simulation. G5.03 remains open. `evidence/G5/g503-cdc-2026-11-21/host-transaction-lifetime/report.md`.
