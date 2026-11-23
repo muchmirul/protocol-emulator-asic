@@ -30,4 +30,6 @@ The [B17 UART TX16 audit](uart-tx-wire/report.md) distinguishes the 1.454700 ms 
 
 The [historical B16 UART bad-stop trace](uart-rx-bad-stop/report.md) counted two good frames, then expired with reason `11`, not required framing reason `18`. A later successful reload is not in-run error detection. No B17 P1 break was simulated.
 
+**Decision requested:** [hold or authorize a separate nominal TX16 correction](uart-tx16-decision.md). The proposal defines the permitted program and two ordered tests; no TX build or run has been approved.
+
 **Recommended disposition:** retain the timing bounds only under their documented assumptions. Keep the B17 first-edge/reset and UART findings open, not passed or waived. If installed-target records exist, review them before making any pad claim. Otherwise keep that qualification deferred explicitly; neither withholding the claim nor accepting G5.02 accepts G5.03 or promotes D07-v2.
