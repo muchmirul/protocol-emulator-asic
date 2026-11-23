@@ -1,0 +1,34 @@
+{
+  "evidence_commit": "abc49ae",
+  "report": "evidence/G5/g503-cdc-2026-11-21/host-transaction-lifetime/report.md",
+  "heading": "B17 host transaction bounds from the first accepted request nibble",
+  "published": [
+    {
+      "page": "3f8c71b601838179963feb5c89ec05c9",
+      "heading": "B17 host transaction bounds from the first accepted request nibble",
+      "commit": "abc49ae",
+      "exact_heading_count": 1,
+      "commit_in_section": true,
+      "at": "2026-11-23T08:18:25Z"
+    },
+    {
+      "page": "41bc71b6-0183-8155-9afa-f8749d4242bf",
+      "heading": "B17 host transaction bounds from the first accepted request nibble",
+      "commit": "abc49ae",
+      "exact_heading_count": 1,
+      "commit_in_section": true,
+      "at": "2026-11-23T08:18:25Z"
+    }
+  ],
+  "readback": {
+    "g503": {
+      "matched": true,
+      "section": "## B17 host transaction bounds from the first accepted request nibble\n\nCounting from the first accepted request nibble through the final reply transfer or link block, the longest successful command (DISCOVER) takes at most 4,128,768 more rising edges: 206.4384 ms at 20 MHz. Including rejections, the tight bound is 4,259,840 edges (212.992 ms): a CRC-correct DISCOVER with LEN=24 yields BAD\\_LENGTH. Its long request cannot also get the long success reply. Each remaining transfer has up to 65,536 edges; acceptance on the boundary wins. The previous 3,670,016-edge bound starts at dispatch. Assumes continuous selected operation without reset or physical STOP, not guaranteed delivery. Frozen RTL, 27 archived frame pairs and independent review; the maximum-stall schedules were derived, not run. No change to hardware or constants. G5.03 remains open. <code>evidence/G5/g503-cdc-2026-11-21/host-transaction-lifetime/report.md</code>. Local Git: <code>abc49ae</code>."
+    },
+    "history": {
+      "matched": true,
+      "section": "## B17 host transaction bounds from the first accepted request nibble\n\nCounting from the first accepted request nibble through the final reply transfer or link block, the longest successful command (DISCOVER) takes at most 4,128,768 more rising edges: 206.4384 ms at 20 MHz. Including rejections, the tight bound is 4,259,840 edges (212.992 ms): a CRC-correct DISCOVER with LEN=24 yields BAD\\_LENGTH. Its long request cannot also get the long success reply. Each remaining transfer has up to 65,536 edges; acceptance on the boundary wins. The previous 3,670,016-edge bound starts at dispatch. Assumes continuous selected operation without reset or physical STOP, not guaranteed delivery. Frozen RTL, 27 archived frame pairs and independent review; the maximum-stall schedules were derived, not run. No change to hardware or constants. G5.03 remains open. <code>evidence/G5/g503-cdc-2026-11-21/host-transaction-lifetime/report.md</code>. Local Git: <code>abc49ae</code>."
+    }
+  },
+  "verified_at": "2026-11-23T08:18:52Z"
+}
