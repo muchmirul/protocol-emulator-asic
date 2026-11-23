@@ -1,0 +1,23 @@
+# D07-v2 host replies still use the B17 length convention
+
+**None of the 234 archived D07-v2 replies is a valid response under [the documented interface, §4](../../../../docs/interfaces.md).** All 234 requests and all 234 replies have correct CRCs over the bytes that actually went over the candidate link. The defect is the response length byte, not the CRC polynomial. This rules out treating the candidate's passing regression as evidence that the documented adapter can load it. It does not undo the four local fixes that regression was designed to test.
+
+| Reply in the six saved fixtures | Count | What a host using the documented LEN sees |
+|---|---:|---|
+| Status only, no result bytes | 211 | LEN=`00`, although every response must contain at least STATUS and have LEN ≥ 1. This affects 210 OK acknowledgments and one `BAD_STATE` rejection. |
+| 23 result bytes after STATUS (DISCOVER) | 7 | LEN=`17` hex, not `18`. The calculated CRC at the specified boundary does not match the two bytes consumed as the CRC. |
+| 16 result bytes after STATUS (14 STATUS, 2 READ_RX) | 16 | LEN=`10` hex, not `11`. The same one-byte misalignment occurs. No shifted CRC matches by accident in these or the seven DISCOVER frames. |
+
+**Example:** the actual ARM success reply is `a0 00 00 00 71`; it is rejected at its length byte. A spec-shaped ARM success control is `a0 01 00 31 42`. The rejected ARM after STOP was `a0 00 04 84 31`. The control `a0 01 04 b5 02` can unambiguously deliver that rejection. Both controls were constructed offline and passed the same length/CRC decoder; neither was driven. In each DISCOVER reply the full candidate body has CRC `5a17`. Using its advertised LEN instead yields a calculated `f834` versus received `1700`, leaving the final `5a` unread. The clock bytes in all seven give **20,041,728 Hz**, the same incorrect capability value as [frozen B17](../discover-clock-field/report.md), not an oscillator measurement.
+
+### Why the original checker passed
+
+The [archived replay checker](../../d07-candidate-v2/broader-replays/interrupted/replay.py) uses a two-byte header on requests, but a three-byte header on replies: opcode, LEN **and STATUS**. Its expected total is `5 + LEN`, versus the specified `4 + LEN` where LEN includes STATUS. The [candidate host](../../../../candidates/d07-v2/src/g303_nibble_host.sv) initializes `d_len` to zero (251); DISCOVER, STATUS and READ_RX set it to the number of **result** bytes (271, 285, 395). The host packs STATUS separately (410–411), puts the CRC after the last result (514–516; READ_RX 630–631) and drains through byte index `4 + resp_len` (140, 545–558). The candidate and its checker agree with each other, but not with §4. This is a candidate-specific check at `ffe5f64`, not a conclusion extrapolated from B17 timing.
+
+**Host consequence:** do not treat “could not parse the reply” as “the command had no effect.” An accepted WRITE can already be updating the image. Conversely, a START request is not permission to assume RUN: the candidate launches only on transfer of the final nibble of its actual success reply. A host stopping early cannot count that nibble as accepted. These are source consequences, not an observed incompatible-host session. The historical adapter drained the full candidate replies. No blind retry of a mutating command, length workaround, contract change or promotion is approved by this audit.
+
+### Evidence and reproduction
+
+[audit.py](audit.py) verifies the [pinned manifest and contract](inputs.json), the seven tested RTL hashes against the candidate identity and the run summary, and all six native logs and wire transcripts. It pairs the raw `REQ_N` and `RSP_N` nibbles low-first without using either length rule to find the pair boundaries. Every assembled byte string matches `wire.json`; both actual CRCs and each echoed opcode are checked before applying the documented decoder. The archived set comprises 45 I²C midrun, 30 midload, 45 SPI midrun, 44 UART midrun, 26 after-STOP and 44 paired post-START exchanges. The published [result](result.json) includes per-case counts, examples by opcode and status, both controls and clock decodes. This is an offline assessment, not a replay, new RTL test, or pad measurement.
+
+From this directory `python3 -B audit.py` reproduces `result.json` (exit 0). `python3 -B audit.py --require-documented` produces identical bytes and exits 2 for the incompatible replies. [Commands](commands.json) · [independent review](independent-review.md). No RTL, constant, protocol, or owner-controlled gate changed. G5.03 is open; the host receiver timing study is a separate pending decision.

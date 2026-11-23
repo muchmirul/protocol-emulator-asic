@@ -44,6 +44,8 @@ The [WRITE path audit](host-write-crc-path/report.md) separates the image CRC up
 
 [DISCOVER framing and clock](discover-clock-field/report.md): all 24 payload bytes are present, but LEN omits STATUS. The clock field says 20,041,728 Hz, not 20,000,000 Hz. Neither the valid B17 CRC nor matching timer counts prove adapter compatibility or clock frequency.
 
+[Candidate host compatibility](d07-v2-wire-compatibility/report.md): D07-v2 does not resolve the documented response length mismatch. All 234 archived candidate replies pass their actual CRC, but 211 have invalid LEN=0 and the other 23 fail CRC at the documented boundary. Candidate qualification and host receiver timing remain separate decisions.
+
 [STATUS at normal completion](status-terminal-edge/report.md): dispatch on the core completion edge would return RUN with the prior tick; one edge later it would return RUN with the terminal reason. The two actual later polls were DONE. Snapshot stability does not establish post-priority ordering.
 
 [Decision requested: host receiver study or hold](host-timing-decision/proposal.md). A study would preserve the host contract and end with an edge schedule and feasibility verdict, not an implementation. The separate UART and installed-platform decisions are unchanged.

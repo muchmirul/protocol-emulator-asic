@@ -2789,3 +2789,7 @@ Across 45 saved B17 addressed cases, all 1,866 SCL releases coincided with line 
 2026-11-23T08:27:48Z — In progress: compare frozen STATUS snapshot sampling at a normal completion edge with the contract and saved digital traces. Source/archive analysis only; no new run, receiver study, design change or gate advance.
 
 2026-11-23T08:30:32Z — STATUS on a core completion edge would capture RUN/00/5048; one edge later RUN/01/5049. Two saved later polls returned DONE/01/5049. Strict analytical check exit 2, reporting exit 0, identical JSON. No new DUT run or guard interval. `evidence/G5/g503-cdc-2026-11-21/status-terminal-edge/report.md`. G5.03 open.
+
+2026-11-23T08:48:51Z — In progress: read-only G5.03 compatibility check of the separate D07-v2 candidate. Compare the 234 archived interrupted-fixture replies against the specified response length and CRC, not only their original checker. No DUT run, wire change, promotion or receiver study.
+
+2026-11-23T08:51:41Z — D07-v2 host framing: decoded 234 archived exchanges at candidate ffe5f64. All actual CRCs pass; a documented host rejects 211 LEN=0 replies plus 23 shifted-CRC replies. No DUT run or contract change. `evidence/G5/g503-cdc-2026-11-21/d07-v2-wire-compatibility/report.md`. G5.03 remains open.

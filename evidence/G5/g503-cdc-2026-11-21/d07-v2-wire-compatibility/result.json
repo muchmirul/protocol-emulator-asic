@@ -1,0 +1,164 @@
+{
+  "archived_outcomes": {
+    "crc_mismatch": 23,
+    "illegal_length": 211
+  },
+  "cases": [
+    {
+      "case": "h1-i2c-midrun",
+      "documented": {
+        "crc_mismatch": 4,
+        "illegal_length": 41
+      },
+      "pairs": 45
+    },
+    {
+      "case": "h1-midload",
+      "documented": {
+        "crc_mismatch": 4,
+        "illegal_length": 26
+      },
+      "pairs": 30
+    },
+    {
+      "case": "h1-spi-midrun",
+      "documented": {
+        "crc_mismatch": 4,
+        "illegal_length": 41
+      },
+      "pairs": 45
+    },
+    {
+      "case": "h1-uart-midrun",
+      "documented": {
+        "crc_mismatch": 3,
+        "illegal_length": 41
+      },
+      "pairs": 44
+    },
+    {
+      "case": "h5-afterstop",
+      "documented": {
+        "crc_mismatch": 4,
+        "illegal_length": 22
+      },
+      "pairs": 26
+    },
+    {
+      "case": "post-start",
+      "documented": {
+        "crc_mismatch": 4,
+        "illegal_length": 40
+      },
+      "pairs": 44
+    }
+  ],
+  "crc_valid_pairs": 234,
+  "discover_hz": {
+    "20041728": 7
+  },
+  "first_example_by_opcode_status": {
+    "00/00": {
+      "case": "h1-i2c-midrun",
+      "expected": "f834",
+      "index": 0,
+      "outcome": "crc_mismatch",
+      "received": "1700",
+      "reply": "8017000128c101000110101800d0310180841e00f05500000100175a",
+      "request": "00000f1d",
+      "unread": "5a"
+    },
+    "01/00": {
+      "case": "h1-i2c-midrun",
+      "expected": "e278",
+      "index": 1,
+      "outcome": "crc_mismatch",
+      "received": "6c00",
+      "reply": "811000010000000000000000000000000000006ca5",
+      "request": "01003e2e",
+      "unread": "a5"
+    },
+    "10/00": {
+      "case": "h1-i2c-midrun",
+      "index": 2,
+      "outcome": "illegal_length",
+      "reply": "900000a5b4",
+      "request": "100d28c101000100003bcc0303020079fc"
+    },
+    "11/00": {
+      "case": "h1-i2c-midrun",
+      "index": 3,
+      "outcome": "illegal_length",
+      "reply": "9100009583",
+      "request": "111200000000000000000000000000c400000101b4ad"
+    },
+    "12/00": {
+      "case": "h1-i2c-midrun",
+      "index": 19,
+      "outcome": "illegal_length",
+      "reply": "920000c5da",
+      "request": "12001e78"
+    },
+    "20/00": {
+      "case": "h1-i2c-midrun",
+      "index": 20,
+      "outcome": "illegal_length",
+      "reply": "a000000071",
+      "request": "2012101000ffa55a0ff0817e3cc355aa01fe2dd2bfe2"
+    },
+    "20/04": {
+      "case": "h5-afterstop",
+      "index": 24,
+      "outcome": "illegal_length",
+      "reply": "a000048431",
+      "request": "2012101000000000000000000000000000000000a250"
+    },
+    "21/00": {
+      "case": "h1-i2c-midrun",
+      "index": 21,
+      "outcome": "illegal_length",
+      "reply": "a100003046",
+      "request": "2102c33c821f"
+    },
+    "22/00": {
+      "case": "h1-i2c-midrun",
+      "expected": "b929",
+      "index": 42,
+      "outcome": "crc_mismatch",
+      "received": "f200",
+      "reply": "a2100000000000000000000000000000000000f21f",
+      "request": "22020010b722",
+      "unread": "1f"
+    },
+    "7f/00": {
+      "case": "h1-i2c-midrun",
+      "index": 43,
+      "outcome": "illegal_length",
+      "reply": "ff0000ff03",
+      "request": "7f006805"
+    }
+  },
+  "offline_positive_controls": [
+    "a001003142",
+    "a00104b502"
+  ],
+  "opcode_status": {
+    "00/00": 7,
+    "01/00": 14,
+    "10/00": 11,
+    "11/00": 164,
+    "12/00": 10,
+    "20/00": 10,
+    "20/04": 1,
+    "21/00": 10,
+    "22/00": 2,
+    "7f/00": 5
+  },
+  "revision": "ffe5f64e50abe89df5508f5fe8ece600c89cee1c",
+  "tested_sources": 7,
+  "wire_len_distribution": {
+    "0": 211,
+    "16": 16,
+    "23": 7
+  }
+}
