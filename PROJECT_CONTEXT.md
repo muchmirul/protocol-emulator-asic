@@ -1117,3 +1117,7 @@ The two D07-v2 simulations shifted the same 16 SPI bytes; cap15 faulted only at 
 ## 2026-11-23T01:01:09Z — C3 block-test dispatch
 
 Owner confirmed USB only. One volatile block-only C3 run was dispatched to the sole board operator. Await raw observations; this confirmation is not a test result. Scope: `evidence/G5/glasgow-c3-planning/candidate-block-feedback/hardware-run/dispatch.json`.
+
+## 2026-11-23T01:02:49Z — Physical D07-v2 block result
+
+Physical D07-v2 record-fetch PASS: all 20 expected observations matched on C3. Ordinary cancel allowed refetch; revoke retained the 16-byte count and denied the next fetch. No external SPI or whole-chip hardware test. Report: `evidence/G5/glasgow-c3-planning/candidate-block-feedback/hardware-run/report.md`.

@@ -1854,3 +1854,7 @@ Physical Glasgow C3 USB-to-FPGA loopback passed for 65,536 bytes and two distinc
 ## 2026-11-22T17:35:02Z — D07-v2 C3 block-test handoff
 
 The two D07-v2 simulations shifted the same 16 SPI bytes; cap15 faulted only at the final RX commit. An unchanged record-fetch block passed its directed simulation and fit the C3 (689/7680 LC at a 48 MHz requirement). Block hardware NOT RUN pending confirmation of USB-only connections to the sole operator. See `evidence/G5/glasgow-c3-planning/candidate-block-feedback/report.md`.
+
+## 2026-11-23T01:02:49Z — Physical D07-v2 block result
+
+Physical D07-v2 record-fetch PASS: all 20 expected observations matched on C3. Ordinary cancel allowed refetch; revoke retained the 16-byte count and denied the next fetch. No external SPI or whole-chip hardware test. Report: `evidence/G5/glasgow-c3-planning/candidate-block-feedback/hardware-run/report.md`.
