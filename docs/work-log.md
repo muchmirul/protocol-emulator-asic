@@ -2773,3 +2773,5 @@ Across 45 saved B17 addressed cases, all 1,866 SCL releases coincided with line 
 2026-11-23T07:00:08Z — G5.03: archived WRITE frame 16 at edge 1046 matches the input transition and calculated image CRC bit change for the reported slow path. Pin-to-D 39.141719 ns across 112 cell arcs; no measured delay, miscapture, exact sensitization or exception. `evidence/G5/g503-cdc-2026-11-21/host-write-crc-path/report.md`.
 
 2026-11-23T07:05:44Z — Submitted a D07 decision request for host input timing: retain hold or authorize a paper receiver study only. The existing 10/5 ns contract, frozen B17, TX16 hold and gate status are unchanged. `evidence/G5/g503-cdc-2026-11-21/host-timing-decision/proposal.md`.
+
+2026-11-23T07:18:52Z — Frozen B17 physical STOP recovery: archived check saw H_READY 24 ns before first low rising edge; first fresh transfer at second low edge. Bench-derived timing, not pad delay or an observed first-edge transfer. G5.03 open. `evidence/G5/g503-cdc-2026-11-21/physical-stop-release/report.md`.
