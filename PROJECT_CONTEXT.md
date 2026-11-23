@@ -1253,3 +1253,7 @@ Across 45 saved B17 addressed cases, all 1,866 SCL releases coincided with line 
 2026-11-23T08:09:48Z — From the first accepted request nibble to final reply transfer or link block: at most 4,128,768 more edges for successful command shapes and 4,259,840 including rejections. Frozen-source bound; no new hardware or simulation. G5.03 remains open. `evidence/G5/g503-cdc-2026-11-21/host-transaction-lifetime/report.md`.
 
 2026-11-23T08:24:15Z — Decoded B17 DISCOVER from accepted nibbles: LEN 0x17 excludes STATUS; clock advertises 20,041,728 Hz, +2,086.4 ppm vs nominal. Timer counts match; corrected prior payload wording. Existing edge bounds stand. `evidence/G5/g503-cdc-2026-11-21/discover-clock-field/report.md`. G5.03 remains open.
+
+2026-11-23T08:27:48Z — In progress: compare frozen STATUS snapshot sampling at a normal completion edge with the contract and saved digital traces. Source/archive analysis only; no new run, receiver study, design change or gate advance.
+
+2026-11-23T08:30:32Z — STATUS on a core completion edge would capture RUN/00/5048; one edge later RUN/01/5049. Two saved later polls returned DONE/01/5049. Strict analytical check exit 2, reporting exit 0, identical JSON. No new DUT run or guard interval. `evidence/G5/g503-cdc-2026-11-21/status-terminal-edge/report.md`. G5.03 open.
