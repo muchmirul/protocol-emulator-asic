@@ -1,0 +1,1 @@
+cd /tmp/g503-uart-first-fit-3919czce/capture && /usr/bin/time -f 'exit=%x wall_s=%e peak_rss_KiB=%M' -o idle.time timeout --kill-after=1s 20s prlimit --as=536870912 -- vvp test.vvp +mode=4 >idle.log 2>&1

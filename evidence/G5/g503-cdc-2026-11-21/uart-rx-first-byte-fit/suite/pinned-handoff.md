@@ -1,0 +1,1 @@
+Owner hardware hold acknowledged, no hardware access. Parent authorized host-only single new-image suite. Pin SHA-256 `e6c9004bc8e2e46df659433df4e24b91c8cc32ef91702ce15497e2138ba5f111`, CRC16-CCITT-FALSE `1f6d` verified before compile. Capture `/tmp/g503-uart-first-fit-3919czce/capture`. One invocation, stop on first failure.

@@ -1,0 +1,28 @@
+lock acquired /tmp/b17-uart-deadline-image-vox5w74i/native.lock
+cd /tmp/g503-uart-first-fit-3919czce/capture && /usr/bin/time -f 'exit=%x wall_s=%e peak_rss_KiB=%M' -o compile.time timeout --kill-after=1s 20s prlimit --as=536870912 -- iverilog -g2012 -s tb_deadline -I. -o test.vvp tb_deadline.sv /tmp/g503-uart-first-fit-3919czce/capture/sources/tt_um_g3_c128_256.v /tmp/g503-uart-first-fit-3919czce/capture/sources/g303_nibble_host.sv /tmp/g503-uart-first-fit-3919czce/capture/sources/g2_c128.sv /tmp/g503-uart-first-fit-3919czce/capture/sources/g2_record_fetch.sv /tmp/g503-uart-first-fit-3919czce/capture/sources/g2_ac_scalar_decode.sv /tmp/g503-uart-first-fit-3919czce/capture/sources/g2_ac_serial_payload.sv /tmp/g503-uart-first-fit-3919czce/capture/sources/g2_ac_pins.sv >compile.log 2>&1
+compile 0
+cd /tmp/g503-uart-first-fit-3919czce/capture && /usr/bin/time -f 'exit=%x wall_s=%e peak_rss_KiB=%M' -o after_run.time timeout --kill-after=1s 20s prlimit --as=536870912 -- vvp test.vvp +mode=0 >after_run.log 2>&1
+after_run 0
+cd /tmp/g503-uart-first-fit-3919czce/capture && /usr/bin/time -f 'exit=%x wall_s=%e peak_rss_KiB=%M' -o after_run-score.time timeout --kill-after=1s 20s prlimit --as=536870912 -- /usr/bin/python3 -B score.py . after_run >after_run-score.log 2>&1
+after_run-score 0
+cd /tmp/g503-uart-first-fit-3919czce/capture && /usr/bin/time -f 'exit=%x wall_s=%e peak_rss_KiB=%M' -o after_start_ok.time timeout --kill-after=1s 20s prlimit --as=536870912 -- vvp test.vvp +mode=1 >after_start_ok.log 2>&1
+after_start_ok 0
+cd /tmp/g503-uart-first-fit-3919czce/capture && /usr/bin/time -f 'exit=%x wall_s=%e peak_rss_KiB=%M' -o after_start_ok-score.time timeout --kill-after=1s 20s prlimit --as=536870912 -- /usr/bin/python3 -B score.py . after_start_ok >after_start_ok-score.log 2>&1
+after_start_ok-score 0
+cd /tmp/g503-uart-first-fit-3919czce/capture && /usr/bin/time -f 'exit=%x wall_s=%e peak_rss_KiB=%M' -o delayed.time timeout --kill-after=1s 20s prlimit --as=536870912 -- vvp test.vvp +mode=2 >delayed.log 2>&1
+delayed 0
+cd /tmp/g503-uart-first-fit-3919czce/capture && /usr/bin/time -f 'exit=%x wall_s=%e peak_rss_KiB=%M' -o delayed-score.time timeout --kill-after=1s 20s prlimit --as=536870912 -- /usr/bin/python3 -B score.py . delayed >delayed-score.log 2>&1
+delayed-score 0
+cd /tmp/g503-uart-first-fit-3919czce/capture && /usr/bin/time -f 'exit=%x wall_s=%e peak_rss_KiB=%M' -o late.time timeout --kill-after=1s 20s prlimit --as=536870912 -- vvp test.vvp +mode=3 >late.log 2>&1
+late 0
+cd /tmp/g503-uart-first-fit-3919czce/capture && /usr/bin/time -f 'exit=%x wall_s=%e peak_rss_KiB=%M' -o late-score.time timeout --kill-after=1s 20s prlimit --as=536870912 -- /usr/bin/python3 -B score.py . late >late-score.log 2>&1
+late-score 0
+cd /tmp/g503-uart-first-fit-3919czce/capture && /usr/bin/time -f 'exit=%x wall_s=%e peak_rss_KiB=%M' -o idle.time timeout --kill-after=1s 20s prlimit --as=536870912 -- vvp test.vvp +mode=4 >idle.log 2>&1
+idle 0
+cd /tmp/g503-uart-first-fit-3919czce/capture && /usr/bin/time -f 'exit=%x wall_s=%e peak_rss_KiB=%M' -o idle-score.time timeout --kill-after=1s 20s prlimit --as=536870912 -- /usr/bin/python3 -B score.py . idle >idle-score.log 2>&1
+idle-score 0
+cd /tmp/g503-uart-first-fit-3919czce/capture && /usr/bin/time -f 'exit=%x wall_s=%e peak_rss_KiB=%M' -o one.time timeout --kill-after=1s 20s prlimit --as=536870912 -- vvp test.vvp +mode=5 >one.log 2>&1
+one 0
+cd /tmp/g503-uart-first-fit-3919czce/capture && /usr/bin/time -f 'exit=%x wall_s=%e peak_rss_KiB=%M' -o one-score.time timeout --kill-after=1s 20s prlimit --as=536870912 -- /usr/bin/python3 -B score.py . one >one-score.log 2>&1
+one-score 0
+complete: all six strict scores passed

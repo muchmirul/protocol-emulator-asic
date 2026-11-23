@@ -18,4 +18,6 @@
 
 [Immediate first UART start](uart-first-start-readiness/report.md): with the same corrected program and 16 bytes as the delayed passing control, a legal start half a clock after RUN produced `40` for first wire byte `01`, only 15 retained bytes, and FAULT/11 inside 12 ms. The deadline does not establish readiness or correct reception.
 
+[New first-byte program](uart-rx-first-byte-fit/report.md): at RUN+0.5 on the identical failing P0 waveform, wire `01` now reached RAM and host as `01`; all 16 bytes matched. The start at final START-OK+0.5 also passed. Both silence faults remained within their deadlines; 65 bytes and 262 CRCs checked across six runs. This is not a proof of the ≤T/16 startup phase allocation, malformed-stop handling, P1 or pads.
+
 **Recommended disposition:** retain the timing bounds only under their documented assumptions. Keep the B17 first-edge/reset and UART findings open, not passed or waived. If installed-target records exist, review them before making any pad claim. Otherwise keep that qualification deferred explicitly; neither withholding the claim nor accepting G5.02 accepts G5.03 or promotes D07-v2.

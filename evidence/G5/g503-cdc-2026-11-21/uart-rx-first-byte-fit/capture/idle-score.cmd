@@ -1,0 +1,1 @@
+cd /tmp/g503-uart-first-fit-3919czce/capture && /usr/bin/time -f 'exit=%x wall_s=%e peak_rss_KiB=%M' -o idle-score.time timeout --kill-after=1s 20s prlimit --as=536870912 -- /usr/bin/python3 -B score.py . idle >idle-score.log 2>&1

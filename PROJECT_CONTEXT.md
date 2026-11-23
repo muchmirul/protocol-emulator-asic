@@ -1157,3 +1157,7 @@ Started a separate program-only first-byte readiness check on frozen B17. The pr
 ## 2026-11-23T03:40:23Z — Glasgow C3 reserved
 
 The owner reserved the connected Glasgow C3 for another task. Stop project hardware testing and board monitoring. Do not open, poll, reset, reconfigure or dispatch it until explicit owner release. Archived captures and host-only simulations remain available. No board operation was performed for this update. See `evidence/G5/glasgow-c3-planning/owner-reservation.md`.
+
+## 2026-11-23T03:42:38Z — First UART byte received without a peer delay
+
+The separate UART program received all 16 bytes without a peer delay; both silence deadlines held. Six host-only tests, 65 bytes exact, 262 CRCs. Start-phase allocation and pads remain unqualified; G5.03 is open. Report: `evidence/G5/g503-cdc-2026-11-21/uart-rx-first-byte-fit/report.md`.

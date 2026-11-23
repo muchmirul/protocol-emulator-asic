@@ -1,0 +1,101 @@
+{
+  "scope": "Separate candidate assembled and validated offline. These two commands do not simulate B17.",
+  "baseline_image": "evidence/G5/g503-cdc-2026-11-21/uart-rx-bit-order-image/image",
+  "control_sha256": "9e2181390f3ecd264d3fd2b88d89fc379cd0a133ec973b0e35c37084b222d9ee",
+  "control_crc16_ccitt_false": "70b9",
+  "control_program_source_sha256": "a3cee58d4af195a0f810d0c2a6d7779c939504c005845f397820f0097e0d5961",
+  "candidate_image_sha256": "e6c9004bc8e2e46df659433df4e24b91c8cc32ef91702ce15497e2138ba5f111",
+  "candidate_crc16_ccitt_false": "1f6d",
+  "crc_bytes_begin_little_endian": "6d1f",
+  "size": 256,
+  "row_count": 16,
+  "entry_row": 0,
+  "host_arm": {
+    "tx_count": 0,
+    "rx_capacity": 16
+  },
+  "instruction_source_sha256": "76b398c8125c581c9c2fb0a09993e242d4671c2cff076cc1327b16d9c539c144",
+  "assembler": {
+    "examples/g2-connected-model/candidate-c/assemble.py": "2a4aa29d7991dff221676094aa6576c0438672f1b42213aa481fa21d7ff41c4e"
+  },
+  "raw_validator": {
+    "evidence/G3/g303-2026-11-12/tools/assembler.py": "2f2cc8bee5d93c5539b736f64926fa1c6a22ed7e5f1e79dfbe245806c687b1d6"
+  },
+  "offline_build_and_check": {
+    "cwd": "directory containing program.json; use a fresh directory/rebuilt prefix",
+    "python": "/usr/bin/python3, Python 3.12.3",
+    "commands": [
+      "python3 -B /home/dev/protocol-emulator-asic-qwen/examples/g2-connected-model/candidate-c/assemble.py program.json --capacity 256 --output-prefix image",
+      "python3 -B /home/dev/protocol-emulator-asic-qwen/evidence/G3/g303-2026-11-12/tools/assembler.py validate image.bin --capacity 256"
+    ],
+    "exit_status": [
+      0,
+      0
+    ],
+    "output": "legal: raw rows 16 rows (256 bytes)\n"
+  },
+  "bin_delta_bytes_vs_corrected": [
+    {
+      "byte_offset": 15,
+      "old_hex": "01",
+      "new_hex": "0a"
+    },
+    {
+      "byte_offset": 47,
+      "old_hex": "03",
+      "new_hex": "04"
+    },
+    {
+      "byte_offset": 171,
+      "old_hex": "00",
+      "new_hex": "88"
+    },
+    {
+      "byte_offset": 172,
+      "old_hex": "00",
+      "new_hex": "75"
+    },
+    {
+      "byte_offset": 174,
+      "old_hex": "a0",
+      "new_hex": "aa"
+    },
+    {
+      "byte_offset": 175,
+      "old_hex": "0f",
+      "new_hex": "01"
+    }
+  ],
+  "changed_rows": [
+    0,
+    2,
+    10
+  ],
+  "row_words_high_bit_first": [
+    "0a090c53a00000000000000000000000",
+    "02160000840000000000000000000000",
+    "04218004000000000000000000000000",
+    "043a009b880000000000000000000000",
+    "1543900000aeff57000000aeff570000",
+    "065a0002080000000000000000000000",
+    "07640000000000000000000000000000",
+    "08790ea5380000000000000000000000",
+    "09818004000000000000000000000000",
+    "0f368000040000000000000000000000",
+    "01aa0075880000000000000000000000",
+    "0fb00000000000000000000000000000",
+    "0fc00000000000000000000000000000",
+    "0fd00000000000000000000000000000",
+    "0fe00000000000000000000000000000",
+    "0ffa8000040000000000000000000000"
+  ],
+  "unchanged_b17_rtl_sha256": {
+    "tt_um_g3_c128_256.v": "d205a9e07bcdcb10cbcb5b8ca8a1858bf57e0c98105be934d1c06a2e6b26a751",
+    "g303_nibble_host.sv": "5d9b29037c153e718d553506e7579ceac16d752f86402f229dcf5d8472181e10",
+    "g2_c128.sv": "1ff81bd578b7334f0573c4c83f8de8d17367d7932b4acc80924ac247ee89a253",
+    "g2_record_fetch.sv": "197b805d23d834724d05fde53a02679e79c5635fc63e7b20d31e87be57815150",
+    "g2_ac_scalar_decode.sv": "a7c3c95166c83d1dea9d067e2cadf1fdf7cc4369b8b5f895196ae9c62394b7e4",
+    "g2_ac_serial_payload.sv": "647f631c7a39e278e787f81fd95ab49093946767b72924be250293c6135acf84",
+    "g2_ac_pins.sv": "00c2aee19a1d8e23af1893825e36dc217cda977d7ff1d99c5d750587029d19f4"
+  }
+}
