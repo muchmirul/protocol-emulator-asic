@@ -54,4 +54,6 @@ The [WRITE path audit](host-write-crc-path/report.md) separates the image CRC up
 
 [B17 SDA spike at a data shift](protocol-input-aperture/report.md): a 48 ns low can meet the three modeled SDA timing apertures and enter an RX byte. This is not an observed corrupted read. The Fast-mode ≤50 ns rejection and ≤250 ns input-observation claims still need revision-bound front-end evidence.
 
+[I²C fixture rise time](i2c-pullup-rise/report.md): at the stated R/C/V corner, the calculated 30–70% rise passes with no leakage but misses 200 ns when 20 µA is sunk throughout the transition. Qualification needs the actual load characteristic or threshold timings on the installed lines, not just the static leakage budget.
+
 **Recommended disposition:** retain the timing bounds only under their documented assumptions. Keep the B17 first-edge/reset and UART findings open, not passed or waived. If installed-target records exist, review them before making any pad claim. Otherwise keep that qualification deferred explicitly; neither withholding the claim nor accepting G5.02 accepts G5.03 or promotes D07-v2.

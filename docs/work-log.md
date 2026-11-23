@@ -2797,3 +2797,7 @@ Across 45 saved B17 addressed cases, all 1,866 SCL releases coincided with line 
 2026-11-23T09:03:42Z — In progress: audit frozen B17 protocol inputs P0–P7 using the saved macro constraints and source. Check whether positive screening slack gives an arbitrary-phase peer a guaranteed capture edge, including a short spike. No new DUT run, receiver design, timing exception, pad assumption or gate change.
 
 2026-11-23T09:17:34Z — Frozen B17: a 48 ns low on SDA (−40/+8 ns about one rising core edge) meets P1 setup/hold at all three Liberty corners. Frozen Fast row 6 could receive 7F for FF; separate addressed Standard direct-top sample at 369425000 ps returns C3 69 in the archive, 43 69 only in the single-bit counterfactual. evidence/G5/g503-cdc-2026-11-21/protocol-input-aperture/report.md. Archive only; no hardware, DUT, constants or gate changes; G5.03 open.
+
+2026-11-23T09:26:52Z — G5.03: checking whether the fixture pull-up and leakage ranges alone establish the selected I²C rise time. Arithmetic only, no hardware, design or contract change.
+
+2026-11-23T09:29:13Z — G5.03 I²C fixture: at 3.135 V, 2,310 Ω, 100 pF, the ideal rise is 195.726 ns; a constant 20 µA sink gives 202.446 ns. The static leakage budget alone does not prove the 200 ns project rise limit. The example stays below the 300 ns Fast-mode rise limit. Not measured. No constants or decisions changed. evidence/G5/g503-cdc-2026-11-21/i2c-pullup-rise/report.md.
