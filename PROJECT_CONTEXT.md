@@ -1133,3 +1133,7 @@ The frozen B17 maximum ARM reload finished internally at T+276; first response t
 ## 2026-11-23T02:42:43Z — B17 missing-later-frame deadline
 
 Frozen B17 received A5 then stayed RUN with count 1 and reason 00 through +240025 clocks. Unlike the zero-byte no-start case, this misses the 12 ms bound after one valid frame. No timing or RTL change; G5.03 remains in review. Evidence: `evidence/G5/g503-cdc-2026-11-21/uart-missing-later-frame/report.md`.
+
+## 2026-11-23T02:54:45Z — Separate UART RX deadline image authorized
+
+Owner authorized a separate UART RX deadline program and directed tests on the frozen B17 simulation. Original RTL/goldens unchanged. Controls include zero/one byte and both early and late legal full messages. Scope: `evidence/G5/g503-cdc-2026-11-21/uart-rx-deadline-image/plan.md`.
