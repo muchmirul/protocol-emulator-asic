@@ -1,0 +1,64 @@
+{
+  "scope": [
+    {
+      "page": "3f8c71b601838179963feb5c89ec05c9",
+      "heading": "Can shifting the clock meet both B17 host input timing limits?",
+      "commit": "98e6fd0",
+      "exact_heading_count": 1,
+      "commit_in_section": true,
+      "at": "2026-11-23T06:44:48Z"
+    },
+    {
+      "page": "41bc71b6-0183-8155-9afa-f8749d4242bf",
+      "heading": "Can shifting the clock meet both B17 host input timing limits?",
+      "commit": "98e6fd0",
+      "exact_heading_count": 1,
+      "commit_in_section": true,
+      "at": "2026-11-23T06:44:49Z"
+    }
+  ],
+  "result": [
+    {
+      "page": "3f8c71b601838179963feb5c89ec05c9",
+      "heading": "A fixed clock shift cannot meet B17 host setup and hold",
+      "commit": "82fdcc7",
+      "exact_heading_count": 1,
+      "commit_in_section": true,
+      "at": "2026-11-23T06:53:29Z"
+    },
+    {
+      "page": "41bc71b6-0183-8155-9afa-f8749d4242bf",
+      "heading": "A fixed clock shift cannot meet B17 host setup and hold",
+      "commit": "82fdcc7",
+      "exact_heading_count": 1,
+      "commit_in_section": true,
+      "at": "2026-11-23T06:53:30Z"
+    }
+  ],
+  "verified": {
+    "g503": {
+      "scope": true,
+      "result": true
+    },
+    "history": {
+      "scope": true,
+      "result": true
+    }
+  },
+  "scope_readback": {
+    "g503": [
+      "## Can shifting the clock meet both B17 host input timing limits?\n\nUsing the existing three macro models, check whether one fixed clock offset can satisfy both setup and hold under the unchanged 10 ns and 5 ns host contract. No adapter, clock, contract or design change. Scope: <code>evidence/G5/g503-cdc-2026-11-21/host-input-clock-shift/scope.md</code>. Local Git: <code>98e6fd0</code>.\n\n"
+    ],
+    "history": [
+      "## Can shifting the clock meet both B17 host input timing limits?\n\nUsing the existing three macro models, check whether one fixed clock offset can satisfy both setup and hold under the unchanged 10 ns and 5 ns host contract. No adapter, clock, contract or design change. Scope: <code>evidence/G5/g503-cdc-2026-11-21/host-input-clock-shift/scope.md</code>. Local Git: <code>98e6fd0</code>.\n\n"
+    ]
+  },
+  "result_readback": {
+    "g503": [
+      "## A fixed clock shift cannot meet B17 host setup and hold\n\nKeeping the host waveform unchanged, delaying capture adds setup time but subtracts the same hold time. Across all three frozen macro models, the delay would have to be at least 26.19862 ns and at most 5.75185 ns. Typical and slow each fail even alone. Only the fast input checks overlap: 4.90135 to 5.75185 ns. Independent review agrees. This is not an installed measurement; no clock, design or contract changed. REQ-020 and G5.03 remain open. Report: <code>evidence/G5/g503-cdc-2026-11-21/host-input-clock-shift/report.md</code>. Local Git: <code>82fdcc7</code>.\n"
+    ],
+    "history": [
+      "## A fixed clock shift cannot meet B17 host setup and hold\n\nKeeping the host waveform unchanged, delaying capture adds setup time but subtracts the same hold time. Across all three frozen macro models, the delay would have to be at least 26.19862 ns and at most 5.75185 ns. Typical and slow each fail even alone. Only the fast input checks overlap: 4.90135 to 5.75185 ns. Independent review agrees. This is not an installed measurement; no clock, design or contract changed. REQ-020 and G5.03 remain open. Report: <code>evidence/G5/g503-cdc-2026-11-21/host-input-clock-shift/report.md</code>. Local Git: <code>82fdcc7</code>.\n"
+    ]
+  }
+}
