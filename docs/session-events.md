@@ -1984,3 +1984,5 @@ Across 45 saved B17 addressed cases, all 1,866 SCL releases coincided with line 
 2026-11-23T07:26:10Z — Physical STOP release to H_READY rising: 1.54102–5.02006 ns across the archived B17 macro tables, not the 1 ns RTL sample offset or installed-pin timing. G5.03 remains open. `evidence/G5/g503-cdc-2026-11-21/physical-stop-release/macro-arcs/report.md`.
 
 2026-11-23T07:40:12Z — Frozen B17: all eight OE drivers match the DEF and LEF macro terminals. No installed pad mapping or reset/isolation result. G5.03 open. `evidence/G5/g503-cdc-2026-11-21/slot-identity/oe-terminals/report.md`.
+
+2026-11-23T07:59:32Z — A legal adjacent UART stream on P0 image 1f6d leaves 154/156 low observations at the second start. Predicted 15 bytes and FAULT/11; exact edge arithmetic and independent review, not a new simulation. G5.03 open. `evidence/G5/g503-cdc-2026-11-21/uart-rx-adjacent-start/report.md`.

@@ -26,4 +26,6 @@ UART controls remain available separately: the [deadline-only program](uart-rx-d
 
 [Physical STOP recovery](physical-stop-release/report.md): the timeout bench checked H_READY before the first rising edge with STOP low; the fresh DISCOVER transfer came on the second. There was no transfer on the first edge. [Macro STOP-to-H_READY models](physical-stop-release/macro-arcs/report.md) give 1.54102–5.02006 ns for a ready rise across retained loads and corners; the bench’s 1 ns sample is not a pad-delay measurement.
 
+[Legal adjacent UART stream](uart-rx-adjacent-start/report.md): the second start supplies only 154 of the required 156 consecutive low observations on P0 image `1f6d`. The derived outcome is 15/16 bytes and FAULT/11 before 12 ms; the six earlier tests stand. No new DUT run or P1 claim.
+
 [Owner review and open findings](owner-review-after-g502.md) · [original audit and source receipt](report.md). For the original static table and its historical `manifest.sha256`, use commit `4397c75`; the table above incorporates later evidence. G5.03 remains open. No contract, timing constant, RTL, pad evidence or gate status was changed by this reconciliation.

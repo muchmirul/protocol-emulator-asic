@@ -1,0 +1,32 @@
+# Independent review — B17, CRC `1f6d`, adjacent FF frames on P0
+
+**Confirmed as a digital timing counterexample, not an observed run.** The peer sends 16 valid frames. Row 10 accepts frame 1; row 3 misses frame 2 and accepts frames 3–16. The predicted core terminal is **FAULT/0x11, RX count 15**, not DONE/01. Identical bytes hide the omission if only byte values are compared.
+
+## Inputs and scope
+
+I read `docs/workloads.md` §§3–4 and `evidence/G5/g503-cdc-2026-11-21/uart-rx-first-byte-fit` (the fit). The fit's 256-byte `image/image.bin` has CRC-16/CCITT-FALSE `1f6d`, SHA-256 `e6c9004bc8e2e46df659433df4e24b91c8cc32ef91702ce15497e2138ba5f111`; independently reading its 16 little-endian words reproduces the listing. All seven original RTL source files named in `capture/inputs.json` matched their recorded SHA-256 hashes. This review uses their digital posedge semantics, normal load/ARM TX0/RX16, no host interruption or additional pin/input latency. No simulation, board access, P1 retry or code/constant changes.
+
+All times below are **clock offsets from S**, the accepted final START-OK nibble, unless noted. Internal core RUN is R=S+1. At f=19,998,000 Hz the ideal peer bit period B=f/116928=138875/812=171.028325 clocks. For frame i=1…16 the ideal start is Iᵢ=−3.25+(i−1)10B. The only transitions are a fall at Fᵢ=Iᵢ+3.375 and a rise at Uᵢ=Iᵢ+B−3.375. Thus F₁=+0.125; **there is no actual fall before arming**. Choose idle high for at least one nominal bit before S and indefinitely after the last frame. All data and stop bits are high; frames are spaced exactly 10B apart without an idle gap. The 6.75-clock shortening of each low is the difference of two opposite signed edge displacements, not accumulating per-bit error.
+
+116928=115200×1.015; f is the allowed slow-clock endpoint. Each displacement 3.375 < 0.02B=3.420567. The local 174-clock sampler corresponds to 114931.03 baud (−0.23348%, within ±0.5%). First actual start is after S and within 10 ms. Receiver start-quantization and sampling allocations are obligations on the receiver, not exclusions of this peer phase. The stimulus is legal as **8N1 timing/payload** on this image's P0 observation path. §3 specifies UART RX on `uio1`; this is not a compliant P1 pin-assignment test, an analog timing result, or an architectural impossibility for other images.
+
+## Why the second frame, and only the second, is lost
+
+`g303_nibble_host.sv:537–549` registers core_start at S. `g2_record_fetch.sv:145–174` and `g2_c128.sv:99–103` give 19 clocks from RUN/row retirement to successor action (request, 16 byte issues plus final assembly, action). `g2_c128.sv:254–257,405–408,426–428` sets `wait_seen` on first match with zero count; a mismatch clears the consecutive count. An argument N>0 needs N+1 observations, succeeding on matching edge H+N. Scalar condition 2 and PHASE source 2 both select P0 (`g2_ac_scalar_decode.sv:125–129`; `g2_c128.sv:124`).
+
+From a successful start's **first observed** low H, row 4 begins at H+174 on either path: first WAIT 117 then three fetches (LSET, literal, PHASE); steady WAIT 155 then one fetch. Row 4 shifts P0 at H+261+174k for k=0…7 and finishes at H+1566. With high stop, row 5 sees highs at H+1585…1587; row 6 pushes at H+1606 and RAM commits at H+1607. Row 7 writes the absolute later limit at H+1625; row 8 reloads at H+1644; row 9 decrements/branches at H+1663; next WAIT or END executes at H+1682. See `image/program.json`, `g2_c128.sv:278–318,395–428`, `g2_ac_serial_payload.sv:74–87,145–175`.
+
+| Wire frame | Actual start-low interval [Fᵢ,Uᵢ), clocks from S | WAIT observations and result |
+|---|---:|---|
+| 1 | [0.125,164.403325) | First eligible H=39. 126 low edges would be available (39…164); 39…156 supply the required 118. First byte commits at 1646. |
+| 2 | [1710.408251,1874.686576) | Row 3 becomes eligible at 39+1682=1721, after the fall. Only 1721…1874 inclusive = **154 lows**, not 156. At 1875 high resets the WAIT; success would have required low through 1876. |
+| 3 | [3420.691502,3584.969828) | Row 3 is already waiting: H=3421. 164 lows are available; the 156th is 3576. Commits at 5028. |
+| 4–16 | Fᵢ=0.125+(i−1)10B, Uᵢ=Fᵢ+B−6.75 | Each WAIT is active by the fall; H=ceil(Fᵢ). The low lasts 164.278325 clocks, hence at least 164 consecutive observations, enough for 156. |
+
+For frame 1, data samples 300…1518 are all between the b0 rise and the stop; row 5 observes 1624…1626 inside the high stop before the second fall. For each prearmed success, 0 < H−Fᵢ < 1 for these rational phases. Its eight data samples are between age 261 and age 1480, after b0 rise at age 164.278 and before stop at nominal grid age 9B−3.375≈1535.880. Data are all ones; no later low can be mistaken for a data transition. The stop observations at ages 1585…<1588 all lie before the next fall at age 1710.283. Next WAIT eligibility at age <1683 is more than 27 clocks before that fall. This proves the induction for 4–16. In contrast, frame 2 would have 164 available low edges if already waiting, but startup lag on the preceding frame costs it ten of those edges.
+
+Frame 16: H=25655, last RAM write at 27262, next low WAIT at 27337. Fifteen RAM locations 0…14 hold FF (wire frames 1,3,…,16), `L1` is 1, and **there is no frame 17**. E started at zero and nothing stamped it. Row 7 already replaced the first limit (201960) at S+1664 with 239950 from R; repeated writes do not move it. With the pin idle high, core limit-veto gives 0x11 at **R+239950 = S+239951 = 11.998749875 ms after S**. Fault cancels pending operations but does not erase committed RX count/data. This is a lost valid byte and eventual partial receive, not an exceeded 12 ms wall-clock deadline. Host monitoring of the settled core fault follows the core terminal; these are not observed host transactions. (`g2_c128.sv:32,249–257,358–384,396–411`; `g303_nibble_host.sv:640–646`.)
+
+## Previously observed versus predicted here
+
+The fit's `capture/report.md` and logs concern six previously run inputs, including the immediate adjacent walking vector and one A5 then silence, all using **174 clocks per cell with no jitter** for transmitted frames. Those directed outcomes remain intact. They did not send the waveform above. The edge counts, 15 FF writes, late timeout and retained contents here follow by static arithmetic on the identified program and RTL. No waveform, STATUS or READ_RX was captured for this counterexample.
