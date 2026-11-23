@@ -1,0 +1,66 @@
+{
+  "scope_publications": [
+    {
+      "page": "3f8c71b601838179963feb5c89ec05c9",
+      "heading": "Check the host input setup and hold required by frozen B17",
+      "commit": "cfb65c7",
+      "exact_heading_count": 1,
+      "commit_in_section": true,
+      "at": "2026-11-23T06:01:28Z"
+    },
+    {
+      "page": "41bc71b6-0183-8155-9afa-f8749d4242bf",
+      "heading": "Check the host input setup and hold required by frozen B17",
+      "commit": "cfb65c7",
+      "exact_heading_count": 1,
+      "commit_in_section": true,
+      "at": "2026-11-23T06:01:29Z"
+    }
+  ],
+  "result_publications": [
+    {
+      "page": "3f8c71b601838179963feb5c89ec05c9",
+      "heading": "B17 requires more host input setup time than the 10 ns contract",
+      "commit": "b27257e",
+      "exact_heading_count": 1,
+      "commit_in_section": true,
+      "at": "2026-11-23T06:05:18Z"
+    },
+    {
+      "page": "41bc71b6-0183-8155-9afa-f8749d4242bf",
+      "heading": "B17 requires more host input setup time than the 10 ns contract",
+      "commit": "b27257e",
+      "exact_heading_count": 1,
+      "commit_in_section": true,
+      "at": "2026-11-23T06:05:19Z"
+    }
+  ],
+  "verified_sections": {
+    "g503": {
+      "scope": true,
+      "result": true
+    },
+    "history": {
+      "scope": true,
+      "result": true
+    }
+  },
+  "readback": {
+    "g503": {
+      "scope": [
+        "## Check the host input setup and hold required by frozen B17\n\nCompare frozen B17 host input timing with the 10 ns setup and 5 ns hold offered by the adapter contract. Read the same three archived Liberty models as the output audit, including each used host input and both data transitions, and check saved path reports where available. No STA rerun, constraint change, RTL change, TX16 test, board access or gate decision. Scope: <code>evidence/G5/g503-cdc-2026-11-21/host-input-budget/scope.md</code>. Local Git: <code>cfb65c7</code>.\n\n"
+      ],
+      "result": [
+        "## B17 requires more host input setup time than the 10 ns contract\n\nAll four request-data bits require more than 10 ns setup at every retained corner. Of 42 modeled setup checks, 28 exceed 10 ns; the worst is 36.19862 ns on slow request bit 0 rising. All 42 hold checks fit 5 ns at the macro boundary. The saved positive setup slack assumed data arrived 5 ns after the previous edge, not 10 ns before capture. No installed timing claim, design or contract change. G5.03 remains open. Report: <code>evidence/G5/g503-cdc-2026-11-21/host-input-budget/report.md</code>. Local Git: <code>b27257e</code>.\n"
+      ]
+    },
+    "history": {
+      "scope": [
+        "## Check the host input setup and hold required by frozen B17\n\nCompare frozen B17 host input timing with the 10 ns setup and 5 ns hold offered by the adapter contract. Read the same three archived Liberty models as the output audit, including each used host input and both data transitions, and check saved path reports where available. No STA rerun, constraint change, RTL change, TX16 test, board access or gate decision. Scope: <code>evidence/G5/g503-cdc-2026-11-21/host-input-budget/scope.md</code>. Local Git: <code>cfb65c7</code>.\n\n"
+      ],
+      "result": [
+        "## B17 requires more host input setup time than the 10 ns contract\n\nAll four request-data bits require more than 10 ns setup at every retained corner. Of 42 modeled setup checks, 28 exceed 10 ns; the worst is 36.19862 ns on slow request bit 0 rising. All 42 hold checks fit 5 ns at the macro boundary. The saved positive setup slack assumed data arrived 5 ns after the previous edge, not 10 ns before capture. No installed timing claim, design or contract change. G5.03 remains open. Report: <code>evidence/G5/g503-cdc-2026-11-21/host-input-budget/report.md</code>. Local Git: <code>b27257e</code>.\n"
+      ]
+    }
+  }
+}
