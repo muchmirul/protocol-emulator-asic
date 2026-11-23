@@ -36,4 +36,6 @@ The [host input timing audit](host-input-budget/report.md) found that the frozen
 
 The [mapped reset audit](mapped-reset/report.md) confirms that all 5,611 local flop reset pins are tied inactive. Neither external reset nor deselection reaches any protocol OE through combinational logic. The recovery/removal entries do not qualify stopped-clock release.
 
+The [slot identity check](slot-identity/report.md) identifies the hardened user macro by its GDS hash. The root manifest at the frozen tag selects the smoke counter instead. No matching public selector assignment was found. See the report for the build, pad-enable and reset-sequence records requested from the integrator.
+
 **Recommended disposition:** retain the timing bounds only under their documented assumptions. Keep the B17 first-edge/reset and UART findings open, not passed or waived. If installed-target records exist, review them before making any pad claim. Otherwise keep that qualification deferred explicitly; neither withholding the claim nor accepting G5.02 accepts G5.03 or promotes D07-v2.
