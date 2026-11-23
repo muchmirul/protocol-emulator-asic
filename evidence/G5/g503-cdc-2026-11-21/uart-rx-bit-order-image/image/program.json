@@ -1,0 +1,177 @@
+{
+ "rows": [
+  {
+   "kind": "SCALAR",
+   "op": "LIMITEVT",
+   "offset": 201960,
+   "stamp": 0,
+   "next": 1,
+   "alt": 0,
+   "label": "lim_first"
+  },
+  {
+   "kind": "SCALAR",
+   "op": "LSET",
+   "which": 1,
+   "value": 16,
+   "stamp": 0,
+   "next": 2,
+   "alt": 1,
+   "label": "init"
+  },
+  {
+   "kind": "SCALAR",
+   "op": "LIT_LOAD",
+   "literal": 0,
+   "collect": 1,
+   "stamp": 0,
+   "next": 3,
+   "alt": 2,
+   "label": "prep_lit"
+  },
+  {
+   "kind": "SCALAR",
+   "op": "WAIT",
+   "cond": 2,
+   "invert": 1,
+   "stable_ticks": 155,
+   "stamp": 0,
+   "next": 4,
+   "alt": 3,
+   "label": "wait_start"
+  },
+  {
+   "kind": "PHASE",
+   "repeat_minus_one": 3,
+   "dir": 1,
+   "input_src": 2,
+   "tail_cond": 0,
+   "tail_invert": 0,
+   "exit_pin": 0,
+   "exit_cmd": 0,
+   "phase0": {
+    "duration": 174,
+    "drive_at": 255,
+    "sample_at": 87,
+    "pin": 0,
+    "pin_cmd": 0,
+    "gate": 0,
+    "origin": 0,
+    "sample_mode": 0,
+    "stamp_gate": 0,
+    "route_cmd": 0
+   },
+   "phase1": {
+    "duration": 174,
+    "drive_at": 255,
+    "sample_at": 87,
+    "pin": 0,
+    "pin_cmd": 0,
+    "gate": 0,
+    "origin": 0,
+    "sample_mode": 0,
+    "stamp_gate": 0,
+    "route_cmd": 0
+   },
+   "next": 5,
+   "alt": 4,
+   "label": "bits"
+  },
+  {
+   "kind": "SCALAR",
+   "op": "WAIT",
+   "cond": 2,
+   "invert": 0,
+   "stable_ticks": 2,
+   "stamp": 0,
+   "next": 6,
+   "alt": 5,
+   "label": "wait_stop"
+  },
+  {
+   "kind": "SCALAR",
+   "op": "RX_PUSH",
+   "stamp": 0,
+   "next": 7,
+   "alt": 6,
+   "label": "push"
+  },
+  {
+   "kind": "SCALAR",
+   "op": "LIMITEVT",
+   "offset": 239950,
+   "stamp": 0,
+   "next": 8,
+   "alt": 7,
+   "label": "lim_complete"
+  },
+  {
+   "kind": "SCALAR",
+   "op": "LIT_LOAD",
+   "literal": 0,
+   "collect": 1,
+   "stamp": 0,
+   "next": 9,
+   "alt": 8,
+   "label": "rearm_lit"
+  },
+  {
+   "kind": "SCALAR",
+   "op": "LOOP",
+   "which": 1,
+   "stamp": 0,
+   "next": 15,
+   "alt": 3,
+   "label": "byte_loop"
+  },
+  {
+   "kind": "SCALAR",
+   "op": "NOP",
+   "stamp": 0,
+   "next": 15,
+   "alt": 10,
+   "label": "nop0"
+  },
+  {
+   "kind": "SCALAR",
+   "op": "NOP",
+   "stamp": 0,
+   "next": 15,
+   "alt": 11,
+   "label": "nop1"
+  },
+  {
+   "kind": "SCALAR",
+   "op": "NOP",
+   "stamp": 0,
+   "next": 15,
+   "alt": 12,
+   "label": "nop2"
+  },
+  {
+   "kind": "SCALAR",
+   "op": "NOP",
+   "stamp": 0,
+   "next": 15,
+   "alt": 13,
+   "label": "nop3"
+  },
+  {
+   "kind": "SCALAR",
+   "op": "NOP",
+   "stamp": 0,
+   "next": 15,
+   "alt": 14,
+   "label": "nop4"
+  },
+  {
+   "kind": "SCALAR",
+   "op": "END",
+   "reason": 1,
+   "stamp": 0,
+   "next": 15,
+   "alt": 15,
+   "label": "end"
+  }
+ ]
+}
