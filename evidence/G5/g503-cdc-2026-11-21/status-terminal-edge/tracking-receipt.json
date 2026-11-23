@@ -1,0 +1,34 @@
+{
+  "evidence_commit": "81bbf40",
+  "report": "evidence/G5/g503-cdc-2026-11-21/status-terminal-edge/report.md",
+  "heading": "B17 STATUS reports RUN when its final request nibble lands on the completion edge",
+  "published": [
+    {
+      "page": "3f8c71b601838179963feb5c89ec05c9",
+      "heading": "B17 STATUS reports RUN when its final request nibble lands on the completion edge",
+      "commit": "81bbf40",
+      "exact_heading_count": 1,
+      "commit_in_section": true,
+      "at": "2026-11-23T08:40:44Z"
+    },
+    {
+      "page": "41bc71b6-0183-8155-9afa-f8749d4242bf",
+      "heading": "B17 STATUS reports RUN when its final request nibble lands on the completion edge",
+      "commit": "81bbf40",
+      "exact_heading_count": 1,
+      "commit_in_section": true,
+      "at": "2026-11-23T08:40:44Z"
+    }
+  ],
+  "readback": {
+    "g503": {
+      "matched": true,
+      "section": "## B17 STATUS reports RUN when its final request nibble lands on the completion edge\n\nFrozen B17 would return RUN/00/5048 if STATUS dispatch and normal program completion coincide; the contract requires DONE/01/5049. One edge later it would return RUN/01/5049: the core reason and ticks are final but the host state has not caught up. These are independently reviewed source-derived replies, not observed collision tests. Two saved traces show completion at edges 6283 and 11791. Their actual polls were ten edges later and both returned DONE/01/5049. No new simulation, hardware run, RTL change or host guard interval. The host timing study decision is separate. G5.03 remains open. <code>evidence/G5/g503-cdc-2026-11-21/status-terminal-edge/report.md</code>. Local Git: <code>81bbf40</code>."
+    },
+    "history": {
+      "matched": true,
+      "section": "## B17 STATUS reports RUN when its final request nibble lands on the completion edge\n\nFrozen B17 would return RUN/00/5048 if STATUS dispatch and normal program completion coincide; the contract requires DONE/01/5049. One edge later it would return RUN/01/5049: the core reason and ticks are final but the host state has not caught up. These are independently reviewed source-derived replies, not observed collision tests. Two saved traces show completion at edges 6283 and 11791. Their actual polls were ten edges later and both returned DONE/01/5049. No new simulation, hardware run, RTL change or host guard interval. The host timing study decision is separate. G5.03 remains open. <code>evidence/G5/g503-cdc-2026-11-21/status-terminal-edge/report.md</code>. Local Git: <code>81bbf40</code>."
+    }
+  },
+  "verified_at": "2026-11-23T08:41:28Z"
+}
