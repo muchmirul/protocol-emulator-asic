@@ -2717,3 +2717,7 @@ The independent Pi review exhausted its 240 s active budget; no criteria were ve
 ## 2026-11-23T04:08:23Z — UART image for the documented P1 input
 
 Prepared the separate UART P1 mapping image. Four selector bytes changed; 256 bytes, CRC fa82. The G3 raw-row validator passed; this is not yet an integrated pin result. Test plan keeps P0 idle high, applies the full walking/complement stream to P1, and checks all outputs disabled. Report: `evidence/G5/g503-cdc-2026-11-21/uart-p1-mapping/plan.md`.
+
+## 2026-11-23T04:11:13Z — P1 receive attempt stopped at reset
+
+P1 image fa82 passed assembly and static mapping review. The first integrated attempt stopped at reset edge one, before RUN or UART stimulus: compile 0, native 1, no functional score. No integrated receive claim, no retry or change to B17. G5.03 remains open. Report: `evidence/G5/g503-cdc-2026-11-21/uart-p1-mapping/report.md`.

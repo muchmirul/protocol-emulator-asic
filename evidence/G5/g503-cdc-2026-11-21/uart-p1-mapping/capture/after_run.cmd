@@ -1,0 +1,1 @@
+cd /tmp/g503-uart-p1-dsx2g8x3/bench/capture && /usr/bin/time -f 'exit=%x wall_s=%e peak_rss_KiB=%M' -o after_run.time timeout --kill-after=1s 20s prlimit --as=536870912 -- vvp test.vvp +mode=0 >after_run.log 2>&1
