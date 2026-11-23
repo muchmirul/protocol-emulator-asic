@@ -1956,3 +1956,5 @@ Across 45 saved B17 addressed cases, all 1,866 SCL releases coincided with line 
 2026-11-23T05:45:29Z — G5.03 in progress: check the archived B17 rising-clock-to-host-output Liberty tables against the 15 ns evaluation target. Only read retained flow outputs and compare tabulated values. No STA, simulation, physical run, TX16 program or decision.
 
 **B17 host-output timing.** All 336 saved macro delay entries are below 15 ns. Worst: 12.12635 ns, slow corner, response bit 0 rising at 300 fF. This is macro-only, not package or board qualification. G5.03 remains open. `evidence/G5/g503-cdc-2026-11-21/host-output-budget/report.md`.
+
+2026-11-23T06:01:25Z — G5.03 in progress. Compare frozen B17 host input timing with the 10 ns setup and 5 ns hold offered by the adapter contract. Read the same three archived Liberty models as the output audit, including each used host input and both data transitions, and check saved path reports where available. No STA rerun, constraint change, RTL change, TX16 test, board access or gate decision. Scope: `evidence/G5/g503-cdc-2026-11-21/host-input-budget/scope.md`.
