@@ -58,4 +58,6 @@ The [WRITE path audit](host-write-crc-path/report.md) separates the image CRC up
 
 [I²C fixture records request](fixture-qualification/report.md): the six G2 recorder crossings came from testbench inputs; the two Fast write files are checker fixtures. Neither supplies installed SDA/SCL rise/fall or input-conditioning measurements. The request identifies the assembly, line mapping, raw crossings, load and uncertainty needed to support those claims.
 
+[I²C output command](i2c-output-command/report.md): the largest B17 clock-to-enable delay in the saved tables is 7.15428 ns. The enable net is not the bus. A 100 ns path needs a common command/clock reference and the first voltage crossing on each loaded line.
+
 **Recommended disposition:** retain the timing bounds only under their documented assumptions. Keep the B17 first-edge/reset and UART findings open, not passed or waived. If installed-target records exist, review them before making any pad claim. Otherwise keep that qualification deferred explicitly; neither withholding the claim nor accepting G5.02 accepts G5.03 or promotes D07-v2.

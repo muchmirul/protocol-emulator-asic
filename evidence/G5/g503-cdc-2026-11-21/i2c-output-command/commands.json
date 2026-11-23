@@ -1,0 +1,26 @@
+{
+  "scope": "Archive extraction only. No STA or DUT execution.",
+  "cwd": "evidence/G5/g503-cdc-2026-11-21/i2c-output-command",
+  "commands": [
+    {
+      "command": "python3 -B read_arcs.py",
+      "attempt": 1,
+      "exit": 1,
+      "output": "Traceback (most recent call last):\n  File \"/home/dev/protocol-emulator-asic-qwen/evidence/G5/g503-cdc-2026-11-21/i2c-output-command/read_arcs.py\", line 34, in <module>\n    assert [float(n) for n in caps.split(',')] == [v / 1000 for v in grid_ff]\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n",
+      "source_sha256": "84f4c03140ba939d9bc37d17abf6ce9555990070f40e714d3299fae9738f856c",
+      "original_check": "assert [float(n) for n in caps.split(',')] == [v / 1000 for v in grid_ff]",
+      "cause": "Conversion of 23.4 fF via binary floating-point division disagreed with the parsed 0.02340 pF. No source or expected grid change; exact decimal comparison replaces that operation."
+    },
+    {
+      "command": "python3 -B read_arcs.py",
+      "attempt": 2,
+      "exit": 0,
+      "stdout": "arcs.json"
+    },
+    {
+      "command": "python3 -B release_example.py",
+      "exit": 0,
+      "stdout": "release-example.json"
+    }
+  ]
+}
