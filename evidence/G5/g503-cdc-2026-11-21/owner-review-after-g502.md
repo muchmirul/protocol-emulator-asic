@@ -40,4 +40,6 @@ The [slot identity check](slot-identity/report.md) identifies the hardened user 
 
 A [fixed capture-clock shift](host-input-clock-shift/report.md) cannot satisfy the existing host setup and hold promises. Only the fast macro model has an input-only overlap. A guarantee of earlier data while preserving hold would need a separate review.
 
+The [WRITE path audit](host-write-crc-path/report.md) separates the image CRC update on the dispatch edge from later RAM writes. The archived legal transaction is not evidence for a timing exception or a measured path delay.
+
 **Recommended disposition:** retain the timing bounds only under their documented assumptions. Keep the B17 first-edge/reset and UART findings open, not passed or waived. If installed-target records exist, review them before making any pad claim. Otherwise keep that qualification deferred explicitly; neither withholding the claim nor accepting G5.02 accepts G5.03 or promotes D07-v2.

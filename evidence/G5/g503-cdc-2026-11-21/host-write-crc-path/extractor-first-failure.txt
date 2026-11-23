@@ -1,0 +1,8 @@
+First archive extractor (SHA-256 250901e7927f52bb599403044d09bc8bcf2a57c3456cf0c3ac3a7af6e977ac7f), `python3 -B audit.py`, exit 1; no result emitted.
+Traceback (most recent call last):
+  File "/home/dev/protocol-emulator-asic-qwen/evidence/G5/g503-cdc-2026-11-21/host-write-crc-path/audit.py", line 22, in <module>
+    row = {k:int(v) for k,v in row.items()}
+             ^^^^^^
+ValueError: invalid literal for int() with base 10: 'x'
+
+Cause: attempted to parse uninitialized, non-transfer pre-frame taps as decimal integers. Corrected checker selects the documented frame interval before parsing all its fields. No captured value was changed.
