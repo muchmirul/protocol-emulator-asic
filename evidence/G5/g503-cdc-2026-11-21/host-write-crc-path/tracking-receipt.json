@@ -1,0 +1,32 @@
+{
+  "publications": [
+    {
+      "page": "3f8c71b601838179963feb5c89ec05c9",
+      "heading": "B17 updates the image CRC at WRITE dispatch, before the RAM writes",
+      "commit": "023087b",
+      "exact_heading_count": 1,
+      "commit_in_section": true,
+      "at": "2026-11-23T07:01:26Z"
+    },
+    {
+      "page": "41bc71b6-0183-8155-9afa-f8749d4242bf",
+      "heading": "B17 updates the image CRC at WRITE dispatch, before the RAM writes",
+      "commit": "023087b",
+      "exact_heading_count": 1,
+      "commit_in_section": true,
+      "at": "2026-11-23T07:01:27Z"
+    }
+  ],
+  "verified": {
+    "g503": true,
+    "history": true
+  },
+  "readback": {
+    "g503": [
+      "## B17 updates the image CRC at WRITE dispatch, before the RAM writes\n\nArchive check: all 27 requests and 27 replies passed CRC. In WRITE frame 16, offset 224, edge 1046, the last accepted nibble changed from C to 3. The calculated rolling image CRC changed from 5d6b to 0471; it was not sampled. Core RAM writes followed at edges 1048\u20131063. The saved slow input-bit-0 path to image CRC bit 3 has 112 combinational cell arcs and a modeled 39.141719 ns pin-to-D delay. This legal transfer does not prove every arc switched, a miscapture, or a timing exception. No hardware or design change. REQ-020 and G5.03 remain open. Report: <code>evidence/G5/g503-cdc-2026-11-21/host-write-crc-path/report.md</code>. Audit commit 4ac442c; independent review included. Local Git: <code>023087b</code>.\n"
+    ],
+    "history": [
+      "## B17 updates the image CRC at WRITE dispatch, before the RAM writes\n\nArchive check: all 27 requests and 27 replies passed CRC. In WRITE frame 16, offset 224, edge 1046, the last accepted nibble changed from C to 3. The calculated rolling image CRC changed from 5d6b to 0471; it was not sampled. Core RAM writes followed at edges 1048\u20131063. The saved slow input-bit-0 path to image CRC bit 3 has 112 combinational cell arcs and a modeled 39.141719 ns pin-to-D delay. This legal transfer does not prove every arc switched, a miscapture, or a timing exception. No hardware or design change. REQ-020 and G5.03 remain open. Report: <code>evidence/G5/g503-cdc-2026-11-21/host-write-crc-path/report.md</code>. Audit commit 4ac442c; independent review included. Local Git: <code>023087b</code>.\n"
+    ]
+  }
+}
