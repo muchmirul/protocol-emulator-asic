@@ -1125,3 +1125,7 @@ Physical D07-v2 record-fetch PASS: all 20 expected observations matched on C3. O
 ## 2026-11-23T02:21:05Z — Owner decision and G5.03 review
 
 Owner accepted the limited G5.02 simulation/inspection fallback for REQ-022. Formal remains inconclusive; no Must waiver or candidate promotion. Git evidence was checked through the C3 result `189bcbe` and receipt `37b0ba6`; no rerun. G5.03 is in review, with the B17 reset/STOP and UART findings open and installed-pad evidence missing. [Decision: evidence/G5/g502-formal-2026-11-19/review-2026-11-21/owner-fallback-acceptance.md]; [G5.03 review: evidence/G5/g503-cdc-2026-11-21/owner-review-after-g502.md].
+
+## 2026-11-23T02:31:12Z — B17 ARM reload timing
+
+The frozen B17 maximum ARM reload finished internally at T+276; first response transfer T+1, final transfer T+278, earliest next request T+279 with response ready high. All 256 image and 16 new TX writes checked. G5.03 remains in review. Evidence: `evidence/G5/g503-cdc-2026-11-21/arm-reload-service/report.md`.
