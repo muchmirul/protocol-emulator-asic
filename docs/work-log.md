@@ -2801,3 +2801,7 @@ Across 45 saved B17 addressed cases, all 1,866 SCL releases coincided with line 
 2026-11-23T09:26:52Z — G5.03: checking whether the fixture pull-up and leakage ranges alone establish the selected I²C rise time. Arithmetic only, no hardware, design or contract change.
 
 2026-11-23T09:29:13Z — G5.03 I²C fixture: at 3.135 V, 2,310 Ω, 100 pF, the ideal rise is 195.726 ns; a constant 20 µA sink gives 202.446 ns. The static leakage budget alone does not prove the 200 ns project rise limit. The example stays below the 300 ns Fast-mode rise limit. Not measured. No constants or decisions changed. evidence/G5/g503-cdc-2026-11-21/i2c-pullup-rise/report.md.
+
+2026-11-23T09:39:33Z — Resumed after session compaction at pull-up receipt c7d1414. Confirmed the two published host decision sections still request a choice. G5.03 in progress: inventory archived threshold evidence and prepare a revision-bound SDA/SCL records request. Documentation only; no test, measurement, board access or design change.
+
+2026-11-23T09:44:52Z — G5.03 I²C fixture records reviewed: six recorder crossings were driven by the bench; no SDA rise was recorded. The 104 crossings in each Fast write checker fixture use generated widths. Added a request for existing assembly-bound SDA and SCL records including threshold crossings, load, uncertainty and conditioning. No installed capture established, no constants changed, no board run, no gate change. evidence/G5/g503-cdc-2026-11-21/fixture-qualification/report.md.

@@ -56,4 +56,6 @@ The [WRITE path audit](host-write-crc-path/report.md) separates the image CRC up
 
 [I²C fixture rise time](i2c-pullup-rise/report.md): at the stated R/C/V corner, the calculated 30–70% rise passes with no leakage but misses 200 ns when 20 µA is sunk throughout the transition. Qualification needs the actual load characteristic or threshold timings on the installed lines, not just the static leakage budget.
 
+[I²C fixture records request](fixture-qualification/report.md): the six G2 recorder crossings came from testbench inputs; the two Fast write files are checker fixtures. Neither supplies installed SDA/SCL rise/fall or input-conditioning measurements. The request identifies the assembly, line mapping, raw crossings, load and uncertainty needed to support those claims.
+
 **Recommended disposition:** retain the timing bounds only under their documented assumptions. Keep the B17 first-edge/reset and UART findings open, not passed or waived. If installed-target records exist, review them before making any pad claim. Otherwise keep that qualification deferred explicitly; neither withholding the claim nor accepting G5.02 accepts G5.03 or promotes D07-v2.

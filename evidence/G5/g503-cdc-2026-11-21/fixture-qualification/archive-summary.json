@@ -1,0 +1,119 @@
+{
+  "recorder": {
+    "source_kind": "SV recorder inputs driven by a testbench; these are simulation timestamps",
+    "events": [
+      {
+        "time_ps": 2000,
+        "line": "scl",
+        "direction": "fall",
+        "threshold": 70
+      },
+      {
+        "time_ps": 27000,
+        "line": "scl",
+        "direction": "fall",
+        "threshold": 30
+      },
+      {
+        "time_ps": 1527000,
+        "line": "sda",
+        "direction": "fall",
+        "threshold": 70
+      },
+      {
+        "time_ps": 1552000,
+        "line": "sda",
+        "direction": "fall",
+        "threshold": 30
+      },
+      {
+        "time_ps": 1652000,
+        "line": "scl",
+        "direction": "rise",
+        "threshold": 30
+      },
+      {
+        "time_ps": 1752000,
+        "line": "scl",
+        "direction": "rise",
+        "threshold": 70
+      }
+    ],
+    "width_histogram_ps": {
+      "scl": {
+        "rise": {
+          "100000": 1
+        },
+        "fall": {
+          "25000": 1
+        }
+      },
+      "sda": {
+        "rise": {},
+        "fall": {
+          "25000": 1
+        }
+      }
+    }
+  },
+  "fixtures": {
+    "synthetic-valid-fast-write": {
+      "source_kind": "synthetic checker self-test; not a loaded candidate",
+      "crossings": 104,
+      "width_histogram_ps": {
+        "scl": {
+          "rise": {
+            "100000": 19
+          },
+          "fall": {
+            "25000": 19
+          }
+        },
+        "sda": {
+          "rise": {
+            "100000": 7
+          },
+          "fall": {
+            "25000": 7
+          }
+        }
+      },
+      "archived_checker_pass": true,
+      "archived_violations": []
+    },
+    "synthetic-invalid-slow-period": {
+      "source_kind": "synthetic checker self-test; not a loaded candidate",
+      "crossings": 104,
+      "width_histogram_ps": {
+        "scl": {
+          "rise": {
+            "100000": 19
+          },
+          "fall": {
+            "25000": 19
+          }
+        },
+        "sda": {
+          "rise": {
+            "100000": 7
+          },
+          "fall": {
+            "25000": 7
+          }
+        }
+      },
+      "archived_checker_pass": false,
+      "archived_violations": [
+        {
+          "code": "PERIOD_MAX",
+          "time_ps": 10850000,
+          "detail": "F30 no-stretch period 2800000 ps is too long"
+        }
+      ]
+    }
+  },
+  "time_shift_histogram_ps": {
+    "0": 16,
+    "200000": 88
+  }
+}
