@@ -1,0 +1,1 @@
+cd /tmp/g503-start-readiness-hty9rzfr/native/capture && /usr/bin/time -f 'exit=%x wall_s=%e peak_rss_KiB=%M' -o after_run.time timeout --kill-after=1s 20s prlimit --as=536870912 -- vvp test.vvp +mode=0

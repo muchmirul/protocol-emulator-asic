@@ -2677,3 +2677,7 @@ Separate UART RX candidate: both silence cases meet the directed deadlines, and 
 ## 2026-11-23T03:20:20Z — Correct UART RX order in a separate program
 
 The one-bit UART program correction on frozen B17 passed strict byte equality and directed timing: 49 bytes, 218 checked CRCs, both prior silence timeouts unchanged. The deadline-only negative and frozen golden remain separate. G5.03 remains open. Report: `evidence/G5/g503-cdc-2026-11-21/uart-rx-bit-order-image/report.md`.
+
+## 2026-11-23T03:29:26Z — First legal UART start missed
+
+The corrected UART image missed a legal start at RUN+0.5: wire 01 became RAM/host 40, only 15 of 16 retained, FAULT/11 at RUN+239950. The same vector previously passed at RUN+1000.5. All 44 CRCs checked. G5.03 remains open; no RTL or program changes. Report: `evidence/G5/g503-cdc-2026-11-21/uart-first-start-readiness/report.md`.

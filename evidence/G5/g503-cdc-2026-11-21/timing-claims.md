@@ -21,3 +21,5 @@ Sources: `docs/interfaces.md §§3,6`; `docs/reset-recovery.md §§2–4`; `docs
 [One valid frame followed by silence](uart-missing-later-frame/report.md): frozen B17 stored A5 once and was still RUN at +240000 and +240025 ticks from RUN entry; final wire STATUS count 1, reason 00. The normal image also misses the 12 ms complete-or-fault deadline when later frames are missing.
 
 [Corrected separate UART RX program](uart-rx-bit-order-image/report.md): a one-bit change restored `96` on both early and late starts. All 49 bytes matched from P0 through RAM to READ_RX. No-start and one-byte-then-silence remained FAULT/11 at RUN+201960 and +239950. The result applies to the tested separate program, not the original golden, the P1 pin assignment, or installed pad isolation.
+
+[Immediate first UART start](uart-first-start-readiness/report.md): with the same corrected program and 16 bytes as the delayed passing control, a legal start half a clock after RUN produced `40` for first wire byte `01`, only 15 retained bytes, and FAULT/11 inside 12 ms. The deadline does not establish readiness or correct reception.

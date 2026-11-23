@@ -1,0 +1,1 @@
+cd /tmp/g503-start-readiness-hty9rzfr/native/capture && /usr/bin/time -f 'exit=%x wall_s=%e peak_rss_KiB=%M' -o after_run-score.time timeout --kill-after=1s 20s prlimit --as=536870912 -- /usr/bin/python3 -B score.py . after_run

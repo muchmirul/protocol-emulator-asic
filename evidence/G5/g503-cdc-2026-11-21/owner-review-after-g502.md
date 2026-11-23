@@ -16,4 +16,6 @@
 
 [Corrected separate UART RX program](uart-rx-bit-order-image/report.md): a one-bit change restored `96` on both early and late starts. All 49 bytes matched from P0 through RAM to READ_RX. No-start and one-byte-then-silence remained FAULT/11 at RUN+201960 and +239950. The result applies to the tested separate program, not the original golden, the P1 pin assignment, or installed pad isolation.
 
+[Immediate first UART start](uart-first-start-readiness/report.md): with the same corrected program and 16 bytes as the delayed passing control, a legal start half a clock after RUN produced `40` for first wire byte `01`, only 15 retained bytes, and FAULT/11 inside 12 ms. The deadline does not establish readiness or correct reception.
+
 **Recommended disposition:** retain the timing bounds only under their documented assumptions. Keep the B17 first-edge/reset and UART findings open, not passed or waived. If installed-target records exist, review them before making any pad claim. Otherwise keep that qualification deferred explicitly; neither withholding the claim nor accepting G5.02 accepts G5.03 or promotes D07-v2.
