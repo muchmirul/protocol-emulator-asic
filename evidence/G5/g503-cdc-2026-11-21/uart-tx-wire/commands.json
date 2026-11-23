@@ -1,0 +1,19 @@
+{
+  "cwd": "repository root",
+  "source": "retained traces only",
+  "commands": [
+    {
+      "command": "python3 -B evidence/G5/g503-cdc-2026-11-21/uart-tx-wire/audit.py --strict",
+      "exit": 2
+    },
+    {
+      "command": "python3 -B evidence/G5/g503-cdc-2026-11-21/uart-tx-wire/audit.py",
+      "exit": 0
+    }
+  ],
+  "stdout": "result.json (identical)",
+  "strict_failures": [
+    "payload",
+    "adjacent_starts"
+  ]
+}

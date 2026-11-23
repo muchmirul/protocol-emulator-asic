@@ -2737,3 +2737,5 @@ All 45 archived B17 stable-sample TT-top traces show the controller pulling SDA 
 ## 2026-11-23T04:46:46Z — I²C STOP timing starts at SCL release, not observed high
 
 Across 45 saved B17 addressed cases, all 1,866 SCL releases coincided with line rise. The nominal STOP setup was 5.000 µs. With a permitted 1.000 µs hold, row 14 would give 4.000 µs against the 4.200 µs project minimum (derived, not a stretched run). G5.03 remains open. Report: `evidence/G5/g503-cdc-2026-11-21/i2c-scl-release/report.md`.
+
+**B17 UART TX met the deadline but reversed eight bytes.** The saved B17 UART TX16 pin trace met the 1.5 ms timing limit (first start to OE release 1.454700 ms). Independent nominal 115200-baud LSB-first decoding reversed eight of 16 loaded bytes; all stop samples were high. The MSB-first fixture passed. Frame starts were 93.650 µs then 90.800 µs apart, not adjacent 8N1 frames. Evidence: `evidence/G5/g503-cdc-2026-11-21/uart-tx-wire/report.md`. G5.03 remains open; no RTL, constants, or gate status changed.
