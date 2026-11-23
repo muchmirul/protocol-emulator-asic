@@ -42,4 +42,6 @@ A [fixed capture-clock shift](host-input-clock-shift/report.md) cannot satisfy t
 
 The [WRITE path audit](host-write-crc-path/report.md) separates the image CRC update on the dispatch edge from later RAM writes. The archived legal transaction is not evidence for a timing exception or a measured path delay.
 
+[Decision requested: host receiver study or hold](host-timing-decision/proposal.md). A study would preserve the host contract and end with an edge schedule and feasibility verdict, not an implementation. The separate UART and installed-platform decisions are unchanged.
+
 **Recommended disposition:** retain the timing bounds only under their documented assumptions. Keep the B17 first-edge/reset and UART findings open, not passed or waived. If installed-target records exist, review them before making any pad claim. Otherwise keep that qualification deferred explicitly; neither withholding the claim nor accepting G5.02 accepts G5.03 or promotes D07-v2.
