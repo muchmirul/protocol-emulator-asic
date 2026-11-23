@@ -17,3 +17,5 @@ Baseline `baseline-hw-v0.1` at `57c21a7cb1eef068f5973191520fc33b270c0293`. No ch
 Sources: `docs/interfaces.md §§3,6`; `docs/reset-recovery.md §§2–4`; `docs/workloads.md §§4–6`; `evidence/G4/g405-budgets-2026-11-17/{response-budgets.md,report.md}`; live G5.03 acceptance requires discrete path, deadline and crossing review. The screening SDC uses a single 49.9950005 ns clock and generic I/O delays, not measured package/board delays or metastability qualification.
 
 [Maximum-size host service measurement on frozen B17](arm-reload-service/report.md): first ARM +19 and reload ARM +276 to internal completion; final response transfer +21 and +278 respectively with an always-ready receiver.
+
+[One valid frame followed by silence](uart-missing-later-frame/report.md): frozen B17 stored A5 once and was still RUN at +240000 and +240025 ticks from RUN entry; final wire STATUS count 1, reason 00. The normal image also misses the 12 ms complete-or-fault deadline when later frames are missing.

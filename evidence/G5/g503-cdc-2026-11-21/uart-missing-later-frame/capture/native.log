@@ -1,0 +1,40 @@
+PIN ns=1 value=1
+REPLY f0 90 00 00 a5 b4
+REPLY f1 91 00 00 95 83
+REPLY f2 91 00 00 95 83
+REPLY f3 91 00 00 95 83
+REPLY f4 91 00 00 95 83
+REPLY f5 91 00 00 95 83
+REPLY f6 91 00 00 95 83
+REPLY f7 91 00 00 95 83
+REPLY f8 91 00 00 95 83
+REPLY f9 91 00 00 95 83
+REPLY f10 91 00 00 95 83
+REPLY f11 91 00 00 95 83
+REPLY f12 91 00 00 95 83
+REPLY f13 91 00 00 95 83
+REPLY f14 91 00 00 95 83
+REPLY f15 91 00 00 95 83
+REPLY f16 91 00 00 95 83
+REPLY f17 92 00 00 c5 da
+REPLY f18 a0 00 00 00 71
+REPLY f19 a1 00 00 30 46
+START_ACCEPT 1126 run=0 start=1
+RUN_ENTRY 1127 ticks=0 cap=16 count=0
+PIN ns=106350 value=0
+PIN ns=115050 value=1
+PIN ns=123750 value=0
+PIN ns=132450 value=1
+PIN ns=141150 value=0
+PIN ns=158550 value=1
+PIN ns=167250 value=0
+PIN ns=175950 value=1
+WRITE edge=3735 addr=0 data=a5 old_count=0
+STORED edge=3735 mem0=a5 new_count=1
+FRAME_END ns=193350
+BOUND 239999 start_plus=240000 run=1 done=0 fault=0 reason=0 rx_count=1 oe=0 pc=48 limit_valid=1 limit=1048574
+BOUND 240000 start_plus=240001 run=1 done=0 fault=0 reason=0 rx_count=1 oe=0 pc=48 limit_valid=1 limit=1048574
+BOUND 240025 start_plus=240026 run=1 done=0 fault=0 reason=0 rx_count=1 oe=0 pc=48 limit_valid=1 limit=1048574
+REPLY tail_status 81 10 00 15 00 00 00 10 00 10 00 00 0c a1 a9 03 00 00 00 55 4a
+TAIL ns=12060150 edge=241203 commits=1 value=1
+/tmp/b17-uart-missing-frame-azxol5ys/bench/tb_uart_missing_frame.sv:103: $finish called at 12060150000 (1ps)

@@ -1129,3 +1129,7 @@ Owner accepted the limited G5.02 simulation/inspection fallback for REQ-022. For
 ## 2026-11-23T02:31:12Z — B17 ARM reload timing
 
 The frozen B17 maximum ARM reload finished internally at T+276; first response transfer T+1, final transfer T+278, earliest next request T+279 with response ready high. All 256 image and 16 new TX writes checked. G5.03 remains in review. Evidence: `evidence/G5/g503-cdc-2026-11-21/arm-reload-service/report.md`.
+
+## 2026-11-23T02:42:43Z — B17 missing-later-frame deadline
+
+Frozen B17 received A5 then stayed RUN with count 1 and reason 00 through +240025 clocks. Unlike the zero-byte no-start case, this misses the 12 ms bound after one valid frame. No timing or RTL change; G5.03 remains in review. Evidence: `evidence/G5/g503-cdc-2026-11-21/uart-missing-later-frame/report.md`.
