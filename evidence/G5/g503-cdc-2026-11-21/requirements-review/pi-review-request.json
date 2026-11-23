@@ -1,0 +1,57 @@
+{
+  "requestId": "g503-post-stall-three-musts-f98f921",
+  "brief": {
+    "kind": "review",
+    "cwd": "/home/dev/protocol-emulator-asic-qwen",
+    "objective": "Review three G5.03 Must requirements against frozen B17 and separate-program evidence. Give concrete evidence for or against REQ-016 (timed protocol contracts), REQ-019 (crossing and reset), and REQ-020 (qualified external-speed claims). Distinguish the G4.06 macro post-route STA from installed pad qualification and from leaf-only FPGA evidence. Return file and number citations. Do not make a gate decision.",
+    "inputs": [
+      "evidence/G5/g503-cdc-2026-11-21/timing-claims.md",
+      "evidence/G5/g503-cdc-2026-11-21/arm-reload-backpressure/report.md",
+      "evidence/G5/g503-cdc-2026-11-21/crossing-inventory.md",
+      "evidence/G5/g503-cdc-2026-11-21/stopped-clock-2026-11-21/report.md",
+      "evidence/G5/g503-cdc-2026-11-21/uart-rx-first-byte-fit/report.md",
+      "evidence/G5/g503-cdc-2026-11-21/public-platform-2026-11-22/report.md",
+      "evidence/G4/g406-hardening-2026-11-18/checkpoint-report.md",
+      "evidence/G5/d07-candidate-v2/reset-stop-switching/controls/report.md",
+      "evidence/G5/glasgow-c3-planning/candidate-block-feedback/hardware-run/report.md"
+    ],
+    "constraints": [
+      "Read only the named repo and existing reports. Do not run simulations, shell commands, formal or physical jobs, use hardware, access a board, modify files, or update Notion. Do not grant any waiver or change approval."
+    ],
+    "authorizedActions": [
+      "read"
+    ],
+    "tools": [
+      "read",
+      "grep",
+      "find",
+      "ls"
+    ],
+    "criteria": [
+      {
+        "id": "req016",
+        "description": "Cite measured dispatch and drain epochs, frozen UART outcome and scope of separate program or peer bounds."
+      },
+      {
+        "id": "req019",
+        "description": "Cite B17 reset/STOP discrepancy and distinguish D07-v2 digital evidence from installed reset evidence."
+      },
+      {
+        "id": "req020",
+        "description": "Cite B17 route timing with units and the absence of an installed pad timing result. Distinguish digital, simulated, post-route and physically measured paths."
+      }
+    ],
+    "limits": {
+      "corrections": 1,
+      "activeMs": 240000,
+      "externalMs": 240000,
+      "elapsedMs": 600000
+    }
+  },
+  "job_id": "d2fe9804-9e85-4411-99e9-a971a26f102e",
+  "model": {
+    "model": "llama-cpp/inkling-2-mini",
+    "thinking": "high"
+  },
+  "package_version": "0.7.12"
+}

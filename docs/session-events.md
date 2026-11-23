@@ -1910,3 +1910,7 @@ Reconciled the G5.03 timing table with retained traces. The 65,536-edge host bou
 ## 2026-11-23T03:50:18Z — Maximum ARM reload under host backpressure
 
 With ARM_DATA reply acceptance stalled, maximum reload still completed at T+276. All ten reply nibbles transferred +277…286, and the next START actually began at +287. Both payloads matched, 54 CRCs checked. G5.03 remains open. Report: `evidence/G5/g503-cdc-2026-11-21/arm-reload-backpressure/report.md`.
+
+## 2026-11-23T04:02:48Z — Review of the three G5.03 Musts
+
+Audited the three Musts linked on G5.03. REQ-016: measured host service, failed frozen UART and incomplete peer timing. REQ-019: frozen first-edge output release failed; candidate controls are digital only. REQ-020: G4.06 slow-corner setup slack +3.112 ns is post-route macro timing, not installed pad timing. ChipSim matched five core sources but not the B17 host/top. Read-only Pi review requested. G5.03 remains open. Report: `evidence/G5/g503-cdc-2026-11-21/requirements-review/report.md`.

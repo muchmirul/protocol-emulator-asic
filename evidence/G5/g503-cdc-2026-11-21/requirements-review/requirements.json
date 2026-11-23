@@ -1,0 +1,35 @@
+{
+  "card": {
+    "Task": "G5.03 \u2014 Audit response bounds and clock/reset crossings",
+    "Acceptance": "Every claimed deadline has a valid bounded path under explicit environment assumptions; crossing schemes reviewed; external pad uncertainty not replaced by internal timing results.",
+    "Requirements": [
+      "https://app.notion.com/p/3f8c71b6018381a1a03df49cc025cda9",
+      "https://app.notion.com/p/3f8c71b6018381199bd2c6f4dde6625f",
+      "https://app.notion.com/p/3f8c71b601838146a464cd4fbd2da9d7"
+    ],
+    "Status": "Backlog"
+  },
+  "requirements": [
+    {
+      "Req ID": "REQ-016",
+      "url": "https://app.notion.com/p/3f8c71b6018381a1a03df49cc025cda9",
+      "Priority": "Must",
+      "Statement": "Each claimed workload shall define external-event timing and a worst-case execution argument under explicit assumptions.",
+      "Acceptance": "Approved table covers pulse, setup, hold and response bounds; includes synchronization, branches, memory and stalls; checks align with pin traces."
+    },
+    {
+      "Req ID": "REQ-019",
+      "url": "https://app.notion.com/p/3f8c71b6018381199bd2c6f4dde6625f",
+      "Priority": "Must",
+      "Statement": "Asynchronous inputs and reset deassertion shall use reviewed crossing schemes with documented latency and assumptions.",
+      "Acceptance": "Crossing inventory completed; synchronization and reset topology reviewed; phase-boundary tests pass; CDC exceptions are recorded, not hidden."
+    },
+    {
+      "Req ID": "REQ-020",
+      "url": "https://app.notion.com/p/3f8c71b601838146a464cd4fbd2da9d7",
+      "Priority": "Must",
+      "Statement": "Reported protocol speeds shall distinguish internal implementation results from pad/board-dependent assumptions and actual silicon measurements.",
+      "Acceptance": "Performance table labels modeled, simulated, post-route and measured values separately; unavailable CMOS5L pad data is an explicit limitation."
+    }
+  ]
+}

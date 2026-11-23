@@ -22,4 +22,6 @@
 
 [Stalled maximum reload](arm-reload-backpressure/report.md): withholding reply acceptance through T+276 did not delay internal ARM completion. The next START began at +287, after all ten reply nibbles transferred. No unconditional drain deadline.
 
+[Decision by linked Must](requirements-review/report.md): REQ-016, REQ-019 and REQ-020, including the difference between post-route macro slack and installed external timing.
+
 **Recommended disposition:** retain the timing bounds only under their documented assumptions. Keep the B17 first-edge/reset and UART findings open, not passed or waived. If installed-target records exist, review them before making any pad claim. Otherwise keep that qualification deferred explicitly; neither withholding the claim nor accepting G5.02 accepts G5.03 or promotes D07-v2.
