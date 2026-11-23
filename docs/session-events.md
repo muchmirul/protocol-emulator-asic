@@ -1902,3 +1902,7 @@ The separate UART program received all 16 bytes without a peer delay; both silen
 ## 2026-11-23T03:45:44Z — Stalled reply during maximum ARM reload
 
 Test whether withholding reply acceptance through T+276 affects the maximum-size ARM reload. First ready-high edge T+277. One new frozen-B17 simulation; board access remains barred. Plan: `evidence/G5/g503-cdc-2026-11-21/arm-reload-backpressure/plan.md`.
+
+## 2026-11-23T03:48:47Z — G5.03 timing bounds reconciled
+
+Reconciled the G5.03 timing table with retained traces. The 65,536-edge host boundary was measured on the integrated top; the 2,000,000-edge watchdog witness is core-only. Maximum ARM service and eligible next requests are not deadlines for draining a reply. Frozen UART failures and the separate program results remain distinct. Installed isolation and peer bounds stay open. Table: `evidence/G5/g503-cdc-2026-11-21/timing-claims.md`.
