@@ -1,0 +1,34 @@
+{
+  "evidence_commit": "9c7732c",
+  "report": "evidence/G5/g503-cdc-2026-11-21/uart-rx-adjacent-start/report.md",
+  "heading": "The P0 UART receiver can miss the second start in a legal 16-frame stream",
+  "published": [
+    {
+      "page": "3f8c71b601838179963feb5c89ec05c9",
+      "heading": "The P0 UART receiver can miss the second start in a legal 16-frame stream",
+      "commit": "9c7732c",
+      "exact_heading_count": 1,
+      "commit_in_section": true,
+      "at": "2026-11-23T07:59:49Z"
+    },
+    {
+      "page": "41bc71b6-0183-8155-9afa-f8749d4242bf",
+      "heading": "The P0 UART receiver can miss the second start in a legal 16-frame stream",
+      "commit": "9c7732c",
+      "exact_heading_count": 1,
+      "commit_in_section": true,
+      "at": "2026-11-23T07:59:50Z"
+    }
+  ],
+  "readback": {
+    "g503": {
+      "matched": true,
+      "section": "## The P0 UART receiver can miss the second start in a legal 16-frame stream\n\nImage 1f6d on frozen B17, ideal digital P0: the peer sends sixteen adjacent FF frames at 116928 baud. With a 19.998 MHz clock and bounded edge jitter, the second start gives 154 consecutive low observations; 156 are required. Predicted result: 15 bytes and FAULT/11 at START-OK+239951, inside 12 ms. Removing jitter or delaying the first start by 1000 clocks restores 16/16 in the calculation. Independent static review, not a new simulation, P1 result or pad timing measurement. No change to the program or contract. G5.03 remains open. <code>evidence/G5/g503-cdc-2026-11-21/uart-rx-adjacent-start/report.md</code>. Local Git: <code>9c7732c</code>."
+    },
+    "history": {
+      "matched": true,
+      "section": "## The P0 UART receiver can miss the second start in a legal 16-frame stream\n\nImage 1f6d on frozen B17, ideal digital P0: the peer sends sixteen adjacent FF frames at 116928 baud. With a 19.998 MHz clock and bounded edge jitter, the second start gives 154 consecutive low observations; 156 are required. Predicted result: 15 bytes and FAULT/11 at START-OK+239951, inside 12 ms. Removing jitter or delaying the first start by 1000 clocks restores 16/16 in the calculation. Independent static review, not a new simulation, P1 result or pad timing measurement. No change to the program or contract. G5.03 remains open. <code>evidence/G5/g503-cdc-2026-11-21/uart-rx-adjacent-start/report.md</code>. Local Git: <code>9c7732c</code>."
+    }
+  },
+  "gate": "G5.03 open; no State or Status change"
+}
