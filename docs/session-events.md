@@ -1926,3 +1926,7 @@ Prepared the separate UART P1 mapping image. Four selector bytes changed; 256 by
 ## 2026-11-23T04:11:13Z — P1 receive attempt stopped at reset
 
 P1 image fa82 passed assembly and static mapping review. The first integrated attempt stopped at reset edge one, before RUN or UART stimulus: compile 0, native 1, no functional score. No integrated receive claim, no retry or change to B17. G5.03 remains open. Report: `evidence/G5/g503-cdc-2026-11-21/uart-p1-mapping/report.md`.
+
+## 2026-11-23T04:22:37Z — Frozen mode-0 SPI: bytes match, chip-select timing fails
+
+B17 mode-0 loopback returned all 16 bytes, but used 16 CS windows, not one. SCK was high at 15 assertions. Measured lead 2.850/3.350 µs and lag 1.450 µs miss the selected 0.500–0.600 µs range. VCD and sampled CSV agree. No single-window deadline or installed pad credit; G5.03 remains open. Report: `evidence/G5/g503-cdc-2026-11-21/spi-mode0-window-audit/report.md`.
