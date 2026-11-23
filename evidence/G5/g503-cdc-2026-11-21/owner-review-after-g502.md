@@ -36,7 +36,7 @@ The [host input timing audit](host-input-budget/report.md) found that the frozen
 
 The [mapped reset audit](mapped-reset/report.md) confirms that all 5,611 local flop reset pins are tied inactive. Neither external reset nor deselection reaches any protocol OE through combinational logic. The recovery/removal entries do not qualify stopped-clock release.
 
-The [slot identity check](slot-identity/report.md) identifies the hardened user macro by its GDS hash. The root manifest at the frozen tag selects the smoke counter instead. No matching public selector assignment was found. See the report for the build, pad-enable and reset-sequence records requested from the integrator.
+The [slot identity check](slot-identity/report.md) identifies the hardened user macro by its GDS hash. The root manifest at the frozen tag selects the smoke counter instead. No matching public selector assignment was found. See the report for the build, pad-enable and reset-sequence records requested from the integrator. The [eight macro terminal traces](slot-identity/oe-terminals/report.md) now identify the starting nets for that request; the installed portion of each trace remains unknown.
 
 A [fixed capture-clock shift](host-input-clock-shift/report.md) cannot satisfy the existing host setup and hold promises. Only the fast macro model has an input-only overlap. A guarantee of earlier data while preserving hold would need a separate review.
 
