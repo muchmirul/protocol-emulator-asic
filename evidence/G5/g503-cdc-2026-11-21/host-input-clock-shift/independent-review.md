@@ -1,0 +1,21 @@
+# Frozen B17: can one fixed clock offset preserve the 10 ns / 5 ns host input contract?
+
+**No across corners.** A common offset works for the frozen fast-corner input checks alone. There is no offset even for typical alone or slow alone.
+
+Sources: `docs/interfaces.md` §§2–3 and `evidence/G5/g503-cdc-2026-11-21/host-input-budget/result.json` (`checks`, all 84: seven active dedicated input pins × two data transition polarities × setup/hold × three corners; reserved `ui_in[7]` excluded). This is arithmetic on the recorded timing requirements, not new STA, a silicon measurement, or pad/board qualification.
+
+**Sign and assumptions.** Preserve the host waveform and intended capture cycle. Set the original host rising edge to 0. Positive Δ delays the device capture edge relative to the data. The latest permitted preceding transition is at −10 ns; the earliest permitted following transition is at +5 ns. Setup offered is therefore `10 + Δ`; hold offered is `5 − Δ`. A shift of both clock and data together has no effect. For each data-edge-specific signed requirement `S` or `H`, require `Δ ≥ S − 10` or `Δ ≤ 5 − H`, respectively. Each JSON `difference_ns` is `offered_ns − required_ns` at zero shift; the setup bound is its negative, the hold bound its unmodified value. Do not take an absolute value or clamp a negative hold to zero. E.g., fast hold −0.75185 gives an upper bound of +5.75185, not +4.24815 or +5.
+
+**Intersection for all `ui_in[0]` through `[6]`, both polarities** (all times ns). The lower bound is the largest `S − 10`; the upper bound is the smallest `5 − H`, set by the numerically largest hold requirement. Rise/fall labels are *data* edges; the reference clock edge is always rising.
+
+| Frozen corner | Limiting setup: pin, edge, S | Limiting hold: pin, edge, H | Δ lower | Δ upper | Feasible Δ |
+|---|---|---|---:|---:|---|
+| `nom_fast_1p32V_m40C` | 0, rise, 14.90135 | 1, rise, −0.75185 | 4.90135 | 5.75185 | [4.90135, 5.75185] |
+| `nom_typ_1p20V_25C` | 0, rise, 22.96945 | 1, fall, −1.15845 | 12.96945 | 6.15845 | empty |
+| `nom_slow_1p08V_125C` | 0, rise, 36.19862 | 1, rise, −1.91892 | 26.19862 | 6.91892 | empty |
+
+Across all recorded corners Δ would have to be **at least 26.19862** and **at most 5.75185**. The fast interval is only 0.85050 ns wide before any extra allowances.
+
+**One legal waveform on one bit suffices.** At nominal 20 MHz, let three consecutive accepted request nibbles have bit 0 values `0, 1, 0` (data in a payload, `H_VALID` and `H_READY` held high). Around the middle host edge, raise `ui_in[0]` at −10.01 ns and lower it at +5.01 ns. It remains low through the adjacent edges at ±50 ns, satisfying the original timing and handshake. At slow, bit 0 rising setup is 36.19862 ns, so `10.01 + Δ ≥ 36.19862` demands `Δ ≥ 26.18862`. Its **falling** hold is −2.92531 ns, so `5.01 − Δ ≥ −2.92531` demands `Δ ≤ 7.93531`. No such Δ exists. Both transitions really can occur on the same bit around the same edge; this does not treat two rises without an intervening fall as a waveform. Equivalently at the contract limits −10/+5 the bounds would be 26.19862 and 7.92531 ns. The same waveform at typical demands `Δ ≥ 12.95945` and `Δ ≤ 6.76670`.
+
+**Scope of the conclusion.** A fixed relative phase splits the same 15 ns guaranteed stable interval differently; it cannot lengthen that interval. Earlier scheduled launches that guarantee data is ready further ahead of capture *while preserving the post-edge hold* change the set of possible waveforms. For instance, at an idealized 50 ns period a producer that can reliably change data once at 10 ns after the prior edge would offer 40 ns setup and 10 ns hold at the reference boundary. That is a stronger host guarantee, not proof for the existing 10/5 contract or for a real adapter. Simply translating all data transitions earlier by the same amount relative to the clock is equivalent to delaying capture and incurs the same hold tradeoff. Lowering clock frequency by itself does not fix an unchanged 10/5 edge contract. An adapter launch policy or receiver retiming could be evaluated separately with board/pad/skew, latency, ready/valid, STOP and output timing accounted for; a changed interface guarantee requires review, not a passing label for the original requirement.

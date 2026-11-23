@@ -1235,3 +1235,5 @@ Across 45 saved B17 addressed cases, all 1,866 SCL releases coincided with line 
 2026-11-23T06:39:41Z — Identified the B17 macro in the archived GDS: tt_um_g3_c128_256, SHA-256 0ae2b9a36a37703cad5d42b5e0e457aafd63333cde540fd6b5fd68a05d3f25bb. Root info.yaml selects the smoke counter. No matching public TTIHP27a selector entry found; installed OE and reset/reselection remain unverified. REQ-019/G5.03 open. `evidence/G5/g503-cdc-2026-11-21/slot-identity/report.md`.
 
 2026-11-23T06:44:29Z — G5.03: checking a fixed clock shift against both the 10 ns setup and 5 ns hold promises, using only the existing frozen input constraints. No clock, design or contract change. `evidence/G5/g503-cdc-2026-11-21/host-input-clock-shift/scope.md`.
+
+2026-11-23T06:53:11Z — A fixed capture-clock delay cannot meet B17 host 10 ns setup and 5 ns hold. Across all three macro models delay must be ≥26.19862 and ≤5.75185 ns. Typical and slow each fail alone. Independent check agrees; no clock or design change. G5.03 remains open. `evidence/G5/g503-cdc-2026-11-21/host-input-clock-shift/report.md`.
