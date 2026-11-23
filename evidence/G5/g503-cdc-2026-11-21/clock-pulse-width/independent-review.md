@@ -1,0 +1,13 @@
+# B17 clock pulse-width review
+
+The final `55-openroad-stapostpnr` artifacts contain real **cell-pin width requirements**, not a reported pulse-width pass/fail. Each corner SDF (timescale 1 ns) has 5,611 `WIDTH (posedge CLK)` entries for minimum high time and 5,611 `WIDTH (negedge CLK)` for minimum low time. Another 5,611 zero-valued `negedge RESET_B` entries are not clock checks. For example, slow SDF lines 475866–475867 give `_57776_/CLK` high `0.215:0.219:0.223` and low `0.292:0.296:0.299`. The table gives the largest requirement over all clock entries and triplet fields. No width result, slack or violator count was found in the text reports or `sta.log`. `checks.rpt` requests `report_check_types -max_slew -max_cap -max_fanout -violators`, not minimum pulse width. Neither the blank `violator_list.rpt`, setup/hold closure nor `report_clock_min_period` is a pulse-width pass.
+
+| Corner | Rise latency min–max (ns) | Fall latency min–max (ns) | Largest SDF min high / low (ns) | Derived sink high / low lower bounds (ns) |
+|---|---:|---:|---:|---:|
+| Fast | 0.497066–0.645755 | 0.485025–0.629720 | 0.108 / 0.137 | 24.836769 / 24.864846 |
+| Typical | 0.728047–0.925991 | 0.699858–0.886006 | 0.160 / 0.210 | 24.771366 / 24.839541 |
+| Slow | 1.116200–1.385300 | 1.077007–1.333643 | 0.252 / 0.328 | 24.689206 / 24.780057 |
+
+All three `clock.rpt` files assume edges at 0 and 24.997499 ns in 49.994999 ns. The last column uses `Hsource + fall_min − rise_max` and `Lsource + rise_min − fall_max` for sinks covered by both reported ranges. Independent extrema need not belong to the same sink. These are conservative arithmetic bounds at the assumed source waveform, not per-pin STA slacks. Clock headers say `Virtual: yes`, `Propagated: no` even though the latency section lists nonzero sink latencies and timing paths label clock delay propagated; the bounds use the printed latencies, not a claim about the header flags.
+
+**Package requirement: not verified.** The assumed source high and low times each exceed 20 ns by about 5 ns, but are inputs to STA, not measurements at the package. If either phase were only 20 ns **at the modeled source**, the corresponding slow-corner sink bound would be 19.691707 ns high or 19.782557 ns low. Those still exceed the cell requirements; 20 ns is a package-pin requirement, not a cell-pin minimum. The arithmetic assumes the reported latency envelope remains applicable. It does not include unmodeled pad/package/board edge distortion, source jitter, or a duty-cycle sweep. Establishing package compliance needs independent worst-case package-pin high/low evidence. This was a read-only artifact review; no EDA, simulation or hardware run.
