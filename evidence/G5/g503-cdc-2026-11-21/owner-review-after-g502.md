@@ -32,4 +32,6 @@ The [historical B16 UART bad-stop trace](uart-rx-bad-stop/report.md) counted two
 
 **Decision requested:** [hold or authorize a separate nominal TX16 correction](uart-tx16-decision.md). The proposal defines the permitted program and two ordered tests; no TX build or run has been approved.
 
+The [host input timing audit](host-input-budget/report.md) found that the frozen macro requires more than 10 ns setup on all four request-data bits at every retained corner (worst 36.19862 ns). The [output timing result](host-output-budget/report.md) and passing screened setup slack do not offset this shortfall. Do not qualify the current host timing contract or change it without owner review.
+
 **Recommended disposition:** retain the timing bounds only under their documented assumptions. Keep the B17 first-edge/reset and UART findings open, not passed or waived. If installed-target records exist, review them before making any pad claim. Otherwise keep that qualification deferred explicitly; neither withholding the claim nor accepting G5.02 accepts G5.03 or promotes D07-v2.

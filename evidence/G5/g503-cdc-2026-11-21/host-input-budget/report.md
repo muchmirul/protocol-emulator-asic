@@ -1,0 +1,25 @@
+# Host input timing: 10 ns of setup is insufficient for frozen B17
+
+**28 of 42 input setup checks exceed 10 ns. All 42 hold checks fit 5 ns at the macro boundary.** The issue is not limited to the slow corner: both transitions on every request-data bit exceed the setup budget at every retained corner. The slow model requires 36.19862 ns before the clock for a rising request bit 0, 26.19862 ns more than offered. This does not contradict the separate [clock-to-output result](../host-output-budget/report.md).
+
+`docs/interfaces.md` §§2–3 defines what an adapter may present at package pins. If it presents data only 10 ns before the sampling edge and holds it 5 ns afterwards, the setup requirement must be **at most** 10 ns, and the hold requirement **at most** 5 ns, under a common clock/data reference. The comparison below uses the **macro** clock and data pins. A negative Liberty hold requirement is kept signed, not treated as an absolute delay or as permission to relax the package contract.
+
+| Corner | Setup checks >10 ns / total | Largest setup (ns) | Hold checks >5 ns / total | Most demanding signed hold (ns) |
+|---|---:|---:|---:|---:|
+| Fast, 1.32 V, −40 °C | 8/14 | 14.90135 | 0/14 | −0.75185 |
+| Typical, 1.20 V, 25 °C | 8/14 | 22.96945 | 0/14 | −1.15845 |
+| Slow, 1.08 V, 125 °C | 12/14 | 36.19862 | 0/14 | −1.91892 |
+
+All three setup maxima are rising `ui_in[0]`. In the slow model `H_VALID` also requires 10.21850/10.26995 ns (rising/falling input), and physical `STOP` 11.14453/11.72214 ns. `R_READY` fits at all three corners. `ui_in[7]` is reserved, must be driven zero and has no timing group; it is not counted as a pass. Reset, enable and the separate protocol pins are not host request signals. No pulse-width or installed-pad result is inferred.
+
+## A positive path slack answers a different question
+
+The [saved slow setup path](slow-setup-path.rpt) launches from `ui_in[0]` and ends at `_62661_/D`. Its Q is `dut.img_crc[3]` in the saved mapped netlist. The report assumes input arrival at **+5 ns from the previous rising edge**, almost 45 ns *before* the capture clock, not 10 ns before it. This is `set_input_delay -max 5` on a 49.9950005 ns clock. Reported D arrival is 44.146526 ns; D required time is 50.515926 ns (after capture-clock insertion, 0.5 ns uncertainty and cell setup); reported slack is **+6.369401 ns**. The path is not missing just because the endpoint is a flip-flop: search the *startpoints* for input timing.
+
+With the same internal delays and clock reference, a transition exactly 10 ns before the reported 49.994999 ns edge would arrive at the input at 39.994999 ns, **34.994999 ns later** than assumed. Subtracting that shift gives about **−28.626 ns** on this path. The model-driver increment on the input row is 0.004806 ns; the arithmetic here uses the external input-delay reference, not that subsequent row. This is arithmetic on the saved screened path, not a rerun or a second Liberty scalar. Do not demand exact numerical identity between a screened, derated path check with uncertainty and an abstract Liberty constraint. Of the 1,000 listed slow max paths, 16 start at `ui_in[0]`; none of the 1,000 listed slow min paths starts at a host input. The truncated path list is not full rise/fall/hold coverage. It corroborates the setup shortfall, not a hold failure or observed miscapture.
+
+## Reproduce and use the result
+
+The three post-route models in [the output audit](../host-output-budget/inputs.json) match `phys-01/55-openroad-stapostpnr` byte for byte. Its [revision receipt](../host-output-budget/provenance.json) binds the seven G4.06 flow inputs to B17 (`baseline-hw-v0.1`, `57c21a7cb1eef068f5973191520fc33b270c0293`). `extract.py` checks the hashes, selects exactly one `setup_rising` and one `hold_rising` group relative to `clk` on each of the seven used host inputs, and reads the scalar rise/fall constraints in ns. From this directory `python3 -B extract.py --strict` returns **2** for the setup shortfalls; without the flag it returns **0**. Both produced the same `result.json`. The [independent review](independent-review.md) confirmed the corner counts, signed hold extrema and input-started paths, including one fast-corner hold path. `path-inputs.json` records the path-report and netlist identities, report populations and endpoints.
+
+**Disposition:** the current models do not support claiming the 10 ns input setup guarantee. No package-level passing claim follows for hold either: clock/data skew through the installed selector, pads, package and board is not established. Earlier actual adapter launch could help a *particular* connection; it would not prove compliance for an adapter using the full contract. Do not silently change the budget or reduce the clock and treat a fixed 10 ns setup guarantee as repaired. Owner review would be needed for a design correction or revised contract, followed by end-to-end qualification against the same reference edges. No STA rerun, simulation, board operation, RTL, program or constant change. G5.03 remains open.
