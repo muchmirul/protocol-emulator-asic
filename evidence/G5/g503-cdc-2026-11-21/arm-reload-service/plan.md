@@ -1,0 +1,5 @@
+# G5.03: maximum-size ARM reload service check on frozen B17
+
+This is a directed digital test of the service bound in [the G5.03 timing table](../timing-claims.md). The timing table gives T+276 for internal action completion, **not** for the host to receive the complete response. T is the rising edge that accepts the final request nibble. Sample transfers from pre-edge ready and valid, and record the settled values of state and response-valid separately.
+
+Use `baseline-hw-v0.1` (`57c21a7`), a continuously running 20 MHz clock, no reset/deselect/STOP during the service interval, the legal 256-byte SPI image and 16 TX bytes. Compare first ARM with re-arm after DONE. Check accepted image and TX writes against input bytes and addresses, not just final counts. Report when the first response is visible, the internal action completes, the host transfers the last nibble and the host can issue another request. Note any host backpressure explicitly. Do not substitute the first response for completion or claim progress without a clock. No RTL or constant changes, physical tests or gate approval.
