@@ -1954,3 +1954,5 @@ Across 45 saved B17 addressed cases, all 1,866 SCL releases coincided with line 
 **B17 host timeout diagnostic:** A clean no-progress expiry blocks at +65,536 but does not latch `LINK_TIMEOUT` (`0x0E`); the saved test checked blocking, not the error code. Source finding, no simulation or design change. `evidence/G5/g503-cdc-2026-11-21/host-timeout-diagnostic/report.md`. G5.03 remains open.
 
 2026-11-23T05:45:29Z — G5.03 in progress: check the archived B17 rising-clock-to-host-output Liberty tables against the 15 ns evaluation target. Only read retained flow outputs and compare tabulated values. No STA, simulation, physical run, TX16 program or decision.
+
+**B17 host-output timing.** All 336 saved macro delay entries are below 15 ns. Worst: 12.12635 ns, slow corner, response bit 0 rising at 300 fF. This is macro-only, not package or board qualification. G5.03 remains open. `evidence/G5/g503-cdc-2026-11-21/host-output-budget/report.md`.
