@@ -1149,3 +1149,7 @@ The one-bit UART program correction on frozen B17 passed strict byte equality an
 ## 2026-11-23T03:29:26Z — First legal UART start missed
 
 The corrected UART image missed a legal start at RUN+0.5: wire 01 became RAM/host 40, only 15 of 16 retained, FAULT/11 at RUN+239950. The same vector previously passed at RUN+1000.5. All 44 CRCs checked. G5.03 remains open; no RTL or program changes. Report: `evidence/G5/g503-cdc-2026-11-21/uart-first-start-readiness/report.md`.
+
+## 2026-11-23T03:34:45Z — UART first-byte readiness candidate
+
+Started a separate program-only first-byte readiness check on frozen B17. The prior +0.5 after RUN failure is the control; do not add a peer delay or change the frozen RTL. Plan: `evidence/G5/g503-cdc-2026-11-21/uart-rx-first-byte-fit/plan.md`.
