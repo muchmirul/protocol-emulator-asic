@@ -1121,3 +1121,7 @@ Owner confirmed USB only. One volatile block-only C3 run was dispatched to the s
 ## 2026-11-23T01:02:49Z — Physical D07-v2 block result
 
 Physical D07-v2 record-fetch PASS: all 20 expected observations matched on C3. Ordinary cancel allowed refetch; revoke retained the 16-byte count and denied the next fetch. No external SPI or whole-chip hardware test. Report: `evidence/G5/glasgow-c3-planning/candidate-block-feedback/hardware-run/report.md`.
+
+## 2026-11-23T02:21:05Z — Owner decision and G5.03 review
+
+Owner accepted the limited G5.02 simulation/inspection fallback for REQ-022. Formal remains inconclusive; no Must waiver or candidate promotion. Git evidence was checked through the C3 result `189bcbe` and receipt `37b0ba6`; no rerun. G5.03 is in review, with the B17 reset/STOP and UART findings open and installed-pad evidence missing. [Decision: evidence/G5/g502-formal-2026-11-19/review-2026-11-21/owner-fallback-acceptance.md]; [G5.03 review: evidence/G5/g503-cdc-2026-11-21/owner-review-after-g502.md].
