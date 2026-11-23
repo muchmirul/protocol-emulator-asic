@@ -1,0 +1,32 @@
+{
+  "publications": [
+    {
+      "page": "3f8c71b601838179963feb5c89ec05c9",
+      "heading": "Frozen B17 reset and deselection do not turn off protocol drivers without a clock edge",
+      "commit": "0206596",
+      "exact_heading_count": 1,
+      "commit_in_section": true,
+      "at": "2026-11-23T06:27:20Z"
+    },
+    {
+      "page": "41bc71b6-0183-8155-9afa-f8749d4242bf",
+      "heading": "Frozen B17 reset and deselection do not turn off protocol drivers without a clock edge",
+      "commit": "0206596",
+      "exact_heading_count": 1,
+      "commit_in_section": true,
+      "at": "2026-11-23T06:27:20Z"
+    }
+  ],
+  "verified_sections": {
+    "g503": true,
+    "history": true
+  },
+  "readback": {
+    "g503": [
+      "## Frozen B17 reset and deselection do not turn off protocol drivers without a clock edge\n\nAll 5,611 mapped flip-flop reset pins are tied high. Both external controls reach 2,810 flip-flop data inputs and the host outputs, but neither has a combinational path to any protocol output enable. Each of three corner SDFs lists recovery/removal checks on those tied pins; they do not qualify external reset release. This explains the stopped-clock RTL observation, not installed pad isolation. REQ-019 and G5.03 remain open. No new hardware or EDA run. Report: <code>evidence/G5/g503-cdc-2026-11-21/mapped-reset/report.md</code>. Local Git: <code>0206596</code>.\n"
+    ],
+    "history": [
+      "## Frozen B17 reset and deselection do not turn off protocol drivers without a clock edge\n\nAll 5,611 mapped flip-flop reset pins are tied high. Both external controls reach 2,810 flip-flop data inputs and the host outputs, but neither has a combinational path to any protocol output enable. Each of three corner SDFs lists recovery/removal checks on those tied pins; they do not qualify external reset release. This explains the stopped-clock RTL observation, not installed pad isolation. REQ-019 and G5.03 remain open. No new hardware or EDA run. Report: <code>evidence/G5/g503-cdc-2026-11-21/mapped-reset/report.md</code>. Local Git: <code>0206596</code>.\n"
+    ]
+  }
+}
