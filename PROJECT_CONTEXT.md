@@ -1161,3 +1161,7 @@ The owner reserved the connected Glasgow C3 for another task. Stop project hardw
 ## 2026-11-23T03:42:38Z — First UART byte received without a peer delay
 
 The separate UART program received all 16 bytes without a peer delay; both silence deadlines held. Six host-only tests, 65 bytes exact, 262 CRCs. Start-phase allocation and pads remain unqualified; G5.03 is open. Report: `evidence/G5/g503-cdc-2026-11-21/uart-rx-first-byte-fit/report.md`.
+
+## 2026-11-23T03:45:44Z — Stalled reply during maximum ARM reload
+
+Test whether withholding reply acceptance through T+276 affects the maximum-size ARM reload. First ready-high edge T+277. One new frozen-B17 simulation; board access remains barred. Plan: `evidence/G5/g503-cdc-2026-11-21/arm-reload-backpressure/plan.md`.
