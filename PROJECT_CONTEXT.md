@@ -1201,3 +1201,7 @@ All four saved B16 16-byte SPI cases matched both payloads, but none held CS for
 ## 2026-11-23T04:40:13Z — Addressed I²C: first START coincides with core RUN
 
 All 45 archived B17 stable-sample TT-top traces show the controller pulling SDA low at core RUN entry, with SCL high and peer OE zero. Nominal idle before RUN was 56.450 µs; wait after RUN was zero clocks. BEGIN sets initial OE before row 0. No busy-bus test or 22,000-edge acquisition timeout was observed. G5.03 remains open. Report: `evidence/G5/g503-cdc-2026-11-21/i2c-first-start/report.md`.
+
+## 2026-11-23T04:46:46Z — I²C STOP timing starts at SCL release, not observed high
+
+Across 45 saved B17 addressed cases, all 1,866 SCL releases coincided with line rise. The nominal STOP setup was 5.000 µs. With a permitted 1.000 µs hold, row 14 would give 4.000 µs against the 4.200 µs project minimum (derived, not a stretched run). G5.03 remains open. Report: `evidence/G5/g503-cdc-2026-11-21/i2c-scl-release/report.md`.

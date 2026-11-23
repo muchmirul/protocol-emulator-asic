@@ -24,4 +24,6 @@
 
 [Decision by linked Must](requirements-review/report.md): REQ-016, REQ-019 and REQ-020, including the difference between post-route macro slack and installed external timing.
 
+**Peer timing evidence for the decision:** The [B17 mode-0](spi-mode0-window-audit/report.md) and [historical B16 four-mode](spi-b16-four-modes/report.md) SPI traces fragmented the required transaction. The separate addressed I²C image [started at RUN on an already idle bus](i2c-first-start/report.md); it also [times STOP from SCL release, not observed high](i2c-scl-release/report.md). A 1 µs final stretch would miss the project setup guard even on ideal wires. These findings concern the selected programs, not pad delays. The separate [P1 UART attempt](uart-p1-mapping/report.md) stopped before stimulus, so it does not establish P1 reception. A corrective revision needs owner authorization and requalification; these findings are not waivers.
+
 **Recommended disposition:** retain the timing bounds only under their documented assumptions. Keep the B17 first-edge/reset and UART findings open, not passed or waived. If installed-target records exist, review them before making any pad claim. Otherwise keep that qualification deferred explicitly; neither withholding the claim nor accepting G5.02 accepts G5.03 or promotes D07-v2.
