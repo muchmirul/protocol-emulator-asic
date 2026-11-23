@@ -1950,3 +1950,5 @@ Across 45 saved B17 addressed cases, all 1,866 SCL releases coincided with line 
 **G5.03 owner decision requested:** hold or authorize one separate TX16 program on frozen B17. The proposed nominal tests require exact LSB-first payload, adjacent frames, a full final stop and the existing deadline. Not authorization or a result. `evidence/G5/g503-cdc-2026-11-21/uart-tx16-decision.md`.
 
 **G5.03 host reply lifetime.** From dispatch to final transfer or link blocking: at most 3,670,016 clock edges for the longest frozen B17 reply (DISCOVER). Source-derived, not a successful-delivery deadline or a full-length measurement. `evidence/G5/g503-cdc-2026-11-21/host-response-lifetime/report.md`. TX16 authorization remains pending.
+
+**B17 host timeout diagnostic:** A clean no-progress expiry blocks at +65,536 but does not latch `LINK_TIMEOUT` (`0x0E`); the saved test checked blocking, not the error code. Source finding, no simulation or design change. `evidence/G5/g503-cdc-2026-11-21/host-timeout-diagnostic/report.md`. G5.03 remains open.
