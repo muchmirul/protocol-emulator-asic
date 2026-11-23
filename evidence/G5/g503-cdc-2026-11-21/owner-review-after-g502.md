@@ -14,4 +14,6 @@
 
 [Separate UART deadline image](uart-rx-deadline-image/report.md): bounded silence faults and late full-run completion verified; both full runs reversed 0x96 to 0x69. Not a fix to the frozen golden or a protocol pass.
 
+[Corrected separate UART RX program](uart-rx-bit-order-image/report.md): a one-bit change restored `96` on both early and late starts. All 49 bytes matched from P0 through RAM to READ_RX. No-start and one-byte-then-silence remained FAULT/11 at RUN+201960 and +239950. The result applies to the tested separate program, not the original golden, the P1 pin assignment, or installed pad isolation.
+
 **Recommended disposition:** retain the timing bounds only under their documented assumptions. Keep the B17 first-edge/reset and UART findings open, not passed or waived. If installed-target records exist, review them before making any pad claim. Otherwise keep that qualification deferred explicitly; neither withholding the claim nor accepting G5.02 accepts G5.03 or promotes D07-v2.

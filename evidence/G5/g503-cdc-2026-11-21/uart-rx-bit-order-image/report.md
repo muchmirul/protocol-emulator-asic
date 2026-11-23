@@ -1,0 +1,19 @@
+# UART RX: one program bit restores byte order without changing either timeout
+
+**Directed digital result:** all 49 bytes sent on P0 matched the values committed to RX RAM and returned by host READ_RX. With the separate corrected program, `96` no longer becomes `69`. Both silence cases still faulted at precisely the same clock counts. Neither the frozen B17 RTL nor its original UART image changed; this is not G5.03 acceptance.
+
+| Input, 174 clocks per bit, LSB first | First terminal / RX count | Clocks from RUN | Clocks from final START-OK | Time from START-OK at 19,998,000 Hz |
+|---|---|---:|---:|---:|
+| Idle high | FAULT/11, 0 | 201960 | 201961 | 10.099060 ms |
+| One A5 then idle | FAULT/11, 1; host read A5 | 239950 | 239951 | 11.998750 ms |
+| 16 adjacent frames, early | DONE/01, 16; exact bytes | 28783 | 28784 | 1.439344 ms |
+| Same 16 frames, first start at 9.999875 ms | DONE/01, 16; exact bytes | 227759 | 227760 | 11.389139 ms |
+| 16 walking-one and complement frames, early | DONE/01, 16; exact bytes | 28783 | 28784 | 1.439344 ms |
+
+**What changed.** [The previous image](../uart-rx-deadline-image/report.md) fixed the two timeout limits but put the earliest data bit in bit 7. The [corrected program](image/program.json) changes only `/rows/4/dir` from 0 to 1. Its 256-byte binary differs at offset 77 only (`10` → `90` hex; record bit 111). SHA-256 `9e2181390f3ecd264d3fd2b88d89fc379cd0a133ec973b0e35c37084b222d9ee`, CRC-16/CCITT-FALSE `70b9`. The [build check](image/build.json) and [independent source review](independent-review.md) establish that the correction changes shift direction, not the sample time, receive pin, limit values, or clock. It is not a general change to every use of the shifter.
+
+**What was checked.** The scorer decoded start, eight data cells and stop from raw P0 transitions and compared the bytes with the observed writes, post-edge RAM and the post-terminal READ_RX reply. Early and late, the first byte which distinguished bit order was offset 9: P0, RAM and host now all read `96`. Fifteen palindromic bytes alone could not establish this. The extra vector `01 02 04 08 10 20 40 80 fe fd fb f7 ef df bf 7f` distinguished every position. All 109 host request/reply pairs passed independent CRC checks (218 CRCs). The four repeated inputs had exactly the same pin transitions, commit edges and terminal edges as the deadline-only control. On the stopped-input cases this leaves 39 and 25 clocks respectively before their START-OK bounds of 202000 and 239976 clocks. The receiver did not extend the 12 ms deadline on each received byte.
+
+**Controls and replay.** The [retained negative](capture/historical-control.json) still fails strict scoring at index 9 in both earlier runs (wire `96`, RAM and host `69`); it was not simulated again. On the new program, one compile and five serial native runs completed without retries, using the seven hash-matched B17 sources, with a 20 s / 512 MiB limit per invocation. See [raw and decoded captures](capture/observations.json) and [test instructions](tests/README.md). From this directory `python3 -B tests/score.py capture` strictly re-scores all five saved logs; exit 0 and output equal to the saved observations. The parent performed this offline check and independently checked the emitted frame CRCs.
+
+**Limits.** The clock ran continuously (50.005000 ns simulated period). The receive program sampled P0, not the documented P1 alias. This was not a sweep of oscillator error, sampling phase, peer baud, or jitter. A correct stop level in these tests does not establish bad-stop rejection or recovery. On FAULT the B17 STATUS flags still include image-valid and partial, even at RX count zero. The frozen original image still misses the demonstrated deadlines. This separate program does not qualify first-edge reset/STOP, installed pad isolation, or silicon timing.

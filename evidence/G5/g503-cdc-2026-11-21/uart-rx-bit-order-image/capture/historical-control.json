@@ -1,0 +1,46 @@
+{
+  "score_sha256": "7410ff4cc246b797539032044aa418a8a60eb853a638e366c440f3e7fcf47c99",
+  "capture_sha256": {
+    "image.bin": "bb1fc9d49806d8a8cc68fd5fbf165808902817fcf95f681f05b3221e20c4194e",
+    "idle.log": "fcc6e3930984e9ac4430618e5ca5c363aed36f8fcdd27f1e537ee608670c67c3",
+    "one.log": "3231c515d16596ddbc80c66349a246af3307fbbf38508f3ce09aa1dc1dc38be0",
+    "early.log": "10294da1fe66ca236f107aa6efd0accfebe19c8f1f26bca8b0873ffbb3edbcb2",
+    "late.log": "98b27db96762e82886530ecabd784fa395661fb9f78a3af6e548356a64e740ef"
+  },
+  "command": "python3 -B /home/dev/protocol-emulator-asic-qwen/evidence/G5/g503-cdc-2026-11-21/uart-rx-deadline-image/tests/score.py /home/dev/protocol-emulator-asic-qwen/evidence/G5/g503-cdc-2026-11-21/uart-rx-deadline-image/capture --strict-data > /tmp/b17-uart-order-ae_1bhtz/suite/historical-strict.json 2>/tmp/b17-uart-order-ae_1bhtz/suite/historical-strict.err",
+  "exit": 2,
+  "cases": {
+    "idle": {
+      "wire_lsb_first": "",
+      "stored": "",
+      "host_read_rx": null,
+      "wire_to_host_data": "not applicable",
+      "mismatch_byte_offsets": []
+    },
+    "one": {
+      "wire_lsb_first": "a5",
+      "stored": "a5",
+      "host_read_rx": "a5",
+      "wire_to_host_data": "PASS",
+      "mismatch_byte_offsets": []
+    },
+    "early": {
+      "wire_lsb_first": "00 18 24 3c 42 5a 66 7e 81 96 a5 bd c3 db e7 ff",
+      "stored": "00 18 24 3c 42 5a 66 7e 81 69 a5 bd c3 db e7 ff",
+      "host_read_rx": "00 18 24 3c 42 5a 66 7e 81 69 a5 bd c3 db e7 ff",
+      "wire_to_host_data": "FAIL",
+      "mismatch_byte_offsets": [
+        9
+      ]
+    },
+    "late": {
+      "wire_lsb_first": "00 18 24 3c 42 5a 66 7e 81 96 a5 bd c3 db e7 ff",
+      "stored": "00 18 24 3c 42 5a 66 7e 81 69 a5 bd c3 db e7 ff",
+      "host_read_rx": "00 18 24 3c 42 5a 66 7e 81 69 a5 bd c3 db e7 ff",
+      "wire_to_host_data": "FAIL",
+      "mismatch_byte_offsets": [
+        9
+      ]
+    }
+  }
+}

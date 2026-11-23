@@ -1878,3 +1878,7 @@ Owner authorized a separate UART RX deadline program and directed tests on the f
 ## 2026-11-23T03:03:44Z — Separate UART deadline image: timing and data verdicts
 
 Separate UART RX candidate: both silence cases meet the directed deadlines, and both full runs finish before 12 ms. Strict UART data fails: P0 0x96 became RAM/READ_RX 0x69 at offset 9. Frozen B17 and original golden unchanged. G5.03 remains open. Report: `evidence/G5/g503-cdc-2026-11-21/uart-rx-deadline-image/report.md`.
+
+## 2026-11-23T03:20:20Z — Correct UART RX order in a separate program
+
+The one-bit UART program correction on frozen B17 passed strict byte equality and directed timing: 49 bytes, 218 checked CRCs, both prior silence timeouts unchanged. The deadline-only negative and frozen golden remain separate. G5.03 remains open. Report: `evidence/G5/g503-cdc-2026-11-21/uart-rx-bit-order-image/report.md`.
