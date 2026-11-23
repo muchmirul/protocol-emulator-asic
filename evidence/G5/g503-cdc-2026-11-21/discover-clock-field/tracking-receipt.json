@@ -1,0 +1,34 @@
+{
+  "evidence_commit": "d43489b",
+  "report": "evidence/G5/g503-cdc-2026-11-21/discover-clock-field/report.md",
+  "heading": "B17 DISCOVER reports the wrong nominal clock and excludes status from the length",
+  "published": [
+    {
+      "page": "3f8c71b601838179963feb5c89ec05c9",
+      "heading": "B17 DISCOVER reports the wrong nominal clock and excludes status from the length",
+      "commit": "d43489b",
+      "exact_heading_count": 1,
+      "commit_in_section": true,
+      "at": "2026-11-23T08:24:50Z"
+    },
+    {
+      "page": "41bc71b6-0183-8155-9afa-f8749d4242bf",
+      "heading": "B17 DISCOVER reports the wrong nominal clock and excludes status from the length",
+      "commit": "d43489b",
+      "exact_heading_count": 1,
+      "commit_in_section": true,
+      "at": "2026-11-23T08:24:50Z"
+    }
+  ],
+  "readback": {
+    "g503": {
+      "matched": true,
+      "section": "## B17 DISCOVER reports the wrong nominal clock and excludes status from the length\n\nArchived DISCOVER frame 0 reports 20,041,728 Hz, not 20,000,000 Hz (+2,086.4 ppm). This is a fixed capability field, not a measured clock. All 24 payload bytes including STATUS are present. B17 counts 23 result bytes in LEN (0x17); the specified LEN is 0x18. The B17 CRC checks, but a parser following the documented LEN reaches the CRC one byte early. The watchdog, short-wait and host-gap counts match. Convert timing bounds using the supplied clock, not the field: 65,536 edges at 20 MHz is 3.2768 ms. Previous report wording corrected; 4,128,768 and 4,259,840 edge bounds are unchanged. Independently reviewed, no new simulation, hardware or constant changes. G5.03 remains open. <code>evidence/G5/g503-cdc-2026-11-21/discover-clock-field/report.md</code>. Local Git: <code>d43489b</code>."
+    },
+    "history": {
+      "matched": true,
+      "section": "## B17 DISCOVER reports the wrong nominal clock and excludes status from the length\n\nArchived DISCOVER frame 0 reports 20,041,728 Hz, not 20,000,000 Hz (+2,086.4 ppm). This is a fixed capability field, not a measured clock. All 24 payload bytes including STATUS are present. B17 counts 23 result bytes in LEN (0x17); the specified LEN is 0x18. The B17 CRC checks, but a parser following the documented LEN reaches the CRC one byte early. The watchdog, short-wait and host-gap counts match. Convert timing bounds using the supplied clock, not the field: 65,536 edges at 20 MHz is 3.2768 ms. Previous report wording corrected; 4,128,768 and 4,259,840 edge bounds are unchanged. Independently reviewed, no new simulation, hardware or constant changes. G5.03 remains open. <code>evidence/G5/g503-cdc-2026-11-21/discover-clock-field/report.md</code>. Local Git: <code>d43489b</code>."
+    }
+  },
+  "verified_at": "2026-11-23T08:25:14Z"
+}
