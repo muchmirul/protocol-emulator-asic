@@ -1193,3 +1193,7 @@ P1 image fa82 passed assembly and static mapping review. The first integrated at
 ## 2026-11-23T04:22:37Z — Frozen mode-0 SPI: bytes match, chip-select timing fails
 
 B17 mode-0 loopback returned all 16 bytes, but used 16 CS windows, not one. SCK was high at 15 assertions. Measured lead 2.850/3.350 µs and lag 1.450 µs miss the selected 0.500–0.600 µs range. VCD and sampled CSV agree. No single-window deadline or installed pad credit; G5.03 remains open. Report: `evidence/G5/g503-cdc-2026-11-21/spi-mode0-window-audit/report.md`.
+
+## 2026-11-23T04:28:08Z — B16 SPI clock timing across four modes
+
+All four saved B16 16-byte SPI cases matched both payloads, but none held CS for the full transaction. Mode 2 had 8 rises and 8 falls yet its final low pulse measured 1.450 µs on all 16 bytes (0.550 µs maximum). Historical checker and B17 results unchanged; G5.03 remains open. Report: `evidence/G5/g503-cdc-2026-11-21/spi-b16-four-modes/report.md`.
