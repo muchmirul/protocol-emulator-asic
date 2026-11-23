@@ -1197,3 +1197,7 @@ B17 mode-0 loopback returned all 16 bytes, but used 16 CS windows, not one. SCK 
 ## 2026-11-23T04:28:08Z — B16 SPI clock timing across four modes
 
 All four saved B16 16-byte SPI cases matched both payloads, but none held CS for the full transaction. Mode 2 had 8 rises and 8 falls yet its final low pulse measured 1.450 µs on all 16 bytes (0.550 µs maximum). Historical checker and B17 results unchanged; G5.03 remains open. Report: `evidence/G5/g503-cdc-2026-11-21/spi-b16-four-modes/report.md`.
+
+## 2026-11-23T04:40:13Z — Addressed I²C: first START coincides with core RUN
+
+All 45 archived B17 stable-sample TT-top traces show the controller pulling SDA low at core RUN entry, with SCL high and peer OE zero. Nominal idle before RUN was 56.450 µs; wait after RUN was zero clocks. BEGIN sets initial OE before row 0. No busy-bus test or 22,000-edge acquisition timeout was observed. G5.03 remains open. Report: `evidence/G5/g503-cdc-2026-11-21/i2c-first-start/report.md`.
