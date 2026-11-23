@@ -24,6 +24,6 @@
 
 UART controls remain available separately: the [deadline-only program](uart-rx-deadline-image/report.md) reversed wire `96` to host `69`; the [one-bit correction](uart-rx-bit-order-image/report.md) restored order for delayed starts but [missed the first byte at RUN+0.5](uart-first-start-readiness/report.md). The latest program passed that same pin waveform without a peer delay. None of these changes alters the original B17 program or demonstrates full phase coverage.
 
-[Physical STOP recovery](physical-stop-release/report.md): the timeout bench checked H_READY before the first rising edge with STOP low; the fresh DISCOVER transfer came on the second. There was no transfer on the first edge.
+[Physical STOP recovery](physical-stop-release/report.md): the timeout bench checked H_READY before the first rising edge with STOP low; the fresh DISCOVER transfer came on the second. There was no transfer on the first edge. [Macro STOP-to-H_READY models](physical-stop-release/macro-arcs/report.md) give 1.54102–5.02006 ns for a ready rise across retained loads and corners; the bench’s 1 ns sample is not a pad-delay measurement.
 
 [Owner review and open findings](owner-review-after-g502.md) · [original audit and source receipt](report.md). For the original static table and its historical `manifest.sha256`, use commit `4397c75`; the table above incorporates later evidence. G5.03 remains open. No contract, timing constant, RTL, pad evidence or gate status was changed by this reconciliation.
