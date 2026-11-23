@@ -1,0 +1,66 @@
+{
+  "scope_publications": [
+    {
+      "page": "3f8c71b601838179963feb5c89ec05c9",
+      "heading": "Review started: host output delay at the B17 macro boundary",
+      "commit": "44d587e",
+      "exact_heading_count": 1,
+      "commit_in_section": true,
+      "at": "2026-11-23T05:45:33Z"
+    },
+    {
+      "page": "41bc71b6-0183-8155-9afa-f8749d4242bf",
+      "heading": "Review started: host output delay at the B17 macro boundary",
+      "commit": "44d587e",
+      "exact_heading_count": 1,
+      "commit_in_section": true,
+      "at": "2026-11-23T05:45:34Z"
+    }
+  ],
+  "result_publications": [
+    {
+      "page": "3f8c71b601838179963feb5c89ec05c9",
+      "heading": "All 336 B17 host-output delays are below 15 ns at the macro boundary",
+      "commit": "4339178",
+      "exact_heading_count": 1,
+      "commit_in_section": true,
+      "at": "2026-11-23T05:59:58Z"
+    },
+    {
+      "page": "41bc71b6-0183-8155-9afa-f8749d4242bf",
+      "heading": "All 336 B17 host-output delays are below 15 ns at the macro boundary",
+      "commit": "4339178",
+      "exact_heading_count": 1,
+      "commit_in_section": true,
+      "at": "2026-11-23T05:59:59Z"
+    }
+  ],
+  "verified_sections": {
+    "g503": {
+      "scope": true,
+      "result": true
+    },
+    "history": {
+      "scope": true,
+      "result": true
+    }
+  },
+  "readback": {
+    "g503": {
+      "scope": [
+        "## Review started: host output delay at the B17 macro boundary\n\nRead the three retained post-route macro timing models, not a new physical run. Compare rising-clock arcs for the eight host outputs against the 15 ns evaluation target and distinguish model load from installed pads. No TX16 build or gate change. Scope: <code>evidence/G5/g503-cdc-2026-11-21/host-output-budget/scope.md</code>. Local Git: <code>44d587e</code>.\n\n"
+      ],
+      "result": [
+        "## All 336 B17 host-output delays are below 15 ns at the macro boundary\n\nThe three saved post-route models cover eight host outputs, both output transitions and seven loads. Two extractions agree on all 336 delays. Worst: 12.12635 ns, slow corner, response bit 0 rising at 300 fF. The 2.87365 ns difference is not installed timing margin: the clock path, selector, pads, package and board are not qualified. G5.03 remains open. TX16 remains on hold. Report: <code>evidence/G5/g503-cdc-2026-11-21/host-output-budget/report.md</code>. Local Git: <code>4339178</code>.\n"
+      ]
+    },
+    "history": {
+      "scope": [
+        "## Review started: host output delay at the B17 macro boundary\n\nRead the three retained post-route macro timing models, not a new physical run. Compare rising-clock arcs for the eight host outputs against the 15 ns evaluation target and distinguish model load from installed pads. No TX16 build or gate change. Scope: <code>evidence/G5/g503-cdc-2026-11-21/host-output-budget/scope.md</code>. Local Git: <code>44d587e</code>.\n\n"
+      ],
+      "result": [
+        "## All 336 B17 host-output delays are below 15 ns at the macro boundary\n\nThe three saved post-route models cover eight host outputs, both output transitions and seven loads. Two extractions agree on all 336 delays. Worst: 12.12635 ns, slow corner, response bit 0 rising at 300 fF. The 2.87365 ns difference is not installed timing margin: the clock path, selector, pads, package and board are not qualified. G5.03 remains open. TX16 remains on hold. Report: <code>evidence/G5/g503-cdc-2026-11-21/host-output-budget/report.md</code>. Local Git: <code>4339178</code>.\n"
+      ]
+    }
+  }
+}
