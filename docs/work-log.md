@@ -2685,3 +2685,7 @@ The corrected UART image missed a legal start at RUN+0.5: wire 01 became RAM/hos
 ## 2026-11-23T03:34:45Z — UART first-byte readiness candidate
 
 Started a separate program-only first-byte readiness check on frozen B17. The prior +0.5 after RUN failure is the control; do not add a peer delay or change the frozen RTL. Plan: `evidence/G5/g503-cdc-2026-11-21/uart-rx-first-byte-fit/plan.md`.
+
+## 2026-11-23T03:40:23Z — Glasgow C3 reserved
+
+The owner reserved the connected Glasgow C3 for another task. Stop project hardware testing and board monitoring. Do not open, poll, reset, reconfigure or dispatch it until explicit owner release. Archived captures and host-only simulations remain available. No board operation was performed for this update. See `evidence/G5/glasgow-c3-planning/owner-reservation.md`.
