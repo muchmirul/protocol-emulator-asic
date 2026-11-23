@@ -1,0 +1,47 @@
+{
+  "evidence_commit": "a7c06ce",
+  "report": "evidence/G5/g503-cdc-2026-11-21/d07-v2-wire-compatibility/report.md",
+  "heading": "D07-v2 still excludes status from the host response length",
+  "published": [
+    {
+      "page": "3f8c71b601838179963feb5c89ec05c9",
+      "heading": "D07-v2 still excludes status from the host response length",
+      "commit": "a7c06ce",
+      "exact_heading_count": 1,
+      "commit_in_section": true,
+      "at": "2026-11-23T09:00:14Z"
+    },
+    {
+      "page": "3f8c71b6018381fa9b10c2419e552d15",
+      "heading": "D07-v2 still excludes status from the host response length",
+      "commit": "a7c06ce",
+      "exact_heading_count": 1,
+      "commit_in_section": true,
+      "at": "2026-11-23T09:00:15Z"
+    },
+    {
+      "page": "41bc71b6-0183-8155-9afa-f8749d4242bf",
+      "heading": "D07-v2 still excludes status from the host response length",
+      "commit": "a7c06ce",
+      "exact_heading_count": 1,
+      "commit_in_section": true,
+      "at": "2026-11-23T09:00:15Z"
+    }
+  ],
+  "readback": {
+    "g503": {
+      "matched": true,
+      "section": "## D07-v2 still excludes status from the host response length\n\nTwo independent decodes of the six interrupted fixtures at candidate ffe5f64 agree: 0/234 archived replies satisfy the documented host interface. All 234 requests and actual replies have valid CRCs. In 211 replies LEN is zero even though STATUS is present (210 OK, one BAD\\_STATE); the other 23 have a CRC mismatch at the documented boundary (7 DISCOVER, 14 STATUS, 2 READ\\_RX). All seven DISCOVER replies advertise 20,041,728 Hz rather than 20,000,000 Hz. The regression drained complete candidate replies and passed its directed checks; that is not proof a documented host can use them. A malformed acknowledgment does not prove that a mutating request had no effect. Archive analysis only: no DUT run, RTL or constant change, promotion or gate advance. G5.03 remains open. <code>evidence/G5/g503-cdc-2026-11-21/d07-v2-wire-compatibility/report.md</code>. Local Git: <code>a7c06ce</code>."
+    },
+    "d07": {
+      "matched": true,
+      "section": "## D07-v2 still excludes status from the host response length\n\nTwo independent decodes of the six interrupted fixtures at candidate ffe5f64 agree: 0/234 archived replies satisfy the documented host interface. All 234 requests and actual replies have valid CRCs. In 211 replies LEN is zero even though STATUS is present (210 OK, one BAD\\_STATE); the other 23 have a CRC mismatch at the documented boundary (7 DISCOVER, 14 STATUS, 2 READ\\_RX). All seven DISCOVER replies advertise 20,041,728 Hz rather than 20,000,000 Hz. The regression drained complete candidate replies and passed its directed checks; that is not proof a documented host can use them. A malformed acknowledgment does not prove that a mutating request had no effect. Archive analysis only: no DUT run, RTL or constant change, promotion or gate advance. G5.03 remains open. <code>evidence/G5/g503-cdc-2026-11-21/d07-v2-wire-compatibility/report.md</code>. Local Git: <code>a7c06ce</code>."
+    },
+    "history": {
+      "matched": true,
+      "section": "## D07-v2 still excludes status from the host response length\n\nTwo independent decodes of the six interrupted fixtures at candidate ffe5f64 agree: 0/234 archived replies satisfy the documented host interface. All 234 requests and actual replies have valid CRCs. In 211 replies LEN is zero even though STATUS is present (210 OK, one BAD\\_STATE); the other 23 have a CRC mismatch at the documented boundary (7 DISCOVER, 14 STATUS, 2 READ\\_RX). All seven DISCOVER replies advertise 20,041,728 Hz rather than 20,000,000 Hz. The regression drained complete candidate replies and passed its directed checks; that is not proof a documented host can use them. A malformed acknowledgment does not prove that a mutating request had no effect. Archive analysis only: no DUT run, RTL or constant change, promotion or gate advance. G5.03 remains open. <code>evidence/G5/g503-cdc-2026-11-21/d07-v2-wire-compatibility/report.md</code>. Local Git: <code>a7c06ce</code>."
+    }
+  },
+  "verified_at": "2026-11-23T09:00:42Z",
+  "owner_controlled_status_edited": false
+}
