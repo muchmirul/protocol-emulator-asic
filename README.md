@@ -2,6 +2,8 @@
 
 # js-challenge
 
+**Review branch:** [Curated progress snapshot](review-snapshot/README.md) contains the latest selected results and hash-verified B17 sources. Historical scaffold instructions below do not describe the frozen emulator.
+
 **Start here:** [Current project context, latest attempt and next step](PROJECT_CONTEXT.md)
 · [Work log](docs/work-log.md). Read these before resuming work; current
 engineering scope/authority is recorded there and in the linked live decisions.
