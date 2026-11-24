@@ -1,9 +1,10 @@
 # Current project context
 
-## Milestone restart checkpoint — GitHub comparison complete (2026-11-24)
+## Milestone restart checkpoint — Progress index ready; GitHub push held (2026-11-24)
 
-- **Resume from:** `main`; progress audit `9150a5d`, verified Notion readback `a85652e`. Restart workflow `08ddb69` (readback `6fdaa47`); applied notice `65883259` in [session events](docs/session-events.md). Frozen B17 remains `57c21a7`. [Audit report](evidence/tracking/git-notion-audit-2026-11-24/report.md) · [work log](docs/work-log.md) · [session events](docs/session-events.md).
+- **Resume from:** `main`; progress audit `9150a5d`, verified Notion readback `a85652e`. Restart workflow `08ddb69` (readback `6fdaa47`); applied notice `65883259` in [session events](docs/session-events.md). Frozen B17 remains `57c21a7`. [Audit report](evidence/tracking/git-notion-audit-2026-11-24/report.md) · [work log](docs/work-log.md) · [progress index](PROGRESS.md).
 - **GitHub comparison:** private `muchmirul/protocol-emulator-asic` main `7c7e199` is an ancestor of our `cf2ffec` (271 local-only, 0 GitHub-only commits before the comparison log). No sync performed. See [work log](docs/work-log.md).
+- **GitHub publication:** Review branch not pushed. The outgoing history contains archived Notion responses and internal session metadata. Keep local history untouched; a curated export from GitHub `main` needs owner approval.
 - **Hold:** G5.02 accepted only for the directed REQ-022 fallback. G5.03 open. Review existing assembly-specific SDA/SCL and revision-bound integration records when supplied. The host receiver study decision has already been raised; wait for explicit direction. No implementation, push or submission.
 - **Next milestone:** Refresh this short section, not the historical logs below. Keep detailed logs on disk. Before starting the next milestone, check live context usage and warn early if compaction or a new session is advisable. State any required decision once, then wait.
 

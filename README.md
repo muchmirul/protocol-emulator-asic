@@ -2,25 +2,16 @@
 
 # js-challenge
 
-**Start here:** [Current project context, latest attempt and next step](PROJECT_CONTEXT.md)
-· [Work log](docs/work-log.md). Read these before resuming work; current
-engineering scope/authority is recorded there and in the linked live decisions.
-The [current task progress mirror](docs/project-progress.md) matches Notion's
-G2 task statuses and separates completed evidence from remaining development.
+**Start here:** [Progress index](PROGRESS.md) · [Restart checkpoint](PROJECT_CONTEXT.md)
+· [Full work log](docs/work-log.md).
 
-G2.01 bounded candidate semantics, reusable harness and all-three finite execution
-review are complete. See the [completion report](evidence/G2/g201-completion-2026-11-09/completion-report.md).
-G2 remains Blocked: full protocol mappings, feasibility and architecture selection
-are unfinished.
-
-This local repository is the Jane Street protocol-emulator development baseline.
-The RTL is the [G0.03 counter smoke-test fixture](docs/g003-smoke-test.md).
-It is not yet a protocol emulator. Earlier adder physical results do not cover
-the current counter RTL. The counter now passes official CMOS5L6×4 hardening
-and9/9pinned prechecks; see the [G0 completion report](docs/g0-completion-report.md).
-Run `scripts/check.sh` for fast local syntax/lint/smoke checks.
-See [the build baseline](docs/build-baseline.md) for rules,
-confirmed capacity, pinned tools, machine details and actual test evidence.
+This is the independent Jane Street protocol-emulator ASIC workspace. The
+[frozen B17 record](evidence/G4/g407-freeze-20261118/freeze-decision-20261119.md)
+identifies the emulator baseline. The top-level RTL is the older
+[G0.03 counter smoke-test fixture](docs/g003-smoke-test.md), not the frozen
+emulator. Earlier G0 physical results cover the documented fixture only; see
+[build baseline](docs/build-baseline.md). `scripts/check.sh` is the local
+syntax/lint/smoke entry point for that scaffold.
 
 Run local tools through `scripts/run-tool.sh` to select the isolated Python
 environment and the CMOS5L PDK. The owner initially requested local-only
