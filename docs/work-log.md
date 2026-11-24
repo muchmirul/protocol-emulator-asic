@@ -2809,3 +2809,7 @@ Across 45 saved B17 addressed cases, all 1,866 SCL releases coincided with line 
 2026-11-23T09:53:39Z — G5.03: checking the B17 I²C output command at P0/SCL and P1/SDA against the retained macro Liberty arcs. Scope is the clock-to-enable leg only; compare endpoints to the project’s 100 ns first-threshold budget. No new STA, DUT test, board access, receiver study or design change. Integrator records and host decision remain separate.
 
 2026-11-23T09:57:23Z — B17 clock to I²C output-enable: 84 archived model points, maxima 7.15428 ns to request low and 6.79081 ns to release. Both are at SDA OE, not at the wire. Calculated SDA time to 30% is 89.182722 ns only for the stated ideal release example, not measured slack. No installed 100 ns qualification, DUT/board run, contract edit or gate change. evidence/G5/g503-cdc-2026-11-21/i2c-output-command/report.md.
+
+2026-11-24T00:28:18Z — Progress audit in flight at e5b1dbc (recovered session). Owner requested Git/Notion reconciliation only: compare recorded milestones with their published sections and retain any verified gaps or access blockers. No engineering work, status change or remote push.
+
+2026-11-24T00:35:16Z — Reconciled progress through e5b1dbc: 266 scoped G5 section checks, all 478 archive hashes; restored the two 2a7d2c0 task results and reconciled parent-session event IDs. [Audit](../evidence/tracking/git-notion-audit-2026-11-24/report.md). Audit only; G5.02 limited REQ-022 fallback, G5.03 open, no status or constant changes and no push.
