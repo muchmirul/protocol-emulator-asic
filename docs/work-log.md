@@ -2825,3 +2825,7 @@ Across 45 saved B17 addressed cases, all 1,866 SCL releases coincided with line 
 2026-11-24T00:58:19Z — Verified both milestone sections on the live progress index and compared the four local commits after e5b1dbc. No project changes outside audit, workflow and their readbacks. Recorded the previously unindexed notice 65883259; gate unchanged.
 
 2026-11-24T00:58:28Z — Verified Notion index section “Restart workflow refinement recorded — 65883259” exactly once with commit `424e354` and the project-scoped memory identifier. Documentation only; no push.
+
+2026-11-24T04:23:17Z — Compare live GitHub `muchmirul/protocol-emulator-asic` main with local main `cf2ffec`. Tracking only: committed history and trees, no synchronization or engineering work.
+
+2026-11-24T04:23:50Z — GitHub `main` (7c7e199, G2 acceptance) is the merge base of our pre-comparison main `cf2ffec`. At that snapshot: 0 GitHub-only and 271 local-only commits. Trees: 6,793 added / 5 modified / 0 deleted; 6,769 changed paths under evidence/ (G3 2,782; G4 531; G5 2,881; tracking 575). No path changes under top-level src/, test/ or info.yaml. Remote branch list advertised only main. No pull, merge, push, remote configuration, design or constant changes. Modified paths: `.gitignore`, `AGENTS.md`, `PROJECT_CONTEXT.md`, `docs/g307-stage-review-checklist-v0.1-draft.md`, `docs/work-log.md`. Reproduce: `git rev-list --left-right --count 7c7e199...cf2ffec` and `git diff --no-renames --name-status 7c7e199 cf2ffec`. Ignored/untracked files and LFS object availability not compared.
