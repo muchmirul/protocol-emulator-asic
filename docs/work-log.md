@@ -2823,3 +2823,5 @@ Across 45 saved B17 addressed cases, all 1,866 SCL releases coincided with line 
 2026-11-24T00:58:19Z — Final Git/Notion status check from clean `6fdaa47`: compare post-audit commits with the live index and reconcile the new refinement notice only.
 
 2026-11-24T00:58:19Z — Verified both milestone sections on the live progress index and compared the four local commits after e5b1dbc. No project changes outside audit, workflow and their readbacks. Recorded the previously unindexed notice 65883259; gate unchanged.
+
+2026-11-24T00:58:28Z — Verified Notion index section “Restart workflow refinement recorded — 65883259” exactly once with commit `424e354` and the project-scoped memory identifier. Documentation only; no push.
