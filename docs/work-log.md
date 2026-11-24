@@ -2819,3 +2819,7 @@ Across 45 saved B17 addressed cases, all 1,866 SCL releases coincided with line 
 2026-11-24T00:36:08Z — Owner requested a short restart checkpoint at each milestone. Added it at the top of PROJECT_CONTEXT.md for the completed audit (`9150a5d` / `a85652e`); detailed logs stay on disk. Check live context before each new milestone, warn early if needed, and ask once for an approval then wait. Context check: 30.2%; no compaction scheduled. Documentation only.
 
 2026-11-24T00:36:19Z — Notion progress index readback for `08ddb69`: one exact “Short restart checkpoints at milestone boundaries” section including the local commit and owner workflow. No push. Preference refinement requested; outcome not yet verified.
+
+2026-11-24T00:58:19Z — Final Git/Notion status check from clean `6fdaa47`: compare post-audit commits with the live index and reconcile the new refinement notice only.
+
+2026-11-24T00:58:19Z — Verified both milestone sections on the live progress index and compared the four local commits after e5b1dbc. No project changes outside audit, workflow and their readbacks. Recorded the previously unindexed notice 65883259; gate unchanged.
