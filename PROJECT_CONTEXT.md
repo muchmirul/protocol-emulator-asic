@@ -1,10 +1,10 @@
 # Current project context
 
-## Milestone restart checkpoint — Curated GitHub review snapshot verified (2026-11-24)
+## Milestone restart checkpoint — Public submission progress verified (2026-11-24)
 
 - **Resume from:** `main`; progress audit `9150a5d`, verified Notion readback `a85652e`. Restart workflow `08ddb69` (readback `6fdaa47`); applied notice `65883259` in [session events](docs/session-events.md). Frozen B17 remains `57c21a7`. [Audit report](evidence/tracking/git-notion-audit-2026-11-24/report.md) · [work log](docs/work-log.md) · [progress index](PROGRESS.md).
 - **GitHub comparison:** private `muchmirul/protocol-emulator-asic` main `7c7e199` is an ancestor of our `cf2ffec` (271 local-only, 0 GitHub-only commits before the comparison log). No sync performed. See [work log](docs/work-log.md).
-- **GitHub publication:** Private [`qwen/progress-review`](https://github.com/muchmirul/protocol-emulator-asic/tree/qwen/progress-review/review-snapshot) verified at `1f50fe4` (one curated commit from GitHub `main` `7c7e199`, which is unchanged). Local history, Notion exports and internal logs not uploaded. [Receipt](evidence/tracking/github-curated-review-2026-11-24/publication.json)
+- **GitHub publication:** [Public submission progress](https://github.com/muchmirul/protocol-emulator-asic-submission-progress) contains only `qwen/progress-review` at `cd18068`; this is not the final submission. Original repository and its review branch stay private and unchanged. [Receipt](evidence/tracking/github-curated-review-2026-11-24/public-submission-progress.json).
 - **Hold:** G5.02 accepted only for the directed REQ-022 fallback. G5.03 open. Review existing assembly-specific SDA/SCL and revision-bound integration records when supplied. The host receiver study decision has already been raised; wait for explicit direction. No implementation, additional push or submission is authorized.
 - **Next milestone:** Refresh this short section, not the historical logs below. Keep detailed logs on disk. Before starting the next milestone, check live context usage and warn early if compaction or a new session is advisable. State any required decision once, then wait.
 
