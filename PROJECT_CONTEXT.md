@@ -1,5 +1,13 @@
 # Current project context
 
+## Milestone restart checkpoint — progress audit complete (2026-11-24)
+
+- **Resume from:** `main`; progress audit `9150a5d`, verified Notion readback `a85652e`. Frozen B17 remains `57c21a7`. [Audit report](evidence/tracking/git-notion-audit-2026-11-24/report.md) · [work log](docs/work-log.md) · [session events](docs/session-events.md).
+- **Hold:** G5.02 accepted only for the directed REQ-022 fallback. G5.03 open. Review existing assembly-specific SDA/SCL and revision-bound integration records when supplied. The host receiver study decision has already been raised; wait for explicit direction. No implementation, push or submission.
+- **Next milestone:** Refresh this short section, not the historical logs below. Keep detailed logs on disk. Before starting the next milestone, check live context usage and warn early if compaction or a new session is advisable. State any required decision once, then wait.
+
+---
+
 ## Latest checkpoint — G5.02 open (2026-11-20T14:24:33Z)
 
 - Baseline `baseline-hw-v0.1` remains at `57c21a7`. G5.01 is complete (149/149). No remote push is required.

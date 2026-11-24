@@ -2815,3 +2815,5 @@ Across 45 saved B17 addressed cases, all 1,866 SCL releases coincided with line 
 2026-11-24T00:35:16Z — Reconciled progress through e5b1dbc: 266 scoped G5 section checks, all 478 archive hashes; restored the two 2a7d2c0 task results and reconciled parent-session event IDs. [Audit](../evidence/tracking/git-notion-audit-2026-11-24/report.md). Audit only; G5.02 limited REQ-022 fallback, G5.03 open, no status or constant changes and no push.
 
 2026-11-24T00:35:36Z — Audit commit `9150a5d` published to the canonical Notion index and read back once with the six milestone references. Both restored task results and all 155 new event identifiers were also read back in their exact sections. No remote push. Receipt: `evidence/tracking/git-notion-audit-2026-11-24/publication-receipt.json`.
+
+2026-11-24T00:36:08Z — Owner requested a short restart checkpoint at each milestone. Added it at the top of PROJECT_CONTEXT.md for the completed audit (`9150a5d` / `a85652e`); detailed logs stay on disk. Check live context before each new milestone, warn early if needed, and ask once for an approval then wait. Context check: 30.2%; no compaction scheduled. Documentation only.
