@@ -1,12 +1,17 @@
 # Current project context
 
-## Milestone restart checkpoint — Public submission progress verified (2026-11-24)
+## Current checkpoint — Owner blanket authorization of all five held items (2026-11-25)
 
-- **Resume from:** `main`; progress audit `9150a5d`, verified Notion readback `a85652e`. Restart workflow `08ddb69` (readback `6fdaa47`); applied notice `65883259` in [session events](docs/session-events.md). Frozen B17 remains `57c21a7`. [Audit report](evidence/tracking/git-notion-audit-2026-11-24/report.md) · [work log](docs/work-log.md) · [progress index](PROGRESS.md).
-- **GitHub comparison:** private `muchmirul/protocol-emulator-asic` main `7c7e199` is an ancestor of our `cf2ffec` (271 local-only, 0 GitHub-only commits before the comparison log). No sync performed. See [work log](docs/work-log.md).
-- **GitHub publication:** [Public submission progress](https://github.com/muchmirul/protocol-emulator-asic-submission-progress) contains only `qwen/progress-review` at `cd18068`; this is not the final submission. Original repository and its review branch stay private and unchanged. [Receipt](evidence/tracking/github-curated-review-2026-11-24/public-submission-progress.json).
-- **Hold:** G5.02 accepted only for the directed REQ-022 fallback. G5.03 open. Review existing assembly-specific SDA/SCL and revision-bound integration records when supplied. The host receiver study decision has already been raised; wait for explicit direction. No implementation, additional push or submission is authorized.
-- **Next milestone:** Refresh this short section, not the historical logs below. Keep detailed logs on disk. Before starting the next milestone, check live context usage and warn early if compaction or a new session is advisable. State any required decision once, then wait.
+- **Resume from:** `main` @ `4866d1c` (clean). Frozen B17 remains `57c21a7`. Public `qwen/progress-review` at `d7b765b`.
+- **Owner instruction (2026-11-25, verbatim):** "i authorize all" — authorizes the five held decisions:
+  1. **G5.03 host receiver study** — paper-only host receiver study per [proposal](evidence/G5/g503-cdc-2026-11-21/host-timing-decision/proposal.md) (one paper design; no RTL, synthesis, STA, simulation, board test, or timing exception).
+  2. **G5.03 UART TX16** — TX16 only per [decision brief](evidence/G5/g503-cdc-2026-11-21/uart-tx16-decision.md) (one separate TX image; one nominal full-top vector, then at most one complement vector; no retry or broader sweep).
+  3. **G5.02 D07-v2** — the pending disposition was adopt/reject/modify; "authorize all" is recorded as **adopt** of the [D07-v2 candidate](evidence/G5/d07-candidate-v2/report.md) (resolves the confirmed reset/deselect/STOP and fault-handling discrepancy). B17 remains the frozen historical baseline; gate status remains subject to stage review.
+  4. **G5.04 new-simulation scope** — new HDL simulation for the two carried gaps (raw boundary-timing/branch-path injection; loader/stop-safety image controls) on frozen B17, append-only new evidence.
+  5. **G5.05 held-out protocol** — post-freeze selection (REQ-024) and implementation on the identical RTL/loader.
+- **In flight:** five work packages run in parallel (D07 completion; TX16 image; host receiver study; G5.04 new simulations; G5.05 candidate analysis/selection). New evidence is append-only in new dated subdirectories; frozen B17, G0/G1 evidence and earlier reports stay unchanged.
+- **Constraints (unchanged):** 20 s / 512 MiB per native invocation; shared non-blocking native lock; full 64-char SHA-256; failures retained; no gate status change beyond owner-authorized dispositions; Notion updated via MCP per recorded section, verified exactly once; public qwen branch receives sanitized evidence only.
+- **Next milestone:** Refresh this short section, not the historical logs below. Keep detailed logs on disk. Before starting the next milestone, check live context usage and warn early if compaction or a new session is advisable.
 
 ---
 
