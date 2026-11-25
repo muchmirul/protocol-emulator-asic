@@ -2855,3 +2855,5 @@ Across 45 saved B17 addressed cases, all 1,866 SCL releases coincided with line 
 2026-11-24T — Verified Notion progression-index section "G5.04 Data gap closed: end-to-end READ_RX check (2026-11-24)" exactly once with local commit b3e308f, result 5/5 PASS, and the negative-control note. Append-only; no gate or REQ change.
 
 2026-11-24T — Updated public qwen branch `muchmirul/protocol-emulator-asic-submission-progress` (`qwen/progress-review`) with the G5.04 end-to-end READ_RX data-check evidence: added `evidence/g504-read-data-endtoend-2026-11-24/` (check script + report + tracking receipt), extended SHA256SUMS to 13 files, and updated the README. Fast-forward push cd18068..1eafbb5, verified unauthenticated (public repo, default branch qwen/progress-review, commit 1eafbb5 with one parent, 16 blobs). No private/local history exposed; original private repo unchanged; no gate or REQ change.
+
+2026-11-24T — Verified Notion progression-index section "Public qwen branch updated with G5.04 data-check evidence (2026-11-24)" exactly once (push cd18068..1eafbb5, 16 blobs, local receipt 841835a). Append-only; no gate or REQ change.
