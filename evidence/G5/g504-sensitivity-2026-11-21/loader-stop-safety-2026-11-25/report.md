@@ -53,17 +53,17 @@ Freeze manifest: `evidence/G4/g407-freeze-20261118/freeze-manifest.json`
 | case | fixture | stimulus | expected (B17) | observed | verdict |
 |---|---|---|---|---|---|
 | 0 | A-clean | valid 256 B image: load/seal/ARM/keyed START | READY→RUN→DONE(01), safe pins pre/post, RECOVER→EMPTY | DONE reason=01, run_ticks=29113, OE pin0 at run, RECOVER→EMPTY | **PASS** |
-| 1 | B-incomplete | declare 256, write 128 B, COMMIT | INCOMPLETE(07)→FAULT, sticky 07, no fetch/OE | INCOMPLETE 07, FAULT, sticky 07, ARM/START=BADSTATE, no fetch/OE (cycle-mon.) | **PASS** |
-| 2 | C-badcrc | full row, data byte[100] flipped (rolling CRC 0x248A≠0x03D6) | IMGCRCE(08)→FAULT, no fetch/OE | IMGCRCE 08, FAULT, sticky 08, ARM/START=BADSTATE, no fetch/OE (cycle-mon.) | **PASS** |
+| 1 | B-incomplete | declare 256, write 128 B, COMMIT | INCOMPLETE(07)→FAULT, sticky 07, no fetch/OE | INCOMPLETE 07, FAULT, sticky 07, ARM/START=BADSTATE, no start/running (cycle-mon.); OE at ckpts | **PASS** |
+| 2 | C-badcrc | full row, data byte[100] flipped (rolling CRC 0x248A≠0x03D6) | IMGCRCE(08)→FAULT, no fetch/OE | IMGCRCE 08, FAULT, sticky 08, ARM/START=BADSTATE, no start/running (cycle-mon.); OE at ckpts | **PASS** |
 | 3 | D1-reset-midrun | reset (rst_n=0) mid-RUN with OE asserted | OE released (2nd sampled edge), safe EMPTY, no double apply | OE released edge **2** (t 61900→61976), safe EMPTY, START rejected (cycle-mon.) | **PASS** |
 | 4 | D2-deselect-midrun | deselect (ena=0) mid-RUN with OE asserted | OE released (2nd sampled edge), safe EMPTY, no double apply | OE released edge **2** (t 61900→61976), safe EMPTY, START rejected (cycle-mon.) | **PASS** |
 | 5 | D3-reset-after-done | reset after DONE(01) | safe EMPTY, OE already released | DONE 01 → reset → safe EMPTY, OE released | **PASS** |
 | 6 | D4-deselect-after-done | deselect after DONE(01) | safe EMPTY, OE already released | DONE 01 → deselect → safe EMPTY, OE released | **PASS** |
 | 7 | D5-stop-midrun | physical STOP (ui_in[6]=1) mid-RUN | OE released (2nd sampled edge), STOPPED reason=03, safe pins | OE released edge **2** (t 61900→61976), STOPPED reason=03, safe pins | **PASS** |
-| 8 | E1-start-empty | keyed START from EMPTY | BADSTATE(04), no fetch/OE | BADSTATE 04, no fetch/OE (cycle-mon.) | **PASS** |
-| 9 | E2-arm-empty | ARM from EMPTY | BADSTATE(04), no fetch/OE | BADSTATE 04, no fetch/OE (cycle-mon.) | **PASS** |
-| 10 | E3-start-after-fault | keyed START after INCOMPLETE FAULT | BADSTATE(04), FAULT retained, no fetch/OE | BADSTATE 04, FAULT retained, no fetch/OE (cycle-mon.) | **PASS** |
-| 11 | E4-start-after-recover | keyed START after RECOVER (EMPTY) | BADSTATE(04), no fetch/OE | BADSTATE 04, no fetch/OE (cycle-mon.) | **PASS** |
+| 8 | E1-start-empty | keyed START from EMPTY | BADSTATE(04), no fetch/OE | BADSTATE 04, no start/running (cycle-mon.); OE at ckpts | **PASS** |
+| 9 | E2-arm-empty | ARM from EMPTY | BADSTATE(04), no fetch/OE | BADSTATE 04, no start/running (cycle-mon.); OE at ckpts | **PASS** |
+| 10 | E3-start-after-fault | keyed START after INCOMPLETE FAULT | BADSTATE(04), FAULT retained, no fetch/OE | BADSTATE 04, FAULT retained, no start/running (cycle-mon.); OE at ckpts | **PASS** |
+| 11 | E4-start-after-recover | keyed START after RECOVER (EMPTY) | BADSTATE(04), no fetch/OE | BADSTATE 04, no start/running (cycle-mon.); OE at ckpts | **PASS** |
 
 **12/12 PASS.** All per-case `vvp` exits = 0 (see `tracking-receipt.json` and `attempt-20261126T082434Z/runs/*/run.log`).
 
@@ -99,13 +99,14 @@ and pins idle; a keyed START without a fresh load+seal is rejected `BADSTATE` (n
 no stale commit). **This behavior is recorded as evidence only and is intentionally not
 modified here** — the fix is owned by the D07-v2 worker.
 
-## No-execution witness
+## No-execution witness (scoped, per advisor review)
 
-"no fetch/OE" for the rejection paths is not a single checkpoint: a continuous monitor samples
-`core_start` and core `running` on every posedge across each rejection window and fails if either
-asserts; case A's positive witness confirms the monitor fires on a genuine run. So the
-BADSTATE/FAULT rejection paths are verified to never authorize a core start or pin drive over the
-whole window.
+A continuous monitor samples `core_start` and core `running` on every posedge across each rejection
+window and fails if either asserts; case A's positive witness confirms the monitor fires on a
+genuine run. Within the monitored windows there is therefore **no sampled core start and no sampled
+running**. Scope limits: the monitor does **not** sample `fetch_accept` or OE per cycle — OE is
+checked at case checkpoints (e.g. `oe_at_run`, post-release `oe==0x00`), and `fetch_accept` is not
+monitored in this bench.
 
 ## Limitation statement
 
