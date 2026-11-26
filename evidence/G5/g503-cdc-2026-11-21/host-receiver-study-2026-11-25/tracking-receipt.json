@@ -1,0 +1,191 @@
+{
+  "id": "G503-D07-host-input-timing: host receiver study (paper-only)",
+  "date": "2026-11-25",
+  "worker": "host receiver study, work package 1 of the owner blanket authorization of 2026-11-25 (recorded in PROJECT_CONTEXT.md; commit c09a6a0 per parent)",
+  "baseline": {
+    "tag": "baseline-hw-v0.1",
+    "commit": "57c21a7cb1eef068f5973191520fc33b270c0293",
+    "freeze_manifest": {
+      "path": "evidence/G4/g407-freeze-20261118/freeze-manifest.json",
+      "sha256": "ca9f768f07dd85534beb9587417f84092f8996d705b84d77f17b331c2bb89f82"
+    }
+  },
+  "scope_statement": "Paper-only host receiver study against the frozen B17 source and prior G5.03 reports. No RTL, no synthesis, no STA, no simulation (no iverilog/vvp invocation), no board test, no timing exception, no contract change, no git actions by this worker. Work confined to evidence/G5/g503-cdc-2026-11-21/host-receiver-study-2026-11-25/ (append-only, new directory).",
+  "no_simulation_declaration": {
+    "iverilog_invocations": 0,
+    "vvp_invocations": 0,
+    "sta_runs": 0,
+    "synthesis_runs": 0,
+    "board_access": "none (owner-reserved)",
+    "native_lock_used": false,
+    "note": "No HDL was compiled or simulated. All schedules in study.md are paper derivations from the frozen RTL and the documented contract, verified against source lines, not waveforms or measurements."
+  },
+  "sources": {
+    "b17_rtl_seven_file_set": [
+      {
+        "name": "g303_nibble_host.sv",
+        "path": "/home/dev/protocol-emulator-asic-qwen/evidence/G5/g501-adversarial-seeded-2026-11-19/rtl/g303_nibble_host.sv",
+        "sha256": "5d9b29037c153e718d553506e7579ceac16d752f86402f229dcf5d8472181e10",
+        "expected_sha256": "5d9b29037c153e718d553506e7579ceac16d752f86402f229dcf5d8472181e10",
+        "match": true
+      },
+      {
+        "name": "g2_c128.sv",
+        "path": "/home/dev/protocol-emulator-asic-qwen/evidence/G5/g501-adversarial-seeded-2026-11-19/rtl/dut/g2_c128.sv",
+        "sha256": "1ff81bd578b7334f0573c4c83f8de8d17367d7932b4acc80924ac247ee89a253",
+        "expected_sha256": "1ff81bd578b7334f0573c4c83f8de8d17367d7932b4acc80924ac247ee89a253",
+        "match": true
+      },
+      {
+        "name": "g2_record_fetch.sv",
+        "path": "/home/dev/protocol-emulator-asic-qwen/evidence/G5/g501-adversarial-seeded-2026-11-19/rtl/dut/g2_record_fetch.sv",
+        "sha256": "197b805d23d834724d05fde53a02679e79c5635fc63e7b20d31e87be57815150",
+        "expected_sha256": "197b805d23d834724d05fde53a02679e79c5635fc63e7b20d31e87be57815150",
+        "match": true
+      },
+      {
+        "name": "g2_ac_scalar_decode.sv",
+        "path": "/home/dev/protocol-emulator-asic-qwen/evidence/G5/g501-adversarial-seeded-2026-11-19/rtl/dut/g2_ac_scalar_decode.sv",
+        "sha256": "a7c3c95166c83d1dea9d067e2cadf1fdf7cc4369b8b5f895196ae9c62394b7e4",
+        "expected_sha256": "a7c3c95166c83d1dea9d067e2cadf1fdf7cc4369b8b5f895196ae9c62394b7e4",
+        "match": true
+      },
+      {
+        "name": "g2_ac_serial_payload.sv",
+        "path": "/home/dev/protocol-emulator-asic-qwen/evidence/G5/g501-adversarial-seeded-2026-11-19/rtl/dut/g2_ac_serial_payload.sv",
+        "sha256": "647f631c7a39e278e787f81fd95ab49093946767b72924be250293c6135acf84",
+        "expected_sha256": "647f631c7a39e278e787f81fd95ab49093946767b72924be250293c6135acf84",
+        "match": true
+      },
+      {
+        "name": "g2_ac_pins.sv",
+        "path": "/home/dev/protocol-emulator-asic-qwen/evidence/G5/g501-adversarial-seeded-2026-11-19/rtl/dut/g2_ac_pins.sv",
+        "sha256": "00c2aee19a1d8e23af1893825e36dc217cda977d7ff1d99c5d750587029d19f4",
+        "expected_sha256": "00c2aee19a1d8e23af1893825e36dc217cda977d7ff1d99c5d750587029d19f4",
+        "match": true
+      },
+      {
+        "name": "tt_um_g3_c128_256.v",
+        "path": "/home/dev/protocol-emulator-asic-qwen/candidates/d07-v1/src/tt_um_g3_c128_256.v",
+        "sha256": "d205a9e07bcdcb10cbcb5b8ca8a1858bf57e0c98105be934d1c06a2e6b26a751",
+        "expected_sha256": "d205a9e07bcdcb10cbcb5b8ca8a1858bf57e0c98105be934d1c06a2e6b26a751",
+        "match": true
+      }
+    ],
+    "decision_brief": {
+      "path": "evidence/G5/g503-cdc-2026-11-21/host-timing-decision/proposal.md",
+      "sha256": "477c73923ad7ea318f7ca93415f5d69ab1792079fe0d484134f6eb4b450967cf"
+    },
+    "cited_reports": [
+      {
+        "path": "evidence/G5/g503-cdc-2026-11-21/host-input-budget/report.md",
+        "sha256": "3e7008be8c7ac362658004301e16d38147af1013937e921d896a943e7bc83d04"
+      },
+      {
+        "path": "evidence/G5/g503-cdc-2026-11-21/host-input-clock-shift/report.md",
+        "sha256": "d9a639d06423683ae09b2b18c848b00d31186e1d5efcd8ad6ff461b80a1d2e8f"
+      },
+      {
+        "path": "evidence/G5/g503-cdc-2026-11-21/host-write-crc-path/report.md",
+        "sha256": "7759654794e0686f3046ac7a03fb66d4f9b1226c5beed3c202128939df92840d"
+      },
+      {
+        "path": "evidence/G5/g503-cdc-2026-11-21/host-output-budget/report.md",
+        "sha256": "14357bba6a4bea5ccbeae7b049d8d979bfefdd3f85d623aff38bdbfb3a226a42"
+      },
+      {
+        "path": "evidence/G5/g503-cdc-2026-11-21/clock-pulse-width/report.md",
+        "sha256": "d56546012f42bcbe795c091a12054fde72ba8309fdc75c92106b0a9226f22061"
+      },
+      {
+        "path": "evidence/G5/g503-cdc-2026-11-21/slot-identity/report.md",
+        "sha256": "32c5e9036af99e395e469ec00fbca47210b59764bf7b3a0fc7a01d2b75bae3fb"
+      },
+      {
+        "path": "evidence/G5/g503-cdc-2026-11-21/host-transaction-lifetime/report.md",
+        "sha256": "7418dacc770786caf27b88d3ba627434c55f27c9aff3623b29ae209be9205d09"
+      },
+      {
+        "path": "evidence/G5/g503-cdc-2026-11-21/host-response-lifetime/report.md",
+        "sha256": "3ef1427d391d054e333d1cc2033c5d8f7f2dd644f29e250a122acd171fd4b2b9"
+      },
+      {
+        "path": "evidence/G5/g503-cdc-2026-11-21/d07-reset-stop-2026-11-21/proposal.md",
+        "sha256": "598bf16900b5f2beea4cf827cf64c9f5d10d9080e55946ab10c787784db22a49"
+      },
+      {
+        "path": "evidence/G5/g503-cdc-2026-11-21/mapped-reset/report.md",
+        "sha256": "187a94308d7713099fd8dd0e0e1871b20bf9b60b4b1ce29c7a837cd50afc0b65"
+      }
+    ],
+    "contract": {
+      "path": "docs/interfaces.md",
+      "sha256": "fce995ade0b95fd6f4be451c90ac5a6d2fa5d7d698165d4e3f5af46393976ad3"
+    }
+  },
+  "checks": [
+    {
+      "check": "B17 seven-file set byte-identical to freeze manifest",
+      "argv": "python3 hashlib.sha256 per file vs freeze-manifest.json sets.rtl_and_reviewed_semantics.files",
+      "exit": 0,
+      "verdict": "all 7 match",
+      "evidence": "sources.b17_rtl_seven_file_set"
+    },
+    {
+      "check": "g303_nibble_host.sv vs task-expected hash 5d9b29037c153e718d553506e7579ceac16d752f86402f229dcf5d8472181e10",
+      "argv": "python3 hashlib.sha256",
+      "exit": 0,
+      "verdict": "match"
+    },
+    {
+      "check": "decision brief deliverables 1-4 all present in study.md (sections 2-5)",
+      "argv": "document review",
+      "exit": 0,
+      "verdict": "4/4 present"
+    },
+    {
+      "check": "10 ns input-setup fit of the new 7-bit input boundary",
+      "argv": "not performed (no STA authority in study scope)",
+      "exit": null,
+      "verdict": "unmeasured - neither pass nor fail claimed; deferred to go/no-go check 1 (study.md section 5)"
+    }
+  ],
+  "deliverables": {
+    "study.md": {
+      "path": "evidence/G5/g503-cdc-2026-11-21/host-receiver-study-2026-11-25/study.md",
+      "sha256": "fc07f3e9c599761f8039659273879bc41ef0a1cf0ed3197f5b9f73f820e1a381",
+      "content": "one paper design (nib_r+accept_r+frame_pending+stop_r, dispatch from latched input one edge later), the four decision-brief deliverables, B17 comparison table (edge schedule/storage/handshake/failure cases), explicit feasibility verdict"
+    },
+    "report.md": {
+      "path": "evidence/G5/g503-cdc-2026-11-21/host-receiver-study-2026-11-25/report.md",
+      "sha256": "bb7a5561845a86adfeb158a1c9e75cc9ff455ec53a8fa7b3777db1cecf067f07",
+      "content": "verdict table, one-line verdict per deliverable, advisor review record, assumptions, blockers"
+    },
+    "tracking-receipt.json": {
+      "path": "evidence/G5/g503-cdc-2026-11-21/host-receiver-study-2026-11-25/tracking-receipt.json",
+      "sha256": "a2e62610b9bf990651bbfbef2ce8664027d75a513b110ac945ba92119d267fd1"
+    }
+  },
+  "status": {
+    "planned": "implementation of the paper design + go/no-go check (study.md section 5) under separate implementation authority",
+    "attempted": "none (no measurement authorized or performed)",
+    "verified": "hashes of all cited sources; cycle-level edge derivation against frozen RTL source lines (paper, not simulation)",
+    "accepted": "nothing - owner review pending"
+  },
+  "advisor_review": {
+    "issues": [
+      "final-position predicate as first written could not identify the final nibble in back-to-back transfer (pre-edge nib_phase=0 at that edge)",
+      "raw STOP coincident with the final response handshake leaves stop_r stale: host completes the handshake while the abort branch fires"
+    ],
+    "resolutions": [
+      "lookahead predicate final_pos(e) = req_accept && parsing && (fbyte==3+f_len) && ((nib_phase==0 && accept_r) || (nib_phase==1 && !accept_r)); edge tables with and without a gap plus the delayed LEN>24 block edge (study.md sections 1.3, 2.6)",
+      "contract reconciliation with explicit host rule (after asserting STOP, do not assume a same-edge START executed; re-issue after release), disclosed one-edge host-visible R_VALID difference, added to go/no-go regression (study.md section 3.5, section 5 check 4)"
+    ],
+    "recorded_as": "unmeasured analysis, not timing closure"
+  },
+  "out_of_scope_not_claimed": [
+    "B17 mapped reset/deselect/STOP defect (D07) - not fixed, not claimed fixed",
+    "installed clock-width/pad/loading/board-skew qualification (REQ-019/REQ-020) - independently open",
+    "UART TX16, P1 retry, Glasgow C3 access, waivers, G5.04 - untouched"
+  ]
+}
