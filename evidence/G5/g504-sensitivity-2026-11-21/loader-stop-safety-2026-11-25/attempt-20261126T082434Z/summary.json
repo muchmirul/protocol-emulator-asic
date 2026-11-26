@@ -1,0 +1,190 @@
+{
+  "date": "2026-11-26T08:24:34Z",
+  "attempt_dir": "attempt-20261126T082434Z",
+  "owner": "g504-loader-stop-safety worker (prime-agent sub-session depth 1, single owner)",
+  "repo": "/home/dev/protocol-emulator-asic-qwen",
+  "baseline_commit": "57c21a7cb1eef068f5973191520fc33b270c0293",
+  "freeze_manifest_sha256": "ca9f768f07dd85534beb9587417f84092f8996d705b84d77f17b331c2bb89f82",
+  "source_sha256": {
+    "g2_ac_pins.sv": "00c2aee19a1d8e23af1893825e36dc217cda977d7ff1d99c5d750587029d19f4",
+    "g2_ac_scalar_decode.sv": "a7c3c95166c83d1dea9d067e2cadf1fdf7cc4369b8b5f895196ae9c62394b7e4",
+    "g2_ac_serial_payload.sv": "647f631c7a39e278e787f81fd95ab49093946767b72924be250293c6135acf84",
+    "g2_c128.sv": "1ff81bd578b7334f0573c4c83f8de8d17367d7932b4acc80924ac247ee89a253",
+    "g2_record_fetch.sv": "197b805d23d834724d05fde53a02679e79c5635fc63e7b20d31e87be57815150",
+    "g303_nibble_host.sv": "5d9b29037c153e718d553506e7579ceac16d752f86402f229dcf5d8472181e10",
+    "tt_um_g3_c128_256.v": "d205a9e07bcdcb10cbcb5b8ca8a1858bf57e0c98105be934d1c06a2e6b26a751"
+  },
+  "bench_sha256": "cbe488e5a866ebb2727bd100eaad10f54579cd00cfb4cb025720faf5c8bbbd6d",
+  "lock": "/home/dev/protocol-emulator-asic-qwen/evidence/G5/native.lock",
+  "mode": "stop-at-first-failure",
+  "results": {
+    "compile": {
+      "argv": [
+        "/home/dev/.local/bin/iverilog",
+        "-g2012",
+        "-s",
+        "tb_loader_stop",
+        "-o",
+        "sources/test.vvp",
+        "tb_loader_stop.sv",
+        "g303_nibble_host.sv",
+        "g2_c128.sv",
+        "g2_record_fetch.sv",
+        "g2_ac_scalar_decode.sv",
+        "g2_ac_serial_payload.sv",
+        "g2_ac_pins.sv",
+        "tt_um_g3_c128_256.v"
+      ],
+      "exit": 0,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "wall_s": 0.033
+    },
+    "case00-A-clean": {
+      "case": 0,
+      "fixture": "A-clean",
+      "argv": [
+        "/home/dev/.local/bin/vvp",
+        "sources/test.vvp",
+        "+CASE=0"
+      ],
+      "exit": 0,
+      "log_sha256": "8272664f852bee20c05c166572bdfa84154c7b038fcfbb2cdec28553d4252998",
+      "wall_s": 2.319
+    },
+    "case01-B-incomplete": {
+      "case": 1,
+      "fixture": "B-incomplete",
+      "argv": [
+        "/home/dev/.local/bin/vvp",
+        "sources/test.vvp",
+        "+CASE=1"
+      ],
+      "exit": 0,
+      "log_sha256": "aa9549715a21a7e23019b646b1e87990e72736744d9f59bc47490b73980fc919",
+      "wall_s": 0.115
+    },
+    "case02-C-badcrc": {
+      "case": 2,
+      "fixture": "C-badcrc",
+      "argv": [
+        "/home/dev/.local/bin/vvp",
+        "sources/test.vvp",
+        "+CASE=2"
+      ],
+      "exit": 0,
+      "log_sha256": "2e0434eb266605c3b0a0833ea98e061f241e38bcd36aacbd3f697cead3b16969",
+      "wall_s": 0.116
+    },
+    "case03-D1-reset-midrun": {
+      "case": 3,
+      "fixture": "D1-reset-midrun",
+      "argv": [
+        "/home/dev/.local/bin/vvp",
+        "sources/test.vvp",
+        "+CASE=3"
+      ],
+      "exit": 0,
+      "log_sha256": "2ece6f30c077afe7b0aa0adfddf583e9f4d775343e4fb0a40f8df264ebb2e970",
+      "wall_s": 0.115
+    },
+    "case04-D2-deselect-midrun": {
+      "case": 4,
+      "fixture": "D2-deselect-midrun",
+      "argv": [
+        "/home/dev/.local/bin/vvp",
+        "sources/test.vvp",
+        "+CASE=4"
+      ],
+      "exit": 0,
+      "log_sha256": "43450139e77439fde15f336b901db33bb16d1d204cac1da4a9d07a3e7dd212f3",
+      "wall_s": 0.115
+    },
+    "case05-D3-reset-after-done": {
+      "case": 5,
+      "fixture": "D3-reset-after-done",
+      "argv": [
+        "/home/dev/.local/bin/vvp",
+        "sources/test.vvp",
+        "+CASE=5"
+      ],
+      "exit": 0,
+      "log_sha256": "d21650850837efa741f0c5d46927665f2c7da0baebb13fd88279d106430ec329",
+      "wall_s": 2.219
+    },
+    "case06-D4-deselect-after-done": {
+      "case": 6,
+      "fixture": "D4-deselect-after-done",
+      "argv": [
+        "/home/dev/.local/bin/vvp",
+        "sources/test.vvp",
+        "+CASE=6"
+      ],
+      "exit": 0,
+      "log_sha256": "daf0f096f24b9268d8ddaa407bee4a71d140e67aaf100df6fcbec98ac7899e5d",
+      "wall_s": 2.169
+    },
+    "case07-D5-stop-midrun": {
+      "case": 7,
+      "fixture": "D5-stop-midrun",
+      "argv": [
+        "/home/dev/.local/bin/vvp",
+        "sources/test.vvp",
+        "+CASE=7"
+      ],
+      "exit": 0,
+      "log_sha256": "93e2bf9a807727b353ea930e72239e18fa038a7a55d497cddf9519913302388f",
+      "wall_s": 0.115
+    },
+    "case08-E1-start-empty": {
+      "case": 8,
+      "fixture": "E1-start-empty",
+      "argv": [
+        "/home/dev/.local/bin/vvp",
+        "sources/test.vvp",
+        "+CASE=8"
+      ],
+      "exit": 0,
+      "log_sha256": "bff10c9bc6b5ecdddb43edaa0844c1b8d71b40bd80d51539c82e8b1a4593b7a7",
+      "wall_s": 0.033
+    },
+    "case09-E2-arm-empty": {
+      "case": 9,
+      "fixture": "E2-arm-empty",
+      "argv": [
+        "/home/dev/.local/bin/vvp",
+        "sources/test.vvp",
+        "+CASE=9"
+      ],
+      "exit": 0,
+      "log_sha256": "2420eeb61f338f5ab6122330b314e0d241c17c0a71f91ff7a5a58a735680ae1e",
+      "wall_s": 0.033
+    },
+    "case10-E3-start-after-fault": {
+      "case": 10,
+      "fixture": "E3-start-after-fault",
+      "argv": [
+        "/home/dev/.local/bin/vvp",
+        "sources/test.vvp",
+        "+CASE=10"
+      ],
+      "exit": 0,
+      "log_sha256": "3cd2d3a558500455a1391c6aada18221ec3fb6ba6d0bdbde53743ea8fe02dd06",
+      "wall_s": 0.065
+    },
+    "case11-E4-start-after-recover": {
+      "case": 11,
+      "fixture": "E4-start-after-recover",
+      "argv": [
+        "/home/dev/.local/bin/vvp",
+        "sources/test.vvp",
+        "+CASE=11"
+      ],
+      "exit": 0,
+      "log_sha256": "79d57adf561ded0660236a0dd74e1006a059d1c550f34bb5f88c7420f66212b1",
+      "wall_s": 0.115
+    }
+  },
+  "cases_not_run": [],
+  "first_failure": null,
+  "lock_waits": 0
+}

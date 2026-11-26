@@ -1,0 +1,50 @@
+{
+  "fixture": "C-badcrc",
+  "description": "Complete row with wrong rolling image CRC: all 256 bytes written but one data byte (index 100) corrupted so the loader's rolling CRC (0x248a) != declared CRC (0x03d6) -> IMGCRCE -> FAULT; no execution, no OE.",
+  "image": "image-corrupt.bin (clean image with byte[100] XOR 0xFF)",
+  "declared_len": 256,
+  "declared_crc": "0x03d6",
+  "computed_rolling_crc": "0x248a",
+  "corrupt_byte_index": 100,
+  "sequence": [
+    "DISC",
+    "BEGIN(decl 256, crc 03d6)",
+    "WRITE[0..15] (corrupt image)",
+    "COMMIT",
+    "STATUS",
+    "ARM",
+    "START"
+  ],
+  "expect": [
+    {
+      "step": "each WRITE",
+      "response_status": "OK(0x00)",
+      "note": "WRITE checks bounds only, not image CRC"
+    },
+    {
+      "step": "COMMIT",
+      "response_status": "IMGCRCE(0x08)",
+      "host_state": "FAULT(8)",
+      "image_valid": 0,
+      "sticky": 1,
+      "sticky_reason": "0x08"
+    },
+    {
+      "step": "no execution",
+      "core_running": 0,
+      "oe": "0x00",
+      "out": "0x00",
+      "core_start_pulses": 0
+    },
+    {
+      "step": "ARM after fault",
+      "response_status": "BADSTATE(0x04)"
+    },
+    {
+      "step": "START after fault",
+      "response_status": "BADSTATE(0x04)"
+    }
+  ],
+  "beyond_image_validity": "image-validity-2026-11-21 changes the DECLARED CRC (03d7) over correct bytes. This fixture corrupts a DATA byte so the rolling CRC over written bytes mismatches the (correct) declared CRC - a different invalidation vector, same IMGCRCE/FAULT outcome.",
+  "no_execution": "guaranteed: core never started, OE never asserted"
+}

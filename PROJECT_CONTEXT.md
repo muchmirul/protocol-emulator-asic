@@ -1,6 +1,14 @@
 # Current project context
 
-## Current checkpoint — Worker recovery after model-backend outage; host study qualified (2026-11-25/26)
+## Current checkpoint — G5.04 loader/STOP safety full matrix PASS 12/12 (2026-11-26)
+
+- **Resume from:** `main` @ (loader-scope commit, see work-log 2026-11-26 entry). Frozen B17 remains `57c21a7`.
+- **G5.04 loader/STOP safety (authorized new-HDL-simulation scope):** full directed matrix on frozen B17 — **12/12 PASS** (`attempt-20261126T082434Z`, stop-at-first-failure runner, 0 lock waits). First failure `attempt-20261126T045849Z` (A-clean S_RANGE from a bench shared-loop-integer defect, since fixed) retained unmodified. A-clean DONE(01) run_ticks=29113 RECOVER→EMPTY with monitor positive witness; B INCOMPLETE→FAULT; C IMGCRCE→FAULT; E1–E4 BADSTATE; D1/D2/D5 OE released on 2nd sampled edge (t 61900→61976 ns) — recorded as the known B17/D07 discrepancy (fix owned by D07-v2), not first-edge conformance. Orchestrator re-verified all hashes (7/7 B17 vs freeze manifest, bench, 12 run logs, image CRC 0x03D6, corrupt-byte 0x248A) and applied the advisor's claim-narrowing qualifier (monitor = per-cycle `core_start`/`running`; OE at checkpoints). No RTL changes, no gate-pass claim.
+- **Worker fleet at checkpoint:** g504-loader = scope complete (report + receipt on disk); d07-completion = active (verifying switch s1–s6 replays toward the D07-v2 adoption record); g505-heldout = active (core-semantics analysis); tx16-image = resumed (one image + 1 nominal vector, ≤1 complement); g504-boundary = queued next (held to keep worker load ≤4).
+- **Standing rules (unchanged):** shared non-blocking native lock, 20 s / 512 MiB per invocation, retain first failure, resume from on-disk state, no gate status change beyond owner-authorized dispositions, Notion verified exactly once per record, public qwen branch only via the established sanitized workflow, Glasgow C3 owner-reserved.
+- **Next milestone:** d07-completion adoption record → tx16-image result → g504-boundary scope; per-scope commits + Notion records; sanitized public-branch update after each verified scope.
+
+## Previous checkpoint — Worker recovery after model-backend outage; host study qualified (2026-11-25/26)
 
 - **Resume from:** `main` @ `c09a6a0` (authorization commit). Frozen B17 remains `57c21a7`. Public `qwen/progress-review` at `d7b765b`.
 - **2026-11-25 owner instruction (verbatim):** "i authorize all" — authorizes the five held decisions (G5.03 host receiver study; G5.03 UART TX16; G5.02 D07-v2 **adopt**; G5.04 new-simulation scope for the two carried gaps; G5.05 held-out selection). Recorded at `c09a6a0`.

@@ -1,0 +1,70 @@
+{
+  "date": "2026-11-26T04:58:49Z",
+  "attempt_dir": "attempt-20261126T045849Z",
+  "owner": "g504-loader-stop-safety worker (prime-agent sub-session depth 1, single owner)",
+  "repo": "/home/dev/protocol-emulator-asic-qwen",
+  "baseline_commit": "57c21a7cb1eef068f5973191520fc33b270c0293",
+  "freeze_manifest_sha256": "ca9f768f07dd85534beb9587417f84092f8996d705b84d77f17b331c2bb89f82",
+  "source_sha256": {
+    "g2_ac_pins.sv": "00c2aee19a1d8e23af1893825e36dc217cda977d7ff1d99c5d750587029d19f4",
+    "g2_ac_scalar_decode.sv": "a7c3c95166c83d1dea9d067e2cadf1fdf7cc4369b8b5f895196ae9c62394b7e4",
+    "g2_ac_serial_payload.sv": "647f631c7a39e278e787f81fd95ab49093946767b72924be250293c6135acf84",
+    "g2_c128.sv": "1ff81bd578b7334f0573c4c83f8de8d17367d7932b4acc80924ac247ee89a253",
+    "g2_record_fetch.sv": "197b805d23d834724d05fde53a02679e79c5635fc63e7b20d31e87be57815150",
+    "g303_nibble_host.sv": "5d9b29037c153e718d553506e7579ceac16d752f86402f229dcf5d8472181e10",
+    "tt_um_g3_c128_256.v": "d205a9e07bcdcb10cbcb5b8ca8a1858bf57e0c98105be934d1c06a2e6b26a751"
+  },
+  "bench_sha256": "6cff6e352d9185227834d96d3370270f73f9703c5f6b1f61cdf17fe3933ebaa0",
+  "lock": "/home/dev/protocol-emulator-asic-qwen/evidence/G5/native.lock",
+  "mode": "stop-at-first-failure",
+  "results": {
+    "compile": {
+      "argv": [
+        "/home/dev/.local/bin/iverilog",
+        "-g2012",
+        "-s",
+        "tb_loader_stop",
+        "-o",
+        "sources/test.vvp",
+        "tb_loader_stop.sv",
+        "g303_nibble_host.sv",
+        "g2_c128.sv",
+        "g2_record_fetch.sv",
+        "g2_ac_scalar_decode.sv",
+        "g2_ac_serial_payload.sv",
+        "g2_ac_pins.sv",
+        "tt_um_g3_c128_256.v"
+      ],
+      "exit": 0,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "wall_s": 0.065
+    },
+    "case00-A-clean": {
+      "case": 0,
+      "fixture": "A-clean",
+      "argv": [
+        "/home/dev/.local/bin/vvp",
+        "sources/test.vvp",
+        "+CASE=0"
+      ],
+      "exit": 1,
+      "log_sha256": "2e626bacdf71a04b23a5d946cf5c2d5243815a8db946db476ecef68444ae2115",
+      "wall_s": 0.12
+    }
+  },
+  "cases_not_run": [
+    "B-incomplete",
+    "C-badcrc",
+    "D1-reset-midrun",
+    "D2-deselect-midrun",
+    "D3-reset-after-done",
+    "D4-deselect-after-done",
+    "D5-stop-midrun",
+    "E1-start-empty",
+    "E2-arm-empty",
+    "E3-start-after-fault",
+    "E4-start-after-recover"
+  ],
+  "first_failure": "A-clean",
+  "lock_waits": 0
+}

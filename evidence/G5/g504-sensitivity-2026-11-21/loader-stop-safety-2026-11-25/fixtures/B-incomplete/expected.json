@@ -1,0 +1,45 @@
+{
+  "fixture": "B-incomplete",
+  "description": "Incomplete COMMIT: declare 256, write only 128 bytes (8 rows), COMMIT -> loader traps INCOMPLETE -> FAULT; no fetch, no OE, sticky reason.",
+  "image": "image-prefix.bin (first 128 bytes of clean image); BEGIN declares 256",
+  "declared_len": 256,
+  "written_bytes": 128,
+  "sequence": [
+    "DISC",
+    "BEGIN(decl 256)",
+    "WRITE[0..7] (128 bytes)",
+    "COMMIT",
+    "STATUS",
+    "ARM",
+    "START"
+  ],
+  "expect": [
+    {
+      "step": "COMMIT",
+      "response_status": "INCOMPLETE(0x07)",
+      "host_state": "FAULT(8)",
+      "image_valid": 0,
+      "sticky": 1,
+      "sticky_reason": "0x07"
+    },
+    {
+      "step": "no execution",
+      "core_running": 0,
+      "oe": "0x00",
+      "out": "0x00",
+      "core_start_pulses": 0
+    },
+    {
+      "step": "ARM after fault",
+      "response_status": "BADSTATE(0x04)",
+      "note": "state FAULT != READY/DONE"
+    },
+    {
+      "step": "START after fault",
+      "response_status": "BADSTATE(0x04)",
+      "note": "state FAULT != READY; sticky set"
+    }
+  ],
+  "beyond_f2": "F2 is a clean/mutant trap-control pair (proves trap presence). This fixture reproduces the clean-side incomplete-COMMIT trap on frozen B17 as a directed loader control (no mutant).",
+  "no_execution": "guaranteed: core never started (no core_start), OE never asserted"
+}

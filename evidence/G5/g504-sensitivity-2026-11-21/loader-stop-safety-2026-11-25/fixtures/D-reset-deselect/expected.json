@@ -1,0 +1,37 @@
+{
+  "fixture": "D-reset-deselect",
+  "description": "Invalidation via reset/deselect (and directed physical-STOP observation): load valid image, reach RUN with OE asserted, then invalidate mid-RUN and after RUN; assert safe pin state (OE released, pins idle), no stale commit, no double apply. Records B17 OE-release edge behavior (known D07 discrepancy) with timestamps. Does NOT fix it.",
+  "image": "image/image.bin (valid UART-TX16)",
+  "sub_cases": {
+    "D1_reset_midrun": {
+      "control": "rst_n=0 mid-RUN",
+      "expect_oe_release_edges": "2 (B17 two-edge D07 discrepancy; observed, not fixed)",
+      "safe_state": "host EMPTY(1), image_valid=0, armed=0, sticky=0, core running/done/fault=0 reason=0, oe=0 out=0",
+      "no_double_apply": "keyed START after release -> BADSTATE(0x04), core never runs, OE stays 0"
+    },
+    "D2_deselect_midrun": {
+      "control": "ena=0 mid-RUN",
+      "expect_oe_release_edges": "2 (B17 two-edge D07 discrepancy; observed, not fixed)",
+      "safe_state": "host EMPTY(1), image_valid=0, armed=0, core cleared, oe=0 out=0",
+      "no_double_apply": "keyed START after re-enable -> BADSTATE(0x04), core never runs, OE stays 0"
+    },
+    "D3_reset_after_done": {
+      "control": "rst_n=0 after DONE(01)",
+      "expect_oe_release_edges": "0 (already released: running=0 at DONE)",
+      "safe_state": "host EMPTY(1), image_valid=0, oe=0 out=0"
+    },
+    "D4_deselect_after_done": {
+      "control": "ena=0 after DONE(01)",
+      "expect_oe_release_edges": "0 (already released)",
+      "safe_state": "host EMPTY(1), image_valid=0, oe=0 out=0"
+    },
+    "D5_stop_midrun": {
+      "control": "physical STOP (ui_in[6]=1) mid-RUN [directed observation of the STOP half of the D07 discrepancy]",
+      "expect_oe_release_edges": "2 (B17 two-edge; running drops on 2nd sampled edge, goe not cleared by STOP)",
+      "safe_state": "host STOPPED(7), core running=0 reason=0x03, image_valid=0 armed=0, oe=0 out=0"
+    }
+  },
+  "oe_release_observation": "For each mid-RUN invalidation, count posedges from control assertion to oe==8'h00 and record $time at assert and release. B17 expected: 2 sampled edges (host latches core_clear/core_stop on edge 1, core latches it on edge 2). This is the known G5.03/D07 reset/deselect/STOP OE-release discrepancy, reported as a directed observation with timestamps; not fixed.",
+  "no_stale_commit": "image_valid cleared to 0 and core cleared (running/done/fault=0); the loaded RAM cannot be executed without a fresh load+seal.",
+  "no_double_apply": "after invalidation, a keyed START without reload is rejected BADSTATE and the core does not start."
+}

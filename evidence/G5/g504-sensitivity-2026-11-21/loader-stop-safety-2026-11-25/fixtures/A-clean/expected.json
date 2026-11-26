@@ -1,0 +1,88 @@
+{
+  "fixture": "A-clean",
+  "description": "Valid complete UART-TX16 image: load, seal(COMMIT), ARM, keyed START -> RUN -> DONE(01); safe pins before/after; RECOVER -> EMPTY.",
+  "image": "image/image.bin (256 bytes, crc16 0x03d6)",
+  "declared_len": 256,
+  "entry": 0,
+  "sequence": [
+    "DISC",
+    "BEGIN",
+    "WRITE[0..15]",
+    "COMMIT",
+    "STATUS",
+    "ARM",
+    "STATUS",
+    "START(key C3 3C)",
+    "wait RUN",
+    "wait DONE",
+    "STATUS",
+    "RECOVER",
+    "STATUS"
+  ],
+  "expect": [
+    {
+      "step": "BEGIN",
+      "response_status": "OK(0x00)",
+      "host_state": "LOAD(2)",
+      "image_valid": 0
+    },
+    {
+      "step": "each WRITE",
+      "response_status": "OK(0x00)"
+    },
+    {
+      "step": "COMMIT",
+      "response_status": "OK(0x00)",
+      "host_state": "READY(3)",
+      "image_valid": 1,
+      "accepted": 256
+    },
+    {
+      "step": "ARM",
+      "response_status": "OK(0x00)",
+      "armed": 1,
+      "host_state": "READY(3)"
+    },
+    {
+      "step": "pre-RUN pins",
+      "oe": "0x00",
+      "out": "0x00",
+      "note": "image not running yet; no pin drive"
+    },
+    {
+      "step": "START",
+      "response_status": "OK(0x00)",
+      "key": "C3 3C",
+      "host_state": "RUN(5) after SPEND"
+    },
+    {
+      "step": "RUN witness",
+      "uo_running": 1,
+      "core_running": 1,
+      "oe": "non-zero (pin0 UART TX)"
+    },
+    {
+      "step": "DONE terminal",
+      "host_state": "DONE(6)",
+      "core_done": 1,
+      "core_reason": "0x01",
+      "image_valid": 1,
+      "sticky": 0,
+      "run_ticks": "29113 (retained value)"
+    },
+    {
+      "step": "post-RUN pins",
+      "oe": "0x00",
+      "out": "0x00",
+      "note": "running=0 -> OE released"
+    },
+    {
+      "step": "RECOVER",
+      "response_status": "OK(0x00)",
+      "host_state": "EMPTY(1)",
+      "image_valid": 0,
+      "armed": 0
+    }
+  ],
+  "no_execution": "n/a (valid image executes once)"
+}

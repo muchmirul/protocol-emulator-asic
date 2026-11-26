@@ -1,0 +1,28 @@
+{
+  "fixture": "E-illegal-start",
+  "description": "Illegal start paths with no valid sealed image: keyed START / ARM from EMPTY (BAD_STATE), START after FAULT, START after RECOVER without reload. Assert no fetch, no OE, correct status codes.",
+  "sub_cases": {
+    "E1_start_empty": {
+      "setup": "fresh reset (EMPTY)",
+      "stimulus": "keyed START (C3 3C)",
+      "expect": "response BADSTATE(0x04); core running=0, oe=0, no core_start; host stays EMPTY(1)"
+    },
+    "E2_arm_empty": {
+      "setup": "fresh reset (EMPTY)",
+      "stimulus": "ARM (16 TX, 16 RX)",
+      "expect": "response BADSTATE(0x04); armed=0; core running=0, oe=0; host stays EMPTY(1)"
+    },
+    "E3_start_after_fault": {
+      "setup": "load 128/256 then COMMIT -> INCOMPLETE FAULT (sticky 0x07)",
+      "stimulus": "keyed START (C3 3C)",
+      "expect": "response BADSTATE(0x04); state FAULT(8) retained; core running=0, oe=0; sticky retained"
+    },
+    "E4_start_after_recover": {
+      "setup": "load valid image -> READY, then RECOVER -> EMPTY",
+      "stimulus": "keyed START (C3 3C)",
+      "expect": "response BADSTATE(0x04); state EMPTY(1); image_valid=0; core running=0, oe=0; no fetch"
+    }
+  },
+  "no_execution": "guaranteed for all: core never starts (no core_start pulse), OE never asserted, pins idle",
+  "status_code": "BAD_STATE(0x04) in all four: START requires state==READY && armed; ARM requires state in {READY,DONE} && image_valid"
+}
