@@ -153,17 +153,22 @@
   "deliverables": {
     "study.md": {
       "path": "evidence/G5/g503-cdc-2026-11-21/host-receiver-study-2026-11-25/study.md",
-      "sha256": "fc07f3e9c599761f8039659273879bc41ef0a1cf0ed3197f5b9f73f820e1a381",
+      "sha256": "b760c1e41092cbfe2ddf0a2469a48920987bce354edeeef1a6d1903ff4a465c7",
       "content": "one paper design (nib_r+accept_r+frame_pending+stop_r, dispatch from latched input one edge later), the four decision-brief deliverables, B17 comparison table (edge schedule/storage/handshake/failure cases), explicit feasibility verdict"
     },
     "report.md": {
       "path": "evidence/G5/g503-cdc-2026-11-21/host-receiver-study-2026-11-25/report.md",
-      "sha256": "bb7a5561845a86adfeb158a1c9e75cc9ff455ec53a8fa7b3777db1cecf067f07",
+      "sha256": "614e18ee30a2d543e0b99fa02f634bd6641318e75b4275a11083bc23fea13ab8",
       "content": "verdict table, one-line verdict per deliverable, advisor review record, assumptions, blockers"
     },
     "tracking-receipt.json": {
       "path": "evidence/G5/g503-cdc-2026-11-21/host-receiver-study-2026-11-25/tracking-receipt.json",
-      "sha256": "a2e62610b9bf990651bbfbef2ce8664027d75a513b110ac945ba92119d267fd1"
+      "sha256": "21e332138a1eba823797468e0df2d311ca7a21ec2b0d31b8b913806bf0389e0f"
+    },
+    "verdict-qualified-2026-11-25.md": {
+      "path": "evidence/G5/g503-cdc-2026-11-21/host-receiver-study-2026-11-25/verdict-qualified-2026-11-25.md",
+      "sha256": "03ab5d007e4f978629e01b980a7bc0d158819add4d71353b1ea0cd95a8351871",
+      "content": "canonical qualified paper result (supersedes the draft section 7 'contract-conformant' verdict); added by the orchestrator on 2026-11-26 per advisor review"
     }
   },
   "status": {
@@ -187,5 +192,10 @@
     "B17 mapped reset/deselect/STOP defect (D07) - not fixed, not claimed fixed",
     "installed clock-width/pad/loading/board-skew qualification (REQ-019/REQ-020) - independently open",
     "UART TX16, P1 retry, Glasgow C3 access, waivers, G5.04 - untouched"
-  ]
+  ],
+  "receipt_repair": {
+    "date": "2026-11-26",
+    "reason": "orchestrator supersession banners were appended to study.md and report.md after this receipt was written, staleing the two deliverable hashes and the self-hash",
+    "method": "verified on-disk sha256 of study.md and report.md (values as reported by the host-receiver-study worker and independently recomputed), updated the deliverable entries, added the verdict file entry, then set the self-hash to the sha256 of the receipt text after those updates and before the self-hash field write; pre-update receipt hash b5745eb30144fdcc352208a59ff18b4fefec6320524d5f2df7385b63f405fca9 used as the anchor"
+  }
 }
