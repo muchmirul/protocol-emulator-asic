@@ -2911,3 +2911,9 @@ Across 45 saved B17 addressed cases, all 1,866 SCL releases coincided with line 
 ## 2026-11-26T13:52:22Z — Local evidence and Notion reconciliation (in flight)
 
 Owner requested recent progress committed locally and recorded via Notion MCP. Stage the verified G5.04 per-case records omitted by the global `runs` ignore rule and reconcile exposed, unrecorded compaction/refinement history. Do not duplicate the verified G5.04 result. No new simulation, gate change, remote push, or FPGA access.
+
+## 2026-11-26T13:53:56Z — Local evidence and Notion reconciliation complete
+
+Local commit `32c6dd8` preserves the 39 per-case files omitted by the global `runs` ignore rule: log, exit, and wall records for the retained failure and the 12 passing fixtures. Verified each log SHA-256, exit code, and wall value against its attempt summary; no simulation rerun. The authoritative claim is the scoped report in `dded980`: no sampled `core_start`/`running` in monitored windows, OE checked at checkpoints, `fetch_accept` not monitored. The known second-edge release discrepancy and gate status are unchanged.
+
+Appended the safe reconciliation to the linked Notion event journal via MCP and read it back once: one section, all 47 stable IDs present once, and the archive commit reference verified. The G5.04 task result was already verified once and was not reposted. See `evidence/tracking/g504-loader-reconciliation-2026-11-26/verification.json`. No remote push or FPGA access; no constants changed. The other four work packages have no new deliverable directories at this checkpoint.
