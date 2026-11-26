@@ -2907,3 +2907,7 @@ Across 45 saved B17 addressed cases, all 1,866 SCL releases coincided with line 
 **Evidence:** `evidence/G5/g504-sensitivity-2026-11-21/loader-stop-safety-2026-11-25/` — report.md, tracking-receipt.json, tb_loader_stop.sv, run.py, image/, fixtures/{A-clean,B-incomplete,C-badcrc,D-reset-deselect,E-illegal-start}/, attempt-20261126T045849Z/ (retained first failure), attempt-20261126T082434Z/ (passing launch: per-case run.log/.exit/.wall + summary.json).
 
 **Notion:** scoped record appended to the G5.04 Notion task page (3f8c71b6018381ed88bbf2b4e737bf80) by this session, read back exactly once (see next entry). **Public:** sanitized `qwen/progress-review` update to follow in the established workflow.
+
+## 2026-11-26T13:52:22Z — Local evidence and Notion reconciliation (in flight)
+
+Owner requested recent progress committed locally and recorded via Notion MCP. Stage the verified G5.04 per-case records omitted by the global `runs` ignore rule and reconcile exposed, unrecorded compaction/refinement history. Do not duplicate the verified G5.04 result. No new simulation, gate change, remote push, or FPGA access.

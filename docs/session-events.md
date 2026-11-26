@@ -2020,3 +2020,5 @@ Across 45 saved B17 addressed cases, all 1,866 SCL releases coincided with line 
 2026-11-24T00:36:08Z — Milestone restart workflow at `a85652e`: preparing a project-scoped preference refinement for the owner’s checkpoint, context-warning and ask-once rule; application not verified. No compaction requested.
 
 2026-11-24T00:36:34.054Z — Milestone workflow refinement notice `65883259` in recovered session. The notice reports creation of `asic-qwen-milestone-restart-workflow` for `/home/dev/protocol-emulator-asic-qwen` only (restart checkpoints, context warnings and ask-once approvals). Evidence is the observed notice; no technical work or approval. Request and tracker readback: `08ddb69` / `6fdaa47`.
+
+2026-11-26T13:52:22Z — 23 observed compactions and 12 paired local refinements (47 stable source records). Bookkeeping only; no new technical result, approval, or gate change. See [dated event reconciliation](../evidence/tracking/g504-loader-reconciliation-2026-11-26/session-events.md) for source lines, stable IDs and retained outcomes; return to the open work packages after the tracking checkpoint.
