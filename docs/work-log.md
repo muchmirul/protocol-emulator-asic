@@ -2917,3 +2917,13 @@ Owner requested recent progress committed locally and recorded via Notion MCP. S
 Local commit `32c6dd8` preserves the 39 per-case files omitted by the global `runs` ignore rule: log, exit, and wall records for the retained failure and the 12 passing fixtures. Verified each log SHA-256, exit code, and wall value against its attempt summary; no simulation rerun. The authoritative claim is the scoped report in `dded980`: no sampled `core_start`/`running` in monitored windows, OE checked at checkpoints, `fetch_accept` not monitored. The known second-edge release discrepancy and gate status are unchanged.
 
 Appended the safe reconciliation to the linked Notion event journal via MCP and read it back once: one section, all 47 stable IDs present once, and the archive commit reference verified. The G5.04 task result was already verified once and was not reposted. See `evidence/tracking/g504-loader-reconciliation-2026-11-26/verification.json`. No remote push or FPGA access; no constants changed. The other four work packages have no new deliverable directories at this checkpoint.
+
+## 2026-11-30 — Third model-backend outage (2026-11-29 ~12:21 UTC) and full recovery of the four open work packages
+
+**Event (actual):** all three active worker sessions (d07-completion, tx16-image, g505-heldout) received repeated 'Connection error' failures at 2026-11-29T12:21:24–12:21:39Z and stalled; g504-boundary remained at the first outage (2026-11-26). This was a model-backend failure, not process death and not a result failure; no new on-disk artifacts were produced between 2026-11-26 and 2026-11-29, and the per-scope not-run/unverified statuses stood. The local llama server (tunneled endpoint 127.0.0.1:8080) was verified up on 2026-11-30.
+
+**Progress made before the third outage (2026-11-29, ~30 min of work, in transcripts, no artifacts yet):** d07-completion — interrupted-fixture audit clean (6/6 verdict pass=true, request/reply CRCs OK, 23/23 input hashes verified), then run.log verification in flight; tx16-image — deep in TX16 `reject_reason` semantics (data_rx_full 0x17, data_tx_empty 0x16, pin_policy/start-policy); g505-heldout — no new work beyond the 2026-11-26 core-semantics phase.
+
+**Recovery (2026-11-30):** resumed all four open packages one at a time from on-disk state (d07-completion, tx16-image, g505-heldout, g504-boundary); d07 and tx16 confirmed active within ~5 min (transcripts growing, backend stable). Standing resume discipline unchanged: resume from on-disk state, append-only, no duplicated artifacts, shared non-blocking lock for native runs, retain first failure.
+
+**No gate status change. No simulation result is claimed from this entry.**
