@@ -85,11 +85,11 @@
   "artifacts": {
     "candidate-analysis.md": {
       "path": "/home/dev/protocol-emulator-asic-qwen/evidence/G5/g505-held-out-2026-11-25/candidate-analysis.md",
-      "sha256": "080ce47e94b74677f264ac5d5f2aa05fd8a20ba3a9dd53a1aa2dce2901569d91"
+      "sha256": "3ac406cac95f148b01f4160269266453e871483210af43b1ece6cc86fb1a1175"
     },
     "selection.md": {
       "path": "/home/dev/protocol-emulator-asic-qwen/evidence/G5/g505-held-out-2026-11-25/selection.md",
-      "sha256": "28df96afba2a46440d0ace48b28bea5adbd11b5fdd3b0a9144272e431a923d82"
+      "sha256": "c43babf68bd775c3b5a64e334207b2e9ebf09cf0e02c191e5e1163465a90f7d7"
     },
     "tracking-receipt.json": {
       "path": "/home/dev/protocol-emulator-asic-qwen/evidence/G5/g505-held-out-2026-11-25/tracking-receipt.json",
@@ -115,7 +115,7 @@
   "selection": {
     "selected_protocol": "1-Wire (Dallas/Maxim single-wire, DS18B20/DS24xx family)",
     "case": "single-RUN bidirectional: reset (700 \u00b5s) + bounded presence handshake (two WAITs: start-Low / end-High, each limit-bounded) + 2 command bytes TX (0xCC Skip ROM, 0xBE Read Scratchpad) + 9 response bytes RX (scratchpad, byte 8 = CRC8 over 0-7)",
-    "row_budget": "\u224815 functional rows (structural estimate) + 1 NOP pad = 16 (image maximum); not confirmed by an assembled image",
+    "row_budget": "16 functional rows = the full 16-row image (structural estimate), NO pad row remains. The TCLEAR row (row 5) that disarms the RUN-WIDE LIMITABS consumed the nominal NOP pad. Not confirmed by an assembled image; final count after assembly.",
     "tick_budget_nominal": "\u2248235,000 ticks (+ \u2248285 row overhead) vs 2,000,000-tick (100 ms) watchdog; ~8x margin; proposal (timing source TO-PIN)",
     "alternatives_ready": [
       "PS/2 (organizer-named; fixed-command + read; parity limitation)",
@@ -125,7 +125,25 @@
       "USB (low-speed)",
       "10 Mbit Ethernet"
     ],
-    "status": "PROVISIONAL (pending owner ratification of the specific choice)"
+    "status": "PROVISIONAL (pending owner ratification of the specific choice)",
+    "program_rows": [
+      "0 ROUTE (uio0 mode2 active)",
+      "1 LIMITABS (5'h11) L=40000t (2ms), limit_valid=1 \u2014 RUN-WIDE backstop for presence WAITs",
+      "2 PHASE Reset (P0 700us Low, P1 release)",
+      "3 WAIT presence-start (obs[uio0]==0, stable 200t), bounded by row-1 limit; no slave -> 0x11",
+      "4 WAIT presence-end (obs[uio0]==1, stable 200t), bounded by row-1 limit; stuck slave -> 0x11",
+      "5 TCLEAR (5'h13, arg[1]=1) \u2014 clear limit_valid, DISARM the RUN-WIDE row-1 limit (blocker fix)",
+      "6 LSET L1=2",
+      "7 BYTE tx",
+      "8 PHASE write (rep7, 8 slots 120us)",
+      "9 LOOP L1 (alt->7)",
+      "10 LSET L1=9",
+      "11 LIT arm collect",
+      "12 PHASE read (rep7, 8 slots 120us, sample 20us)",
+      "13 BYTE push+rearm",
+      "14 LOOP L1 (alt->12)",
+      "15 END reason=0x01 (last row, no pad)"
+    ]
   },
   "limitations": [
     "Expressibility/row/tick budgets are structural estimates from the frozen-core primitive model cross-checked against G4 goldens; not confirmed by an assembled image or native run (implementation phase must).",
@@ -164,9 +182,34 @@
     "note": "DS18B20 command codes; to be confirmed against the pinned datasheet in the implementation phase."
   },
   "advisor_review": {
-    "date": "2026-11-30",
-    "reviewer": "owner advisor 'fpga chip js'",
-    "outcome": "selection reasonable; sketch corrected on 5 items (BADPIN release encoding, timing source TO-PIN + bounded-pulse WAIT, 0xBE=Read Scratchpad, 14->\u224815-row estimate, PROVISIONAL authorization)",
-    "still_analysis_only": true
+    "round1": {
+      "date": "2026-11-30",
+      "reviewer": "owner advisor 'fpga chip js'",
+      "outcome": "selection reasonable; sketch corrected on 5 items (BADPIN release encoding, timing source TO-PIN + bounded-pulse WAIT, 0xBE=Read Scratchpad, 14->~15-row estimate, PROVISIONAL authorization)"
+    },
+    "round2": {
+      "date": "2026-11-30",
+      "reviewer": "owner advisor 'fpga chip js'",
+      "outcome": "found CONCRETE IMPLEMENTATION BLOCKER: LIMITABS is RUN-WIDE and not cleared by successful WAITs -> the 2 ms backstop would fault 0x11 in the positive run. Fixed with a TCLEAR (arg[1]=1) row after the presence handshake (consumed the pad -> 16 functional rows, no pad). Added two explicit limitations (120 us slot = its own max, no margin; 20 us sample TO-PIN/unqualified). RTL claims independently verified by the advisor against freeze-hash-matching g2_c128.sv and re-verified here."
+    },
+    "still_analysis_only": true,
+    "still_provisional": true
+  },
+  "limitabs_semantics": {
+    "op": "LIMITABS = 5'h11 (sets L, limit_valid=1); LIMITEVT = 5'h12 (L = E + arg); TCLEAR = 5'h13 (arg[0]->due_valid, arg[1]->limit_valid)",
+    "run_wide": "The limit faults 0x11 whenever running && limit_valid && Now>=L (g2_c128.sv:358-360) \u2014 NOT only while a WAIT is held. A successful WAIT (5'h14, g2_c128.sv:405-409) does NOT clear limit_valid; only TCLEAR 5'h13 with arg[1]=1 does (g2_c128.sv:404).",
+    "blocker": "Without a disarm, the 40,000-tick (2 ms) LIMITABS would fault 0x11 at 2 ms even in the ~235,000-tick positive run.",
+    "fix": "Row 5 = TCLEAR (arg[1]=1) immediately after the successful presence handshake (WAIT #4) clears limit_valid and disarms the RUN-WIDE limit before the command bytes. Consumes the nominal NOP pad -> 16 functional rows, no pad.",
+    "why_i2c_goldens_differ": "G4.03 I2C goldens use the same single-LIMITABS pattern (e.g. 100,000t); their positive runs end BEFORE the limit, so they need no explicit TCLEAR. This longer bidirectional run does."
+  },
+  "explicit_limitations": [
+    "1) The draft 120 us slot is EXACTLY its own quoted max (60-120 us 1-Wire window): NO slow-clock or inter-byte overhead margin. Consecutive slots are back-to-back with only ~19-tick row overhead between bytes; the \u00b1100 ppm analysis assumes the nominal 20 MHz clock. A slower clock or added per-byte overhead would push the slot >120 us, out of window. Limitation of the draft sketch; resolve in the implementation phase against the pinned source (which may specify a slower nominal slot).",
+    "2) The 20 us read sample (and 10 us write-1 low pulse) are NOT qualified against a pinned manufacturer source (TO-PIN). They are proposals from the standard 1-Wire windows; until the DS18B20 datasheet is fetched/extracted/hash-pinned, the read/write data-integrity margins are unqualified and the \u00b1100 ppm analysis is only as strong as the source it quotes."
+  ],
+  "integrity_event": {
+    "date": "2026-12-01",
+    "event": "candidate-analysis.md found truncated to 0 bytes (mtime 13:35) at the start of advisor round 2, after the parent had committed the round-1 version.",
+    "recovery": "Restored verbatim from the parent's commit f2df527 ('G5.05 held-out protocol selection: provisional 1-Wire package'), then re-applied the round-2 row-count update (\u224815 -> 16 functional rows, TCLEAR row). No analysis content was lost.",
+    "note": "Flagged to the parent for the work-log/session-events record. The on-disk 0-byte state was not created by this worker's round-2 edits (which touched only selection.md and tracking-receipt.json)."
   }
 }

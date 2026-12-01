@@ -125,7 +125,7 @@ as the principal risk (§5) with PS/2 and JTAG held as ready re-selection altern
 - All other `uio` pins unused (released, High via pull-up) — post-run pin-release check
   expects `oe=0, raw=11111111`.
 
-### 3.2 Program structure (≈15 functional rows ≤ 16 — **estimate**, §5 risk 3)
+### 3.2 Program structure (16 functional rows = 16 — **estimate**, no pad row remains; §5 risk 3)
 One RUN, one 256-byte/16-row image, entry row 0. Direction: master writes 2 command
 bytes (0xCC skip-ROM + 0xBE read-scratchpad), reads 9 response bytes (peer scratchpad
 preloaded with a known 9-byte pattern, byte 8 = CRC8 over bytes 0–7).
@@ -133,26 +133,29 @@ preloaded with a known 9-byte pattern, byte 8 = CRC8 over bytes 0–7).
 | Row | Kind | Content (sketch) |
 |---|---|---|
 | 0 | SCALAR | ROUTE: pin=`uio0`, mode 2 (open-drain), active (re-activated per write phase) |
-| 1 | SCALAR | LIMITABS ≈ 40,000 ticks (2 ms) — backstop bound for the presence WAITs (well under the 2,000,000-tick watchdog; per-WAIT bound discussion in §3.4) |
+| 1 | SCALAR | LIMITABS (op `5'h11`) L = 40,000 ticks (2 ms), `limit_valid=1` — backstop bound for the presence WAITs (well under the 2,000,000-tick watchdog). **RUN-WIDE** (see §3.4 LIMITABS semantics); must be disarmed by row 5 before the command bytes |
 | 2 | PHASE | **Reset**: P0 {duration 14,000 (700 µs), pin_cmd=Low}, P1 {duration 1, pin_cmd=release} |
 | 3 | SCALAR | WAIT cond=observed[`uio0`]==0 (presence start = Low), stable_ticks=200 (10 µs debounce), bounded by row-1 limit ⇒ detects the bounded presence pulse; **no slave ⇒ limit expiry ⇒ fault 0x11** (negative, §3.4) |
 | 4 | SCALAR | WAIT cond=observed[`uio0`]==1 (presence end = High, slave released), stable_ticks=200, bounded by row-1 limit ⇒ waits out the 60–240 µs pulse; **stuck slave ⇒ limit expiry ⇒ fault 0x11** |
-| 5 | SCALAR | LSET L1 = 2 (write byte count) |
-| 6 | BYTE | load_kind=TX byte (TX_REQ+TX_LOAD), collect=0, drive_after=0 |
-| 7 | PHASE | **Write byte** (rep=7 ⇒ 16 phases = 8 slots of 120 µs): P0 {200 (10 µs), pin_cmd=Low}, P1 {2,200 (110 µs), route_cmd=activate, drive_at=0 (latch bit), sample_mode=shift-0 (advance TX bit, LSB-first)} |
-| 8 | SCALAR | LOOP L1 (alt→row 6, next→row 9) |
-| 9 | SCALAR | LSET L1 = 9 (read byte count) |
-| 10 | SCALAR | LIT_LOAD 0, collect=1 (arm RX collect for first read byte) |
-| 11 | PHASE | **Read byte** (rep=7 ⇒ 16 phases = 8 slots of 120 µs): P0 {200 (10 µs), pin_cmd=Low (kills route)}, P1 {2,200 (110 µs), pin_cmd=release, sample_at=200 (20 µs into slot), sample_mode=capture+shift of observed[`uio0`], LSB-first} |
-| 12 | BYTE | push_rx=1 + load_kind=literal 0 collect=1 (push completed byte to RX FIFO **and** re-arm collect) |
-| 13 | SCALAR | LOOP L1 (alt→row 11, next→row 14) |
-| 14 | SCALAR | END reason=0x01 (normal) |
-| 15 | SCALAR | NOP padding (image is fixed 16 rows) |
+| 5 | SCALAR | **TCLEAR (op `5'h13`), arg[1]=1** (clear `limit_valid`; arg[0]=0 leaves `due_valid`, already 0) — **disarms the RUN-WIDE row-1 limit** after the successful presence handshake, so it cannot fault the ~235 k-tick positive run at 2 ms (§3.4) |
+| 6 | SCALAR | LSET L1 = 2 (write byte count) |
+| 7 | BYTE | load_kind=TX byte (TX_REQ+TX_LOAD), collect=0, drive_after=0 |
+| 8 | PHASE | **Write byte** (rep=7 ⇒ 16 phases = 8 slots of 120 µs): P0 {200 (10 µs), pin_cmd=Low}, P1 {2,200 (110 µs), route_cmd=activate, drive_at=0 (latch bit), sample_mode=shift-0 (advance TX bit, LSB-first)} |
+| 9 | SCALAR | LOOP L1 (alt→row 7, next→row 10) |
+| 10 | SCALAR | LSET L1 = 9 (read byte count) |
+| 11 | SCALAR | LIT_LOAD 0, collect=1 (arm RX collect for first read byte) |
+| 12 | PHASE | **Read byte** (rep=7 ⇒ 16 phases = 8 slots of 120 µs): P0 {200 (10 µs), pin_cmd=Low (kills route)}, P1 {2,200 (110 µs), pin_cmd=release, sample_at=200 (20 µs into slot), sample_mode=capture+shift of observed[`uio0`], LSB-first} |
+| 13 | BYTE | push_rx=1 + load_kind=literal 0 collect=1 (push completed byte to RX FIFO **and** re-arm collect) |
+| 14 | SCALAR | LOOP L1 (alt→row 12, next→row 15) |
+| 15 | SCALAR | END reason=0x01 (normal) — last row; **no NOP pad remains** (the TCLEAR row consumed the nominal pad) |
 
-The ≈15 functional rows are a **structural estimate** from the core's primitive model
-cross-checked against the G4 goldens — **not** confirmed by an assembled image. The
-implementation phase must confirm the row count ≤ 16, the `next`/`alt` 4-bit
-reachability, and the tick budget by actual assembly before any pass claim.
+The 16 functional rows are a **structural estimate** from the core's primitive model
+cross-checked against the G4 goldens — **not** confirmed by an assembled image, and they
+**fill the entire 16-row image (no spare row)**. The implementation phase must confirm the
+row count ≤ 16, the `next`/`alt` 4-bit reachability, and the tick budget by actual
+assembly before any pass claim. Because the image is full, there is **no room** for the
+tight per-WAIT bound refinement (which would need +2 rows → 18 > 16, §3.4); a fast
+negative fault would require a single-direction case (which has row room) or re-selection.
 
 Loop semantics: `LSET L1=N` runs the body N times (frozen RTL `g2_ac_scalar_decode.sv`:
 `successor=(old_loop>1)?branch:next`, counter decremented on fire; matches G4 goldens
@@ -200,10 +203,10 @@ row-overhead and recovery margins are absorbed by the window slack (analysis bel
 | Write-1 master low pulse | 1–15 µs | 10 µs (near-center) | 200 | +9 µs above min, −5 µs below max |
 | Read sample point | 15–25 µs | 20 µs (center) | 400 (200 into P1) | +5 µs above min, −5 µs below max |
 | Per byte (8 slots) | — | 960 µs | 19,200 | — |
-| **Total RUN (positive, worst)** | — | reset 700 µs + presence ≤500 µs + 11 bytes × 960 µs + row overhead | ≈ 235,000 (+ ≈ 285) | ✓ « 2,000,000 (100 ms), ~8× margin |
+| **Total RUN (positive, worst)** | — | reset 700 µs + presence ≤500 µs + 11 bytes × 960 µs + row overhead (16 rows) | ≈ 235,000 (+ ≈ 300) | ✓ « 2,000,000 (100 ms), ~8× margin |
 | TX bytes | — | 2 | — | ✓ ≤ 16 |
 | RX bytes | — | 9 | — | ✓ ≤ 16 |
-| Image rows | — | ≈15 functional (estimate) + 1 pad = 16 | — | ✓ = 16 max |
+| Image rows | — | 16 functional (estimate) = 16, **no pad** | — | ✓ = 16 max (image full) |
 
 **Margin analysis (±100 ppm, row overhead, recovery).**
 - **±100 ppm.** At 20 MHz, 100 ppm = 1 tick per 50 µs. In the *simulation* the TB slave
@@ -242,18 +245,45 @@ duration). Two WAITs detect the start and the end, each bounded by the row-1 lim
   immediately after the presence; starting them while the slave still holds the presence
   Low would desynchronize the slave's slot state machine (and mask the master's Low for a
   write-0 first bit). WAIT #4 guarantees both sides are in the command phase.
-- **Limit mechanism (G4-consistent, with a noted refinement).** The G4.03 I2C goldens
-  bound their WAIT with a single global `LIMITABS` (e.g. 100,000 ticks) — the pattern used
-  here (row 1, 40,000-tick backstop). This bounds the *negative-case* fault to the
-  backstop (≈2 ms), not to the ~300 µs pulse duration. A *tight* per-WAIT bound (so a
-  no-presence fault lands at ≈300 µs) is the correct refinement: stamp a row
-  (`stamp=1` ⇒ `E=Now`) then `LIMITEVT(N)` (`timer_target = E + N`) before each WAIT.
-  That costs **+2 rows** (one stamp + one LIMITEVT per WAIT beyond the first), pushing the
-  bidirectional case to **17 rows > 16** — so it is **not** in the selected 16-row case.
-  It is an implementation-phase option if a fast negative fault is required (or drop to a
-  single-direction case, which has row room). Marked as a refinement, not a defect: the
-  global-backstop design is correct (it does fault, bounded, and the positive case is
-  unaffected).
+- **LIMITABS semantics (RUN-WIDE) and the TCLEAR disarm (blocker fix).** LIMITABS (op
+  `5'h11`) sets `L` and `limit_valid=1` (`g2_c128.sv:402–403`). The limit is **RUN-WIDE**:
+  it faults `0x11` whenever `running && limit_valid && Now >= L`
+  (`g2_c128.sv:358–360`) — **not** only while a WAIT is held. A successful WAIT does
+  **not** clear `limit_valid` (the `5'h14` path, `g2_c128.sv:405–409`, only updates
+  `wait_seen`/`wait_count`); only **TCLEAR** (op `5'h13`) with `arg[1]=1` clears it
+  (`g2_c128.sv:404`). **Consequence (the blocker):** without a disarm, the row-1
+  40,000-tick (2 ms) limit would fault `0x11` at 2 ms **even in the ~235 k-tick positive
+  run** (which runs well past 2 ms). **Fix:** row 5 is a **TCLEAR (`arg[1]=1`)**
+  immediately after the successful presence handshake (WAIT #4), which clears
+  `limit_valid` and disarms the run-wide limit before the command bytes run. This
+  consumes the nominal NOP pad row, so the image is now **16 functional rows with no
+  spare** (§3.2). (The G4.03 I2C goldens use the same single-`LIMITABS`-bounds-the-WAIT
+  pattern, e.g. 100,000 ticks; their positive runs end *before* the limit, so they need
+  no explicit TCLEAR — our longer bidirectional run does.) A *tight* per-WAIT bound
+  (no-presence fault at ≈300 µs) remains the correct refinement — stamp (`stamp=1` ⇒
+  `E=Now`) then `LIMITEVT(N)` (`L = E + N`) before each WAIT — but that costs **+2 rows →
+  18 > 16** and is **not** in the selected (full) 16-row case; it would need a
+  single-direction case (which has row room) or re-selection.
+
+**Explicit limitations (carried in the package, not footnotes).**
+1. **The draft 120 µs slot is EXACTLY its own quoted max — no slow-clock or
+   inter-byte overhead margin.** The slot is set to the 120 µs maximum of the 60–120 µs
+   1-Wire window. Because the slot is the *maximum*, there is **no downward margin**
+   against a slow core clock, and because consecutive slots back-to-back with only the
+   ~19-tick row overhead between bytes, there is **no inter-byte recovery margin** baked
+   into the slot itself. The ±100 ppm analysis in this section assumes the nominal 20 MHz
+   clock; a slower clock (or added per-byte overhead) would push the slot above 120 µs,
+   out of the 1-Wire window. This is a **limitation of the draft sketch**, to be resolved
+   by the implementation phase against the pinned timing source (which may specify a
+   slower nominal slot, e.g. 60 µs, with different margins).
+2. **The 20 µs read sample point is NOT qualified against a pinned manufacturer source
+   (TO-PIN).** The 20 µs read sample (center of the 15–25 µs window) and the 10 µs
+   write-1 low pulse are *proposals* from the standard 1-Wire windows, **not** values
+   qualified against the pinned DS18B20 datasheet. Until the normative source is
+   fetched/extracted/hash-pinned in the implementation phase (see the TO-PIN note above),
+   these sample/pulse values — and therefore the read/write data-integrity margins — are
+   **unqualified**. The ±100 ppm margin analysis is only as strong as the source it
+   quotes.
 
 ### 3.5 TB peer + checker (sketch)
 - **TB peer (1-Wire slave):** on RUN entry, after the master's reset Low + release, assert
@@ -292,13 +322,15 @@ duration). Two WAITs detect the start and the end, each bounded by the row-1 lim
    the tick budget is a *contract* rather than a *proposal*. Web search and direct
    datasheet fetch were unavailable at analysis time (no Serper key; Microchip 403;
    Maxim read-timeout), so pinning is deferred to the implementation phase by design.
-3. **Row-count is a structural estimate, not an assembled/verified fact.** The ≈15/16-row
-   fit (15 functional + 1 pad, §3.2) is from the core's primitive model cross-checked
+3. **Row-count is a structural estimate, not an assembled/verified fact.** The 16/16-row
+   fit (16 functional rows, **no pad**, §3.2 — including the TCLEAR row required to
+   disarm the RUN-WIDE LIMITABS) is from the core's primitive model cross-checked
    against the G4 goldens; it must be confirmed by actual assembly (row count,
    `next/alt` 4-bit reachability, tick budget) before any pass claim. The bidirectional
-   case leaves no spare row for a tight per-WAIT bound (which would need +2 rows → 17 >
-   16, §3.4); if a fast negative fault is required, fall back to a single-direction case
-   (write-only ≈9 rows / read-only ≈10 rows, which have room) or re-select PS/2/JTAG.
+   case **uses the entire 16-row image**, so there is no room for a tight per-WAIT bound
+   (which would need +2 rows → 18 > 16, §3.4); if a fast negative fault is required,
+   fall back to a single-direction case (write-only ≈9 rows / read-only ≈10 rows, which
+   have room) or re-select PS/2/JTAG.
 4. **RUN-watchdog vs device conversion.** A full DS18B20 *convert-then-read* needs a
    ~750 ms conversion wait > the 100 ms single-RUN watchdog, so the selected case reads a
    **preloaded** scratchpad/ROM (the 1-Wire *link* protocol — reset/presence/command/data
@@ -319,9 +351,11 @@ duration). Two WAITs detect the start and the end, each bounded by the row-1 lim
 **Select 1-Wire — PROVISIONAL, pending owner ratification of the specific choice** — as
 the REQ-024 held-out protocol, to be implemented in a later phase on the identical frozen
 B17 RTL/loader as a single-RUN bidirectional reset/presence + 2-write + 9-read
-transaction (≈15 functional rows, **estimate**; ≈235 k-tick budget), independently checked
-(data + pin timing + terminal + negative no-presence/stuck fault). **PS/2** and **JTAG**
-are documented ready alternatives should the owner object (objection ⇒ re-selection).
-This is a **PROVISIONAL** selection and plan sketch under the 2026-11-25 blanket
-authorization — **no implementation, no simulation, no gate pass** has occurred, and **no
-owner ratification of the specific choice has been recorded**.
+transaction (16 functional rows = the full 16-row image, **estimate**, no pad; ≈235
+k-tick budget), independently checked (data + pin timing + terminal + negative
+no-presence/stuck fault), with the TCLEAR row that disarms the RUN-WIDE LIMITABS after
+the presence handshake. **PS/2** and **JTAG** are documented ready alternatives should the
+owner object (objection ⇒ re-selection). This is a **PROVISIONAL** selection and plan
+sketch under the 2026-11-25 blanket authorization — **no implementation, no simulation,
+no gate pass** has occurred, and **no owner ratification of the specific choice has been
+recorded**.

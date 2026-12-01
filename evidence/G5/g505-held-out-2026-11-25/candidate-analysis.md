@@ -137,14 +137,16 @@ first, no parity, no on-wire CRC (the CRC8 is a *peer/checker* check).
   START/STOP events). No room to argue it is a variant.
 - **(b) Novelty ●** — not present in the codebase (grep of docs/evidence finds no
   1-Wire/DS18B20 implementation; only the baseline three).
-- **(c) Expressibility ●** — fits with margin. A full **bidirectional** case (2 command
-  bytes TX + 9 data bytes RX in one RUN) is **≈15 functional rows (structural estimate)
-  ≤ 16**: reset PHASE + two bounded presence WAITs (start Low / end High, each with a
-  bounded-fault limit) + 2 write bytes + 9 read bytes. Primitives:
+- **(c) Expressibility ●** — fits (fills the image). A full **bidirectional** case (2
+  command bytes TX + 9 data bytes RX in one RUN) is **16 functional rows (structural
+  estimate) = the 16-row image maximum, no pad**: ROUTE + LIMITABS + reset PHASE + two
+  bounded presence WAITs (start Low / end High) + a **TCLEAR** row (disarms the RUN-WIDE
+  limit) + 2 write bytes + 9 read bytes + END. Primitives:
   open-drain route mode 2 (DQ), PHASE rows for the slot template (drive_at/pin_cmd/
   duration/sample_at), WAIT+LIMIT for the presence handshake (bounded fault if no
-  slave), LOOP for the byte loops, TX FIFO (command bytes), RX FIFO + READRX (data
-  bytes). No ALU/parity/encoding needed. Row/tick budget (estimate) in `selection.md` §3.
+  slave), TCLEAR to clear the run-wide limit, LOOP for the byte loops, TX FIFO (command
+  bytes), RX FIFO + READRX (data bytes). No ALU/parity/encoding needed. Row/tick budget
+  (estimate) in `selection.md` §3.
 - **(d) Checkability ●** — TB 1-Wire slave peer (presence pulse, slot timing, bit
   capture/decode) + independent VCD decode of slot widths/reset/presence/sample point +
   data checks (peer-decoded TX bytes vs pattern; DUT RX readback vs peer pattern).
@@ -314,7 +316,7 @@ signaling make them far outside the 16-row envelope.)
 
 | Candidate | (a) distinct | (b) novel | (c) expressible | (d) checkable | (e) physical | (f) effort | Verdict |
 |---|---|---|---|---|---|---|---|
-| **1-Wire** | ● | ● | ● (≈15/16 rows, est., bidirectional) | ● | ● | ◐ | **RECOMMENDED (provisional)** |
+| **1-Wire** | ● | ● | ● (16/16 rows, est., no pad, bidirectional) | ● | ● | ◐ | **RECOMMENDED (provisional)** |
 | **PS/2** | ● | ● | ◐ (fixed-cmd + read; parity limit) | ● | ● | ◐ | strong alternative (organizer-named) |
 | **JTAG** | ● | ● | ◐ (open-loop only) | ● | ● | ◐ | alternative (organizer-named) |
 | Microwire | ◐ | ● | ● (~12–14 rows) | ● | ● | ◐ | viable fallback |
