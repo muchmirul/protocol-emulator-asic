@@ -1,0 +1,228 @@
+{
+  "date": "2026-11-30",
+  "scope": "D07-v2 validation-plan completion and owner-adoption record (owner blanket authorization 2026-11-25, recorded at commit c09a6a010b406cc5ae06cdeea78f978e03c16ba2). Directed digital validation on the local D07-v2 candidate; B17 (57c21a7cb1eef068f5973191520fc33b270c0293) remains the frozen historical baseline. No gate status change, no re-freeze, no physical/FPGA work.",
+  "candidate_commit": "ffe5f64e50abe89df5508f5fe8ece600c89cee1c",
+  "b17_baseline_commit": "57c21a7cb1eef068f5973191520fc33b270c0293",
+  "source_sha256": {
+    "candidate_d07-v2": {
+      "g2_ac_pins.sv": "00c2aee19a1d8e23af1893825e36dc217cda977d7ff1d99c5d750587029d19f4",
+      "g2_ac_scalar_decode.sv": "a7c3c95166c83d1dea9d067e2cadf1fdf7cc4369b8b5f895196ae9c62394b7e4",
+      "g2_ac_serial_payload.sv": "647f631c7a39e278e787f81fd95ab49093946767b72924be250293c6135acf84",
+      "g2_c128.sv": "c36a5bef01152c15c50bd116f77ddfa8391d310d7489f4782758a610006d7d79",
+      "g2_record_fetch.sv": "b06f115ea22895b3866c1ac9104e7158f7fcb5a288d924b05df04a94c5512cc7",
+      "g303_nibble_host.sv": "5a3ece45a9954836cceaf5a3e72e8682db4b9483aa0121d9c33fe9b76351a2c6",
+      "tt_um_g3_c128_256.v": "d205a9e07bcdcb10cbcb5b8ca8a1858bf57e0c98105be934d1c06a2e6b26a751"
+    },
+    "b17_freeze_manifest_expected": {
+      "tt_um_g3_c128_256.v": "d205a9e07bcdcb10cbcb5b8ca8a1858bf57e0c98105be934d1c06a2e6b26a751",
+      "g303_nibble_host.sv": "5d9b29037c153e718d553506e7579ceac16d752f86402f229dcf5d8472181e10",
+      "g2_c128.sv": "1ff81bd578b7334f0573c4c83f8de8d17367d7932b4acc80924ac247ee89a253",
+      "g2_record_fetch.sv": "197b805d23d834724d05fde53a02679e79c5635fc63e7b20d31e87be57815150",
+      "g2_ac_scalar_decode.sv": "a7c3c95166c83d1dea9d067e2cadf1fdf7cc4369b8b5f895196ae9c62394b7e4",
+      "g2_ac_serial_payload.sv": "647f631c7a39e278e787f81fd95ab49093946767b72924be250293c6135acf84",
+      "g2_ac_pins.sv": "00c2aee19a1d8e23af1893825e36dc217cda977d7ff1d99c5d750587029d19f4"
+    }
+  },
+  "benches_and_tools_sha256": {
+    "wire-regression": {
+      "wire_tb.sv": "7ce07bcf3ed789d6419e73fa6146122bbffc1bfe101c890b750da6d3686e1508",
+      "run.py": "69fe49a5eb446982055e4494a715a54430c55b003ee126232ab4734a06599610"
+    },
+    "load-reload": {
+      "evidence/G5/d07-candidate-v1/image-buffer-boundaries/image_tb.sv": "a041b98f662f1e6a57e9e8b39f297e0ed0b41bfc288026f38919369691fa7e1e",
+      "evidence/G5/d07-candidate-v1/image-buffer-boundaries/write_tb.sv": "33d6e1d8939b6065fdd8abc4eddca11391e447d82bc7692555b45671630c14e4",
+      "evidence/G5/d07-candidate-v1/commit-priority/commit_tb.sv": "0432b6699425c569c870e5babad5cf1970038352eba874d7df6f1ddc3a0a192a",
+      "evidence/G5/d07-candidate-v1/rx-overflow-prefix/clean-recovery/clean_recovery_tb.sv": "39d2d8f88be9377926896e9a3830c86981f6bfa6abd5cf78e2595b9faef0139e",
+      "strict_image_tb.sv": "338f19eff84fc4fc175818d3b60cefbcc8eb0c13580317896bf004a34c9db4c8",
+      "fresh_tx_tb.sv": "15c8b35b85822596215a8f80a55f3926d5b77070c27d77a26718cfa9ff131a1a",
+      "wire_helpers.svh": "34b86a66dccb9cdeb565610bee569bfca56d1bf43afe8c77ba4f2200bda32039",
+      "run.py": "24798562d88eb0eae864cbf0ac90ffd5be99d5bbba220771988f136fa832cdaa"
+    },
+    "prefix-verification": {
+      "prefix_tb.sv": "37a72102a1f151640f6fdbf0f546a5cf2a4d6eb8f4a2b19c4018cb3d09095d7c",
+      "fault_monitor.svh": "697446118bd300ef6bc4b46852c35e3dccafb4c69c372137173820217b83cd47",
+      "run.py": "cbf9612d9da4ab1722615b1a6fdfddcbeae3448898144d3ef2c0c84b85258cc5"
+    },
+    "address-bounds": {
+      "bounds_tb.sv (v2 monitor variant)": "bc5803782ae325c6145a4cc4506dcabc035a80207ae0f23e90e4acdeceeea867",
+      "fault_monitor.svh (shared)": "697446118bd300ef6bc4b46852c35e3dccafb4c69c372137173820217b83cd47",
+      "B/check.py (reused)": "8cd5e318484f93a2b286782b792f06318a62533c639fba4b4d04b3ab67a2ef46",
+      "B/decode_wire.py (reused)": "fbfb542ee36e6a98bd69d408c0b21588362312e8aaec612cb8146c39e0f8b149"
+    },
+    "controls": {
+      "reset_tb.sv": "68f6a4f3a4bf79ba772238e29429bb036436bc992ddb854ad136dba8edbcf124",
+      "edge_tb.sv": "892840b1cb0baad7f71cade6a24e08086e3207c5705022b8d8c7de986282032f",
+      "stop_tb.sv": "5368a408f52f521d868748b3c397dffb1599f242781316950569c7f11bdb644c"
+    }
+  },
+  "per_case_exit_codes": {
+    "wire-regression (v2, 10/10)": {
+      "compile": 0,
+      "whole-row-entry0": 0,
+      "truncated-entry16": 0,
+      "address-fault-valid": 0,
+      "incomplete-reason": 0,
+      "image-crc-reason": 0,
+      "recover-counts": 0,
+      "valid-entry-end": 0,
+      "transport-priority": 0,
+      "spi-prefix": 0,
+      "recover-fresh-reload": 0
+    },
+    "load-reload (v2, 25/25 + compiles)": {
+      "image_tb-compile": 0,
+      "image_tb-0": 0,
+      "image_tb-1": 0,
+      "image_tb-2": 0,
+      "image_tb-3": 0,
+      "write_tb-compile": 0,
+      "write_tb-one-past": 0,
+      "commit_tb-compile": 0,
+      "commit_tb-0": 0,
+      "commit_tb-1": 0,
+      "commit_tb-2": 0,
+      "commit_tb-3": 0,
+      "commit_tb-4": 0,
+      "commit_tb-5": 0,
+      "commit_tb-6": 0,
+      "clean_recovery_tb-compile": 0,
+      "clean_recovery_tb-15": 0,
+      "clean_recovery_tb-16": 0,
+      "strict_image_tb-compile": 0,
+      "strict_image_tb-0": 0,
+      "strict_image_tb-1": 0,
+      "strict_image_tb-2": 0,
+      "strict_image_tb-3": 0,
+      "strict_image_tb-4": 0,
+      "strict_image_tb-5": 0,
+      "strict_image_tb-6": 0,
+      "strict_image_tb-7": 0,
+      "strict_image_tb-8": 0,
+      "fresh_tx_tb-compile": 0,
+      "fresh_tx_tb-15": 0,
+      "fresh_tx_tb-16": 0
+    },
+    "prefix-verification (v2, 12/12 + compile)": {
+      "compile": 0,
+      "cap0-mode1-trial0": 0,
+      "cap1-mode1-trial0": 0,
+      "cap15-mode1-trial0": 0,
+      "cap16-mode1-trial0": 0,
+      "cap0-mode2-trial0": 0,
+      "cap1-mode2-trial0": 0,
+      "cap15-mode2-trial0": 0,
+      "cap16-mode2-trial0": 0,
+      "cap15-mode1-trial1": 0,
+      "cap15-mode1-trial2": 0
+    },
+    "address-bounds (v2, 5/5 + compile)": {
+      "compile": 0,
+      "+CASE=0": 0,
+      "+CASE=1": 0,
+      "+CASE=3": 0,
+      "+CASE=4": 0,
+      "+CASE=5": 0
+    },
+    "controls reset/edge/stop (v2)": {
+      "reset_tb": [
+        0,
+        0
+      ],
+      "edge_tb": [
+        0,
+        0
+      ],
+      "stop_tb": [
+        0,
+        0
+      ]
+    },
+    "switch s1-s6 (v2)": {
+      "s1-forward-sweep": "PASS",
+      "s2-reverse-sweep": "PASS",
+      "s3-full-baseline": "PASS",
+      "s4-invalid-requests": "PASS",
+      "s5-interrupted-loads": "PASS",
+      "s6-busy-run": "PASS"
+    },
+    "interrupted fixtures + post-start (v2)": {
+      "h1-midload": true,
+      "h1-spi-midrun": true,
+      "h1-uart-midrun": true,
+      "h1-i2c-midrun": true,
+      "h5-afterstop": true,
+      "post-start": true
+    }
+  },
+  "log_sha256": {
+    "wire-regression summary": "ee1dffb00d435a60d959c79f7470aa6b0cbebefcac64e3615bbb701b0c14f43a",
+    "load-reload manifest": "144463f6e7c138e956d39e8f0561fa2347307c4c5298c664c85863e3ecffe6d3",
+    "prefix-verification replay manifest": "2972cc247816bc4475886b8fc4cc2879493cea99e4cb172f84d777e78d047226",
+    "address-bounds provenance": "a35c010c5c3a8158d97ebd0f63215fa1cfeb71da0db8581c498e05a8a31f8dc7",
+    "address-bounds results (original)": "7ad690f18e6ecd93dc31c055bb55f3f228a4e27ade37b52c6839ed53ff94348f",
+    "controls results": "4375b29362b6376d6b22774ca0db697f6ba214631ad472b3ae72af5853850898",
+    "switch summary": "5201e7b6eafb90ebd605583eecc1341bbbcaa9b550411a2669b8e7dfd4f468d4",
+    "interrupted summary": "b686ea14aabddd27fc5fb532f200da23abb6d2bc722bdcf3c8ca63d7e289a9dd",
+    "v2 top-level manifest.sha256": "66bf3d22ac955ee51ffb22809fabe03fc7ed4c9f8c6754a2e4c88528252d99af",
+    "check-rerun log (this record)": "9b3a37a2d12c4ff8d0fcbff3f4da6e831f8e453755ff58e754c849c99fa862bf"
+  },
+  "run_now_this_record": {
+    "B/check.py --require-invalidate on byte-identical copy of address-bounds captures": {
+      "argv": [
+        "python3",
+        "-B",
+        "/home/dev/protocol-emulator-asic-qwen/evidence/G5/g504-sensitivity-2026-11-21/integrated-row-bounds/check.py",
+        "/home/dev/protocol-emulator-asic-qwen/evidence/G5/d07-candidate-v2/adoption-2026-11-25/check-rerun/captures-copy",
+        "--require-invalidate"
+      ],
+      "exit": 0,
+      "stdout": "5 directed observations match; FAULT invalidation: {'3': True, '5': True}\n",
+      "regenerated_results_json_identical_to_original": true,
+      "hdl_invoked": false
+    },
+    "verify.py full read-only audit": {
+      "exit": 0,
+      "checks_total": 173,
+      "checks_passed": 173,
+      "checks_failed": 0,
+      "check_type": "inventory/consistency checks (hash/manifest inventory audit), not simulation tests; script as authored (rewrites retained JSON, always exits 0 \u2014 not a command gate; see advisor_qualifications)"
+    },
+    "verify-ro read-only gate (advisor fix 2026-11-30)": {
+      "script": "verify-ro.py",
+      "check_type": "inventory/consistency checks (hash/manifest inventory audit), not simulation tests",
+      "exit": 0,
+      "checks_total": 173,
+      "checks_passed": 173,
+      "checks_failed": 0,
+      "retained_summary_match": true,
+      "retained_checks_match": true,
+      "fresh_output": "verify-ro/hash-verification-ro-20261130.json",
+      "fresh_output_sha256": "2e8bd2dc839131bfbb16f2993a947158ca2f83c368d7145f5ecf8c40d74caa4f",
+      "run_log": "verify-ro/verify-ro-run-20261130.log",
+      "retained_hash_verification_json_sha256_unchanged": "e1a4c3a5cbb97f0c0fada78a936da1efb72d8302024f18c54ce7323cf1e0588b",
+      "negative_test": "nonzero exit demonstrated non-destructively on a /tmp copy (exit 1); temp artifacts removed"
+    }
+  },
+  "native_lock": "No iverilog/vvp invocation was made by this record; all HDL results are pre-existing v2 captures verified hash-by-hash against their manifests. The shared non-blocking lock (evidence/G5/native.lock) was not required for the pure-Python checker rerun.",
+  "assumptions": [
+    "\"entries 0 and 257 -> RANGE\" read as exclusive endpoint 257: covered by strict_image_tb case 3 (len=257 entry=0 -> 05) and image_tb case 0 sub-frame (len=1 entry=256, endpoint 257 -> 05).",
+    "\"overflow mode 2 caps 0 and 16 after a prior sticky\" read as prefix-verification MODE=2 (EMPTY-count) cap0/cap16 runs, which execute the full ARM->RUN->FAULT/DONE->RECOVER flow so the RECOVER follows a live sticky state.",
+    "The v2 address-bounds bench is B/bounds_tb.sv plus the passive fault_monitor.svh include and FAULT_OBS print (diff verified); it compiles against candidates/d07-v2/src, not B17.",
+    "prefix-verification results/ and replay/ logs differ only in the $finish path line; replay/ is authoritative (manifest hashes).",
+    "Regression-fence scope follows the parent task (reset_tb, edge_tb, stop_tb, switch s1); switch s2-s6 and the five g501 fixtures + post-start are recorded as additional coverage in the same replays."
+  ],
+  "advisor_qualifications": {
+    "source": "owner advisor 'fpga chip js', 2026-11-30, read-only review of the in-flight adoption-2026-11-25 dir",
+    "applied": [
+      "verify.py is retained as authored but is not a command gate (always rewrote retained hash-verification.json; always exited 0). Fixed by adding verify-ro.py: read-only, inspects retained summary for drift, fresh outputs only, nonzero exit on any failed check or drift. 2026-11-30 run: 173/173, no drift, exit 0; retained file unchanged.",
+      "Wording precision: 173/173 refers to inventory/consistency checks (hash/manifest inventory audit), not '173 tests'; corrected in adoption-report.md and this receipt.",
+      "Independent five-capture checker (B/check.py --require-invalidate on the copy) is python-only (no HDL rerun); advisor independently regenerated results/log hashes and they match retained values."
+    ],
+    "not_done": [
+      "no HDL rerun",
+      "no RTL changes",
+      "no gate closure"
+    ],
+    "append_only": "original outputs (hash-verification.json, verify.py, check-rerun/) retained unmodified; fixes recorded alongside"
+  }
+}
