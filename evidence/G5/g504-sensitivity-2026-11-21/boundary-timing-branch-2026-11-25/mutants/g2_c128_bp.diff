@@ -1,0 +1,12 @@
+--- clean g2_c128.sv (B17, sha256 1ff81bd578...)
++++ mutants/g2_c128_bp.sv
+@@ -306,7 +306,8 @@
+      action_intent=1;
+     end
+     if(action_intent&&!retire_intent&&selected_gate_open) begin
+-     serial_dir=held_record[111];
++     // BP MUTATION: PHASE-path shift-direction branch inverted (serial_dir = ~held_record[111])
++     serial_dir=~held_record[111];
+      serial_drive=(selected_phase[31:24]!=255)&&(Now==selected_origin+{14'd0,selected_phase[31:24]});
+      if((selected_phase[23:16]!=255)&&(Now==selected_origin+{14'd0,selected_phase[23:16]})) begin
+       phase_capture_bit=source_value(held_record[110:107]);

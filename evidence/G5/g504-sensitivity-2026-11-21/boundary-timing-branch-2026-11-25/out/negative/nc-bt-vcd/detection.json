@@ -1,0 +1,24 @@
+{
+ "argv": [
+  "/home/dev/.prime/agent/kernel-venv/bin/python",
+  "-B",
+  "/home/dev/protocol-emulator-asic-qwen/evidence/G5/g504-sensitivity-2026-11-21/boundary-timing-branch-2026-11-25/tools/check.py",
+  "/home/dev/protocol-emulator-asic-qwen/evidence/G5/g504-sensitivity-2026-11-21/boundary-timing-branch-2026-11-25/out/negative/nc-bt-vcd",
+  "bt-at-sample"
+ ],
+ "exit": 1,
+ "stdout": "bt-at-sample: FAIL V0-sources=PASS V1-exit=PASS V2-frames=PASS V3a-stimulus=PASS V3a-stimulus-grid=PASS V3b-rows=FAIL V4-boundary=FAIL V5a-stimulus-identity=PASS V5b-reply-differs=PASS V6-calibration=FAIL V7-terminal=PASS",
+ "stderr": "",
+ "failed_checks": [
+  "V3b-rows",
+  "V4-boundary",
+  "V6-calibration"
+ ],
+ "expect_fail": [
+  "V4-boundary",
+  "V3b-rows",
+  "V6-calibration"
+ ],
+ "expect_present": true,
+ "detected": true
+}

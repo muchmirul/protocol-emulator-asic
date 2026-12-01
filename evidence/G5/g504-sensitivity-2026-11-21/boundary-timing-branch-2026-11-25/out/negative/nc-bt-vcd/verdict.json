@@ -1,0 +1,78 @@
+{
+ "case": "bt-at-sample",
+ "config_key": "bt-at-sample",
+ "config": {
+  "ticks": 28153,
+  "boundary": [
+   15,
+   88
+  ],
+  "bp": false
+ },
+ "runstart": 1247,
+ "decoded_bytes": [
+  "0x00",
+  "0xff",
+  "0xa5",
+  "0x5a",
+  "0x0f",
+  "0xf0",
+  "0x81",
+  "0x7e",
+  "0x3c",
+  "0xc3",
+  "0x55",
+  "0xaa",
+  "0x01",
+  "0xfe",
+  "0x2d",
+  "0x79"
+ ],
+ "checks": {
+  "V0-sources": {
+   "status": "PASS",
+   "detail": "unchanged=True, mutant=False, lock_waits=0"
+  },
+  "V1-exit": {
+   "status": "PASS",
+   "detail": "vvp exit=0"
+  },
+  "V2-frames": {
+   "status": "PASS",
+   "detail": "count=25/25, crcok all=1, status all=0x00"
+  },
+  "V3a-stimulus": {
+   "status": "PASS",
+   "detail": "S0=1547 (RUNSTART=1247+sdel=300); start-edge pad witnesses at S_n: True"
+  },
+  "V3a-stimulus-grid": {
+   "status": "PASS",
+   "detail": "committed-grid bytes 0..14 == scenario peer data: True; byte15 decoded=0x79 (PSH byte15=88; captured iff PSH<=87)"
+  },
+  "V3b-rows": {
+   "status": "FAIL",
+   "detail": "READRX rows=['0x00', '0xff', '0xa5', '0x5a', '0x0f', '0xf0', '0x81', '0x7e', '0x3c', '0xc3', '0x55', '0xaa', '0x01', '0xfe', '0x2d', '0x69'] vs committed-grid oracle=['0x00', '0xff', '0xa5', '0x5a', '0x0f', '0xf0', '0x81', '0x7e', '0x3c', '0xc3', '0x55', '0xaa', '0x01', '0xfe', '0x2d', '0x79']"
+  },
+  "V4-boundary": {
+   "status": "FAIL",
+   "detail": "byte15 PSH=88: expected bit-edge ticks S+174+88+174k checked vs actual raw-pin0 transitions in VCD: 6/8 cells OK (6 changing cells all transition at the expected tick; no-change cells constant); stop-edge witness: expected S+1566+88=29301, VCD last pin0 change=29301: True; margin vs DUT shift edge = 0 (informational: shift edge S+262+174k; capture boundary PSH<=87)"
+  },
+  "V5a-stimulus-identity": {
+   "status": "PASS",
+   "detail": "not applicable"
+  },
+  "V5b-reply-differs": {
+   "status": "PASS",
+   "detail": "not applicable"
+  },
+  "V6-calibration": {
+   "status": "FAIL",
+   "detail": "PROBE SHIFT n=128/128, shift edges==S_n+262+174k: True, probe bits==committed values (level at posedge e-1): False, PC row order: True, STARTEDGE grid: True"
+  },
+  "V7-terminal": {
+   "status": "PASS",
+   "detail": "done=1 fault=0 reason=01 tx=0 rx=16 ticks=28153 (grid-derived 28153, table constant 28153, consistent=True); chain: shift=29127 retire=29214 held=29233 stop_rise=29301 commit=29304 end=29399 start_accept=1246"
+  }
+ },
+ "pass": false
+}

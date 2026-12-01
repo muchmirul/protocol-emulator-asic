@@ -1,0 +1,68 @@
+{
+  "case": "bp-mut",
+  "scenario": "bp-clean",
+  "dut_mutant": true,
+  "lock": {
+    "path": "/home/dev/protocol-emulator-asic-qwen/evidence/G5/native.lock",
+    "waits_5s": 0
+  },
+  "compile": {
+    "argv": [
+      "/home/dev/.local/bin/iverilog",
+      "-g2012",
+      "-s",
+      "tb",
+      "-o",
+      "sim.vvp",
+      "/home/dev/protocol-emulator-asic-qwen/evidence/G5/g504-sensitivity-2026-11-21/boundary-timing-branch-2026-11-25/out/bp-mut/tb.sv",
+      "/home/dev/protocol-emulator-asic-qwen/evidence/G5/g504-sensitivity-2026-11-21/boundary-timing-branch-2026-11-25/sources/tt_um_g3_c128_256.v",
+      "/home/dev/protocol-emulator-asic-qwen/evidence/G5/g504-sensitivity-2026-11-21/boundary-timing-branch-2026-11-25/sources/g303_nibble_host.sv",
+      "/home/dev/protocol-emulator-asic-qwen/evidence/G5/g504-sensitivity-2026-11-21/boundary-timing-branch-2026-11-25/mutants/g2_c128_bp.sv",
+      "/home/dev/protocol-emulator-asic-qwen/evidence/G5/g504-sensitivity-2026-11-21/boundary-timing-branch-2026-11-25/sources/g2_record_fetch.sv",
+      "/home/dev/protocol-emulator-asic-qwen/evidence/G5/g504-sensitivity-2026-11-21/boundary-timing-branch-2026-11-25/sources/g2_ac_scalar_decode.sv",
+      "/home/dev/protocol-emulator-asic-qwen/evidence/G5/g504-sensitivity-2026-11-21/boundary-timing-branch-2026-11-25/sources/g2_ac_serial_payload.sv",
+      "/home/dev/protocol-emulator-asic-qwen/evidence/G5/g504-sensitivity-2026-11-21/boundary-timing-branch-2026-11-25/sources/g2_ac_pins.sv"
+    ],
+    "exit": 0
+  },
+  "run": {
+    "argv": [
+      "/home/dev/.local/bin/vvp",
+      "sim.vvp"
+    ],
+    "exit": 0
+  },
+  "source_sha256_before": {
+    "tt_um_g3_c128_256.v": "d205a9e07bcdcb10cbcb5b8ca8a1858bf57e0c98105be934d1c06a2e6b26a751",
+    "g303_nibble_host.sv": "5d9b29037c153e718d553506e7579ceac16d752f86402f229dcf5d8472181e10",
+    "g2_c128_bp.sv": "a45d3303111e92125d29c800ed0105fad04a6009f0bab593b7a5ca58117aeebe",
+    "g2_record_fetch.sv": "197b805d23d834724d05fde53a02679e79c5635fc63e7b20d31e87be57815150",
+    "g2_ac_scalar_decode.sv": "a7c3c95166c83d1dea9d067e2cadf1fdf7cc4369b8b5f895196ae9c62394b7e4",
+    "g2_ac_serial_payload.sv": "647f631c7a39e278e787f81fd95ab49093946767b72924be250293c6135acf84",
+    "g2_ac_pins.sv": "00c2aee19a1d8e23af1893825e36dc217cda977d7ff1d99c5d750587029d19f4"
+  },
+  "source_sha256_after": {
+    "tt_um_g3_c128_256.v": "d205a9e07bcdcb10cbcb5b8ca8a1858bf57e0c98105be934d1c06a2e6b26a751",
+    "g303_nibble_host.sv": "5d9b29037c153e718d553506e7579ceac16d752f86402f229dcf5d8472181e10",
+    "g2_c128_bp.sv": "a45d3303111e92125d29c800ed0105fad04a6009f0bab593b7a5ca58117aeebe",
+    "g2_record_fetch.sv": "197b805d23d834724d05fde53a02679e79c5635fc63e7b20d31e87be57815150",
+    "g2_ac_scalar_decode.sv": "a7c3c95166c83d1dea9d067e2cadf1fdf7cc4369b8b5f895196ae9c62394b7e4",
+    "g2_ac_serial_payload.sv": "647f631c7a39e278e787f81fd95ab49093946767b72924be250293c6135acf84",
+    "g2_ac_pins.sv": "00c2aee19a1d8e23af1893825e36dc217cda977d7ff1d99c5d750587029d19f4"
+  },
+  "sources_unchanged": true,
+  "artifact_sha256": {
+    "compile.cmd": "b003a277187946f3faafdd50f8b4bf3422583723d99b4d16125b2afe61285dc6",
+    "compile.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "compile.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "compile.time": "2b158a95942aa63b7c0093e5fb719b87212736c79fcf97d981fa4a5a0a4b9d13",
+    "native.log": "8180a552f434420796d68af09108515c8122ef6edfafadd57c23202073a25fb1",
+    "run.cmd": "c46b4d032504ef45942d5e59dad972bcd1c40d45779b90c09c8863689bd7b2fd",
+    "run.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "run.time": "2ab6a33cd01994005cd555a4feb965104e6e20abd244a7f1d2353648cf5a5380",
+    "scenario.json": "abb77ea4601deede7e8b9fbb2213ccb4a52f824b81150bc4ad0f7e87e8cc3a76",
+    "sim.vvp": "c94199f9bb666bf4ff9ad526b985c94d1dd3abe51da0c1e4068a5c055f98d538",
+    "tb.sv": "2b843bb877d6059cf78688e4dee30db484a4675c6429ff50b0b5dfb05bf0b050",
+    "trace.vcd": "7f2b905ea6c0f505b2d7de4ea397f6ee57fe7dc132af78dfba36548c05e29666"
+  }
+}

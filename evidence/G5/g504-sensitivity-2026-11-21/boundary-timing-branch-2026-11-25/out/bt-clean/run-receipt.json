@@ -1,0 +1,68 @@
+{
+  "case": "bt-clean",
+  "scenario": "bt-clean",
+  "dut_mutant": false,
+  "lock": {
+    "path": "/home/dev/protocol-emulator-asic-qwen/evidence/G5/native.lock",
+    "waits_5s": 0
+  },
+  "compile": {
+    "argv": [
+      "/home/dev/.local/bin/iverilog",
+      "-g2012",
+      "-s",
+      "tb",
+      "-o",
+      "sim.vvp",
+      "/home/dev/protocol-emulator-asic-qwen/evidence/G5/g504-sensitivity-2026-11-21/boundary-timing-branch-2026-11-25/out/bt-clean/tb.sv",
+      "/home/dev/protocol-emulator-asic-qwen/evidence/G5/g504-sensitivity-2026-11-21/boundary-timing-branch-2026-11-25/sources/tt_um_g3_c128_256.v",
+      "/home/dev/protocol-emulator-asic-qwen/evidence/G5/g504-sensitivity-2026-11-21/boundary-timing-branch-2026-11-25/sources/g303_nibble_host.sv",
+      "/home/dev/protocol-emulator-asic-qwen/evidence/G5/g504-sensitivity-2026-11-21/boundary-timing-branch-2026-11-25/sources/g2_c128.sv",
+      "/home/dev/protocol-emulator-asic-qwen/evidence/G5/g504-sensitivity-2026-11-21/boundary-timing-branch-2026-11-25/sources/g2_record_fetch.sv",
+      "/home/dev/protocol-emulator-asic-qwen/evidence/G5/g504-sensitivity-2026-11-21/boundary-timing-branch-2026-11-25/sources/g2_ac_scalar_decode.sv",
+      "/home/dev/protocol-emulator-asic-qwen/evidence/G5/g504-sensitivity-2026-11-21/boundary-timing-branch-2026-11-25/sources/g2_ac_serial_payload.sv",
+      "/home/dev/protocol-emulator-asic-qwen/evidence/G5/g504-sensitivity-2026-11-21/boundary-timing-branch-2026-11-25/sources/g2_ac_pins.sv"
+    ],
+    "exit": 0
+  },
+  "run": {
+    "argv": [
+      "/home/dev/.local/bin/vvp",
+      "sim.vvp"
+    ],
+    "exit": 0
+  },
+  "source_sha256_before": {
+    "tt_um_g3_c128_256.v": "d205a9e07bcdcb10cbcb5b8ca8a1858bf57e0c98105be934d1c06a2e6b26a751",
+    "g303_nibble_host.sv": "5d9b29037c153e718d553506e7579ceac16d752f86402f229dcf5d8472181e10",
+    "g2_c128.sv": "1ff81bd578b7334f0573c4c83f8de8d17367d7932b4acc80924ac247ee89a253",
+    "g2_record_fetch.sv": "197b805d23d834724d05fde53a02679e79c5635fc63e7b20d31e87be57815150",
+    "g2_ac_scalar_decode.sv": "a7c3c95166c83d1dea9d067e2cadf1fdf7cc4369b8b5f895196ae9c62394b7e4",
+    "g2_ac_serial_payload.sv": "647f631c7a39e278e787f81fd95ab49093946767b72924be250293c6135acf84",
+    "g2_ac_pins.sv": "00c2aee19a1d8e23af1893825e36dc217cda977d7ff1d99c5d750587029d19f4"
+  },
+  "source_sha256_after": {
+    "tt_um_g3_c128_256.v": "d205a9e07bcdcb10cbcb5b8ca8a1858bf57e0c98105be934d1c06a2e6b26a751",
+    "g303_nibble_host.sv": "5d9b29037c153e718d553506e7579ceac16d752f86402f229dcf5d8472181e10",
+    "g2_c128.sv": "1ff81bd578b7334f0573c4c83f8de8d17367d7932b4acc80924ac247ee89a253",
+    "g2_record_fetch.sv": "197b805d23d834724d05fde53a02679e79c5635fc63e7b20d31e87be57815150",
+    "g2_ac_scalar_decode.sv": "a7c3c95166c83d1dea9d067e2cadf1fdf7cc4369b8b5f895196ae9c62394b7e4",
+    "g2_ac_serial_payload.sv": "647f631c7a39e278e787f81fd95ab49093946767b72924be250293c6135acf84",
+    "g2_ac_pins.sv": "00c2aee19a1d8e23af1893825e36dc217cda977d7ff1d99c5d750587029d19f4"
+  },
+  "sources_unchanged": true,
+  "artifact_sha256": {
+    "compile.cmd": "147ab40b4f0c3c6819da14b738a01ddc6f03e888882b2f1e981fc0fda6876f52",
+    "compile.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "compile.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "compile.time": "89f887331fae76e1abed58f9311243414070de86ad29148d339ba2cd933c2bc5",
+    "native.log": "580743cac037fdd98cae4c36249bf61501fb08741902526b1145e6f369c3cb43",
+    "run.cmd": "007674c1a44cdc5b1533a7a6462b9e349bce241625c8356c32d62d4be22c889e",
+    "run.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "run.time": "a011bcde80c9029a2b06069c0b008d7e38721c761ad0e3007be2e9aed061217a",
+    "scenario.json": "bf2e0c831aee0e95d5325ebf25bb73782fec44b74152eada1e17c3f37466c2bc",
+    "sim.vvp": "c17b18316786caca36a0f6af3a22cfd7c3664be0277978795f94596874c52d76",
+    "tb.sv": "e4b0fa313893ef69c5b710bf5fb791f008e1bcf6809f2d7ca4498635fb42e146",
+    "trace.vcd": "e1a5fd1a8031548c72565bd732a37d32e288200bfb1521e723944534397db5e7"
+  }
+}

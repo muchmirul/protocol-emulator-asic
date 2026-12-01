@@ -1,0 +1,74 @@
+{
+ "case": "bt-at-sample",
+ "config": {
+  "ticks": 28164,
+  "transform": "identity",
+  "boundary": [
+   15,
+   88
+  ],
+  "pin_ref": null
+ },
+ "runstart": 1247,
+ "decoded_bytes": [
+  "0x00",
+  "0xff",
+  "0xa5",
+  "0x5a",
+  "0x0f",
+  "0xf0",
+  "0x81",
+  "0x7e",
+  "0x3c",
+  "0xc3",
+  "0x55",
+  "0xaa",
+  "0x01",
+  "0xfe",
+  "0x2d",
+  "0xd2"
+ ],
+ "checks": {
+  "V0-sources": {
+   "status": "PASS",
+   "detail": "unchanged=True, mutant=False, lock_waits=0"
+  },
+  "V1-exit": {
+   "status": "PASS",
+   "detail": "vvp exit=0"
+  },
+  "V2-frames": {
+   "status": "PASS",
+   "detail": "count=25/25, crcok all=1, status all=0x00"
+  },
+  "V3a-stimulus": {
+   "status": "PASS",
+   "detail": "S0=1547 (RUNSTART=1247+sdel=300); start-edge pad witnesses at S_n: True"
+  },
+  "V3a-stimulus-grid": {
+   "status": "PASS",
+   "detail": "grid-decoded bytes 0..14 == scenario peer data (TXPAT16): True; byte15 decoded=0xd2"
+  },
+  "V3b-rows": {
+   "status": "FAIL",
+   "detail": "READRX rows=['0x00', '0xff', '0xa5', '0x5a', '0x0f', '0xf0', '0x81', '0x7e', '0x3c', '0xc3', '0x55', '0xaa', '0x01', '0xfe', '0x2d', '0x69'] vs oracle(identity)=['0x00', '0xff', '0xa5', '0x5a', '0x0f', '0xf0', '0x81', '0x7e', '0x3c', '0xc3', '0x55', '0xaa', '0x01', '0xfe', '0x2d', '0xd2']"
+  },
+  "V4-boundary": {
+   "status": "PASS",
+   "detail": "byte15 PSH=88: per-bit margin sample-edge = 0 (at-sample=0 / one-off=-1); pad transition witnesses=6/8 bit cells"
+  },
+  "V5-pin-identity": {
+   "status": "PASS",
+   "detail": "not applicable"
+  },
+  "V6-calibration": {
+   "status": "FAIL",
+   "detail": "PROBE SHIFT n=128/128, sample edges==S_n+262+174k: True, probe bits==pad-decoded: False, PC row order: True, STARTEDGE grid: True"
+  },
+  "V7-terminal": {
+   "status": "FAIL",
+   "detail": "done=1 fault=0 reason=01 tx=0 rx=16 ticks=28153 (expected 28164)"
+  }
+ },
+ "pass": false
+}

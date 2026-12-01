@@ -1,0 +1,75 @@
+{
+ "case": "bp-clean",
+ "config_key": "bp-clean",
+ "config": {
+  "ticks": 28084,
+  "boundary": null,
+  "bp": false
+ },
+ "runstart": 1247,
+ "decoded_bytes": [
+  "0x00",
+  "0xff",
+  "0xa5",
+  "0x5a",
+  "0x0f",
+  "0xf0",
+  "0x81",
+  "0x7e",
+  "0x3c",
+  "0xc3",
+  "0x55",
+  "0xaa",
+  "0x01",
+  "0xfe",
+  "0x2d",
+  "0xd2"
+ ],
+ "checks": {
+  "V0-sources": {
+   "status": "PASS",
+   "detail": "unchanged=True, mutant=False, lock_waits=0"
+  },
+  "V1-exit": {
+   "status": "PASS",
+   "detail": "vvp exit=0"
+  },
+  "V2-frames": {
+   "status": "PASS",
+   "detail": "count=25/25, crcok all=1, status all=0x00"
+  },
+  "V3a-stimulus": {
+   "status": "PASS",
+   "detail": "S0=1547 (RUNSTART=1247+sdel=300); start-edge pad witnesses at S_n: True"
+  },
+  "V3a-stimulus-grid": {
+   "status": "PASS",
+   "detail": "committed-grid bytes 0..14 == scenario peer data: True; byte15 decoded=0xd2 (PSH byte15=0; captured iff PSH<=87)"
+  },
+  "V3b-rows": {
+   "status": "PASS",
+   "detail": "READRX rows=['0x00', '0xff', '0xa5', '0x5a', '0x0f', '0xf0', '0x81', '0x7e', '0x3c', '0xc3', '0x55', '0xaa', '0x01', '0xfe', '0x2d', '0xd2'] vs committed-grid oracle=['0x00', '0xff', '0xa5', '0x5a', '0x0f', '0xf0', '0x81', '0x7e', '0x3c', '0xc3', '0x55', '0xaa', '0x01', '0xfe', '0x2d', '0xd2']"
+  },
+  "V4-boundary": {
+   "status": "PASS",
+   "detail": "not applicable (clean baseline)"
+  },
+  "V5a-stimulus-identity": {
+   "status": "PASS",
+   "detail": "not applicable"
+  },
+  "V5b-reply-differs": {
+   "status": "PASS",
+   "detail": "not applicable"
+  },
+  "V6-calibration": {
+   "status": "PASS",
+   "detail": "PROBE SHIFT n=128/128, shift edges==S_n+262+174k: True, probe bits==committed values (level at posedge e-1): True, PC row order: True, STARTEDGE grid: True"
+  },
+  "V7-terminal": {
+   "status": "PASS",
+   "detail": "done=1 fault=0 reason=01 tx=0 rx=16 ticks=28084 (grid-derived 28084, table constant 28084, consistent=True); chain: shift=29127 retire=29214 held=29233 stop_rise=29213 commit=29235 end=29330 start_accept=1246"
+  }
+ },
+ "pass": true
+}

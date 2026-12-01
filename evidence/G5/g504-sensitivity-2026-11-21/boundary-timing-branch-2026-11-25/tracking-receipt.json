@@ -1,0 +1,237 @@
+{
+ "package": "G5.04 boundary-timing/branch sensitivity (boundary-timing-branch-2026-11-25)",
+ "date": "2026-12-01",
+ "scope": "analysis + HDL simulation on frozen B17 baseline; saved captures only; no gate status change; no new native runs; no FPGA/synthesis",
+ "baseline": {
+  "commit": "57c21a7cb1eef068f5973191520fc33b270c0293",
+  "freeze_manifest": "evidence/G4/g407-freeze-20261118/freeze-manifest.json",
+  "source_sha256_verified": "7/7 files match freeze manifest (see run-receipt.json per case; sources_unchanged=true)",
+  "source_sha256_before": {
+   "tt_um_g3_c128_256.v": "d205a9e07bcdcb10cbcb5b8ca8a1858bf57e0c98105be934d1c06a2e6b26a751",
+   "g303_nibble_host.sv": "5d9b29037c153e718d553506e7579ceac16d752f86402f229dcf5d8472181e10",
+   "g2_c128.sv": "1ff81bd578b7334f0573c4c83f8de8d17367d7932b4acc80924ac247ee89a253",
+   "g2_record_fetch.sv": "197b805d23d834724d05fde53a02679e79c5635fc63e7b20d31e87be57815150",
+   "g2_ac_scalar_decode.sv": "a7c3c95166c83d1dea9d067e2cadf1fdf7cc4369b8b5f895196ae9c62394b7e4",
+   "g2_ac_serial_payload.sv": "647f631c7a39e278e787f81fd95ab49093946767b72924be250293c6135acf84",
+   "g2_ac_pins.sv": "00c2aee19a1d8e23af1893825e36dc217cda977d7ff1d99c5d750587029d19f4"
+  }
+ },
+ "mutant": {
+  "file": "mutants/g2_c128_bp.sv",
+  "change": "g2_c128.sv:309 serial_dir = held_record[111] -> ~held_record[111]",
+  "sha256": "a45d3303111e92125d29c800ed0105fad04a6009f0bab593b7a5ca58117aeebe"
+ },
+ "bench_sha256_tb_sv": {
+  "bt-clean": "e4b0fa313893ef69c5b710bf5fb791f008e1bcf6809f2d7ca4498635fb42e146",
+  "bt-at-sample": "a12ca38cf68b51b614da20b63008b928b1dc0e2ae9ab0fb209661b9d882273b2",
+  "bt-one-off": "953e2d1c92abc0a3a1b6745a2ef2a4bd72669b903ef0c2bf7bf971272fbf11df",
+  "bp-clean": "a05ab0a26ec71da8db868168df86cb05524661780aa67706001ddee3aad524c2",
+  "bp-mut": "2b843bb877d6059cf78688e4dee30db484a4675c6429ff50b0b5dfb05bf0b050"
+ },
+ "checker": {
+  "file": "tools/check.py",
+  "revision": "REV-2 (grid-derived terminal; committed-value sampling; transition-timestamp V4; split V3b1/V3b2, V5a/V5b; --as-case)",
+  "sha256": "69d1d0104af58b1e1c015bf5cf1d79090d140ff25ef7bbd6878fd4b0400b6c50"
+ },
+ "checker_attempt_1_archived": {
+  "file": "tools/check-attempt-1.py",
+  "sha256": "24f06a8b848c386629a8c3d05f896c9ae5542fa5a08555f77e56ce4f607a3c04"
+ },
+ "failing_verdict_preserved": {
+  "file": "out/bt-at-sample/verdict-attempt-1.json",
+  "sha256": "cf5806c100abc7d78cf9c9296127517656aa0deac17deb8940e0af57b48e604f"
+ },
+ "cases": {
+  "bt-clean": {
+   "vvp_exit": 0,
+   "verdict_pass": true,
+   "checks": {
+    "V0-sources": "PASS",
+    "V1-exit": "PASS",
+    "V2-frames": "PASS",
+    "V3a-stimulus": "PASS",
+    "V3a-stimulus-grid": "PASS",
+    "V3b-rows": "PASS",
+    "V4-boundary": "PASS",
+    "V5a-stimulus-identity": "PASS",
+    "V5b-reply-differs": "PASS",
+    "V6-calibration": "PASS",
+    "V7-terminal": "PASS"
+   },
+   "sha256_native_log": "580743cac037fdd98cae4c36249bf61501fb08741902526b1145e6f369c3cb43",
+   "sha256_trace_vcd": "e1a5fd1a8031548c72565bd732a37d32e288200bfb1521e723944534397db5e7",
+   "sha256_verdict": "ec75701d37873197eb6da7ce34712dbce8d95c342d9dc3392cadffbaaf9bb45f"
+  },
+  "bt-at-sample": {
+   "vvp_exit": 0,
+   "verdict_pass": true,
+   "checks": {
+    "V0-sources": "PASS",
+    "V1-exit": "PASS",
+    "V2-frames": "PASS",
+    "V3a-stimulus": "PASS",
+    "V3a-stimulus-grid": "PASS",
+    "V3b-rows": "PASS",
+    "V4-boundary": "PASS",
+    "V5a-stimulus-identity": "PASS",
+    "V5b-reply-differs": "PASS",
+    "V6-calibration": "PASS",
+    "V7-terminal": "PASS"
+   },
+   "sha256_native_log": "f182859502c3d6951500cc8f5b1311d518ee985f336c524c03d567ecff539b4f",
+   "sha256_trace_vcd": "7a473dd7742ab5f75b2dcdf8c73766088b864bacaa77c99ecda56c8210a2cbe2",
+   "sha256_verdict": "c3a2906f02932126e916b459f15ce85e0e0f97abbf6b13ecc2ee6bb78cfe6fe7"
+  },
+  "bt-one-off": {
+   "vvp_exit": 0,
+   "verdict_pass": true,
+   "checks": {
+    "V0-sources": "PASS",
+    "V1-exit": "PASS",
+    "V2-frames": "PASS",
+    "V3a-stimulus": "PASS",
+    "V3a-stimulus-grid": "PASS",
+    "V3b-rows": "PASS",
+    "V4-boundary": "PASS",
+    "V5a-stimulus-identity": "PASS",
+    "V5b-reply-differs": "PASS",
+    "V6-calibration": "PASS",
+    "V7-terminal": "PASS"
+   },
+   "sha256_native_log": "4d0b34b63b3d82941696c17b4e9d41f6e56e3a169e6307aa024f2fb5184d36cb",
+   "sha256_trace_vcd": "c58916e4c9df9f60bcfbf4fc3242f4e3877746b8dbfe8893d704a996fdd17339",
+   "sha256_verdict": "823be66dd898a0d4ade8303ccb1f89c030e52b60737561fd23c40495caec6bd0"
+  },
+  "bp-clean": {
+   "vvp_exit": 0,
+   "verdict_pass": true,
+   "checks": {
+    "V0-sources": "PASS",
+    "V1-exit": "PASS",
+    "V2-frames": "PASS",
+    "V3a-stimulus": "PASS",
+    "V3a-stimulus-grid": "PASS",
+    "V3b-rows": "PASS",
+    "V4-boundary": "PASS",
+    "V5a-stimulus-identity": "PASS",
+    "V5b-reply-differs": "PASS",
+    "V6-calibration": "PASS",
+    "V7-terminal": "PASS"
+   },
+   "sha256_native_log": "12f6fc00c0602cd98953bc8e88f5512665d81d46bba3bec7e5bc3685c1b8d926",
+   "sha256_trace_vcd": "1615def674071e1b14e4a4eb3b0b4f850011ef6e90cd3be1f0fa8df5493ccacb",
+   "sha256_verdict": "419ded92211377a8e6f25d748a7807d8843b7bfaae22c48d460f768cd6a32ea0"
+  },
+  "bp-mut": {
+   "vvp_exit": 0,
+   "verdict_pass": true,
+   "checks": {
+    "V0-sources": "PASS",
+    "V1-exit": "PASS",
+    "V2-frames": "PASS",
+    "V3a-stimulus": "PASS",
+    "V3a-stimulus-grid": "PASS",
+    "V3b1-branch-rejection": "PASS",
+    "V3b2-bitrev-diagnostic": "PASS",
+    "V4-boundary": "PASS",
+    "V5a-stimulus-identity": "PASS",
+    "V5b-reply-differs": "PASS",
+    "V6-calibration": "PASS",
+    "V7-terminal": "PASS"
+   },
+   "sha256_native_log": "8180a552f434420796d68af09108515c8122ef6edfafadd57c23202073a25fb1",
+   "sha256_trace_vcd": "7f2b905ea6c0f505b2d7de4ea397f6ee57fe7dc132af78dfba36548c05e29666",
+   "sha256_verdict": "0b986d51838303f376975d0f440115865f35e7f591be7e6141dfd0c9eb9fc3b3"
+  }
+ },
+ "negative_controls": {
+  "nc-bt-vcd": {
+   "tamper": "vcd-pin0",
+   "checker_exit": 1,
+   "detected": true,
+   "failed_checks": [
+    "V3b-rows",
+    "V4-boundary",
+    "V6-calibration"
+   ],
+   "expect_fail": [
+    "V4-boundary",
+    "V3b-rows",
+    "V6-calibration"
+   ],
+   "expect_present": true
+  },
+  "nc-bt-log": {
+   "tamper": "log-row",
+   "checker_exit": 1,
+   "detected": true,
+   "failed_checks": [
+    "V3b-rows"
+   ],
+   "expect_fail": [
+    "V3b-rows"
+   ],
+   "expect_present": true
+  },
+  "nc-bp-vcd": {
+   "tamper": "vcd-pin0",
+   "checker_exit": 1,
+   "detected": true,
+   "failed_checks": [
+    "V3a-stimulus-grid",
+    "V3b2-bitrev-diagnostic",
+    "V5a-stimulus-identity",
+    "V6-calibration"
+   ],
+   "expect_fail": [
+    "V3b2-bitrev-diagnostic",
+    "V6-calibration",
+    "V5a-stimulus-identity"
+   ],
+   "expect_present": true
+  },
+  "nc-bp-log": {
+   "tamper": "log-row",
+   "checker_exit": 1,
+   "detected": true,
+   "failed_checks": [
+    "V3b2-bitrev-diagnostic"
+   ],
+   "expect_fail": [
+    "V3b2-bitrev-diagnostic"
+   ],
+   "expect_present": true
+  },
+  "nc-bp-cross": {
+   "tamper": "none",
+   "checker_exit": 1,
+   "detected": true,
+   "failed_checks": [
+    "V3b-rows"
+   ],
+   "expect_fail": [
+    "V3b-rows"
+   ],
+   "expect_present": true
+  }
+ },
+ "negative_controls_all_detected": true,
+ "simulator": {
+  "iverilog": "/home/dev/.local/bin/iverilog (v12.0)",
+  "vvp": "/home/dev/.local/bin/vvp",
+  "limits": "<=20 s wall, <=512 MiB (RLIMIT_AS) per native invocation",
+  "lock": "evidence/G5/native.lock (flock LOCK_EX|LOCK_NB, 5 s retry); 0 waits in all 5 runs",
+  "retries": 0
+ },
+ "advisor_input": [
+  "2026-11-30 follow-up 1: NBA sampling finding (preceding-posedge raw matches all 128 PROBE SHIFT samples per case); grid discipline (probe = cross-check only); delta localization to PC80->96 (21 clean vs 90/91 shifted, downstream gaps 19)",
+  "2026-11-30 follow-up 2: complete row-80 derivation (shift 29127 -> +87 retire -> held 29233 -> max(held, stop+1)+2 -> +5*19 -> ticks 28084/28153/28154); oracle must derive the anchor from the fixed grid (implemented in check.py V7)",
+  "run-21 review: 4 blockers fixed in tools/negative.py (ps timestamps 50000*tick; --transform removed -> --as-case; bp-clean reference staged; detection = targeted assertion failures + recorded verdicts)"
+ ],
+ "key_results": {
+  "boundary": "byte-15 bit edge at the DUT shift edge (PSH=88, margin 0) or one edge late (PSH=89) is LOST: committed byte 15 = 0x69 = (0xD2>>1)&0x7F in both; capture iff PSH<=87 (PSH=87 not captured - limitation)",
+  "terminals": "grid-derived ticks 28084/28153/28154 match logs; REV-1 (28164/28165) was 11 high: 11 = 19-8 (record-fetch edges under-anchored on the clean wait_stop side)",
+  "branch": "mutant rejected by clean identity oracle (8/16 bytes differ) AND characterized as pure bit reversal (16/16); stimulus identical, reply payload differs (8 bytes), both crcok=1"
+ },
+ "report": "report.md"
+}

@@ -1,0 +1,68 @@
+{
+  "case": "bt-at-sample",
+  "scenario": "bt-at-sample",
+  "dut_mutant": false,
+  "lock": {
+    "path": "/home/dev/protocol-emulator-asic-qwen/evidence/G5/native.lock",
+    "waits_5s": 0
+  },
+  "compile": {
+    "argv": [
+      "/home/dev/.local/bin/iverilog",
+      "-g2012",
+      "-s",
+      "tb",
+      "-o",
+      "sim.vvp",
+      "/home/dev/protocol-emulator-asic-qwen/evidence/G5/g504-sensitivity-2026-11-21/boundary-timing-branch-2026-11-25/out/bt-at-sample/tb.sv",
+      "/home/dev/protocol-emulator-asic-qwen/evidence/G5/g504-sensitivity-2026-11-21/boundary-timing-branch-2026-11-25/sources/tt_um_g3_c128_256.v",
+      "/home/dev/protocol-emulator-asic-qwen/evidence/G5/g504-sensitivity-2026-11-21/boundary-timing-branch-2026-11-25/sources/g303_nibble_host.sv",
+      "/home/dev/protocol-emulator-asic-qwen/evidence/G5/g504-sensitivity-2026-11-21/boundary-timing-branch-2026-11-25/sources/g2_c128.sv",
+      "/home/dev/protocol-emulator-asic-qwen/evidence/G5/g504-sensitivity-2026-11-21/boundary-timing-branch-2026-11-25/sources/g2_record_fetch.sv",
+      "/home/dev/protocol-emulator-asic-qwen/evidence/G5/g504-sensitivity-2026-11-21/boundary-timing-branch-2026-11-25/sources/g2_ac_scalar_decode.sv",
+      "/home/dev/protocol-emulator-asic-qwen/evidence/G5/g504-sensitivity-2026-11-21/boundary-timing-branch-2026-11-25/sources/g2_ac_serial_payload.sv",
+      "/home/dev/protocol-emulator-asic-qwen/evidence/G5/g504-sensitivity-2026-11-21/boundary-timing-branch-2026-11-25/sources/g2_ac_pins.sv"
+    ],
+    "exit": 0
+  },
+  "run": {
+    "argv": [
+      "/home/dev/.local/bin/vvp",
+      "sim.vvp"
+    ],
+    "exit": 0
+  },
+  "source_sha256_before": {
+    "tt_um_g3_c128_256.v": "d205a9e07bcdcb10cbcb5b8ca8a1858bf57e0c98105be934d1c06a2e6b26a751",
+    "g303_nibble_host.sv": "5d9b29037c153e718d553506e7579ceac16d752f86402f229dcf5d8472181e10",
+    "g2_c128.sv": "1ff81bd578b7334f0573c4c83f8de8d17367d7932b4acc80924ac247ee89a253",
+    "g2_record_fetch.sv": "197b805d23d834724d05fde53a02679e79c5635fc63e7b20d31e87be57815150",
+    "g2_ac_scalar_decode.sv": "a7c3c95166c83d1dea9d067e2cadf1fdf7cc4369b8b5f895196ae9c62394b7e4",
+    "g2_ac_serial_payload.sv": "647f631c7a39e278e787f81fd95ab49093946767b72924be250293c6135acf84",
+    "g2_ac_pins.sv": "00c2aee19a1d8e23af1893825e36dc217cda977d7ff1d99c5d750587029d19f4"
+  },
+  "source_sha256_after": {
+    "tt_um_g3_c128_256.v": "d205a9e07bcdcb10cbcb5b8ca8a1858bf57e0c98105be934d1c06a2e6b26a751",
+    "g303_nibble_host.sv": "5d9b29037c153e718d553506e7579ceac16d752f86402f229dcf5d8472181e10",
+    "g2_c128.sv": "1ff81bd578b7334f0573c4c83f8de8d17367d7932b4acc80924ac247ee89a253",
+    "g2_record_fetch.sv": "197b805d23d834724d05fde53a02679e79c5635fc63e7b20d31e87be57815150",
+    "g2_ac_scalar_decode.sv": "a7c3c95166c83d1dea9d067e2cadf1fdf7cc4369b8b5f895196ae9c62394b7e4",
+    "g2_ac_serial_payload.sv": "647f631c7a39e278e787f81fd95ab49093946767b72924be250293c6135acf84",
+    "g2_ac_pins.sv": "00c2aee19a1d8e23af1893825e36dc217cda977d7ff1d99c5d750587029d19f4"
+  },
+  "sources_unchanged": true,
+  "artifact_sha256": {
+    "compile.cmd": "95fddcf7f8190ca56c58918c504a6d812fae989bd713f507039bf2d382b86085",
+    "compile.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "compile.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "compile.time": "35c1d622841d5a55f82264683b2b756b6d18ff6c1de71730edd59f32384043fa",
+    "native.log": "f182859502c3d6951500cc8f5b1311d518ee985f336c524c03d567ecff539b4f",
+    "run.cmd": "cf53a7e8b4b743184df05bf1750e68f99794cb69d2ae4ebf95cd9721e2f9b372",
+    "run.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "run.time": "c2d5fbbc2251d8ce81554709223369f395dcaed8cb3fdafe46339ccb27ccbb49",
+    "scenario.json": "47db1640fab37027f749651290904f519ce4c1484abcdecd7a0285f07f856d9e",
+    "sim.vvp": "cd37befeab7b68a3802e7f9271d0ca3eb8ab3e0d37ab95fd91390f0ed8263ad3",
+    "tb.sv": "a12ca38cf68b51b614da20b63008b928b1dc0e2ae9ab0fb209661b9d882273b2",
+    "trace.vcd": "7a473dd7742ab5f75b2dcdf8c73766088b864bacaa77c99ecda56c8210a2cbe2"
+  }
+}

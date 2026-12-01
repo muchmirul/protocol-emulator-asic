@@ -1,0 +1,20 @@
+{
+ "control": "nc-bp-vcd",
+ "source_case": "bp-mut",
+ "tamper": "vcd-pin0",
+ "staged_reference": [
+  "trace.vcd",
+  "native.log",
+  "scenario.json"
+ ],
+ "vcd_pin0_flip": {
+  "tick": 15989,
+  "old": "11111111",
+  "new": "11111110"
+ },
+ "expect_fail": [
+  "V3b2-bitrev-diagnostic",
+  "V6-calibration",
+  "V5a-stimulus-identity"
+ ]
+}
