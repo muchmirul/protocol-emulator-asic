@@ -1,0 +1,172 @@
+{
+  "package": "G5.05 held-out protocol \u2014 candidate analysis and selection (post-freeze, REQ-024)",
+  "evidence_dir": "/home/dev/protocol-emulator-asic-qwen/evidence/G5/g505-held-out-2026-11-25",
+  "date": "2026-11-25",
+  "analysis_performed_span": "2026-11-25..2026-11-30 (resumed after three model-backend outages)",
+  "scope_statement": "ANALYSIS ONLY. Candidate analysis + selection + implementation-plan sketch for the REQ-024 held-out protocol. No RTL written or modified, no simulation, no synthesis, no STA, no board/Glasgow access, no gate pass, no publication. The selected protocol is NOT implemented or verified by this package; implementation is a later phase downstream of G5.04 closure. B17 frozen RTL was read-only and re-hashed against the freeze manifest (all 7/7 matched).",
+  "authorization": {
+    "basis": "Owner blanket authorization 2026-11-25 ('i authorize all'), item 5: G5.05 held-out protocol \u2014 post-freeze selection (REQ-024) and implementation on the identical RTL/loader.",
+    "recorded_in": [
+      "PROJECT_CONTEXT.md",
+      "docs/work-log.md"
+    ],
+    "recorded_at_commit": "c09a6a0",
+    "selection_statement": "Status: PROVISIONAL. The 1-Wire selection is recorded as PROVISIONAL under the owner's 2026-11-25 blanket authorization of the G5.05 post-freeze selection task. Owner ratification of the specific 1-Wire choice is PENDING and is NOT recorded; no ratification record is cited (none exists yet). The blanket authorization is task-level (it authorizes the selection task, not the specific choice). An owner objection to the specific choice requires a new selection (PS/2 and JTAG documented ready alternatives).",
+    "ratification_of_specific_choice": "PENDING (not recorded; no ratification record cited)"
+  },
+  "baseline": {
+    "tag": "baseline-hw-v0.1",
+    "commit": "57c21a7cb1eef068f5973191520fc33b270c0293",
+    "freeze_manifest": {
+      "path": "/home/dev/protocol-emulator-asic-qwen/evidence/G4/g407-freeze-20261118/freeze-manifest.json",
+      "sha256": "ca9f768f07dd85534beb9587417f84092f8996d705b84d77f17b331c2bb89f82"
+    },
+    "rtl_sources_verified": [
+      {
+        "name": "g303_nibble_host.sv",
+        "path": "/home/dev/protocol-emulator-asic-qwen/evidence/G5/g501-adversarial-seeded-2026-11-19/rtl/g303_nibble_host.sv",
+        "sha256": "5d9b29037c153e718d553506e7579ceac16d752f86402f229dcf5d8472181e10",
+        "manifest_sha256": "5d9b29037c153e718d553506e7579ceac16d752f86402f229dcf5d8472181e10",
+        "match": true
+      },
+      {
+        "name": "g2_c128.sv",
+        "path": "/home/dev/protocol-emulator-asic-qwen/evidence/G5/g501-adversarial-seeded-2026-11-19/rtl/dut/g2_c128.sv",
+        "sha256": "1ff81bd578b7334f0573c4c83f8de8d17367d7932b4acc80924ac247ee89a253",
+        "manifest_sha256": "1ff81bd578b7334f0573c4c83f8de8d17367d7932b4acc80924ac247ee89a253",
+        "match": true
+      },
+      {
+        "name": "g2_record_fetch.sv",
+        "path": "/home/dev/protocol-emulator-asic-qwen/evidence/G5/g501-adversarial-seeded-2026-11-19/rtl/dut/g2_record_fetch.sv",
+        "sha256": "197b805d23d834724d05fde53a02679e79c5635fc63e7b20d31e87be57815150",
+        "manifest_sha256": "197b805d23d834724d05fde53a02679e79c5635fc63e7b20d31e87be57815150",
+        "match": true
+      },
+      {
+        "name": "g2_ac_scalar_decode.sv",
+        "path": "/home/dev/protocol-emulator-asic-qwen/evidence/G5/g501-adversarial-seeded-2026-11-19/rtl/dut/g2_ac_scalar_decode.sv",
+        "sha256": "a7c3c95166c83d1dea9d067e2cadf1fdf7cc4369b8b5f895196ae9c62394b7e4",
+        "manifest_sha256": "a7c3c95166c83d1dea9d067e2cadf1fdf7cc4369b8b5f895196ae9c62394b7e4",
+        "match": true
+      },
+      {
+        "name": "g2_ac_serial_payload.sv",
+        "path": "/home/dev/protocol-emulator-asic-qwen/evidence/G5/g501-adversarial-seeded-2026-11-19/rtl/dut/g2_ac_serial_payload.sv",
+        "sha256": "647f631c7a39e278e787f81fd95ab49093946767b72924be250293c6135acf84",
+        "manifest_sha256": "647f631c7a39e278e787f81fd95ab49093946767b72924be250293c6135acf84",
+        "match": true
+      },
+      {
+        "name": "g2_ac_pins.sv",
+        "path": "/home/dev/protocol-emulator-asic-qwen/evidence/G5/g501-adversarial-seeded-2026-11-19/rtl/dut/g2_ac_pins.sv",
+        "sha256": "00c2aee19a1d8e23af1893825e36dc217cda977d7ff1d99c5d750587029d19f4",
+        "manifest_sha256": "00c2aee19a1d8e23af1893825e36dc217cda977d7ff1d99c5d750587029d19f4",
+        "match": true
+      },
+      {
+        "name": "tt_um_g3_c128_256.v",
+        "path": "/home/dev/protocol-emulator-asic-qwen/candidates/d07-v1/src/tt_um_g3_c128_256.v",
+        "sha256": "d205a9e07bcdcb10cbcb5b8ca8a1858bf57e0c98105be934d1c06a2e6b26a751",
+        "manifest_sha256": "d205a9e07bcdcb10cbcb5b8ca8a1858bf57e0c98105be934d1c06a2e6b26a751",
+        "match": true
+      }
+    ],
+    "rtl_sources_all_match": true,
+    "rtl_sources_match_count": "7/7"
+  },
+  "simulation": {
+    "performed": false,
+    "reason": "analysis-only work package (task scope); no HDL compiled or run",
+    "cases": [],
+    "per_case_exit_codes": null,
+    "log_sha256": null
+  },
+  "artifacts": {
+    "candidate-analysis.md": {
+      "path": "/home/dev/protocol-emulator-asic-qwen/evidence/G5/g505-held-out-2026-11-25/candidate-analysis.md",
+      "sha256": "080ce47e94b74677f264ac5d5f2aa05fd8a20ba3a9dd53a1aa2dce2901569d91"
+    },
+    "selection.md": {
+      "path": "/home/dev/protocol-emulator-asic-qwen/evidence/G5/g505-held-out-2026-11-25/selection.md",
+      "sha256": "28df96afba2a46440d0ace48b28bea5adbd11b5fdd3b0a9144272e431a923d82"
+    },
+    "tracking-receipt.json": {
+      "path": "/home/dev/protocol-emulator-asic-qwen/evidence/G5/g505-held-out-2026-11-25/tracking-receipt.json",
+      "sha256": null,
+      "note": "self-hash omitted (not self-referential); recompute from the written file if a receipt-of-receipt is needed. No hash is invented."
+    }
+  },
+  "key_references_read": [
+    "docs/requirements.md (REQ-002, REQ-024, REQ-028)",
+    "docs/architecture-spec-v1.0-draft.md (C128 core, row format, op set, phase word, cost model, budgets)",
+    "docs/interfaces.md (pin map, host contract)",
+    "docs/workloads.md (G1.02 UART/SPI/I2C timing contracts + source-pinning method)",
+    "docs/resource-budgets.md (implemented resource envelope)",
+    "docs/g407-stage-review-record-v1.0.md (freeze record; G4.07-D5 held-out = owner decision)",
+    "evidence/G4/g401-uart-2026-11-16/tools/goldens/{uart_tx,uart_rx}/program.json (C128 load-program form)",
+    "evidence/G4/g402-spi-2026-11-16/tools/goldens/spi_mode0/program.json",
+    "evidence/G4/g403-i2c-2026-11-17/tools/goldens/{i2c100w,i2c100r}/program.json",
+    "evidence/G4/g401-uart-2026-11-16/tb/{build_g401.py,check_g401.py,gen_tb_g401.py} (checker discipline)",
+    "evidence/G5/glasgow-c3-planning/report.md (physical-side context)",
+    "evidence/G0/completion-2026-10-15/official-announcement.txt (organizer-named examples: JTAG/SWD/PS-2/CAN; USB/ETH stretch)",
+    "frozen B17 RTL (read-only): g2_c128.sv, g2_ac_scalar_decode.sv, g2_ac_serial_payload.sv, g2_ac_pins.sv (core primitive + LOOP/LSET semantics)"
+  ],
+  "selection": {
+    "selected_protocol": "1-Wire (Dallas/Maxim single-wire, DS18B20/DS24xx family)",
+    "case": "single-RUN bidirectional: reset (700 \u00b5s) + bounded presence handshake (two WAITs: start-Low / end-High, each limit-bounded) + 2 command bytes TX (0xCC Skip ROM, 0xBE Read Scratchpad) + 9 response bytes RX (scratchpad, byte 8 = CRC8 over 0-7)",
+    "row_budget": "\u224815 functional rows (structural estimate) + 1 NOP pad = 16 (image maximum); not confirmed by an assembled image",
+    "tick_budget_nominal": "\u2248235,000 ticks (+ \u2248285 row overhead) vs 2,000,000-tick (100 ms) watchdog; ~8x margin; proposal (timing source TO-PIN)",
+    "alternatives_ready": [
+      "PS/2 (organizer-named; fixed-command + read; parity limitation)",
+      "JTAG (organizer-named; open-loop fixed-transaction)"
+    ],
+    "excluded_stretch": [
+      "USB (low-speed)",
+      "10 Mbit Ethernet"
+    ],
+    "status": "PROVISIONAL (pending owner ratification of the specific choice)"
+  },
+  "limitations": [
+    "Expressibility/row/tick budgets are structural estimates from the frozen-core primitive model cross-checked against G4 goldens; not confirmed by an assembled image or native run (implementation phase must).",
+    "1-Wire timing constants are the standard DS18B20/1-Wire values used for the budget sketch; the normative datasheet source must be fetched/extracted/hash-pinned in the implementation phase (as G1.02 did for UART/SPI/I2C) before the tick budget is a contract.",
+    "'Previously unimplemented' established by read-only grep over docs/ and evidence/ (no 1-Wire/DS18B20/PS-2/Microwire implementation; only baseline UART/SPI/I2C).",
+    "1-Wire is not on the organizer's named example list (JTAG/SWD/PS-2/CAN); carried as the principal reviewer risk with PS/2 and JTAG documented as ready re-selection alternatives."
+  ],
+  "timing_source": {
+    "pinned_now": false,
+    "status": "TO-PIN (normative) in the implementation phase",
+    "windows_used": "standard Dallas/Maxim 1-Wire spec: reset 480-940 us, presence pulse 60-240 us, slot 60-120 us, write-1 master low pulse 1-15 us, read sample 15-25 us",
+    "chosen_values_inside_windows": {
+      "reset_low_us": 700,
+      "slot_us": 120,
+      "write1_low_pulse_us": 10,
+      "read_sample_us": 20
+    },
+    "margins_accounted": [
+      "\u00b1100 ppm (absorbed by window slack; no master/slave skew in sim)",
+      "row overhead (19 t/row, between rows, ~8x watchdog margin)",
+      "pull-up recovery (10 us settle before read sample; 10 us stable_ticks debounce)"
+    ],
+    "normative_source_to_pin": "Microchip (formerly Maxim) DS18B20 datasheet PDF \u2014 fetch/extract/hash-pin in the implementation phase, as G1.02 did for UART/SPI/I2C (docs/workloads.md \u00a72)",
+    "fetch_attempted_at_analysis": "web search unavailable (no Serper key); Microchip 403; Maxim datasheet read-timeout \u2014 pinning deferred to implementation phase by design"
+  },
+  "begin_envelope": {
+    "drive_allow": "0x01",
+    "open_drain": "0x01",
+    "initial_oe": "0x00",
+    "initial_value": "0x00",
+    "note": "Corrected per advisor (BADPIN): an open-drain pin at run start must have initial_value=0 and initial_oe=0 (released); the pull-up supplies the idle High. initial_value & open_drain both set is rejected as S_BADPIN by the frozen RTL at three layers: g303_nibble_host.sv:289-292 (host BEGIN), g2_c128.sv:83-84 (core start policy), g2_ac_pins.sv:85-86 (pin runtime veto). Precedent: G4.03 I2C open-drain goldens ENV=(0x03,0x03,0x02,0x00) (build_g403.py)."
+  },
+  "command_table": {
+    "0xCC": "Skip ROM",
+    "0xBE": "Read Scratchpad (corrected \u2014 not 'recall')",
+    "note": "DS18B20 command codes; to be confirmed against the pinned datasheet in the implementation phase."
+  },
+  "advisor_review": {
+    "date": "2026-11-30",
+    "reviewer": "owner advisor 'fpga chip js'",
+    "outcome": "selection reasonable; sketch corrected on 5 items (BADPIN release encoding, timing source TO-PIN + bounded-pulse WAIT, 0xBE=Read Scratchpad, 14->\u224815-row estimate, PROVISIONAL authorization)",
+    "still_analysis_only": true
+  }
+}
