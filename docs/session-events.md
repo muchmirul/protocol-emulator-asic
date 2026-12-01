@@ -2022,3 +2022,12 @@ Across 45 saved B17 addressed cases, all 1,866 SCL releases coincided with line 
 2026-11-24T00:36:34.054Z — Milestone workflow refinement notice `65883259` in recovered session. The notice reports creation of `asic-qwen-milestone-restart-workflow` for `/home/dev/protocol-emulator-asic-qwen` only (restart checkpoints, context warnings and ask-once approvals). Evidence is the observed notice; no technical work or approval. Request and tracker readback: `08ddb69` / `6fdaa47`.
 
 2026-11-26T13:52:22Z — 23 observed compactions and 12 paired local refinements (47 stable source records). Bookkeeping only; no new technical result, approval, or gate change. See [dated event reconciliation](../evidence/tracking/g504-loader-reconciliation-2026-11-26/session-events.md) for source lines, stable IDs and retained outcomes; return to the open work packages after the tracking checkpoint.
+
+## Harness bookkeeping reconciliation through 2026-12-01T12:20:31Z
+
+- `2026-11-30T13:36:03.839Z` — `8c68bd0e-7d59-452f-985d-9e9e638ddd23` — compaction: Retained the in-flight G5 handoff and on-disk evidence pointers.
+- `2026-11-30T15:02:32.063Z` — `a450404e-bda8-4512-a8b3-836d440c92db` — refinement outcome: Recorded completion of the local backend-outage worker-recovery refinement.
+- `2026-11-30T15:02:32.066Z` — `70d3bd2f-b6fa-4e58-8e93-767a66e3fb09` — refinement notice: Reported creation of local memory `asic-qwen-backend-outage-worker-recovery` (paired with the preceding outcome, not a separate refinement).
+- `2026-12-01T12:20:31.215Z` — `bd2921e5-9890-4b93-a940-0b37784a288b` — compaction: Retained the G5 handoff; no engineering result implied.
+
+These four observed records are two compactions and a paired local refinement outcome/notice, not engineering results, owner approvals, or gate changes.

@@ -1,5 +1,12 @@
 # Current project context
 
+## Owner-requested pause checkpoint (2026-12-01)
+
+- **PAUSED.** Do not resume engineering or publication until the owner explicitly sends `continue`.
+- **Latest local evidence:** D07-v2 ADOPT `89f8828`; loader/STOP 12/12 `c4e6119` + `dded980`; boundary saved-capture REV-2 `0847336`; provisional 1-Wire analysis `0f6a7db`; host-receiver paper result `62103d2`. Evidence-level only; no gate moves. Public progress remains `e51c321`; no new push.
+- **First resume task:** UART TX16. Six unmodified draft artifacts are retained in `evidence/G5/g503-cdc-2026-11-21/uart-tx16-image-2026-11-25/`; image SHA-256 `86a4b0b2…`. Artifact consistency checked; nominal vector and result/receipt pending. No native invocation verified for this draft. Read the work-log handoff for details; do not infer execution from `native.lock`.
+- **Standing constraints:** owner-reserved Glasgow C3, shared non-blocking native lock (20 s/512 MiB), preserve the first failure, no new remote publication without explicit owner instruction. G5.05 specific 1-Wire choice remains provisional.
+
 ## Current checkpoint — G5.04 loader/STOP safety full matrix PASS 12/12 (2026-11-26)
 
 - **Resume from:** current local `main`. D07-v2 adoption record complete: `89f8828` (all five validation-plan items PASS, owner adoption 2026-11-25, advisor qualifications applied). Loader evidence `c4e6119`, scoped report `dded980`, case records `32c6dd8`. Frozen B17 remains `57c21a7`.
