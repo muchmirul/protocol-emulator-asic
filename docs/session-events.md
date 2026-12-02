@@ -2137,3 +2137,9 @@ This observed record is session bookkeeping, not an engineering result, owner ap
 - `2026-12-02T19:57:57.708Z` — `8abf9f4b-c628-41e4-af8e-5e2244d9a36e` — refinement notice: reported update of local memory `asic-qwen-2026-12-02-owner-wait-state` (tip `664e6ee`; compactions `5b8603bd` / `86542e55` / `8d0722fa` / `b214bc1e` / `e319024d` reconciled; marker reference `2026-12-02T19:49:36Z`) — paired with the preceding outcome, not a separate refinement.
 
 This observed record is one paired local refinement outcome/notice pair, not an engineering result, owner approval, or gate change.
+
+## Harness bookkeeping reconciliation through 2026-12-02T20:07:22Z
+
+- `2026-12-02T20:07:22.756Z` — `7f8a4b71-9d0b-4f66-b95c-b9f9d6d63831` — session compaction (kernel state persisted; no dropped variables reported).
+
+This observed record is session bookkeeping, not an engineering result, owner approval, or gate change.
