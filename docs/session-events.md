@@ -2053,3 +2053,10 @@ These three observed records are one compaction and a paired local refinement ou
 These seven observed records are three compactions and two paired local refinement outcome/notice pairs, not engineering results, owner approvals, or gate changes.
 
 Correction (appended with reason): the 17:12:05Z refinement created `asic-qwen-g505-ds18b20-preflight-state` before the same-day delegated owner review; its v1 verdict (PASS_WITH_UNRESOLVED_ITEMS, TREC "options") is superseded by the qualified negative at commit `02ca321` (TREC recorded as a negative, not a waiver; read sample 25 µs outside the pinned 15 µs limit; image NOT approved). The entry was updated to v2 at 2026-12-02T17:3xZ to match the canonical record `evidence/G5/g505-held-out-2026-11-25/ds18b20-preflight-2026-12-02/qualified-negative-2026-12-02.md`; v1 content is preserved in the refinement history.
+
+## Harness bookkeeping reconciliation through 2026-12-02T17:46:05Z
+
+- `2026-12-02T17:46:05.937Z` — `5657c1f0-bdd2-4d7c-8f4e-75e6bf2fac1b` — refinement outcome: Recorded the 2026-12-02 ASIC Qwen owner-wait milestone state and marked the local Git/Notion reconciliation as closed with committed receipts.
+- `2026-12-02T17:46:05.938Z` — `1f31a560-bd0f-43cf-a5d0-aae45008e946` — refinement notice: Reported creation of local memory `asic-qwen-2026-12-02-owner-wait-state` and update of `asic-qwen-pending-git-notion-progress-audit` (v4: local reconciliation closed, receipts 233a5d8/6a7aad5; only the public push remains owner-pending) — paired with the preceding outcome, not a separate refinement.
+
+These two observed records are one paired local refinement outcome/notice pair, not engineering results, owner approvals, or gate changes.
