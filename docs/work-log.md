@@ -3056,3 +3056,35 @@ Stop and retain findings if legal timing, electrical assumptions, or the row bud
 Scope: repair current navigation and tracker metadata, using retained artifacts and explicit decision receipts. No engineering rerun, freeze change, new gate approval or publication.
 
 Current repo routing, gate provenance, G3 receipt gap, host-study result, D07 adoption and TX16/1-Wire scopes are corrected in AGENTS.md, PROGRESS.md, PROJECT_CONTEXT.md and docs/workflow-separation.md. Links and cited Git commits checked; readbacks from the separate Notion repair are tracked independently. The hourly advisor instruction was updated and read back: artifacts establish results; decision receipts establish authority. No RTL, engineering constants, design tag or test evidence changed.
+
+## 2026-12-02 — TX16 replacement: Design F image build (in-flight)
+
+Scope (under owner authorization recorded at `c09a6a0`, resumed per Run 27
+reconciliation): build one corrected TX16 replacement image on frozen B17 and
+static preflight it. No new worker, no duplicate design; rejected draft
+`86a4b0b2…` preserved unmodified in `uart-tx16-image-2026-11-25/`.
+
+Design F (3 field changes to the draft program, verified against B17 RTL
+`g2_c128.sv`/`g2_ac_pins.sv` this session):
+
+- row 6 `wait_start`: WAIT `stable_ticks` 98 → 79 (data0 193 → 174, PHASE
+  retirement 1585 → 1566 window-relative);
+- row 9 `bits` PHASE: `exit_cmd` 0 → 2 (exit GPIO write `val1` on P0/route pin
+  exactly at PHASE retirement: `gvalue[0]←1`, route deactivates on the same
+  registered edge, `g2_ac_pins.sv:58–63,121–126` — stop rise at 1566, no
+  trailing-row overhead, no glitch);
+- row 13 `byte_loop` LOOP: `alt` 3 → 2 (loop target row 2 so the ROUTE op
+  re-activates the route each frame; next start stays at the 1740 window
+  boundary, byte-independent).
+
+Row 10/11 (LIT_LOAD 0x80 + DRIVE dir=0) now re-arm `driven←1` before route
+re-activation so the re-activation edge (1702) shows no transition and the
+falling edge is the row-4 DRIVE at 1740 for every payload byte.
+
+Predicted schedule (window-relative, 20 MHz ticks): start 97 (byte 0) / 0
+(bytes 1–15), data0 174 + 174k, PHASE retirement/stop rise 1566
+(≤ 1577.3311 bound, 11.33-tick margin), stop slot [1566, 1740) = full 174-tick
+cell, 15 start intervals of 1740, terminal OE release 1821, total 27921 ticks
+= 1.39605 ms < 1.5 ms. In-flight: assemble with the unchanged B17
+assembler/validator, reproduce the rejected draft's preflight numbers with the
+static checker first, then evaluate Design F.

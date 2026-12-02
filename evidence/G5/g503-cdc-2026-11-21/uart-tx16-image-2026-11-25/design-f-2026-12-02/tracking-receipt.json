@@ -1,0 +1,131 @@
+{
+ "scope": "UART TX16 Design F replacement image: build + RTL-verified static preflight; no HDL",
+ "date": "2026-12-02",
+ "verdict": "PASS_STATIC",
+ "authorization": "c09a6a0",
+ "resumption": "a6313c5",
+ "run27_reconciliation_commit": "d950b8f",
+ "draft_commit": "d53a4d4",
+ "rejected_image_sha256": "86a4b0b2ad91e58de6791469fc8385489f8ac83676ab689f8b5438241aa8c532",
+ "baseline_commit": "57c21a7cb1eef068f5973191520fc33b270c0293",
+ "derived_from": {
+  "evidence/G5/g503-cdc-2026-11-21/uart-tx16-image-2026-11-25/program.json": "84334981e12264a7c0e5a9afa49ac88ab9ad7212c7e6c60cf17956724ce18a9d",
+  "field_changes": [
+   {
+    "row": 6,
+    "label": "wait_start",
+    "field": "stable_ticks",
+    "before": 98,
+    "after": 79
+   },
+   {
+    "row": 9,
+    "label": "bits",
+    "field": "exit_cmd",
+    "before": 0,
+    "after": 2
+   },
+   {
+    "row": 13,
+    "label": "byte_loop",
+    "field": "alt",
+    "before": 3,
+    "after": 2
+   }
+  ],
+  "binary_delta": [
+   [
+    108,
+    98,
+    79
+   ],
+   [
+    156,
+    0,
+    2
+   ],
+   [
+    222,
+    54,
+    38
+   ]
+  ]
+ },
+ "inputs_sha256": {
+  "evidence/G5/g503-cdc-2026-11-21/uart-tx16-image-2026-11-25/design-f-2026-12-02/image.bin": "76a9ca7532c5f06166ffdf1d7ddc046b1e6c010008f7208e8096a100276d7686",
+  "evidence/G5/g503-cdc-2026-11-21/uart-tx16-image-2026-11-25/design-f-2026-12-02/image.hex": "0d78c523bae062330675f97ee2bc1bea6bc540d645487b0752df80af1350587f",
+  "evidence/G5/g503-cdc-2026-11-21/uart-tx16-image-2026-11-25/design-f-2026-12-02/image.lst": "0ac35da8c0466ae7091c5f804484c025dac784936f5be5db404ac383ea9e9e58",
+  "evidence/G5/g503-cdc-2026-11-21/uart-tx16-image-2026-11-25/design-f-2026-12-02/image.meta.json": "5917d56d1604cf73aa932af7411af7db19b6fa790317c2c099faf3c71c523a3c",
+  "evidence/G5/g503-cdc-2026-11-21/uart-tx16-image-2026-11-25/design-f-2026-12-02/image.rows.hex": "ebda68aee77d695fd189428234e872b88fde2f0961de67a82bdf605c156d8249",
+  "evidence/G5/g503-cdc-2026-11-21/uart-tx16-image-2026-11-25/design-f-2026-12-02/preflight.py": "11eb61338745af82333e6b0b1e7c1bbcb6afa34eb0db1d62d3638698ebf686bd",
+  "evidence/G5/g503-cdc-2026-11-21/uart-tx16-image-2026-11-25/design-f-2026-12-02/program.json": "d9f68b73bb2f3606945f4685638c00377d0650801e4907eb5a8843ea1d45f0d0",
+  "evidence/G4/g407-freeze-20261118/freeze-manifest.json": "ca9f768f07dd85534beb9587417f84092f8996d705b84d77f17b331c2bb89f82",
+  "examples/g2-connected-model/candidate-c/assemble.py": "2a4aa29d7991dff221676094aa6576c0438672f1b42213aa481fa21d7ff41c4e",
+  "evidence/G3/g303-2026-11-12/tools/assembler.py": "2f2cc8bee5d93c5539b736f64926fa1c6a22ed7e5f1e79dfbe245806c687b1d6"
+ },
+ "rtl_sha256_vs_freeze": {
+  "candidates/d07-v1/src/tt_um_g3_c128_256.v": "d205a9e07bcdcb10cbcb5b8ca8a1858bf57e0c98105be934d1c06a2e6b26a751",
+  "evidence/G5/g501-adversarial-seeded-2026-11-19/rtl/g303_nibble_host.sv": "5d9b29037c153e718d553506e7579ceac16d752f86402f229dcf5d8472181e10",
+  "evidence/G5/g501-adversarial-seeded-2026-11-19/rtl/dut/g2_c128.sv": "1ff81bd578b7334f0573c4c83f8de8d17367d7932b4acc80924ac247ee89a253",
+  "evidence/G5/g501-adversarial-seeded-2026-11-19/rtl/dut/g2_record_fetch.sv": "197b805d23d834724d05fde53a02679e79c5635fc63e7b20d31e87be57815150",
+  "evidence/G5/g501-adversarial-seeded-2026-11-19/rtl/dut/g2_ac_scalar_decode.sv": "a7c3c95166c83d1dea9d067e2cadf1fdf7cc4369b8b5f895196ae9c62394b7e4",
+  "evidence/G5/g501-adversarial-seeded-2026-11-19/rtl/dut/g2_ac_serial_payload.sv": "647f631c7a39e278e787f81fd95ab49093946767b72924be250293c6135acf84",
+  "evidence/G5/g501-adversarial-seeded-2026-11-19/rtl/dut/g2_ac_pins.sv": "00c2aee19a1d8e23af1893825e36dc217cda977d7ff1d99c5d750587029d19f4"
+ },
+ "assembler_validation": {
+  "assemble_rc": 0,
+  "validate_rc": 0,
+  "validate_output": "legal: raw rows 16 rows (256 bytes)",
+  "assembler_reproduces_rejected_draft_sha256": true
+ },
+ "clock_hz": 20000000,
+ "image_size_bytes": 256,
+ "image_crc16": "0x6F6D",
+ "nominal_payload_hex": "00ffa55a0ff0817e3cc355aa01fe2dd2",
+ "prediction_ticks": {
+  "first_start_from_run_accept": 97,
+  "data_slots_from_byte_start": [
+   174,
+   348,
+   522,
+   696,
+   870,
+   1044,
+   1218,
+   1392
+  ],
+  "phase_retire_from_byte_start": 1566,
+  "stop_rise_from_byte_start_bit7_zero": 1566,
+  "stop_high_from_bit7_one_bytes": 1392,
+  "next_start_from_byte_start": 1740,
+  "nonterminal_stop_high": 174,
+  "last_stop_from_first_start": 27666,
+  "end_and_oe_release_from_first_start": 27921
+ },
+ "stop_rise_limit_ticks_exact": "2825000/1791",
+ "stop_rise_margin_ticks_exact": "20294/1791",
+ "fidelity_run_on_rejected_draft": {
+  "verdict": "REJECT_STATIC_TIMING",
+  "stop_excess_ticks_exact": "81793/1791",
+  "reproduced_schedule": [
+   97,
+   193,
+   1585,
+   1623,
+   1702,
+   1740,
+   1840,
+   27940
+  ]
+ },
+ "native": {
+  "compile_invocations": 0,
+  "nominal_vectors_run": 0,
+  "complement_vectors_run": 0,
+  "observed_waveform": false
+ },
+ "hardware_access": false,
+ "git_push": false,
+ "constants_changed": false,
+ "gate_change": false
+}
