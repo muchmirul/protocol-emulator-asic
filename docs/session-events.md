@@ -2073,3 +2073,9 @@ This observed record is a compaction event, not an engineering result, owner app
 - `2026-12-02T18:11:37.913Z` — `37ffe067-ed7e-41ce-bd57-44c44850da8b` — refinement notice: Reported update of local memory `asic-qwen-2026-12-02-owner-wait-state` (tip `7cbce35`, post 45+ repeated unchanged goal-continuation wakes) and update of local prompt note `asic-qwen-silent-unchanged-goal-wakes` (strengthened: unchanged wakes must produce empty assistant output without repeating the full audit) — paired with the preceding outcome, not a separate refinement.
 
 This observed record is one paired local refinement outcome/notice pair, not an engineering result, owner approval, or gate change.
+
+## Harness bookkeeping reconciliation through 2026-12-02T18:25:04Z
+
+- `2026-12-02T18:25:04.460Z` — `a7e61f50-7c3d-4de8-abb9-4c5867d64743` — compaction: session context was compacted during an unchanged owner-wait goal-continuation wake. No state change; repository remained clean at `6fd75e3`; kernel variables persisted (large `lines` snapshot dropped).
+
+This observed record is one harness compaction event, not an engineering result, owner approval, or gate change.
