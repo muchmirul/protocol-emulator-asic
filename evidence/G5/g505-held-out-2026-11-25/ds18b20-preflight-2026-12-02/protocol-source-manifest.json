@@ -1,0 +1,55 @@
+{
+  "fetched_on_utc": "2026-12-02",
+  "generated_at_utc": "2026-12-02",
+  "method": "vendor direct URLs failed (403/timeout); fetched raw bytes from Wayback Machine snapshot 20221031005033id_ of the Maxim datasheet URL; pdftotext -layout; G1.02 manifest pattern",
+  "sources": [
+    {
+      "file": "DS18B20-datasheet-maxim-2019-0719.pdf",
+      "url": "https://datasheets.maximintegrated.com/en/ds/DS18B20.pdf",
+      "snapshot": "http://web.archive.org/web/20221031005033id_/https://datasheets.maximintegrated.com/en/ds/DS18B20.pdf",
+      "revision": "Maxim DS18B20, revision history through 7/19 (2019, Figure 12 update)",
+      "sections": "Electrical Characteristics (tSLOT/tLOW0/tLOW1/tRDV/tRSTH/tRSTL/tPDHIGH/tPDLOW, Notes 12-13); Initialization Procedure (Fig 15); Read and Write Time Slots (Fig 16); Memory; CRC Generation (poly X8+X5+X4+1, Fig 11); command codes CCh/BEh",
+      "sha256": "066c8a3c7e9222c49e84488840d5cfe9dd109cf0da6ab4a55480cebac8f97f76",
+      "bytes": 392186,
+      "fetch_date_utc": "2026-12-02"
+    }
+  ],
+  "extracted_parameters": {
+    "reset_low_min_us": 480,
+    "reset_low_note13_us": 960,
+    "idle_high_before_reset_min_us": 480,
+    "presence_delay_range_us": [
+      15,
+      60
+    ],
+    "presence_pulse_range_us": [
+      60,
+      240
+    ],
+    "write_slot_range_us": [
+      60,
+      120
+    ],
+    "write1_low_range_us": [
+      1,
+      15
+    ],
+    "slave_sample_window_us": [
+      15,
+      30
+    ],
+    "read_slot_init_low_min_us": 1,
+    "read_data_valid_us": 15,
+    "master_read_sample_window_us": [
+      15,
+      45
+    ],
+    "slot_recovery_min_us": 1,
+    "crc_polynomial": "X^8 + X^5 + X^4 + 1 (0x31)",
+    "scratchpad_bytes": 9,
+    "crc_byte_index": 8,
+    "cmd_skip_rom": "0xCC",
+    "cmd_read_scratchpad": "0xBE",
+    "byte_order": "LSB first"
+  }
+}

@@ -3131,3 +3131,70 @@ exactly.
 Record: `evidence/G5/g503-cdc-2026-11-21/uart-tx16-image-2026-11-25/design-f-2026-12-02/strict-static-verdict-2026-12-02.md`.
 Next: owner decision — new image under fresh authorization, or TX16 deferral.
 G5.03 remains open; no gate or baseline change.
+
+
+## 2026-12-02 — G5.05 DS18B20 1-Wire offline preflight (complete; TREC unresolved)
+
+Scope: owner-selected G5.05 held-out protocol preflight (Run 27 `d950b8f`,
+under `c09a6a0`). Offline only — no HDL run, no hardware, no gate move. The
+selection sketch's unqualified values (120 µs slot, 20 µs sample) were
+replaced by pinned-datasheet derivations. G5.05 selection remains PROVISIONAL
+(owner ratification of the specific choice pending).
+
+Pinned source: Maxim DS18B20 datasheet (revision history through 7/19/2019),
+fetched as raw bytes from Wayback snapshot 20221031005033 of
+`datasheets.maximintegrated.com/en/ds/DS18B20.pdf` (direct vendor fetches
+failed: 403/timeouts/blocks; no Microchip archive). SHA-256
+`066c8a3c7e9222c49e84488840d5cfe9dd109cf0da6ab4a55480cebac8f97f76`, 392,186
+bytes. G1.02-style manifest: `protocol-source-manifest.json`. Extracted:
+reset Low >= 480 µs (Note 13: > 960 µs parasite POR), idle High before reset
+>= 480 µs, presence delay 15–60 µs / pulse 60–240 µs, write slot 60–120 µs,
+write1 Low 1–15 µs, slave sample 15–30 µs, read init Low > 1 µs, tRDV 15 µs,
+master read sample 15–45 µs, TREC > 1 µs between write slots, CRC8 poly
+X^8+X^5+X^4+1, scratchpad 9 B (byte 8 = CRC), commands 0xCC/0xBE, LSB first.
+
+Design (re-derived): slot 90 µs (P0 12.5 µs init Low + P1 77.5 µs bit; 30 µs
+margin to both window edges at fmin/fmax 19.998/20.002 MHz); reset 700 µs
+Low; read sample at 25 µs after slot start (10 µs after tRDV); presence
+backstop LIMITABS 40,000 (2.0 ms, bounded no-presence fault); LIMITABS re-arm
+1,048,575 (52.4 ms) after presence; run total ~179,383 ticks (~8.97 ms),
+5.8x under L and 11.1x under the 2 M-tick watchdog. Mechanisms are proven B17
+patterns only: route mode 2 (open-drain serial; mode2 requires OD pin),
+TX16-style drive+shift0 write pattern, uart_rx-golden capture pattern,
+KIND-2 push+literal re-arm in one BYTE row.
+
+Image: 16 rows assembled with the unchanged B17 assembler (capacity 256,
+accepted); all rows re-decoded from the binary and matched to source.
+`image.bin` SHA-256 `aa6832be52ca82113eae168ddfde1e551aae944f046d54c60959184c43dcb979`.
+
+Static preflight (`preflight.py`): 28/29 PASS. Fit (16 rows/256 B/FIFO),
+pin policy (BADPIN, OD mode 2, no enabled High on OD), reset, presence
+coverage + bounded fault, slot windows at both clock bounds, write/read
+timing, limits/watchdog margins, data path (0xCC/0xBE, 9-byte scratchpad,
+CRC8, LSB first, RX re-arm) and release encoding (END reason=1 terminal
+waveform) all pass.
+
+**FAIL (unresolved): TREC > 1 µs between write slots.** The pinned datasheet
+requires > 1 µs recovery between consecutive write slots (Fig 16 + text).
+The PHASE pair expresses exactly two electrical periods per slot; TREC
+compliance needs three ([recovery High][init Low][bit]), which requires 3
+PHASE rows per byte loop = 19 rows > the 16-row/256 B budget. Exposed
+transitions: write slots following a write0 slot — 4 of 8 for 0xCC, 2 of 8
+for 0xBE (write1 slots and all read slots have TREC >= 77.5 µs or pull-up
+High). The DS18B20's sampling-window requirement (bit stable at 15–30 µs) is
+met regardless; whether the device edge-detects each slot start is not
+specified in the pinned datasheet (the 1-Wire spec 05705 is not pinned).
+
+Verdict: `PASS_WITH_UNRESOLVED_ITEMS`. Owner decision required before the
+implementation phase: (1) accept TREC=0 as encoded, (2) pin the 1-Wire spec
+05705 and re-derive, (3) reselect (PS/2, JTAG remain pre-approved), or (4)
+relax the row budget (out of scope). No HDL was invoked on this preflight.
+
+Tracker: the G5.05 "DS18B20 offline preflight started" note and the Status
+change to In progress were posted and read back by the advisor session
+(`fpga chip js`), not duplicated here.
+
+Record: `evidence/G5/g505-held-out-2026-11-25/ds18b20-preflight-2026-12-02/`
+(report.md, preflight.py, preflight-results.json, tracking-receipt.json,
+program.json, image.*, protocol-source-manifest.json, pinned datasheet PDF).
+Next: owner TREC decision; G5.05 implementation phase (HDL) remains gated.

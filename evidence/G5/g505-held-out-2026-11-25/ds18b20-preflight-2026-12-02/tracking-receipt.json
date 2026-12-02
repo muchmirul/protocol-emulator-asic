@@ -1,0 +1,43 @@
+{
+ "scope": "DS18B20 1-Wire held-out protocol preflight (G5.05): pinned datasheet, re-derived timing, 16-row image assembly, static preflight; no HDL, no hardware",
+ "date": "2026-12-02",
+ "verdict": "PASS_WITH_UNRESOLVED_ITEMS",
+ "unresolved_item": "TREC > 1 us between write slots (write-after-write0 transitions) is structurally inexpressible in the 16-row/256 B budget (needs 3 electrical periods per slot = 19 rows); owner decision required before implementation phase (accept / pin 1-Wire spec 05705 / reselect PS2 or JTAG / relax budget)",
+ "authorization": [
+  "c09a6a0 (2026-11-25 blanket task authorization)",
+  "d950b8f (Run 27: DS18B20 1-Wire preflight selection)"
+ ],
+ "g505_selection_status": "PROVISIONAL - owner ratification of the specific choice pending",
+ "pinned_source": {
+  "file": "DS18B20-datasheet-maxim-2019-0719.pdf",
+  "url": "https://datasheets.maximintegrated.com/en/ds/DS18B20.pdf",
+  "snapshot": "http://web.archive.org/web/20221031005033id_/https://datasheets.maximintegrated.com/en/ds/DS18B20.pdf",
+  "sha256": "066c8a3c7e9222c49e84488840d5cfe9dd109cf0da6ab4a55480cebac8f97f76",
+  "bytes": 392186
+ },
+ "image": {
+  "program_json_sha256": "3a31214f996c12357eecea4c80dcb0f2f1de57e6c359e53875547a1e161d49b8",
+  "canonical_source_sha256": "8bb8b3833352bbf5c3100c4ab8c2d7bfda6446d21e4d5934ebfee0b3937d79d9",
+  "image_bin_sha256": "aa6832be52ca82113eae168ddfde1e551aae944f046d54c60959184c43dcb979",
+  "assembler": "examples/g2-connected-model/candidate-c/assemble.py (unchanged B17)",
+  "capacity_bytes": 256,
+  "rows": 16
+ },
+ "checks": {
+  "total": 29,
+  "pass": 28,
+  "fail": 1,
+  "failed": [
+   "TREC: > 1 us between consecutive write slots"
+  ]
+ },
+ "schedule_ticks": {
+  "run_total_worst_case": 179383,
+  "presence_backstop_L": 40000,
+  "runwide_L": 1048575,
+  "watchdog": 2000000
+ },
+ "no_hdl": true,
+ "no_gate_move": true,
+ "not_duplicated": "advisor owns the G5.05 start note (posted 2026-12-02, Status -> In progress); this receipt covers the preflight completion only"
+}

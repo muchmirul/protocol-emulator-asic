@@ -1,0 +1,174 @@
+{
+ "verdict": "PASS_WITH_UNRESOLVED_ITEMS",
+ "failed": 1,
+ "total": 29,
+ "checks": [
+  {
+   "check": "image-fit: 16 rows / 256 B",
+   "pass": true,
+   "detail": "16 rows x 16 B = 256 B; assembler accepted (image.meta.json)"
+  },
+  {
+   "check": "image-fit: TX FIFO 2 <= 16, RX FIFO 9 <= 16",
+   "pass": true,
+   "detail": "LSET L1=2 (command bytes 0xCC,0xBE), LSET L1=9 (scratchpad 9 B incl CRC)"
+  },
+  {
+   "check": "image-fit: 4-bit targets in-image",
+   "pass": true,
+   "detail": "all next/alt in 0..15, resolved by assembler"
+  },
+  {
+   "check": "pin: BADPIN rule (initial_value & open_drain == 0)",
+   "pass": true,
+   "detail": "initial_value=0x00, open_drain=0x01 => 0x00 (G1.02 BEGIN envelope)"
+  },
+  {
+   "check": "pin: route mode 2 requires OD pin",
+   "pass": true,
+   "detail": "ac-pins: mode2 requires OD; uio0 is OD (open_drain=0x01)"
+  },
+  {
+   "check": "pin: no enabled High on OD lane",
+   "pass": true,
+   "detail": "all uio0 drives are pin_cmd=1 (Low+OE) or route-mode2 (bit1 -> OE off); pin_cmd=2 unused"
+  },
+  {
+   "check": "reset: low >= 480 us (tRSTL)",
+   "pass": true,
+   "detail": "reset low = 14000 ticks = 700 us (min 480 us); margin 220 us"
+  },
+  {
+   "check": "reset: low < 960 us note-13 POR margin",
+   "pass": true,
+   "detail": "reset low 700 us < 960 us (parasite-power POR note; external power anyway)"
+  },
+  {
+   "check": "reset: idle High before reset >= 480 us (tRSTH)",
+   "pass": true,
+   "detail": "DQ released High during the entire host load phase (image 256 B + 2 TX B, >> 9600 ticks) before RUN; VCD verification in implementation phase"
+  },
+  {
+   "check": "presence: WAIT#3 resident before earliest presence edge",
+   "pass": true,
+   "detail": "WAIT#3 resident at 14058, earliest presence edge at 14339 (release+15us)"
+  },
+  {
+   "check": "presence: WAIT#4 completes under L=40000 (worst legal slave)",
+   "pass": true,
+   "detail": "worst-case WAIT#4 done at 20239 ticks < L=40000 (margin 19761 ticks = 0.98805 ms)"
+  },
+  {
+   "check": "presence: no-presence fault bounded at L=40000 (2.0 ms)",
+   "pass": true,
+   "detail": "WAIT#3 held => persistent expiry faults at Now>=40000 (default wait reason WAIT_TIMEOUT)"
+  },
+  {
+   "check": "presence: stable_ticks=200 (10 us) < min pulse 60 us",
+   "pass": true,
+   "detail": "200 ticks = 10 us debounce; presence pulse >= 60 us stays stable"
+  },
+  {
+   "check": "slot: duration in (60,120) us at fmin/fmax",
+   "pass": true,
+   "detail": "slot = 1800 ticks = 90.00900090009002 us at fmin, 89.99100089991 us at fmax (window 60..120 us)"
+  },
+  {
+   "check": "write: slot-init Low 12.5 us in [1,15] us (tLOW1)",
+   "pass": true,
+   "detail": "P0 = 250 ticks = 12.5012501250125 us at fmin, 12.4987501249875 us at fmax (window 1..15 us)"
+  },
+  {
+   "check": "write0: Low for full slot (60 < Tx0 < 120 us)",
+   "pass": true,
+   "detail": "P0 Low + P1 route-mode2 bit0 Low => 90.00900090009002 us Low at fmin"
+  },
+  {
+   "check": "write: bit stable across slave sample window [15,30] us",
+   "pass": true,
+   "detail": "bit latched at P1 entry = 12.5012501250125 us after slot start (<= 15 us earliest slave sample); held to slot end 90.00900090009002 us (>= 30 us latest slave sample)"
+  },
+  {
+   "check": "read: slot-init Low > 1 us",
+   "pass": true,
+   "detail": "P0 = 250 ticks = 12.4987501249875 us at fmax (min 1 us)"
+  },
+  {
+   "check": "read: sample at 25 us in [15,45] us window, after tRDV 15 us",
+   "pass": true,
+   "detail": "sample at 500 ticks = 25 us after slot start (tRDV 15 us, Fig-16 window 15..45 us, slot 90 us)"
+  },
+  {
+   "check": "TREC: > 1 us between consecutive write slots",
+   "pass": false,
+   "detail": "NOT MET as encoded: PHASE pair repeats [P0 init-Low][P1 bit] with 0-tick gap; a write slot following a write0 slot has TREC = 0 (master holds Low continuously). TREC > 1 us would require a third electrical period per slot (3 phases), which needs 19 rows > the 16-row/256 B budget. Write1 slots and read slots have TREC >= 77.5 us (P1 tail High) or pull-up High (slave releases by slot end). UNRESOLVED: owner decision required (accept with 1-Wire spec 05705 tie-break, reselect PS/2 or JTAG, or relax the row budget). The DS18B20 sampling-window requirement (bit stable at 15-30 us of each slot) is met regardless."
+  },
+  {
+   "check": "limits: L=40000 armed before presence WAITs",
+   "pass": true,
+   "detail": "LIMITABS at 19, WAIT#3 resident at 14058"
+  },
+  {
+   "check": "limits: L re-armed to 1048575 (52.4 ms) after presence",
+   "pass": true,
+   "detail": "LIMITABS re-arm at 20258 < old L=40000; new L=1048575 (E=0 at RUN start, no stamp rows)"
+  },
+  {
+   "check": "limits: run completes under re-armed L and 2M-tick watchdog",
+   "pass": true,
+   "detail": "run worst-case 179383 ticks (8.96915 ms) < L=1048575 (5.8x) < 2000000 (11.1x)"
+  },
+  {
+   "check": "data: command bytes 0xCC (Skip ROM), 0xBE (Read Scratchpad)",
+   "pass": true,
+   "detail": "TX FIFO preloaded by host with [0xCC, 0xBE]; datasheet command table"
+  },
+  {
+   "check": "data: scratchpad 9 bytes, byte 8 = CRC8(bytes 0..7), poly 0x31",
+   "pass": true,
+   "detail": "RX FIFO 9 entries; checker verifies byte8 == crc8(byte0..7); poly X^8+X^5+X^4+1 per datasheet CRC Generation section"
+  },
+  {
+   "check": "data: byte order LSB first",
+   "pass": true,
+   "detail": "write: drive old endpoint + shift0 fill (TX16 pattern, dir=1); read: shift Observed[uio0] into accumulator (uart_rx golden pattern, dir=0)"
+  },
+  {
+   "check": "data: RX byte re-arm before next capture (LIT_LOAD 0 collect=1)",
+   "pass": true,
+   "detail": "row 11 before first read PHASE; row 13 BYTE push_rx+literal=255+collect=1 pushes the completed byte then re-arms (KIND-2 substate: push S, commit S+1, load S+2)"
+  },
+  {
+   "check": "release: END reason=1 retires to terminal waveform",
+   "pass": true,
+   "detail": "END reason 0x01 COMPLETE; terminal waveform = all uio OE=0, raw=11111111 (pull-up); G1.02 post-run release; VCD verification in implementation phase"
+  },
+  {
+   "check": "hash: image sha256 matches meta",
+   "pass": true,
+   "detail": "aa6832be52ca82113eae168ddfde1e551aae944f046d54c60959184c43dcb979"
+  }
+ ],
+ "schedule_ticks": {
+  "limit1": 40000,
+  "limit1_at": 19,
+  "reset_start": 38,
+  "reset_low_end": 14038,
+  "release": 14039,
+  "wait3_resident": 14058,
+  "wait3_done_latest": 15439,
+  "wait4_done_latest": 20239,
+  "limit2": 1048575,
+  "limit2_at": 20258,
+  "write_done": 49233,
+  "read_done": 179364,
+  "end": 179383,
+  "slot": 1800,
+  "slot0": 250,
+  "slot1": 1550,
+  "rsamp": 250,
+  "w3": 200,
+  "w4": 200,
+  "reset_low": 14000
+ }
+}

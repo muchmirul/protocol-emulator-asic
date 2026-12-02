@@ -1,0 +1,247 @@
+{
+ "rows": [
+  {
+   "kind": "SCALAR",
+   "op": "ROUTE",
+   "stamp": 0,
+   "next": 1,
+   "alt": 1,
+   "label": "route_od",
+   "pin": 0,
+   "mode": 2,
+   "active": 1
+  },
+  {
+   "kind": "SCALAR",
+   "op": "LIMITABS",
+   "stamp": 0,
+   "next": 2,
+   "alt": 2,
+   "label": "limit_presence",
+   "tick": 40000
+  },
+  {
+   "kind": "PHASE",
+   "repeat_minus_one": 0,
+   "dir": 1,
+   "input_src": 0,
+   "tail_cond": 0,
+   "tail_invert": 0,
+   "exit_pin": 0,
+   "exit_cmd": 0,
+   "next": 3,
+   "alt": 3,
+   "label": "reset",
+   "phase0": {
+    "duration": 14000,
+    "drive_at": 255,
+    "sample_at": 255,
+    "pin": 0,
+    "pin_cmd": 1,
+    "gate": 0,
+    "origin": 0,
+    "sample_mode": 0,
+    "stamp_gate": 0,
+    "route_cmd": 0
+   },
+   "phase1": {
+    "duration": 1,
+    "drive_at": 255,
+    "sample_at": 255,
+    "pin": 0,
+    "pin_cmd": 3,
+    "gate": 0,
+    "origin": 0,
+    "sample_mode": 0,
+    "stamp_gate": 0,
+    "route_cmd": 0
+   }
+  },
+  {
+   "kind": "SCALAR",
+   "op": "WAIT",
+   "stamp": 0,
+   "next": 4,
+   "alt": 4,
+   "label": "wait_presence_start",
+   "cond": 2,
+   "invert": 1,
+   "stable_ticks": 200
+  },
+  {
+   "kind": "SCALAR",
+   "op": "WAIT",
+   "stamp": 0,
+   "next": 5,
+   "alt": 5,
+   "label": "wait_presence_end",
+   "cond": 2,
+   "invert": 0,
+   "stable_ticks": 200
+  },
+  {
+   "kind": "SCALAR",
+   "op": "LIMITABS",
+   "stamp": 0,
+   "next": 6,
+   "alt": 6,
+   "label": "limit_rerun",
+   "tick": 1048575
+  },
+  {
+   "kind": "SCALAR",
+   "op": "LSET",
+   "stamp": 0,
+   "next": 7,
+   "alt": 7,
+   "label": "count_cmd",
+   "which": 1,
+   "value": 2
+  },
+  {
+   "kind": "BYTE",
+   "push_rx": 0,
+   "load_kind": 1,
+   "collect": 0,
+   "drive_after": 0,
+   "dir": 0,
+   "literal": 0,
+   "next": 8,
+   "alt": 8,
+   "label": "tx_load_cmd"
+  },
+  {
+   "kind": "PHASE",
+   "repeat_minus_one": 7,
+   "dir": 1,
+   "input_src": 0,
+   "tail_cond": 0,
+   "tail_invert": 0,
+   "exit_pin": 0,
+   "exit_cmd": 0,
+   "next": 9,
+   "alt": 9,
+   "label": "write_slots",
+   "phase0": {
+    "duration": 250,
+    "drive_at": 255,
+    "sample_at": 255,
+    "pin": 0,
+    "pin_cmd": 1,
+    "gate": 0,
+    "origin": 0,
+    "sample_mode": 0,
+    "stamp_gate": 0,
+    "route_cmd": 0
+   },
+   "phase1": {
+    "duration": 1550,
+    "drive_at": 0,
+    "sample_at": 0,
+    "pin": 0,
+    "pin_cmd": 0,
+    "gate": 0,
+    "origin": 0,
+    "sample_mode": 1,
+    "stamp_gate": 0,
+    "route_cmd": 1
+   }
+  },
+  {
+   "kind": "SCALAR",
+   "op": "LOOP",
+   "stamp": 0,
+   "next": 10,
+   "alt": 7,
+   "label": "loop_cmd",
+   "which": 1
+  },
+  {
+   "kind": "SCALAR",
+   "op": "LSET",
+   "stamp": 0,
+   "next": 11,
+   "alt": 11,
+   "label": "count_rx",
+   "which": 1,
+   "value": 9
+  },
+  {
+   "kind": "SCALAR",
+   "op": "LIT_LOAD",
+   "stamp": 0,
+   "next": 12,
+   "alt": 12,
+   "label": "rx_byte_init",
+   "literal": 0,
+   "collect": 1
+  },
+  {
+   "kind": "PHASE",
+   "repeat_minus_one": 7,
+   "dir": 0,
+   "input_src": 2,
+   "tail_cond": 0,
+   "tail_invert": 0,
+   "exit_pin": 0,
+   "exit_cmd": 0,
+   "next": 13,
+   "alt": 13,
+   "label": "read_slots",
+   "phase0": {
+    "duration": 250,
+    "drive_at": 255,
+    "sample_at": 255,
+    "pin": 0,
+    "pin_cmd": 1,
+    "gate": 0,
+    "origin": 0,
+    "sample_mode": 0,
+    "stamp_gate": 0,
+    "route_cmd": 0
+   },
+   "phase1": {
+    "duration": 1550,
+    "drive_at": 255,
+    "sample_at": 250,
+    "pin": 0,
+    "pin_cmd": 3,
+    "gate": 0,
+    "origin": 0,
+    "sample_mode": 0,
+    "stamp_gate": 0,
+    "route_cmd": 0
+   }
+  },
+  {
+   "kind": "BYTE",
+   "push_rx": 1,
+   "load_kind": 2,
+   "collect": 1,
+   "drive_after": 0,
+   "dir": 0,
+   "literal": 255,
+   "next": 14,
+   "alt": 14,
+   "label": "rx_push_rearm"
+  },
+  {
+   "kind": "SCALAR",
+   "op": "LOOP",
+   "stamp": 0,
+   "next": 15,
+   "alt": 12,
+   "label": "loop_rx",
+   "which": 1
+  },
+  {
+   "kind": "SCALAR",
+   "op": "END",
+   "stamp": 0,
+   "next": 15,
+   "alt": 15,
+   "label": "end",
+   "reason": 1
+  }
+ ]
+}
