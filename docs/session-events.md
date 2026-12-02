@@ -2163,3 +2163,11 @@ This observed record is one paired local refinement outcome/notice pair plus one
 - `2026-12-02T20:44:29.464Z` — `bcb6e5fd-22bd-486a-85e5-5f17fb55048b` — session compaction (kernel state persisted; no dropped variables reported).
 
 This observed record is session bookkeeping, not an engineering result, owner approval, or gate change.
+
+## Harness bookkeeping reconciliation through 2026-12-02T21:01:56Z
+
+- `2026-12-02T20:53:48.501Z` — `ca90770e-c9a2-4c21-8045-4f7e9af16850` — refinement outcome: refreshed the local ASIC Qwen owner-wait state memory to tip `a1aa0c3` with the newest reconciled compaction reference.
+- `2026-12-02T20:53:48.502Z` — `8cafa593-916b-46ad-ae04-fa248236ed82` — refinement notice: reported update of local memory `asic-qwen-2026-12-02-owner-wait-state` (tip `a1aa0c3`; compactions through `bcb6e5fd` reconciled; marker reference `2026-12-02T20:44:29Z`) — paired with the preceding outcome, not a separate refinement.
+- `2026-12-02T21:01:56.525Z` — `1911c47e-74c4-4fa9-9a9f-2560219f296b` — session compaction (kernel state persisted; no dropped variables reported).
+
+This observed record is one paired local refinement outcome/notice pair plus one session compaction; all are bookkeeping, not engineering results, owner approvals, or gate changes.
