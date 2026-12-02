@@ -44,3 +44,25 @@ margin at both clock bounds. **Alternatives:** JTAG (IDCODE read), then PS/2.
 **Next:** detailed static-feasibility verification of Microwire — pin the datasheet/spec, derive
 worst-case timing at fmin/fmax, assemble a <=16-row / 256 B image, and run the static preflight
 (offline only; no HDL, no hardware, no gate move). If Microwire is not feasible, fall back to JTAG, then PS/2.
+
+
+## Correction (2026-12-02): JTAG is the primary candidate, not Microwire
+
+On pinning the references, the Wikipedia Microwire article is a section inside the SPI
+article and describes Microwire as **"a strict subset of SPI: half-duplex"** (a 3-pin SPI
+variant). The G1 held-out requirement is a protocol **distinct from UART/SPI/I2C**; a strict
+SPI subset is not distinct enough. **Microwire is therefore excluded.**
+
+**Corrected ranking:**
+1. **JTAG (primary)** — genuinely distinct (multi-pin test-access state machine, IEEE 1149.1);
+   **master-clocked** (TCK), so each TCK cycle is a fixed 2-phase `[TCK Low + TMS/TDI][TCK High +
+   sample TDO]` that maps directly onto the B17 PHASE pair; a basic IDCODE read is a short fixed
+   TMS/TCK sequence that fits within the 16-row budget (reset + Shift-DR + exit, each a repeated
+   PHASE row). Well-documented (IEEE 1149.1; TAP state machine + IDCODE format).
+2. **PS/2 (alternative)** — genuinely distinct, but **slave-clocked** (clock-stretching), so the
+   master must follow a variable slave clock, which breaks the fixed 2-phase PHASE cadence.
+
+**Next:** detailed static-feasibility verification of JTAG — pin the IEEE 1149.1 TAP state machine
+and IDCODE read sequence, derive the TCK/TMS/TDI/TDO timing at the 20 MHz core (tick = 50 ns),
+assemble a <=16-row / 256 B image, and run the static preflight (offline only; no HDL, no
+hardware, no gate move). Fallback: PS/2.
