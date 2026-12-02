@@ -2060,3 +2060,9 @@ Correction (appended with reason): the 17:12:05Z refinement created `asic-qwen-g
 - `2026-12-02T17:46:05.938Z` — `1f31a560-bd0f-43cf-a5d0-aae45008e946` — refinement notice: Reported creation of local memory `asic-qwen-2026-12-02-owner-wait-state` and update of `asic-qwen-pending-git-notion-progress-audit` (v4: local reconciliation closed, receipts 233a5d8/6a7aad5; only the public push remains owner-pending) — paired with the preceding outcome, not a separate refinement.
 
 These two observed records are one paired local refinement outcome/notice pair, not engineering results, owner approvals, or gate changes.
+
+## Harness bookkeeping reconciliation through 2026-12-02T17:57:38Z
+
+- `2026-12-02T17:57:38.228Z` — `88576cc9-570e-44d5-bec8-67fb2248f940` — compaction: context compaction at the goal-continuation wake boundary; REPL kernel persisted (large transient `lines` variable dropped); goal, memories, and on-disk handoff unchanged.
+
+This observed record is a compaction event, not an engineering result, owner approval, or gate change.
