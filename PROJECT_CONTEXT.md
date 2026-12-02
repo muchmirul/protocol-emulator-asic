@@ -1,5 +1,11 @@
 # Current project context
 
+## Current checkpoint — UART TX16 resumed (2026-12-02)
+
+- **In flight:** owner `continue` ended the pause at `d53a4d4`. Resume only the current UART TX16 package under `c09a6a0`; previous evidence and pause history are retained below.
+- **First step:** verify the saved image and calculate the drive/OE schedule against the independent UART contract at 20 MHz. If preflight passes: one nominal full-top vector on frozen B17, then at most one complement after a strict nominal pass. Stop and retain the first failure; no retry or broadened sweep.
+- **Limits:** shared nonblocking native lock, 20 s/512 MiB per invocation, no hardware access, no gate change, no remote publication. There is no verified native invocation for this draft at resumption.
+
 ## Owner-requested pause checkpoint (2026-12-01)
 
 - **PAUSED.** Do not resume engineering or publication until the owner explicitly sends `continue`.
