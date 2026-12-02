@@ -3032,3 +3032,21 @@ A second RTL-derived timing check reproduced the `29fba51` preflight rejection w
 For this image at 20 MHz, the first stop rise is 1,623 ticks after start. It is later than both the broad contract limit (1,577.331100 ticks) and the limit for the image’s own 174-tick grid (1,572.96 ticks with the full 0.04T differential edge allowance). The nominal receiver samples stop at 1,649.305556 ticks, 26.305556 ticks after the predicted rise, so a nominal center sample can read high despite the edge-placement violation. This does not change the static rejection or establish a measured result.
 
 The original report and receipt are unchanged. No HDL, new image, hardware, push, or gate change. G5.03 remains open; a replacement image requires owner authorization.
+
+## 2026-12-02 — Decision reconciliation: TX16 owner grant restored; G5.05 DS18B20 preflight selected (preflight only)
+
+**TX16 replacement image — direct owner authorization, existing effort resumed.**
+The owner's "yes i approve" (prior transcript item 262, immediately after this session's request to authorize a replacement UART TX16 image) is a direct owner authorization, not a new advisor grant. The goal-summary statement that TX16 "still awaits an owner decision" is stale and superseded by this entry. The existing one-replacement effort resumes; no new worker, no duplicate design. The rejected image (SHA-256 `86a4b0b2ad91e58de6791469fc8385489f8ac83676ab689f8b5438241aa8c532`, CRC16 `0xA153`) and all six draft files are preserved unmodified. Scope (from `c09a6a0`): one corrected TX image → nominal vector on frozen B17 (7/7 source hashes) → at most one same-image complement after a strict nominal pass. Preflight must verify the assembled edge schedule, all 15 adjacent start intervals, complete final stop active before OE release, the 1.5 ms bound, and independent LSB-first data. Nominal full-top vector only after preflight; shared native lock and existing 20 s / 512 MiB limits; stop at and retain the first strict failure; no retry, board access, push, or gate move.
+
+**G5.05 held-out — delegated owner approval: DS18B20 1-Wire selected for preflight only.**
+Delegated owner approval (reported by the owner's advisor, 2026-12-02, Run 27) selects the single-drop, externally powered DS18B20 1-Wire reset/presence + Skip ROM (0xCC) / Read Scratchpad (0xBE) transaction as the first held-out feasibility candidate — not a feasibility pass. Rationale: it exercises a genuinely new bidirectional open-drain protocol, unlike the parity-limited PS/2 or open-loop JTAG alternatives in the selection memo. Approved scope (local offline preflight only, when the current TX16 work allows):
+- pin a manufacturer datasheet (fetch, extract, hash-pin) before tick budgets become contract;
+- derive worst-case read/write and presence timings (including clock, fetch/byte-step, recovery, and assumed pull-up/RC);
+- check at most one separate image against the 16-row / 256 B / FIFO limits using the unchanged B17 assembler;
+- verify release encoding and TCLEAR placement;
+- specify independent pin/data/CRC acceptance checks plus presence/no-presence/stuck-low checks;
+- do not inherit the unqualified 120 µs slot or 20 µs sample from the sketch.
+
+Stop and retain findings if legal timing, electrical assumptions, or the row budget cannot be justified. No new HDL run in this approval; retain the G5.04 dependency for implementation testing. No RTL/loader/freeze changes, no external hardware or Glasgow C3, no new public disclosure, no gate acceptance. 1-Wire is labeled **selected for preflight only** — provisional until this preflight is completed and recorded.
+
+**Harness events:** the three exposed events after 2026-12-01T12:20:31Z (compaction `fab7b917`; refinement outcome `963d67c6` + paired notice `8b7629b5`) are recorded in `docs/session-events.md` and the Notion event journal.

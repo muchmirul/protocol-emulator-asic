@@ -2031,3 +2031,11 @@ Across 45 saved B17 addressed cases, all 1,866 SCL releases coincided with line 
 - `2026-12-01T12:20:31.215Z` — `bd2921e5-9890-4b93-a940-0b37784a288b` — compaction: Retained the G5 handoff; no engineering result implied.
 
 These four observed records are two compactions and a paired local refinement outcome/notice, not engineering results, owner approvals, or gate changes.
+
+## Harness bookkeeping reconciliation through 2026-12-02T11:42:39Z
+
+- `2026-12-02T11:40:39.327Z` — `fab7b917-bf53-4a6d-842a-5b91f808361f` — compaction: Retained the G5 handoff; UART TX16 replacement-image design analysis in progress (pin-module route_cmd question); no engineering result implied.
+- `2026-12-02T11:42:39.280Z` — `963d67c6-6782-4708-adbb-cc756340a926` — refinement outcome: Recorded current-run UART TX16 PHASE stop design constraints as local unverified analysis.
+- `2026-12-02T11:42:39.281Z` — `8b7629b5-ba85-44f1-a7b8-4bdbb9c5b6b5` — refinement notice: Reported creation of local memory `asic-qwen-uart-tx16-phase-stop-design-analysis` (paired with the preceding outcome, not a separate refinement).
+
+These three observed records are one compaction and a paired local refinement outcome/notice, not engineering results, owner approvals, or gate changes.
