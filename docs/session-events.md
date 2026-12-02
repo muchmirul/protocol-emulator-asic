@@ -2039,3 +2039,17 @@ These four observed records are two compactions and a paired local refinement ou
 - `2026-12-02T11:42:39.281Z` — `8b7629b5-ba85-44f1-a7b8-4bdbb9c5b6b5` — refinement notice: Reported creation of local memory `asic-qwen-uart-tx16-phase-stop-design-analysis` (paired with the preceding outcome, not a separate refinement).
 
 These three observed records are one compaction and a paired local refinement outcome/notice, not engineering results, owner approvals, or gate changes.
+
+## Harness bookkeeping reconciliation through 2026-12-02T17:12:05Z
+
+- `2026-12-02T15:12:11.421Z` — `14c9b066-6265-43f0-b1c4-7e6934c188c7` — compaction: Retained the G5 handoff; G5.05 DS18B20 preflight assembly in progress (datasheet pinning, timing derivation); no engineering result implied.
+- `2026-12-02T15:36:11.075Z` — `d8ddf2ac-d1c7-4780-8dcc-980304e770c9` — refinement outcome: Updated the local UART TX16 Design F memory to record the committed FAIL_STRICT_STATIC verdict, the structural byte-0 boundary, and the hold blocking any nominal vector pending owner decision.
+- `2026-12-02T15:36:11.077Z` — `8b288e7d-1295-4ed9-9f06-88ac6147815a` — refinement notice: Reported the update of local memory `asic-qwen-uart-tx16-phase-stop-design-analysis` (paired with the preceding outcome, not a separate refinement).
+- `2026-12-02T16:08:46.092Z` — `38246e4d-b73b-44ca-8999-98ca90b6663c` — compaction: Retained the G5 handoff; G5.05 DS18B20 preflight in flight (16-row image assembly, static checks); no engineering result implied.
+- `2026-12-02T17:07:18.476Z` — `2732150d-d4bb-4381-8cf7-ece004bc961a` — compaction: Retained the G5 handoff; G5.05 DS18B20 preflight in flight (static schedule reconstruction and check suite); no engineering result implied.
+- `2026-12-02T17:12:05.574Z` — `0470dc9a-d781-44c3-85f8-4442f88b07b3` — refinement outcome: Created a local G5.05 memory recording the completed DS18B20 1-Wire preflight with its exact committed timing values, the unresolved TREC owner decision, and the guardrails that block treating it as a pass.
+- `2026-12-02T17:12:05.576Z` — `9c7e3875-64eb-4cf6-8058-d708ab0ee4db` — refinement notice: Reported creation of local memory `asic-qwen-g505-ds18b20-preflight-state` (paired with the preceding outcome, not a separate refinement).
+
+These seven observed records are three compactions and two paired local refinement outcome/notice pairs, not engineering results, owner approvals, or gate changes.
+
+Correction (appended with reason): the 17:12:05Z refinement created `asic-qwen-g505-ds18b20-preflight-state` before the same-day delegated owner review; its v1 verdict (PASS_WITH_UNRESOLVED_ITEMS, TREC "options") is superseded by the qualified negative at commit `02ca321` (TREC recorded as a negative, not a waiver; read sample 25 µs outside the pinned 15 µs limit; image NOT approved). The entry was updated to v2 at 2026-12-02T17:3xZ to match the canonical record `evidence/G5/g505-held-out-2026-11-25/ds18b20-preflight-2026-12-02/qualified-negative-2026-12-02.md`; v1 content is preserved in the refinement history.
