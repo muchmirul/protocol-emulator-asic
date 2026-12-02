@@ -66,3 +66,35 @@ Each TAP "phase" (a run of TCK cycles with a constant TMS value) is one PHASE ro
 
 **Status:** spec pinned; sequence verified against the TAP state machine. Next: assemble the <=16-row
 / 256 B image and run the static preflight (offline only; no HDL, no hardware, no gate move).
+
+
+## B17 capability verification (2026-12-02, from the frozen RTL `evidence/G5/g501-adversarial-seeded-2026-11-19/rtl/dut/`)
+
+Verified against `g2_c128.sv` (kind==1 PHASE handling) + `g2_ac_pins.sv` + `g2_ac_serial_payload.sv`:
+
+- A PHASE row (kind==1) is a 2-phase pair; on **each phase entry** it can act on **two** pins at once:
+  - `gpio_write` on `gpio_pin` (phase bits [15:13]) with `gpio_value` (bits [12:11]: 1=Low, 2=High, 3=release) — a constant drive.
+  - `route_cmd` (bits [3:2]) routing the serial source (shift register / TX FIFO) onto `route_pin` — the serially-shifted drive.
+  - a `serial_drive` at `drive_at` (bits [31:24]) and a sample at `sample_at` (bits [23:16]) into the RX FIFO (`sample_mode` bits [6:5]).
+- The 8-pin `gvalue`/`goe` GPIO register (driven by SCALAR gpio_write, kind==0 op 5'h01) is **persistent**: a value written once holds until changed. So a pin held constant across a whole run (TMS) needs only **one** SCALAR gpio_write before the PHASE rows.
+
+**Consequence (corrects the earlier "one-pin shift engine" concern):** a PHASE row can drive TCK (gpio, Low in phase0 / High in phase1) **and** TDI (route, from the TX FIFO) in the same phase, and sample TDO at `sample_at`, while TMS is held by the persistent GPIO register. So JTAG's four active signals **fit** the B17 row structure within the 16-row budget.
+
+## Concrete B17 mapping (planned image, <=16 rows)
+
+Pins: TCK=uio0, TMS=uio1, TDI=uio2, TDO=uio3. TCK period = 20 ticks (1 µs); phase0 = 10 ticks (TCK Low), phase1 = 10 ticks (TCK High, sample TDO at tick ~5).
+
+| row | kind | action |
+|---|---|---|
+| 0 | SCALAR | set OD/push-pull profiles; gpio_write TMS=uio1 per run as needed |
+| 1 | SCALAR | load TX FIFO: IDCODE instruction byte (Shift-IR) + 0x00 (Shift-DR dummy) |
+| 2 | PHASE | reset: TMS=1 (SCALAR before), TCK toggle x5 |
+| 3 | PHASE | ->RunTest->SelDR->SelIR->CapIR: TMS 0,1,1,0 (short runs) |
+| 4 | PHASE | Shift-IR: TMS=0, TDI=instr (route), x4 |
+| 5 | PHASE | ->Exit1IR->RunTest->SelDR->CapDR: TMS 1,0,1,0 |
+| 6 | PHASE | Shift-DR: TMS=0, TDI=0 (route), sample TDO x32 |
+| 7 | PHASE | ->Exit1DR: TMS=1, x1 |
+
+(TMS runs that change value are bracketed by a SCALAR gpio_write; rows are grouped by constant-TMS runs so the total stays <=16.)
+
+**Status:** B17 capability verified — JTAG fits. Next: assemble the <=16-row / 256 B image and run the static preflight (offline; no HDL, no hardware, no gate move).
