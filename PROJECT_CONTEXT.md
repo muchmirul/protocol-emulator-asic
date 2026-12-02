@@ -1,6 +1,14 @@
 # Current project context
 
-## Current checkpoint — UART TX16 static timing rejection (2026-12-02)
+## Current checkpoint — G5 verification open (records through `d950b8f`)
+
+- **Development repo:** `/home/dev/protocol-emulator-asic-qwen` (`bab32f3`). The owner's original checkout is reference-only. See [progress and decision records](PROGRESS.md) for G0–G5; G3 owner acceptance remains unevidenced. B17 is frozen at `57c21a7`; its owner decision is in the next commit, `06c1de4`.
+- **UART TX16:** the original draft failed static timing, not an HDL run (`29fba51`, independently checked at `2f2aa2d`). Retain it. One replacement is directly owner-authorized (`d950b8f`), **not verified**. Independently check its assembled data, all 15 start intervals, complete driven final stop, 1.5 ms limit and seven frozen source hashes. Only after strict preflight: one nominal full-top vector, then at most one same-image complement after strict nominal pass. Retain the first failure; no retry, hardware or push. Existing native lock and resource limits apply.
+- **G5.05:** externally powered single-drop DS18B20 selected for **offline preflight only** (`d950b8f`). No demonstrated timing/fit or HDL authority. Check pinned datasheet, electrical/timing assumptions, ≤16 rows/256 bytes, FIFO and independent pin/data/CRC checks. G5.04 remains a dependency for implementation testing. Glasgow C3 remains reserved.
+
+The entries below are dated history. Earlier holds or pending decisions are not the current instructions where explicitly superseded above.
+
+## Historical checkpoint — UART TX16 static timing rejection (2026-12-02)
 
 - **Result:** saved TX16 image rejected before HDL: first stop rise 81.150 µs after start vs 78.866555 µs latest allowed; nonterminal stop only 5.850 µs. No nominal or complement vector run. [Report](evidence/G5/g503-cdc-2026-11-21/uart-tx16-image-2026-11-25/preflight-2026-12-02/report.md) · [receipt](evidence/G5/g503-cdc-2026-11-21/uart-tx16-image-2026-11-25/preflight-2026-12-02/tracking-receipt.json).
 - **Hold:** no replacement image, retry, hardware or publication under the bounded TX16 grant. Owner decision required for another image. G5.03 stays open; no gate or baseline change. G5.05 1-Wire remains provisional pending specific owner ratification.

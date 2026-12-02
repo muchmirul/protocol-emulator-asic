@@ -1,6 +1,8 @@
 # Independent workflow and archived CPU experiment
 
-Current checkpoint — November 9, 2026: G2.01 bounded semantics/harness and finite
+Current routing: `bab32f3` records the owner’s switch to `/home/dev/protocol-emulator-asic-qwen`; `/home/dev/protocol-emulator-asic` is reference-only. For current architecture and stage status see [PROGRESS.md](../PROGRESS.md). The archive exclusion still applies.
+
+Historical checkpoint — November 9, 2026: G2.01 bounded semantics/harness and finite
 all-three execution review are complete. See the
 [completion report](../evidence/G2/g201-completion-2026-11-09/completion-report.md)
 and [current context](../PROJECT_CONTEXT.md). G2 remains Blocked/unpassed;
@@ -12,7 +14,7 @@ remain in force.
 Date: 2026-10-18. Owner requested separation of the earlier AI-generated
 implementation from the independent, Notion-tracked engineering workflow.
 
-## Active workflow
+## Active workflow as of October 18, 2026
 
 - Repository: `/home/dev/protocol-emulator-asic`.
 - Task/review tracker: Notion G2 and its work packages, starting with G2.01.

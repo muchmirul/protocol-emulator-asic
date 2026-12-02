@@ -13,10 +13,8 @@ Read docs/g1-approval.md and docs/workflow-separation.md before changes.
 Before each engineering step, read the owner-adopted project development rules:
 https://www.notion.so/3fdc71b601838188b94dd4a0235247f6 (All Theses — Core Convictions and Development Rules).
 Notion is the current thesis/decision source; do not create a competing local rule list.
-Apply those rules with G1 and the current task's goals/acceptance; record actual
-results/limits. G2.01 is complete within its agreed finite scope; read
-evidence/G2/g201-completion-2026-11-09/completion-report.md. G2 remains
-Blocked/unpassed; no candidate or ISA selected.
+Use the evidence of the work as the primary source for engineering status: check the exact revision, inputs, outputs, failures and limits. Use explicit decision records for approvals. If a summary or tracker label conflicts, correct the summary; never infer a pass or permission.
+Work in `/home/dev/protocol-emulator-asic-qwen` (`bab32f3`); the original checkout is reference-only. G2 selected C128 (`7c7e199`); follow [the progress index](PROGRESS.md) for the frozen revision and gate evidence.
 The previous AI-generated CPU is isolated at
 /home/dev/protocol-emulator-asic-experiment-qwen. Do not use its code, ISA,
 register count or timing/loader assumptions as candidate A or a starting default.

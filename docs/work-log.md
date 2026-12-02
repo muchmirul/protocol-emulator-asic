@@ -3050,3 +3050,9 @@ Delegated owner approval (reported by the owner's advisor, 2026-12-02, Run 27) s
 Stop and retain findings if legal timing, electrical assumptions, or the row budget cannot be justified. No new HDL run in this approval; retain the G5.04 dependency for implementation testing. No RTL/loader/freeze changes, no external hardware or Glasgow C3, no new public disclosure, no gate acceptance. 1-Wire is labeled **selected for preflight only** — provisional until this preflight is completed and recorded.
 
 **Harness events:** the three exposed events after 2026-12-01T12:20:31Z (compaction `fab7b917`; refinement outcome `963d67c6` + paired notice `8b7629b5`) are recorded in `docs/session-events.md` and the Notion event journal.
+
+## 2026-12-02 — Reconcile progression records against work evidence
+
+Scope: repair current navigation and tracker metadata, using retained artifacts and explicit decision receipts. No engineering rerun, freeze change, new gate approval or publication.
+
+Current repo routing, gate provenance, G3 receipt gap, host-study result, D07 adoption and TX16/1-Wire scopes are corrected in AGENTS.md, PROGRESS.md, PROJECT_CONTEXT.md and docs/workflow-separation.md. Links and cited Git commits checked; readbacks from the separate Notion repair are tracked independently. The hourly advisor instruction was updated and read back: artifacts establish results; decision receipts establish authority. No RTL, engineering constants, design tag or test evidence changed.
