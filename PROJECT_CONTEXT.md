@@ -1,12 +1,19 @@
 # Current project context
 
-## Current checkpoint — G5 verification open (records through `d950b8f`)
+## Current checkpoint — G5 verification open (records through `376e577`)
 
 - **Development repo:** `/home/dev/protocol-emulator-asic-qwen` (`bab32f3`). The owner's original checkout is reference-only. See [progress and decision records](PROGRESS.md) for G0–G5; G3 owner acceptance remains unevidenced. B17 is frozen at `57c21a7`; its owner decision is in the next commit, `06c1de4`.
-- **UART TX16:** the original draft failed static timing, not an HDL run (`29fba51`, independently checked at `2f2aa2d`). Retain it. One replacement is directly owner-authorized (`d950b8f`), **not verified**. Independently check its assembled data, all 15 start intervals, complete driven final stop, 1.5 ms limit and seven frozen source hashes. Only after strict preflight: one nominal full-top vector, then at most one same-image complement after strict nominal pass. Retain the first failure; no retry, hardware or push. Existing native lock and resource limits apply.
+- **UART TX16:** the original draft failed static timing before HDL (`29fba51`, independently checked at `2f2aa2d`); retain it. The owner-authorized replacement Design F (`4adee8a`) passed the window-anchored static preflight but **failed strict static preflight** under the independent detected-start nominal receiver — first counterexample byte 0x00: bit7 sample 1572.694 ticks > stop rise 1566 (decodes 0x80); stop sample 1746.306 in the next start-low slot ([verdict](evidence/G5/g503-cdc-2026-11-21/uart-tx16-image-2026-11-25/design-f-2026-12-02/strict-static-verdict-2026-12-02.md), `376e577`). No HDL, no nominal vector, no complement. `4adee8a` retained unchanged; owner decision required: new image under fresh authorization, or TX16 deferral.
 - **G5.05:** externally powered single-drop DS18B20 selected for **offline preflight only** (`d950b8f`). No demonstrated timing/fit or HDL authority. Check pinned datasheet, electrical/timing assumptions, ≤16 rows/256 bytes, FIFO and independent pin/data/CRC checks. G5.04 remains a dependency for implementation testing. Glasgow C3 remains reserved.
 
 The entries below are dated history. Earlier holds or pending decisions are not the current instructions where explicitly superseded above.
+
+## 2026-12-02 — TX16 Design F strict static verdict (delegated owner review)
+
+- **Scope/authority:** delegated owner review (fpga chip js, 2026-12-02) on Design F `4adee8a` (image `76a9ca75…`): retain unchanged, record the qualified verdict; no HDL, patched image, extra trial, hardware, push or gate move.
+- **Result:** `FAIL_STRICT_STATIC` (first counterexample byte 0x00). The window-anchored preflight (`PASS_STATIC`, stop rise 1566 ≤ 1577.3311) does not transfer to the independent detected-start nominal receiver: start0 = 97, first edge-to-edge interval 1643 (not 1740), bit7 sample 1572.694 > stop rise 1566 (byte decodes 0x80), stop sample 1746.306 in the next start-low slot. Static derivation from the pinned schedule; no HDL invoked. [Verdict](evidence/G5/g503-cdc-2026-11-21/uart-tx16-image-2026-11-25/design-f-2026-12-02/strict-static-verdict-2026-12-02.md) · [work-log](docs/work-log.md#2026-12-02--tx16-design-f-strict-static-verdict-delegated-owner-review).
+- **Structural note:** the 97-tick prologue fixes the first start edge; data0 ∈ {184, 185} passes both center-sample models with a bit0 margin (0.58–1.58 ticks) below the §4.2 0.04T sample-placement residual; a full 1T start bit is impossible under the window-anchored stop bound (1663 > 1577.3311). Whether the official scorer accepts a sub-1T start bit is a contract-interpretation question for the owner/stage review.
+- **Hold:** no nominal vector, no complement, no patched image, no retry, no hardware, no push, no gate move. Owner decision required: new image under fresh authorization, or TX16 deferral. G5.03 remains open.
 
 ## Historical checkpoint — UART TX16 static timing rejection (2026-12-02)
 
