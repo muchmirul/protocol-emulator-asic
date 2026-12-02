@@ -2066,3 +2066,10 @@ These two observed records are one paired local refinement outcome/notice pair, 
 - `2026-12-02T17:57:38.228Z` — `88576cc9-570e-44d5-bec8-67fb2248f940` — compaction: context compaction at the goal-continuation wake boundary; REPL kernel persisted (large transient `lines` variable dropped); goal, memories, and on-disk handoff unchanged.
 
 This observed record is a compaction event, not an engineering result, owner approval, or gate change.
+
+## Harness bookkeeping reconciliation through 2026-12-02T18:11:37Z
+
+- `2026-12-02T18:11:37.911Z` — `b2fde9be-e89b-46d0-bbde-2d8561856bdd` — refinement outcome: Updated the ASIC Qwen owner-wait memory to the new `7cbce35` tip and strengthened the silent-unchanged-wake prompt to prohibit repeating the full 13k-line session-log audit on every wake.
+- `2026-12-02T18:11:37.913Z` — `37ffe067-ed7e-41ce-bd57-44c44850da8b` — refinement notice: Reported update of local memory `asic-qwen-2026-12-02-owner-wait-state` (tip `7cbce35`, post 45+ repeated unchanged goal-continuation wakes) and update of local prompt note `asic-qwen-silent-unchanged-goal-wakes` (strengthened: unchanged wakes must produce empty assistant output without repeating the full audit) — paired with the preceding outcome, not a separate refinement.
+
+This observed record is one paired local refinement outcome/notice pair, not an engineering result, owner approval, or gate change.
