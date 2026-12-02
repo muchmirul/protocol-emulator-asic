@@ -3277,3 +3277,11 @@ Next: owner decision; no G5.05 implementation work until then.
 - **Decision 3 — public batch push: continue sanitized workflow.** Private `main` history contains sensitive data; a full push would leak it. Maintain the sanitized public channel (separate public repo / `qwen/progress-review` branch); no full push of the private history. Safety judgment.
 - **In flight / next:** G5.05 corrected-image timing re-derivation from the pinned datasheet, then build the corrected image and run the static preflight.
 - Records: [PROJECT_CONTEXT.md](../PROJECT_CONTEXT.md) (delegation checkpoint). No gate move, no push, no hardware.
+
+## 2026-12-02 — G5.05 correction: DS18B20 infeasible within 16-row budget; re-select held-out protocol
+
+- **Supersedes:** delegation decision #2 (2026-12-02) which authorized building a corrected DS18B20 image. Correction made by the agent under the owner's 2026-12-02 delegation ("you decide it all").
+- **Finding:** Re-derived the corrected timing against the actual B17 PHASE encoding. Every B17 PHASE row is a strict 2-phase pair `[phase0, phase1]` (verified in `program.json` rows 2/8/12 + preflight schedule model). The ≥1 µs High recovery between write slots (datasheet p.14; bus High per p.9) needs a third electrical period per write slot, which the 2-phase pair cannot express within the 16-row/256 B budget (preflight TREC check: third period per slot = 19 rows). A write0 slot holds the bus Low for the full slot (≥60 µs) → no tail High → the following slot starts immediately → TREC = 0. The read-sample negative (Negative 2) is fixable within budget but does not resolve TREC.
+- **Decision:** DS18B20 1-Wire is NOT statically feasible within the 16-row/256 B budget. Re-select the held-out protocol to one that is statically feasible within the budget (G1 held-out requirement: genuinely new, distinct from UART/SPI/I2C, executed on unchanged hardware). DS18B20 evidence retained unchanged. No HDL, no gate move.
+- **In flight / next:** held-out protocol re-selection — candidate identification + static-feasibility verification within the 16-row/256 B budget.
+- Records: [PROJECT_CONTEXT.md](../PROJECT_CONTEXT.md) (correction checkpoint). No push, no hardware.

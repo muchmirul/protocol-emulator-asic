@@ -1,5 +1,17 @@
 # Current project context
 
+## Current checkpoint — G5.05 correction: DS18B20 infeasible within 16-row budget; re-select (2026-12-02)
+
+**Supersedes decision #2 of the 2026-12-02 delegation checkpoint** (which authorized building a corrected DS18B20 image). Correction based on re-deriving the corrected timing against the actual B17 PHASE encoding.
+
+**Finding (evidence-based):** The TREC negative (qualified negative `02ca321`, Negative 1) is a **hard structural blocker within the 16-row/256 B budget**, not a fixable parameter error. Every B17 PHASE row is a strict 2-phase pair `[phase0, phase1]` (verified in `program.json` rows 2/8/12 and the preflight schedule model). The ≥1 µs High recovery between write slots (datasheet p.14, bus High per p.9) requires a **third electrical period** per write slot — a High interval between the back-to-back `[init-Low][bit]` phases — which the 2-phase PHASE pair cannot express without exceeding the 16-row/256 B budget (preflight TREC check: requires a third period per slot, i.e. 19 rows). A write0 slot must hold the bus Low for the full slot (≥60 µs), so it has no tail High; the following slot starts immediately → TREC = 0. The read-sample negative (Negative 2) is fixable within the budget (shorter read-slot TINIT + sample within 15 µs of slot start) but does **not** resolve TREC.
+
+**Corrected decision: re-select the held-out protocol** to one that is statically feasible within the 16-row/256 B budget, per the G1 held-out requirement (a genuinely new protocol distinct from UART/SPI/I2C, executed on unchanged hardware via loaded program/configuration). DS18B20 evidence (image `aa6832be…`, checker, results, qualified negative) retained unchanged. No HDL, no gate move.
+
+**In flight / next:** held-out protocol re-selection — identify candidate protocols distinct from UART/SPI/I2C and verify static feasibility within the 16-row/256 B budget; select the feasible one.
+
+---
+
 ## Current checkpoint — Owner delegation: agent decides pending items (2026-12-02)
 
 **Owner instruction (2026-12-02, verbatim):** "remove all approval process that needed me, you decide it all."
