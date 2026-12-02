@@ -1,0 +1,64 @@
+{
+  "scope": "UART TX16 only; RTL-derived timing preflight from existing committed image",
+  "date": "2026-12-02",
+  "verdict": "REJECT_STATIC_TIMING",
+  "authorization": "c09a6a0",
+  "resumption": "a6313c5",
+  "draft_commit": "d53a4d4",
+  "baseline_commit": "57c21a7cb1eef068f5973191520fc33b270c0293",
+  "inputs_sha256": {
+    "evidence/G5/g503-cdc-2026-11-21/uart-tx16-image-2026-11-25/image.bin": "86a4b0b2ad91e58de6791469fc8385489f8ac83676ab689f8b5438241aa8c532",
+    "evidence/G5/g503-cdc-2026-11-21/uart-tx16-image-2026-11-25/image.hex": "38934bffbaaf987886cb5bd54a870c283f4b70c6529c22c6dc966b4eced2a195",
+    "evidence/G5/g503-cdc-2026-11-21/uart-tx16-image-2026-11-25/image.lst": "84e70d0357f2e62cca3d4f1aa0c6cb03e3df8a0c1226469e6ad27d80feee85f2",
+    "evidence/G5/g503-cdc-2026-11-21/uart-tx16-image-2026-11-25/image.meta.json": "6ad889746e489cc79d3b33b026e2cd8dade5ed96719f1725848b46dabd4b6cef",
+    "evidence/G5/g503-cdc-2026-11-21/uart-tx16-image-2026-11-25/image.rows.hex": "a631ba0180ba5a3255b3b75eb8c33d91d08f920e2aaa130c68b74e6ac40b9020",
+    "evidence/G5/g503-cdc-2026-11-21/uart-tx16-image-2026-11-25/program.json": "84334981e12264a7c0e5a9afa49ac88ab9ad7212c7e6c60cf17956724ce18a9d",
+    "evidence/G4/g407-freeze-20261118/freeze-manifest.json": "ca9f768f07dd85534beb9587417f84092f8996d705b84d77f17b331c2bb89f82",
+    "docs/workloads.md": "45220bddf2d949ed1eaac000e1bfce1bf7d0593091138d0b400ae893fc6660fa"
+  },
+  "rtl_sha256_vs_freeze": {
+    "candidates/d07-v1/src/tt_um_g3_c128_256.v": "d205a9e07bcdcb10cbcb5b8ca8a1858bf57e0c98105be934d1c06a2e6b26a751",
+    "evidence/G5/g501-adversarial-seeded-2026-11-19/rtl/g303_nibble_host.sv": "5d9b29037c153e718d553506e7579ceac16d752f86402f229dcf5d8472181e10",
+    "evidence/G5/g501-adversarial-seeded-2026-11-19/rtl/dut/g2_c128.sv": "1ff81bd578b7334f0573c4c83f8de8d17367d7932b4acc80924ac247ee89a253",
+    "evidence/G5/g501-adversarial-seeded-2026-11-19/rtl/dut/g2_record_fetch.sv": "197b805d23d834724d05fde53a02679e79c5635fc63e7b20d31e87be57815150",
+    "evidence/G5/g501-adversarial-seeded-2026-11-19/rtl/dut/g2_ac_scalar_decode.sv": "a7c3c95166c83d1dea9d067e2cadf1fdf7cc4369b8b5f895196ae9c62394b7e4",
+    "evidence/G5/g501-adversarial-seeded-2026-11-19/rtl/dut/g2_ac_serial_payload.sv": "647f631c7a39e278e787f81fd95ab49093946767b72924be250293c6135acf84",
+    "evidence/G5/g501-adversarial-seeded-2026-11-19/rtl/dut/g2_ac_pins.sv": "00c2aee19a1d8e23af1893825e36dc217cda977d7ff1d99c5d750587029d19f4"
+  },
+  "report_sha256": "4e0c543aa33abeedb8e4a91fc089eaff671886dfd85647030f4350f0ff305beb",
+  "clock_hz": 20000000,
+  "image_size_bytes": 256,
+  "image_crc16": "0xA153",
+  "nominal_payload_hex": "00ffa55a0ff0817e3cc355aa01fe2dd2",
+  "prediction_ticks": {
+    "first_start_from_run_accept": 97,
+    "data_from_byte_start": [
+      193,
+      367,
+      541,
+      715,
+      889,
+      1063,
+      1237,
+      1411
+    ],
+    "phase_retire_from_byte_start": 1585,
+    "stop_from_byte_start": 1623,
+    "next_start_from_byte_start": 1740,
+    "nonterminal_stop_high": 117,
+    "last_stop_from_first_start": 27723,
+    "end_and_oe_release_from_first_start": 27940
+  },
+  "stop_rise_limit_ticks_exact": "2825000/1791",
+  "stop_rise_excess_ticks_exact": "81793/1791",
+  "native": {
+    "compile_invocations": 0,
+    "nominal_vectors_run": 0,
+    "complement_vectors_run": 0,
+    "observed_waveform": false
+  },
+  "hardware_access": false,
+  "git_push": false,
+  "constants_changed": false,
+  "gate_change": false
+}
