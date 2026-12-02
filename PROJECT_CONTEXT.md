@@ -5,6 +5,8 @@
 - **Result:** saved TX16 image rejected before HDL: first stop rise 81.150 µs after start vs 78.866555 µs latest allowed; nonterminal stop only 5.850 µs. No nominal or complement vector run. [Report](evidence/G5/g503-cdc-2026-11-21/uart-tx16-image-2026-11-25/preflight-2026-12-02/report.md) · [receipt](evidence/G5/g503-cdc-2026-11-21/uart-tx16-image-2026-11-25/preflight-2026-12-02/tracking-receipt.json).
 - **Hold:** no replacement image, retry, hardware or publication under the bounded TX16 grant. Owner decision required for another image. G5.03 stays open; no gate or baseline change. G5.05 1-Wire remains provisional pending specific owner ratification.
 
+- **Independent cross-check:** reproduced the image timing and rejection; a nominal center stop sample can still read high. No additional run. See the [work-log follow-up](docs/work-log.md#2026-12-02--uart-tx16-independent-preflight-cross-check).
+
 ## Current checkpoint — UART TX16 resumed (2026-12-02)
 
 - **In flight:** owner `continue` ended the pause at `d53a4d4`. Resume only the current UART TX16 package under `c09a6a0`; previous evidence and pause history are retained below.

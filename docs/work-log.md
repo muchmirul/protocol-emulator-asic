@@ -3024,3 +3024,11 @@ Resume from the existing six-file draft under `evidence/G5/g503-cdc-2026-11-21/u
 **Result under `c09a6a0` / resume `a6313c5`:** static timing rejection of the single saved image. At 20 MHz on hash-pinned B17 (7/7), byte 0 (`0x00`) has a predicted stop rise 1,623 ticks (81.150 µs) after its start, against a generous 1,577.331100-tick (78.866555 µs) bound from the slowest allowed baud and ±0.02T at each boundary. The next start is at 1,740 ticks, leaving only 117 ticks (5.850 µs) high. The nominal center sample could miss this violation. Final END/OE release is projected at 1.397 ms, not measured. Image SHA-256 and CRC16 (`0xA153`) verified; all six draft files unchanged.
 
 **Evidence:** `evidence/G5/g503-cdc-2026-11-21/uart-tx16-image-2026-11-25/preflight-2026-12-02/report.md` and `tracking-receipt.json`. Source-derived schedule and exact rational limits; assumes nominal 20 MHz, legal uninterrupted RUN and P0 push-pull, no peer drive. No HDL compile, nominal run, complement, hardware access, retry, push, constant changes or gate move. G5.03 remains open. Do not revise or run a replacement TX16 image without owner authorization.
+
+## 2026-12-02 — UART TX16 independent preflight cross-check
+
+A second RTL-derived timing check reproduced the `29fba51` preflight rejection without running HDL. The six draft files match `d53a4d4`, all seven B17 RTL hashes match the freeze manifest, and the image CRC16 is `0xA153`. The worker also checked its timing model against the archived B17 trace; that trace is historical calibration, not a run of the new image.
+
+For this image at 20 MHz, the first stop rise is 1,623 ticks after start. It is later than both the broad contract limit (1,577.331100 ticks) and the limit for the image’s own 174-tick grid (1,572.96 ticks with the full 0.04T differential edge allowance). The nominal receiver samples stop at 1,649.305556 ticks, 26.305556 ticks after the predicted rise, so a nominal center sample can read high despite the edge-placement violation. This does not change the static rejection or establish a measured result.
+
+The original report and receipt are unchanged. No HDL, new image, hardware, push, or gate change. G5.03 remains open; a replacement image requires owner authorization.
