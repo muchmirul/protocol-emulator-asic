@@ -1,6 +1,6 @@
 # Current project context
 
-## Current checkpoint — G5 verification open (records through `376e577`)
+## Current checkpoint — G5 verification open (records through `01f0404`)
 
 - **Development repo:** `/home/dev/protocol-emulator-asic-qwen` (`bab32f3`). The owner's original checkout is reference-only. See [progress and decision records](PROGRESS.md) for G0–G5; G3 owner acceptance remains unevidenced. B17 is frozen at `57c21a7`; its owner decision is in the next commit, `06c1de4`.
 - **UART TX16:** the original draft failed static timing before HDL (`29fba51`, independently checked at `2f2aa2d`); retain it. The owner-authorized replacement Design F (`4adee8a`) passed the window-anchored static preflight but **failed strict static preflight** under the independent detected-start nominal receiver — first counterexample byte 0x00: bit7 sample 1572.694 ticks > stop rise 1566 (decodes 0x80); stop sample 1746.306 in the next start-low slot ([verdict](evidence/G5/g503-cdc-2026-11-21/uart-tx16-image-2026-11-25/design-f-2026-12-02/strict-static-verdict-2026-12-02.md), `376e577`). No HDL, no nominal vector, no complement. `4adee8a` retained unchanged; owner decision required: new image under fresh authorization, or TX16 deferral.
