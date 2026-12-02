@@ -3198,3 +3198,73 @@ Record: `evidence/G5/g505-held-out-2026-11-25/ds18b20-preflight-2026-12-02/`
 (report.md, preflight.py, preflight-results.json, tracking-receipt.json,
 program.json, image.*, protocol-source-manifest.json, pinned datasheet PDF).
 Next: owner TREC decision; G5.05 implementation phase (HDL) remains gated.
+
+
+## 2026-12-02 — G5.05 DS18B20 preflight: qualified negative (delegated owner review)
+
+Scope/authority: delegated review on behalf of the owner (fpga chip js,
+2026-12-02) on pinned commit `01f0404`. The reviewer independently verified
+7/7 listed artifact hashes including `image.bin` `aa6832be…` and the vendor
+PDF `066c8a3c…`, and directed that `PASS_WITH_UNRESOLVED_ITEMS` be qualified
+as static feasibility NOT established. Records-only reconciliation on the
+same image: stop on unresolved requirements; no new image, no HDL, no
+hardware, no B17/requirement change, no push, no closure, no protocol switch;
+preserve the G5.04 dependency and the original static evidence.
+
+Source re-verification (pinned Maxim DS18B20 PDF, verbatim):
+- Write Time Slots (p.14): "All write time slots must be a minimum of 60µs in
+  duration with a minimum of a 1µs recovery time between individual write
+  slots"; Write 1 = "release the 1-Wire bus within 15µs"; Write 0 = hold Low
+  for the slot (≥ 60 µs); "The DS18B20 samples the 1-Wire bus during a window
+  that lasts from 15µs to 60µs after the master initiates the write time
+  slot."
+- Read Time Slots (pp.15–16): "the master must release the bus and then
+  sample the bus state within 15µs from the start of the slot"; "All read
+  time slots must be a minimum of 60µs in duration with a minimum of a 1µs
+  recovery time between slots"; "Figure 17 illustrates that the sum of
+  TINIT, TRC, and TSAMPLE must be less than 15µs for a read time slot";
+  Figure 18: sample located towards the end of the 15 µs period.
+- Bus (p.9): external pull-up ≈ 5 kΩ; idle High; "Infinite recovery time can
+  occur between bits so long as the 1-Wire bus is in the inactive (high)
+  state during the recovery period."
+
+Result — two negatives for image `aa6832be…`:
+1. **Write-slot recovery (TREC).** The PHASE pair repeats [P0 init-Low][P1
+   bit] with a 0-tick gap; a write slot following a write0 slot has no
+   recovery High and no slot-start falling edge (TREC = 0). Per the review,
+   the pinned ≥ 1 µs recovery requirement is a **negative for this image, not
+   an optional waiver**. Correction to `report.md`: the "19 rows" figure
+   describes the proposed 3-period mapping; it is **not an impossibility
+   proof**.
+2. **Read-slot sample.** Encoded sample at 25 µs (500 ticks) from slot start
+   is **10 µs outside** the pinned "within 15 µs from the start of the slot"
+   limit, and TINIT+TRC+TSAMPLE = 12.5 µs + TRC + 12.5 µs ≥ 25 µs is outside
+   the < 15 µs sum limit (TRC = 5 kΩ pull-up RC, unmodeled, > 0). The
+   12.5 µs init Low leaves at most nominally 2.5 µs for RC plus sampling —
+   not established. `report.md`'s "15–45 µs master read sample window"
+   (Figure 16 labels) **was a mis-extraction**; the pinned text is
+   authoritative.
+
+Corrected extractions (superseding two manifest lines; manifest preserved as
+frozen evidence): slave write-sampling window 15–60 µs (p.14, not 15–30 µs);
+master read sample within 15 µs from slot start with TINIT+TRC+TSAMPLE < 15 µs
+(pp.15–16, not 15–45 µs); write1 release within 15 µs (p.14) — the encoded
+12.5 µs init Low satisfies this; pull-up ≈ 5 kΩ (p.9, not 4.7 kΩ).
+
+Limitations recorded (unresolved): tRSTH/reset-release→first-command vs
+Figure 15 is not explicitly modeled tick-by-tick (tRSTH itself is satisfied
+by the load-phase idle High, VCD-level check); the paper schedule models
+release as instantaneous — the 5 kΩ pull-up RC (TRC) is unmodeled, so read-
+slot static compliance cannot be established on paper.
+
+Disposition: **qualified negative — image NOT approved for implementation/HDL.**
+Stop on unresolved requirements; owner decision required before further G5.05
+work (e.g., a new image under fresh authorization). The original 28/29
+checker output (`preflight-results.json`) and all static evidence are
+preserved unchanged; the approval implication of the same-day "preflight
+complete" records (local handoff, work-log entry, Notion G5.05 completion
+post) is superseded by this record. G5.04 dependency preserved; G5.05
+selection remains PROVISIONAL (owner ratification pending).
+
+Record: `evidence/G5/g505-held-out-2026-11-25/ds18b20-preflight-2026-12-02/qualified-negative-2026-12-02.md`.
+Next: owner decision; no G5.05 implementation work until then.
