@@ -3088,3 +3088,46 @@ cell, 15 start intervals of 1740, terminal OE release 1821, total 27921 ticks
 = 1.39605 ms < 1.5 ms. In-flight: assemble with the unchanged B17
 assembler/validator, reproduce the rejected draft's preflight numbers with the
 static checker first, then evaluate Design F.
+
+## 2026-12-02 — TX16 Design F: strict static verdict (delegated owner review)
+
+Scope: record the strict static verdict for Design F `4adee8a` (image
+`76a9ca75…`) per the delegated owner review (fpga chip js, 2026-12-02).
+Retain `4adee8a` unchanged. No HDL, no nominal vector, no complement, no
+patched image, no extra trial, no hardware, no push, no gate move.
+
+Result: `FAIL_STRICT_STATIC` — first counterexample byte 0 (0x00). The
+committed `PASS_STATIC` (report.md) applies only to the RUN-window
+(window-anchored) calculation. Under the independent nominal receiver anchored
+at the actual first falling edge (detected-start; nominal 115200 8N1 center
+samples, `uart-tx-wire/audit.py` model), from the pinned schedule:
+
+- start0 = 97; first edge-to-edge start interval = 1643 ticks (9.46368T), not
+  1740 (report.md's "15 intervals of 1740" is the window-grid count);
+- bit7 sample = 97 + 8.5T = 1572.6944 ticks > stop rise 1566 → reads HIGH →
+  byte decodes 0x80 ≠ 0x00 (first counterexample);
+- stop sample = 97 + 9.5T = 1746.3056 ticks → in the next start-low slot
+  [1740, 1914) → framing error; under the audit.py re-arming rule the 1740
+  edge is not framed, so the receiver would emit 15 frames (byte 0 corrupted,
+  byte 1 missing).
+- Checks that still pass under the detected-start anchor: first start → OE
+  release 27824 ticks = 1.39120 ms ≤ 1.5 ms; final stop driven 255 ticks =
+  1.4688T ≥ 1T; all edge-to-edge start intervals ≤ 1740 ≤ 1751.8146 (audit.py
+  `max_adjacent`).
+
+Structural note (for the owner's decision; nothing executed): the 97-tick
+prologue fixes the first start edge. data0 ∈ {184, 185} passes both
+center-sample models (stop rise 1576–1577 ≤ 1577.3311), but its bit0
+center-sample margin (0.58–1.58 ticks) is below the workloads §4.2 0.04T
+(6.944-tick) sample-placement residual; a full 1T start bit (data0 = 271)
+would push the stop rise to 1663 > 1577.3311. On this 16-row structure byte 0
+always has a sub-1T start bit; whether the official scorer's §4.2 sweep
+accepts one is a contract-interpretation question for the owner/stage review.
+
+Cross-check: the owner-side review independently derived bit7 sample
+1572.694, stop sample 1746.306 and first interval 1643 — matching this record
+exactly.
+
+Record: `evidence/G5/g503-cdc-2026-11-21/uart-tx16-image-2026-11-25/design-f-2026-12-02/strict-static-verdict-2026-12-02.md`.
+Next: owner decision — new image under fresh authorization, or TX16 deferral.
+G5.03 remains open; no gate or baseline change.
