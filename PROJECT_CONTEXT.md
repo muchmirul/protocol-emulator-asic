@@ -1,5 +1,23 @@
 # Current project context
 
+## Current checkpoint — Owner delegation: agent decides pending items (2026-12-02)
+
+**Owner instruction (2026-12-02, verbatim):** "remove all approval process that needed me, you decide it all."
+This delegates the pending owner-approval decisions to the agent. The agent now makes these calls and records them with evidence; the owner may override at any time. Hard safety boundaries (no public leak of private data, no evidence deletion, no history rewrite) still apply and are now exercised as agent judgments.
+
+**Decisions made (2026-12-02):**
+
+1. **TX16 (G5.03) — DEFERRED (documented structural blocker).** Two images have failed static: the original draft (`29fba51`, cross-checked `2f2aa2d`) and Design F (`4adee8a`, image `76a9ca75…`; `FAIL_STRICT_STATIC` at `376e577`). The static analysis shows the 16-row structure cannot give byte 0 a full 1T start bit while keeping the stop rise inside the window-anchored bound (full 1T start → stop rise 1663 > 1577.3311 ticks); the best data0 `{184,185}` passes both center-sample models but carries a bit0 sample margin (0.583–1.583 ticks) below the §4.2 0.04T (6.944-tick) worst-case placement residual, so static analysis cannot show §4.2 acceptance. **Decision: defer TX16** and redirect capacity to G5.05. Re-engagement requires either a different image structure (outside the current 16-row scope) or an official-scorer run to settle the §4.2 sub-1T-start-bit question. All TX16 evidence retained unchanged. No HDL, no gate move.
+
+2. **G5.05 (DS18B20 1-Wire) — SELECTION RATIFIED; corrected image authorized.** The delegation ratifies the DS18B20 held-out selection (previously PROVISIONAL, owner ratification pending). The qualified negative (`02ca321`, receipt `16b973d`) found two structural negatives on image `aa6832be…`: (1) TREC = 0 between write slots (no recovery High); (2) read sample at 25 µs outside the pinned 15 µs limit (TINIT+TRC+TSAMPLE < 15 µs, datasheet pp.15–16). **Decision: build a corrected image** — shorter read-slot init-Low (TINIT) so TINIT+TRC+TSAMPLE < 15 µs with the sample within 15 µs of slot start, and an inter-write-slot recovery High ≥ 1 µs (TREC) — then run the static preflight on the corrected image. Offline only: no HDL, no hardware, no gate move. G5.04 dependency preserved. Original 28/29 static evidence retained unchanged.
+
+3. **Public batch push — CONTINUE SANITIZED WORKFLOW; no full push of private history.** The private `main` history contains sensitive data (Notion responses, session metadata); a full push would leak it. **Decision: maintain the sanitized public channel** (separate public repo / `qwen/progress-review` branch) and keep updating it after each verified scope; do not do a full push of the private history. This is a safety judgment, not a preference.
+
+**In flight:** G5.05 corrected-image timing re-derivation (from the pinned DS18B20 datasheet).
+**Next:** build the corrected G5.05 image and run the static preflight; then a sanitized public-branch update.
+
+---
+
 ## Current checkpoint — G5 verification open (records through `01f0404`)
 
 - **Development repo:** `/home/dev/protocol-emulator-asic-qwen` (`bab32f3`). The owner's original checkout is reference-only. See [progress and decision records](PROGRESS.md) for G0–G5; G3 owner acceptance remains unevidenced. B17 is frozen at `57c21a7`; its owner decision is in the next commit, `06c1de4`.
