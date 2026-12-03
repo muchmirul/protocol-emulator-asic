@@ -3410,3 +3410,14 @@ Owner directed plan cleanup only, not execution. Replaced the blanket wait in th
 **Limitations:** the child's transcript is the source of the live card content; the individual task-card bodies (G6.01…G7.07) were fetched by the child (dict summaries ~6 KB each) — their full text is not re-published here, only their states (all Backlog) and URLs.
 
 **Next step:** proceed with sequence step 1-3 drafts (manifest crosswalk; G6.01 constraint/exception inventory; G7.01 docs/claim map + G7.05 cutoff checklist) as paper-only prep, in order of value, without treating any gate as passed.
+
+
+## 2026-12-03 — Release-input identity crosswalk (G6/G7 prep, sequence step 1)
+
+**Scope/authority:** records-only identity crosswalk from the frozen B17/G4 physical inputs to the G5 requirement gaps, per the G6/G7 readiness sequence step 1. No candidate promotion, no freeze, no gate change, no execution, no board, no publication. All hashes copied read-only from the cited frozen records (nothing recomputed).
+
+**Result:** `evidence/tracking/release-input-crosswalk-2026-12-03/crosswalk.md` — (1) frozen identity: `baseline-hw-v0.1` at `57c21a7cb1eef068f5973191520fc33b270c0293` (verified 2026-12-03: tag resolves, ancestor of HEAD), 7 RTL files, flow/params/constraints + 21-file deck inventory, run phys-01 mapped artifacts with retained copies, frozen interface/contract/format references, 15 baseline programs + constants, D1/D2/D3 PPA dispositions; (2) G5 requirement gaps: G5.05 held-out qualified-negative = primary release gap (no qualified held-out image; must be disclosed per G5.07 acceptance); TX16 deferral disclosure; G5.02 D07-v2 ffe5f64 candidate-only (not promoted; re-freeze chain if used); G3 owner acceptance + CD-1/CD-2 sign-off not evidenced locally (owner-only disclosure); (3) identity rules for the future G6.06 one-commit manifest and G7 release (one commit, one physical input set, no combined result sets, change rule, 6-item disclosure list); (4) non-claims.
+
+**Limitations:** pending inventory items from the G4.07 freeze manifest (per-file final/ GDS/LEF/DEF hashes, final resolved.json, step-log tree enumeration, PDK revision string) are carried as G6 manifest closure items, not closed here. No hashes recomputed; no file outside the new directory modified.
+
+**Next step:** G6.01 real-constraint/exception inventory draft, then G7.01 docs/claim map + G7.05 exact-cutoff checklist draft (sequence steps 2-3), paper-only.
