@@ -3476,3 +3476,20 @@ Owner directed plan cleanup only, not execution. Replaced the blanket wait in th
 **Notion:** NO post — the advisor is handling the G5.05 Notion task note; no duplication.
 
 **Next step:** the blocked PS/2 candidate is **not a project-wide pause**. Continue independent eligible work under D01 — a read-only **G5.04 coverage/acceptance crosswalk** against the existing loader/STOP and boundary/branch captures. No PS/2 HDL/native iteration on this evidence. No JTAG re-iteration (stop at `6e7b7a1`).
+
+## 2026-12-03 — G5.04 coverage/acceptance crosswalk (read-only) — COMPLETE; material Gap 3 provenance discrepancy flagged
+
+**Scope/authority:** read-only determination/analysis cross-referencing the existing G5.04 evidence against the four-gap structure, per the advisor's D01 direction (continue independent eligible work; the blocked PS/2 candidate is not a project-wide pause). No new simulation, HDL, native run, checker, mutation, or fixture; no gate/REQ/status change; baseline `57c21a7` unchanged. Delegated to worker `g504-crosswalk` (read-only; no tool launched).
+
+**Result:** G5.04 is closer to closure than the 2026-11-25 status suggested, but **NOT closed** (no gate pass; no owner disposition recorded):
+- **Gap 1 (Data) + Gap 2 (coverage misclassification):** remain **Closed** (evidence level, checker scope) — unchanged.
+- **Gap 4 (loader/stop safety):** **Closed (evidence level, new-simulation scope)** — the 2026-11-26 12/12 directed A–E matrix is a fresh HDL simulation of frozen B17 under the owner's 2026-11-25 grant (`c09a6a0` item 4b), with orchestrator/advisor hash verification and the retained first-failure attempt; what remains is owner disposition; the G5.03 two-edge OE discrepancy is excluded and stays open under D07-v2.
+- **Gap 3 (raw timing/branch path):** **Partial** — the boundary-timing-branch package content (PSH=88/89 boundary-timing injections; one-line `serial_dir` branch mutant; independent raw-VCD pin/row oracle; 5/5 PASS + 5/5 negative controls; 7/7 sources vs the G4.07 freeze) matches the gap text, but the record does not unambiguously establish a fresh HDL run (see discrepancy).
+
+**Discrepancy flagged (material, unresolved):** Gap 3 **method provenance**. The package's per-case `run-receipt.json` files record in-directory `iverilog`/`vvp` runs (exit 0; 7/7 source hashes before/after; artifact SHA-256 — all re-verified matching disk by the worker; mtimes 2026-11-30 22:35 / 2026-12-01 01:57), but the package report's scope line cites the advisor's 2026-11-30 directive "work from the five saved captures, no HDL rerun … no new native runs", and the 2026-12-01 work-log entry + current `PROGRESS.md` describe the package as "saved-capture replay, not a fresh HDL run". The record is **internally inconsistent on method**. The worker did **not** re-run any HDL and did **not** adjudicate. Also flagged (no conclusion drawn): the recorded `iverilog` compile wall times (0.03 s / 0.033 s) in both new packages are implausibly short. **Pass counts: no discrepancy** (12/12, 5/5 + 5/5, 7/7, 5/5 all match the underlying verdict/summary/log records).
+
+**What changed:** new evidence `evidence/G5/g504-sensitivity-2026-11-21/crosswalk-2026-12-03/report.md` (+ `report.md.sha256`); paired `docs/session-events.md` + `docs/work-log.md` entries. No existing evidence rewritten (append-only).
+
+**Notion:** one event-index entry posted (this agent's own progress; distinct from the advisor's G5.05 task note), verified once.
+
+**Next step:** flag the Gap 3 provenance question to the owner/advisor for disposition (confirm the recorded local runs are the source of the five captures, or make a fresh authorized rerun) — Gap 3 remains Partial until resolved. G5.04 as a gate remains **not closed** (no owner disposition of the two packages). Continue independent eligible work under D01. No PS/2 or JTAG re-iteration.
