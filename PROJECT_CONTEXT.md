@@ -12,6 +12,26 @@ G5 engineering evidence and required reviews still precede G6 acceptance; G6 sig
 
 ---
 
+## 2026-12-03 — Current checkpoint — G5.04 live-acceptance review COMPLETE + records-only QUALIFICATION (expected-outcome PASS is NOT fault detection); next = owner disposition of G5.04 scope/gaps
+
+**Supersedes the "G5.04 crosswalk COMPLETE + Gap 3 provenance RESOLVED" checkpoint below as the latest state** (all prior records unchanged). This checkpoint records the completion of the read-only G5.04 live-acceptance review (commits `b820f85` + `982d29f`, receipt 37) and the delegated owner approval (via advisor `fpga chip js`, 2026-12-03) of a **records-only handoff correction + qualification** of that review. **Not gate acceptance, not new execution. No new HDL, freeze, status, gate, or publication action; no Notion write (advisor owns the G5.04 task note); stop at the records handoff. G6/G7 draft workers kept in flight.**
+
+**Live-acceptance review (complete, `b820f85` + `982d29f`, receipt 37):** the G5.04 evidence substantively satisfies the **live** acceptance ("Intentional timing, branch, data or loader-valid faults cause relevant tests to fail; excluded/unreachable cases have justification; required scenarios are not silently untested") at the evidence level. The advisor verified `b820f85` (review `report.md` SHA-256 `010f1f93…`) and the Notion task/index readbacks; those entries are **preserved unchanged and NOT duplicated**.
+
+**Records-only QUALIFICATION appended** (delegated owner approval, `qualification-2026-12-03.md`, SHA `9dd9bd2c…`):
+1. **Expected-outcome PASS / simulator exit is NOT fault detection.** The named sensitivity checks are **supported**, but a "PASS" or exit-0 is not itself evidence a fault was detected; detection is attributed to the **independent checker/oracle**.
+2. **Named sensitivity evidence (in addition to the 12/12 directed loader matrix):** **uart-sample-shift** (15/16 clean-oracle mismatches, **MSB-first fixture only**) and **image-validity** (clean/restored **bad-CRC rejection vs single-guard bypass**; rejected by the independent checker).
+3. **Keep distinct from capture tampering:** **branch clean-identity rejection** and **native READ_RX mismatch** are separate evidence categories, not tamper negative-controls.
+4. **The 26-Must matrix tracks UNRESOLVED coverage, not a disposition of it:** **clock-stretch, watchdog/error-priority, integrated bounds, and exceptional-control** gaps remain **open or require a named disposition**; **first-edge OE / per-cycle fetch is not qualified**; the **discarded clean capture (2026-11-30 22:05) remains unavailable** (first-attempt retention / no-retry exception, not retroactively ratified).
+
+**Next decision:** **owner disposition of the G5.04 scope/gaps** — what the owner decides about the open gaps above (close / named waiver / defer). This is **separate from G5 stage acceptance**. **Preserve the G5.05 dependency** (G5.05 depends on G4.07 and G5.04; G5.06 separately depends on G5.02–G5.05) and the **C3 hold** (Glasgow C3 owner-reserved).
+
+**Handling:** new append-only `evidence/G5/g504-sensitivity-2026-11-21/live-acceptance-review-2026-12-03/qualification-2026-12-03.md` (+ sidecar); `report.md` preserved unchanged (SHA `010f1f93…`); `PROGRESS.md` G5.04 row minimally links the review + qualification; this checkpoint replaces the stale "live review is next" pointer below. No Notion write, no gate change, no publication, no HDL.
+
+**Status:** the G5.04 gate remains **NOT closed** (owner disposition of the scope/gaps pending; separate from G5 stage acceptance). G5.05 unchanged (PS/2 not source-conformant; JTAG stopped at `6e7b7a1`). G6/G7 draft workers (`g605-g606-drafts`, `g702-g703-g704-drafts`) remain in flight.
+
+---
+
 ## 2026-12-03 — Current checkpoint — G5.04 crosswalk COMPLETE + Gap 3 method provenance RESOLVED (advisor-verified); records-only, no HDL rerun
 
 **Supersedes the "PS/2 delegated review" checkpoint below as the latest state** (the PS/2 qualified-review records are unchanged). This checkpoint records the completion of the read-only G5.04 coverage/acceptance crosswalk (commit `0d892a7`) and the owner's delegated resolution of the material Gap 3 method-provenance discrepancy it flagged (delegated approval via advisor `fpga chip js`, 2026-12-03; **records-only, no HDL rerun approved**).
@@ -26,7 +46,7 @@ G5 engineering evidence and required reviews still precede G6 acceptance; G6 sig
 
 **Status:** the G5.04 gate remains **not closed** (Gap 3 provenance now resolved; owner disposition of the two packages + the G5.03 reset/STOP discrepancy + the stage-review gate remain). PS/2 remains not source-conformant (not advanced); JTAG stop unchanged (`6e7b7a1`).
 
-**Next step:** a review of the G5.04 evidence against the **live acceptance** criteria; owner-scope issues stay open while independent prep (G6/G7 drafts) continues.
+**Next step:** _(superseded by the checkpoint above)_ the G5.04 live-acceptance review is now **complete + qualified**; the next decision is **owner disposition of the G5.04 scope/gaps** (separate from G5 stage acceptance).
 
 ---
 

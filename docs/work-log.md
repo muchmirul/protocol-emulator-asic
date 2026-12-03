@@ -3519,3 +3519,21 @@ Owner directed plan cleanup only, not execution. Replaced the blanket wait in th
 **What changed:** new read-only review `evidence/G5/g504-sensitivity-2026-11-21/live-acceptance-review-2026-12-03/report.md` (+ sidecar); paired `docs/session-events.md` + `docs/work-log.md` entries. No existing evidence rewritten. No gate change, no publication, no HDL.
 
 **Next step:** G5.04 closure requires owner disposition + the stage-review gate decision. Independent prep (G6.05/G6.06, G7.02/G7.03/G7.04 drafts) continues in parallel (workers dispatched). No PS/2 or JTAG re-iteration.
+
+## 2026-12-03 — G5.04 records-only handoff correction + QUALIFICATION of the live-acceptance review (delegated owner approval)
+
+**Scope/authority:** delegated approval on behalf of the owner (via advisor `fpga chip js`, 2026-12-03) — a **records-only handoff correction, NOT gate acceptance and NOT new execution**. **No new HDL, freeze, status, gate, or publication action; no Notion write (advisor owns the G5.04 task note and verified the G5 stage summary in Notion); stop at the records handoff. G6/G7 draft workers kept in flight.**
+
+**Verified by the advisor, not duplicated:** commit `b820f85` (review `report.md` SHA-256 `010f1f93…`) and the Notion task/index readbacks. Those entries are preserved unchanged.
+
+**QUALIFICATION appended** (`evidence/G5/g504-sensitivity-2026-11-21/live-acceptance-review-2026-12-03/qualification-2026-12-03.md`, SHA `9dd9bd2c…`; `report.md` preserved unchanged):
+1. **Expected-outcome PASS / simulator exit is NOT fault detection** — the named sensitivity checks are supported, but detection is attributed to the independent checker/oracle, not to a "PASS"/exit-0.
+2. **Named sensitivity evidence (in addition to the 12/12 directed loader matrix):** uart-sample-shift (15/16 clean-oracle mismatches, MSB-first fixture only) and image-validity (clean/restored bad-CRC rejection vs single-guard bypass; rejected by the independent checker).
+3. **Kept distinct from capture tampering:** branch clean-identity rejection and native READ_RX mismatch (separate evidence categories).
+4. **The 26-Must matrix tracks UNRESOLVED coverage, not a disposition of it** — clock-stretch, watchdog/error-priority, integrated bounds, and exceptional-control gaps remain open or require a named disposition; first-edge OE / per-cycle fetch is not qualified; the discarded clean capture (2026-11-30 22:05) remains unavailable.
+
+**Dependency wording correction (advisor, 2026-12-03):** G5.05 explicitly depends on G4.07 and G5.04 (stated directly); G5.06 separately depends on G5.02–G5.05. The earlier "(G5.06 depends on G5.04)" parenthetical was corrected in the qualification + PROJECT_CONTEXT pointer.
+
+**Next decision:** owner disposition of the G5.04 scope/gaps — separate from G5 stage acceptance. Preserve the G5.05 dependency (G5.05 → G4.07 + G5.04) and the C3 hold.
+
+**What changed:** new append-only qualification (+ sidecar); PROJECT_CONTEXT new top checkpoint + stale "live review is next" pointer replaced; PROGRESS.md G5.04 row minimally links the review + qualification. No existing evidence rewritten (report.md SHA `010f1f93…` unchanged). No gate change, no publication, no HDL.
