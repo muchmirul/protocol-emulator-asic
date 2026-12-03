@@ -11,11 +11,11 @@ marks what would need scrubbing before any part of it could ever be public.
 **Task card (live-fetched 2026-12-03):** G7.04 — "Prepare board interfaces
 and silicon bring-up plan"
 (https://app.notion.com/p/3f8c71b6-0183-817c-9a90-f8d1-675e-df6a), P0
-Baseline, gate-critical YES, Status Backlog, dependency G7.01, requirements
-REQ-006 (3f8c71b6018381ecb77de515089c1c30), REQ-025
-(3f8c71b6018381e58549cf46b5867718), REQ-009
-(3f8c71b601838146a464cd4fbd2da9d7) (card requirement links; text not re-fetched
-for this draft). Acceptance: "Board voltage/pins/components explicit;
+Baseline, gate-critical YES, Status Backlog, dependency G7.01, requirements REQ-006 —
+External-component disclosure (3f8c71b6018381ecb77de515089c1c30), REQ-008 —
+Reset and loss-of-state recovery (3f8c71b6018381e58549cf46b5867718), REQ-020 —
+Qualified external-speed claims (3f8c71b601838146a464cd4fbd2da9d7) (labels
+verified by live fetch 2026-12-03; card text not re-fetched for this draft). Acceptance: "Board voltage/pins/components explicit;
 smallest test precedes full protocols; instruments/settings and evidence
 fields specified; no fabrication or delivery date promised." Output:
 "Pinout, external-parts list, reset/load procedure and measurement plan."

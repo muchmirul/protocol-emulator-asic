@@ -3575,3 +3575,16 @@ All live-fetched from Notion 2026-12-03 (stage page + all 3 cards + D08 + 8 REQ 
 **Gaps/assumptions (worker, recorded):** G6.06 release commit/layout still unpinned (recipe uses `<RELEASE_COMMIT>` placeholder; flow project + phys-01 currently in the separate g3-physical repo; root src/test/info.yaml are the G0 fixture); freeze-manifest `baseline_commit` field (`51cd2ad`) vs tag `57c21a7` discrepancy flagged for G6.06; PDK non-redistributable → full physical re-run limited to PDK holders (recorded as limitation); B2.1/B2.5 + C.3 "verify" license rows intentionally not asserted.
 
 **Next step:** G7.02/G7.03/G7.04 are drafts only; the G6.06 release commit must be pinned before the recipe/bring-up are executable. G7 review (G7.07) + publication (G7.06) are owner-authorized. No PS/2 or JTAG re-iteration.
+
+## 2026-12-03/04 — G7.03 + G7.04 draft CORRECTION (worker r2 live-verified requirement labels); append-only, no gate change
+
+**Scope/authority:** records/draft correction. **Two G7 prep-draft workers both ran**: r1 (`g702-g703-g704-drafts`, sub-922260e4) completed and was committed in `4bd534a` (receipt 39); r2 (`g702-g703-g704-drafts-r2`, sub-689e679f) also ran. r2 **preserved g702-draft.md untouched** (byte-identical to r1's, SHA `b9f5e7b2…`) and **improved g703/g704** by **live-verifying the requirement labels** (r1's had unverified generic labels). This commit adopts r2's improved g703/g704 as a **new commit** (append-only — r1's versions remain preserved in git history at `4bd534a`). **No gate/REQ/status change; no execution; no board; no publication.**
+
+**Corrections (r2, live-fetched 2026-12-03):**
+- **G7.03** (`g703-draft.md`, SHA `4b502ca6…` → `d2a18092…`): requirement labels corrected to **REQ-004 — Programming tools and examples**, **REQ-025 — Configuration and change control**, and a **third requirement link (`…a613efd92c749c2b`) marked UNREACHABLE** at fetch time (Notion validation_error).
+- **G7.04** (`g704-draft.md`, SHA `ca2247a5…` → `1e8b1809…`): requirement labels corrected to **REQ-006 — External-component disclosure**, **REQ-008 — Reset and loss-of-state recovery**, **REQ-020 — Qualified external-speed claims** (labels verified by live fetch).
+- **G7.02** (`g702-draft.md`): unchanged (SHA `b9f5e7b2…`).
+
+**SHA reconciliation:** the receipt-39 Notion entry recorded g703 `4b502ca6…` / g704 `ca2247a5…`; those are **superseded** by this commit (g703 `d2a18092…` / g704 `1e8b1809…`). g702 unchanged. The authoritative SHAs are in the repository (this commit + sidecars). The r1 g703/g704 remain preserved in git history (`4bd534a`).
+
+**Next step:** G7.02/G7.03/G7.04 drafts remain drafts-only; the G6.06 release commit must be pinned before the recipe/bring-up are executable; G7.07 review + G7.06 publication are owner-authorized. No PS/2 or JTAG re-iteration.

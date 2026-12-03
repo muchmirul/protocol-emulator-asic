@@ -11,10 +11,12 @@ public.
 **Task card (live-fetched 2026-12-03):** G7.03 — "Reproduce a clean release
 checkout"
 (https://app.notion.com/p/3f8c71b6-0183-813b-8b69-e5dc-6974-8333), P0 Baseline,
-gate-critical YES, Status Backlog, dependency G7.02, requirements REQ-014
-(3f8c71b6018381e3a89dea837c47b97b), REQ-024 (3f8c71b6018381f989fcf9a1df1b1928),
-REQ-016 (3f8c71b601838182a613efd92c749c2b) (card requirement links; text not
-re-fetched for this draft). Acceptance: "Generate images, run examples/tests
+gate-critical YES, Status Backlog, dependency G7.02, requirements REQ-004 —
+Programming tools and examples (3f8c71b6018381e3a89dea837c47b97b), REQ-025 —
+Configuration and change control (3f8c71b6018381f989fcf9a1df1b1928), and a
+third requirement link (3f8c71b601838182a613efd92c749c2b) **unreachable** at
+fetch time (Notion validation_error, 2026-12-03). Requirement card text not
+re-fetched for this draft. Acceptance: "Generate images, run examples/tests
 and invoke physical build from documented inputs; artifact versions match
 manifest; missing dependencies or manual edits resolved." Output:
 "Clean-checkout reproduction log and corrected release instructions." Card
