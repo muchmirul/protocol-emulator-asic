@@ -3507,3 +3507,15 @@ Owner directed plan cleanup only, not execution. Replaced the blanket wait in th
 **What changed:** append-only clarification `evidence/G5/g504-sensitivity-2026-11-21/boundary-timing-branch-2026-11-25/provenance-clarification-2026-12-03.md` (+ sidecar), citing `0d892a7` + `0847336`; `PROJECT_CONTEXT.md` new top checkpoint; `PROGRESS.md` G5.04 row updated. Original crosswalk report + all captures preserved unchanged. No Notion post (advisor owns the G5.04 task append).
 
 **Next step:** review of the G5.04 evidence against the **live acceptance** criteria; owner-scope issues (owner disposition of the two packages, G5.03 reset/STOP) stay open while independent prep (G6/G7 drafts) continues. No PS/2 or JTAG re-iteration.
+
+## 2026-12-03 — G5.04 live-acceptance review (read-only) — evidence substantively satisfies the live acceptance; gate NOT closed
+
+**Scope/authority:** read-only review of the G5.04 evidence against the **live** G5.04 acceptance criterion (fetched from the Notion card `3f8c71b6-0183-81ed-88bb-f2b4e737bf80`, 2026-12-03T11:15Z), per the advisor's next-step direction. No new simulation, HDL, native run, checker, mutation, or fixture; no gate/REQ/status change; baseline `57c21a7` unchanged.
+
+**Live acceptance (verbatim):** "Intentional timing, branch, data or loader-valid faults cause relevant tests to fail; excluded/unreachable cases have justification; required scenarios are not silently untested." Live card: Status=Backlog, Gate critical=Yes, Evidence property=(empty).
+
+**Result:** the G5.04 evidence **substantively satisfies the live acceptance at the evidence level** — all four fault categories (timing, branch, data, loader-valid) have named fault-injection evidence that causes the relevant tests to fail with negative controls; excluded/unreachable cases carry a recorded classification with justification (clock-stretch = limited/deferred); required scenarios are tracked by the 26-Must matrix. Gap 3 provenance is resolved (boundary/branch captures = fresh HDL under `c09a6a0`; REV-2 = checker replay). **G5.04 gate is NOT closed** (Status Backlog, empty Evidence property, no owner disposition of the two packages, G5.03 reset/STOP open under D07-v2, clock-stretch limited/deferred).
+
+**What changed:** new read-only review `evidence/G5/g504-sensitivity-2026-11-21/live-acceptance-review-2026-12-03/report.md` (+ sidecar); paired `docs/session-events.md` + `docs/work-log.md` entries. No existing evidence rewritten. No gate change, no publication, no HDL.
+
+**Next step:** G5.04 closure requires owner disposition + the stage-review gate decision. Independent prep (G6.05/G6.06, G7.02/G7.03/G7.04 drafts) continues in parallel (workers dispatched). No PS/2 or JTAG re-iteration.
