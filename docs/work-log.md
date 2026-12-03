@@ -3355,3 +3355,14 @@ Next: owner decision; no G5.05 implementation work until then.
 **Next step:** pending direction — paper-only (a) B17 row fit of the valid 52-TCK sanity-path vector (8 TMS runs) under the pinned table, and/or (b) held-out protocol re-selection. Per the delegated review: no further vector/mapping iteration or protocol switch in this bounded scope.
 
 **Gate status:** unchanged (G5.05 remains open/in reselection; no gate move).
+
+
+## 2026-12-03 — PROGRESS.md G5.05 row brought up to the committed stop at `6e7b7a1` (records-only, advisor direction)
+
+**Scope/authority:** records-only correction, per advisor `fpga chip js` (2026-12-03 message): bring the G5.05 row in `PROGRESS.md` up to the committed stop at `6e7b7a1` — DS18B20 and JTAG attempts retained; no qualified held-out image; no universal row-budget impossibility claim. Not authority for another candidate/vector, implementation, or gate change.
+
+**What changed:** `PROGRESS.md` G5.05 row now lists both retained attempts (DS18B20 qualified negative 2026-12-02; JTAG corrected review 2026-12-03 + row-fit audit NEGATIVE 2026-12-03) with links to the evidence records, and states the committed stop at `6e7b7a1`: no qualified held-out image, no HDL/hardware/gate move, no universal row-budget impossibility claim (23-row disqualification void). Start-here link updated to the row-fit audit record. No other rows touched; G4.07/G5.04 entries unchanged.
+
+**Notion:** the advisor owns the G5.05 stage clarification and the G5.05 Status change (In progress → Blocked); both read back by the advisor; G4.07/G5.04 dependencies unchanged. Not duplicated by this agent per the message.
+
+**Gate status:** unchanged locally (no gate move by this agent; the Notion status change is the advisor's record).

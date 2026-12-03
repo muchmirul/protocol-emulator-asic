@@ -2255,3 +2255,9 @@ This observed record is two paired local refinement outcome/notice pairs plus tw
 - `2026-12-03T03:54:29.439Z` — `a2e9ba3c-43f3-42a1-bfca-33dff3a30b8b` — session compaction (tokensBefore 147637; firstKeptEntryId `ab0f64cb-a47c-49a7-a6f5-13342450b19b`; kernel state persisted; no dropped variables reported).
 
 This observed record is one paired local refinement outcome/notice plus one session compaction; all are bookkeeping, not engineering results, owner approvals, or gate changes. Paired Notion event-index entry appended and verified once (receipt `evidence/tracking/notion-index-sync-2026-12-03/notion-readback-29-2026-12-03.json`).
+
+
+## Engineering event — PROGRESS.md G5.05 row correction (advisor direction, 2026-12-03)
+
+- `2026-12-03` — advisor `fpga chip js`: for the next normal handoff, bring the G5.05 row in PROGRESS.md up to the committed stop at `6e7b7a1` (DS18B20 and JTAG attempts retained; no qualified held-out image; no universal row-budget impossibility claim). Advisor added the G5 stage clarification and changed only G5.05 Status In progress → Blocked; both read back; G4.07/G5.04 dependencies unchanged; do not duplicate those Notion notes. Records-only correction — not authority for another candidate/vector, implementation, or gate change.
+- Handled (this session): PROGRESS.md G5.05 row updated to the `6e7b7a1` state with links to the DS18B20 qualified-negative, JTAG corrected-review, and JTAG row-fit-audit records; work-log entry appended; commit recorded below. No Notion post by this agent.
