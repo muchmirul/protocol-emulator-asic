@@ -3285,3 +3285,25 @@ Next: owner decision; no G5.05 implementation work until then.
 - **Decision:** DS18B20 1-Wire is NOT statically feasible within the 16-row/256 B budget. Re-select the held-out protocol to one that is statically feasible within the budget (G1 held-out requirement: genuinely new, distinct from UART/SPI/I2C, executed on unchanged hardware). DS18B20 evidence retained unchanged. No HDL, no gate move.
 - **In flight / next:** held-out protocol re-selection — candidate identification + static-feasibility verification within the 16-row/256 B budget.
 - Records: [PROJECT_CONTEXT.md](../PROJECT_CONTEXT.md) (correction checkpoint). No push, no hardware.
+
+## 2026-12-02 — G5.05 JTAG reselection: QUALIFIED-NEGATIVE (not justifiable in <=16 rows), STOPPED
+
+**Scope/authority:** Delegated review (advisor `fpga chip js`, on the owner's behalf) on the G5.05 JTAG reselection; the owner's delegation (2026-12-02) authorizes the agent to decide and record with evidence. Static/paper work only — no HDL, no hardware, no gate move, no pass published.
+
+**What changed:**
+1. **Accepted the review's finding** that the published 50-bit JTAG TMS vector (`jtag-spec.md` @ `c69f495`/`679790e`) fails its own paper oracle. Reproduced it independently with a 16-state IEEE 1149.1 TAP oracle: the literal 50 bits end in a pause state and **never complete a DR shift** (no Update-DR/Update-IR) → no IDCODE read. Root cause: `Capture-DR` + TMS=0 → Exit1-DR (not Shift-DR); the step table was inconsistent with its own bit string.
+2. **Corrected the vector** to the proper 54-TCK-cycle IDCODE read (reset → load IDCODE instr via Shift-IR N_IR=4 → read 32-bit IDCODE via Shift-DR → Update-DR → Run-Test/Idle); verified by the oracle (reaches Shift-DR for 32 shift cycles + Update-DR, ends in Run-Test/Idle).
+3. **Pinned the reference/peer contract:** IEEE 1149.1 (authoritative) + the independently-written 16-state oracle (`tap-oracle.py`) as the cross-check.
+4. **Proved the row budget:** the TMS is not driven by the PHASE row (which drives TCK via `gpio` + TDI via `route`), so it is held by the persistent GPIO register and changes only via a SCALAR gpio_write row. The IDCODE path has 10 constant-TMS runs (TMS alternates 1,0,1,0,1,0,1,0,1,0; no merge) → 10 PHASE rows (32-cycle Shift-DR split into 2) + 9 TMS-change SCALAR rows + 2 setup rows = **23 rows > 16**. No host offload available. **Not justifiable within the 16-row/256 B budget.**
+5. **Accepted the review's framing corrections:** `679790e` establishes a possible simultaneous pin-action mechanism only (not a ≤16-row fit); the DS18B20 19-row count is one mapping, not an exhaustive impossibility proof.
+
+**Evidence (committed @ `edf1e43`):**
+- `evidence/G5/g505-held-out-2026-11-25/reselection-2026-12-02/jtag-qualification-2026-12-02.md`
+- `evidence/G5/g505-held-out-2026-11-25/reselection-2026-12-02/jtag-first-failure-2026-12-02/{published-vector-FAIL.txt, corrected-vector-PASS.txt, tap-oracle.py}` (first failure preserved unchanged)
+- `PROJECT_CONTEXT.md` (new top checkpoint).
+
+**Limitations/blockers:** JTAG is a genuine reselection candidate (distinct, master-clocked) but its TMS alternation forces one SCALAR+PHASE pair per run, exceeding the 16-row budget. The B17's simultaneous pin-action capability (TCK+TDI+TDO-sample per PHASE row) is real but insufficient for JTAG.
+
+**Next step:** re-select a held-out protocol that is (a) distinct from UART/SPI/I2C and (b) expressible in ≤16 B17 rows with no host offload; check each candidate with the protocol oracle **and** the B17 row expansion before any fit claim. The advisor is recording a qualified status note in the G5.05 task (not duplicated here).
+
+**Gate status:** unchanged (G5.05 remains open/in reselection; no gate move).
