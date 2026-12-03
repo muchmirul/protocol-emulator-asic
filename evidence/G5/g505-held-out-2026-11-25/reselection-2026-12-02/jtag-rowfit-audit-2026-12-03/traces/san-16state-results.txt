@@ -1,0 +1,24 @@
+SAN literal (52-bit, 791b6ed sanity string) on the correct 16-state table, from every initial state.
+Shift counts use the pre-edge convention (clock i counts if the state BEFORE edge i is Shift-xR; includes the exit edge).
+
+Test-Logic-Reset     final=Capture-IR           IR_shifts= 5 DR_shifts= 0
+Run-Test/Idle        final=Capture-IR           IR_shifts= 5 DR_shifts= 0
+Select-DR-Scan       final=Capture-IR           IR_shifts= 5 DR_shifts= 0
+Capture-DR           final=Capture-IR           IR_shifts= 5 DR_shifts= 0
+Shift-DR             final=Capture-IR           IR_shifts= 5 DR_shifts= 1
+Exit1-DR             final=Capture-IR           IR_shifts= 0 DR_shifts= 6
+Pause-DR             final=Capture-IR           IR_shifts= 0 DR_shifts= 6
+Exit2-DR             final=Capture-IR           IR_shifts= 6 DR_shifts= 0
+Update-DR            final=Capture-IR           IR_shifts= 5 DR_shifts= 0
+Select-IR-Scan       final=Capture-IR           IR_shifts= 5 DR_shifts= 0
+Capture-IR           final=Capture-IR           IR_shifts= 5 DR_shifts= 0
+Shift-IR             final=Capture-IR           IR_shifts= 6 DR_shifts= 0
+Exit1-IR             final=Capture-IR           IR_shifts= 0 DR_shifts= 6
+Pause-IR             final=Capture-IR           IR_shifts= 0 DR_shifts= 6
+Exit2-IR             final=Capture-IR           IR_shifts= 6 DR_shifts= 0
+Update-IR            final=Capture-IR           IR_shifts= 5 DR_shifts= 0
+
+From TLR: final=Capture-IR, 5 IR shift clocks (c9-c13, exit edge at c13), 0 DR shift clocks.
+The published trace (sanity-path-52clock-PASS-standard-table.txt, produced by the Exit1->Exit2-skipping oracle)
+has post-edge ShIR at c8-c12 and ShDR at c17-c49, i.e. 5 IR / 33 DR shift clocks under the same pre-edge
+convention -- the count cited in the delegated review. The literal SAN string is NOT a valid IDCODE path.

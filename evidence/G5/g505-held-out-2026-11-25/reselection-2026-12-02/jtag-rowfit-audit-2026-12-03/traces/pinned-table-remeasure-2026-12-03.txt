@@ -1,0 +1,81 @@
+Remeasurement of SAN / A / B / VEC under the PINNED reference table
+(OpenOCD v0.10.0 tap_state_transition, verbatim; see jtag-rowfit-audit-2026-12-03.md section 3).
+Pre-edge shift convention: clock i is a Shift-xR shift clock iff the state BEFORE edge i is Shift-xR (includes the exit edge).
+
+Vector                                        final       IR_shifts  DR_shifts  Update-IR  Update-DR  verdict
+SAN (52-bit, 791b6ed sanity string)            IDLE              5         33  yes         yes        valid path
+A   (50-bit published, c69f495/679790e)        E1IR             37          0  no          no         FAIL
+B   (54-bit 'corrected', edf1e43)              CIR               0          0  no          yes        FAIL
+VEC (56-bit, this audit -- draft)              CDR               4          0  yes         yes        FAIL
+
+VEC per-edge state sequence under the pinned table (from Test-Logic-Reset):
+  c 0 -> RESET
+  c 1 TMS=1 -> RESET
+  c 2 TMS=1 -> RESET
+  c 3 TMS=1 -> RESET
+  c 4 TMS=1 -> RESET
+  c 5 TMS=1 -> RESET
+  c 6 TMS=1 -> RESET
+  c 7 TMS=0 -> IDLE
+  c 8 TMS=1 -> SDR
+  c 9 TMS=1 -> SIR
+  c10 TMS=0 -> CIR
+  c11 TMS=0 -> SHIR
+  c12 TMS=0 -> SHIR
+  c13 TMS=0 -> SHIR
+  c14 TMS=0 -> SHIR
+  c15 TMS=1 -> E1IR
+  c16 TMS=1 -> UIR
+  c17 TMS=1 -> SDR
+  c18 TMS=0 -> CDR
+  c19 TMS=1 -> E1DR
+  c20 TMS=0 -> PD
+  c21 TMS=0 -> PD
+  c22 TMS=0 -> PD
+  c23 TMS=0 -> PD
+  c24 TMS=0 -> PD
+  c25 TMS=0 -> PD
+  c26 TMS=0 -> PD
+  c27 TMS=0 -> PD
+  c28 TMS=0 -> PD
+  c29 TMS=0 -> PD
+  c30 TMS=0 -> PD
+  c31 TMS=0 -> PD
+  c32 TMS=0 -> PD
+  c33 TMS=0 -> PD
+  c34 TMS=0 -> PD
+  c35 TMS=0 -> PD
+  c36 TMS=0 -> PD
+  c37 TMS=0 -> PD
+  c38 TMS=0 -> PD
+  c39 TMS=0 -> PD
+  c40 TMS=0 -> PD
+  c41 TMS=0 -> PD
+  c42 TMS=0 -> PD
+  c43 TMS=0 -> PD
+  c44 TMS=0 -> PD
+  c45 TMS=0 -> PD
+  c46 TMS=0 -> PD
+  c47 TMS=0 -> PD
+  c48 TMS=0 -> PD
+  c49 TMS=0 -> PD
+  c50 TMS=0 -> PD
+  c51 TMS=0 -> PD
+  c52 TMS=0 -> PD
+  c53 TMS=1 -> E2DR
+  c54 TMS=1 -> UDR
+  c55 TMS=1 -> SDR
+  c56 TMS=0 -> CDR
+
+Key observations (pinned table):
+  * The TAP never (re-)enters Shift-DR after c15: the DR read is never executed (0 DR shift clocks).
+  * c20-c52: the TAP parks in Pause-DR (33 clocks) because the vector's TMS=0 at c20 takes Exit1-DR to Pause-DR.
+  * The IDCODE instruction (0010) IS loaded at the c17 edge (exit of Update-IR), but no data register is shifted out.
+  * Final state = Capture-DR, not Run-Test/Idle. The modeled IDCODE result [0xC0,0x00,0x00,0x01] and the
+    six-run fit therefore do not establish a pass (per delegated review, fpga chip js, 2026-12-03).
+
+5-high reset property (TMS=1 x5 from every initial state -> Test-Logic-Reset):
+  pinned OpenOCD table: holds for all 16 states.
+  deviating audit-16state table (Exit1-xR+TMS=1 -> Exit2-xR): FAILS from Shift-DR and Shift-IR (lands in Select-IR-Scan).
+  The 5-high reset rule (IEEE 1149.1 reset requirement, and OpenOCD's own 'tried the 5 bit reset' comment)
+  is consistent only with the pinned table.

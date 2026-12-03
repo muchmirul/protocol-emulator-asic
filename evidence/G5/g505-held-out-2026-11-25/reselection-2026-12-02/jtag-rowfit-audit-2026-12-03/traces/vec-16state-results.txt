@@ -1,0 +1,85 @@
+VEC (exact replacement paper vector, 56 bits): 11111101100000111010000000000000000000000000000000001110
+runs: 1^6 0 1^2 0^5 1^3 0 1 0^33 1^3 0 (10 TMS runs; 6 leading highs >= 5)
+
+From every initial state (shift clocks after reset = suffix clocks 7..56, pre-edge convention):
+
+Test-Logic-Reset     final=Run-Test/Idle        IR_after_reset=4 DR_after_reset=32
+Run-Test/Idle        final=Run-Test/Idle        IR_after_reset=4 DR_after_reset=32
+Select-DR-Scan       final=Run-Test/Idle        IR_after_reset=4 DR_after_reset=32
+Capture-DR           final=Run-Test/Idle        IR_after_reset=4 DR_after_reset=32
+Shift-DR             final=Run-Test/Idle        IR_after_reset=4 DR_after_reset=32 [junk during reset prefix: DR edge c1]
+Exit1-DR             final=Run-Test/Idle        IR_after_reset=4 DR_after_reset=32
+Pause-DR             final=Run-Test/Idle        IR_after_reset=4 DR_after_reset=32
+Exit2-DR             final=Run-Test/Idle        IR_after_reset=4 DR_after_reset=32
+Update-DR            final=Run-Test/Idle        IR_after_reset=4 DR_after_reset=32
+Select-IR-Scan       final=Run-Test/Idle        IR_after_reset=4 DR_after_reset=32
+Capture-IR           final=Run-Test/Idle        IR_after_reset=4 DR_after_reset=32
+Shift-IR             final=Run-Test/Idle        IR_after_reset=4 DR_after_reset=32 [junk during reset prefix: IR edge c1]
+Exit1-IR             final=Run-Test/Idle        IR_after_reset=4 DR_after_reset=32
+Pause-IR             final=Run-Test/Idle        IR_after_reset=4 DR_after_reset=32
+Exit2-IR             final=Run-Test/Idle        IR_after_reset=4 DR_after_reset=32
+Update-IR            final=Run-Test/Idle        IR_after_reset=4 DR_after_reset=32
+
+All 16: final = Run-Test/Idle; exactly 4 IR / 32 DR shift clocks after reset. The junk edge (from Shift-DR/Shift-IR
+initial states only) occurs at clock 1, inside the 6-high reset prefix, and is flushed by the full IR (4-shift)
+and DR (32-shift) reloads. TDO data phase is exact from every initial state except Shift-DR, where the reset-prefix
+junk DR shift moves the IDCODE phase by one bit (documented in the audit doc, section 4).
+
+Per-edge trace from TLR (absolute clock: TMS -> state):
+  c 0 -> Test-Logic-Reset
+  c 1 TMS=1 -> Test-Logic-Reset
+  c 2 TMS=1 -> Test-Logic-Reset
+  c 3 TMS=1 -> Test-Logic-Reset
+  c 4 TMS=1 -> Test-Logic-Reset
+  c 5 TMS=1 -> Test-Logic-Reset
+  c 6 TMS=1 -> Test-Logic-Reset
+  c 7 TMS=0 -> Run-Test/Idle
+  c 8 TMS=1 -> Select-DR-Scan
+  c 9 TMS=1 -> Select-IR-Scan
+  c10 TMS=0 -> Capture-IR
+  c11 TMS=0 -> Shift-IR
+  c12 TMS=0 -> Shift-IR
+  c13 TMS=0 -> Shift-IR
+  c14 TMS=0 -> Shift-IR
+  c15 TMS=1 -> Exit1-IR
+  c16 TMS=1 -> Exit2-IR
+  c17 TMS=1 -> Update-IR
+  c18 TMS=0 -> Run-Test/Idle
+  c19 TMS=1 -> Select-DR-Scan
+  c20 TMS=0 -> Capture-DR
+  c21 TMS=0 -> Shift-DR
+  c22 TMS=0 -> Shift-DR
+  c23 TMS=0 -> Shift-DR
+  c24 TMS=0 -> Shift-DR
+  c25 TMS=0 -> Shift-DR
+  c26 TMS=0 -> Shift-DR
+  c27 TMS=0 -> Shift-DR
+  c28 TMS=0 -> Shift-DR
+  c29 TMS=0 -> Shift-DR
+  c30 TMS=0 -> Shift-DR
+  c31 TMS=0 -> Shift-DR
+  c32 TMS=0 -> Shift-DR
+  c33 TMS=0 -> Shift-DR
+  c34 TMS=0 -> Shift-DR
+  c35 TMS=0 -> Shift-DR
+  c36 TMS=0 -> Shift-DR
+  c37 TMS=0 -> Shift-DR
+  c38 TMS=0 -> Shift-DR
+  c39 TMS=0 -> Shift-DR
+  c40 TMS=0 -> Shift-DR
+  c41 TMS=0 -> Shift-DR
+  c42 TMS=0 -> Shift-DR
+  c43 TMS=0 -> Shift-DR
+  c44 TMS=0 -> Shift-DR
+  c45 TMS=0 -> Shift-DR
+  c46 TMS=0 -> Shift-DR
+  c47 TMS=0 -> Shift-DR
+  c48 TMS=0 -> Shift-DR
+  c49 TMS=0 -> Shift-DR
+  c50 TMS=0 -> Shift-DR
+  c51 TMS=0 -> Shift-DR
+  c52 TMS=0 -> Shift-DR
+  c53 TMS=1 -> Exit1-DR
+  c54 TMS=1 -> Exit2-DR
+  c55 TMS=1 -> Update-DR
+  c56 TMS=0 -> Run-Test/Idle

@@ -1,0 +1,13 @@
+Vector verdicts re-measured on the correct 16-state table (replaces the 791b6ed measurements taken on the
+Exit1->Exit2-skipping oracle). Verdicts unchanged (both FAIL, no IDCODE read); B's final state/shift counts differ.
+
+Vector A (published 50-bit, c69f495/679790e):
+  11111011000001010000000000000000000000000000000001
+  final=Exit1-IR; 37 IR shift clocks; 0 DR shift clocks; never Update-IR or Update-DR -> FAIL (no IDCODE read).
+  (Same verdict as 791b6ed.)
+
+Vector B ('corrected' 54-bit, edf1e43):
+  111110101100001111100000000000000000000000000000000110
+  final=Shift-IR; 31 IR + 4 DR shift clocks; never Update-IR (Update-DR passed mid-path without a completed DR read)
+  -> FAIL (IDCODE instruction never loaded; no IDCODE read).
+  (791b6ed reported final=Capture-IR with zero shift clocks on the buggy oracle; the verdict FAIL is unchanged.)

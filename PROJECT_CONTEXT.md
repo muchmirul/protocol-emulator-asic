@@ -1,6 +1,23 @@
 # Current project context
 
+## Current checkpoint — G5.05 JTAG row-fit audit NEGATIVE (stop recorded; pinned OpenOCD table is the reference) (2026-12-03)
+
+**Supersedes the "CORRECTED REVIEW" checkpoint below as the latest state** — the bounded paper-only row-fit audit (delegated by advisor `fpga chip js`, 2026-12-03) is complete and **NEGATIVE**: the audit's 56-bit vector does not establish a pass (under the pinned reference it ends in Capture-DR with 4 IR / 0 DR shift clocks), and the six-run decomposition is not a single <=16-row B17 mapping. **The JTAG stop is maintained.** The audit's deviating transition table is **retracted**: the pinned OpenOCD v0.10.0 `tap_state_transition()` is the reference (the advisor's extraction was verified verbatim against the SHA-256-pinned source). The 791b6ed A/B verdicts and sanity-path description stand, confirmed under the pinned table.
+
+**What happened:** (1) corrected the SAN artifact description — exact pre-edge count 5 IR / 33 DR shift clocks vs the 4/32 internal count; 3 leading highs do NOT reset all 16 states (5 highs do, under the pinned table). (2) Derived an exact 56-bit replacement vector (VEC, 6 leading highs, 10 TMS runs) — but under a 16-state table re-derived from memory, which deviated from the pinned source on `Exit1-xR + TMS=1` (audit: Exit2-xR; pinned: Update-xR). (3) Built a six-run B17 row mapping (A1/A2/B/C/D/E; max 13 rows/run; loop reuse per the G4.02 all256 precedent). The advisor stopped the audit against the pinned source; re-reading the pinned file verbatim confirms the advisor is correct. Supporting evidence: the pinned OpenOCD TMS path tables (`short_tms_seqs`/`old_tms_seqs`, hardware-validated, "works OK ... on MC1322x") are 36/36 exactly consistent with the pinned switch table and not with the deviating table (28/36); the 5-high-reset property holds only under the pinned table. The pinned urJTAG SVF runner models the deviating edge — recorded as an unresolved source discrepancy (OpenOCD is the designated primary reference per 791b6ed). Under the pinned table, VEC: final = Capture-DR, 4 IR / 0 DR shift clocks (the DR read never executes; the TAP parks in Pause-DR for 33 clocks) → the modeled IDCODE result and the six-run fit do not establish a pass. The six-run structure is also invalid in scope: multi-run variants need proof of pin continuity and no host offload, which was not provided (no implicit waiver).
+
+**Evidence (new directory, append-only; drafts retained unmodified):** `evidence/G5/g505-held-out-2026-11-25/reselection-2026-12-02/jtag-rowfit-audit-2026-12-03/` — audit record (negative + stop), draft deviating oracle/model, pinned-table remeasurement trace. No assembled image, no HDL, no board, no gate, no freeze, no push.
+
+**Status:** G5.05 remains open; JTAG remains qualified-negative (A, B and the audit vector all FAIL under the pinned reference; no valid vector beyond the 52-TCK sanity path is established; the 23-row disqualification remains VOID). No further vector/mapping iteration or protocol switch in this bounded scope. The Notion G5.05 result is owned by the advisor (not duplicated by this agent).
+
+**Next eligible step (pending direction; paper-only):** (a) re-evaluate the B17 row fit of the valid 52-TCK sanity-path vector (8 TMS runs) under the pinned table — the sanity path IS a valid IDCODE path under the pinned reference — and/or (b) re-select the held-out protocol (PS/2 fallback or another protocol distinct from UART/SPI/I2C).
+
+---
+
 ## Current checkpoint — G5.05 JTAG CORRECTED REVIEW: bundled oracle was wrong on 4 states; BOTH recorded TMS vectors FAIL against the standard table; 23-row claim VOID; stop maintained (2026-12-03)
+
+*Superseded as the latest state by the 2026-12-03 row-fit audit checkpoint above (audit NEGATIVE; the audit's new table is retracted in favor of the pinned table this checkpoint established). Preserved as history; see the new top checkpoint.*
+
 
 **Supersedes the "QUALIFIED-NEGATIVE / not justifiable / STOPPED (row budget)" checkpoint below** — the row-budget disqualification was computed on the 54-bit vector, which the delegated review (advisor `fpga chip js`, 2026-12-03) showed is **not a valid standard TAP vector**. The **stop on JTAG implementation/HDL/hardware is maintained** (per that review). No universal infeasibility claim is made for JTAG within 16 rows.
 

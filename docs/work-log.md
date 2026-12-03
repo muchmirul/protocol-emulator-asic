@@ -3333,3 +3333,25 @@ Next: owner decision; no G5.05 implementation work until then.
 **Next step:** pending direction — paper-only (a) B17 row fit re-evaluation for the valid 52-TCK vector (8 TMS runs), and/or (b) held-out protocol re-selection. Advisor owns the G5.05 Notion status note (not duplicated here).
 
 **Gate status:** unchanged (G5.05 remains open/in reselection; no gate move).
+
+
+## 2026-12-03 — G5.05 JTAG B17 row-fit audit — NEGATIVE (stop recorded; delegated review, advisor `fpga chip js`)
+
+**Scope/authority:** bounded, paper-only B17 row-fit audit of the standard JTAG IDCODE workload, per delegated review from `fpga chip js` (acting for the owner) on 2026-12-03. Requirements: correct the `791b6ed` artifact mismatch; prove an exact replacement paper vector from all 16 initial states (>=5 highs, exactly 4 IR / 32 DR shifts after reset, intended final state, data order vs a declared peer model); expand every B17 row; keep peer assumptions explicit; stop if <=16 rows/256 B cannot be justified. Constraints: no new assembled image, no HDL, no board, no gate, no freeze, no protocol switch, no public push; preserve prior artifacts.
+
+**What was done:**
+1. **Corrected the `791b6ed` SAN description (measured, pinned table):** the literal 52-bit sanity string replayed on the pinned OpenOCD v0.10.0 table ends Run-Test/Idle with **5 IR / 33 DR shift clocks** (pre-edge convention incl. exit edge) = the 4 IR / 32 DR internal count of the canonical path. The 3-leading-highs prefix does **not** reset all 16 states; 5 highs does (pinned table).
+2. **Derived an exact 56-bit replacement vector (VEC)** — 6 leading highs, 10 TMS runs, exactly 4 IR / 32 DR shifts after reset, final Run-Test/Idle, TDI IR load 0010 (N_IR=4), 32-bit IDCODE read MSB-first — but under a 16-state table re-derived from memory that **deviated from the pinned source** on `Exit1-xR + TMS=1` (audit table: Exit2-xR; pinned table: Update-xR).
+3. **Built a six-run B17 row mapping** (A1:13 / A2:7 / B:7 / C:6 / D:6 / E:11 rows; 56 TCK cycles; 4 distinct images, BCD reused via run-level loop reuse per the G4.02 all256 precedent; host RX readout between runs) + a tick-level paper model.
+4. **Delegated review stopped the audit** against the pinned OpenOCD source. Re-reading `sources/openocd-v0.10.0-src-jtag-interface.c` verbatim confirms the advisor's extraction: `tap_state_transition()` has `Exit1-xR + TMS=1 -> Update-xR` (the `791b6ed` table). The pinned OpenOCD TMS path tables are 36/36 exactly consistent with that table (deviating table: 28/36); the 5-high-reset property holds only under the pinned table. The pinned urJTAG SVF runner models the deviating edge — recorded as an unresolved source discrepancy (OpenOCD remains the designated primary reference per `791b6ed`).
+5. **Remeasured VEC under the pinned table: final = Capture-DR, 4 IR / 0 DR shift clocks** (DR read never executes; TAP parks in Pause-DR c20-c52). The modeled IDCODE result [0xC0,0x00,0x00,0x01] and the six-run fit **do not establish a pass**. The six-run structure is also invalid in scope: multi-run variants require proof of pin continuity and no host offload — not provided (no implicit waiver). Vectors A and B re-measured: verdicts unchanged (FAIL).
+
+**Evidence (new directory, append-only; drafts retained unmodified):** `evidence/G5/g505-held-out-2026-11-25/reselection-2026-12-02/jtag-rowfit-audit-2026-12-03/` — `jtag-rowfit-audit-2026-12-03.md` (audit record, negative + stop + table conflict + lesson), `tap-oracle-16state.py` + `b17-rowfit-model.py` (drafts, deviating table, retained as evidence of the attempt), `traces/pinned-table-remeasure-2026-12-03.txt` (SAN/A/B/VEC under the pinned table + per-edge VEC trace + reset property), `traces/{san-16state-results,vec-16state-results,abc-verdicts-16state,b17-run-tables}.txt` (draft outputs under the deviating table; superseded for pinned-reference claims).
+
+**Assumptions/constants changed:** none in the frozen design (paper-only; no image, no RTL, no timing constants, no gate change). The declared peer model in the audit (4-bit IR, IDCODE opcode 0010, 32-bit read-only IDCODE register 0xC0000001, MSB-first, power-up TLR) is a paper assumption, now invalid with the mapping.
+
+**Limitations/blockers:** JTAG remains qualified-negative: A, B and the audit vector all FAIL under the pinned reference; no valid vector beyond the 52-TCK sanity path is established; the 23-row disqualification remains VOID. No universal infeasibility claim. Lesson recorded: re-deriving the oracle from memory without re-reading the pinned source regressed the `791b6ed` discipline; the pinned source is authoritative.
+
+**Next step:** pending direction — paper-only (a) B17 row fit of the valid 52-TCK sanity-path vector (8 TMS runs) under the pinned table, and/or (b) held-out protocol re-selection. Per the delegated review: no further vector/mapping iteration or protocol switch in this bounded scope.
+
+**Gate status:** unchanged (G5.05 remains open/in reselection; no gate move).
