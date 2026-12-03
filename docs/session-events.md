@@ -2265,3 +2265,8 @@ This observed record is one paired local refinement outcome/notice plus one sess
 ## 2026-12-03 — session compaction (736f8b18)
 
 - `2026-12-03T04:16:42.178Z` — `736f8b18-81d1-4743-9593-fe181198732a`: session compaction; the Python-state marker reported a persisted kernel. Bookkeeping only; no engineering result, authorization, or gate change.
+
+
+## 2026-12-03 — G5.05 replay handoff refinement (1c171df3)
+
+Local G5.05 replay handoff memory updated; engineering evidence and gate dispositions unchanged. `2026-12-03T04:34:01.344Z` `1c171df3-1c79-4795-8284-568814060513` (refinement_outcome) / `2026-12-03T04:34:01.346Z` `b560f94a-1efc-4793-83f3-3096f00b91e4` (refinement_notice). One paired refinement, not two results.
