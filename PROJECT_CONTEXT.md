@@ -20,7 +20,7 @@ G5 engineering evidence and required reviews still precede G6 acceptance; G6 sig
 
 **Status:** G5.05 remains open; JTAG remains qualified-negative (A, B, the audit vector, and the 52-clock single-RUN fit all FAIL under the pinned reference; no qualified held-out image; the 23-row disqualification remains VOID; no universal infeasibility claim). The JTAG stop stands at `6e7b7a1`.
 
-**Next eligible work (D01 routing):** proceed to the next paper candidate or an independent G6/G7 readiness item. Per the advisor (2026-12-03): continue other eligible work once this record is saved rather than waiting on this candidate. No HDL, hardware, gate move, or publication is warranted by this draft.
+**Next eligible work (D01 routing):** per the advisor (2026-12-03), continue other eligible work rather than waiting on this candidate. The G6/G7 readiness audit was consolidated into a local record: `evidence/tracking/g6-g7-readiness-audit-2026-12-03/report.md` (live card states, owner boundaries, recommended 4-step sequence). Next prep items per that sequence (paper-only, no gate change): (1) evidence/release input identity manifest crosswalk; (2) G6.01 real-constraint/exception inventory draft; (3) G7.01 docs/claim map + G7.05 exact-cutoff checklist draft. No HDL, hardware, gate move, or publication.
 
 ## Current checkpoint — G5.05 JTAG row-fit audit NEGATIVE (stop recorded; pinned OpenOCD table is the reference) (2026-12-03)
 

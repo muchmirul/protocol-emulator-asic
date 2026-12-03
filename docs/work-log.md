@@ -3399,3 +3399,14 @@ Owner directed plan cleanup only, not execution. Replaced the blanket wait in th
 **Limitations:** the pinned source retained in this project covers the TAP state machine (`src/jtag/interface.c`), not `bitbang_scan` (`src/jtag/jtag.c`); the bitbang_scan transfer convention is recorded per the advisor's delegated review. Paper model only — no RTL execution.
 
 **Next step:** continue other eligible work — the next paper candidate or an independent G6/G7 readiness item (per advisor + D01 routing). The JTAG stop stands at `6e7b7a1`. Local work committed as `221358f`; Notion event-index entry appended and verified once (receipt in the audit directory).
+
+
+## 2026-12-03 — G6/G7 readiness audit consolidated into a local record
+
+**Scope/authority:** records-only consolidation of the `g7-readiness-audit` subagent findings (live Notion cards fetched 2026-12-03) into a persistent local document, per the in-progress state at handoff. No gate status change, no execution, no board, no publication.
+
+**Result:** `evidence/tracking/g6-g7-readiness-audit-2026-12-03/report.md` — live G6/G7 stage-page states (both Planned, Evidence empty, review records NOT REVIEWED), all 14 task cards Backlog with page URLs, G6 exit criteria/outputs/entry/exit-review checklist, G7 dates section (stale "time not stated" — superseded by the 2026-12-03 live-confirmed Jan 18 2027 11:59 pm AoE cutoff), G7.05/G7.06/G7.07 structure, G5.07 gate-critical prerequisite (Backlog, depends G5.06), owner-boundary analysis (no signer mandate in live cards; owner-only steps = public content/license approval, team/entry identity, authorized publication route, waivers; REQ-026/027 review requirements), B17 screening ≠ G6 sign-off, D07-v2 candidate-only, and the child's recommended 4-step sequence.
+
+**Limitations:** the child's transcript is the source of the live card content; the individual task-card bodies (G6.01…G7.07) were fetched by the child (dict summaries ~6 KB each) — their full text is not re-published here, only their states (all Backlog) and URLs.
+
+**Next step:** proceed with sequence step 1-3 drafts (manifest crosswalk; G6.01 constraint/exception inventory; G7.01 docs/claim map + G7.05 cutoff checklist) as paper-only prep, in order of value, without treating any gate as passed.
