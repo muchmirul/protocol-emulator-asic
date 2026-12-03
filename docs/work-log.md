@@ -3432,3 +3432,14 @@ Owner directed plan cleanup only, not execution. Replaced the blanket wait in th
 **Limitations:** resolved flow-default env values (driving cells, max fanout, output cap load, transition, derate) are not in the frozen config.json and are cited as flow defaults per the SDC header; they must be pinned from the run's resolved.json in the actual G6.01 audit. Draft does not close G6.01.
 
 **Next step:** G7.01 docs/claim map + G7.05 exact-cutoff checklist draft (sequence step 3).
+
+
+## 2026-12-03 — G7.01 claim map + G7.05 cutoff checklist drafts (G6/G7 prep, sequence step 3)
+
+**Scope/authority:** paper-only drafts of the G7.01 output (documentation/claim map) and G7.05 output (exact-cutoff/submission-readiness checklist), grounded in the live cards fetched 2026-12-03 (G7.01: P0, gate-critical, Backlog, dependency G6.07 — "Update existing working documents rather than inventing a new specification after implementation"; G7.05: P0, gate-critical, Backlog, dependencies G7.03+G7.04 — "official deadline/time zone/form rechecked; exact release identified"). Drafts only; cards remain Backlog; no gate change, execution, or submission.
+
+**Result:** `evidence/tracking/g701-g705-prep-draft-2026-12-03/` — (1) `g701-claim-map-draft.md`: 6 existing working documents as update targets (README, interfaces.md fce995ad, operation-config-contract v1.0 501a9b6e, ASSEMBLER.md/assemble.py pinned refs, verification-plan, per-WP reports); 11-claim map (C1-C3 protocol modes -> G4.01-03 + G4.05; C4 switching -> G4.04 + G5.04; C5 budgets -> G4.05; C6 screening -> G4.06 scope-limited; C7 PPA baseline -> freeze decision; C8 constants -> contract docs; C9 reprogrammability invariant -> stated WITH the G5.05 disclosure attached; **C10 held-out: no claim possible — qualified-negative, disclosure only**; C11 G3 provenance: sign-off not evidenced locally, owner-only disclosure); 6-document production checklist; public/private split rules. (2) `g705-cutoff-checklist-draft.md`: cutoff record table (Jan 18 2027 11:59 pm AoE live-verified 2026-12-03; G7.05 card body and G7 stage "Dates" section marked stale relative to it; repo 2026-11-22 record superseded; internal Jan 11 target + Jan 12-18 recovery per D08; final form still unpublished); 8-item execute-time recheck checklist; timeline anchors.
+
+**Limitations:** no recheck performed in the drafts (the 2026-12-03 live check is the only current snapshot cited; the execute-time recheck at G7.05 is required by the card); no document was published; no form/account action.
+
+**Next step:** readiness prep steps 1-3 are drafted. Step 4 awaits the G5.05 closure decision (G5 evidence/real blockers + G5.07 review before actual G6 runs). Other eligible work: close out the G5.05 closure-decision package or continue independent preparation; no JTAG re-iteration (stop at 6e7b7a1).
