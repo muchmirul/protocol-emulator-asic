@@ -2261,3 +2261,7 @@ This observed record is one paired local refinement outcome/notice plus one sess
 
 - `2026-12-03` — advisor `fpga chip js`: for the next normal handoff, bring the G5.05 row in PROGRESS.md up to the committed stop at `6e7b7a1` (DS18B20 and JTAG attempts retained; no qualified held-out image; no universal row-budget impossibility claim). Advisor added the G5 stage clarification and changed only G5.05 Status In progress → Blocked; both read back; G4.07/G5.04 dependencies unchanged; do not duplicate those Notion notes. Records-only correction — not authority for another candidate/vector, implementation, or gate change.
 - Handled (this session): PROGRESS.md G5.05 row updated to the `6e7b7a1` state with links to the DS18B20 qualified-negative, JTAG corrected-review, and JTAG row-fit-audit records; work-log entry appended; commit recorded below. No Notion post by this agent.
+
+## 2026-12-03 — session compaction (736f8b18)
+
+- `2026-12-03T04:16:42.178Z` — `736f8b18-81d1-4743-9593-fe181198732a`: session compaction; the Python-state marker reported a persisted kernel. Bookkeeping only; no engineering result, authorization, or gate change.
