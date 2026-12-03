@@ -1,0 +1,61 @@
+Corrected IDCODE-read vector (54 TCK cycles), verified against the 16-state TAP oracle.
+Vector (54 bits): 111110101100001111100000000000000000000000000000000110
+Replay: reaches Shift-DR for 32 shift cycles, reaches Update-DR, ends in Run-Test/Idle.
+NOTE: This is a correct TMS vector only; it does NOT by itself fit the <=16-row B17 budget (see jtag-qualification-2026-12-02.md).
+
+Full trace (clock: state):
+   0: Test-Logic-Reset
+   1: Test-Logic-Reset
+   2: Test-Logic-Reset
+   3: Test-Logic-Reset
+   4: Test-Logic-Reset
+   5: Test-Logic-Reset
+   6: Run-Test/Idle
+   7: Select-DR-Scan
+   8: Select-IR-Scan
+   9: Capture-IR
+  10: Shift-IR
+  11: Shift-IR
+  12: Shift-IR
+  13: Shift-IR
+  14: Shift-IR
+  15: Exit1-IR
+  16: Update-IR
+  17: Select-DR-Scan
+  18: Capture-DR
+  19: Shift-DR
+  20: Shift-DR
+  21: Shift-DR
+  22: Shift-DR
+  23: Shift-DR
+  24: Shift-DR
+  25: Shift-DR
+  26: Shift-DR
+  27: Shift-DR
+  28: Shift-DR
+  29: Shift-DR
+  30: Shift-DR
+  31: Shift-DR
+  32: Shift-DR
+  33: Shift-DR
+  34: Shift-DR
+  35: Shift-DR
+  36: Shift-DR
+  37: Shift-DR
+  38: Shift-DR
+  39: Shift-DR
+  40: Shift-DR
+  41: Shift-DR
+  42: Shift-DR
+  43: Shift-DR
+  44: Shift-DR
+  45: Shift-DR
+  46: Shift-DR
+  47: Shift-DR
+  48: Shift-DR
+  49: Shift-DR
+  50: Shift-DR
+  51: Shift-DR
+  52: Exit1-DR
+  53: Update-DR
+  54: Run-Test/Idle

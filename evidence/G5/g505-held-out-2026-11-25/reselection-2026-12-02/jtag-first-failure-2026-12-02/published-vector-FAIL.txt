@@ -1,0 +1,59 @@
+First failure preserved (do not modify).
+Source: jtag-spec.md @ c69f495/679790e (50-bit TMS vector, claimed 'verified against the TAP state machine').
+Vector (50 bits): 11111011000001010000000000000000000000000000000001
+Oracle: 16-state IEEE 1149.1 TAP (see tap-oracle.py).
+Replay result: ends in Exit2-DR; visits Shift-DR only transiently; NEVER reaches Update-DR or Update-IR -> no IDCODE read.
+Delegated review (fpga chip js, 2026-12-02): the literal 50 bits fail the paper oracle; wanders the pause states.
+
+Full trace (clock: state):
+   0: Test-Logic-Reset
+   1: Test-Logic-Reset
+   2: Test-Logic-Reset
+   3: Test-Logic-Reset
+   4: Test-Logic-Reset
+   5: Test-Logic-Reset
+   6: Run-Test/Idle
+   7: Select-DR-Scan
+   8: Capture-DR
+   9: Exit1-DR
+  10: Pause-DR
+  11: Pause-DR
+  12: Pause-DR
+  13: Pause-DR
+  14: Exit2-DR
+  15: Shift-DR
+  16: Exit1-DR
+  17: Pause-DR
+  18: Pause-DR
+  19: Pause-DR
+  20: Pause-DR
+  21: Pause-DR
+  22: Pause-DR
+  23: Pause-DR
+  24: Pause-DR
+  25: Pause-DR
+  26: Pause-DR
+  27: Pause-DR
+  28: Pause-DR
+  29: Pause-DR
+  30: Pause-DR
+  31: Pause-DR
+  32: Pause-DR
+  33: Pause-DR
+  34: Pause-DR
+  35: Pause-DR
+  36: Pause-DR
+  37: Pause-DR
+  38: Pause-DR
+  39: Pause-DR
+  40: Pause-DR
+  41: Pause-DR
+  42: Pause-DR
+  43: Pause-DR
+  44: Pause-DR
+  45: Pause-DR
+  46: Pause-DR
+  47: Pause-DR
+  48: Pause-DR
+  49: Pause-DR
+  50: Exit2-DR
