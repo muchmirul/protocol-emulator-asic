@@ -2227,11 +2227,11 @@ This observed record is two session compactions; it is bookkeeping, not an engin
 
 ## Harness bookkeeping reconciliation through 2026-12-03T00:35:15Z
 
-- `2026-12-02T23:22:29.357Z` — `a01aaad9-...` (outcome) — refinement outcome: updated the local ASIC Qwen session state to tip `523ee4d` (owner delegation and three decisions; G5.05 correction).
-- `2026-12-02T23:22:29.359Z` — `fdbefb68-...` (notice) — refinement notice: paired with the preceding outcome, not a separate refinement.
+- `2026-12-02T23:22:29.357Z` — `a01aaad9-8e17-48c7-83b7-0cc4d6ce453f` (outcome) — refinement outcome: updated the local ASIC Qwen session state to tip `523ee4d` (owner delegation and three decisions; G5.05 correction).
+- `2026-12-02T23:22:29.359Z` — `fdbefb68-8641-4a92-9b17-bc43ffdd9472` (notice) — refinement notice: paired with the preceding outcome, not a separate refinement.
 - `2026-12-03T00:02:15.986Z` — `848e2133-e56f-40e3-89d8-71f49a307eb8` — session compaction (kernel state persisted; no dropped variables reported).
-- `2026-12-03T00:30:39.957Z` — `9d37e97b-...` (outcome) — refinement outcome: updated local G5.05 and owner-wait state to the committed JTAG qualified-negative at tip `07b7384` (later qualified by the corrected review of 2026-12-03).
-- `2026-12-03T00:30:39.958Z` — `f2c271c3-...` (notice) — refinement notice: paired with the preceding outcome, not a separate refinement.
+- `2026-12-03T00:30:39.957Z` — `9d37e97b-51d0-4360-a7aa-b5a47ee16b58` (outcome) — refinement outcome: updated local G5.05 and owner-wait state to the committed JTAG qualified-negative at tip `07b7384` (later qualified by the corrected review of 2026-12-03).
+- `2026-12-03T00:30:39.958Z` — `f2c271c3-fcaf-4457-91a3-624158253119` (notice) — refinement notice: paired with the preceding outcome, not a separate refinement.
 - `2026-12-03T00:35:15.576Z` — `b30cb37d-68ec-4530-bbc0-07a2a1305145` — session compaction (kernel state persisted; no dropped variables reported).
 
 This observed record is two paired local refinement outcome/notice pairs plus two session compactions; all are bookkeeping, not engineering results, owner approvals, or gate changes.
