@@ -3366,3 +3366,17 @@ Next: owner decision; no G5.05 implementation work until then.
 **Notion:** the advisor owns the G5.05 stage clarification and the G5.05 Status change (In progress → Blocked); both read back by the advisor; G4.07/G5.04 dependencies unchanged. Not duplicated by this agent per the message.
 
 **Gate status:** unchanged locally (no gate move by this agent; the Notion status change is the advisor's record).
+
+
+## 2026-12-03 — Continuation policy and G5.05 52-clock paper row-fit in flight
+
+The user removed the repeated approval wait for routine next steps ("delete all things that trigger that kind of blocks … keep doing long running task"). Preserve the negative evidence and published status. A failed attempt stops that attempt, not the project: advance the next in-scope task, keep real prerequisites and report only issues requiring owner action. Do not widen permission for board access, external publication, release, or a requirement change.
+
+New bounded work: audit the existing literal 52-clock JTAG sanity path, starting from declared Test-Logic-Reset, against the pinned TAP source and the frozen B17 row semantics. Check a single image, at most 16 rows / 256 bytes, single RUN, no host-timed offload. Paper-only: no assembly, HDL run, board, freeze or gate/status change. If this encoding fails, retain the scoped result and move to the next paper candidate or independent readiness item. The earlier audit remains stopped and unchanged. This entry is authorization routing and scope, not a result.
+
+Harness refinement requested: retire the ASIC-only blanket silent-wake/owner-wait routing. Do not alter other projects or historical evidence.
+
+
+## 2026-12-03 — Removed routine approval waits from the G5–G7 plan
+
+Owner directed plan cleanup only, not execution. Replaced the blanket wait in the current checkpoint and in Notion D01’s Milestone readiness paragraph; read back the Notion replacement once and verified that page properties did not change. Updated repository routing and removed the stale TX16 owner-wait pointer; TX16 remains deferred. Replaced D01’s assumption that every blocked work item needs owner action; verified that edit and unchanged page properties. Local checkpointing does not wait on a Git remote or on tracker reconciliation. Earlier work scopes, failed attempts, status/dependency records and release criteria remain preserved. No engineering dispatch, hardware access, gate change, release or submission from this correction. Automated goal wakes do not resume engineering before an explicit user instruction.

@@ -1,13 +1,14 @@
 # Independent Notion-tracked workflow
 
-Read `PROJECT_CONTEXT.md` first for the latest work, last actual experiment,
-current HOLD/approval boundary, blockers and next permitted step. It is a local
-handoff, not a replacement for live Notion decisions or exact execution grants.
-Before each meaningful work step, record scope/authority and in-flight state;
-after completion, failure, interruption or handoff, update that file and append
-a dated entry to `docs/work-log.md`. Record actual attempts/results/limits and
-evidence links; distinguish tests from review/publication. Preserve old entries
-and frozen evidence. If the handoff and live authority disagree, stop/reconcile.
+Read `PROJECT_CONTEXT.md` first for current scope and the next eligible step.
+[D01’s G7 routing rule](https://www.notion.so/3f8c71b6018381f8aa71dea81118a5da)
+governs routine continuation. An old attempt stop or tracker label is not a
+project-wide hold. Resolve conflicting evidence or authority for the affected
+step before acting on it; independent eligible work can continue.
+Before each meaningful work step, record scope and in-flight state. After
+completion, failure, interruption or handoff, update `PROJECT_CONTEXT.md` and
+append the actual result and limits to `docs/work-log.md`. Distinguish tests
+from review/publication. Preserve old entries and frozen evidence.
 
 Read docs/g1-approval.md and docs/workflow-separation.md before changes.
 Before each engineering step, read the owner-adopted project development rules:
@@ -24,7 +25,8 @@ Keep G0/G1 evidence unchanged. The restored RTL is only the G0 counter fixture.
 No active root ChipSim run cache remains after separation. Use fresh evidence
 before readiness claims. Preserve failed results. Prefer combined source/RTL/
 waveform HDL review, but disclose unsupported or unverified tool coverage.
-Ask the owner for material decisions. Owner authorized a private GitHub push
+Use delegated authority for routine decisions. Ask the owner only for a specific
+nondelegated decision or action when it is needed. Owner authorized a private GitHub push
 on 2026-11-06 to muchmirul/protocol-emulator-asic. Keep the repository private;
 no public release or automatic workflow runs. This upload permission does not
 lift A/C execution HOLD or authorize tests/physical runs. Check current context
@@ -47,12 +49,12 @@ Notion. This applies to every agent working in this repository.
   assumptions or constants changed, limitations/blockers and the next step.
   Distinguish planned, attempted, verified and accepted work.
 - Save source, evidence and reports locally. Commit completed checkpoints and
-  push to the authorized private Git remote. Append the commit ID and the actual
-  push outcome to Notion and the repository log. Do not claim a push or tracker
-  update succeeded without a receipt or verification.
-- If the remote is absent, credentials fail or Notion is unavailable, append the
-  blocker locally, report it to the owner and reconcile the missing publication
-  later. Do not invent a remote or silently use the reference-only owner's repo.
+  record the commit in Notion. Verify any tracker write or authorized push
+  before reporting success. Do not publish without authorization.
+- If Notion is unavailable, queue the missing update in the local record and
+  reconcile when available. Continue unrelated work. An absent Git remote is
+  not a blocker for this local workflow; do not invent a remote or use the
+  reference-only repository.
 - Notion remains the decision/tracking authority; Git remains the artifact
   authority. Publication does not itself pass an engineering stage gate.
 

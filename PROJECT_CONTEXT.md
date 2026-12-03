@@ -1,5 +1,15 @@
 # Current project context
 
+## 2026-12-03 — Active routing plan through G7 (plan-only; execution off)
+
+The owner removed routine reapproval waits and directed this turn to change the plan only. Do not start or resume engineering from an automated goal wake until the owner explicitly asks to resume. The previous read-only JTAG review ended without establishing a row fit; earlier negative records and tracker statuses are unchanged.
+
+When execution resumes, follow [D01’s G7 routing rule](https://www.notion.so/3f8c71b6018381f8aa71dea81118a5da). The “pending direction” text in older checkpoints is historical, not an active project-wide hold. Make routine choices within the delegated scope without fresh approval. Stop only the failed attempt; take an eligible alternative or do independent release preparation. A tracker label, missing optional tool, or internal date does not stop unrelated work. Reconcile discrepancies on the affected item without pausing independent work.
+
+G5 engineering evidence and required reviews still precede G6 acceptance; G6 sign-off still precedes G7 release and submission. Preserve mandatory evidence, actual human review where required, hardware safety, privacy, approval of the exact public release, and the official submission route. Defer owner-only requests until they actually prevent further eligible work; then give one ordinary reply with the exact action needed and stop dispatching pending a reply. If host pause is unavailable to the agent, ask the user to run `/goal pause` rather than claim it happened.
+
+---
+
 ## Current checkpoint — G5.05 JTAG row-fit audit NEGATIVE (stop recorded; pinned OpenOCD table is the reference) (2026-12-03)
 
 **Supersedes the "CORRECTED REVIEW" checkpoint below as the latest state** — the bounded paper-only row-fit audit (delegated by advisor `fpga chip js`, 2026-12-03) is complete and **NEGATIVE**: the audit's 56-bit vector does not establish a pass (under the pinned reference it ends in Capture-DR with 4 IR / 0 DR shift clocks), and the six-run decomposition is not a single <=16-row B17 mapping. **The JTAG stop is maintained.** The audit's deviating transition table is **retracted**: the pinned OpenOCD v0.10.0 `tap_state_transition()` is the reference (the advisor's extraction was verified verbatim against the SHA-256-pinned source). The 791b6ed A/B verdicts and sanity-path description stand, confirmed under the pinned table.
