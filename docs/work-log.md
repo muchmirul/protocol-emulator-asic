@@ -3537,3 +3537,19 @@ Owner directed plan cleanup only, not execution. Replaced the blanket wait in th
 **Next decision:** owner disposition of the G5.04 scope/gaps — separate from G5 stage acceptance. Preserve the G5.05 dependency (G5.05 → G4.07 + G5.04) and the C3 hold.
 
 **What changed:** new append-only qualification (+ sidecar); PROJECT_CONTEXT new top checkpoint + stale "live review is next" pointer replaced; PROGRESS.md G5.04 row minimally links the review + qualification. No existing evidence rewritten (report.md SHA `010f1f93…` unchanged). No gate change, no publication, no HDL.
+
+## 2026-12-03 — G6.05 + G6.06 prep drafts COMPLETE (worker `g605-g606-drafts`, sub-5e5e48f1; drafts-only, no execution)
+
+**Scope/authority:** independent G6 release-prep drafting (drafts-only; no execution, no HDL, no native run, no checker, no gate/REQ/status change, no Notion write by the worker, no commit by the worker; G6 stays Planned). The parent (this session) commits.
+
+**Output (worker wrote, parent verified with `sha256sum -c` rc 0 + Python hash match):**
+- `evidence/tracking/g605-g606-prep-draft-2026-12-03/g605-draft.md` (SHA `37f4c803…`) + sidecar.
+- `evidence/tracking/g605-g606-prep-draft-2026-12-03/g606-draft.md` (SHA `14941576…`) + sidecar.
+
+**G6.05 (independent reset/load/run + pin tests on the mapped netlist):** concrete gate-level test plan/spec — DUT = `runs/phys-01/final/nl/tt_um_g3_c128_256.nl.v` (sha `7b0a1e81…`, recomputed read-only), clock 49.9950005 ns, X-init memories, 17 checkable tests across T1 reset (5, REQ-008), T2 load (4, REQ-013), T3 run (15 frozen B17 baseline cases + exact s3 reference terminals + STOP + SDF typ-corner subset + optional watchdog), T4 pin (4: OE mask/open-drain/host-reserved/uio_in), T5 equivalence/SDF disposition (performed-or-not, truthful). Pass/fail: all exact, 0 X-escapes.
+
+**G6.06 (one-commit release-manifest skeleton):** field-level skeleton of the single release commit — header, release-commit block (placeholder + chicken-and-egg self-hash rule), frozen baseline (baseline-hw-v0.1/57c21a7) + flow identity blocks, artifact sets A–H with paths+sha256 (phys-01 final/ hashes filled read-only), performance table (modeled/simulated/post-route/measured; measured=none), 12-item append-only disclosure list, REQ-026 review block, 6-step acceptance verification. **The commit does not exist; no commit claimed.**
+
+**Gaps/assumptions (worker, recorded):** (1) live G6.05/G6.06 cards + 6 linked requirement cards fetched OK, acceptance quoted verbatim; (2) "mapped netlist of record" assumed = final/nl (step-06/44 variants disclosed; spec re-runs against a new G6.02 run if constraints change); (3) the 15 frozen baseline cases assumed to be the baseline pin-check set (B17 s3 terminals as reference); (4) G6.02–G6.05 run outputs are Backlog → those manifest hashes are placeholders marked pending; (5) SDF support tool (Verilator vs iverilog) left as execution-time choice with mandatory disclosure; (6) Glasgow C3 owner-reserved noted (no FPGA).
+
+**Next step:** G6.05/G6.06 are drafts only; execution requires a fresh owner grant + the G6.02/G6.04 dependencies. G7.02/G7.03/G7.04 draft worker still in flight. No PS/2 or JTAG re-iteration.

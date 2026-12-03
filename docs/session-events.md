@@ -2336,3 +2336,12 @@ No refinement events in the scanned window. One paired Notion event-index entry 
 - Dependency wording correction (advisor): G5.05 depends on G4.07 and G5.04 (stated directly); G5.06 separately depends on G5.02–G5.05. Earlier "(G5.06 depends on G5.04)" parenthetical corrected in qualification + PROJECT_CONTEXT pointer.
 - Next decision: owner disposition of the G5.04 scope/gaps (separate from G5 stage acceptance). Preserve the G5.05 dependency (G5.05 → G4.07 + G5.04) and the C3 hold.
 - Handling: new append-only qualification (+ sidecar); PROJECT_CONTEXT new top checkpoint + stale pointer replaced; PROGRESS.md G5.04 row minimally links review + qualification. report.md SHA `010f1f93…` unchanged. No gate change, no publication, no HDL.
+
+## 2026-12-03 — G6.05 + G6.06 prep drafts COMPLETE (worker g605-g606-drafts, sub-5e5e48f1; drafts-only)
+
+- Event: independent G6 release-prep drafting worker completed (drafts-only; no execution/HDL/native/checker, no gate/REQ/status change, no Notion write, no commit by the worker). Parent verified + commits.
+- Output (verified `sha256sum -c` rc 0 + Python hash match): `evidence/tracking/g605-g606-prep-draft-2026-12-03/g605-draft.md` (SHA 37f4c803…) + g606-draft.md (SHA 14941576…); both + .sha256 sidecars.
+- G6.05: concrete gate-level test plan/spec on the mapped netlist (DUT final/nl tt_um_g3_c128_256.nl.v sha 7b0a1e81…; 49.9950005 ns clock; X-init; 17 checkable tests T1 reset/T2 load/T3 run (15 frozen B17 baseline cases + exact s3 terminals + STOP + SDF typ subset + optional watchdog)/T4 pin (OE mask/open-drain/host-reserved/uio_in)/T5 equivalence+SDF disposition; pass/fail all exact, 0 X-escapes).
+- G6.06: field-level one-commit release-manifest skeleton (release-commit placeholder + chicken-and-egg self-hash; frozen baseline 57c21a7 + flow identity; artifact sets A–H with paths+sha256; performance table modeled/simulated/post-route/measured (measured=none); 12-item append-only disclosure; REQ-026 review block; 6-step acceptance verification). The commit does not exist; no commit claimed.
+- Gaps/assumptions recorded (6): netlist-of-record=final/nl (variants disclosed); 15 baseline cases assumed = baseline pin-check set; G6.02–G6.05 run outputs Backlog → placeholder hashes pending; SDF tool (Verilator vs iverilog) execution-time choice + disclosure; C3 owner-reserved.
+- Next step: drafts only; execution needs a fresh owner grant + G6.02/G6.04 deps. G7.02/G7.03/G7.04 worker still in flight. No PS/2 or JTAG re-iteration.
