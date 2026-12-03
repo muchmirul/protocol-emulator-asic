@@ -2276,3 +2276,14 @@ Local G5.05 replay handoff memory updated; engineering evidence and gate disposi
 
 - Event: advisor `fpga chip js` delivered a delegated owner review of the in-draft SAN52 single-RUN row-fit audit record. Substance: the saved paper trace separates a 24-record stimulus + modeled RX path from a 14-record stimulus-only path (RX empty); neither meets the combined G5.05 requirement. The modeled RX result is to be qualified separately (pinned OpenOCD v0.10.0 `bitbang_scan` sets TMS=1 for the last scan bit but still transfers it, bit-0-first per byte; the paper model filters shifts to TMS=0 and drives modeled TDO from the MSB — not an independent IDCODE data pass). Report exact row counts and the first data-oracle gap without claiming fit or universal infeasibility. No HDL, hardware, gate move, or publication warranted by the draft. Continue other eligible work once the record is saved.
 - Handling (this session): audit record amended in place (still uncommitted draft at review time) — header result, section 4 RX qualified as model-level, section 6 rewritten with exact row counts + first data-oracle gap + no fit/infeasibility claims, section 7 advisor review appended, artifacts note added. PROJECT_CONTEXT checkpoint refreshed; work-log entry appended. Commit recorded in the work-log entry above. One event-index entry appended to the Notion index (verified once, receipt in the audit directory) — this is this agent's own progress record, not a duplication of the advisor's G5.05 status notes.
+
+
+## 2026-12-03 — bounded post-reference scan: two unrecorded session compactions (aa4afeeb, 5828a610)
+
+Bounded scan of the session event log after the last recorded reference (refinement pair 1c171df3/b560f94a at 2026-12-03T04:34:01Z), per the owner bookkeeping rule on resumption after compaction:
+
+- `2026-12-03T04:58:28.809Z` — `aa4afeeb-8091-422e-ae5f-62422ba70657`: session compaction (preceded by the ipython-state marker `508367c1-5e8d-492b-943b-ec36b5908c86` at 04:58:28.688Z; kernel persisted). Bookkeeping only; no engineering result, authorization, or gate change.
+- `2026-12-03T06:13:09.451Z` — `ec818f43-c006-47be-b4fc-7d29ac0d278c`: provider retry outcome (harness plumbing; request recovered). Not a refinement or compaction; recorded here only as part of the scan coverage, not as a standalone event.
+- `2026-12-03T06:18:56.237Z` — `5828a610-75f0-4eae-abe6-16cf11a609ab`: session compaction (preceded by the ipython-state marker `dbbec9a8-fc9e-42d7-bfaf-08a8aeb6a8ca` at 06:18:56.119Z; kernel persisted). This is the compaction whose digest opened the current turn. Bookkeeping only.
+
+No refinement events in the scanned window. One paired Notion event-index entry appended (verified once, receipt in `evidence/tracking/g6-g7-readiness-audit-2026-12-03/` — see commit below). Compaction records are bookkeeping, not engineering results.
