@@ -3398,4 +3398,4 @@ Owner directed plan cleanup only, not execution. Replaced the blanket wait in th
 
 **Limitations:** the pinned source retained in this project covers the TAP state machine (`src/jtag/interface.c`), not `bitbang_scan` (`src/jtag/jtag.c`); the bitbang_scan transfer convention is recorded per the advisor's delegated review. Paper model only — no RTL execution.
 
-**Next step:** continue other eligible work — the next paper candidate or an independent G6/G7 readiness item (per advisor + D01 routing). The JTAG stop stands at `6e7b7a1`.
+**Next step:** continue other eligible work — the next paper candidate or an independent G6/G7 readiness item (per advisor + D01 routing). The JTAG stop stands at `6e7b7a1`. Local work committed as `221358f`; Notion event-index entry appended and verified once (receipt in the audit directory).
