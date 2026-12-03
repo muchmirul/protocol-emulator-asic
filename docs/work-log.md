@@ -3553,3 +3553,25 @@ Owner directed plan cleanup only, not execution. Replaced the blanket wait in th
 **Gaps/assumptions (worker, recorded):** (1) live G6.05/G6.06 cards + 6 linked requirement cards fetched OK, acceptance quoted verbatim; (2) "mapped netlist of record" assumed = final/nl (step-06/44 variants disclosed; spec re-runs against a new G6.02 run if constraints change); (3) the 15 frozen baseline cases assumed to be the baseline pin-check set (B17 s3 terminals as reference); (4) G6.02–G6.05 run outputs are Backlog → those manifest hashes are placeholders marked pending; (5) SDF support tool (Verilator vs iverilog) left as execution-time choice with mandatory disclosure; (6) Glasgow C3 owner-reserved noted (no FPGA).
 
 **Next step:** G6.05/G6.06 are drafts only; execution requires a fresh owner grant + the G6.02/G6.04 dependencies. G7.02/G7.03/G7.04 draft worker still in flight. No PS/2 or JTAG re-iteration.
+
+## 2026-12-03 — G7.02 + G7.03 + G7.04 prep drafts COMPLETE (worker `g702-g703-g704-drafts-r2`, sub-689e679f; drafts-only)
+
+**Scope/authority:** independent G7 submission-prep drafting (drafts-only; no execution, no board/FPGA, no HDL, no native run, no checker, no gate/REQ/status change, no Notion write by the worker, no commit by the worker; G7 stays Planned). The parent commits.
+
+**Worker infra note:** the first G7 worker (r1, sub-922260e4) failed with "Child worker unreachable" (a 401 session error) and wrote no output. It was re-dispatched as r2 (sub-689e679f), which completed. No output from r1 exists.
+
+**Output (worker wrote, parent verified `sha256sum -c` rc 0 + Python hash match):**
+- `evidence/tracking/g702-g703-g704-prep-draft-2026-12-03/g702-draft.md` (SHA `b9f5e7b2…`) + sidecar.
+- `evidence/tracking/g702-g703-g704-prep-draft-2026-12-03/g703-draft.md` (SHA `4b502ca6…`) + sidecar.
+- `evidence/tracking/g702-g703-g704-prep-draft-2026-12-03/g704-draft.md` (SHA `ca2247a5…`) + sidecar.
+All live-fetched from Notion 2026-12-03 (stage page + all 3 cards + D08 + 8 REQ pages, all reachable).
+
+**G7.02 (allowlist / license / dependency / AI / privacy review packet):** checkable packet — Packet A default-deny release allowlist (18 inclusion rows w/ hash-of-record, 9-row private exclusion list); Packet B Apache-2.0 license determination w/ 6-row third-party provenance table (tt deck / LibreLane marked verify-not-asserted); Packet C dependency list (runtime stdlib-only assembler; 78 locked dev pins w/ license column); Packet D AI-use disclosure draft text (owner-fill fields); Packet E privacy scan spec + 2026-12-03 known findings (Notion links in 11 files, muchmirul handle in 13; no emails/keys found); ordered reviewer workflow + sign-off block (NOT completed). No review performed, no license cleared, no approval given.
+
+**G7.03 (clean-checkout reproducibility recipe):** ordered S0–S8 recipe (checkout, manifest hash check, env, assemble 15 images vs frozen hashes, run WP harnesses vs recorded PASS counts, physical build via run-tool.sh exact command, log) with full hash tables copied read-only from freeze-manifest/run-artifacts (7 RTL, 5 flow, 15 images, 9 phys artifacts). **Not executed.**
+
+**G7.04 (paper-only bring-up per live D08):** full 24+3 pin table, 11-row external-parts list (pulls as qualification follow-ups, not BOM values), T0–T7 ordered reset/load/smallest-first procedure, REQ-020 labeled measurement plan (modeled/simulated/post-route/measured), evidence template, failure policy, explicit no-date non-promises, Glasgow C3 owner-reserved. **Paper-only; no bring-up performed.**
+
+**Gaps/assumptions (worker, recorded):** G6.06 release commit/layout still unpinned (recipe uses `<RELEASE_COMMIT>` placeholder; flow project + phys-01 currently in the separate g3-physical repo; root src/test/info.yaml are the G0 fixture); freeze-manifest `baseline_commit` field (`51cd2ad`) vs tag `57c21a7` discrepancy flagged for G6.06; PDK non-redistributable → full physical re-run limited to PDK holders (recorded as limitation); B2.1/B2.5 + C.3 "verify" license rows intentionally not asserted.
+
+**Next step:** G7.02/G7.03/G7.04 are drafts only; the G6.06 release commit must be pinned before the recipe/bring-up are executable. G7 review (G7.07) + publication (G7.06) are owner-authorized. No PS/2 or JTAG re-iteration.
