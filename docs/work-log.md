@@ -3380,3 +3380,22 @@ Harness refinement requested: retire the ASIC-only blanket silent-wake/owner-wai
 ## 2026-12-03 — Removed routine approval waits from the G5–G7 plan
 
 Owner directed plan cleanup only, not execution. Replaced the blanket wait in the current checkpoint and in Notion D01’s Milestone readiness paragraph; read back the Notion replacement once and verified that page properties did not change. Updated repository routing and removed the stale TX16 owner-wait pointer; TX16 remains deferred. Replaced D01’s assumption that every blocked work item needs owner action; verified that edit and unchanged page properties. Local checkpointing does not wait on a Git remote or on tracker reconciliation. Earlier work scopes, failed attempts, status/dependency records and release criteria remain preserved. No engineering dispatch, hardware access, gate change, release or submission from this correction. Automated goal wakes do not resume engineering before an explicit user instruction.
+
+
+## 2026-12-03 — G5.05 SAN52 single-RUN B17 row-fit audit — NEGATIVE (advisor-qualified)
+
+**Scope/authority:** bounded paper-only audit of the literal 52-clock JTAG sanity path (declared Test-Logic-Reset start) against the frozen B17 row semantics, per the 2026-12-03 PROJECT_CONTEXT authorization and the owner's explicit resume. Paper-only: no image assembly, no HDL, no board, no freeze, no gate/status change, no push.
+
+**Result:** NEGATIVE. Exact row counts: minimum complete-protocol encoding = 24 records (384 B) vs the 16-record / 256 B budget (does not fit; the excess is the 8 load/rpush SCALAR records plus 2 DR-region PHASE splits); stimulus-only encoding = 14 records (224 B) (fits, but no peer-response observation). The 24-record readout is a modeled RX path (TMS=0-only DR shifts, MSB-first modeled TDO), not an independent IDCODE data pass: the pinned OpenOCD v0.10.0 `bitbang_scan` sets TMS=1 for the last scan bit but still transfers it, bit-0-first per byte — first data-oracle gap recorded per the advisor's delegated review (section 6). Neither encoding meets the combined G5.05 requirement. No fit claim, no universal infeasibility claim.
+
+**Verification (paper model, `san52-rowfit-model.py`):** literal-vector replay under the pinned table → final Run-Test/Idle, 5 IR / 33 DR shift clocks (pre-edge), state trace matches the corrected-review trace entry-for-entry (53 states). COMPLETE 24-record table simulated: TMS == vector (52/52), state trace == canonical, TDI c9-c12 = 0,0,1,0, loaded IR = 0b0010, final Run-Test/Idle, modeled RX = 0xC0 0x00 0x00 0x01, 52 TCK edges / 1162 ticks. STIM 14-record table simulated: same TMS/trace/IR/final, no RX. 5 OpenOCD path-table entries re-replayed against the pinned table: 5/5 OK.
+
+**Reference correction (audit §2):** both pinned sources (OpenOCD v0.10.0 `tap_state_transition()`, urJTAG `urj_tap_state_clock()`) agree on all 32 edges. The earlier row-fit audit's draft table deviated on 6 edges (SDR/SIS pair + 2 Exit1 edges), not 2, and was a misremembered variant, not the IEEE state machine (5-high-TMS reset satisfiable only under the pinned table). The urJTAG discrepancy is narrowed to the `urj_svf_goto_state()` SVF helper. No prior conclusion changes (A/B/VEC and SAN were measured under the pinned table).
+
+**Advisor review (fpga chip js, 2026-12-03, delegated by owner):** qualified the modeled RX separately; directed reporting exact row counts and the first data-oracle gap without fit/universal-infeasibility claims; no HDL/hardware/gate/publication warranted by the draft; continue other eligible work once the record is saved. Reflected in the audit record sections 4, 6, 7.
+
+**Evidence:** `evidence/G5/g505-held-out-2026-11-25/reselection-2026-12-02/jtag-san52-single-run-2026-12-03/` (audit record, re-runnable model, 2 trace files). Prior artifacts preserved unchanged; drafts from the earlier audit retained unmodified.
+
+**Limitations:** the pinned source retained in this project covers the TAP state machine (`src/jtag/interface.c`), not `bitbang_scan` (`src/jtag/jtag.c`); the bitbang_scan transfer convention is recorded per the advisor's delegated review. Paper model only — no RTL execution.
+
+**Next step:** continue other eligible work — the next paper candidate or an independent G6/G7 readiness item (per advisor + D01 routing). The JTAG stop stands at `6e7b7a1`.

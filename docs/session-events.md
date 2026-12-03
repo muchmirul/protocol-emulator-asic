@@ -2270,3 +2270,9 @@ This observed record is one paired local refinement outcome/notice plus one sess
 ## 2026-12-03 — G5.05 replay handoff refinement (1c171df3)
 
 Local G5.05 replay handoff memory updated; engineering evidence and gate dispositions unchanged. `2026-12-03T04:34:01.344Z` `1c171df3-1c79-4795-8284-568814060513` (refinement_outcome) / `2026-12-03T04:34:01.346Z` `b560f94a-1efc-4793-83f3-3096f00b91e4` (refinement_notice). One paired refinement, not two results.
+
+
+## 2026-12-03 — G5.05 SAN52 audit: advisor delegated review (fpga chip js)
+
+- Event: advisor `fpga chip js` delivered a delegated owner review of the in-draft SAN52 single-RUN row-fit audit record. Substance: the saved paper trace separates a 24-record stimulus + modeled RX path from a 14-record stimulus-only path (RX empty); neither meets the combined G5.05 requirement. The modeled RX result is to be qualified separately (pinned OpenOCD v0.10.0 `bitbang_scan` sets TMS=1 for the last scan bit but still transfers it, bit-0-first per byte; the paper model filters shifts to TMS=0 and drives modeled TDO from the MSB — not an independent IDCODE data pass). Report exact row counts and the first data-oracle gap without claiming fit or universal infeasibility. No HDL, hardware, gate move, or publication warranted by the draft. Continue other eligible work once the record is saved.
+- Handling (this session): audit record amended in place (still uncommitted draft at review time) — header result, section 4 RX qualified as model-level, section 6 rewritten with exact row counts + first data-oracle gap + no fit/infeasibility claims, section 7 advisor review appended, artifacts note added. PROJECT_CONTEXT checkpoint refreshed; work-log entry appended. Commit recorded in the work-log entry above. One event-index entry appended to the Notion index (verified once, receipt in the audit directory) — this is this agent's own progress record, not a duplication of the advisor's G5.05 status notes.

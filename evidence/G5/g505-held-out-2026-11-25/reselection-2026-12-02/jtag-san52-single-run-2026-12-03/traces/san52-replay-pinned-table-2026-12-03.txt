@@ -1,0 +1,25 @@
+52-clock literal vector replay — pinned reference (re-verified 2026-12-03)
+============================================================================
+Vector (52 bits, 8 TMS runs 111|0|11|000000|111|0^34|11|0):
+  1110110000001110000000000000000000000000000000000110
+Declared start: Test-Logic-Reset. Reference: pinned OpenOCD v0.10.0
+tap_state_transition(), cross-checked 32/32 edges against pinned urJTAG
+urj_tap_state_clock() (both sources in jtag-corrected-review-2026-12-03/sources/).
+
+RESULT (san52-rowfit-model.py check_vector, reproduced in
+traces/san52-rowtable-sim-2026-12-03.txt):
+  final state            = Run-Test/Idle
+  IR shift clocks        = 5 pre-edge (4 internal + 1 exit), internal shift edges c9-c12
+  DR shift clocks        = 33 pre-edge (32 internal + 1 exit), internal shift edges c18-c49
+  Update-IR / Update-DR  = both reached
+  state trace            = matches the corrected-review trace file entry-for-entry (53 states)
+  TDO over c18-c49       = IDCODE 0xC0000001, MSB first (1100 0000 ... 0001)
+
+Canonical path:
+  TLR (c1-c3) -> RTI (c4) -> SDR (c5) -> SIS (c6) -> CIR (c7) -> Shift-IR (c8 entry,
+  c9-c12 shifts) -> Exit1-IR (c13) -> Update-IR (c14) -> SDR (c15) -> CDR (c16) ->
+  Shift-DR (c17 entry, c18-c49: 32 shifts) -> Exit1-DR (c50) -> Update-DR (c51) ->
+  Run-Test/Idle (c52).
+
+TDI requirement (opcode 0010, N_IR=4, MSB first, host-driven): c9=0, c10=0, c11=1, c12=0.
+TDO readout (host samples at TCK rising edges c18-c49): 4 bytes 0xC0 0x00 0x00 0x01.

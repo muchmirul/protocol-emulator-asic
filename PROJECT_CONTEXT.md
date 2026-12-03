@@ -10,6 +10,18 @@ G5 engineering evidence and required reviews still precede G6 acceptance; G6 sig
 
 ---
 
+## 2026-12-03 — Current checkpoint — SAN52 single-RUN row-fit audit NEGATIVE (advisor-qualified; continue other eligible work)
+
+**Supersedes the "G5.05 JTAG row-fit audit NEGATIVE" checkpoint below as the latest state** — the owner explicitly resumed goal work (2026-12-03), and the bounded paper-only audit of the literal 52-clock JTAG sanity path (declared TLR start) against the frozen B17 row semantics completed **NEGATIVE**. Exact row counts: minimum complete-protocol encoding = **24 records (384 B)** vs the 16-record / 256 B budget (does not fit); stimulus-only encoding = **14 records (224 B)** (fits, but observes no peer response). The 24-record encoding's readout is a **modeled RX path** (TMS=0-only DR shifts, MSB-first modeled TDO) and is **not an independent IDCODE data pass** under the pinned reference's `bitbang_scan` transfer convention (TMS=1 for the last scan bit but still transferred; bit-0-first within each byte) — **first data-oracle gap** recorded per the advisor's delegated review. **Neither encoding meets the combined G5.05 requirement.** No fit claim, no universal infeasibility claim.
+
+**Reference correction recorded in audit §2:** both pinned sources — OpenOCD v0.10.0 `tap_state_transition()` and urJTAG `urj_tap_state_clock()` — agree on **all 32 edges**. The row-fit audit's draft table deviated on **6 edges** (the SDR/SIS pair plus the two `Exit1-xR+1` edges), not the 2 stated there, and was a misremembered variant rather than the IEEE state machine (the 5-high-TMS reset requirement is satisfiable only under the pinned table). The earlier "urJTAG discrepancy" is narrowed to the SVF runner helper `urj_svf_goto_state()`. No prior conclusion changes: the A/B/VEC verdicts and the SAN characterization were all measured under the pinned table.
+
+**Evidence (new directory, append-only):** `evidence/G5/g505-held-out-2026-11-25/reselection-2026-12-02/jtag-san52-single-run-2026-12-03/` — audit record (negative verdict, exact row counts, first data-oracle gap, advisor review §7), re-runnable tick model (`san52-rowfit-model.py`), replay + row-table simulation traces. No assembled image, no HDL, no board, no gate, no freeze, no push.
+
+**Status:** G5.05 remains open; JTAG remains qualified-negative (A, B, the audit vector, and the 52-clock single-RUN fit all FAIL under the pinned reference; no qualified held-out image; the 23-row disqualification remains VOID; no universal infeasibility claim). The JTAG stop stands at `6e7b7a1`.
+
+**Next eligible work (D01 routing):** proceed to the next paper candidate or an independent G6/G7 readiness item. Per the advisor (2026-12-03): continue other eligible work once this record is saved rather than waiting on this candidate. No HDL, hardware, gate move, or publication is warranted by this draft.
+
 ## Current checkpoint — G5.05 JTAG row-fit audit NEGATIVE (stop recorded; pinned OpenOCD table is the reference) (2026-12-03)
 
 **Supersedes the "CORRECTED REVIEW" checkpoint below as the latest state** — the bounded paper-only row-fit audit (delegated by advisor `fpga chip js`, 2026-12-03) is complete and **NEGATIVE**: the audit's 56-bit vector does not establish a pass (under the pinned reference it ends in Capture-DR with 4 IR / 0 DR shift clocks), and the six-run decomposition is not a single <=16-row B17 mapping. **The JTAG stop is maintained.** The audit's deviating transition table is **retracted**: the pinned OpenOCD v0.10.0 `tap_state_transition()` is the reference (the advisor's extraction was verified verbatim against the SHA-256-pinned source). The 791b6ed A/B verdicts and sanity-path description stand, confirmed under the pinned table.

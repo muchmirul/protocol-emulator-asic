@@ -1,0 +1,30 @@
+--- pinned-table replay of the literal 52-clock vector (declared start TLR) ---
+V52 (52-bit literal): len=52 final=RTI IR pre-edge=5 (internal 5) DR pre-edge=33 (internal 33) TDO=110000000000000000000000000000010...
+state trace matches corrected-review file: True
+TDO sample count (DR): 33 first4: 1100
+
+
+=== COMPLETE: 24-record single RUN (stimulus + 4-byte IDCODE readout) ===
+records=24 TCK edges=52 ticks=1162
+TMS sequence matches V52: True
+sim state trace == canonical: True
+TDI at internal IR shift edges: [(9, False), (10, False), (11, True), (12, False)]
+loaded IR = 0b0010 (expect 0b0010): True
+final TAP state: RTI
+RX bytes: ['0xc0', '0x0', '0x0', '0x1']
+RX == expected IDCODE bytes [192, 0, 0, 1]: True
+
+=== STIM: 14-record single RUN (stimulus only, no readout) ===
+records=14 TCK edges=52 ticks=1146
+TMS sequence matches V52: True
+sim state trace == canonical: True
+TDI at internal IR shift edges: [(9, False), (10, False), (11, True), (12, False)]
+loaded IR = 0b0010 (expect 0b0010): True
+final TAP state: RTI
+RX bytes: []
+RX == expected IDCODE bytes [192, 0, 0, 1]: False
+path IDLE->DRSHIFT: from=RTI tms=100 -> ShDR (expect ShDR) OK
+path IDLE->IRSHIFT: from=RTI tms=1100 -> ShIR (expect ShIR) OK
+path RESET->DRSHIFT: from=TLR tms=1110100 -> ShDR (expect ShDR) OK
+path RESET->IRSHIFT: from=TLR tms=1101100 -> ShIR (expect ShIR) OK
+path DRSHIFT->IDLE: from=ShDR tms=110 -> RTI (expect RTI) OK
