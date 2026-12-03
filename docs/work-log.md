@@ -3421,3 +3421,14 @@ Owner directed plan cleanup only, not execution. Replaced the blanket wait in th
 **Limitations:** pending inventory items from the G4.07 freeze manifest (per-file final/ GDS/LEF/DEF hashes, final resolved.json, step-log tree enumeration, PDK revision string) are carried as G6 manifest closure items, not closed here. No hashes recomputed; no file outside the new directory modified.
 
 **Next step:** G6.01 real-constraint/exception inventory draft, then G7.01 docs/claim map + G7.05 exact-cutoff checklist draft (sequence steps 2-3), paper-only.
+
+
+## 2026-12-03 — G6.01 constraint/exception inventory draft (G6/G7 prep, sequence step 2a)
+
+**Scope/authority:** paper-only draft of the G6.01 output ("Reviewed clock, I/O, corner, crossing and exception inventory"), prepared against the live G6.01 card (fetched 2026-12-03: P0, gate-critical, Backlog, dependency G5.07; acceptance = all intended paths constrained, clock uncertainty/I-O assumptions explicit, false/multicycle exceptions justified, unsupported pad assumptions remain qualified). Draft only: card remains Backlog; no G6.01 closure, no review record, no gate change, no execution.
+
+**Result:** `evidence/tracking/g601-constraint-inventory-draft-2026-12-03/draft.md` — (1) clock: single `clk` at 49.9950005 ns (20,002,000 Hz), uncertainty 0.5 ns, transition 0.15 ns (flow default), propagated clock, PDK driver (flow default); (2) I/O: input delay 5.0/0.0 ns on all non-clock inputs (rst_n included — the SDC reset exclusion is commented out), output delay 5.0/0.0 ns, 6 fF load, max fanout flow default, no set_max_transition/set_max_capacitance, ±5% derate — all screening assumptions, not pad qualification; (3) corners: the three nominal corners with the G4.06 phys-01 results of record (0 violations, D1/D2/D3 dispositions); (4) crossings: none (single clock domain); (5) exceptions: **zero** exception commands in the frozen SDC (verified by full-file read), with justification candidates and the max-transition decision item; (6) five pre-G6.02 decision items, chief among them PNR_SDC_FILE == SIGNOFF_SDC_FILE == screening.sdc and the flow-default env values living only in the run's resolved.json (pending inventory item); (7) non-claims. All facts copied read-only from the frozen records (screening.sdc sha256 `78ac1cd6…` re-verified against the freeze manifest this session; top wrapper port list re-read).
+
+**Limitations:** resolved flow-default env values (driving cells, max fanout, output cap load, transition, derate) are not in the frozen config.json and are cited as flow defaults per the SDC header; they must be pinned from the run's resolved.json in the actual G6.01 audit. Draft does not close G6.01.
+
+**Next step:** G7.01 docs/claim map + G7.05 exact-cutoff checklist draft (sequence step 3).
