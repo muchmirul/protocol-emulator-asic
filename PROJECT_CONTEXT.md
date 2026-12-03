@@ -1,6 +1,27 @@
 # Current project context
 
+## Current checkpoint — G5.05 JTAG CORRECTED REVIEW: bundled oracle was wrong on 4 states; BOTH recorded TMS vectors FAIL against the standard table; 23-row claim VOID; stop maintained (2026-12-03)
+
+**Supersedes the "QUALIFIED-NEGATIVE / not justifiable / STOPPED (row budget)" checkpoint below** — the row-budget disqualification was computed on the 54-bit vector, which the delegated review (advisor `fpga chip js`, 2026-12-03) showed is **not a valid standard TAP vector**. The **stop on JTAG implementation/HDL/hardware is maintained** (per that review). No universal infeasibility claim is made for JTAG within 16 rows.
+
+**What happened:** the delegated review corrected `edf1e43`: the bundled `tap-oracle.py` inverts TMS=0/1 on exactly four states (Select-DR-Scan, Select-IR-Scan, Capture-DR, Capture-IR). I independently pinned two authoritative open implementations of the TAP table (OpenOCD v0.10.0 `tap_state_transition()`; urJTAG `urj_svf_goto_state()`), confirmed the review's standard table, and re-replayed **both** recorded vectors exactly.
+
+**Results (standard table, per edge):**
+1. **Vector A** (published 50-bit, `c69f495`): ends **Exit1-IR**; never Update-IR or Shift-DR; **zero DR shift clocks** → FAIL (no IDCODE read). Different trace than the preserved first-failure record (which was replayed on the wrong oracle), same verdict.
+2. **Vector B** ("corrected" 54-bit, `edf1e43`): ends **Capture-IR**; **zero IR and zero DR shift edges** → the earlier "PASS" was **false**. Preserved as a failed record, unchanged.
+3. **Sanity path (paper only, not peer/B17 fit):** the standard canonical IDCODE path is valid — **52 TCK** (3 no-op TLR clocks + 49), **4 IR / 32 DR shift clocks**, **8 TMS runs**, ends Run-Test/Idle. Matches the review's sanity description. JTAG is therefore **not** ruled out by vector validity; the ≤16-row fit of a valid vector is **open** (neither proven feasible nor infeasible).
+
+**Evidence (new directory, all append-only):** `evidence/G5/g505-held-out-2026-11-25/reselection-2026-12-02/jtag-corrected-review-2026-12-03/` — corrected review (with full per-edge traces), corrected standard oracle (`tap-oracle-standard.py`, self-checking), independently pinned sources + SHA-256 (`SOURCES.md`, `sources/`). Originals (`jtag-first-failure-2026-12-02/`, `jtag-qualification-2026-12-02.md`) unchanged.
+
+**Next eligible step (pending direction; stop unchanged):** paper-only — (a) re-evaluate the B17 row fit for the valid 52-TCK vector (8 TMS runs is the quantity that drives the row count), and/or (b) re-select the held-out protocol.
+
+**Notion:** the advisor owns the G5.05 status note; not duplicated by this agent.
+
+---
+
 ## Current checkpoint — G5.05 JTAG reselection QUALIFIED-NEGATIVE: not justifiable in <=16 rows; STOPPED (2026-12-02)
+
+*Superseded in its row-budget rationale by the 2026-12-03 corrected review above (the 23-row count was computed on a vector that fails the standard TAP table). The stop itself is maintained. Preserved as history; see the new top checkpoint.*
 
 **Supersedes the "re-select" in-flight note above (JTAG was the primary reselection candidate).** Delegated review (advisor `fpga chip js`, on the owner's behalf, 2026-12-02) found the published JTAG TMS vector fails its own paper oracle; I reproduced it, corrected the vector, and proved the row budget. **JTAG is not justifiable within the 16-row/256 B B17 budget. JTAG reselection effort STOPPED.** No HDL, no hardware, no gate move, no pass published. First-failure evidence preserved unchanged.
 

@@ -1,0 +1,69 @@
+VECTOR A — published 50-bit TMS vector (jtag-spec.md @ c69f495/679790e), replayed against the STANDARD TAP table.
+Standard TAP table (see jtag-corrected-review-2026-12-03.md, derived from pinned sources in sources/).
+Vector (50 bits): 11111011000001010000000000000000000000000000000001
+RESULT: FAIL. Ends in Exit1-IR. Never visits Update-IR or Shift-DR; zero DR shift clocks.
+The 37 TCK spent in Shift-IR (clocks 10-17 entry region and 18-49) are an unintended IR-domain wander,
+not an IDCODE read: the sequence never reaches Update-IR (so the IR is never latched) and never enters
+Shift-DR (so no 32-bit DR read occurs).
+This trace differs from the one in jtag-first-failure-2026-12-02/published-vector-FAIL.txt, which was
+replayed against the bundled (wrong) oracle and ended in Exit2-DR via the DR branch. Both are preserved;
+both fail.
+Consistent with the delegated review (fpga chip js, 2026-12-02): clock 14 Shift-IR->Exit1-IR,
+15->Pause-IR, 16->Exit2-IR, 17->Shift-IR; never Update-IR or Shift-DR; zero DR shift clocks.
+
+Full trace (clock: state after the TCK rising edge that applied TMS bit[clock-1]):
+   0: Test-Logic-Reset
+   1: Test-Logic-Reset
+   2: Test-Logic-Reset
+   3: Test-Logic-Reset
+   4: Test-Logic-Reset
+   5: Test-Logic-Reset
+   6: Run-Test/Idle
+   7: Select-DR-Scan
+   8: Select-IR-Scan
+   9: Capture-IR
+  10: Shift-IR
+  11: Shift-IR
+  12: Shift-IR
+  13: Shift-IR
+  14: Exit1-IR
+  15: Pause-IR
+  16: Exit2-IR
+  17: Shift-IR
+  18: Shift-IR
+  19: Shift-IR
+  20: Shift-IR
+  21: Shift-IR
+  22: Shift-IR
+  23: Shift-IR
+  24: Shift-IR
+  25: Shift-IR
+  26: Shift-IR
+  27: Shift-IR
+  28: Shift-IR
+  29: Shift-IR
+  30: Shift-IR
+  31: Shift-IR
+  32: Shift-IR
+  33: Shift-IR
+  34: Shift-IR
+  35: Shift-IR
+  36: Shift-IR
+  37: Shift-IR
+  38: Shift-IR
+  39: Shift-IR
+  40: Shift-IR
+  41: Shift-IR
+  42: Shift-IR
+  43: Shift-IR
+  44: Shift-IR
+  45: Shift-IR
+  46: Shift-IR
+  47: Shift-IR
+  48: Shift-IR
+  49: Shift-IR
+  50: Exit1-IR
+
+Post-edge states in Shift-IR: 37 (entry edge + 36 TMS=0 shift clocks)
+Post-edge states in Shift-DR: 0 (entry edge + -1 TMS=0 shift clocks)
+Final state: Exit1-IR

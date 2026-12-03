@@ -3307,3 +3307,29 @@ Next: owner decision; no G5.05 implementation work until then.
 **Next step:** re-select a held-out protocol that is (a) distinct from UART/SPI/I2C and (b) expressible in ≤16 B17 rows with no host offload; check each candidate with the protocol oracle **and** the B17 row expansion before any fit claim. The advisor is recording a qualified status note in the G5.05 task (not duplicated here).
 
 **Gate status:** unchanged (G5.05 remains open/in reselection; no gate move).
+
+## 2026-12-03 — G5.05 JTAG corrected review: bundled oracle wrong on 4 states; both recorded vectors FAIL vs standard table; 23-row claim VOID (delegated review correction)
+
+**Scope/authority:** delegated-review correction from advisor `fpga chip js` (on the owner's behalf, 2026-12-03) to `edf1e43`: the 54-clock "PASS" is false against the standard TAP; the bundled `tap-oracle.py` reverses TMS=0/1 at Select-DR-Scan, Select-IR-Scan, Capture-DR and Capture-IR; keep originals as failed evidence; the 23-row count is for that proposed mapping, not a bound for a valid vector or for JTAG; a standard-model paper path with 52 clocks, 4 IR/32 DR shifts and 8 TMS runs exists (sanity check only); maintain the stop on implementation, HDL and hardware; qualify PROJECT_CONTEXT, work-log and the report with a separate corrected review, an independently sourced TAP transition table, checks of both vectors and no universal infeasibility claim; advisor owns the G5.05 note. Paper-only; no HDL, no hardware, no gate move, no publication of a pass.
+
+**What was done:**
+1. **Pinned independent TAP sources** (not the memory-derived bundled oracle):
+   - OpenOCD v0.10.0 (tag object `ddc903da6a306db3`), `src/jtag/interface.c`, `tap_state_transition()` — full 16-state table + hardware-validated TMS path tables (Jeff Williams, 3/30/2009).
+   - urJTAG (`shuckc/urjtag` HEAD `a3b604f1c854de178188e11bd722508885434912`), `src/svf/svf.c`, `urj_svf_goto_state()` — cross-check.
+   - Both agree with each other and with the standard table stated in the review. All pinned with SHA-256 in the new evidence directory.
+2. **Confirmed the correction:** the bundled oracle differs from the standard table on exactly the four named states (Select-DR-Scan, Select-IR-Scan, Capture-DR, Capture-IR — TMS=0/1 swapped on the first two and the two Capture states; Select-IR additionally mis-targeted TMS=0 to Select-DR instead of Capture-IR).
+3. **Re-replayed both recorded vectors exactly** (per TCK edge, standard table):
+   - Vector A (published 50-bit, `c69f495`): ends **Exit1-IR**; never Update-IR or Shift-DR; **zero DR shift clocks** → FAIL (no IDCODE read). Matches the review's first-pass trace description (clock 14-17 excursion).
+   - Vector B ("corrected" 54-bit, `edf1e43`): ends **Capture-IR**; **zero IR/DR shift edges** → FAIL; the "PASS" in `corrected-vector-PASS.txt` was an artifact of the wrong oracle.
+4. **Verified the sanity path** (paper only, not peer/B17 fit): 52 TCK = 3 no-op TLR clocks + 49-clock canonical IDCODE path; 4 TMS=0 shift clocks in Shift-IR (N_IR=4), 32 TMS=0 shift clocks in Shift-DR; 8 TMS runs (`111|0|11|000000|111|0×34|11|0`); ends Run-Test/Idle. Matches the review's sanity description. 49-TCK and 54-TCK (5× reset) variants also verified.
+5. **Qualified the records (append-only):** `PROJECT_CONTEXT.md` new top checkpoint superseding the 2026-12-02 row-budget rationale (the 23-row count is VOID — computed on an invalid vector; stop maintained; no universal infeasibility claim for JTAG in 16 rows). No existing evidence/report/RTL modified; `jtag-first-failure-2026-12-02/` and `jtag-qualification-2026-12-02.md` preserved unchanged.
+
+**Evidence:** `evidence/G5/g505-held-out-2026-11-25/reselection-2026-12-02/jtag-corrected-review-2026-12-03/` — `jtag-corrected-review-2026-12-03.md` (corrected review + full per-edge traces), `tap-oracle-standard.py` (corrected self-checking oracle; `python3 tap-oracle-standard.py` → all assertions OK), `traces/{vector-A-50bit-FAIL-standard-table.txt, vector-B-54bit-FAIL-standard-table.txt, sanity-path-52clock-PASS-standard-table.txt}`, `SOURCES.md` + `sources/` (pinned sources, SHA-256).
+
+**Assumptions/constants changed:** none (paper-only correction; no image, no RTL, no timing constants).
+
+**Limitations/blockers:** the ≤16-row B17 fit of a *valid* standard vector (e.g. the 52-TCK path with 8 TMS runs) is unproven — neither feasible nor infeasible; the earlier 23-row count does not bound it. Stop on implementation/HDL/hardware maintained.
+
+**Next step:** pending direction — paper-only (a) B17 row fit re-evaluation for the valid 52-TCK vector (8 TMS runs), and/or (b) held-out protocol re-selection. Advisor owns the G5.05 Notion status note (not duplicated here).
+
+**Gate status:** unchanged (G5.05 remains open/in reselection; no gate move).

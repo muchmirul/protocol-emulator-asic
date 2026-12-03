@@ -1,0 +1,69 @@
+SANITY PATH — standard-model canonical IDCODE-read path (paper check only; NOT peer verification, NOT B17 fit verification).
+Standard TAP table (see jtag-corrected-review-2026-12-03.md, derived from pinned sources in sources/).
+Vector (52 bits): 1110110000001110000000000000000000000000000000000110
+RESULT: PASS against the standard TAP table (sanity check only). 52 TCK: 3 no-op TLR clocks + 49-clock
+canonical path (TLR -> RTI -> Select-DR -> Select-IR -> Capture-IR -> Shift-IR (4 TMS=0 shift clocks,
+N_IR=4) -> Exit1-IR -> Update-IR -> Select-DR -> Capture-DR -> Shift-DR (32 TMS=0 shift clocks) ->
+Exit1-DR -> Update-DR -> Run-Test/Idle). 4 IR / 32 DR shift clocks; 8 TMS runs
+(111|0|11|000000|111|0x34|11|0). Matches the delegated review's sanity description (52 clocks,
+4 IR/32 DR shifts, 8 TMS runs). The 49-clock version (no reset prefix) and the 54-clock version
+(5x reset prefix) also verified: both end in Run-Test/Idle with the same shift counts.
+
+Full trace (clock: state after the TCK rising edge that applied TMS bit[clock-1]):
+   0: Test-Logic-Reset
+   1: Test-Logic-Reset
+   2: Test-Logic-Reset
+   3: Test-Logic-Reset
+   4: Run-Test/Idle
+   5: Select-DR-Scan
+   6: Select-IR-Scan
+   7: Capture-IR
+   8: Shift-IR
+   9: Shift-IR
+  10: Shift-IR
+  11: Shift-IR
+  12: Shift-IR
+  13: Exit1-IR
+  14: Update-IR
+  15: Select-DR-Scan
+  16: Capture-DR
+  17: Shift-DR
+  18: Shift-DR
+  19: Shift-DR
+  20: Shift-DR
+  21: Shift-DR
+  22: Shift-DR
+  23: Shift-DR
+  24: Shift-DR
+  25: Shift-DR
+  26: Shift-DR
+  27: Shift-DR
+  28: Shift-DR
+  29: Shift-DR
+  30: Shift-DR
+  31: Shift-DR
+  32: Shift-DR
+  33: Shift-DR
+  34: Shift-DR
+  35: Shift-DR
+  36: Shift-DR
+  37: Shift-DR
+  38: Shift-DR
+  39: Shift-DR
+  40: Shift-DR
+  41: Shift-DR
+  42: Shift-DR
+  43: Shift-DR
+  44: Shift-DR
+  45: Shift-DR
+  46: Shift-DR
+  47: Shift-DR
+  48: Shift-DR
+  49: Shift-DR
+  50: Exit1-DR
+  51: Update-DR
+  52: Run-Test/Idle
+
+Post-edge states in Shift-IR: 5 (entry edge + 4 TMS=0 shift clocks)
+Post-edge states in Shift-DR: 33 (entry edge + 32 TMS=0 shift clocks)
+Final state: Run-Test/Idle

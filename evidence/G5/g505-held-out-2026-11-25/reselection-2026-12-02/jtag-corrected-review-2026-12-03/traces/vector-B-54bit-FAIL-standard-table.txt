@@ -1,0 +1,71 @@
+VECTOR B — 'corrected' 54-bit TMS vector (jtag-first-failure-2026-12-02/corrected-vector-PASS.txt @ edf1e43), replayed against the STANDARD TAP table.
+Standard TAP table (see jtag-corrected-review-2026-12-03.md, derived from pinned sources in sources/).
+Vector (54 bits): 111110101100001111100000000000000000000000000000000110
+RESULT: FAIL (the earlier 'PASS' was false). Ends in Capture-IR. Zero IR shift edges and zero DR shift
+edges: the sequence never enters Shift-IR or Shift-DR at all.
+Under the standard table the bits route: TLR(1..5) -> RTI(6) -> Select-DR(7) -> Capture-DR(8) ->
+Exit1-DR(9) -> Update-DR(10) -> RTI(11-14) -> Select-DR(15) -> Select-IR(16) -> Test-Logic-Reset(17-19)
+-> RTI(20-51) -> Select-DR(52) -> Select-IR(53) -> Capture-IR(54).
+The false PASS came from the bundled tap-oracle.py, which inverts TMS=0/1 on Select-DR-Scan,
+Select-IR-Scan, Capture-DR and Capture-IR (see corrected review section 1).
+
+Full trace (clock: state after the TCK rising edge that applied TMS bit[clock-1]):
+   0: Test-Logic-Reset
+   1: Test-Logic-Reset
+   2: Test-Logic-Reset
+   3: Test-Logic-Reset
+   4: Test-Logic-Reset
+   5: Test-Logic-Reset
+   6: Run-Test/Idle
+   7: Select-DR-Scan
+   8: Capture-DR
+   9: Exit1-DR
+  10: Update-DR
+  11: Run-Test/Idle
+  12: Run-Test/Idle
+  13: Run-Test/Idle
+  14: Run-Test/Idle
+  15: Select-DR-Scan
+  16: Select-IR-Scan
+  17: Test-Logic-Reset
+  18: Test-Logic-Reset
+  19: Test-Logic-Reset
+  20: Run-Test/Idle
+  21: Run-Test/Idle
+  22: Run-Test/Idle
+  23: Run-Test/Idle
+  24: Run-Test/Idle
+  25: Run-Test/Idle
+  26: Run-Test/Idle
+  27: Run-Test/Idle
+  28: Run-Test/Idle
+  29: Run-Test/Idle
+  30: Run-Test/Idle
+  31: Run-Test/Idle
+  32: Run-Test/Idle
+  33: Run-Test/Idle
+  34: Run-Test/Idle
+  35: Run-Test/Idle
+  36: Run-Test/Idle
+  37: Run-Test/Idle
+  38: Run-Test/Idle
+  39: Run-Test/Idle
+  40: Run-Test/Idle
+  41: Run-Test/Idle
+  42: Run-Test/Idle
+  43: Run-Test/Idle
+  44: Run-Test/Idle
+  45: Run-Test/Idle
+  46: Run-Test/Idle
+  47: Run-Test/Idle
+  48: Run-Test/Idle
+  49: Run-Test/Idle
+  50: Run-Test/Idle
+  51: Run-Test/Idle
+  52: Select-DR-Scan
+  53: Select-IR-Scan
+  54: Capture-IR
+
+Post-edge states in Shift-IR: 0 (entry edge + -1 TMS=0 shift clocks)
+Post-edge states in Shift-DR: 0 (entry edge + -1 TMS=0 shift clocks)
+Final state: Capture-IR

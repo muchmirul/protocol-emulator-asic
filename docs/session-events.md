@@ -2224,3 +2224,19 @@ This observed record is one paired local refinement outcome/notice pair; it is b
 - `2026-12-02T23:15:37.718Z` — `0faf041f-031e-4573-b85f-c0a9730feae9` — session compaction (kernel state persisted; no dropped variables reported).
 
 This observed record is two session compactions; it is bookkeeping, not an engineering result, owner approval, or gate change.
+
+## Harness bookkeeping reconciliation through 2026-12-03T00:35:15Z
+
+- `2026-12-02T23:22:29.357Z` — `a01aaad9-...` (outcome) — refinement outcome: updated the local ASIC Qwen session state to tip `523ee4d` (owner delegation and three decisions; G5.05 correction).
+- `2026-12-02T23:22:29.359Z` — `fdbefb68-...` (notice) — refinement notice: paired with the preceding outcome, not a separate refinement.
+- `2026-12-03T00:02:15.986Z` — `848e2133-e56f-40e3-89d8-71f49a307eb8` — session compaction (kernel state persisted; no dropped variables reported).
+- `2026-12-03T00:30:39.957Z` — `9d37e97b-...` (outcome) — refinement outcome: updated local G5.05 and owner-wait state to the committed JTAG qualified-negative at tip `07b7384` (later qualified by the corrected review of 2026-12-03).
+- `2026-12-03T00:30:39.958Z` — `f2c271c3-...` (notice) — refinement notice: paired with the preceding outcome, not a separate refinement.
+- `2026-12-03T00:35:15.576Z` — `b30cb37d-68ec-4530-bbc0-07a2a1305145` — session compaction (kernel state persisted; no dropped variables reported).
+
+This observed record is two paired local refinement outcome/notice pairs plus two session compactions; all are bookkeeping, not engineering results, owner approvals, or gate changes.
+
+## Engineering event — G5.05 JTAG corrected review (delegated review correction, 2026-12-03)
+
+- `2026-12-03` — advisor `fpga chip js` (on the owner's behalf) sent a correction to `edf1e43`: the 54-clock "PASS" is false against the standard TAP (bundled oracle inverted TMS=0/1 on Select-DR-Scan, Select-IR-Scan, Capture-DR, Capture-IR); the 23-row count is void as a bound; a standard-model 52-clock/4-IR/32-DR/8-run paper path exists (sanity only); stop on implementation/HDL/hardware maintained; records to be qualified with a separate corrected review, independently sourced TAP table, checks of both vectors, and no universal infeasibility claim.
+- Corrected review completed paper-only (this session): both recorded TMS vectors re-replayed exactly against the standard table (independently pinned from OpenOCD v0.10.0 and urJTAG) — Vector A (50-bit) ends Exit1-IR, zero DR shift clocks; Vector B (54-bit) ends Capture-IR, zero IR/DR shift edges; sanity path (52 TCK, 4 IR/32 DR shifts, 8 TMS runs) verified. Evidence: `evidence/G5/g505-held-out-2026-11-25/reselection-2026-12-02/jtag-corrected-review-2026-12-03/`. Originals preserved unchanged. Stop maintained; no HDL, no hardware, no gate move, no pass published. Advisor owns the G5.05 Notion status note (not duplicated).
