@@ -12,6 +12,24 @@ G5 engineering evidence and required reviews still precede G6 acceptance; G6 sig
 
 ---
 
+## 2026-12-03 — Current checkpoint — G5.04 crosswalk COMPLETE + Gap 3 method provenance RESOLVED (advisor-verified); records-only, no HDL rerun
+
+**Supersedes the "PS/2 delegated review" checkpoint below as the latest state** (the PS/2 qualified-review records are unchanged). This checkpoint records the completion of the read-only G5.04 coverage/acceptance crosswalk (commit `0d892a7`) and the owner's delegated resolution of the material Gap 3 method-provenance discrepancy it flagged (delegated approval via advisor `fpga chip js`, 2026-12-03; **records-only, no HDL rerun approved**).
+
+**G5.04 crosswalk result (read-only, commit `0d892a7`):** G5.04 is closer to closure than the 2026-11-25 status suggested, but the G5.04 gate is **NOT closed** (no gate pass; no owner disposition). Gap 1 (Data) + Gap 2 (coverage misclassification) remain Closed (checker scope). Gap 4 (loader/stop safety) is Closed at evidence level (2026-11-26 12/12 directed matrix = fresh HDL under grant `c09a6a0` item 4b, hash-verified, first-failure retained). Gap 3 (raw timing/branch) had a material method-provenance discrepancy flagged.
+
+**Gap 3 method provenance — RESOLVED (delegated owner approval, 2026-12-03):** the advisor located the original `g504-boundary` worker transcript (`sub-ebc5304d`) and independently verified **60/60 per-case artifact digests** + **7/7 boundary + 7/7 loader frozen inputs**. Timeline from the transcript: clean first at 2026-11-30 22:05:56Z (compile/run zero, `ce557e12`); checker `FileNotFoundError` from log naming (`f6be28b8`); the worker **removed that case directory** and re-ran clean at 22:35:20Z (`a0a25a30`/`5df7a9b7`); the four remaining cases invoked 2026-12-01 01:57:01Z, all exited zero (`3ccc0f4d`/`fe208ce2`). The "saved-captures-only, no HDL rerun" advisor instruction arrived **afterward** (02:01Z/02:32Z, `1fbaf081`), after all five captures were already on disk. **Conclusion: the five captures are from the original native simulation under the `c09a6a0` scope; REV-2 was checker replay only.** Four original runs used B17; one used the pinned one-line mutant. The earlier "saved-capture replay, not a fresh HDL run" wording described the **checker phase**, not the captures.
+- The discarded 22:05 clean attempt is a separate **first-attempt retention / no-retry exception, not retroactively ratified**; the transcript is cited and its files are marked unavailable unless recovered read-only.
+- The crosswalk's "implausibly fast compile time" flag is **retracted as a provenance concern** (do not infer implausibility from the rounded time alone).
+
+**Disposition (this checkpoint):** a dated local clarification citing `0d892a7` (crosswalk) and `0847336` (boundary package) is appended at `evidence/G5/g504-sensitivity-2026-11-21/boundary-timing-branch-2026-11-25/provenance-clarification-2026-12-03.md` (append-only); the current `PROGRESS.md` G5.04 row is updated; the original crosswalk report and all captures are **preserved unchanged**; **no Notion post** (the advisor owns the G5.04 task append); **no HDL rerun, no gate/status change, no destructive action, no C3, no public push**.
+
+**Status:** the G5.04 gate remains **not closed** (Gap 3 provenance now resolved; owner disposition of the two packages + the G5.03 reset/STOP discrepancy + the stage-review gate remain). PS/2 remains not source-conformant (not advanced); JTAG stop unchanged (`6e7b7a1`).
+
+**Next step:** a review of the G5.04 evidence against the **live acceptance** criteria; owner-scope issues stay open while independent prep (G6/G7 drafts) continues.
+
+---
+
 ## 2026-12-03 — Current checkpoint — PS/2 delegated review: two-fixture Python replay, NOT source-conformant (3 gaps); not approved for HDL/hardware
 
 **Supersedes the "G5.05 PS/2 static feasibility study COMPLETE (both single directions feasible)" checkpoint below as the latest state.** That checkpoint's "statically feasible / ALL PASS" conclusion is now **qualified** by the owner's delegated review (2026-12-03, delivered via the `fpga chip js` advisor session). The PS/2 binaries and replay are **preserved unchanged** (not modified). No HDL, no native run, no hardware, no gate/status change, no publication, no freeze change.

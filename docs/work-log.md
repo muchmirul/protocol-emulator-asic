@@ -3493,3 +3493,17 @@ Owner directed plan cleanup only, not execution. Replaced the blanket wait in th
 **Notion:** one event-index entry posted (this agent's own progress; distinct from the advisor's G5.05 task note), verified once.
 
 **Next step:** flag the Gap 3 provenance question to the owner/advisor for disposition (confirm the recorded local runs are the source of the five captures, or make a fresh authorized rerun) — Gap 3 remains Partial until resolved. G5.04 as a gate remains **not closed** (no owner disposition of the two packages). Continue independent eligible work under D01. No PS/2 or JTAG re-iteration.
+
+## 2026-12-03 — G5.04 Gap 3 method provenance RESOLVED (delegated owner approval; records-only, no HDL rerun)
+
+**Scope/authority:** owner's delegated approval (via advisor `fpga chip js`) resolving the material Gap 3 method-provenance discrepancy flagged by the read-only G5.04 crosswalk (`0d892a7`). **Records-only; no HDL rerun approved; no gate/status change; no destructive action; no C3; no public push.**
+
+**Resolution:** the advisor located the original `g504-boundary` worker transcript (`sub-ebc5304d`) and independently verified **60/60 per-case artifact digests** + **7/7 boundary + 7/7 loader frozen inputs**. Timeline: clean first 2026-11-30 22:05:56Z (exit zero, `ce557e12`); checker `FileNotFoundError` from log naming (`f6be28b8`); worker removed that case dir and re-ran clean 22:35:20Z (`a0a25a30`/`5df7a9b7`); four remaining cases invoked 2026-12-01 01:57:01Z, all exit zero (`3ccc0f4d`/`fe208ce2`); the "saved-captures-only, no HDL rerun" advisor instruction arrived afterward (02:01Z/02:32Z, `1fbaf081`) with all five already on disk. **Conclusion: the five captures are from the original native simulation under `c09a6a0`; REV-2 was checker replay only.** Four original runs used B17; one used the pinned one-line mutant. The "saved-capture replay, not a fresh HDL run" wording described the checker phase, not the captures. **Gap 3 method provenance is RESOLVED** (package is a fresh HDL simulation satisfying the gap text + grant item 4a).
+
+**Discarded 22:05 clean attempt:** a separate **first-attempt retention / no-retry exception, not retroactively ratified**; transcript cited, its files marked unavailable unless recovered read-only (recorded, not cured).
+
+**Compile-time flag:** the crosswalk's "implausibly fast compile time (0.03 s)" flag is **retracted as a provenance concern** (do not infer implausibility from the rounded time alone).
+
+**What changed:** append-only clarification `evidence/G5/g504-sensitivity-2026-11-21/boundary-timing-branch-2026-11-25/provenance-clarification-2026-12-03.md` (+ sidecar), citing `0d892a7` + `0847336`; `PROJECT_CONTEXT.md` new top checkpoint; `PROGRESS.md` G5.04 row updated. Original crosswalk report + all captures preserved unchanged. No Notion post (advisor owns the G5.04 task append).
+
+**Next step:** review of the G5.04 evidence against the **live acceptance** criteria; owner-scope issues (owner disposition of the two packages, G5.03 reset/STOP) stay open while independent prep (G6/G7 drafts) continues. No PS/2 or JTAG re-iteration.
