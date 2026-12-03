@@ -1,0 +1,202 @@
+{
+ "rows": [
+  {
+   "kind": "SCALAR",
+   "label": "limit",
+   "next": 1,
+   "alt": 1,
+   "op": "LIMITEVT",
+   "stamp": 0,
+   "offset": 1000000
+  },
+  {
+   "kind": "SCALAR",
+   "label": "wcfg",
+   "next": 2,
+   "alt": 2,
+   "op": "WCFG",
+   "stamp": 0,
+   "busy_reason": 0,
+   "gate_wait_limit": 50000
+  },
+  {
+   "kind": "SCALAR",
+   "label": "lit_arm",
+   "next": 3,
+   "alt": 3,
+   "op": "LIT_LOAD",
+   "stamp": 0,
+   "literal": 0,
+   "collect": 1
+  },
+  {
+   "kind": "SCALAR",
+   "label": "chk_start",
+   "next": 4,
+   "alt": 4,
+   "op": "WAIT",
+   "stamp": 0,
+   "cond": 3,
+   "invert": 1,
+   "stable_ticks": 100
+  },
+  {
+   "kind": "PHASE",
+   "label": "bits",
+   "next": 5,
+   "alt": 5,
+   "repeat_minus_one": 7,
+   "dir": 1,
+   "input_src": 3,
+   "tail_cond": 0,
+   "tail_invert": 0,
+   "exit_pin": 0,
+   "exit_cmd": 0,
+   "phase0": {
+    "duration": 500,
+    "drive_at": 255,
+    "sample_at": 255,
+    "pin": 0,
+    "pin_cmd": 1,
+    "gate": 0,
+    "origin": 0,
+    "sample_mode": 0,
+    "stamp_gate": 0,
+    "route_cmd": 0
+   },
+   "phase1": {
+    "duration": 900,
+    "drive_at": 255,
+    "sample_at": 150,
+    "pin": 0,
+    "pin_cmd": 3,
+    "gate": 2,
+    "origin": 1,
+    "sample_mode": 0,
+    "stamp_gate": 0,
+    "route_cmd": 0
+   }
+  },
+  {
+   "kind": "SCALAR",
+   "label": "push",
+   "next": 6,
+   "alt": 6,
+   "op": "RX_PUSH",
+   "stamp": 0
+  },
+  {
+   "kind": "PHASE",
+   "label": "parity",
+   "next": 7,
+   "alt": 7,
+   "repeat_minus_one": 0,
+   "dir": 1,
+   "input_src": 3,
+   "tail_cond": 0,
+   "tail_invert": 0,
+   "exit_pin": 0,
+   "exit_cmd": 0,
+   "phase0": {
+    "duration": 500,
+    "drive_at": 255,
+    "sample_at": 255,
+    "pin": 0,
+    "pin_cmd": 1,
+    "gate": 0,
+    "origin": 0,
+    "sample_mode": 0,
+    "stamp_gate": 0,
+    "route_cmd": 0
+   },
+   "phase1": {
+    "duration": 900,
+    "drive_at": 255,
+    "sample_at": 150,
+    "pin": 0,
+    "pin_cmd": 3,
+    "gate": 2,
+    "origin": 1,
+    "sample_mode": 3,
+    "stamp_gate": 0,
+    "route_cmd": 0
+   }
+  },
+  {
+   "kind": "SCALAR",
+   "label": "chk_stop",
+   "next": 8,
+   "alt": 8,
+   "op": "WAIT",
+   "stamp": 0,
+   "cond": 3,
+   "invert": 0,
+   "stable_ticks": 100
+  },
+  {
+   "kind": "SCALAR",
+   "label": "chk_parity",
+   "next": 9,
+   "alt": 10,
+   "op": "BRANCH",
+   "stamp": 0,
+   "cond": 10,
+   "invert": 0
+  },
+  {
+   "kind": "SCALAR",
+   "label": "fault_parity",
+   "next": 11,
+   "alt": 11,
+   "op": "FAULT",
+   "stamp": 0,
+   "reason": 24
+  },
+  {
+   "kind": "PHASE",
+   "label": "host_ack",
+   "next": 11,
+   "alt": 11,
+   "repeat_minus_one": 0,
+   "dir": 0,
+   "input_src": 3,
+   "tail_cond": 0,
+   "tail_invert": 0,
+   "exit_pin": 0,
+   "exit_cmd": 0,
+   "phase0": {
+    "duration": 3000,
+    "drive_at": 255,
+    "sample_at": 255,
+    "pin": 0,
+    "pin_cmd": 1,
+    "gate": 0,
+    "origin": 0,
+    "sample_mode": 0,
+    "stamp_gate": 0,
+    "route_cmd": 0
+   },
+   "phase1": {
+    "duration": 600,
+    "drive_at": 255,
+    "sample_at": 255,
+    "pin": 0,
+    "pin_cmd": 3,
+    "gate": 0,
+    "origin": 0,
+    "sample_mode": 0,
+    "stamp_gate": 0,
+    "route_cmd": 0
+   }
+  },
+  {
+   "kind": "SCALAR",
+   "label": "end",
+   "next": 11,
+   "alt": 11,
+   "op": "END",
+   "stamp": 0,
+   "reason": 1
+  }
+ ]
+}

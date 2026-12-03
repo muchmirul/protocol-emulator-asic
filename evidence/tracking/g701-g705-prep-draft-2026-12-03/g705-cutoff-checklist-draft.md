@@ -16,7 +16,7 @@ preparation; **not** a G7.05 closure, no gate/status change, no submission.
 | G7.05 card body | "retrieved organizer FAQ states January 18, 2027 without an exact time zone/cutoff hour. Do not assume Jakarta midnight." — **stale relative to the 2026-12-03 live check** (the time zone/cutoff hour is now stated by the organizer) | card fetched 2026-12-03 |
 | G7 stage page "Dates" | "Organizer deadline: 2027-01-18. The organizer's exact cutoff time/time zone is not stated in the retrieved FAQ." — **stale**, superseded as above | readiness report section 2 |
 | repo 2026-11-22 record | `evidence/tracking/competition-source-refresh-20261122/report.md` — superseded | readiness report section 2 |
-| internal target | Jan 11 2027 (D08) + Jan 12-18 recovery window | D08 (retained) |
+| internal target (**historical**) | Jan 11 2027 (D08) + Jan 12-18 recovery window — historical D08 references, **not active prerequisites or schedule gates** | D08 (retained) |
 | final submission form | **still unpublished** by the organizer (organizer FAQ + TT what-to-submit both say the final form will be added) | live-checked 2026-12-03 |
 | tile / flow | 8x4 confirmed for the contest; official flow on the CMOS5L template main | live-confirmed records |
 
@@ -44,13 +44,14 @@ preparation; **not** a G7.05 closure, no gate/status change, no submission.
    duplicate entry (owner confirmation, REQ-005/007).
 7. **Receipt plan**: how the submission receipt + exact commit will be recorded (G7
    exit items 5; G7.06 executes only with real release approval and the official form).
-8. **Reserve policy**: the Jan 12-18 recovery window is for failures or non-functional
-   flow repair, not new protocol features (G7 exit item 6; D08).
+8. **Reserve policy (historical)**: the Jan 12-18 recovery window was, per D08, for
+   failures or non-functional flow repair, not new protocol features (G7 exit item 6;
+   D08). It is a **historical D08 reference, not an active prerequisite or schedule gate**.
 
 ## 3. Timeline anchors
 
-- internal target: Jan 11 2027 (D08)
-- recovery window: Jan 12-18 2027 (D08)
+- internal target: Jan 11 2027 (D08) — **historical reference, not an active prerequisite**
+- recovery window: Jan 12-18 2027 (D08) — **historical reference, not an active prerequisite**
 - hard cutoff: Jan 18 2027 11:59 pm AoE (Jan 19 11:59 UTC)
 - G7.05 executes after G7.03 + G7.04 (dependencies) and before the submission window;
   G7.06 follows G7.05 (G7.07 is conditional, P1, non-gate).

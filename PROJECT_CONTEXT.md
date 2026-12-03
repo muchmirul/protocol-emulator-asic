@@ -1,6 +1,8 @@
 # Current project context
 
-## 2026-12-03 — Active routing plan through G7 (plan-only; execution off)
+## 2026-12-03 — Active routing plan through G7 (plan-only; execution off) — **HISTORICAL / SUPERSEDED**
+
+**Superseded (2026-12-03):** the owner explicitly resumed goal work and execution is now proceeding (G5.05 PS/2 static feasibility study complete; G6/G7 readiness prep drafted). This plan-only checkpoint is retained as history and is **no longer an active routing state**; the "execution off" hold does not apply. See the current checkpoint below.
 
 The owner removed routine reapproval waits and directed this turn to change the plan only. Do not start or resume engineering from an automated goal wake until the owner explicitly asks to resume. The previous read-only JTAG review ended without establishing a row fit; earlier negative records and tracker statuses are unchanged.
 
@@ -10,7 +12,28 @@ G5 engineering evidence and required reviews still precede G6 acceptance; G6 sig
 
 ---
 
+## 2026-12-03 — Current checkpoint — G5.05 PS/2 static feasibility study COMPLETE (both single directions feasible; carried forward as next candidate)
+
+**Supersedes the "SAN52 single-RUN row-fit audit NEGATIVE" checkpoint below as the latest state** (the SAN52/JTAG negative records are unchanged and remain the JTAG stop at `6e7b7a1`). PS/2 is the fallback G5.05 held-out candidate after JTAG and DS18B20 qualified-negatives. This turn completed the **paper-only static feasibility study** and processed the owner's delegated review of the draft schedules. No HDL, no native run, no hardware, no gate/status change, no publication.
+
+**Result: PS/2 is statically feasible in both single directions** as single-run, single-image B17 programs within the 16-row / 256 B budget:
+- **A (device→host, byte 0xFA, host clocks): 12 rows / 192 B** — image `80c9057c…`, source `59611005…`.
+- **B (host→device, byte 0xFF reset, device clocks): 14 rows / 224 B** — image `7f9d9252…`, source `e14a005a…`.
+A model-level tick replay (`model/ps2-b17-replay.py`, exit 0, **ALL PASS**) demonstrates the six delegated-review properties in both directions: distinct clock edges (WAIT re-arm via Low/High alternation), start/stop framing, odd parity, the ACK handshake (host ACK 100–200 µs; device ACK DATA-Low), the correct data byte (A `rx_mem==0xFA`; B peer receives `0xFF`), and open-drain release (High = release, no raw_policy fault), within the pinned 10–16.7 kHz / 60–100 µs / 30–50 µs / 100–200 µs windows.
+
+**Delegated owner review processed (2026-12-03):** the review verified draft binaries A `6cf3476f…` (9 rows) and B v2 `c1563bdf…` (15 rows) + the seven frozen RTL hashes, and noted assembly/size acceptance is not protocol preflight. All six points were checked against the frozen RTL and dispositioned: (1) B WAIT(Low) re-arm within one Low interval — **confirmed** (cleared on row retirement), fixed by `WAIT(CLK Low)→DRIVE→WAIT(CLK High)→SHIFT`; (2) `DRIVE`/`SHIFT` dir=0 = MSB first — **confirmed**, fixed to dir=1 (LSB first) with zero-fill `SHIFT src=0`; (3) B parity row literal-1+dir=0 release assumption — **confirmed invalid**, fixed to `literal 1, dir=1` (release = High); (4) A parity tested for value, not against the received byte — **acknowledged B17 limit** (no `rx_mem` readback path); in-run self-check is parity+framing+ACK, data byte is host-verifiable after the run (`rx_mem==0xFA` demonstrated by the model); (5) A needed explicit start/stop framing + clock-ownership checks — **added** (`WAIT DATA Low` start, `WAIT DATA High` stop, P1 `gate=2` + `gate_wait_limit` clock-ownership timeout); (6) exact draft snapshots — **preserved** (`programs/prog_a_dev2host*`, `programs/draft-b-v2-15row/`).
+
+**Deferred documentation corrections applied this checkpoint (per the advisor, 2026-12-03):** (a) the G7.05 draft's D08 dates (Jan 11 target, Jan 12–18 recovery window) are now labeled **historical references, not active prerequisites or schedule gates** (`evidence/tracking/g701-g705-prep-draft-2026-12-03/g705-cutoff-checklist-draft.md`); (b) the top plan-only checkpoint above is marked **HISTORICAL / SUPERSEDED**. The advisor's G7 stage + G7.05 Notion prose corrections were **not** duplicated (advisor-owned).
+
+**Evidence (new directory, append-only):** `evidence/G5/g505-held-out-2026-11-25/reselection-2026-12-02/ps2-static-feasibility-2026-12-03/` — `report.md` (study), `sources/` (SHA-256-pinned `ps2-gpio.c`/`libps2.c`/`serio.h`/`i8042.c` + provenance; Wikipedia retained to record it has no protocol timing), `programs/` (preserved drafts + corrected A/B with assembler outputs + SHA-256; assembler unit suite passes), `model/` (tick-level replay + ALL-PASS trace).
+
+**Status:** G5.05 remains open. JTAG remains qualified-negative (stop at `6e7b7a1`, unchanged). PS/2 is **carried forward as the next G5.05 candidate** (both single directions statically feasible). The full round-trip self-test (0xFF→0xAA→0xFA) is a three-run sequence, out of scope for a single-run single-image execution (disclosed). Next authorized step (if pursued): an HDL/native execution of the corrected schedules under the `native.lock` discipline, or owner direction otherwise.
+
+---
+
 ## 2026-12-03 — Current checkpoint — SAN52 single-RUN row-fit audit NEGATIVE (advisor-qualified; continue other eligible work)
+
+*Superseded as the latest state by the 2026-12-03 PS/2 static-feasibility checkpoint above. Preserved as history; the JTAG negative records and the `6e7b7a1` stop are unchanged.*
 
 **Supersedes the "G5.05 JTAG row-fit audit NEGATIVE" checkpoint below as the latest state** — the owner explicitly resumed goal work (2026-12-03), and the bounded paper-only audit of the literal 52-clock JTAG sanity path (declared TLR start) against the frozen B17 row semantics completed **NEGATIVE**. Exact row counts: minimum complete-protocol encoding = **24 records (384 B)** vs the 16-record / 256 B budget (does not fit); stimulus-only encoding = **14 records (224 B)** (fits, but observes no peer response). The 24-record encoding's readout is a **modeled RX path** (TMS=0-only DR shifts, MSB-first modeled TDO) and is **not an independent IDCODE data pass** under the pinned reference's `bitbang_scan` transfer convention (TMS=1 for the last scan bit but still transferred; bit-0-first within each byte) — **first data-oracle gap** recorded per the advisor's delegated review. **Neither encoding meets the combined G5.05 requirement.** No fit claim, no universal infeasibility claim.
 

@@ -1,0 +1,156 @@
+{
+ "rows": [
+  {
+   "kind": "SCALAR",
+   "label": "limit",
+   "next": 1,
+   "alt": 1,
+   "op": "LIMITEVT",
+   "stamp": 0,
+   "offset": 1000000
+  },
+  {
+   "kind": "SCALAR",
+   "label": "route_data",
+   "next": 2,
+   "alt": 2,
+   "op": "ROUTE",
+   "stamp": 0,
+   "pin": 1,
+   "mode": 2,
+   "active": 1
+  },
+  {
+   "kind": "SCALAR",
+   "label": "lset_8",
+   "next": 3,
+   "alt": 3,
+   "op": "LSET",
+   "stamp": 0,
+   "which": 1,
+   "value": 9
+  },
+  {
+   "kind": "SCALAR",
+   "label": "wait_first_fall",
+   "next": 4,
+   "alt": 4,
+   "op": "WAIT",
+   "stamp": 0,
+   "cond": 2,
+   "invert": 1,
+   "stable_ticks": 100
+  },
+  {
+   "kind": "SCALAR",
+   "label": "tx_req",
+   "next": 5,
+   "alt": 5,
+   "op": "TX_REQ",
+   "stamp": 0
+  },
+  {
+   "kind": "SCALAR",
+   "label": "tx_load",
+   "next": 6,
+   "alt": 6,
+   "op": "TX_LOAD",
+   "stamp": 0,
+   "collect": 0
+  },
+  {
+   "kind": "SCALAR",
+   "label": "loop_bits",
+   "next": 10,
+   "alt": 7,
+   "op": "LOOP",
+   "stamp": 0,
+   "which": 1
+  },
+  {
+   "kind": "SCALAR",
+   "label": "wait_fall",
+   "next": 8,
+   "alt": 8,
+   "op": "WAIT",
+   "stamp": 0,
+   "cond": 2,
+   "invert": 1,
+   "stable_ticks": 100
+  },
+  {
+   "kind": "SCALAR",
+   "label": "drive_bit",
+   "next": 9,
+   "alt": 9,
+   "op": "DRIVE",
+   "stamp": 0,
+   "dir": 0
+  },
+  {
+   "kind": "SCALAR",
+   "label": "shift_bit",
+   "next": 7,
+   "alt": 7,
+   "op": "SHIFT",
+   "stamp": 0,
+   "src": 1,
+   "dir": 0
+  },
+  {
+   "kind": "SCALAR",
+   "label": "wait_parity_fall",
+   "next": 11,
+   "alt": 11,
+   "op": "WAIT",
+   "stamp": 0,
+   "cond": 2,
+   "invert": 1,
+   "stable_ticks": 100
+  },
+  {
+   "kind": "BYTE",
+   "label": "parity_bit",
+   "next": 12,
+   "alt": 12,
+   "push_rx": 0,
+   "load_kind": 2,
+   "collect": 0,
+   "drive_after": 1,
+   "dir": 0,
+   "literal": 1
+  },
+  {
+   "kind": "BYTE",
+   "label": "stop_bit",
+   "next": 13,
+   "alt": 13,
+   "push_rx": 0,
+   "load_kind": 2,
+   "collect": 0,
+   "drive_after": 1,
+   "dir": 0,
+   "literal": 1
+  },
+  {
+   "kind": "SCALAR",
+   "label": "wait_ack",
+   "next": 14,
+   "alt": 14,
+   "op": "WAIT",
+   "stamp": 0,
+   "cond": 3,
+   "invert": 1,
+   "stable_ticks": 50
+  },
+  {
+   "kind": "SCALAR",
+   "label": "end",
+   "next": 14,
+   "alt": 14,
+   "op": "END",
+   "stamp": 0,
+   "reason": 1
+  }
+ ]
+}

@@ -1,0 +1,40 @@
+$ python3 ps2-b17-replay.py
+exit=0
+
+### PS/2 B17 tick-level model replay (model-level, not HDL) ###
+
+===== A v2 device->host (byte 0xFA, host clocks) =====  ticks=16414  (820.6 us)
+  B17 fault=None done=1  rx_mem=[250]
+  CLK edges: 20 (rise 10, fall 10)
+  CLK fall->fall intervals (us): [70.0, 70.0, 70.0, 70.0, 70.0, 70.0, 70.0, 70.1, 75.1]
+    min=70.0 max=75.1  (spec 60-100)
+  DATA edges: 4
+
+===== B v3 host->device (byte 0xFF reset, device clocks) =====  ticks=13653  (682.6 us)
+  B17 fault=None done=1  rx_mem=[]
+  CLK edges: 18 (rise 9, fall 9)
+  CLK fall->fall intervals (us): [75.0, 75.0, 75.0, 75.0, 75.0, 75.0, 75.0, 75.0]
+    min=75.0 max=75.0  (spec 60-100)
+  DATA edges: 3
+
+===== ASSERTIONS =====
+  [PASS] A: clean END (no fault)  fault=None done=1
+  [PASS] A: >=9 distinct host-clock rising edges (8 data + 1 parity; +1 ack-release)  got 10
+  [PASS] A: start framing passed (no early fault)  
+  [PASS] A: parity branch went to ACK (F==1)  F=1
+  [PASS] A: stop framing passed (reached END)  
+  [PASS] A: odd parity bit == 1 for 0xFA  peer parity=1
+  [PASS] A: correct data byte 0xFA in rx_mem  rx_mem=['0xfa']
+  [PASS] A: host ACK 100-200us observed by device  ack_ok=True
+  [PASS] A: data clock 10-16.7kHz (interval 60-100us)  min=70.0 max=70.1
+  [PASS] B: clean END (no fault)  fault=None done=1
+  [PASS] B: 9 distinct device-clock falling edges  got 9
+  [PASS] B: framing - device saw start + stop-high  recv=0xff
+  [PASS] B: odd parity of 0xFF checked by device  parity_ok=True
+  [PASS] B: correct data byte 0xFF received by device  recv=0xff
+  [PASS] B: device ACK (DATA Low) observed by B17  B17 waited for DATA Low then END
+  [PASS] B: clock 10-16.7kHz (interval 60-100us)  min=75.0 max=75.0
+  [PASS] A+B: no open-drain raw_policy fault (release=High, not drive-High)  no PolicyFault raised
+
+  OVERALL: ALL PASS
+
