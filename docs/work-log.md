@@ -3458,3 +3458,21 @@ Owner directed plan cleanup only, not execution. Replaced the blanket wait in th
 **Limitations:** model-level replay, not HDL/native execution or a silicon claim; A data-byte content is not self-checked in-run (parity+framing+ACK are; `rx_mem` host-verifiable after the run); parity checked against a constant derived from the fixed test byte; the full round-trip self-test (0xFF→0xAA→0xFA) is a three-run sequence, out of scope for a single-run single-image execution (disclosed); peer clock frequencies and cell splits are model choices within the pinned windows.
 
 **Next step:** G5.05 remains open with PS/2 carried forward as the next candidate (both single directions statically feasible). Next authorized step (if pursued): an HDL/native execution of the corrected schedules under the `native.lock` discipline, or owner direction otherwise. No JTAG re-iteration (stop at `6e7b7a1`).
+
+## 2026-12-03 — G5.05 PS/2 delegated review: two-fixture replay, NOT source-conformant (3 gaps); not approved for HDL
+
+**Scope/authority:** owner's delegated review (delivered via advisor `fpga chip js`) of the PS/2 study `5b95ee3`. Paper-only record qualification — no new simulation, no HDL, no native run, no hardware, no gate/status change, no publication, no freeze change.
+
+**Result:** the PS/2 study is **a two-fixture Python replay, not source-conformant feasibility**, and is **not approved for HDL/hardware**. The "statically feasible / ALL PASS" framing is qualified by three concrete gaps:
+1. **A clocking** — A clocks the device→host frame from the host, while the pinned `ps2-gpio.c` receive path is driven by **device clock events**; the modeled extra **host ACK clock pulse** (A row 10) is not that transaction.
+2. **B stop / clock-qualified ACK** — the pinned TX path has distinct **parity/stop/ACK clock phases** (L320–338); B's peer clocks only **nine data/parity bits** then invents an ACK **after DATA release**, so the trace does not verify a real **stop** or a **clock-qualified ACK**.
+3. **B initial setup** — B's report `initial_value=0x02`/`open_drain=0x02` is **rejected by the frozen host BEGIN** (L289–292); the model used `initial_value=0, initial_oe[1]=1`, so the run **did not check the reported setup**.
+- Plus: A parity is against a fixed expected bit (0xFA → P=1), not a received-byte parity check.
+
+**What changed:** `PROJECT_CONTEXT.md` (new top checkpoint supersedes the "feasible/ALL PASS" checkpoint; the old checkpoint is marked QUALIFIED); `PROGRESS.md` (G5.05 row gains the qualified PS/2 entry — it was previously absent); `docs/session-events.md` (paired event); append-only qualification record `evidence/G5/g505-held-out-2026-11-25/reselection-2026-12-02/ps2-static-feasibility-2026-12-03/advisor-qualified-review-2026-12-03.md`.
+
+**Preserved unchanged:** PS/2 binaries (`80c9057c…`, `7f9d9252…`), preserved draft snapshots (`6cf3476f…`, `c1563bdf…`), corrected schedules, assembler outputs, and `model/ps2-b17-replay.py` + trace.
+
+**Notion:** NO post — the advisor is handling the G5.05 Notion task note; no duplication.
+
+**Next step:** the blocked PS/2 candidate is **not a project-wide pause**. Continue independent eligible work under D01 — a read-only **G5.04 coverage/acceptance crosswalk** against the existing loader/STOP and boundary/branch captures. No PS/2 HDL/native iteration on this evidence. No JTAG re-iteration (stop at `6e7b7a1`).

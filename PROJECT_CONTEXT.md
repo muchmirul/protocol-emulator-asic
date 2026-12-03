@@ -12,7 +12,26 @@ G5 engineering evidence and required reviews still precede G6 acceptance; G6 sig
 
 ---
 
-## 2026-12-03 — Current checkpoint — G5.05 PS/2 static feasibility study COMPLETE (both single directions feasible; carried forward as next candidate)
+## 2026-12-03 — Current checkpoint — PS/2 delegated review: two-fixture Python replay, NOT source-conformant (3 gaps); not approved for HDL/hardware
+
+**Supersedes the "G5.05 PS/2 static feasibility study COMPLETE (both single directions feasible)" checkpoint below as the latest state.** That checkpoint's "statically feasible / ALL PASS" conclusion is now **qualified** by the owner's delegated review (2026-12-03, delivered via the `fpga chip js` advisor session). The PS/2 binaries and replay are **preserved unchanged** (not modified). No HDL, no native run, no hardware, no gate/status change, no publication, no freeze change.
+
+**Delegated owner review verdict (2026-12-03):** PS/2 `5b95ee3` is a **two-fixture Python replay, not source-conformant feasibility**, and is **not approved for HDL/hardware**. Three concrete gaps:
+
+1. **A clocking is not source-conformant.** A clocks the device→host frame from the host, while the pinned `ps2-gpio.c` receive path is driven by **device clock events** and checks separate start/data/parity/stop. The modeled extra **host ACK clock pulse** (A row 10) is not that transaction.
+2. **B does not verify the stop or a clock-qualified ACK.** The pinned TX path has distinct **parity, stop and ACK clock phases** (`ps2-gpio.c` L320–338). B's peer clocks only **nine data/parity bits** and then invents an ACK **after DATA release**, so the saved trace does not verify a real **stop** or a **clock-qualified ACK**.
+3. **B initial setup is rejected / mismatched.** B's report `initial_value=0x02` with `open_drain=0x02` is **rejected by the frozen host BEGIN** (`g2_c128.sv` L289–292). The replay model actually used `initial_value=0, initial_oe[1]=1`, so the run **did not check the reported setup**.
+- In addition: A's parity is checked **against a fixed expected bit** (0xFA → P=1), not a received-byte parity check (the already-disclosed B17 limit — no `rx_mem` readback path into control logic).
+
+**Disposition (this checkpoint):** the local handoff (this file) and `PROGRESS.md` are qualified with these gaps; the PS/2 binaries (`80c9057c…`, `7f9d9252…`), the preserved drafts (`6cf3476f…`, `c1563bdf…`), and the replay (`model/ps2-b17-replay.py`) are **preserved unchanged**; an append-only qualification record is added at `evidence/G5/g505-held-out-2026-11-25/reselection-2026-12-02/ps2-static-feasibility-2026-12-03/advisor-qualified-review-2026-12-03.md`. The advisor is handling the G5.05 Notion task note — **no Notion duplication** from this session. **Stop at this result:** no automatic HDL, hardware, publication, freeze change, or gate move; PS/2 is not advanced to HDL/native on this evidence.
+
+**Status:** G5.05 remains open. JTAG stop unchanged (`6e7b7a1`). PS/2 is **not source-conformant feasibility** under the delegated review (three gaps above); it remains a fallback candidate but is **not advanced**, and no further PS/2 iteration is authorized without new evidence or owner direction.
+
+**Next eligible work (D01 routing):** per the advisor (2026-12-03), the blocked PS/2 candidate is **not a project-wide pause** — continue independent eligible work under D01 (e.g., a read-only **G5.04 coverage/acceptance crosswalk** against the existing loader/STOP and boundary/branch captures).
+
+---
+
+## 2026-12-03 — Current checkpoint — G5.05 PS/2 static feasibility study COMPLETE (both single directions feasible; carried forward as next candidate) — **QUALIFIED by the 2026-12-03 delegated review above**
 
 **Supersedes the "SAN52 single-RUN row-fit audit NEGATIVE" checkpoint below as the latest state** (the SAN52/JTAG negative records are unchanged and remain the JTAG stop at `6e7b7a1`). PS/2 is the fallback G5.05 held-out candidate after JTAG and DS18B20 qualified-negatives. This turn completed the **paper-only static feasibility study** and processed the owner's delegated review of the draft schedules. No HDL, no native run, no hardware, no gate/status change, no publication.
 
