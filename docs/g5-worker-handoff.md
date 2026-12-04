@@ -1,0 +1,57 @@
+# G5 worker handoff — apply the records-only decision table
+
+**2026-12-04 · Planning and records only.** The [owner’s decision table and its
+append-only correction](../evidence/G5/g5-records-only-review-2026-12-04/report.md)
+are answered. [Current routing](../PROJECT_CONTEXT.md) supersedes their dated
+“next owner decision” wording. Missing acceptance evidence blocks G5 advancement;
+there is no unanswered table or routine worker decision to send back to the owner.
+Frozen B17 remains `57c21a7`. This handoff does not authorize worker execution.
+
+## Next action
+
+**The owner runs the first smoke test; the worker does not run or dispatch it.**
+Use the existing G5.01 [`h4-arm-noimg.json`](../evidence/G5/g501-adversarial-seeded-2026-11-19/scenarios/h4-arm-noimg.json)
+and [`tb/run_g501.py`](../evidence/G5/g501-adversarial-seeded-2026-11-19/tb/run_g501.py)
+with the six recorded, hash-matched B17 RTL inputs. The scenario expects ARM with
+no image to return `S_BADSTATE` without starting RUN, then STOP to reach STOPPED.
+Use a fresh dated attempt directory as the runner’s explicit absolute `OUTDIR`;
+never use the default output directory or the old `run_sweep.sh`. Enforce the
+shared nonblocking `evidence/G5/native.lock` and the 20 s / 512 MiB limit externally:
+the existing runner does not enforce those project limits. If the lock, limits,
+or source identity cannot be verified, do not start.
+
+**On receipt, do a records-only intake.** Record the revision and input hashes,
+command, environment, resource limits and exit code. Preserve the log, waveform,
+checker verdict and available partial artifacts even on failure or timeout. Check
+that the observed result and artifacts match the claimed attempt; distinguish a
+checker failure from a tool/resource failure or incomplete record. Append one
+progress record for any new evidence. A smoke pass is new directed evidence, not a
+replacement for the fourteen first-run records or a G5 acceptance result. A
+failure is preserved and scoped; do not retry, fix RTL, or start the sweep. If
+there are no new artifacts, record nothing new and do not reopen the table.
+
+## Plan by item
+
+| Item | Recorded decision | Evidence needed to advance; not an execution instruction |
+| --- | --- | --- |
+| G5.01 regression | **Acceptance held.** Named reviewer `fpga chip js`: REJECT on retained first-run evidence. Keep 149/149 separate as post-fix evidence. | The 14 original first-failure waveforms and per-run verdicts were not recovered. Only authenticated originals can answer that historical retention question. If a new acceptance path is later authorized, preserve each new first outcome and submit the new evidence for separate review; never label a rerun as original. |
+| G5.02 formal/fallback | Preserve the documented scoped fallback; no new disposition in this table. | REQ-022 fallback applies only to its recorded cases; formal remains inconclusive. D07-v2 is candidate-only, not an installation or a pass. |
+| G5.03 timing | **Open; TX16 deferred. No hardware work.** | Need assembly-specific SDA and SCL command-to-voltage-crossing evidence for the 100 ns contract, with qualified loads, drivers and conditions. Macro clock-to-OE is not voltage-crossing evidence. |
+| G5.04 A — clock stretch (REQ-011/016) | **Open, no waiver; proposal only.** | Independent per-wait counter oracle: exact 22,000-edge expiry; legal NACK recovery and combined/stretch timing under qualified pad assumptions. The retained absolute timeout is not a per-wait bound. |
+| G5.04 B — watchdog/error priority and pin release (REQ-015) | **Open, no waiver; proposal only.** | Independent collision checks of reason, state and pin release. [Reset/recovery §3](reset-recovery.md#3-priority-at-a-rising-edge): lowest code for simultaneous new execution faults; watchdog beats normal completion; physical STOP/reset outrank both. A lone watchdog expiry is not enough. |
+| G5.04 C — validity on FAULT (REQ-013/014) | **Open, no waiver; proposal only.** | Check both validity flags clear on execution FAULT while reason and complete RX prefix are preserved. Frozen B17 evidence shows both flags stayed set. Any fix validation requires a separately identified and authorized revision; no B17 patch or re-freeze. |
+| G5.04 D — exceptional control (REQ-008/015/019) | **Open, no waiver; proposal only.** | Check reset/deselect masks outputs without a clock, physical STOP clears on its first sampled edge, and reselection cannot resume stale RUN. Check the integrated first-edge OE/fetch contract separately. If authorized later, validate D07-v2 (`ffe5f64`) on a separately identified revision; never install into or re-freeze B17 under this scope. |
+| G5.05 held-out protocol | **Open; stop work on the studied candidates. No replacement selected.** | No studied image qualified. REQ-024 needs a source-conformant, previously unimplemented protocol on unchanged frozen hardware. Candidate selection is not part of this handoff. |
+| G5.06/.07 and G6 | **No G5 advancement or G6 execution.** | Review missing Must evidence and exact revisions under G5.06/.07 before G6. G6 execution requires a separate grant after G5 acceptance; its preparation drafts are not sign-off. |
+| G7.06 release/submission | **Hold.** | Prepare the exact file list, license and completed G7.05 checklist before seeking release approval; do not publish or submit. |
+
+## Worker decision rule
+
+Choose routine review details within the current scope: artifact layout, provenance
+checks, evidence routing and how to report a tool failure. If an input is missing,
+name the exact missing artifact or criterion and continue any independent work
+already in scope. If nothing is in scope, stop cleanly at the documented hold
+rather than opening a pending owner question. Do not ask for a new disposition
+on already answered rows. Treat new execution, scope changes, Glasgow C3 access,
+baseline changes, waivers, gate changes and release as separate authority boundaries,
+not routine choices. Do not dispatch a worker just to wait for the smoke result.

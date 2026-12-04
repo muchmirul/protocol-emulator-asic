@@ -14,6 +14,8 @@
 
 **Current routing — the owner’s records-only decision table is answered.** This supersedes earlier pending-disposition and “exact evidence scope” wording as current guidance; the dated records are unchanged. **G5 advancement is blocked by missing acceptance evidence, not by an unanswered owner decision.** G5.01 acceptance is held. G5.04 is not closed: all four gaps remain open, no waivers, and the independent checks were proposed, not run. G5.03 remains open with TX16 deferred; G5.05 remains open with no qualified held-out candidate and no replacement selected. G6 execution and G7.06 release/submission remain held. **No new execution is authorized under the current records-only scope.** Do not ask the owner to answer the table again. Wait silently for genuinely new direction or evidence; neither the completed review nor receipt of evidence authorizes new execution.
 
+**Worker plan:** [G5 worker handoff](docs/g5-worker-handoff.md). The owner will run the first local smoke test. The worker is ready to review the returned artifacts, not to run or dispatch a job. Make routine evidence-handling choices within scope; do not re-open the decision table.
+
 ---
 
 ## 2026-12-04 — Current checkpoint — G5.01 evidence-retention audit COMPLETE (records-only; 14 first-failing S1b seeds)

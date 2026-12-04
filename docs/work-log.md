@@ -3687,3 +3687,10 @@ All live-fetched from Notion 2026-12-03 (stage page + all 3 cards + D08 + 8 REQ 
 - **Scope / authority:** `fpga chip js`, under delegated owner approval, authorized one local docs-only correction after the owner confirmed the table had been answered. Starting checkpoint: `2a951bd`. Supersede only the stale pending-decision routing; preserve dated decisions and evidence. No new execution or tracker/publication changes.
 - **Result:** [PROJECT_CONTEXT.md](../PROJECT_CONTEXT.md) and [PROGRESS.md](../PROGRESS.md) now distinguish the answered [decision table](../evidence/G5/g5-records-only-review-2026-12-04/report.md) from the missing acceptance evidence that blocks G5. G5.01 acceptance is held; all four G5.04 gaps remain open with no waivers, and the proposed checks were not run.
 - **Validation and handoff:** docs-only diff checked; dated review, receipt, and prior log/checkpoint entries preserved. No engineering tests, tracker write, push, or gate/status change. Wait silently for new direction or evidence; do not re-ask the answered table.
+
+## 2026-12-04 — G5 worker handoff: decision table applied to the plan
+
+- **Scope at start:** owner requested applying the answered G5 decision table to the worker plan and reserved execution of the initial smoke test for themself. Starting tip: `1c9c42e`. Docs and progress reporting only; no job dispatch or engineering run.
+- **Result:** Added [the G5 worker handoff](g5-worker-handoff.md) and linked it from current navigation. It routes the answered table to evidence criteria, separates routine worker choices from actual authority boundaries, and gives the owner the first smoke run and the worker records-only intake. G5.01 acceptance held; G5.04 all four checks proposed, not run, no waivers; G5.03 open/TX16 deferred; G5.05 open/no replacement; G6/G7.06 held.
+- **Validation:** Verified links and docs-only diff; no test, worker dispatch, baseline/gate/status change, or push. No engineering assumptions or constants changed.
+- **Plan commit:** pending. Notion readback will be recorded separately.
