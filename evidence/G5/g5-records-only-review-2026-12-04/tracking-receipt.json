@@ -1,0 +1,45 @@
+{
+  "record": "G5 records-only review \u2014 owner-authorized decision table",
+  "date": "2026-12-04",
+  "authority": "owner instruction 2026-12-04 (records-only G5 review; bring recommendations before new runs)",
+  "tip_at_review": "e28c9b9",
+  "scope": "records-only; no new runs, no gate/REQ/status change, no waiver, no release/push/hardware/C3, no Notion duplicate",
+  "g501_named_reviewer": {
+    "reviewer": "fpga chip js",
+    "judgment": "REJECT",
+    "date": "2026-12-04",
+    "rationale": "14 original waveforms + per-run verdicts not recovered; live failure-waveform retention criterion unmet; harness-only diagnosis not independently verifiable from original captures",
+    "note": "reviewer recommendation only, not a gate/status change; 149/149 preserved as separate post-fix evidence"
+  },
+  "g504_gaps": [
+    {
+      "gap": "clock-stretch per-wait",
+      "musts": "REQ-011/016",
+      "disposition": "open (waiver withdrawn)",
+      "check": "exact 22,000-edge per-wait expiry + legal NACK recovery + full combined/stretch timing under qualified pad assumptions"
+    },
+    {
+      "gap": "watchdog/error priority + pin release",
+      "musts": "REQ-015",
+      "disposition": "open (G6 deferral not a G5 substitute)",
+      "check": "watchdog expiry coinciding with another error; check priority + pin release"
+    },
+    {
+      "gap": "validity flags on FAULT",
+      "musts": "REQ-013/014",
+      "disposition": "open (waiver withdrawn)",
+      "check": "clear both validity flags on execution FAULT (separately authorized revision; no B17 patch/re-freeze)"
+    },
+    {
+      "gap": "reset/STOP exceptional control",
+      "musts": "REQ-008/015/019",
+      "disposition": "open (defer to G5.03/D07-v2; not waivable)",
+      "check": "D07-v2 install + test safe no-clock/reselection + integrated edge contract"
+    }
+  ],
+  "g503": "open; TX16 deferred; missing assembly-specific SDA/SCL voltage-crossing timing evidence (see report)",
+  "g505": "no studied candidate qualified (DS18B20 qualified-negative; JTAG corrected-review failed; PS/2 not source-conformant); REQ-024 open; stop at 6e7b7a1; no replacement selected",
+  "g6": "hold; separate execution grant after G5 acceptance",
+  "g706": "hold; exact files + license + completed checklist required for approval",
+  "report_sha256": "06c599373c90f9effb9677ba85a9a2d3a657d1a81abd487a8685ff0b7587ad8e"
+}

@@ -1,5 +1,21 @@
 # Current project context
 
+## 2026-12-04 — Current checkpoint — G5 records-only review COMPLETE (owner-authorized; decision table; G5.01 named-reviewer REJECT)
+
+**Supersedes the "G5.01 evidence-retention audit COMPLETE" checkpoint below as the latest state** (all prior records, gate statuses, and the G5.04 disposition state are unchanged). This checkpoint records the completion of an **owner-authorized records-only G5 review** (2026-12-04): the owner directed a review of existing evidence and a per-item decision table, **before running anything new**. Receipt: `evidence/G5/g5-records-only-review-2026-12-04/report.md` (+ `tracking-receipt.json`). **No new simulation, HDL, native run, checker, mutation, or fixture; no gate/REQ/status change; no waiver; no release, push, or hardware/C3; no Notion duplicate.**
+
+**Decision table (owner decisions as instructed):**
+- **G5.01 — regression:** Hold acceptance. **Named reviewer `fpga chip js`: REJECT** (2026-12-04) — the 14 original waveforms + per-run verdicts were not recovered, so the live failure-waveform retention criterion is unmet and the harness-only diagnosis is not independently verifiable from the original captures. 149/149 preserved as separate post-fix evidence. **G5.01 acceptance NOT established.**
+- **G5.04 — checker coverage:** Keep all four gaps open; **no waivers** (clock-stretch per-wait REQ-011/016, watchdog/error priority + pin release REQ-015, validity flags on FAULT REQ-013/014, reset/STOP exceptional control REQ-008/015/019). Per-gap expected result / evidence / independent check recorded; **checks proposed, not run.**
+- **G5.03 — timing:** Keep open; TX16 deferred. Missing assembly-specific SDA/SCL voltage-crossing timing evidence listed (100 ns command→threshold not established by an installed measurement). No hardware work.
+- **G5.05 — held-out protocol:** **No studied candidate qualified** (DS18B20 qualified-negative; JTAG corrected-review failed; PS/2 not source-conformant). REQ-024 open; stop at `6e7b7a1`; no replacement selected.
+- **G6 — execution:** Hold; separate execution grant after G5 acceptance.
+- **G7.06 — release and submission:** Hold; exact files + license + completed release checklist required for approval.
+
+**Status (forward path unchanged):** the **G5.04 gate remains NOT closed** (open gaps; no waivers; owner disposition of the scope/gaps still pending — the owner chose "keep open, no waivers, propose checks, do not run" for this review). G5.03 open (TX16 deferred); G5.05 all held-out candidates negative/not source-conformant (no replacement selected); G6 drafts-only (execution owner-gated); G7.06 approval REQUIRED and not granted. **No new execution, no push, no release, no hardware, no gate/REQ/status change, no waiver.** Awaiting the owner's disposition of the four G5.04 gaps (close / named waiver / defer) to advance the G5 stage.
+
+---
+
 ## 2026-12-04 — Current checkpoint — G5.01 evidence-retention audit COMPLETE (records-only; 14 first-failing S1b seeds)
 
 **Supersedes the "G6/G7 prep drafts COMPLETE; G7 next-step routing corrected" checkpoint below as the latest state** (all prior records, gate statuses, and the G5.04 disposition state are unchanged). This checkpoint records the completion of a **bounded, records-only G5.01 evidence-retention audit** under a delegated owner approval (via advisor `fpga chip js`, 2026-12-04). **Not task acceptance, not a hold lift; independent of the G5.04 disposition. No new execution, no push, no release, no hardware/C3, no gate/status/REQ change, no Notion write (the G5.01 task note is already posted/read back — NOT duplicated).**

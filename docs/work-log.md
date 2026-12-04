@@ -3661,3 +3661,13 @@ All live-fetched from Notion 2026-12-03 (stage page + all 3 cards + D08 + 8 REQ 
 - **Not a**: dependency waiver, task acceptance, or fresh work authorization. Preserved dated history (append-only).
 - **Boundary**: docs-only; no duplicate Notion note, no test, no upload, no public push, no hardware/C3, no gate/status change. G5.04 gate remains NOT closed; awaiting owner disposition on G5.04; no unchanged marker commits.
 - **Commit**: 9a09814 (docs)
+
+## 2026-12-04 — G5 records-only review COMPLETE (owner-authorized; decision table; G5.01 named-reviewer REJECT)
+
+- **Trigger**: owner authorized a records-only G5 review — "use existing evidence and bring recommendations before running anything new" — with a per-item decision table (G5.01 hold-acceptance + named reviewer; G5.04 keep-open, no waivers, propose checks, do not run; G5.03 open, TX16 deferred; G5.05 record-negative, stop, no replacement; G6 hold; G7.06 hold).
+- **Receipt**: `evidence/G5/g5-records-only-review-2026-12-04/report.md` (+ `tracking-receipt.json`); tip at review `e28c9b9`.
+- **G5.01 named reviewer**: `fpga chip js` — **REJECT** (2026-12-04): the 14 original waveforms + per-run verdicts were not recovered, so the live failure-waveform retention criterion is unmet and the harness-only diagnosis is not independently verifiable from the original captures. 149/149 preserved as separate post-fix evidence. Reviewer recommendation only, not a gate/status change.
+- **G5.04**: all four gaps kept open, **no waivers** (clock-stretch REQ-011/016; watchdog/error priority + pin release REQ-015; validity flags on FAULT REQ-013/014; reset/STOP REQ-008/015/019). Per-gap expected result / evidence / independent check recorded; **checks proposed, not run.**
+- **G5.03**: open, TX16 deferred; missing assembly-specific SDA/SCL voltage-crossing timing evidence listed. **G5.05**: no studied candidate qualified (DS18B20 qualified-negative; JTAG corrected-review failed; PS/2 not source-conformant); REQ-024 open; stop at `6e7b7a1`; no replacement selected. **G6**: hold. **G7.06**: hold.
+- **Boundary**: records-only; no new runs, no gate/REQ/status change, no waiver, no release/push/hardware/C3, no Notion duplicate (advisor owns the G5.04 task qualification). G5.04 gate remains NOT closed.
+- **Commit**: pending
