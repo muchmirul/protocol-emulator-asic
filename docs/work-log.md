@@ -3671,3 +3671,13 @@ All live-fetched from Notion 2026-12-03 (stage page + all 3 cards + D08 + 8 REQ 
 - **G5.03**: open, TX16 deferred; missing assembly-specific SDA/SCL voltage-crossing timing evidence listed. **G5.05**: no studied candidate qualified (DS18B20 qualified-negative; JTAG corrected-review failed; PS/2 not source-conformant); REQ-024 open; stop at `6e7b7a1`; no replacement selected. **G6**: hold. **G7.06**: hold.
 - **Boundary**: records-only; no new runs, no gate/REQ/status change, no waiver, no release/push/hardware/C3, no Notion duplicate (advisor owns the G5.04 task qualification). G5.04 gate remains NOT closed.
 - **Commit**: fcddaf1 (docs)
+
+## 2026-12-04 — G5 records-only review CORRECTION (advisor `fpga chip js`, delegated approval; records-only)
+
+- **Trigger:** advisor clarification to the owner-directed decision table (`fcddaf1`); owner delegated approval limited to correcting the wording in an append-only/local handoff. No new runs, no gate/REQ/status change, no waiver, no baseline change, no restart/HDL/hardware/C3/protocol/publication, no Notion duplicate (readbacks already record scope/hold).
+- **Superseded (Gap D check):** "install the reset/STOP fix into B17" — conflicts with the frozen-baseline hold + the report's non-claims. **Corrected:** if separately authorized later, **validate the reset/STOP candidate (D07-v2 `ffe5f64`) on a separately identified revision; never install into or re-freeze B17 under this review**; execution-gated; not waivable.
+- **Split oracle (Gap D):** (a) reset/deselect must mask outputs without a clock; (b) physical STOP clears on its first sampled edge; (c) reselection cannot resume stale RUN.
+- **Gap B:** cite `docs/reset-recovery.md §3` — lowest numeric code for simultaneous new execution faults; watchdog wins over normal completion; physical STOP/reset outrank both.
+- **Failure artifacts (G5.01):** "not recovered," not proven unrecoverable (PROGRESS.md wording corrected).
+- **Unchanged:** four G5.04 gaps open, no waivers; next owner decision = exact evidence scope; G5.01 acceptance held.
+- **Commit**: pending

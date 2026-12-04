@@ -2627,3 +2627,12 @@ No refinement events in the scanned window. One paired Notion event-index entry 
 - G5.04: all four gaps kept open, no waivers; per-gap expected/evidence/check recorded; checks proposed, not run. G5.03 open (TX16 deferred); G5.05 no qualified candidate (REQ-024 open, no replacement); G6 hold; G7.06 hold.
 - Boundary held: records-only; no new runs, no gate/REQ/status change, no waiver, no release/push/hardware/C3, no Notion duplicate. G5.04 gate remains NOT closed.
 - Commit: fcddaf1 (docs)
+
+## 2026-12-04 — G5 records-only review CORRECTION (advisor fpga chip js, delegated approval; records-only)
+
+- Advisor clarification to the owner-directed decision table (fcddaf1); delegated approval limited to append-only wording correction. No new runs, no gate/REQ/status change, no waiver, no baseline change, no restart/HDL/hardware/C3/protocol/publication, no Notion duplicate.
+- Superseded (Gap D check): "install the reset/STOP fix into B17" → validate the reset/STOP candidate (D07-v2 ffe5f64) on a separately identified revision; never install into or re-freeze B17 under this review; execution-gated; not waivable.
+- Split oracle (Gap D): reset/deselect masks outputs without a clock; physical STOP clears on first sampled edge; reselection cannot resume stale RUN.
+- Gap B: cite docs/reset-recovery.md §3 (lowest numeric code for simultaneous new execution faults; watchdog wins over normal completion; physical STOP/reset outrank both).
+- Failure artifacts (G5.01): "not recovered," not proven unrecoverable. Four G5.04 gaps open, no waivers; next owner decision = exact evidence scope; G5.01 acceptance held.
+- Commit: pending

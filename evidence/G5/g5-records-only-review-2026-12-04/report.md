@@ -78,3 +78,16 @@ The G5.01 REJECT is a **named-reviewer recommendation**, not a gate/status chang
   JTAG, PS/2 verdicts); `evidence/tracking/g605-g606-prep-draft-2026-12-03/`.
 - Named reviewer: `fpga chip js` (advisor) — G5.01 REJECT, 2026-12-04.
 - Generated: 2026-12-04, records-only.
+
+## Correction — 2026-12-04 (advisor `fpga chip js`, delegated approval; records-only)
+
+**Reason:** the advisor issued a records-only clarification to the owner-directed decision table above (commit `fcddaf1`); the owner delegated approval limited to correcting this wording in an append-only/local handoff. **No new runs, no gate/REQ/status change, no waiver, no baseline change, no restart, no HDL, no hardware/C3, no protocol replacement, no publication, no Notion duplicate (the Notion readbacks already record the scope and hold).**
+
+**Superseded claim (Gap D, "Independent check"):** the wording "**install** the reset/STOP fix into B17" is **superseded** — it conflicts with the frozen-baseline hold and this report's own non-claims. The corrected wording is:
+
+- **Gap D — independent check (corrected):** if separately authorized later, **validate the reset/STOP candidate (D07-v2 `ffe5f64`) on a separately identified revision** — **never install into or re-freeze B17 under this review**; execution-gated; **not waivable**.
+- **Gap D — split oracle (corrected):** (a) **reset/deselect must mask outputs without a clock**; (b) **physical STOP clears on its first sampled edge**; (c) **reselection cannot resume stale RUN**.
+- **Gap B — cite `docs/reset-recovery.md §3`:** for simultaneous new execution faults the **lowest numeric code** wins; the **watchdog wins over normal completion**; **physical STOP/reset outrank both** (the priority is defined by §3, not merely "established").
+- **Failure artifacts (G5.01):** the 14 original first-sweep failure waveforms + per-run verdicts are described as **"not recovered,"** not proven unrecoverable.
+
+**Unchanged:** the four G5.04 gaps remain **open, no waivers**; the next owner decision is the **exact evidence scope**; G5.01 acceptance is **held**. This correction changes no evidence, gate, status, REQ, baseline, or waiver.

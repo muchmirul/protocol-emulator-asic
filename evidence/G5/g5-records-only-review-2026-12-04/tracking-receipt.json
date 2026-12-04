@@ -1,5 +1,5 @@
 {
-  "record": "G5 records-only review \u2014 owner-authorized decision table",
+  "record": "G5 records-only review — owner-authorized decision table",
   "date": "2026-12-04",
   "authority": "owner instruction 2026-12-04 (records-only G5 review; bring recommendations before new runs)",
   "tip_at_review": "e28c9b9",
@@ -22,7 +22,7 @@
       "gap": "watchdog/error priority + pin release",
       "musts": "REQ-015",
       "disposition": "open (G6 deferral not a G5 substitute)",
-      "check": "watchdog expiry coinciding with another error; check priority + pin release"
+      "check": "watchdog expiry coinciding with another error; check priority + pin release (priority per docs/reset-recovery.md §3: lowest numeric code for simultaneous new execution faults; watchdog wins over normal completion; physical STOP/reset outrank both)"
     },
     {
       "gap": "validity flags on FAULT",
@@ -34,12 +34,31 @@
       "gap": "reset/STOP exceptional control",
       "musts": "REQ-008/015/019",
       "disposition": "open (defer to G5.03/D07-v2; not waivable)",
-      "check": "D07-v2 install + test safe no-clock/reselection + integrated edge contract"
+      "check": "validate reset/STOP candidate (D07-v2) on a separately identified revision; never install into or re-freeze B17 under this review; execution-gated; not waivable; split oracle: (a) reset/deselect masks outputs without a clock, (b) physical STOP clears on first sampled edge, (c) reselection cannot resume stale RUN"
     }
   ],
   "g503": "open; TX16 deferred; missing assembly-specific SDA/SCL voltage-crossing timing evidence (see report)",
   "g505": "no studied candidate qualified (DS18B20 qualified-negative; JTAG corrected-review failed; PS/2 not source-conformant); REQ-024 open; stop at 6e7b7a1; no replacement selected",
   "g6": "hold; separate execution grant after G5 acceptance",
   "g706": "hold; exact files + license + completed checklist required for approval",
-  "report_sha256": "06c599373c90f9effb9677ba85a9a2d3a657d1a81abd487a8685ff0b7587ad8e"
+  "report_sha256": "446ba070ffdc8cc7759a29669405aaac27ea06a9140d243b9a1087784fe22ecd",
+  "report_sha256_original": "06c599373c90f9effb9677ba85a9a2d3a657d1a81abd487a8685ff0b7587ad8e",
+  "corrections": [
+    {
+      "id": "g5-records-only-review-correction-1",
+      "date": "2026-12-04",
+      "by": "advisor fpga chip js (owner-delegated approval; records-only)",
+      "superseded_gap_d_check": "D07-v2 install + test safe no-clock/reselection + integrated edge contract (install into B17)",
+      "corrected_gap_d_check": "validate the reset/STOP candidate (D07-v2 ffe5f64) on a separately identified revision; never install into or re-freeze B17 under this review; execution-gated; not waivable",
+      "split_oracle": [
+        "reset/deselect must mask outputs without a clock",
+        "physical STOP clears on its first sampled edge",
+        "reselection cannot resume stale RUN"
+      ],
+      "gap_b_citation": "docs/reset-recovery.md §3: lowest numeric code for simultaneous new execution faults; watchdog wins over normal completion; physical STOP/reset outrank both",
+      "failure_artifacts": "described as 'not recovered', not proven unrecoverable",
+      "notion": "no duplicate post; readbacks already record the scope and hold",
+      "note": "four G5.04 gaps stay open, no waivers; next owner decision is the exact evidence scope; G5.01 acceptance held; no restart/HDL/hardware/C3/baseline/protocol/publication"
+    }
+  ]
 }
