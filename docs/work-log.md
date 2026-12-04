@@ -3681,3 +3681,9 @@ All live-fetched from Notion 2026-12-03 (stage page + all 3 cards + D08 + 8 REQ 
 - **Failure artifacts (G5.01):** "not recovered," not proven unrecoverable (PROGRESS.md wording corrected).
 - **Unchanged:** four G5.04 gaps open, no waivers; next owner decision = exact evidence scope; G5.01 acceptance held.
 - **Commit**: 2a67272 (docs)
+
+## 2026-12-04 — Correct current G5 records-only routing
+
+- **Scope / authority:** `fpga chip js`, under delegated owner approval, authorized one local docs-only correction after the owner confirmed the table had been answered. Starting checkpoint: `2a951bd`. Supersede only the stale pending-decision routing; preserve dated decisions and evidence. No new execution or tracker/publication changes.
+- **Result:** [PROJECT_CONTEXT.md](../PROJECT_CONTEXT.md) and [PROGRESS.md](../PROGRESS.md) now distinguish the answered [decision table](../evidence/G5/g5-records-only-review-2026-12-04/report.md) from the missing acceptance evidence that blocks G5. G5.01 acceptance is held; all four G5.04 gaps remain open with no waivers, and the proposed checks were not run.
+- **Validation and handoff:** docs-only diff checked; dated review, receipt, and prior log/checkpoint entries preserved. No engineering tests, tracker write, push, or gate/status change. Wait silently for new direction or evidence; do not re-ask the answered table.

@@ -12,7 +12,7 @@
 - **G6 — execution:** Hold; separate execution grant after G5 acceptance.
 - **G7.06 — release and submission:** Hold; exact files + license + completed release checklist required for approval.
 
-**Status (forward path unchanged):** the **G5.04 gate remains NOT closed** (open gaps; no waivers; owner disposition of the scope/gaps still pending — the owner chose "keep open, no waivers, propose checks, do not run" for this review). G5.03 open (TX16 deferred); G5.05 all held-out candidates negative/not source-conformant (no replacement selected); G6 drafts-only (execution owner-gated); G7.06 approval REQUIRED and not granted. **No new execution, no push, no release, no hardware, no gate/REQ/status change, no waiver.** Awaiting the owner's disposition of the four G5.04 gaps (close / named waiver / defer) to advance the G5 stage.
+**Current routing — the owner’s records-only decision table is answered.** This supersedes earlier pending-disposition and “exact evidence scope” wording as current guidance; the dated records are unchanged. **G5 advancement is blocked by missing acceptance evidence, not by an unanswered owner decision.** G5.01 acceptance is held. G5.04 is not closed: all four gaps remain open, no waivers, and the independent checks were proposed, not run. G5.03 remains open with TX16 deferred; G5.05 remains open with no qualified held-out candidate and no replacement selected. G6 execution and G7.06 release/submission remain held. **No new execution is authorized under the current records-only scope.** Do not ask the owner to answer the table again. Wait silently for genuinely new direction or evidence; neither the completed review nor receipt of evidence authorizes new execution.
 
 ---
 
