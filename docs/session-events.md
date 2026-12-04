@@ -2645,3 +2645,12 @@ No refinement events in the scanned window. One paired Notion event-index entry 
 - Limits: new directed evidence for one case, one attempt; does not replace the 14 not-recovered first-run waveforms/verdicts; G5.01 acceptance remains held (reviewer REJECT stands). No gate/REQ/status change, no waiver, no push.
 - Harness refinement event (auto-refinement, observed in the 2026-12-04 turn; stable ref: prompt note `asic-qwen-silent-unchanged-goal-wakes` v23, updated_at 2026-12-04T05:42:52Z): local prompt-note anchor refreshed from `2a951bd` to `b446c3d` with the G5 worker-handoff state. Requested and applied; recorded here per the owner harness-event tracking rule. No engineering impact.
 - Commit: `2a3c0b4` (local only; not pushed). Notion progression-index entry appended and verified once (one matching heading, page 152,247 chars).
+
+## 2026-12-04 — G5.01 smoke follow-up: advisor-delegated records/retention correction (fpga chip js; no rerun)
+
+- Delegated approval (records/retention only) after the owner-authorized smoke: corrected the misleading "ARM frame status=00/S_BADSTATE" receipt wording (correct oracle: `FRAME 2 status=04` S_BADSTATE; no RUNSTART sampled; in-protocol STOP -> RESPEND state=7 STOPPED; physical `hstop` not driven); added a current-status note to `docs/g5-worker-handoff.md` (single smoke complete; one-time execution grant exhausted; dated plan preserved); pinned the first-attempt `trace.vcd` (4,343 B, sha256 `b57f1bc0…457ca`) as one local tracked evidence artifact (`git add -f`; `.gitignore` unchanged; no other VCDs; local only, no push/upload).
+- Advisor independent verification recorded in the receipt: six B17 source hashes matched; staged scenario differs from canonical only in VCD output path; temp-only checker replay and TB generation reproduced the verdict and TB byte-for-byte.
+- Retention judgment (permitted under existing rules; counter-consideration disclosed) recorded in the work log.
+- Notion: one short link/qualification appended to the G5.01 task page `3f8c71b6…` and read back; no Progression-index entry, no task status change.
+- Boundary held: no rerun, no simulation/HDL, no C3, no candidate work, no G6 execution, no push/upload/release. Nothing new in the G5 decision table; G5.01 acceptance and the G5.04 prerequisite remain held.
+- Commit: pending.

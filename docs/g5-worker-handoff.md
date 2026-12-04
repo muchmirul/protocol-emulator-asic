@@ -7,6 +7,10 @@ are answered. [Current routing](../PROJECT_CONTEXT.md) supersedes their dated
 there is no unanswered table or routine worker decision to send back to the owner.
 Frozen B17 remains `57c21a7`. This handoff does not authorize worker execution.
 
+## Current status (2026-12-04, after the first smoke)
+
+The single G5.01 `h4-arm-noimg` smoke is **complete** (attempt-1 PASS; receipt [evidence/G5/g501-adversarial-seeded-2026-11-19/smoke-2026-12-04/report.md](../evidence/G5/g501-adversarial-seeded-2026-11-19/smoke-2026-12-04/report.md), commits `2a3c0b4` / `0ee8cee`; advisor follow-up correction appended to that receipt). The **one-time execution grant is exhausted**. The text below remains the dated plan of record and no longer describes a pending action; do not rerun the smoke or dispatch work without new owner authorization.
+
 ## Next action
 
 **The owner runs the first smoke test; the worker does not run or dispatch it.**
