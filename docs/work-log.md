@@ -3635,3 +3635,20 @@ All live-fetched from Notion 2026-12-03 (stage page + all 3 cards + D08 + 8 REQ 
 **Dated handoff with open gaps** (existing evidence only; exact outstanding acceptance checks cited in the companion clarification). The G5.04 gate remains **NOT closed**. Corrected current PROJECT_CONTEXT checkpoint + PROGRESS.md G5.04 row.
 
 **Non-claims:** records-only; not a gate disposition; no new execution/push/release/hardware; no gate/REQ/status change; no Notion write; no new protocol selection inferred.
+
+
+## 2026-12-04 — G5.01 evidence-retention audit (14 first-failing S1b seeds) — records-only
+
+- **Trigger**: delegated approval (advisor `fpga chip js`) — bounded G5.01 evidence-retention audit, records only, not task acceptance / no hold lifted; independent of G5.04.
+- **Scope**: inventory existing traces/backups + known private artifact index for the 14 original first-sweep-failing S1b seeds; match to genuinely original artifacts or record unavailable/unknown; distinguish original vs final trace identities; SHA-256 + durable retrieval pointers where substantiated; if no original survives, record the gap and stop; do not re-create as original.
+- **Finding**:
+  - The 14 FAILs were generator expectation bugs (report §3.2, 3 root causes); generator fixed, 14 scenario files regenerated, all 14 re-ran PASS.
+  - **Original (pre-fix) scenario files: RETAINED** in git history at `137f1d7` (buggy expectations that caused the FAIL) — SHA-256 + durable pointer per seed recorded.
+  - **Final (post-fix) scenario files: RETAINED** at `8d8c519` — SHA-256 per seed recorded.
+  - **Seeds: RETAINED** — `scenarios/seeds.json` SHA-256 `54fe34be67…`.
+  - **Original `trace.vcd` for the 14: NOT RETAINED** — overwritten in place by the 2026-11-19 rerun and git-ignored (`.gitignore:4` `*.vcd`); no backup/archive copy exists. Gap recorded, NOT re-created.
+  - **Original per-run run-record/verdict for the 14: NOT RETAINED** as first-attempt records (overwritten by rerun; current on-disk = PASS rerun).
+  - **What IS retained for the first failing attempt**: original pre-fix scenario files (`137f1d7`), seeds (`seeds.json`), and the exact per-seed FAIL reasons in git-tracked `out/sweep-summary.txt`. DUT behavior at every failure point was oracle-consistent (report §3.2); only generator expected values were wrong.
+- **Receipt**: `evidence/G5/g501-adversarial-seeded-2026-11-19/retention-audit-2026-12-04/retention-audit.md` (+ `retention-audit.json` sidecar).
+- **Boundary**: records-only; no gate/status/REQ change, no HDL, no hardware/C3, no release, no public push, no new protocol selection. G5.04 prerequisite is G5.01; G5.05 + G5 stage acceptance not prerequisite to G5.04 task disposition. Awaiting owner disposition on G5.04.
+- **Commit**: <pending>

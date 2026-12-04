@@ -2600,3 +2600,13 @@ No refinement events in the scanned window. One paired Notion event-index entry 
 - Bounded scan: tip 03beed0 clean; advisor still running its scheduled read-only heartbeat; no new owner message; no unrecorded harness events.
 - Forward path unchanged (owner-scope): G5.04 disposition + G5.07 (blocked by G5.03+G5.05); G5.03 D07-v2 install (execution-gated); G5.05 (all candidates negative); G6 (drafts-only); G7.06 (owner approval not granted).
 - Held at 03beed0 (clean). Goal da8d753e… active (ASIC gates open).
+
+
+## 2026-12-04 — G5.01 evidence-retention audit (14 first-failing S1b seeds) — records-only (delegated approval)
+
+- Advisor `fpga chip js` delegated approval: bounded G5.01 evidence-retention audit, records only, not task acceptance / no hold lifted; independent of G5.04.
+- Inventoried existing traces/backups + git-history artifact index for the 14 original first-sweep-failing S1b seeds (s1b-20261221/22/24/25/26/28/31/33/34/36/38/39/40/41).
+- **Result**: original (pre-fix, buggy-expectation) scenario files RETAINED in git at `137f1d7` (SHA-256 + pointer per seed); final (post-fix) scenario files RETAINED at `8d8c519`; seeds RETAINED (`seeds.json`); original `trace.vcd` for the 14 NOT RETAINED (overwritten by rerun + `*.vcd` git-ignored) — gap recorded, not re-created. Original per-run run-record/verdict for the 14 NOT RETAINED as first-attempt records.
+- Receipt: `evidence/G5/g501-adversarial-seeded-2026-11-19/retention-audit-2026-12-04/retention-audit.md`.
+- Boundary held: records-only; no gate/status/REQ change, no HDL, no hardware/C3, no release, no public push, no new protocol selection. Awaiting owner disposition on G5.04.
+- Commit: <pending>
