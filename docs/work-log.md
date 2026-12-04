@@ -3670,4 +3670,4 @@ All live-fetched from Notion 2026-12-03 (stage page + all 3 cards + D08 + 8 REQ 
 - **G5.04**: all four gaps kept open, **no waivers** (clock-stretch REQ-011/016; watchdog/error priority + pin release REQ-015; validity flags on FAULT REQ-013/014; reset/STOP REQ-008/015/019). Per-gap expected result / evidence / independent check recorded; **checks proposed, not run.**
 - **G5.03**: open, TX16 deferred; missing assembly-specific SDA/SCL voltage-crossing timing evidence listed. **G5.05**: no studied candidate qualified (DS18B20 qualified-negative; JTAG corrected-review failed; PS/2 not source-conformant); REQ-024 open; stop at `6e7b7a1`; no replacement selected. **G6**: hold. **G7.06**: hold.
 - **Boundary**: records-only; no new runs, no gate/REQ/status change, no waiver, no release/push/hardware/C3, no Notion duplicate (advisor owns the G5.04 task qualification). G5.04 gate remains NOT closed.
-- **Commit**: pending
+- **Commit**: fcddaf1 (docs)

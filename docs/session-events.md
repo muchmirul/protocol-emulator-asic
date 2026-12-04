@@ -2626,4 +2626,4 @@ No refinement events in the scanned window. One paired Notion event-index entry 
 - G5.01: named reviewer fpga chip js **REJECT** (14 original waveforms + per-run verdicts unrecoverable → failure-waveform retention criterion unmet); 149/149 kept separate as post-fix evidence. Reviewer recommendation only, not a gate/status change.
 - G5.04: all four gaps kept open, no waivers; per-gap expected/evidence/check recorded; checks proposed, not run. G5.03 open (TX16 deferred); G5.05 no qualified candidate (REQ-024 open, no replacement); G6 hold; G7.06 hold.
 - Boundary held: records-only; no new runs, no gate/REQ/status change, no waiver, no release/push/hardware/C3, no Notion duplicate. G5.04 gate remains NOT closed.
-- Commit: pending
+- Commit: fcddaf1 (docs)
