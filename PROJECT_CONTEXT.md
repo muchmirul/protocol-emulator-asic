@@ -1,5 +1,17 @@
 # Current project context
 
+## 2026-12-04 — Current checkpoint — G5.01 first smoke test PASS (owner-authorized execution; single directed case; new evidence; acceptance still held)
+
+**Supersedes the "G5 records-only review COMPLETE" checkpoint below as the latest state** (the decision table, the reviewer REJECT, and all gate statuses are unchanged). Receipt: `evidence/G5/g501-adversarial-seeded-2026-11-19/smoke-2026-12-04/report.md`.
+
+**What happened:** the owner authorized the first smoke test to be run ("do it", 2026-12-04) and delegated the owner-run step to the worker. One scenario, `h4-arm-noimg` (H4: ARM with zero image -> S_BADSTATE, no execution; STOP -> STOPPED), was executed under the documented envelope (shared nonblocking `evidence/G5/native.lock`; 20 s / 512 MiB per native invocation enforced externally; fresh dated `smoke-2026-12-04/attempt-1/`). All six staged RTL inputs were re-verified against the frozen B17 (`57c21a7`) G4.07 freeze manifest before the run.
+
+**Result:** named independent checker (canonical `tb/check_g501.py`) **PASS** — 5 frames, 0 runs, 0 bad CRC, no errors (`attempt-1/verdict.json`); vvp $finish at tick 221. First attempt preserved.
+
+**Limits (unchanged):** new directed evidence for one case, one attempt. It does not replace the 14 not-recovered first-run failure waveforms and per-run verdicts and does not establish G5.01 acceptance — the reviewer REJECT stands on the retained first-run record and acceptance remains held. All four G5.04 gaps remain open, no waivers, checks proposed not run; G5.03 open (TX16 deferred); G5.05 open (no qualified candidate, no replacement); G6 execution and G7.06 release/submission remain held. No gate/REQ/status change, no waiver, no re-freeze, no push.
+
+**Routing:** the decision table remains answered. G5 advancement is still blocked by missing acceptance evidence, not by an unanswered owner decision. Next: owner direction (e.g., authorize a G5.04 gap check, or the next G5.01 evidence step). Do not re-ask answered table items.
+
 ## 2026-12-04 — Current checkpoint — G5 records-only review COMPLETE (owner-authorized; decision table; G5.01 named-reviewer REJECT)
 
 **Supersedes the "G5.01 evidence-retention audit COMPLETE" checkpoint below as the latest state** (all prior records, gate statuses, and the G5.04 disposition state are unchanged). This checkpoint records the completion of an **owner-authorized records-only G5 review** (2026-12-04): the owner directed a review of existing evidence and a per-item decision table, **before running anything new**. Receipt: `evidence/G5/g5-records-only-review-2026-12-04/report.md` (+ `tracking-receipt.json`). **No new simulation, HDL, native run, checker, mutation, or fixture; no gate/REQ/status change; no waiver; no release, push, or hardware/C3; no Notion duplicate.**

@@ -1,0 +1,25 @@
+{
+ "limits_per_native_invocation": {
+  "timeout_s": 20,
+  "kill_after_s": 5,
+  "vmem_kib": 524288
+ },
+ "lock": "evidence/G5/native.lock (flock -n, per invocation)",
+ "runner_note": "tb/run_g501.py does not enforce project limits; its exact two native command lines were driven externally with the canonical gen/check modules and source list unchanged",
+ "phases": {
+  "compile": {
+   "command": "iverilog -g2012 -s tb -o <outdir>/sim.vvp rtl/g303_nibble_host.sv rtl/dut/g2_c128.sv rtl/dut/g2_record_fetch.sv rtl/dut/g2_ac_serial_payload.sv rtl/dut/g2_ac_pins.sv rtl/dut/g2_ac_scalar_decode.sv <outdir>/tb.sv",
+   "rc": 0,
+   "wall_s": 0.05,
+   "stderr": ""
+  },
+  "sim": {
+   "command": "vvp <outdir>/sim.vvp",
+   "rc": 0,
+   "wall_s": 0.05,
+   "stderr": ""
+  }
+ },
+ "both_invocations_within_envelope": true,
+ "recorded_at_utc": "2026-12-04T15:52:52+00:00"
+}

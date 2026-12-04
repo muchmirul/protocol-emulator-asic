@@ -1,0 +1,10 @@
+Run ID / date: smoke-2026-12-04/attempt-1 / 2026-12-04T15:54:06+00:00
+Requirements / test IDs: G5.01-H4 h4-arm-noimg (first smoke test, owner-authorized execution of the owner-run step)
+Model revision: N/A (RTL simulation, model-first phase) | RTL revision: rtl/g303_nibble_host.sv sha256=5d9b29037c153e718d553506e7579ceac16d752f86402f229dcf5d8472181e10 (all six staged RTL inputs re-verified against the frozen B17 57c21a7 G4.07 freeze manifest at run time: zero mismatches) | program hash: scenario sha256=9c7675e5b3b217f0cd25c00987203a9bade158ccded05a33bd91d5d5be41af79 | config: scenarios/h4-arm-noimg.json
+Claim checked: directed H4 buffer-boundary case — ARM with zero image loaded (no BEGIN/WRITE) -> S_BADSTATE, no core action, no execution; STOP -> STOPPED. Single-case smoke, not acceptance.
+Tool versions: iverilog: Icarus Verilog version 12.0 (stable) () | vvp: /home/dev/.local/share/chipsim-hdl-tools/usr/bin/vvp (same toolchain as recorded runs) | commands: iverilog -g2012 -s tb -o attempt-1/sim.vvp <6 staged sources> attempt-1/tb.sv; vvp attempt-1/sim.vvp (exact lines in envelope.json)
+Environment and timing assumptions: tick-based, 1 tick = 1 core cycle (50 ns) at the 20.002 MHz model; no peers in this scenario; dual-drive = X = fail. $finish at 11,050,000 ps = tick 221.
+Result: pass — named independent checker (canonical tb/check_g501.py) reports 5 frames, 0 runs, 0 bad CRC, no errors (verdict.json).
+Coverage and excluded cases: one directed H4 case, one attempt. No sweep, no other families, no fault injection. New directed evidence for this case at this attempt; it does NOT replace the 14 not-recovered first-run failure waveforms and per-run verdicts and is NOT G5.01 acceptance.
+Artifacts / logs / waveform: smoke-2026-12-04/attempt-1/native.log, trace.vcd, sim.vvp, verdict.json, scenario.json, tb.sv, envelope.json, run-record.txt
+Reviewer / defects / disposition: AGENT SELF-REVIEW (qwen session) — disclosed per D05 closure rule; defects: none; disposition: retained as new directed evidence; G5.01 acceptance remains held.

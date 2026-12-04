@@ -2636,3 +2636,12 @@ No refinement events in the scanned window. One paired Notion event-index entry 
 - Gap B: cite docs/reset-recovery.md §3 (lowest numeric code for simultaneous new execution faults; watchdog wins over normal completion; physical STOP/reset outrank both).
 - Failure artifacts (G5.01): "not recovered," not proven unrecoverable. Four G5.04 gaps open, no waivers; next owner decision = exact evidence scope; G5.01 acceptance held.
 - Commit: 2a67272 (docs)
+
+## 2026-12-04 — G5.01 first smoke test attempt-1 (owner-authorized execution) PASS + harness refinement event (prompt-note anchor refresh)
+
+- Owner "do it" (2026-12-04) delegated the owner-run first smoke test to the worker. Scope: single scenario `h4-arm-noimg`, no sweep, no retry, no RTL change. Starting tip `b446c3d`; in-flight record `6f8c165`.
+- Envelope: shared nonblocking `evidence/G5/native.lock`; 20 s / 512 MiB per native invocation enforced externally (exact native command lines of `tb/run_g501.py`; canonical gen/check modules unchanged — disclosed deviation).
+- Result: named checker (`tb/check_g501.py`) PASS — 5 frames, 0 runs, 0 bad CRC, no errors; vvp $finish at tick 221. Evidence: `evidence/G5/g501-adversarial-seeded-2026-11-19/smoke-2026-12-04/` (report.md + attempt-1/).
+- Limits: new directed evidence for one case, one attempt; does not replace the 14 not-recovered first-run waveforms/verdicts; G5.01 acceptance remains held (reviewer REJECT stands). No gate/REQ/status change, no waiver, no push.
+- Harness refinement event (auto-refinement, observed in the 2026-12-04 turn; stable ref: prompt note `asic-qwen-silent-unchanged-goal-wakes` v23, updated_at 2026-12-04T05:42:52Z): local prompt-note anchor refreshed from `2a951bd` to `b446c3d` with the G5 worker-handoff state. Requested and applied; recorded here per the owner harness-event tracking rule. No engineering impact.
+- Commit: pending.
