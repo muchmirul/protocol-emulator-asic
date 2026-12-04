@@ -3619,3 +3619,19 @@ All live-fetched from Notion 2026-12-03 (stage page + all 3 cards + D08 + 8 REQ 
 **Non-claims:** this is a disposition *analysis*, **not** a G5.04 closure — the gate remains **NOT closed** until the owner records a disposition + the stage-review gate decision. Two deferrals are execution-gated (not authorized here) and are carried forward, not resolved. D07-v2 `ffe5f64` adoption is candidate-only. The discarded 22:05 capture remains unavailable.
 
 **Next step:** the owner/advisor records the disposition of the gaps above (the analysis presents the material); the remaining owner-scope steps are unchanged (G5.04 disposition, G6.06 release-commit pinning, G6 execution under a fresh grant; G7.06 submission needs owner approval + the official route). No PS/2 or JTAG re-iteration.
+
+## 2026-12-04 — G5.04 disposition analysis: records-only companion clarification (advisor `fpga chip js`, delegated owner approval)
+
+**Scope/authority:** records-only qualification (no new execution/HDL/native/checker/mutation/fixture; no gate/REQ/status change; baseline `57c21a7` unchanged; no Notion write — the advisor posted + read back the G5.04 task qualification; no new protocol selection inferred; parent commits). The advisor verified `cbe7580` + `63ecfad` + the disposition SHA and issued a records-only qualification of the G5.04 open-gaps disposition analysis.
+
+**Result:** appended a **companion clarification** to `disposition-analysis.md` (new SHA `e91071fb…`; original `cbe7580` SHA `db25c4cd…` preserved) correcting the recommended dispositions:
+- **clock-stretch (REQ-011/016):** NAMED WAIVER **withdrawn** — REQ-011/016 explicitly includes bounded stretch; the retained 208-byte image is LIMITABS=100000, **99,463 ticks release-relative, not the 22,000-edge per-wait contract** (`timing-claim-addendum.md`).
+- **integrated bounds (REQ-013/014):** NAMED WAIVER **withdrawn** — B17 256 bytes / 16 rows; host arch/version + entry checked in frozen `g303_nibble_host.sv:283–301`; `integrated-row-bounds/report.md` shows observed last-row success + out-of-range successor rejection without pin action **but a distinct FAULT validity failure (both validity flags remain set; `docs/reset-recovery.md:38,118` fails)**.
+- **watchdog/error-priority (REQ-015):** G6 deferral stands, **but** G6.05 T3.6 is a single optional watchdog expiry, **not** a priority/release check, and **cannot stand in for G5 REQ-015 exit evidence** (priority table + release behavior).
+- **reset/STOP (REQ-008/015/019):** deferral to G5.03/D07-v2 stands; D07-v2 candidate-only, no install/re-freeze.
+- **first-edge OE (REQ-008/019):** deferral to G5.03/G6 stands.
+- **Dependency:** G5.04 depends on G5.01; G5.05 depends on G4.07 and G5.04 (not the reverse).
+
+**Dated handoff with open gaps** (existing evidence only; exact outstanding acceptance checks cited in the companion clarification). The G5.04 gate remains **NOT closed**. Corrected current PROJECT_CONTEXT checkpoint + PROGRESS.md G5.04 row.
+
+**Non-claims:** records-only; not a gate disposition; no new execution/push/release/hardware; no gate/REQ/status change; no Notion write; no new protocol selection inferred.

@@ -161,3 +161,49 @@ material.
   `d07-candidate-v2/report.md` (D07-v2 candidate), `g605-g606-prep-draft-2026-12-03/`
   (G6.05 watchdog check).
 - Generated: 2026-12-04, read-only.
+
+---
+
+## Companion clarification (2026-12-04) — records-only QUALIFICATION per advisor `fpga chip js` (delegated owner approval)
+
+**Nature:** records-only qualification of this disposition analysis (commit `cbe7580`). **Not a gate disposition, not new execution, not a closure.** The advisor verified `cbe7580` + `63ecfad` and the disposition SHA, and posted + read back the G5.04 task qualification (NOT duplicated here). This section **corrects the recommended dispositions in the record above**. The original content and its `cbe7580` SHA are **preserved**; this append changes the file SHA (new SHA recorded in the commit). **Limit: existing evidence only; no HDL, hardware/C3, gate/status change, release, public push, or new protocol selection inferred. D07-v2 remains candidate-only; baseline `57c21a7` unchanged. The G5.04 gate remains NOT closed.**
+
+### Correction 1 — clock-stretch (Gap 1, REQ-011/016): NAMED WAIVER **withdrawn (not approved)**
+- The recommended **named waiver is withdrawn**. REQ-011/016 **explicitly includes bounded stretch**, so bounded stretch is in-requirement (not out of scope to waive).
+- The retained 208-byte image is **LIMITABS = 100000** (row 01 absolute limit); row 07 waits on the first ACK slot. Release at tick 537 puts the fault **99,463 ticks after release — not the 22,000-edge per-wait contract**. DISCOVER's value is not enforcement; the ~52.8 ms figure is a conditional arithmetic budget for a full addressed Standard-mode combined workload, not a measured bound or fault deadline.
+- **Witness:** `evidence/G5/g503-cdc-2026-11-21/timeout-bounds-2026-11-21/timing-claim-addendum.md`.
+- **Exact outstanding acceptance check:** protocol-correct loaded-image test for **exact 22,000-edge expiry** (plus legal NACK recovery, acquisition/tBUF, and full combined/stretch timing) under qualified external pad assumptions.
+
+### Correction 2 — integrated bounds (Gap 3, REQ-013/014): NAMED WAIVER **withdrawn (not approved)**
+- The recommended **named waiver is withdrawn**. B17 has **256 bytes / 16 rows**; the host checks host-provided **arch/version and entry** in the frozen `g303_nibble_host.sv:283–301` (OP_BEGIN: `S_BADARCH` for arch/`FMT_REV`, `S_RANGE` for `d_p_len` vs `CAP`, `S_BADENTRY` for entry) — so the bounds are modeled, not "not applicable."
+- `evidence/G5/g504-sensitivity-2026-11-21/integrated-row-bounds/report.md` shows the row guard works (**observed last-row success** DONE/01, 19 ticks; **out-of-range successor rejection without pin action** FAULT/14, 19 ticks, no row consumed) **but a distinct FAULT validity failure: on both FAULTs the complete wire STATUS had `image-valid=1` — both validity flags remain set**, so the documented FAULT invalidation requirement (`docs/reset-recovery.md:38,118`) fails.
+- **Witness:** `evidence/G5/g504-sensitivity-2026-11-21/integrated-row-bounds/report.md` + frozen `g303_nibble_host.sv:283–301`.
+- **Exact outstanding acceptance check:** clear **both** validity flags on execution FAULT (preserving reason + completed RX prefix) on a **separately authorized revision** — do not patch or re-freeze B17.
+
+### Correction 3 — watchdog/error-priority (Gap 2, REQ-015): G6 deferral is **not** a G5 exit-evidence substitute
+- The deferral to G6 stands, **but** T3.6 in the G6.05 draft is a **single optional watchdog expiry** (spinning program, no END; `run_ticks` reaches 2,000,000 → fault reason 0x10; one long test) — **not a priority/release check**. It **cannot stand in for the G5 REQ-015 exit evidence** (the priority table + release behavior).
+- **Witness:** `evidence/tracking/g605-g606-prep-draft-2026-12-03/g605-draft.md` (T3.6).
+- **Exact outstanding acceptance check:** the G5 REQ-015 **priority table + release behavior** exit evidence remains open (not covered by G6.05 T3.6).
+
+### Confirmation 4 — reset/STOP (Gap 4, REQ-008/015/019): deferral to G5.03/D07-v2 stands; D07-v2 **candidate-only**
+- The deferral to G5.03 (D07-v2 install + test) stands; it is execution-gated and **not waivable**. **D07-v2 `ffe5f64` is candidate-only; no install/re-freeze.**
+- **Exact outstanding acceptance check:** G5.03 closure under D07-v2 (install + test the reset/STOP fix).
+
+### Confirmation 5 — first-edge OE / per-cycle fetch (Gap 5, REQ-008/019): deferral to G5.03/G6 stands
+- The deferral (integrated-timing, safety-critical, not waivable) stands; no change.
+
+### Correction 6 — dependency direction
+- **G5.04 depends on G5.01; G5.05 depends on G4.07 and G5.04 (not the reverse).** Any wording implying the reverse is superseded.
+
+### Dated handoff — open gaps (existing evidence only)
+This is a **dated handoff with open gaps**. The G5.04 gate remains **NOT closed**. Open gaps with exact outstanding acceptance checks:
+
+| Gap | Must(s) | Disposition (corrected) | Exact outstanding acceptance check | Named witness |
+|---|---|---|---|---|
+| clock-stretch | REQ-011/016 | open (waiver withdrawn) | exact 22,000-edge expiry test (+ legal NACK recovery, acquisition/tBUF, full combined/stretch timing) | timing-claim-addendum.md |
+| watchdog/error-priority | REQ-015 | defer → G6 (not a G5 substitute) | G5 REQ-015 priority table + release behavior | g605-draft.md T3.6 |
+| integrated bounds | REQ-013/014 | open (waiver withdrawn) | clear both validity flags on execution FAULT (separately authorized revision) | integrated-row-bounds/report.md; g303_nibble_host.sv:283–301 |
+| reset/STOP | REQ-008/015/019 | defer → G5.03 (D07-v2, candidate-only) | D07-v2 install + test | d07-candidate-v2/ |
+| first-edge OE | REQ-008/019 | defer → G5.03/G6 | integrated edge contract | crossing-inventory (REQ-019) |
+
+**Non-claims:** records-only; no new execution/push/release/hardware; no gate/REQ/status change; no Notion write (advisor owns the G5.04 task qualification); no new protocol selection inferred; D07-v2 candidate-only; baseline `57c21a7` unchanged.
