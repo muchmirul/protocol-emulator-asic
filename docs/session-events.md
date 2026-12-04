@@ -2609,4 +2609,4 @@ No refinement events in the scanned window. One paired Notion event-index entry 
 - **Result**: original (pre-fix, buggy-expectation) scenario files RETAINED in git at `137f1d7` (SHA-256 + pointer per seed); final (post-fix) scenario files RETAINED at `8d8c519`; seeds RETAINED (`seeds.json`); original `trace.vcd` for the 14 NOT RETAINED (overwritten by rerun + `*.vcd` git-ignored) — gap recorded, not re-created. Original per-run run-record/verdict for the 14 NOT RETAINED as first-attempt records.
 - Receipt: `evidence/G5/g501-adversarial-seeded-2026-11-19/retention-audit-2026-12-04/retention-audit.md`.
 - Boundary held: records-only; no gate/status/REQ change, no HDL, no hardware/C3, no release, no public push, no new protocol selection. Awaiting owner disposition on G5.04.
-- Commit: <pending>
+- Commit: f4bdfb5

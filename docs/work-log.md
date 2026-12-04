@@ -3651,4 +3651,4 @@ All live-fetched from Notion 2026-12-03 (stage page + all 3 cards + D08 + 8 REQ 
   - **What IS retained for the first failing attempt**: original pre-fix scenario files (`137f1d7`), seeds (`seeds.json`), and the exact per-seed FAIL reasons in git-tracked `out/sweep-summary.txt`. DUT behavior at every failure point was oracle-consistent (report §3.2); only generator expected values were wrong.
 - **Receipt**: `evidence/G5/g501-adversarial-seeded-2026-11-19/retention-audit-2026-12-04/retention-audit.md` (+ `retention-audit.json` sidecar).
 - **Boundary**: records-only; no gate/status/REQ change, no HDL, no hardware/C3, no release, no public push, no new protocol selection. G5.04 prerequisite is G5.01; G5.05 + G5 stage acceptance not prerequisite to G5.04 task disposition. Awaiting owner disposition on G5.04.
-- **Commit**: <pending>
+- **Commit**: f4bdfb5
