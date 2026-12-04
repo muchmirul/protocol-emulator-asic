@@ -3680,4 +3680,4 @@ All live-fetched from Notion 2026-12-03 (stage page + all 3 cards + D08 + 8 REQ 
 - **Gap B:** cite `docs/reset-recovery.md §3` — lowest numeric code for simultaneous new execution faults; watchdog wins over normal completion; physical STOP/reset outrank both.
 - **Failure artifacts (G5.01):** "not recovered," not proven unrecoverable (PROGRESS.md wording corrected).
 - **Unchanged:** four G5.04 gaps open, no waivers; next owner decision = exact evidence scope; G5.01 acceptance held.
-- **Commit**: pending
+- **Commit**: 2a67272 (docs)
