@@ -2588,3 +2588,9 @@ No refinement events in the scanned window. One paired Notion event-index entry 
 - Bounded scan: tip 03b84b7 clean; advisor idle; no new owner message; no unrecorded harness events.
 - Forward path unchanged (owner-scope): G5.04 disposition + G5.07 (blocked by G5.03+G5.05); G5.03 D07-v2 install (execution-gated); G5.05 (all candidates negative); G6 (drafts-only); G7.06 (owner approval not granted).
 - Held at 03b84b7 (clean). Goal da8d753e… active (ASIC gates open).
+
+## 2026-12-04 — Goal-continuation marker wake #33 (bounded scan; hold at b6605e6)
+
+- Bounded scan: tip b6605e6 clean; advisor running its own scheduled read-only heartbeat (pause check), not a new message for me; no new owner message; no unrecorded harness events.
+- Forward path unchanged (owner-scope): G5.04 disposition + G5.07 (blocked by G5.03+G5.05); G5.03 D07-v2 install (execution-gated); G5.05 (all candidates negative); G6 (drafts-only); G7.06 (owner approval not granted).
+- Held at b6605e6 (clean). Goal da8d753e… active (ASIC gates open).
