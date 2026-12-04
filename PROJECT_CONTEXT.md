@@ -31,6 +31,7 @@ G5 engineering evidence and required reviews still precede G6 acceptance; G6 sig
 **Handling:** this checkpoint + paired append-only `docs/work-log.md` / `docs/session-events.md` correction entries; the stale "in flight" and "G7.07 review" wording in prior dated entries is **preserved as history** and superseded here (not rewritten). No new execution, no push, no release, no hardware; no Notion write.
 
 **Status:** the G5.04 gate remains **NOT closed** (owner disposition of the scope/gaps pending; separate from G5 stage acceptance). G5.05 unchanged (PS/2 not source-conformant; JTAG stopped at `6e7b7a1`). **All G6/G7 prep drafts are COMPLETE** (no prep workers in flight). Remaining next steps are **owner-scope**: G5.04 disposition, G6.06 release-commit pinning, and any G6 execution under a fresh owner grant; G7.06 submission requires owner approval (REQUIRED, not yet granted) + the official route.
+ A **G5.04 open-gaps disposition analysis** (read-only; prepares the owner disposition — recommended: clock-stretch + integrated-bounds as scoped named waivers, watchdog/error-priority + first-edge OE/per-cycle fetch as defers to G6, reset/STOP as a defer to G5.03/D07-v2) is ready at `evidence/G5/g504-sensitivity-2026-11-21/g504-disposition-analysis-2026-12-04/disposition-analysis.md`. This is an analysis, not a closure — the G5.04 gate remains NOT closed.
 
 ---
 

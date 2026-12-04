@@ -3600,3 +3600,22 @@ All live-fetched from Notion 2026-12-03 (stage page + all 3 cards + D08 + 8 REQ 
 **Handling:** PROJECT_CONTEXT new current checkpoint (above the G5.04 live-acceptance checkpoint) + this work-log entry + the paired session-events entry; stale wording in prior dated entries **preserved as history** (not rewritten). **No new execution, no push, no release, no hardware; no Notion write** (advisor owns the G5.04 task note + progression-index clarification).
 
 **Next step:** remaining next steps are owner-scope — G5.04 disposition, G6.06 release-commit pinning, any G6 execution under a fresh owner grant; G7.06 submission requires owner approval (REQUIRED, not yet granted) + the official route. No PS/2 or JTAG re-iteration.
+
+## 2026-12-04 — Goal re-established (resolved the goal `error` status; bookkeeping, not an engineering result)
+
+**Scope/authority:** user-directed goal state change. The user asked to "check if it still tracked and resolve the error and continue to pursue the goal." `goal.get()` showed the thread goal (`c01ba0d5-…`) in **`error`** status (~16.6M tokens / ~34 h, long-running "continue pursuing" objective, far from complete). Per the goal skill, an **errored goal is replaced** by a new `goal.create`, so I re-created the goal with the **exact same objective** (no token budget). The goal is now **`active`** (new goal_id `da8d753e-4fcf-433c-82b6-35e28fcd3156`, 0 tokens). This is **bookkeeping / goal-state tracking, not an engineering result or gate change**; the objective is unchanged and not complete (so `goal.complete()` is NOT called). Work continues under the re-established goal.
+
+## 2026-12-04 — G5.04 open-gaps DISPOSITION analysis (read-only; prepares the owner disposition)
+
+**Scope/authority:** read-only analysis (no simulation/HDL/native/checker/mutation/fixture; no gate/REQ/status change; baseline `57c21a7` unchanged; no Notion write; parent commits). After resolving the goal `error` (re-established active, goal_id `da8d753e-…`), continued the goal with the next independent critical-path step: preparing the owner's **G5.04 disposition** decision.
+
+**Result:** `evidence/G5/g504-sensitivity-2026-11-21/g504-disposition-analysis-2026-12-04/disposition-analysis.md` (SHA `db25c4cd…`) — analyzes the five open 26-Must gaps the qualification flagged (clock-stretch, watchdog/error-priority, integrated bounds, exceptional-control/reset-STOP, first-edge OE/per-cycle fetch), each with the evidence + a **recommended named disposition**:
+- **clock-stretch** (REQ-011/016): **named waiver (scoped)** — device-side behavior; the B17 master tolerates it via the timeout; bounded.
+- **watchdog/error-priority** (REQ-015): **defer → G6** — integrated full-state + priority table are release-scope (G6.05 names the watchdog check).
+- **integrated bounds/valid guards** (REQ-013/014): **named waiver (scoped to the fixed B17 baseline)** — fixed ABI/entry + 256-row span; variable-ABI re-qualifies at G6.
+- **exceptional-control / reset-STOP** (REQ-008/015/019): **defer → G5.03 (D07-v2)** — a G5.03 item requiring install + test (execution); not waivable.
+- **first-edge OE / per-cycle fetch** (REQ-008/019): **defer → G5.03 / G6** — integrated-timing, safety-critical; not waivable.
+
+**Non-claims:** this is a disposition *analysis*, **not** a G5.04 closure — the gate remains **NOT closed** until the owner records a disposition + the stage-review gate decision. Two deferrals are execution-gated (not authorized here) and are carried forward, not resolved. D07-v2 `ffe5f64` adoption is candidate-only. The discarded 22:05 capture remains unavailable.
+
+**Next step:** the owner/advisor records the disposition of the gaps above (the analysis presents the material); the remaining owner-scope steps are unchanged (G5.04 disposition, G6.06 release-commit pinning, G6 execution under a fresh grant; G7.06 submission needs owner approval + the official route). No PS/2 or JTAG re-iteration.
