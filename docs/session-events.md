@@ -2408,3 +2408,9 @@ No refinement events in the scanned window. One paired Notion event-index entry 
 - Event: [goal: continuation] wake. Bounded scan: local tip 52c2687 clean; advisor `fpga chip js` idle (no new message); no new owner message; no unrecorded harness refinement/compaction.
 - Forward path (unchanged, owner-scope): G5.04 gate closure (owner disposition + G5.07, blocked by G5.03+G5.05); G5.03 D07-v2 install+test (execution-gated, candidate-only); G5.05 held-out (all distinct-signaling-class candidates negative); G6 execution (drafts-only, needs owner grant); G7.06 submission (owner approval REQUIRED, not granted).
 - Action: no independent engineering work available under current read-only scope; held at 52c2687 (clean). No new Notion write, no gate/REQ/status change, no new protocol selection. Goal `da8d753e…` remains active (ASIC gates open).
+
+## 2026-12-04 — Goal-continuation marker wake #3 (bounded scan; hold at ac894c7)
+
+- Bounded scan: tip ac894c7 clean; advisor idle; no new owner message; no unrecorded harness events.
+- Forward path unchanged (owner-scope): G5.04 disposition + G5.07 (blocked by G5.03+G5.05); G5.03 D07-v2 install (execution-gated); G5.05 (all candidates negative); G6 (drafts-only); G7.06 (owner approval not granted).
+- Held at ac894c7 (clean). Goal da8d753e… active (ASIC gates open).
