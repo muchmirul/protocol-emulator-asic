@@ -2653,4 +2653,5 @@ No refinement events in the scanned window. One paired Notion event-index entry 
 - Retention judgment (permitted under existing rules; counter-consideration disclosed) recorded in the work log.
 - Notion: one short link/qualification appended to the G5.01 task page `3f8c71b6…` and read back; no Progression-index entry, no task status change.
 - Boundary held: no rerun, no simulation/HDL, no C3, no candidate work, no G6 execution, no push/upload/release. Nothing new in the G5 decision table; G5.01 acceptance and the G5.04 prerequisite remain held.
-- Commit: pending.
+- Commit: `27d48b5` (correction docs + VCD pin) + `a0bbeef` (report.md correction omitted from the first commit by a staging miss; no-amend discipline, disclosed). Local only, not pushed. VCD digest verified from commit `27d48b5` (exact match; 57 VCDs were already tracked as evidence before this change — established precedent).
+- Notion readback verified once: G5.01 task `3f8c71b6…` Progress log — one new heading, 10,747 → 12,064 chars, Status unchanged (Backlog); no Progression-index entry.
