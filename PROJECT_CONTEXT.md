@@ -12,7 +12,30 @@ G5 engineering evidence and required reviews still precede G6 acceptance; G6 sig
 
 ---
 
+## 2026-12-04 — Current checkpoint — G6/G7 prep drafts COMPLETE; G7 next-step routing corrected (owner approval REQUIRED, not GRANTED)
+
+**Supersedes the "G5.04 live-acceptance review COMPLETE + records-only QUALIFICATION" checkpoint below as the latest state** (the G5.04 qualification records and the G5.04 gate status are unchanged). This checkpoint records (1) that **all G6/G7 prep drafts are now COMPLETE and committed** (the "draft workers kept in flight" wording in the checkpoint below is superseded), and (2) a **records-only correction to the G7 next-step routing** per the advisor `fpga chip js` (2026-12-04). **Records-only: no new execution, no push, no release, no hardware; no Notion write (the advisor posted a single progression-index clarification, verified once — NOT duplicated).**
+
+**All G6/G7 prep drafts COMPLETE (drafts-only, no execution, no board, no gate change):**
+- G6.01 constraint/exception inventory — `evidence/tracking/g601-constraint-inventory-draft-2026-12-03/` (commit `aafcb9a`, receipt 33).
+- G6.05 + G6.06 — `evidence/tracking/g605-g606-prep-draft-2026-12-03/` (commits `89a242f` + `d3a9df5`, receipt 38; worker `g605-g606-drafts`, sub-5e5e48f1).
+- G7.01 + G7.05 — `evidence/tracking/g701-g705-prep-draft-2026-12-03/` (commit `7ac4e4d`, receipt 34).
+- G7.02 + G7.03 + G7.04 — `evidence/tracking/g702-g703-g704-prep-draft-2026-12-03/` (commit `4bd534a`, receipt 39; worker r1 `g702-g703-g704-drafts`, sub-922260e4) **+ correction** `6de4743` (worker r2 `g702-g703-g704-drafts-r2`, sub-689e679f, live-verified requirement labels; g702 unchanged `b9f5e7b2…`, g703 `d2a18092…`, g704 `1e8b1809…`).
+- **Correction of the "in flight" wording:** the G6/G7 draft workers are now **COMPLETE** — their drafts are committed (above). The "G6/G7 draft workers kept in flight / remain in flight" statement in the checkpoint below is **superseded**. No prep workers are in flight.
+
+**G7 next-step routing — CORRECTED (per advisor, 2026-12-04):** the earlier "G7.07 review + G7.06 publication are owner-authorized" wording is **wrong on the labels and the approval state** and is superseded. Per the live G7 cards (confirmed in `evidence/tracking/g5-g7-scoping-2026-11-17/scope-plan.md`, `downstream-owner-gates.md`, and the readiness `report.md`):
+- **Distinguish approval REQUIRED from GRANTED:** the owner has **NOT** granted the G7 release/submission approval — it is **REQUIRED but NOT YET GRANTED** (G7.06 is owner-gated). Do **not** state it as "owner-authorized."
+- **Live G7 card order:** **G7.05** (exact-cutoff / submission-readiness checklist) → **G7.06** ("Submit the approved public release" = publication + official submission, **after G7.05**, owner approval REQUIRED + official route available) → **G7.07** ("Reserved recovery and contingency window", P1, conditional, **NOT review**). The **review** step is **G7.02** (the allowlist/license/dependency/AI/privacy review packet) + the G7.05 checklist's explicit release-approval check.
+- **There is NO exact-release or submission receipt** (nothing has been released or submitted yet), and the **G6.06 release commit is NOT yet pinned** (the G7.03 recipe uses a `<RELEASE_COMMIT>` placeholder).
+
+**Handling:** this checkpoint + paired append-only `docs/work-log.md` / `docs/session-events.md` correction entries; the stale "in flight" and "G7.07 review" wording in prior dated entries is **preserved as history** and superseded here (not rewritten). No new execution, no push, no release, no hardware; no Notion write.
+
+**Status:** the G5.04 gate remains **NOT closed** (owner disposition of the scope/gaps pending; separate from G5 stage acceptance). G5.05 unchanged (PS/2 not source-conformant; JTAG stopped at `6e7b7a1`). **All G6/G7 prep drafts are COMPLETE** (no prep workers in flight). Remaining next steps are **owner-scope**: G5.04 disposition, G6.06 release-commit pinning, and any G6 execution under a fresh owner grant; G7.06 submission requires owner approval (REQUIRED, not yet granted) + the official route.
+
+---
+
 ## 2026-12-03 — Current checkpoint — G5.04 live-acceptance review COMPLETE + records-only QUALIFICATION (expected-outcome PASS is NOT fault detection); next = owner disposition of G5.04 scope/gaps
+
 
 **Supersedes the "G5.04 crosswalk COMPLETE + Gap 3 provenance RESOLVED" checkpoint below as the latest state** (all prior records unchanged). This checkpoint records the completion of the read-only G5.04 live-acceptance review (commits `b820f85` + `982d29f`, receipt 37) and the delegated owner approval (via advisor `fpga chip js`, 2026-12-03) of a **records-only handoff correction + qualification** of that review. **Not gate acceptance, not new execution. No new HDL, freeze, status, gate, or publication action; no Notion write (advisor owns the G5.04 task note); stop at the records handoff. G6/G7 draft workers kept in flight.**
 
