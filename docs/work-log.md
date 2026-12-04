@@ -3694,3 +3694,10 @@ All live-fetched from Notion 2026-12-03 (stage page + all 3 cards + D08 + 8 REQ 
 - **Result:** Added [the G5 worker handoff](g5-worker-handoff.md) and linked it from current navigation. It routes the answered table to evidence criteria, separates routine worker choices from actual authority boundaries, and gives the owner the first smoke run and the worker records-only intake. G5.01 acceptance held; G5.04 all four checks proposed, not run, no waivers; G5.03 open/TX16 deferred; G5.05 open/no replacement; G6/G7.06 held.
 - **Validation:** Verified links and docs-only diff; no test, worker dispatch, baseline/gate/status change, or push. No engineering assumptions or constants changed.
 - **Plan commit:** `22fa0a6` (local only; not pushed). Added one [Notion progression-index entry](https://www.notion.so/41bc71b6018381559afaf8749d4242bf) for this handoff and verified it by readback: one matching heading, plan commit, owner-run/worker-review split, and unchanged G5.04 scope. No task status changed.
+
+## 2026-12-04 — G5.01 first smoke test (owner-authorized "do it") — in flight
+
+- **Scope / authority:** owner delegated the owner-run first G5.01 smoke test to the worker (2026-12-04 "do it"). Single scenario `h4-arm-noimg`; no sweep, no retry, no RTL change, no other G5 work. Starting tip: `b446c3d`, clean.
+- **Envelope:** shared nonblocking `evidence/G5/native.lock`; 20 s / 512 MiB per native invocation enforced externally — the canonical `tb/run_g501.py` does not enforce project limits, so its exact two native command lines are driven under per-invocation `flock -n` + `timeout` + vmem limits with the canonical gen/check modules and source list unchanged (disclosed deviation from calling the wrapper directly).
+- **Artifacts:** fresh dated `smoke-2026-12-04/attempt-1/` under the G5.01 evidence root (not the historical `out/`); first attempt preserved even on failure or timeout; records-only intake afterwards.
+- **Status:** in flight; result entry follows.
