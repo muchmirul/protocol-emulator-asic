@@ -3652,3 +3652,12 @@ All live-fetched from Notion 2026-12-03 (stage page + all 3 cards + D08 + 8 REQ 
 - **Receipt**: `evidence/G5/g501-adversarial-seeded-2026-11-19/retention-audit-2026-12-04/retention-audit.md` (+ `retention-audit.json` sidecar).
 - **Boundary**: records-only; no gate/status/REQ change, no HDL, no hardware/C3, no release, no public push, no new protocol selection. G5.04 prerequisite is G5.01; G5.05 + G5 stage acceptance not prerequisite to G5.04 task disposition. Awaiting owner disposition on G5.04.
 - **Commit**: f4bdfb5
+
+## 2026-12-04 — G5.01 acceptance distinction clarification (advisor `fpga chip js`, delegated owner approval; records-only)
+
+- **Trigger**: advisor read back G5.01 (Backlog, dependency G4.07, audit f4bdfb5) and G5.04 (Backlog, dependency G5.01); PROJECT_CONTEXT at `bc41d7f` read as "G5.01 prerequisite is satisfied for G5.04 task disposition."
+- **Correction (make the distinction explicit)**: existing evidence can be reviewed and a G5.04 scope decision discussed now, but **G5.01 acceptance / dependency satisfaction for advancement is NOT established by the retention audit (`f4bdfb5`)** — the original 14 first-sweep failure waveforms and per-run verdicts were not recovered (original scenarios retained in git at `137f1d7`; original `trace.vcd` overwritten + git-ignored).
+- **Changes (docs-only)**: (1) PROJECT_CONTEXT.md status line — replaced the "G5.01 prerequisite is satisfied" phrasing with the explicit distinction + `f4bdfb5`/`137f1d7` provenance; (2) PROGRESS.md G5.01 row — added a short retention-audit link and a "Limit: … not a clean acceptance record" clause so it no longer reads as a clean acceptance.
+- **Not a**: dependency waiver, task acceptance, or fresh work authorization. Preserved dated history (append-only).
+- **Boundary**: docs-only; no duplicate Notion note, no test, no upload, no public push, no hardware/C3, no gate/status change. G5.04 gate remains NOT closed; awaiting owner disposition on G5.04; no unchanged marker commits.
+- **Commit**: pending

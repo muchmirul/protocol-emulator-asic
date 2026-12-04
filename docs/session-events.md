@@ -2610,3 +2610,11 @@ No refinement events in the scanned window. One paired Notion event-index entry 
 - Receipt: `evidence/G5/g501-adversarial-seeded-2026-11-19/retention-audit-2026-12-04/retention-audit.md`.
 - Boundary held: records-only; no gate/status/REQ change, no HDL, no hardware/C3, no release, no public push, no new protocol selection. Awaiting owner disposition on G5.04.
 - Commit: f4bdfb5
+
+## 2026-12-04 — G5.01 acceptance distinction clarification (advisor `fpga chip js`, delegated owner approval; records-only)
+
+- Advisor read back G5.01 (Backlog, dep G4.07, audit f4bdfb5) and G5.04 (Backlog, dep G5.01); PROJECT_CONTEXT at `bc41d7f` read as "G5.01 prerequisite is satisfied."
+- Made the distinction explicit: existing evidence reviewable + G5.04 scope decision discussable now, but **G5.01 acceptance / dependency satisfaction for advancement NOT established** by the retention audit — original 14 first-sweep failure waveforms + per-run verdicts not recovered (`137f1d7` scenarios retained; original `trace.vcd` overwritten + git-ignored).
+- Edits (docs-only): PROJECT_CONTEXT.md status line + PROGRESS.md G5.01 row (short retention-audit link + limit clause). Not a dependency waiver / task acceptance / fresh work authorization.
+- Boundary held: docs-only; no duplicate Notion note, no test, no upload, no public push, no hardware/C3, no gate/status change. G5.04 remains NOT closed; awaiting owner disposition; no unchanged marker commits.
+- Commit: pending
