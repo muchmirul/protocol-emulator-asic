@@ -1,5 +1,19 @@
 # Current project context
 
+## 2026-12-04 — Current checkpoint — G5.01 evidence-retention audit COMPLETE (records-only; 14 first-failing S1b seeds)
+
+**Supersedes the "G6/G7 prep drafts COMPLETE; G7 next-step routing corrected" checkpoint below as the latest state** (all prior records, gate statuses, and the G5.04 disposition state are unchanged). This checkpoint records the completion of a **bounded, records-only G5.01 evidence-retention audit** under a delegated owner approval (via advisor `fpga chip js`, 2026-12-04). **Not task acceptance, not a hold lift; independent of the G5.04 disposition. No new execution, no push, no release, no hardware/C3, no gate/status/REQ change, no Notion write (the G5.01 task note is already posted/read back — NOT duplicated).**
+
+**Audit result (receipt: `evidence/G5/g501-adversarial-seeded-2026-11-19/retention-audit-2026-12-04/retention-audit.md`, commits `f4bdfb5` + `e3db340`):**
+- The 14 first-sweep FAILs (s1b-20261221/22/24/25/26/28/31/33/34/36/38/39/40/41, all type-A/B) were **generator expectation bugs** (report §3.2, 3 root causes), not DUT defects; the generator was fixed, the 14 scenario files regenerated (git-verified: only those 14 changed), and all 14 re-ran PASS.
+- **Original (pre-fix, buggy-expectation) scenario files: RETAINED** in git history at `137f1d7` (SHA-256 + durable pointer per seed recorded in the receipt). **Final (post-fix) scenario files: RETAINED** at `8d8c519`. **Seeds: RETAINED** (`scenarios/seeds.json`, SHA-256 `54fe34be…`).
+- **Original `trace.vcd` for the 14: NOT RETAINED** — overwritten in place by the 2026-11-19 rerun and git-ignored (`.gitignore:4` `*.vcd`); no backup/archive copy exists. **Original per-run run-record/verdict for the 14: NOT RETAINED** as first-attempt records (overwritten by the rerun). **Gap recorded, NOT re-created as original.**
+- **What IS retained for the first failing attempt:** the original pre-fix scenario files (`137f1d7`), the seeds (`seeds.json`), and the exact per-seed FAIL reasons in git-tracked `out/sweep-summary.txt`. DUT behavior at every failure point was oracle-consistent (report §3.2); only the generator's expected values were wrong.
+
+**Status (forward path unchanged):** the **G5.04 gate remains NOT closed** (owner disposition of the scope/gaps pending; separate from G5 stage acceptance). G5.05 unchanged (PS/2 not source-conformant; JTAG stopped at `6e7b7a1`). All G6/G7 prep drafts remain COMPLETE. G5.01 prerequisite is satisfied for G5.04 task disposition (G5.05 and G5 stage acceptance are NOT prerequisite to it). **Remaining next step is owner-scope: the owner disposition on G5.04** (close / named waiver / defer the open gaps). **No new execution, no push, no release, no hardware, no gate/REQ/status change.** Per the delegated instruction, **awaiting owner disposition on G5.04 without committing unchanged continuation markers.**
+
+---
+
 ## 2026-12-03 — Active routing plan through G7 (plan-only; execution off) — **HISTORICAL / SUPERSEDED**
 
 **Superseded (2026-12-03):** the owner explicitly resumed goal work and execution is now proceeding (G5.05 PS/2 static feasibility study complete; G6/G7 readiness prep drafted). This plan-only checkpoint is retained as history and is **no longer an active routing state**; the "execution off" hold does not apply. See the current checkpoint below.
