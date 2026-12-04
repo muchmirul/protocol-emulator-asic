@@ -2617,4 +2617,4 @@ No refinement events in the scanned window. One paired Notion event-index entry 
 - Made the distinction explicit: existing evidence reviewable + G5.04 scope decision discussable now, but **G5.01 acceptance / dependency satisfaction for advancement NOT established** by the retention audit — original 14 first-sweep failure waveforms + per-run verdicts not recovered (`137f1d7` scenarios retained; original `trace.vcd` overwritten + git-ignored).
 - Edits (docs-only): PROJECT_CONTEXT.md status line + PROGRESS.md G5.01 row (short retention-audit link + limit clause). Not a dependency waiver / task acceptance / fresh work authorization.
 - Boundary held: docs-only; no duplicate Notion note, no test, no upload, no public push, no hardware/C3, no gate/status change. G5.04 remains NOT closed; awaiting owner disposition; no unchanged marker commits.
-- Commit: pending
+- Commit: 9a09814 (docs)

@@ -3660,4 +3660,4 @@ All live-fetched from Notion 2026-12-03 (stage page + all 3 cards + D08 + 8 REQ 
 - **Changes (docs-only)**: (1) PROJECT_CONTEXT.md status line — replaced the "G5.01 prerequisite is satisfied" phrasing with the explicit distinction + `f4bdfb5`/`137f1d7` provenance; (2) PROGRESS.md G5.01 row — added a short retention-audit link and a "Limit: … not a clean acceptance record" clause so it no longer reads as a clean acceptance.
 - **Not a**: dependency waiver, task acceptance, or fresh work authorization. Preserved dated history (append-only).
 - **Boundary**: docs-only; no duplicate Notion note, no test, no upload, no public push, no hardware/C3, no gate/status change. G5.04 gate remains NOT closed; awaiting owner disposition on G5.04; no unchanged marker commits.
-- **Commit**: pending
+- **Commit**: 9a09814 (docs)
