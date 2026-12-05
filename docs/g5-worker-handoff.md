@@ -11,6 +11,17 @@ Frozen B17 remains `57c21a7`. This handoff does not authorize worker execution.
 
 The single G5.01 `h4-arm-noimg` smoke is **complete** (attempt-1 PASS; receipt [evidence/G5/g501-adversarial-seeded-2026-11-19/smoke-2026-12-04/report.md](../evidence/G5/g501-adversarial-seeded-2026-11-19/smoke-2026-12-04/report.md), commits `2a3c0b4` / `0ee8cee`; advisor follow-up correction appended to that receipt). The **one-time execution grant is exhausted**. The text below remains the dated plan of record and no longer describes a pending action; do not rerun the smoke or dispatch work without new owner authorization.
 
+> **Routing pointer (2026-12-05, added later — dated text above unchanged):** the
+> records-only G5 review is complete (Gap A batch 2 per-wait 22,000-edge expiry verified
+> exact with corrections C1–C3; Gap C/D complete with qualification; G5.01 repro closed
+> out with the NOT-approved diagnostic; Gap B near-deadline collision check executed on
+> B17 — CASE 3 physical-STOP-priority FAIL, see
+> [evidence/G5/g504-sensitivity-2026-11-21/watchdog-collision-b17-2026-12-05/report.md](../evidence/G5/g504-sensitivity-2026-11-21/watchdog-collision-b17-2026-12-05/report.md)).
+> Current state: `PROJECT_CONTEXT.md` 2026-12-05 checkpoint (tip `9683574`, superseded by
+> the Gap B run commits `eeb5b4a`/`c4446bd` as of this pointer). Execution grants: the
+> G5.04 gap-check "solve it" scope is in force; no further native execution without new
+> owner authorization.
+
 ## Next action
 
 **The owner runs the first smoke test; the worker does not run or dispatch it.**

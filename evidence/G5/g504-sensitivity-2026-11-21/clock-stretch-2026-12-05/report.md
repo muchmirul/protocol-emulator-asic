@@ -156,3 +156,38 @@ expiry is measured from the SCL controller release (T*) to the ALERT/RUNNING fal
   and the electrical/pad-timing question (SDA/SCL voltage-crossing evidence — G5.03
   holds that question). G5.04 acceptance and G5 acceptance therefore remain open.
 - No RTL, freeze, budget/capacity, waiver, gate, or publication change. No push.
+
+## Corrections (2026-12-05, advisor material review — appended, dated history preserved)
+
+**C1 — v1 causal claim superseded (root cause unproven).** This report's v1 bullet
+claimed: "op 0x17 does not set `gate_wait_limit` (it is the wait-busy-reason consistency
+row), so the WAIT row's limit check failed." **Superseded.** In frozen B17
+`g2_c128.sv:259` `5'h17: dynamic_illegal = limit_valid && (arg[0] != wait_busy_reason);`
+is the consistency check, but `g2_c128.sv:411` `5'h17: begin gate_wait_limit <= arg[19:1];
+wait_busy_reason <= arg[0]; end` **explicitly assigns `gate_wait_limit` and
+`wait_busy_reason` on op 0x17 fire**. The v1 image's row 7 is PHASE, not WAIT. The v1
+first-attempt fault `WAITEND … ticks=556 … reason=0x13` is therefore kept **as an
+observation with root cause unproven**; the attribution above is withdrawn. The v2
+release-timing result (22,000-edge expiry verified exact) is unaffected.
+
+**C2 — rerun count corrected.** The disclosure "No duplicate native execution was
+performed for parser fixes" applied to the **final saved-checker closeout only** and was
+read more broadly than it covers. Corrected account of the design session's native
+activity (reused paths, before closeout): **at least two v1 GA3 and at least four v2 GA3
+native rc0 executions**, several triggered by analyzer failures before the saved captures
+were pinned; only the **later GA3 bytes** are verifiable as the evidence of record, and
+the **GA4 rerun count is unestablished**. The committed `measurement/` GA3/GA4 captures
+remain the qualified evidence (advisor independently verified), and no further native
+execution was performed for this correction.
+
+**C3 — manifest revision receipt.** `capture-manifest.json` is preserved unchanged
+(pins `report.md` as it existed at `99782c7` and lists the `__pycache__/*.pyc` removed in
+`6676196`). The current-state inventory with all 60 recomputed digests and the 2 expected
+deltas is `capture-manifest-current-inventory-2026-12-05.json` (58/60 current matches;
+advisor replay of the committed checker byte-identical, 24/24).
+
+**Routing pointer (2026-12-05):** current state for this workstream — per-wait 22,000-
+edge expiry verified exact (this report), corrections C1–C3 above; NACK recovery,
+combined/stretch timing, and electrical/pad timing still open under Gap A; see
+`PROJECT_CONTEXT.md` 2026-12-05 checkpoint (tip `9683574`) and the dated smoke handoff
+pointer in `docs/g5-worker-handoff.md`.
