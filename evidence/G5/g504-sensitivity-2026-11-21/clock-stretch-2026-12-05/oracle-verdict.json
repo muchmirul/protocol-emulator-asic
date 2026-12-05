@@ -1,0 +1,140 @@
+{
+ "oracle": "check_gapA.py (G5.04 Gap A, per-wait 22,000-edge expiry, REQ-011/016)",
+ "pinned": {
+  "P_OE_ns": 83075,
+  "P_ALERT_ns": 1183075,
+  "P_REL_ns": 1082125,
+  "image_sha256": "2779f0883cd7e4c2dc3d3e28bcd3cd88f60c9f5f1cf9da22c46d561eac62b402",
+  "image_crc16": "0x805f",
+  "image_len": 224,
+  "grid": "50 ns period, first posedge 25 ns, VCD timescale 1 ps"
+ },
+ "runs": {
+  "/home/dev/protocol-emulator-asic-qwen/evidence/G5/g504-sensitivity-2026-11-21/clock-stretch-2026-12-05/measurement/ga3-gate22k-out-of-bound": [
+   {
+    "predicate": "C3 image bytes exact (224 B, CRC 0x805F, SHA-256 pinned)",
+    "pass": true,
+    "detail": "len=224 crc=0x805f sha=2779f0883cd7e4c2"
+   },
+   {
+    "predicate": "C1 exactly one SCL OE[0] 1->0 with peer actively driving low",
+    "pass": true,
+    "detail": "oe_drops=9 peer-driven=[83075.0]"
+   },
+   {
+    "predicate": "C2 controller SCL OE release at 83,075 ns",
+    "pass": true,
+    "detail": "T*=83075.0 ns"
+   },
+   {
+    "predicate": "C4 T* on run-relative grid 536",
+    "pass": true,
+    "detail": "runstart=1125 rel=536.0"
+   },
+   {
+    "predicate": "G4 WAITEND present",
+    "pass": true,
+    "detail": "{'wt': 22539, 'running': 0, 'done': 0, 'fault': 1, 'ticks': 22537, 'tx': 1, 'rx': 0, 'reason': '11'}"
+   },
+   {
+    "predicate": "G4 WAITEND fields (running=0 done=0 fault=1 ticks=22537 tx=1 rx=0 reason=11)",
+    "pass": true,
+    "detail": "{'wt': 22539, 'running': 0, 'done': 0, 'fault': 1, 'ticks': 22537, 'tx': 1, 'rx': 0, 'reason': '11'}"
+   },
+   {
+    "predicate": "G5 WAITEND.ticks == ALERT tick + 1",
+    "pass": true,
+    "detail": "alert_tick_rel=22536 ticks=22537"
+   },
+   {
+    "predicate": "G1 ALERT rises exactly once, at 1,183,075 ns (raw delta 1,100,000 ns = 22,000*50 ns)",
+    "pass": true,
+    "detail": "alert_rises=[1183075.0]"
+   },
+   {
+    "predicate": "G2 pre-edge: sampled SCL low (0) and peer holds low (oe[0]=1,val[0]=0)",
+    "pass": true,
+    "detail": "scl_pre=252 peer_oe_pre=3 peer_val_pre=0"
+   },
+   {
+    "predicate": "G3 post-edge: peer released at the same timestamp (TB PEERABORT on DUT fault)",
+    "pass": true,
+    "detail": "peer_oe_post=0"
+   },
+   {
+    "predicate": "G6 stretch held to fault (0 STRETCHEND, 1 PEERABORT)",
+    "pass": true,
+    "detail": "STRETCHEND=0 PEERABORT=1"
+   },
+   {
+    "predicate": "G7 [inferred] core stamp E = ticks-22000 = 537 rel (= T* grid +1); L = E+22000 = ticks",
+    "pass": true,
+    "detail": "E_rel=537 (internal, not directly observed)"
+   }
+  ],
+  "/home/dev/protocol-emulator-asic-qwen/evidence/G5/g504-sensitivity-2026-11-21/clock-stretch-2026-12-05/measurement/ga4-gate22k-in-bound": [
+   {
+    "predicate": "C3 image bytes exact (224 B, CRC 0x805F, SHA-256 pinned)",
+    "pass": true,
+    "detail": "len=224 crc=0x805f sha=2779f0883cd7e4c2"
+   },
+   {
+    "predicate": "C1 exactly one SCL OE[0] 1->0 with peer actively driving low",
+    "pass": true,
+    "detail": "oe_drops=17 peer-driven=[83075.0]"
+   },
+   {
+    "predicate": "C2 controller SCL OE release at 83,075 ns",
+    "pass": true,
+    "detail": "T*=83075.0 ns"
+   },
+   {
+    "predicate": "C4 T* on run-relative grid 536",
+    "pass": true,
+    "detail": "runstart=1125 rel=536.0"
+   },
+   {
+    "predicate": "N5 WAITEND present",
+    "pass": true,
+    "detail": "{'wt': 21023, 'running': 0, 'done': 1, 'fault': 0, 'ticks': 21021, 'tx': 2, 'rx': 0, 'reason': '01'}"
+   },
+   {
+    "predicate": "N5 WAITEND fields (running=0 done=1 fault=0 ticks=21021 tx=2 rx=0 reason=01)",
+    "pass": true,
+    "detail": "{'wt': 21023, 'running': 0, 'done': 1, 'fault': 0, 'ticks': 21021, 'tx': 2, 'rx': 0, 'reason': '01'}"
+   },
+   {
+    "predicate": "N1 peer stretch release (unique OE[0] 1->0 after T*) at 1,082,125 ns",
+    "pass": true,
+    "detail": "peer_releases=[1082125.0]"
+   },
+   {
+    "predicate": "N2 raw delta 999,050 ns = 19,981 periods, inside the 22,000 bound",
+    "pass": true,
+    "detail": "delta=999050 ns = 19981 periods"
+   },
+   {
+    "predicate": "N3 registered SCL low at the release edge, high 50 ns later (1,082,175 ns)",
+    "pass": true,
+    "detail": "scl_at_release=252 scl_next=253"
+   },
+   {
+    "predicate": "N4 no ALERT rise in run",
+    "pass": true,
+    "detail": "alert_rises=[]"
+   },
+   {
+    "predicate": "N6 stretch released legally (1 STRETCHEND, 0 PEERABORT)",
+    "pass": true,
+    "detail": "STRETCHEND=1 PEERABORT=0"
+   },
+   {
+    "predicate": "N7 [label] stimulus stretch_ticks=20000 is the peer's own hold; observed hold from T* is 19,981 periods",
+    "pass": true,
+    "detail": "stimulus=20000"
+   }
+  ]
+ },
+ "scope": "verifies exact 22,000-edge per-wait expiry from the SCL controller release and legal in-bound release on frozen B17. NOT verified: NACK recovery (no NACK stimulus), combined/stretch timing beyond one stretch point, electrical/pad timing, G5.04 acceptance, G5 acceptance. Internal stamp E and limit L are inferences, labeled as such.",
+ "result": "PASS"
+}

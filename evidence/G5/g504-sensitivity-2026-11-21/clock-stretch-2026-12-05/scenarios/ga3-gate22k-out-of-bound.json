@@ -1,0 +1,471 @@
+{
+ "name": "ga3-gate22k-out-of-bound",
+ "desc": "G5.04 Gap A (REQ-011/016) release-relative per-wait check: variant image (224 B/14 rows) of the retained h2 I2C write-2 image: row 1 LIMITABS 100000 -> NOP (absolute timeout removed), row 6 GPIO 8 gains the stamp bit (E = Now at the SCL-release write), row 7 = LIMITEVT 22000 (L = E + 22000, the per-wait bound), row 8 = WAIT cond=2 (observed SCL high) under that limit; rows 9-13 = legacy rows 8-12 re-pointed. Slave stretches SCL 40000t > 22000 per-wait bound -> limit fault 0x11 at exactly E + 22000. Independent per-wait counter oracle pins exact image, stamp entry, OE release, sampled SCL, terminal.",
+ "items": [
+  {
+   "type": "frame",
+   "op": 0,
+   "payload": []
+  },
+  {
+   "type": "frame",
+   "op": 1,
+   "payload": []
+  },
+  {
+   "type": "pinmode",
+   "od": 3
+  },
+  {
+   "type": "peer_on",
+   "peer": "i2c_st"
+  },
+  {
+   "type": "frame",
+   "op": 16,
+   "payload": [
+    40,
+    193,
+    1,
+    224,
+    0,
+    0,
+    0,
+    95,
+    128,
+    3,
+    3,
+    2,
+    0
+   ]
+  },
+  {
+   "type": "frame",
+   "op": 17,
+   "payload": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    196,
+    0,
+    0,
+    1,
+    1
+   ]
+  },
+  {
+   "type": "frame",
+   "op": 17,
+   "payload": [
+    16,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    32,
+    2
+   ]
+  },
+  {
+   "type": "frame",
+   "op": 17,
+   "payload": [
+    32,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    64,
+    0,
+    128,
+    32,
+    3
+   ]
+  },
+  {
+   "type": "frame",
+   "op": 17,
+   "payload": [
+    48,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    128,
+    66,
+    36
+   ]
+  },
+  {
+   "type": "frame",
+   "op": 17,
+   "payload": [
+    64,
+    0,
+    32,
+    24,
+    0,
+    255,
+    25,
+    0,
+    0,
+    8,
+    255,
+    0,
+    25,
+    0,
+    0,
+    24,
+    87,
+    21
+   ]
+  },
+  {
+   "type": "frame",
+   "op": 17,
+   "payload": [
+    80,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    64,
+    0,
+    128,
+    80,
+    6
+   ]
+  },
+  {
+   "type": "frame",
+   "op": 17,
+   "payload": [
+    96,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    32,
+    0,
+    192,
+    96,
+    7
+   ]
+  },
+  {
+   "type": "frame",
+   "op": 17,
+   "payload": [
+    112,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    192,
+    87,
+    1,
+    137,
+    8
+   ]
+  },
+  {
+   "type": "frame",
+   "op": 17,
+   "payload": [
+    128,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    8,
+    0,
+    0,
+    154,
+    9
+   ]
+  },
+  {
+   "type": "frame",
+   "op": 17,
+   "payload": [
+    144,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    64,
+    0,
+    128,
+    160,
+    10
+   ]
+  },
+  {
+   "type": "frame",
+   "op": 17,
+   "payload": [
+    160,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    128,
+    178,
+    43
+   ]
+  },
+  {
+   "type": "frame",
+   "op": 17,
+   "payload": [
+    176,
+    0,
+    32,
+    24,
+    0,
+    255,
+    25,
+    0,
+    0,
+    8,
+    255,
+    0,
+    25,
+    0,
+    0,
+    24,
+    199,
+    28
+   ]
+  },
+  {
+   "type": "frame",
+   "op": 17,
+   "payload": [
+    192,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    160,
+    212,
+    45
+   ]
+  },
+  {
+   "type": "frame",
+   "op": 17,
+   "payload": [
+    208,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    4,
+    0,
+    128,
+    218,
+    13
+   ]
+  },
+  {
+   "type": "frame",
+   "op": 18,
+   "payload": []
+  },
+  {
+   "type": "frame",
+   "op": 32,
+   "payload": [
+    2,
+    0,
+    5,
+    164
+   ]
+  },
+  {
+   "type": "frame",
+   "op": 33,
+   "payload": [
+    195,
+    60
+   ]
+  },
+  {
+   "type": "wait_terminal",
+   "label": "run_i2c_st",
+   "bound": 80000
+  },
+  {
+   "type": "peer_off",
+   "peer": "i2c_st"
+  },
+  {
+   "type": "frame",
+   "op": 127,
+   "payload": []
+  },
+  {
+   "type": "pin_probe",
+   "label": "p_i2c_st"
+  },
+  {
+   "type": "frame",
+   "op": 1,
+   "payload": []
+  }
+ ],
+ "peers": [
+  {
+   "type": "i2c_target",
+   "mode": "write",
+   "resp": [
+    0,
+    0
+   ],
+   "stretch_byte": 0,
+   "stretch_ticks": 40000,
+   "label": "i2c_st"
+  }
+ ],
+ "expect": {
+  "expect_runstarts": 1,
+  "segments": [
+   {
+    "label": "run_i2c_st",
+    "peer": "i2c_st",
+    "kind": null,
+    "term_override": {
+     "done": 0,
+     "fault": 1,
+     "ticks": 22535,
+     "tx": 1,
+     "rx": 0,
+     "reason": "11"
+    }
+   }
+  ],
+  "status_frames": {
+   "1": {
+    "state": 1,
+    "flags": 0
+   }
+  },
+  "pins": {
+   "p_i2c_st": {
+    "alert": 1
+   }
+  }
+ },
+ "timeout_s": 30,
+ "family": "G5.04-GapA-22k",
+ "test_ids": "G5.04-GapA per-wait 22000-edge expiry (REQ-011/016)",
+ "claim": "independent per-wait counter oracle: exact 22,000-edge per-wait expiry fires on frozen B17"
+}
