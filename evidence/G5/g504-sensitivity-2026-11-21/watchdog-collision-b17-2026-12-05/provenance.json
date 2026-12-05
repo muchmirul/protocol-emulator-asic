@@ -1,0 +1,124 @@
+{
+ "title": "G5.04 Gap B near-deadline collision check on frozen B17 (delegated owner approval via advisor, 2026-12-05)",
+ "authority": "owner-authorized 'solve it' (2026-12-04) in-flight record 0e380c6; delegated approval on behalf of the owner conveyed by advisor 'fpga chip js' 2026-12-05: one bounded G5.04 Gap B near-deadline collision check, existing bench unchanged, at most one native attempt per CASE 0-4, stop at first mismatch/incompatibility/cap/missing evidence; no retries, no cap bumps, no fix or retargeting without review",
+ "bench": {
+  "path": "evidence/G5/d07-candidate-v1/watchdog-priority/watchdog_tb.sv",
+  "sha256": "e677c2114b7da5e2a952780707965fbcee21fac7d38128bbf6ba3d9b5d610380",
+  "unchanged": true,
+  "precedent": "D07-v1 run 27a4448 (evidence/G5/d07-candidate-v1/watchdog-priority/, run-artifacts.json): 5/5 PASS on D07-v1 sources \u2014 bench precedent only, not B17 evidence"
+ },
+ "dut_inputs": {
+  "wrapper": {
+   "path": "candidates/d07-v1/src/tt_um_g3_c128_256.v",
+   "sha256": "d205a9e07bcdcb10cbcb5b8ca8a1858bf57e0c98105be934d1c06a2e6b26a751",
+   "matches_expected": true
+  },
+  "host": {
+   "path": "evidence/G4/g404-switching-2026-11-17/rtl/g303_nibble_host.sv",
+   "sha256": "5d9b29037c153e718d553506e7579ceac16d752f86402f229dcf5d8472181e10",
+   "matches_expected": true
+  },
+  "g2_c128": {
+   "path": "evidence/G4/g404-switching-2026-11-17/rtl/dut/g2_c128.sv",
+   "sha256": "1ff81bd578b7334f0573c4c83f8de8d17367d7932b4acc80924ac247ee89a253",
+   "matches_expected": true
+  },
+  "g2_record_fetch": {
+   "path": "evidence/G4/g404-switching-2026-11-17/rtl/dut/g2_record_fetch.sv",
+   "sha256": "197b805d23d834724d05fde53a02679e79c5635fc63e7b20d31e87be57815150",
+   "matches_expected": true
+  },
+  "g2_ac_scalar_decode": {
+   "path": "evidence/G4/g404-switching-2026-11-17/rtl/dut/g2_ac_scalar_decode.sv",
+   "sha256": "a7c3c95166c83d1dea9d067e2cadf1fdf7cc4369b8b5f895196ae9c62394b7e4",
+   "matches_expected": true
+  },
+  "g2_ac_serial_payload": {
+   "path": "evidence/G4/g404-switching-2026-11-17/rtl/dut/g2_ac_serial_payload.sv",
+   "sha256": "647f631c7a39e278e787f81fd95ab49093946767b72924be250293c6135acf84",
+   "matches_expected": true
+  },
+  "g2_ac_pins": {
+   "path": "evidence/G4/g404-switching-2026-11-17/rtl/dut/g2_ac_pins.sv",
+   "sha256": "00c2aee19a1d8e23af1893825e36dc217cda977d7ff1d99c5d750587029d19f4",
+   "matches_expected": true
+  }
+ },
+ "freeze": {
+  "baseline_commit": "57c21a7",
+  "manifest": "evidence/G4/g407-freeze-20261118/freeze-manifest.json",
+  "verified": "6 DUT/host blobs at 57c21a7 (evidence/G4/g404-switching-2026-11-17/rtl/) match manifest; wrapper byte-identical to manifest (d205a9e0...)"
+ },
+ "d07v1_delta": "D07-v1 candidate differs from B17 in exactly 3 of 7 sources: g303_nibble_host.sv, g2_c128.sv, g2_record_fetch.sv",
+ "chipSim_disposition": "not used: chipsim hdl adapter has no plusargs support (bench requires +CASE=%d, $fatal without it) and the project envelope (flock -n + 20 s + 512 MiB via shared evidence/G5/native.lock) is enforced externally around native invocations; native Icarus pattern = the established B17 G5.04 evidence pattern (Gap C/D/A)",
+ "envelope": "( flock -n 9 || exit 75; ulimit -v 524288; timeout -k 5 20 <cmd> ) 9>{ROOT}/evidence/G5/native.lock 1><out> 2><err>",
+ "compiler": "Icarus Verilog 12.0 (/home/dev/.local/share/chipsim-hdl-tools/usr/bin/iverilog)",
+ "commands": {
+  "compile": "iverilog -g2012 -s watchdog_tb -o /home/dev/protocol-emulator-asic-qwen/evidence/G5/g504-sensitivity-2026-11-21/watchdog-collision-b17-2026-12-05/attempt-1/build/watchdog.vvp /home/dev/protocol-emulator-asic-qwen/evidence/G5/d07-candidate-v1/watchdog-priority/watchdog_tb.sv /home/dev/protocol-emulator-asic-qwen/candidates/d07-v1/src/tt_um_g3_c128_256.v /home/dev/protocol-emulator-asic-qwen/evidence/G4/g404-switching-2026-11-17/rtl/g303_nibble_host.sv /home/dev/protocol-emulator-asic-qwen/evidence/G4/g404-switching-2026-11-17/rtl/dut/g2_c128.sv /home/dev/protocol-emulator-asic-qwen/evidence/G4/g404-switching-2026-11-17/rtl/dut/g2_record_fetch.sv /home/dev/protocol-emulator-asic-qwen/evidence/G4/g404-switching-2026-11-17/rtl/dut/g2_ac_scalar_decode.sv /home/dev/protocol-emulator-asic-qwen/evidence/G4/g404-switching-2026-11-17/rtl/dut/g2_ac_serial_payload.sv /home/dev/protocol-emulator-asic-qwen/evidence/G4/g404-switching-2026-11-17/rtl/dut/g2_ac_pins.sv",
+  "cases": {
+   "0": "vvp /home/dev/protocol-emulator-asic-qwen/evidence/G5/g504-sensitivity-2026-11-21/watchdog-collision-b17-2026-12-05/attempt-1/build/watchdog.vvp +CASE=0",
+   "1": "vvp /home/dev/protocol-emulator-asic-qwen/evidence/G5/g504-sensitivity-2026-11-21/watchdog-collision-b17-2026-12-05/attempt-1/build/watchdog.vvp +CASE=1",
+   "2": "vvp /home/dev/protocol-emulator-asic-qwen/evidence/G5/g504-sensitivity-2026-11-21/watchdog-collision-b17-2026-12-05/attempt-1/build/watchdog.vvp +CASE=2",
+   "3": "vvp /home/dev/protocol-emulator-asic-qwen/evidence/G5/g504-sensitivity-2026-11-21/watchdog-collision-b17-2026-12-05/attempt-1/build/watchdog.vvp +CASE=3",
+   "4": "vvp /home/dev/protocol-emulator-asic-qwen/evidence/G5/g504-sensitivity-2026-11-21/watchdog-collision-b17-2026-12-05/attempt-1/build/watchdog.vvp +CASE=4"
+  }
+ },
+ "execution_policy": "one compile; then CASE 0,1,2,3,4 in order, at most one native attempt each; stop at first rc!=0/$fatal/cap/missing evidence; no retries; fresh non-overwriting output dirs (attempt-1/); first logs retained verbatim",
+ "scope_limits": "counter deposit (core.run_ticks) is test-only: not full elapsed 2M-cycle run, not unassisted reachability, not normal-END / reset / framed-STOP-collision coverage, not acceptance; wrapper-simulation level only; no RTL/freeze/gate/publication/C3/hardware change; no waveform dump (bench has none; not added)",
+ "written_before_execution": "inputs/commands pinned before execution; compiled_vvp + execution_result appended after",
+ "compiled_vvp": {
+  "path": "evidence/G5/g504-sensitivity-2026-11-21/watchdog-collision-b17-2026-12-05/attempt-1/build/watchdog.vvp",
+  "sha256": "eeb1c73d3dd3efe6dde9800bf2cf8d6e6b47faf04989fd318400eb852b319476",
+  "note": "regeneratable build artifact; digest recorded, binary not committed (G5.01 .vvp discipline)"
+ },
+ "execution_result": {
+  "compile": {
+   "rc": 0,
+   "log": "attempt-1/compile.log",
+   "empty": true
+  },
+  "cases": [
+   {
+    "case": 0,
+    "rc": 0,
+    "duration_s": 0.116,
+    "log": "attempt-1/case0.log",
+    "log_sha256": "fc409047ab48811d1352b7ff418f3d2b8a3e69bd59da953dc657674ba71f7215",
+    "log_lines": 5,
+    "final_line": "/home/dev/protocol-emulator-asic-qwen/evidence/G5/d07-candidate-v1/watchdog-priority/watchdog_tb.sv:140: $finish called at 67126000 (1ps)",
+    "bench_verdict": "PASS"
+   },
+   {
+    "case": 1,
+    "rc": 0,
+    "duration_s": 0.152,
+    "log": "attempt-1/case1.log",
+    "log_sha256": "777f3277fe3c1348bb6566a866c56a181265a488a9ab6a94e75dda188e4f7c55",
+    "log_lines": 5,
+    "final_line": "/home/dev/protocol-emulator-asic-qwen/evidence/G5/d07-candidate-v1/watchdog-priority/watchdog_tb.sv:140: $finish called at 99426000 (1ps)",
+    "bench_verdict": "PASS"
+   },
+   {
+    "case": 2,
+    "rc": 0,
+    "duration_s": 0.153,
+    "log": "attempt-1/case2.log",
+    "log_sha256": "08bb3fc3c4786cff4958d5587e8ef97ce41bba922207ad0da4550a5fa2fa0433",
+    "log_lines": 5,
+    "final_line": "/home/dev/protocol-emulator-asic-qwen/evidence/G5/d07-candidate-v1/watchdog-priority/watchdog_tb.sv:140: $finish called at 99426000 (1ps)",
+    "bench_verdict": "PASS"
+   },
+   {
+    "case": 3,
+    "rc": 1,
+    "duration_s": 0.161,
+    "log": "attempt-1/case3.log",
+    "log_sha256": "56f36b8a0a423d7256ea98c64bd182ff63b7c365319333af7dce2dc38e46f172",
+    "log_lines": 4,
+    "final_line": "       Time: 95476000  Scope: watchdog_tb",
+    "bench_verdict": "NOT-PASS"
+   }
+  ],
+  "stop_rule": "stopped at first mismatch (CASE 3); CASE 4 NOT run; no retries performed"
+ }
+}
