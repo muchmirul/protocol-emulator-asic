@@ -1,0 +1,617 @@
+{
+ "started_utc": "2026-12-05T01:56:35.013929+00:00",
+ "tools": {
+  "iverilog": "Icarus Verilog version 12.0 (stable) ()",
+  "vvp_path": "/home/dev/.local/bin/vvp",
+  "vvp_version": "Icarus Verilog runtime version 12.0 (stable) ()"
+ },
+ "seeds": [
+  {
+   "seed": "s1b-20261221",
+   "outdir": "/home/dev/protocol-emulator-asic-qwen/evidence/G5/g501-adversarial-seeded-2026-11-19/g501-first-failure-repro-2026-12-04/attempt-1/s1b-20261221",
+   "original_scenario_sha256": "07211723cbfd09252ba46b4745f8d3344d240eb1d0d41e348b1e2f10f66c37a4",
+   "sha_verified": true,
+   "phaseA": "ok",
+   "phaseB": {
+    "rc": 0,
+    "wall_s": 0.244,
+    "attempts": 1,
+    "status": "ok",
+    "stderr_tail": ""
+   },
+   "phaseC": {
+    "rc": 124,
+    "wall_s": 20.004,
+    "attempts": 1,
+    "status": "limit-exceeded (timeout 20 s)",
+    "stderr_tail": ""
+   },
+   "verdict_pass": false,
+   "verdict_errors": [
+    "frame count: actual=328 expected=354",
+    "frame 242 status: actual=00 expected=04",
+    "frame indices: missing, duplicate or out of order",
+    "response budget records: missing",
+    "run count: starts=14 terminals=13 expected=15",
+    "status frame 247: result length=0 expected=16",
+    "segment run_i2c_r100: STATUS frame 330 missing",
+    "segment run_i2c_r400: STATUS frame 353 missing",
+    "segment run_i2c_r100: WAITEND missing",
+    "segment run_i2c_r400: WAITEND missing",
+    "pin probe p_i2c_r100: missing",
+    "pin probe p_i2c_r400: missing",
+    "simulator exited 124"
+   ],
+   "trace_vcd": {
+    "sha256": "b0d0392da9d1aff194be0d02e49b4b1553af84152af39624bb6f9eb42c7b99bc",
+    "bytes": 452566
+   },
+   "match_status": "mismatch",
+   "recorded_line": "FAIL s1b-20261221 (22s): FAIL: ['frame 242 status: actual=00 expected=04', 'status frame 247: result length=0 expected=16']",
+   "status": "limit-exceeded"
+  },
+  {
+   "seed": "s1b-20261222",
+   "outdir": "/home/dev/protocol-emulator-asic-qwen/evidence/G5/g501-adversarial-seeded-2026-11-19/g501-first-failure-repro-2026-12-04/attempt-1/s1b-20261222",
+   "original_scenario_sha256": "9c90fe46fd9541bbf4b92d26a17139097a55d0f7f8915c35514f6a2e83ec711c",
+   "sha_verified": true,
+   "phaseA": "ok",
+   "phaseB": {
+    "rc": 0,
+    "wall_s": 0.25,
+    "attempts": 1,
+    "status": "ok",
+    "stderr_tail": ""
+   },
+   "phaseC": {
+    "rc": 124,
+    "wall_s": 20.004,
+    "attempts": 1,
+    "status": "limit-exceeded (timeout 20 s)",
+    "stderr_tail": ""
+   },
+   "verdict_pass": false,
+   "verdict_errors": [
+    "frame count: actual=320 expected=354",
+    "frame indices: missing, duplicate or out of order",
+    "response budget records: missing",
+    "run count: starts=14 terminals=14 expected=15",
+    "reset witnesses: missing or unexpected",
+    "status frame 331: missing",
+    "segment rerun_14: STATUS frame 353 missing",
+    "segment rerun_14: WAITEND missing",
+    "pin probe p_i2c_r400: missing",
+    "pin probe p_i2c_r400: missing",
+    "simulator exited 124"
+   ],
+   "trace_vcd": {
+    "sha256": "abef2bd93723c27bc26850dd0538b19f603f720255cb7375ff53f83161c445ed",
+    "bytes": 454856
+   },
+   "match_status": "mismatch",
+   "recorded_line": "FAIL s1b-20261222 (22s): FAIL: ['status frame 331: result length=0 expected=16']",
+   "status": "limit-exceeded"
+  },
+  {
+   "seed": "s1b-20261224",
+   "outdir": "/home/dev/protocol-emulator-asic-qwen/evidence/G5/g501-adversarial-seeded-2026-11-19/g501-first-failure-repro-2026-12-04/attempt-1/s1b-20261224",
+   "original_scenario_sha256": "652ab0cc424a9c2abdb80fa12c6397778da3e000aa2acf97c92ef5ac67128619",
+   "sha_verified": true,
+   "phaseA": "ok",
+   "phaseB": {
+    "rc": 0,
+    "wall_s": 0.242,
+    "attempts": 1,
+    "status": "ok",
+    "stderr_tail": ""
+   },
+   "phaseC": {
+    "rc": 124,
+    "wall_s": 20.004,
+    "attempts": 1,
+    "status": "limit-exceeded (timeout 20 s)",
+    "stderr_tail": ""
+   },
+   "verdict_pass": false,
+   "verdict_errors": [
+    "frame count: actual=334 expected=354",
+    "frame indices: missing, duplicate or out of order",
+    "response budget records: missing",
+    "run count: starts=14 terminals=14 expected=15",
+    "status frame 161: result length=0 expected=16",
+    "segment run_i2c_r400: STATUS frame 353 missing",
+    "segment run_i2c_r400: WAITEND missing",
+    "pin probe p_i2c_r400: missing",
+    "simulator exited 124"
+   ],
+   "trace_vcd": {
+    "sha256": "8336a624a64d2832de122332345eb0d1fc1aa2f30b58a70f21642bbaf4bf068d",
+    "bytes": 467003
+   },
+   "match_status": "mismatch",
+   "recorded_line": "FAIL s1b-20261224 (21s): FAIL: ['status frame 161: result length=0 expected=16']",
+   "status": "limit-exceeded"
+  },
+  {
+   "seed": "s1b-20261225",
+   "outdir": "/home/dev/protocol-emulator-asic-qwen/evidence/G5/g501-adversarial-seeded-2026-11-19/g501-first-failure-repro-2026-12-04/attempt-1/s1b-20261225",
+   "original_scenario_sha256": "4d96a795cde80b32ebddf0067ffdffe3d4e7268f2bd523c0d0c8b3d218884cbc",
+   "sha_verified": true,
+   "phaseA": "ok",
+   "phaseB": {
+    "rc": 0,
+    "wall_s": 0.256,
+    "attempts": 1,
+    "status": "ok",
+    "stderr_tail": ""
+   },
+   "phaseC": {
+    "rc": 124,
+    "wall_s": 20.004,
+    "attempts": 1,
+    "status": "limit-exceeded (timeout 20 s)",
+    "stderr_tail": ""
+   },
+   "verdict_pass": false,
+   "verdict_errors": [
+    "frame count: actual=306 expected=354",
+    "frame indices: missing, duplicate or out of order",
+    "response budget records: missing",
+    "run count: starts=14 terminals=13 expected=15",
+    "reset witnesses: missing or unexpected",
+    "status frame 331: missing",
+    "segment run_i2c_r100: STATUS frame 308 missing",
+    "segment rerun_14: STATUS frame 353 missing",
+    "segment run_i2c_r100: WAITEND missing",
+    "segment rerun_14: WAITEND missing",
+    "pin probe p_i2c_r100: missing",
+    "pin probe p_i2c_r400: missing",
+    "pin probe p_i2c_r400: missing",
+    "simulator exited 124"
+   ],
+   "trace_vcd": {
+    "sha256": "b763f49dd8a5b5928b929e5c0199477d89635b1c322c0de998ef4929287012e0",
+    "bytes": 438102
+   },
+   "match_status": "mismatch",
+   "recorded_line": "FAIL s1b-20261225 (22s): FAIL: ['status frame 331: result length=0 expected=16']",
+   "status": "limit-exceeded"
+  },
+  {
+   "seed": "s1b-20261226",
+   "outdir": "/home/dev/protocol-emulator-asic-qwen/evidence/G5/g501-adversarial-seeded-2026-11-19/g501-first-failure-repro-2026-12-04/attempt-1/s1b-20261226",
+   "original_scenario_sha256": "ccf30aa62f9bef41bd3be97597c467e6786fac28d5a0fc9918cb14f98fe6f1ff",
+   "sha_verified": true,
+   "phaseA": "ok",
+   "phaseB": {
+    "rc": 0,
+    "wall_s": 0.245,
+    "attempts": 1,
+    "status": "ok",
+    "stderr_tail": ""
+   },
+   "phaseC": {
+    "rc": 124,
+    "wall_s": 20.003,
+    "attempts": 1,
+    "status": "limit-exceeded (timeout 20 s)",
+    "stderr_tail": ""
+   },
+   "verdict_pass": false,
+   "verdict_errors": [
+    "frame count: actual=328 expected=354",
+    "frame 242 status: actual=00 expected=04",
+    "frame indices: missing, duplicate or out of order",
+    "response budget records: missing",
+    "run count: starts=14 terminals=13 expected=15",
+    "status frame 247: result length=0 expected=16",
+    "segment run_i2c_r100: STATUS frame 330 missing",
+    "segment run_i2c_r400: STATUS frame 353 missing",
+    "segment run_i2c_r100: WAITEND missing",
+    "segment run_i2c_r400: WAITEND missing",
+    "pin probe p_i2c_r100: missing",
+    "pin probe p_i2c_r400: missing",
+    "simulator exited 124"
+   ],
+   "trace_vcd": {
+    "sha256": "b5ec0ed89c399abdf99563097b9ee683615796a7b978a959b930d3b1deed7688",
+    "bytes": 456276
+   },
+   "match_status": "mismatch",
+   "recorded_line": "FAIL s1b-20261226 (22s): FAIL: ['frame 242 status: actual=00 expected=04', 'status frame 247: result length=0 expected=16']",
+   "status": "limit-exceeded"
+  },
+  {
+   "seed": "s1b-20261228",
+   "outdir": "/home/dev/protocol-emulator-asic-qwen/evidence/G5/g501-adversarial-seeded-2026-11-19/g501-first-failure-repro-2026-12-04/attempt-1/s1b-20261228",
+   "original_scenario_sha256": "32c99f1d9169591f2a8e1bc415b102e8631209feb7ebd97338cff839c9728893",
+   "sha_verified": true,
+   "phaseA": "ok",
+   "phaseB": {
+    "rc": 0,
+    "wall_s": 0.241,
+    "attempts": 1,
+    "status": "ok",
+    "stderr_tail": ""
+   },
+   "phaseC": {
+    "rc": 124,
+    "wall_s": 20.004,
+    "attempts": 1,
+    "status": "limit-exceeded (timeout 20 s)",
+    "stderr_tail": ""
+   },
+   "verdict_pass": false,
+   "verdict_errors": [
+    "frame count: actual=328 expected=354",
+    "frame indices: missing, duplicate or out of order",
+    "response budget records: missing",
+    "run count: starts=14 terminals=13 expected=15",
+    "status frame 161: result length=0 expected=16",
+    "segment run_i2c_r100: STATUS frame 330 missing",
+    "segment run_i2c_r400: STATUS frame 353 missing",
+    "segment run_i2c_r100: WAITEND missing",
+    "segment run_i2c_r400: WAITEND missing",
+    "pin probe p_i2c_r100: missing",
+    "pin probe p_i2c_r400: missing",
+    "simulator exited 124"
+   ],
+   "trace_vcd": {
+    "sha256": "12114260d274b0c5e450243baac30421396d55193ac9c07cc3b149598a55c114",
+    "bytes": 459767
+   },
+   "match_status": "mismatch",
+   "recorded_line": "FAIL s1b-20261228 (21s): FAIL: ['status frame 161: result length=0 expected=16']",
+   "status": "limit-exceeded"
+  },
+  {
+   "seed": "s1b-20261231",
+   "outdir": "/home/dev/protocol-emulator-asic-qwen/evidence/G5/g501-adversarial-seeded-2026-11-19/g501-first-failure-repro-2026-12-04/attempt-1/s1b-20261231",
+   "original_scenario_sha256": "ceaefe208727dc35befe6885f3d63e7c3be5da096ae6eace53584e218ceabeff",
+   "sha_verified": true,
+   "phaseA": "ok",
+   "phaseB": {
+    "rc": 0,
+    "wall_s": 0.251,
+    "attempts": 1,
+    "status": "ok",
+    "stderr_tail": ""
+   },
+   "phaseC": {
+    "rc": 124,
+    "wall_s": 20.004,
+    "attempts": 1,
+    "status": "limit-exceeded (timeout 20 s)",
+    "stderr_tail": ""
+   },
+   "verdict_pass": false,
+   "verdict_errors": [
+    "frame count: actual=328 expected=354",
+    "frame indices: missing, duplicate or out of order",
+    "response budget records: missing",
+    "run count: starts=14 terminals=13 expected=15",
+    "status frame 115: result length=0 expected=16",
+    "segment run_i2c_r100: STATUS frame 330 missing",
+    "segment run_i2c_r400: STATUS frame 353 missing",
+    "segment run_i2c_r100: WAITEND missing",
+    "segment run_i2c_r400: WAITEND missing",
+    "pin probe p_i2c_r100: missing",
+    "pin probe p_i2c_r400: missing",
+    "simulator exited 124"
+   ],
+   "trace_vcd": {
+    "sha256": "99763a9456369096d4962629e0a374cfb244737467b8fd7277b285648a91309b",
+    "bytes": 454737
+   },
+   "match_status": "mismatch",
+   "recorded_line": "FAIL s1b-20261231 (22s): FAIL: ['status frame 115: result length=0 expected=16']",
+   "status": "limit-exceeded"
+  },
+  {
+   "seed": "s1b-20261233",
+   "outdir": "/home/dev/protocol-emulator-asic-qwen/evidence/G5/g501-adversarial-seeded-2026-11-19/g501-first-failure-repro-2026-12-04/attempt-1/s1b-20261233",
+   "original_scenario_sha256": "c9e2b7ed6f5fcdc54e4ccf350fd9dc14e63c4762d9ebbcc913b5f5c7711d0ae8",
+   "sha_verified": true,
+   "phaseA": "ok",
+   "phaseB": {
+    "rc": 0,
+    "wall_s": 0.251,
+    "attempts": 1,
+    "status": "ok",
+    "stderr_tail": ""
+   },
+   "phaseC": {
+    "rc": 124,
+    "wall_s": 20.005,
+    "attempts": 1,
+    "status": "limit-exceeded (timeout 20 s)",
+    "stderr_tail": ""
+   },
+   "verdict_pass": false,
+   "verdict_errors": [
+    "frame count: actual=328 expected=354",
+    "frame indices: missing, duplicate or out of order",
+    "response budget records: missing",
+    "run count: starts=14 terminals=13 expected=15",
+    "status frame 287: result length=0 expected=16",
+    "segment run_i2c_r100: STATUS frame 330 missing",
+    "segment run_i2c_r400: STATUS frame 353 missing",
+    "segment run_i2c_r100: WAITEND missing",
+    "segment run_i2c_r400: WAITEND missing",
+    "pin probe p_i2c_r100: missing",
+    "pin probe p_i2c_r400: missing",
+    "simulator exited 124"
+   ],
+   "trace_vcd": {
+    "sha256": "cc6d3f5910a857d89722b79009d2a9e3bd3bb115c7c92c258ddd5995321d7adf",
+    "bytes": 455067
+   },
+   "match_status": "mismatch",
+   "recorded_line": "FAIL s1b-20261233 (22s): FAIL: ['status frame 287: result length=0 expected=16']",
+   "status": "limit-exceeded"
+  },
+  {
+   "seed": "s1b-20261234",
+   "outdir": "/home/dev/protocol-emulator-asic-qwen/evidence/G5/g501-adversarial-seeded-2026-11-19/g501-first-failure-repro-2026-12-04/attempt-1/s1b-20261234",
+   "original_scenario_sha256": "a46ef726e4943daf35d8b39b6a56db75a16e769693e8ca6ef49a88b658409947",
+   "sha_verified": true,
+   "phaseA": "ok",
+   "phaseB": {
+    "rc": 0,
+    "wall_s": 0.257,
+    "attempts": 1,
+    "status": "ok",
+    "stderr_tail": ""
+   },
+   "phaseC": {
+    "rc": 124,
+    "wall_s": 20.004,
+    "attempts": 1,
+    "status": "limit-exceeded (timeout 20 s)",
+    "stderr_tail": ""
+   },
+   "verdict_pass": false,
+   "verdict_errors": [
+    "frame count: actual=306 expected=354",
+    "frame indices: missing, duplicate or out of order",
+    "response budget records: missing",
+    "run count: starts=14 terminals=13 expected=15",
+    "reset witnesses: missing or unexpected",
+    "status frame 331: missing",
+    "segment run_i2c_r100: STATUS frame 308 missing",
+    "segment rerun_14: STATUS frame 353 missing",
+    "segment run_i2c_r100: WAITEND missing",
+    "segment rerun_14: WAITEND missing",
+    "pin probe p_i2c_r100: missing",
+    "pin probe p_i2c_r400: missing",
+    "pin probe p_i2c_r400: missing",
+    "simulator exited 124"
+   ],
+   "trace_vcd": {
+    "sha256": "565fb90ae0d52974610323bae50ed4114282361083de1f7da909a65ba4878a92",
+    "bytes": 437497
+   },
+   "match_status": "mismatch",
+   "recorded_line": "FAIL s1b-20261234 (23s): FAIL: ['status frame 331: result length=0 expected=16']",
+   "status": "limit-exceeded"
+  },
+  {
+   "seed": "s1b-20261236",
+   "outdir": "/home/dev/protocol-emulator-asic-qwen/evidence/G5/g501-adversarial-seeded-2026-11-19/g501-first-failure-repro-2026-12-04/attempt-1/s1b-20261236",
+   "original_scenario_sha256": "913c5c8e2be6733befe2f0967e85ed3a29cfb1cc17a40b046d40ef09fdb2d9c7",
+   "sha_verified": true,
+   "phaseA": "ok",
+   "phaseB": {
+    "rc": 0,
+    "wall_s": 0.254,
+    "attempts": 1,
+    "status": "ok",
+    "stderr_tail": ""
+   },
+   "phaseC": {
+    "rc": 124,
+    "wall_s": 20.004,
+    "attempts": 1,
+    "status": "limit-exceeded (timeout 20 s)",
+    "stderr_tail": ""
+   },
+   "verdict_pass": false,
+   "verdict_errors": [
+    "frame count: actual=328 expected=354",
+    "frame indices: missing, duplicate or out of order",
+    "response budget records: missing",
+    "run count: starts=14 terminals=13 expected=15",
+    "status frame 46: result length=0 expected=16",
+    "segment run_i2c_r100: STATUS frame 330 missing",
+    "segment run_i2c_r400: STATUS frame 353 missing",
+    "segment run_i2c_r100: WAITEND missing",
+    "segment run_i2c_r400: WAITEND missing",
+    "pin probe p_i2c_r100: missing",
+    "pin probe p_i2c_r400: missing",
+    "simulator exited 124"
+   ],
+   "trace_vcd": {
+    "sha256": "b3da1777ee99aeb7c81c616130759b333c35b3a5ce409740b2a52a7a35627187",
+    "bytes": 452421
+   },
+   "match_status": "mismatch",
+   "recorded_line": "FAIL s1b-20261236 (22s): FAIL: ['status frame 46: result length=0 expected=16']",
+   "status": "limit-exceeded"
+  },
+  {
+   "seed": "s1b-20261238",
+   "outdir": "/home/dev/protocol-emulator-asic-qwen/evidence/G5/g501-adversarial-seeded-2026-11-19/g501-first-failure-repro-2026-12-04/attempt-1/s1b-20261238",
+   "original_scenario_sha256": "15f375eeb2e75d6d23fcea91de74b7105e1f0839d900cd6253227a5b770c9fc2",
+   "sha_verified": true,
+   "phaseA": "ok",
+   "phaseB": {
+    "rc": 0,
+    "wall_s": 0.267,
+    "attempts": 1,
+    "status": "ok",
+    "stderr_tail": ""
+   },
+   "phaseC": {
+    "rc": 124,
+    "wall_s": 20.004,
+    "attempts": 1,
+    "status": "limit-exceeded (timeout 20 s)",
+    "stderr_tail": ""
+   },
+   "verdict_pass": false,
+   "verdict_errors": [
+    "frame count: actual=328 expected=354",
+    "frame 242 status: actual=0b expected=00",
+    "frame 244 status: actual=0b expected=0d",
+    "frame indices: missing, duplicate or out of order",
+    "response budget records: missing",
+    "run count: starts=15 terminals=13 expected=15",
+    "status frame 247: result length=0 expected=16",
+    "segment run_i2c_r100: STATUS frame 330 missing",
+    "segment run_i2c_r400: STATUS frame 353 missing",
+    "segment run_i2c_r100: WAITEND missing",
+    "segment run_i2c_r400: WAITEND missing",
+    "pin probe p_i2c_r100: missing",
+    "pin probe p_i2c_r400: missing",
+    "simulator exited 124"
+   ],
+   "trace_vcd": {
+    "sha256": "efbdc94c0219878b100b8c6cc7e6fb9cf404ebd8e9f81177969735a660920314",
+    "bytes": 452291
+   },
+   "match_status": "mismatch",
+   "recorded_line": "FAIL s1b-20261238 (21s): FAIL: ['frame 242 status: actual=0b expected=00', 'frame 244 status: actual=0b expected=0d', 'run count: starts=16 terminals=15 expected=15', 'status frame 247: result length=0 expected=16']",
+   "status": "limit-exceeded"
+  },
+  {
+   "seed": "s1b-20261239",
+   "outdir": "/home/dev/protocol-emulator-asic-qwen/evidence/G5/g501-adversarial-seeded-2026-11-19/g501-first-failure-repro-2026-12-04/attempt-1/s1b-20261239",
+   "original_scenario_sha256": "3b8153fd4fc2fececafd9d42a326214b3db7c841102c225ac534c4d7425ad7d5",
+   "sha_verified": true,
+   "phaseA": "ok",
+   "phaseB": {
+    "rc": 0,
+    "wall_s": 0.252,
+    "attempts": 1,
+    "status": "ok",
+    "stderr_tail": ""
+   },
+   "phaseC": {
+    "rc": 124,
+    "wall_s": 20.004,
+    "attempts": 1,
+    "status": "limit-exceeded (timeout 20 s)",
+    "stderr_tail": ""
+   },
+   "verdict_pass": false,
+   "verdict_errors": [
+    "frame count: actual=328 expected=354",
+    "frame indices: missing, duplicate or out of order",
+    "response budget records: missing",
+    "run count: starts=14 terminals=13 expected=15",
+    "status frame 115: result length=0 expected=16",
+    "segment run_i2c_r100: STATUS frame 330 missing",
+    "segment run_i2c_r400: STATUS frame 353 missing",
+    "segment run_i2c_r100: WAITEND missing",
+    "segment run_i2c_r400: WAITEND missing",
+    "pin probe p_i2c_r100: missing",
+    "pin probe p_i2c_r400: missing",
+    "simulator exited 124"
+   ],
+   "trace_vcd": {
+    "sha256": "ee80f0195663d07d61a1098d5a11ed83ef1a70863e8247e25ed86cea946a0ce5",
+    "bytes": 455280
+   },
+   "match_status": "mismatch",
+   "recorded_line": "FAIL s1b-20261239 (22s): FAIL: ['status frame 115: result length=0 expected=16']",
+   "status": "limit-exceeded"
+  },
+  {
+   "seed": "s1b-20261240",
+   "outdir": "/home/dev/protocol-emulator-asic-qwen/evidence/G5/g501-adversarial-seeded-2026-11-19/g501-first-failure-repro-2026-12-04/attempt-1/s1b-20261240",
+   "original_scenario_sha256": "743e5dbf513a472c6a8441c9ecc01d92c2561deef6c1f02208077c7af36e4320",
+   "sha_verified": true,
+   "phaseA": "ok",
+   "phaseB": {
+    "rc": 0,
+    "wall_s": 0.245,
+    "attempts": 1,
+    "status": "ok",
+    "stderr_tail": ""
+   },
+   "phaseC": {
+    "rc": 124,
+    "wall_s": 20.004,
+    "attempts": 1,
+    "status": "limit-exceeded (timeout 20 s)",
+    "stderr_tail": ""
+   },
+   "verdict_pass": false,
+   "verdict_errors": [
+    "frame count: actual=328 expected=354",
+    "frame indices: missing, duplicate or out of order",
+    "response budget records: missing",
+    "run count: starts=14 terminals=13 expected=15",
+    "status frame 308: result length=0 expected=16",
+    "segment rerun_13: STATUS frame 330 missing",
+    "segment run_i2c_r400: STATUS frame 353 missing",
+    "segment rerun_13: WAITEND missing",
+    "segment run_i2c_r400: WAITEND missing",
+    "pin probe p_i2c_r400: missing",
+    "simulator exited 124"
+   ],
+   "trace_vcd": {
+    "sha256": "ecd67121642b3e963e2aff8c3164150d6848972ecc07604cc5ec610faca16d8d",
+    "bytes": 451848
+   },
+   "match_status": "mismatch",
+   "recorded_line": "FAIL s1b-20261240 (22s): FAIL: ['status frame 308: result length=0 expected=16']",
+   "status": "limit-exceeded"
+  },
+  {
+   "seed": "s1b-20261241",
+   "outdir": "/home/dev/protocol-emulator-asic-qwen/evidence/G5/g501-adversarial-seeded-2026-11-19/g501-first-failure-repro-2026-12-04/attempt-1/s1b-20261241",
+   "original_scenario_sha256": "616461dc991014e5794b6d55b75b06321d2b3f2ca06cf50dedb7c278d11f3b7a",
+   "sha_verified": true,
+   "phaseA": "ok",
+   "phaseB": {
+    "rc": 0,
+    "wall_s": 0.271,
+    "attempts": 1,
+    "status": "ok",
+    "stderr_tail": ""
+   },
+   "phaseC": {
+    "rc": 124,
+    "wall_s": 20.004,
+    "attempts": 1,
+    "status": "limit-exceeded (timeout 20 s)",
+    "stderr_tail": ""
+   },
+   "verdict_pass": false,
+   "verdict_errors": [
+    "frame count: actual=328 expected=354",
+    "frame 223 status: actual=00 expected=04",
+    "frame indices: missing, duplicate or out of order",
+    "response budget records: missing",
+    "run count: starts=14 terminals=13 expected=15",
+    "status frame 228: result length=0 expected=16",
+    "segment run_i2c_r100: STATUS frame 330 missing",
+    "segment run_i2c_r400: STATUS frame 353 missing",
+    "segment run_i2c_r100: WAITEND missing",
+    "segment run_i2c_r400: WAITEND missing",
+    "pin probe p_i2c_r100: missing",
+    "pin probe p_i2c_r400: missing",
+    "simulator exited 124"
+   ],
+   "trace_vcd": {
+    "sha256": "887ce39035d5a8b32687b28e51c9dac02e8f6de5e0912d6b42641a327e250e05",
+    "bytes": 447488
+   },
+   "match_status": "mismatch",
+   "recorded_line": "FAIL s1b-20261241 (21s): FAIL: ['frame 223 status: actual=00 expected=04', 'status frame 228: result length=0 expected=16']",
+   "status": "limit-exceeded"
+  }
+ ],
+ "finished_utc": "2026-12-05T02:01:19.570633+00:00"
+}
