@@ -2,6 +2,8 @@
 
 **Status: PROVISIONAL decision-support analysis, records-only.** This is NOT an approval to run checks, install, re-freeze, or change the baseline. B17 `57c21a7` remains frozen; D07-v2 remains uninstalled. The D07-v2 CASE 3 PASS is **counter-deposit wrapper-simulation evidence** (not a full elapsed-watchdog run); the B17 CASE 3 FAIL still stands. Prepared to inform the owner's baseline disposition decision (the immediate blocker for G5.04 Gap B closure). The owner's decision and fresh bounded grants are required before any "must repeat" item is executed. The combined+stretch image design, further HDL, waiver/install/re-freeze, and public disclosure are **not** approved under the closed check grant.
 
+> **Erratum (2026-12-05, records-only):** `erratum-2026-12-05.md` (companion) supersedes five specific rows/claims in this checklist — section 2 (g2_record_fetch / `invalidate_session` re-arm), the G5.01 + G5.02 rows, the Gap A LIMITABS row, the Gap B / Gap D / Gap C rows, the G4.06 row, and section 8 (carry-forward) — per the advisor's verified corrections. The dated text below is **preserved, not rewritten**; read the erratum before relying on those rows.
+
 ## 1. Exact source / fixture pins
 
 | file | B17 sha256 | D07-v2 sha256 | changed |
