@@ -191,3 +191,19 @@ edge expiry verified exact (this report), corrections C1–C3 above; NACK recove
 combined/stretch timing, and electrical/pad timing still open under Gap A; see
 `PROJECT_CONTEXT.md` 2026-12-05 checkpoint (tip `9683574`) and the dated smoke handoff
 pointer in `docs/g5-worker-handoff.md`.
+
+**C4 — retained v1 GA3 capture lineage qualified (2026-12-05, advisor disposition).**
+The **retained v1 GA3 capture bytes must not be called first-attempt**. The first fault
+value is as reported (`WAITEND … ticks=556 … reason=0x13`), but because at least two v1
+GA3 native rc0 executions ran in **reused paths** before the captures were pinned (C2),
+the retained v1 GA3 capture's lineage is **later/unverified**: it is preserved as the
+superseded negative record in `measurement-v1-wcfg-superseded/`, not as a first-attempt
+artifact. The v2 GA3/GA4 captures under `measurement/` remain the qualified evidence of
+record. No files deleted; no re-execution.
+
+**Routing pointer update (2026-12-05):** the pointer above referenced tip `9683574`;
+current routing is the 2026-12-05 checkpoint in `PROJECT_CONTEXT.md` (post Gap B
+disposition; corrections C1–C4 here). Gap B: executed, CASE 3 physical-STOP-priority
+FAIL on B17, **disposition recorded as not approved — Gap B open without waiver,
+baseline decision routed to the owner** (see
+`evidence/G5/g504-sensitivity-2026-11-21/watchdog-collision-b17-2026-12-05/report.md`).

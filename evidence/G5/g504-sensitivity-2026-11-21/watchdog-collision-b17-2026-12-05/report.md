@@ -94,3 +94,36 @@ routes to the owner/advisor; nothing is adapted within this grant.
 - `attempt-1/compile.log` (empty), `attempt-1/case{0,1,2,3}.log` (verbatim first logs),
   `attempt-1/run-record.json` (rc, durations, log digests, bench verdicts).
 - CASE 3 failure preserved as-is; no retry performed (grant rule).
+
+## Disposition (2026-12-05, advisor review — appended; no new execution)
+
+**Not approved:** CASE 4, retries, a waiver, a patch/install/re-freeze, or candidate
+substitution under the spent bounded grant. CASE 4 would add a pre-deadline control but
+cannot resolve the sampled physical STOP priority failure, so it does not dispose of the
+CASE 3 result.
+
+**Advisor verification of this evidence (2026-12-05):** 7/7 frozen sources and the
+unchanged bench; all 22 embedded frame CRCs and the 256-byte image CRC; the committed
+first logs; and the CASE 3 edge-level failure. The source sequence (host `core_stop`
+registered one cycle late; core STOP-first arbitration seeing `stop=0` at the deadline
+edge) explains the **core terminal result** (watchdog FAULT `0x10` latched; STOPPED
+`0x03` not reached). Do not infer a host wire STATUS result from it.
+
+**Records qualification (append-only; the earlier sections' wording is qualified, not
+rewritten):**
+- The OE=`00` readings (CASE 0, 2, 3) were **recorded at the bench's +1 ns sample** — a
+  sampled value, not a waveform observation and not a settled host STATUS/READ_RX
+  observation. The earlier "atomic terminal / atomic pin release" phrasing is the
+  characterization supported by that single sample, not by waveform-level or settled-host
+  evidence.
+- D07-v1 precedents are **candidate-only** evidence. The owner-adopted D07-v2 is also
+  **uninstalled**, and its other controls do not establish this exact collision.
+- Tree state: the compiled `watchdog.vvp` was committed in `eeb5b4a` and untracked in
+  `c4446bd`; it remains on disk locally, **untracked**, digest-matched to the recorded
+  `eeb1c73d…` — i.e., **not absent from history** (present at `eeb5b4a`); tracked paths
+  are otherwise clean.
+
+**Status:** Gap B remains **open without waiver**. The baseline decision (how the frozen
+B17 deadline-edge physical-STOP result is to be handled — e.g., candidate install vs
+re-freeze vs scope decision) is **routed to the owner**; no further action under the
+spent grant. No files deleted; no push.

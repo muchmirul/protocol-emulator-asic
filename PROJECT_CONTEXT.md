@@ -1,5 +1,23 @@
 # Current project context
 
+## 2026-12-05 — Current checkpoint — Gap B disposition recorded (NOT approved; Gap B open without waiver; baseline decision routed to owner); records qualifications applied
+
+**Supersedes the checkpoint below as the latest state** (all prior records unchanged; navigation only).
+
+**Authority:** advisor `fpga chip js` disposition (2026-12-05) after the Gap B B17 collision check (`eeb5b4a` + `c4446bd`) and the Gap A corrections (`31239a4`). Records-only turn: no new runs, no deletion, no push.
+
+**Gap B disposition (recorded):** **NOT approved** — CASE 4, retries, a waiver, a patch/install/re-freeze, or candidate substitution under the spent bounded grant. CASE 4 would add a pre-deadline control but cannot resolve the sampled physical STOP priority failure. Advisor verified: 7/7 frozen sources, unchanged bench, all 22 embedded frame CRCs + the 256-byte image CRC, committed first logs, CASE 3 edge-level failure. The source sequence explains the **core terminal result**; **no host wire STATUS result may be inferred** from it. D07-v1 precedents are candidate-only; D07-v2 (owner-adopted) is uninstalled and its other controls do not establish this exact collision. **Gap B remains open without waiver; the baseline decision is routed to the owner.**
+
+**Records qualifications (append-only; dated history preserved):** (1) Gap B OE=`00` readings are the bench's **+1 ns sample** — not a waveform or settled host STATUS/READ_RX observation (earlier "atomic terminal/pin release" phrasing qualified); (2) **tree state qualified**: tracked paths clean; the compiled `watchdog.vvp` is **untracked** in the current tree (on disk, digest-matched `eeb1c73d…`) and **not absent from history** (present at `eeb5b4a`, untracked in `c4446bd`); (3) Gap A **C4**: the retained v1 GA3 capture bytes are **not first-attempt** (first fault value as reported `0x13 @ ticks=556`; retained capture lineage later/unverified due to path reuse per C2) — preserved as the superseded negative record; v2 GA3/GA4 captures remain the qualified evidence of record.
+
+**Notion:** the advisor's G5 stage routing note was already appended and read back — **not duplicated**; one short G5.04 task-page note records the disposition + qualifications (appended + readback-verified).
+
+**State by workstream (unchanged except as above):** Gap A per-wait 22,000-edge expiry remains verified exact (NACK/combined/pad open); Gap C/D COMPLETE with qualification; G5.01 repro closed out with the NOT-approved diagnostic (REJECT stands); G5.02 candidate uninstalled; G5.03 open (TX16 deferred); G5.05 open; G5.06/G5.07 blocked; G6 execution held pending separate grant; G7.06 held.
+
+**Tip at writing:** `77a3afe` (tracked paths clean; the local `attempt-1/build/watchdog.vvp` untracked, digest-matched, present in history at `eeb5b4a`). Baseline B17 `57c21a7` unchanged; public branch `e51c321` unchanged; local-only, no push.
+
+**Next:** (1) **owner decision on the B17 baseline disposition** (candidate install vs re-freeze vs scope decision for the deadline-edge physical-STOP failure); (2) Gap A NACK/combined/pad open; (3) G5.06/G5.07 blocked until G5.02–G5.05 dispositions are acceptable; (4) G6 and G7.06 held. No further native execution under any current authorization.
+
 ## 2026-12-05 — Current checkpoint — G5.04 Gap B near-deadline collision check executed on B17 (CASE 0–2 PASS, CASE 3 STOP-priority FAIL, CASE 4 not run); Gap A corrections C1–C3 recorded
 
 **Supersedes the checkpoint below as the latest state** (the decision table, the reviewer REJECT, all gate statuses, and every prior record are unchanged; this is navigation, not a rewrite of dated entries).
