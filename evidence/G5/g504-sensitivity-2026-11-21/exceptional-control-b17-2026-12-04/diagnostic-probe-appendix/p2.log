@@ -1,0 +1,15 @@
+PROBE: reached RUN: uo=50 oe=01 state=5 running=1
+PROBE (a) stopped clock, RUN OE=01 uo=50
+PROBE (a) t+1ns after rst_n=0, clock stopped: OE=01 out=01 uo=00
+PROBE (a) t+500ns: OE=01 out=01 uo=00
+PROBE (a) t+1000ns: OE=01 out=01 uo=00
+PROBE (a) after reset release+6 edges: OE=01 uo=50 state=5
+PROBE (b) reached RUN: uo=50 oe=01
+PROBE (b) t+1ns after ena=0, clock stopped: OE=01 out=01 uo=00
+PROBE (b) t+1000ns: OE=01 out=01 uo=00
+PROBE (b) after reselect+6 edges (no reset): OE=01 uo=50 state=5 running=1
+PROBE (c) reached RUN: uo=50 oe=01
+PROBE (c) t+1ns after STOP high, before edge: OE=01 uo=40
+PROBE (c) at edge 1 after STOP: OE=01 uo=40 state=7 reason=00 partial=1
+PROBE (c) at edge 2 after STOP: OE=00 uo=00 state=7 reason=03
+/tmp/b17-diag-probe/probe2.sv:156: $finish called at 195526000 (1ps)
