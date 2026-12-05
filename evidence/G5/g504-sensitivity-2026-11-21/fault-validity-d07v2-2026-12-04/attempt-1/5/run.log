@@ -1,0 +1,54 @@
+VCD info: dumpfile bounds_5.vcd opened for output.
+CASE id=5 len=32 entry=0 image_crc=deb0
+REQUEST empty 01 00 3e 2e
+REPLY empty 81 10 00 01 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 6c a5
+STATUS empty bits=00000000000000000000000000000001 state=1 flags=0 reason=00 sticky=00 declared=0 accepted=0 ticks=0 exec_valid=0 loaded=0 host_valid=0
+REQUEST begin 10 0d 28 c1 01 20 00 00 00 b0 de 01 00 00 00 56 ab
+REPLY begin 90 00 00 a5 b4
+REQUEST write 11 12 00 00 00 00 00 00 00 00 00 00 00 00 00 60 00 80 20 01 5b 00
+REPLY write 91 00 00 95 83
+REQUEST write 11 12 10 00 00 00 00 00 00 00 00 00 00 00 00 04 00 80 1a 01 20 88
+REPLY write 91 00 00 95 83
+REQUEST commit 12 00 1e 78
+REPLY commit 92 00 00 c5 da
+REQUEST sealed 01 00 3e 2e
+REPLY sealed 81 10 00 13 00 00 00 02 00 02 00 00 00 00 00 00 00 00 00 6f 1e
+STATUS sealed bits=00000000000000000002000200000013 state=3 flags=1 reason=00 sticky=00 declared=32 accepted=32 ticks=0 exec_valid=0 loaded=32 host_valid=1
+REQUEST arm 20 02 00 00 ee dd
+REPLY arm a0 00 00 00 71
+REQUEST start 21 02 c3 3c 82 1f
+REPLY start a1 00 00 30 46
+RUN cycle=347 level=1
+READ cycle=349 issued=1 addr=00
+READ cycle=350 issued=1 addr=01
+READ cycle=351 issued=1 addr=02
+READ cycle=352 issued=1 addr=03
+READ cycle=353 issued=1 addr=04
+READ cycle=354 issued=1 addr=05
+READ cycle=355 issued=1 addr=06
+READ cycle=356 issued=1 addr=07
+READ cycle=357 issued=1 addr=08
+READ cycle=358 issued=1 addr=09
+READ cycle=359 issued=1 addr=0a
+READ cycle=360 issued=1 addr=0b
+READ cycle=361 issued=1 addr=0c
+READ cycle=362 issued=1 addr=0d
+READ cycle=363 issued=1 addr=0e
+READ cycle=364 issued=1 addr=0f
+HELD pc=00 bounds=1 reject=1 reason=14 gpio=1 fire=0 pin_fire=0 reg_oe=00 reg_value=00
+RUN cycle=366 level=0
+REQUEST settled 01 00 3e 2e
+REPLY settled 81 10 00 88 40 01 00 00 00 02 00 00 00 13 00 00 00 00 00 3a 4f
+STATUS settled bits=00000000001300000002000000014088 state=8 flags=8 reason=14 sticky=00 declared=0 accepted=32 ticks=19 exec_valid=0 loaded=32 host_valid=0
+SUMMARY case=5 reads=16 drive_cycles=0 run_cycles=19 run=0 oe=00 out=00
+REQUEST denied_start 21 02 c3 3c 82 1f
+REPLY denied_start a1 00 04 b4 06
+REQUEST after_denial 01 00 3e 2e
+REPLY after_denial 81 10 00 c8 40 41 00 00 00 02 00 00 00 13 00 00 00 00 00 ad e8
+STATUS after_denial bits=000000000013000000020000004140c8 state=8 flags=c reason=14 sticky=04 declared=0 accepted=32 ticks=19 exec_valid=0 loaded=32 host_valid=0
+REQUEST recover 02 00 6d 7b
+REPLY recover 82 00 00 a6 99
+REQUEST recovered 01 00 3e 2e
+REPLY recovered 81 10 00 01 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 6c a5
+STATUS recovered bits=00000000000000000000000000000001 state=1 flags=0 reason=00 sticky=00 declared=0 accepted=0 ticks=0 exec_valid=0 loaded=0 host_valid=0
+/home/dev/protocol-emulator-asic-qwen/evidence/G5/g504-sensitivity-2026-11-21/integrated-row-bounds/bounds_tb.sv:160: $finish called at 33176000 (1ps)

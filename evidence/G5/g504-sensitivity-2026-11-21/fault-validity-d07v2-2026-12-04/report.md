@@ -1,0 +1,11 @@
+# G5.04 Gap C — validity flags on execution FAULT (REQ-013/014): D07-v2 candidate validation (2026-12-04)
+
+**Status: the exact outstanding acceptance check is SATISFIED on the separately identified candidate revision (D07-v2, `ffe5f64`, candidate-only). The B17 defect stands unchanged; install is an owner decision.**
+
+- **Authority:** owner "solve it" (2026-12-04). Candidate validation only — no install into B17, no re-freeze; baseline `57c21a7` unchanged.
+- **Check (per the disposition record, "Exact outstanding acceptance check"):** clear **both** validity flags on execution FAULT (preserving reason + completed RX prefix), on a **separately authorized revision**.
+- **Method:** the exact independent oracle of the frozen-B17 run (`../integrated-row-bounds/`: `bounds_tb.sv` bench + `check.py` wire-decoding oracle; 5 directed cases 0, 1, 3, 4, 5) re-run against the 7 hash-verified D07-v2 sources (`candidates/d07-v2/src`, hashes verified against `d07-candidate-v2/reset-stop-switching/controls/captures/results.json`). Envelope: 20 s / 512 MiB per native invocation (RLIMIT_AS + timeout) + shared nonblocking `evidence/G5/native.lock` per invocation (driver `run_d07v2.py`; provenance in `attempt-1/provenance.json`).
+- **Result:** all 5 cases native exit 0; independent oracle: 5 directed observations match (states, reasons, held edges, RX prefix, run ticks); **FAULT invalidation: case 3 = True, case 5 = True** — both validity flags clear on execution FAULT (reason 20, partial RX prefix and accepted length preserved); `check.py --require-invalidate` rc 0.
+- **B17 (unchanged, cited):** the same oracle on frozen B17 records `fault_revokes_permissions = False` on both FAULT cases (both flags remain set) — the documented defect stands (`../integrated-row-bounds/report.md` + `captures/*/results.json`).
+- **Disposition implication:** Gap C now has a validated fix path (D07-v2, candidate-only). Closing the gap requires the owner decision to install D07-v2 into the baseline and re-freeze (not authorized here; not performed).
+- **Reviewer:** AGENT SELF-REVIEW (qwen session) — disclosed per D05 closure rule; named independent checker: `../integrated-row-bounds/check.py` (unchanged).
