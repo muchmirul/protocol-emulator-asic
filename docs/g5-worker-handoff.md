@@ -22,7 +22,20 @@ The single G5.01 `h4-arm-noimg` smoke is **complete** (attempt-1 PASS; receipt [
 > G5.04 gap-check "solve it" scope is in force; no further native execution without new
 > owner authorization.
 
-## Next action
+> **Routing pointer (2026-12-05, added later — supersedes the smoke-owner routing below and the
+> `9683574`/`eeb5b4a` checkpoint above; dated text unchanged):** the G5.01 first smoke was run
+> (attempt-1 PASS) and the G5.04 gap checks executed under the owner's 2026-12-05 grant
+> (commits `c8a82c3`/`daac304`): **D07-v2 CASE 3 PASS** (evidence for the baseline decision, not an
+> install/re-freeze/acceptance), Gap A legal NACK recovery covered by existing B17 wire-oracle
+> evidence (cited, not re-run), Gap A combined+stretch **blocked** (attempt not spent, open), Gap B
+> executed on B17 (CASE 3 STOP-priority FAIL) with disposition **NOT approved** (open without
+> waiver). The one-time execution grant is spent; no further native execution, baseline change,
+> or combined+stretch image design without new owner authorization. The owner's next actions are
+> (1) the B17 baseline disposition and (2) the Gap A combined+stretch scope. Current routing:
+> [PROJECT_CONTEXT.md](../PROJECT_CONTEXT.md) (tip `daac304`) and the [D07-v2 requalification
+> checklist (provisional)](../evidence/G5/g504-sensitivity-2026-11-21/d07v2-requalification-checklist-2026-12-05/report.md).
+
+## Next action *(superseded — see the 2026-12-05 routing pointer above: the smoke was run PASS and the G5.04 gap checks executed under the owner's grant; the owner's next actions are the B17 baseline disposition + Gap A combined+stretch scope)*
 
 **The owner runs the first smoke test; the worker does not run or dispatch it.**
 Use the existing G5.01 [`h4-arm-noimg.json`](../evidence/G5/g501-adversarial-seeded-2026-11-19/scenarios/h4-arm-noimg.json)

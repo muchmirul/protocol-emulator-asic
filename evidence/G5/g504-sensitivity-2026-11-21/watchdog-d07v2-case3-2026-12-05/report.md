@@ -48,6 +48,17 @@ CASE 3 is the deadline-edge STOP-priority collision: the host asserts STOP one t
 
 This is a wrapper-simulation result on the candidate sources. It does not establish electrical/pad timing, full elapsed-watchdog reachability, or any other Gap B case (CASE 0/1/2/4 were not run under this grant).
 
+### Mechanism qualification (2026-12-05, advisor review — append-only)
+
+The sentence above ("D07-v2's host/core correctly register and arbitrate STOP so STOP wins the collision") is imprecise and is qualified here; the original attempt, first log, and PASS result are retained unchanged.
+
+Exact D07-v2 mechanism (source audit of `candidates/d07-v2/src/`):
+- The host does **not** register `core_stop` earlier. It drives the core `.stop` input **directly** from the raw wire signal: `g303_nibble_host.sv:69` `wire wire_stop = ui_in[6];` → `:160` `g2_c128 ... .stop(wire_stop)`. The B17 `A_STOP` action and the one-cycle-late `core_stop` register path are **removed** in D07-v2, so the core sees `stop=1` combinationally at the same edge (no host-side registration delay).
+- `stop_sampled` (`g303_nibble_host.sv:92-93`, `always @(posedge clk) stop_sampled <= up && wire_stop;`) is a **separate** register used only to gate the host handshake `rvalid`/`hready` (`:141`, `:143`); it is **not** the core `.stop` path.
+- The controller rework in `g2_c128.sv` also contributes: `if(running) run_ticks<=Now[20:0]` (the final sampled RUN edge counts toward elapsed cycles, even on STOP); the `if(stop)` branch now sets `done<=0;fault<=0;reason<=8'h03` unconditionally (no fault guard); and a new `framed_stop` branch. Together these make STOP win over the coincident watchdog fault at the deadline edge.
+
+Corrected attribution: D07-v2 resolves the CASE 3 collision by (a) driving the core `.stop` combinationally from `wire_stop` (no late `core_stop` register) and (b) reworking the `g2_c128.sv` STOP/fault priority — **not** by "registering core_stop earlier." The B17 FAIL attribution (host registered `core_stop` one cycle late) remains accurate for B17. No new native execution; the attempt and first log are unchanged.
+
 ## Disposition and limits
 
 - **PASS is evidence for the owner's baseline disposition decision** (keep B17 with a documented limitation vs. move the baseline to a D07 candidate), not permission to act on it.

@@ -1,5 +1,23 @@
 # Current project context
 
+## 2026-12-05 — Records-only follow-up — D07-v2 mechanism attribution corrected (append-only) + D07-v2 requalification checklist (provisional) + navigation supersession
+
+**Supersedes the checkpoint below as the latest state** (all prior records, the D07-v2 CASE 3 PASS, the Gap A disposition, and the decision table unchanged; navigation + correction only).
+
+**Authority:** advisor `fpga chip js` records-coordination (2026-12-05): continue the checks-to-repeat analysis (records only; **NOT** approval to run checks or change the baseline); correct the D07-v2 mechanism attribution (append a qualification, retain the original); mark older in-flight/not-started/smoke-owner routing as superseded (point to `c8a82c3`/`daac304` + `PROJECT_CONTEXT`; keep dated history). The advisor owns the Notion G5 stage + Progression pointers; the G5.04 task note already matches (not duplicated).
+
+**Mechanism correction (append-only):** the D07-v2 CASE 3 report/provenance/work-log described the candidate as "registering `core_stop` in time/earlier," which is inaccurate. Corrected: D07-v2 drives the core `.stop` input **directly** from `wire_stop = ui_in[6]` (`g303_nibble_host.sv:69` → `:160 .stop(wire_stop)`, combinational); the B17 `A_STOP` action and one-cycle-late `core_stop` register path are removed. `stop_sampled` (`:92-93`) is a **separate** register gating only the host handshake `rvalid`/`hready` (`:141`/`:143`), not the core `.stop`. The `g2_c128.sv` STOP/fault-priority rework (`run_ticks` counts the final RUN edge even on STOP; the `stop` branch sets `reason=0x03` unconditionally; a new `framed_stop` branch) also makes STOP win at the deadline edge. The original attempt, first log (`5dd3bbd7…`), vvp digest (`a194e44f…`), and PASS result are **retained unchanged**. Qualifications appended to `watchdog-d07v2-case3-2026-12-05/report.md` + `provenance.json` (`mechanism_qualification` field) + a `docs/work-log.md` correction entry.
+
+**New artifact — D07-v2 requalification checklist (PROVISIONAL):** `evidence/G5/g504-sensitivity-2026-11-21/d07v2-requalification-checklist-2026-12-05/report.md`. Decision-support for the owner's baseline disposition decision: exact source/fixture pins (D07-v2 differs from B17 in exactly 3 of 7: `g2_c128.sv`/`g2_record_fetch.sv`/`g303_nibble_host.sv`; 4 + wrapper byte-identical; bench `e677c211…` unchanged), semantic change summary, carry-forward vs must-repeat per check (G5.01 149-case, G5.02 formal, G5.03, G5.04 all gaps, G4.05 budgets, G4.06 PPA), acceptance oracles, prerequisites, stop conditions, and the two decision paths (keep B17 vs move to D07-v2). **NOT an approval to run checks, install, re-freeze, or change the baseline.**
+
+**Navigation supersession (dated history kept):** `PROGRESS.md` intro tip updated to `daac304` + supersession note (gap checks now complete); `PROGRESS.md` G5.04 row "in progress"/"not started" marked superseded; `docs/g5-worker-handoff.md` smoke-owner routing marked superseded (new routing pointer → `PROJECT_CONTEXT` + requalification checklist, commits `c8a82c3`/`daac304`).
+
+**Execution boundary (unchanged):** no RTL, freeze, budget/capacity, waiver, gate, or publication change; D07-v2 **not installed**; B17 **frozen and unchanged**; no further native execution under any current authorization (the three-check grant is spent). The combined+stretch image design, further HDL, waiver/install/re-freeze, and public disclosure are **not** approved under the closed check grant. Local only, no push.
+
+**Tip:** this commit (local only, no push). Baseline B17 `57c21a7` unchanged; public branch `e51c321` unchanged.
+
+**Next:** (1) **owner decision on the B17 baseline disposition** — see the requalification checklist for what carries forward vs must repeat; (2) **Gap A combined+stretch scope** — future grant with the image design (or defer); (3) Gap A electrical/pad timing under G5.03; (4) G5.06/G5.07 blocked until G5.02–G5.05 dispositions are acceptable; (5) G6 and G7.06 held. No further native execution under any current authorization.
+
 ## 2026-12-05 — Current checkpoint — D07-v2 CASE 3 PASS (one bounded run, evidence for the baseline decision) + Gap A digital checks disposition (NACK covered by existing evidence; combined+stretch blocked)
 
 **Supersedes the checkpoint below as the latest state** (all prior records, gate statuses, and the decision table unchanged; navigation only).
