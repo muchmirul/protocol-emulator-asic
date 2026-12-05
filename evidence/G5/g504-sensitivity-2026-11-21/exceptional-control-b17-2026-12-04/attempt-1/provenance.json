@@ -1,0 +1,219 @@
+{
+ "task": "G5.04 Gap D exceptional control (REQ-008/015/019): split-oracle benches on frozen B17",
+ "authorization": "owner 'solve it' 2026-12-04; parent-scoped complete authority; D07-v2 candidate validation cited from recorded controls, not re-run",
+ "date_utc": "2026-12-05T01:36:06+00:00",
+ "attempt": "attempt-1 (first attempt per bench is the record; no retries)",
+ "repo_head_before_run": "309ce60e87a4831f987167e25bf842e72978dce9",
+ "benches": {
+  "source_dir": "/home/dev/protocol-emulator-asic-qwen/evidence/G5/d07-candidate-v1",
+  "sha256": {
+   "reset_tb.sv": "68f6a4f3a4bf79ba772238e29429bb036436bc992ddb854ad136dba8edbcf124",
+   "edge_tb.sv": "892840b1cb0baad7f71cade6a24e08086e3207c5705022b8d8c7de986282032f",
+   "stop_tb.sv": "5368a408f52f521d868748b3c397dffb1599f242781316950569c7f11bdb644c"
+  },
+  "recorded_reference": "evidence/G5/d07-candidate-v2/reset-stop-switching/controls/captures/results.json \"benches\" block",
+  "all_match_recorded": true
+ },
+ "b17_sources": {
+  "dir": "/home/dev/protocol-emulator-asic-qwen/evidence/G5/glasgow-c3-planning/spi-loopback/sim/rtl",
+  "freeze_manifest": "evidence/G4/g407-freeze-20261118/freeze-manifest.json",
+  "freeze_set": "rtl_and_reviewed_semantics",
+  "files": {
+   "g2_ac_pins.sv": {
+    "actual": "00c2aee19a1d8e23af1893825e36dc217cda977d7ff1d99c5d750587029d19f4",
+    "expected": "00c2aee19a1d8e23af1893825e36dc217cda977d7ff1d99c5d750587029d19f4",
+    "match": true
+   },
+   "g2_ac_scalar_decode.sv": {
+    "actual": "a7c3c95166c83d1dea9d067e2cadf1fdf7cc4369b8b5f895196ae9c62394b7e4",
+    "expected": "a7c3c95166c83d1dea9d067e2cadf1fdf7cc4369b8b5f895196ae9c62394b7e4",
+    "match": true
+   },
+   "g2_ac_serial_payload.sv": {
+    "actual": "647f631c7a39e278e787f81fd95ab49093946767b72924be250293c6135acf84",
+    "expected": "647f631c7a39e278e787f81fd95ab49093946767b72924be250293c6135acf84",
+    "match": true
+   },
+   "g2_c128.sv": {
+    "actual": "1ff81bd578b7334f0573c4c83f8de8d17367d7932b4acc80924ac247ee89a253",
+    "expected": "1ff81bd578b7334f0573c4c83f8de8d17367d7932b4acc80924ac247ee89a253",
+    "match": true
+   },
+   "g2_record_fetch.sv": {
+    "actual": "197b805d23d834724d05fde53a02679e79c5635fc63e7b20d31e87be57815150",
+    "expected": "197b805d23d834724d05fde53a02679e79c5635fc63e7b20d31e87be57815150",
+    "match": true
+   },
+   "g303_nibble_host.sv": {
+    "actual": "5d9b29037c153e718d553506e7579ceac16d752f86402f229dcf5d8472181e10",
+    "expected": "5d9b29037c153e718d553506e7579ceac16d752f86402f229dcf5d8472181e10",
+    "match": true
+   },
+   "tt_um_g3_c128_256.v": {
+    "actual": "d205a9e07bcdcb10cbcb5b8ca8a1858bf57e0c98105be934d1c06a2e6b26a751",
+    "expected": "d205a9e07bcdcb10cbcb5b8ca8a1858bf57e0c98105be934d1c06a2e6b26a751",
+    "match": true
+   }
+  },
+  "all_match_freeze_manifest": true,
+  "verified": "re-hashed read-only immediately before compile (pattern: integrated-row-bounds/run.py)"
+ },
+ "envelope": {
+  "pattern": "( flock -n 9 || exit 75; ulimit -v 524288; timeout -k 5 20 <command> ) 9>evidence/G5/native.lock 1><log> 2><stderr> (cd repo root)",
+  "lock": "evidence/G5/native.lock",
+  "timeout_s": 20,
+  "kill_after_s": 5,
+  "vmem_kib": 524288,
+  "flock_busy_policy": "exit 75 -> wait 5 s and retry, bounded 120 s per phase",
+  "limit_exceeded_policy": "record \"limit exceeded\" for that bench, no retry, continue with others",
+  "precedent": "evidence/G5/g501-adversarial-seeded-2026-11-19/smoke-2026-12-04/attempt-1/envelope.json"
+ },
+ "tools": {
+  "iverilog": "Icarus Verilog version 12.0 (stable) ()",
+  "iverilog_path": "/home/dev/.local/bin/iverilog",
+  "vvp_path": "/home/dev/.local/bin/vvp"
+ },
+ "tests": {
+  "reset_tb": {
+   "compile": {
+    "argv": [
+     "iverilog",
+     "-g2012",
+     "-s",
+     "reset_tb",
+     "-o",
+     "/home/dev/protocol-emulator-asic-qwen/evidence/G5/g504-sensitivity-2026-11-21/exceptional-control-b17-2026-12-04/attempt-1/reset_tb.vvp",
+     "/home/dev/protocol-emulator-asic-qwen/evidence/G5/d07-candidate-v1/reset_tb.sv",
+     "/home/dev/protocol-emulator-asic-qwen/evidence/G5/glasgow-c3-planning/spi-loopback/sim/rtl/g2_ac_pins.sv",
+     "/home/dev/protocol-emulator-asic-qwen/evidence/G5/glasgow-c3-planning/spi-loopback/sim/rtl/g2_ac_scalar_decode.sv",
+     "/home/dev/protocol-emulator-asic-qwen/evidence/G5/glasgow-c3-planning/spi-loopback/sim/rtl/g2_ac_serial_payload.sv",
+     "/home/dev/protocol-emulator-asic-qwen/evidence/G5/glasgow-c3-planning/spi-loopback/sim/rtl/g2_c128.sv",
+     "/home/dev/protocol-emulator-asic-qwen/evidence/G5/glasgow-c3-planning/spi-loopback/sim/rtl/g2_record_fetch.sv",
+     "/home/dev/protocol-emulator-asic-qwen/evidence/G5/glasgow-c3-planning/spi-loopback/sim/rtl/g303_nibble_host.sv",
+     "/home/dev/protocol-emulator-asic-qwen/evidence/G5/glasgow-c3-planning/spi-loopback/sim/rtl/tt_um_g3_c128_256.v"
+    ],
+    "exit": 0,
+    "attempts": [
+     {
+      "exit": 0,
+      "duration_s": 0.039
+     }
+    ],
+    "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+   },
+   "run": {
+    "argv": [
+     "vvp",
+     "/home/dev/protocol-emulator-asic-qwen/evidence/G5/g504-sensitivity-2026-11-21/exceptional-control-b17-2026-12-04/attempt-1/reset_tb.vvp"
+    ],
+    "exit": 1,
+    "attempts": [
+     {
+      "exit": 1,
+      "duration_s": 0.034
+     }
+    ],
+    "log_sha256": "8aefa5635c003c229953efce29fa3010a1221b27e3b5d361a406809b9f0a537b",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+   }
+  },
+  "edge_tb": {
+   "compile": {
+    "argv": [
+     "iverilog",
+     "-g2012",
+     "-s",
+     "edge_tb",
+     "-o",
+     "/home/dev/protocol-emulator-asic-qwen/evidence/G5/g504-sensitivity-2026-11-21/exceptional-control-b17-2026-12-04/attempt-1/edge_tb.vvp",
+     "/home/dev/protocol-emulator-asic-qwen/evidence/G5/d07-candidate-v1/edge_tb.sv",
+     "/home/dev/protocol-emulator-asic-qwen/evidence/G5/glasgow-c3-planning/spi-loopback/sim/rtl/g2_ac_pins.sv",
+     "/home/dev/protocol-emulator-asic-qwen/evidence/G5/glasgow-c3-planning/spi-loopback/sim/rtl/g2_ac_scalar_decode.sv",
+     "/home/dev/protocol-emulator-asic-qwen/evidence/G5/glasgow-c3-planning/spi-loopback/sim/rtl/g2_ac_serial_payload.sv",
+     "/home/dev/protocol-emulator-asic-qwen/evidence/G5/glasgow-c3-planning/spi-loopback/sim/rtl/g2_c128.sv",
+     "/home/dev/protocol-emulator-asic-qwen/evidence/G5/glasgow-c3-planning/spi-loopback/sim/rtl/g2_record_fetch.sv",
+     "/home/dev/protocol-emulator-asic-qwen/evidence/G5/glasgow-c3-planning/spi-loopback/sim/rtl/g303_nibble_host.sv",
+     "/home/dev/protocol-emulator-asic-qwen/evidence/G5/glasgow-c3-planning/spi-loopback/sim/rtl/tt_um_g3_c128_256.v"
+    ],
+    "exit": 0,
+    "attempts": [
+     {
+      "exit": 0,
+      "duration_s": 0.069
+     }
+    ],
+    "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+   },
+   "run": {
+    "argv": [
+     "vvp",
+     "/home/dev/protocol-emulator-asic-qwen/evidence/G5/g504-sensitivity-2026-11-21/exceptional-control-b17-2026-12-04/attempt-1/edge_tb.vvp"
+    ],
+    "exit": 1,
+    "attempts": [
+     {
+      "exit": 1,
+      "duration_s": 0.028
+     }
+    ],
+    "log_sha256": "3a8e95f7c4fce4fe5221446fcd2efa4f88e456064f6a5745a35a3003de26256e",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+   }
+  },
+  "stop_tb": {
+   "compile": {
+    "argv": [
+     "iverilog",
+     "-g2012",
+     "-s",
+     "stop_tb",
+     "-o",
+     "/home/dev/protocol-emulator-asic-qwen/evidence/G5/g504-sensitivity-2026-11-21/exceptional-control-b17-2026-12-04/attempt-1/stop_tb.vvp",
+     "/home/dev/protocol-emulator-asic-qwen/evidence/G5/d07-candidate-v1/stop_tb.sv",
+     "/home/dev/protocol-emulator-asic-qwen/evidence/G5/glasgow-c3-planning/spi-loopback/sim/rtl/g2_ac_pins.sv",
+     "/home/dev/protocol-emulator-asic-qwen/evidence/G5/glasgow-c3-planning/spi-loopback/sim/rtl/g2_ac_scalar_decode.sv",
+     "/home/dev/protocol-emulator-asic-qwen/evidence/G5/glasgow-c3-planning/spi-loopback/sim/rtl/g2_ac_serial_payload.sv",
+     "/home/dev/protocol-emulator-asic-qwen/evidence/G5/glasgow-c3-planning/spi-loopback/sim/rtl/g2_c128.sv",
+     "/home/dev/protocol-emulator-asic-qwen/evidence/G5/glasgow-c3-planning/spi-loopback/sim/rtl/g2_record_fetch.sv",
+     "/home/dev/protocol-emulator-asic-qwen/evidence/G5/glasgow-c3-planning/spi-loopback/sim/rtl/g303_nibble_host.sv",
+     "/home/dev/protocol-emulator-asic-qwen/evidence/G5/glasgow-c3-planning/spi-loopback/sim/rtl/tt_um_g3_c128_256.v"
+    ],
+    "exit": 0,
+    "attempts": [
+     {
+      "exit": 0,
+      "duration_s": 0.07
+     }
+    ],
+    "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+   },
+   "run": {
+    "argv": [
+     "vvp",
+     "/home/dev/protocol-emulator-asic-qwen/evidence/G5/g504-sensitivity-2026-11-21/exceptional-control-b17-2026-12-04/attempt-1/stop_tb.vvp"
+    ],
+    "exit": 1,
+    "attempts": [
+     {
+      "exit": 1,
+      "duration_s": 0.063
+     }
+    ],
+    "log_sha256": "5f4ade085bad35a12545e23c527e101880f9f44946eb715a8f89df1cba0143cc",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+   }
+  }
+ },
+ "vcd": "no bench in this set contains $dumpfile; no trace.vcd produced",
+ "diagnostic_probes": {
+  "location": "/tmp/b17-diag-probe (outside repo; not committed)",
+  "note": "read-only diagnostic characterization of the B17 failure points (reset-release edge phasing; stopped-clock reset/deselect and running-clock STOP OE behavior); not oracle evidence; same 20 s / 512 MiB envelope; uses the unchanged bench frame prefix verbatim with tolerant ready-wait only",
+  "probes": [
+   "probe.sv (post-reset-release edges 1-8: uo/oe/state)",
+   "probe2.sv (reach RUN, then stopped-clock reset, stopped-clock deselect, running-clock STOP edge 1/2)"
+  ]
+ }
+}
