@@ -1,0 +1,61 @@
+{
+ "date_utc": "2026-12-05",
+ "authority": "owner \"solve it\" (2026-12-04); G5.04 Gap A clock-stretch check (REQ-011/016); envelope 20 s / 512 MiB per native invocation (recorded scope; advisor scope decision 2026-12-05: no limit changes)",
+ "root": "/home/dev/protocol-emulator-asic-qwen/evidence/G5/g501-adversarial-seeded-2026-11-19",
+ "rtl": {
+  "g303_nibble_host.sv": {
+   "sha256": "5d9b29037c153e718d553506e7579ceac16d752f86402f229dcf5d8472181e10",
+   "freeze_manifest_match": true
+  },
+  "dut/g2_c128.sv": {
+   "sha256": "1ff81bd578b7334f0573c4c83f8de8d17367d7932b4acc80924ac247ee89a253",
+   "freeze_manifest_match": true
+  },
+  "dut/g2_record_fetch.sv": {
+   "sha256": "197b805d23d834724d05fde53a02679e79c5635fc63e7b20d31e87be57815150",
+   "freeze_manifest_match": true
+  },
+  "dut/g2_ac_serial_payload.sv": {
+   "sha256": "647f631c7a39e278e787f81fd95ab49093946767b72924be250293c6135acf84",
+   "freeze_manifest_match": true
+  },
+  "dut/g2_ac_pins.sv": {
+   "sha256": "00c2aee19a1d8e23af1893825e36dc217cda977d7ff1d99c5d750587029d19f4",
+   "freeze_manifest_match": true
+  },
+  "dut/g2_ac_scalar_decode.sv": {
+   "sha256": "a7c3c95166c83d1dea9d067e2cadf1fdf7cc4369b8b5f895196ae9c62394b7e4",
+   "freeze_manifest_match": true
+  }
+ },
+ "tb_modules": {
+  "gen_tb_g501.py": {
+   "sha256": "bfac93652d7464a11fe099caf94f26d1011e18dad4e9dfd75747b6c84611a9d3"
+  },
+  "check_g501.py": {
+   "sha256": "8d4a3ef29eca14def0afa12cf22bd2420d4faa477ba6f79adfef8896feaf9089"
+  },
+  "run_g501.py": {
+   "sha256": "bd14ab8faf162c992e12aca4252071319c784a488bb06759555ea90071720650"
+  },
+  "build_g501.py": {
+   "sha256": "6c50839cfacc50b1267c561ae7d1a37f770ad4afd82c135fe5d28bb0d3ba20ad"
+  }
+ },
+ "scenarios": {
+  "ga1": {
+   "path": "/home/dev/protocol-emulator-asic-qwen/evidence/G5/g504-sensitivity-2026-11-21/clock-stretch-2026-12-05/scenarios/ga1-stretch-timeout-200000.json",
+   "sha256": "6b04c5394724797389a14db5a2a6daeec34b550e3815f36d1422667e37384cde"
+  },
+  "ga2_control_retained_h2": {
+   "path": "/home/dev/protocol-emulator-asic-qwen/evidence/G5/g501-adversarial-seeded-2026-11-19/scenarios/h2-i2c-stretch-90000.json",
+   "sha256": "811823f699ceaa50d65c4614258fa269c001aa3d6e788cead87ecf632472ae52",
+   "git_head_match": true
+  }
+ },
+ "contract_references": {
+  "g403_s7_scenario": "/home/dev/protocol-emulator-asic-qwen/evidence/G4/g403-i2c-2026-11-17/scenarios/s7-i2c-stretch-to.json",
+  "g403_s7_waitend_recorded": "WAITEND run wt=100002 running=0 done=0 fault=1 ticks=100000 tx=1 rx=0 reason=11",
+  "g405_recon": "evidence/G4/g405-budgets-2026-11-17/recon-i2c-stretch-to.json (terminal_predicted=terminal_measured=100000, per-row commits 8/8 delta 0, verdict EXACT)"
+ }
+}

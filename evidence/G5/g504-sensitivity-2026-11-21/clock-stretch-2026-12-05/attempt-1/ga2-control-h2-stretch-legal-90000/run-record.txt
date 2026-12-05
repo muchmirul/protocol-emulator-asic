@@ -1,0 +1,6 @@
+G5.04 Gap A clock-stretch — ga2-control-h2-stretch-legal-90000
+scenario: /home/dev/protocol-emulator-asic-qwen/evidence/G5/g501-adversarial-seeded-2026-11-19/scenarios/h2-i2c-stretch-90000.json
+envelope: flock -n /home/dev/protocol-emulator-asic-qwen/evidence/G5/native.lock + ulimit -v 524288 + timeout -k 5 20 per native invocation
+phases: {"A_gen": {"wall_s": 0.004}, "B_compile": {"rc": 0, "wall_s": 0.036}, "C_sim": {"rc": 0, "wall_s": 6.496}, "D_check": {"wall_s": 0.005}}
+verdict: {"pass": true, "errors": [], "frames": 21, "runs": 1, "crc_bad": 0}
+first attempt is the record; no retries (envelope scope decision 2026-12-05)

@@ -1,0 +1,6 @@
+G5.04 Gap A clock-stretch — ga1-stretch-timeout-200000
+scenario: /home/dev/protocol-emulator-asic-qwen/evidence/G5/g504-sensitivity-2026-11-21/clock-stretch-2026-12-05/scenarios/ga1-stretch-timeout-200000.json
+envelope: flock -n /home/dev/protocol-emulator-asic-qwen/evidence/G5/native.lock + ulimit -v 524288 + timeout -k 5 20 per native invocation
+phases: {"A_gen": {"wall_s": 0.006}, "B_compile": {"rc": 0, "wall_s": 0.043}, "C_sim": {"rc": 0, "wall_s": 7.728}, "D_check": {"wall_s": 0.008}}
+verdict: {"pass": true, "errors": [], "frames": 21, "runs": 1, "crc_bad": 0}
+first attempt is the record; no retries (envelope scope decision 2026-12-05)
