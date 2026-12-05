@@ -1,5 +1,23 @@
 # Current project context
 
+## 2026-12-05 — Current checkpoint — G5.04 Gap B near-deadline collision check executed on B17 (CASE 0–2 PASS, CASE 3 STOP-priority FAIL, CASE 4 not run); Gap A corrections C1–C3 recorded
+
+**Supersedes the checkpoint below as the latest state** (the decision table, the reviewer REJECT, all gate statuses, and every prior record are unchanged; this is navigation, not a rewrite of dated entries).
+
+**Authority:** delegated approval on behalf of the owner (advisor `fpga chip js`, 2026-12-05) under the existing `0e380c6` for one bounded Gap B check (unchanged bench on frozen B17; one compile + at most one attempt per CASE 0–4; stop at first mismatch; no retries/cap bumps/fixes); advisor material review for the Gap A records-only corrections (no execution).
+
+**State by workstream:**
+- **Gap B (watchdog/error priority + pin release, REQ-015): near-deadline collision check executed on frozen B17** (commits `eeb5b4a` + `c4446bd`). Unchanged `watchdog_tb.sv` (`e677c211…`) on the seven frozen B17 sources (six DUT/host blobs verified vs the G4.07 freeze manifest; wrapper byte-identical; D07-v1 differs in exactly 3 of 7). CASE 0 (1,999,999 control) PASS — no early watchdog, FAULT `0x10` at exactly 2,000,000, OE `00`; CASE 1 PASS — genuine overflow `0x17` at tick 624; CASE 2 PASS — `0x10` over `0x17` at the deadline, atomic terminal/pin release, no extra accepted RX byte (rx=1 consumed=2, prefix intact). **CASE 3 FAIL on B17 — the deadline edge latched watchdog FAULT `0x10` instead of the STOPPED `0x03` terminal** (host registers `core_stop` one cycle late: `g303_nibble_host.sv:435-442`; core arbitration `g2_c128.sv:375-380`; D07-v1 passes this case — consistent with the known D07 defect family). CASE 4 not run (stop-at-first-mismatch). Counter deposit test-only — not a 2M-elapsed run, not reachability, not acceptance. Receipt: `evidence/G5/g504-sensitivity-2026-11-21/watchdog-collision-b17-2026-12-05/report.md`. Gap B is not complete; disposition of the CASE 3 B17 failure routes to the owner/advisor.
+- **Gap A (clock-stretch, REQ-011/016):** per-wait 22,000-edge expiry remains **verified exact** (advisor replay byte-identical, 24/24). Corrections C1–C3 recorded (commit `31239a4`): C1 supersedes the v1 causal claim (`g2_c128.sv:411` assigns `gate_wait_limit`/`wait_busy_reason` on op 0x17 fire; v1 row 7 is PHASE; `0x13@556` an observation, root cause unproven; v2 unaffected); C2 corrects the rerun account (≥2 v1 GA3 + ≥4 v2 GA3 rc0 in reused paths; GA4 unestablished; "no duplicate native execution" = final saved-checker closeout only); C3 manifest 58/60 — current inventory receipt added, old manifest preserved. **Still open:** NACK recovery, combined/stretch timing, electrical/pad timing → Gap A not complete.
+- **Gap C / Gap D / G5.01 reproduction:** unchanged — as recorded in the checkpoint below.
+- **G5.02 (D07-v2 candidate, uninstalled) / G5.03 (TX16 deferred; electrical-timing question open) / G5.05 (no qualified held-out):** unchanged.
+
+**Execution boundary:** no RTL, freeze, budget/capacity, waiver, gate, or publication change; **no further native execution** under the current review (CASE 4 and any Gap B disposition work need new authorization); local only, no push.
+
+**Tip at writing:** `31239a4` (clean tree; local only). Baseline B17 `57c21a7` unchanged. Public branch `e51c321` unchanged.
+
+**Next:** (1) owner/advisor disposition of the Gap B CASE 3 B17 failure (D07-v1 install decision, waiver, or scope decision); (2) CASE 4 unrun pending new authorization; (3) Gap A NACK/combined/pad open; (4) G5.06/G5.07 blocked until G5.02–G5.05 dispositions are acceptable; (5) G6 execution held pending a separate owner grant; G7.06 held.
+
 ## 2026-12-05 — Current checkpoint — G5.04 Gap A per-wait 22,000-edge expiry VERIFIED EXACT (batch 2); Gap A NACK/combined/pad still open; Gap B not started
 
 **Supersedes the "G5.04 gap checks in flight" checkpoint below as the latest state** (the decision table, the reviewer REJECT, all gate statuses, and every prior record are unchanged; this is navigation, not a rewrite of dated entries).
