@@ -1,0 +1,3 @@
+The two scenario files in this folder were DRAFT inputs for the 2026-12-05 Gap A digital checks, built on the GA3/GA4 224-byte per-wait variant image. They were PREFLIGHT-REJECTED by the advisor ('fpga chip js', 2026-12-05) and were NEVER executed (no compile, no native attempt, no capture).
+
+Reason: the 224-byte image is a write-only stretch fixture (no receive leg, no repeated START, unconditional END 01, both shift phases tail_cond=0). Changing only the peer cannot make it a valid positive combined-transfer or NACK-recovery test; a frame/terminal checker PASS on it would not establish those claims. See report.md for the disposition and the reused existing evidence.

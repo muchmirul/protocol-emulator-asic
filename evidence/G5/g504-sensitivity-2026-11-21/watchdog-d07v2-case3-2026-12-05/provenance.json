@@ -1,0 +1,97 @@
+{
+ "title": "G5.04 Gap B disposition follow-through: D07-v2 (uninstalled candidate) watchdog CASE 3 \u2014 one bounded run (owner-authorized 2026-12-05)",
+ "authority": "owner grant 2026-12-05: 'Run D07-v2 CASE 3 once and the two digital Gap A checks under the existing limits. Keep B17 frozen; no waiver, install, or re-freeze.' Delegated approval conveyed by advisor 'fpga chip js'. Scope: D07-v2 CASE 3 ONLY (not CASE 0-4), one compile + at most one native attempt; preserve first outcome; no retries, no cap bumps, no fix/retargeting; B17 stays frozen; D07-v2 NOT installed (candidate sources used read-only).",
+ "purpose": "B17 FAILED Gap B CASE 3 (deadline-edge STOP priority: host registered core_stop one cycle late -> watchdog FAULT 0x10). This run tests whether the uninstalled D07-v2 candidate passes the SAME CASE 3 on the SAME unchanged bench, as evidence for the owner's baseline disposition decision. A pass is evidence for the decision, NOT permission to install.",
+ "bench": {
+  "path": "evidence/G5/d07-candidate-v1/watchdog-priority/watchdog_tb.sv",
+  "sha256": "e677c2114b7da5e2a952780707965fbcee21fac7d38128bbf6ba3d9b5d610380",
+  "unchanged": true,
+  "precedent": "D07-v1 run 27a4448 (5/5 PASS); B17 run watchdog-collision-b17-2026-12-05 (CASE 3 FAIL)"
+ },
+ "dut_inputs": {
+  "tt_um_g3_c128_256.v": {
+   "path": "candidates/d07-v2/src/tt_um_g3_c128_256.v",
+   "sha256": "d205a9e07bcdcb10cbcb5b8ca8a1858bf57e0c98105be934d1c06a2e6b26a751",
+   "matches_pin": true
+  },
+  "g303_nibble_host.sv": {
+   "path": "candidates/d07-v2/src/g303_nibble_host.sv",
+   "sha256": "5a3ece45a9954836cceaf5a3e72e8682db4b9483aa0121d9c33fe9b76351a2c6",
+   "matches_pin": true
+  },
+  "g2_c128.sv": {
+   "path": "candidates/d07-v2/src/g2_c128.sv",
+   "sha256": "c36a5bef01152c15c50bd116f77ddfa8391d310d7489f4782758a610006d7d79",
+   "matches_pin": true
+  },
+  "g2_record_fetch.sv": {
+   "path": "candidates/d07-v2/src/g2_record_fetch.sv",
+   "sha256": "b06f115ea22895b3866c1ac9104e7158f7fcb5a288d924b05df04a94c5512cc7",
+   "matches_pin": true
+  },
+  "g2_ac_scalar_decode.sv": {
+   "path": "candidates/d07-v2/src/g2_ac_scalar_decode.sv",
+   "sha256": "a7c3c95166c83d1dea9d067e2cadf1fdf7cc4369b8b5f895196ae9c62394b7e4",
+   "matches_pin": true
+  },
+  "g2_ac_serial_payload.sv": {
+   "path": "candidates/d07-v2/src/g2_ac_serial_payload.sv",
+   "sha256": "647f631c7a39e278e787f81fd95ab49093946767b72924be250293c6135acf84",
+   "matches_pin": true
+  },
+  "g2_ac_pins.sv": {
+   "path": "candidates/d07-v2/src/g2_ac_pins.sv",
+   "sha256": "00c2aee19a1d8e23af1893825e36dc217cda977d7ff1d99c5d750587029d19f4",
+   "matches_pin": true
+  }
+ },
+ "freeze": {
+  "baseline_commit": "57c21a7",
+  "manifest": "evidence/G4/g407-freeze-20261118/freeze-manifest.json",
+  "note": "B17 remains frozen and UNCHANGED by this run; D07-v2 is a separate uninstalled candidate (differs from B17 in exactly 3 of 7 sources: g2_c128.sv, g2_record_fetch.sv, g303_nibble_host.sv)"
+ },
+ "envelope": "( flock -n 9 || exit 75; ulimit -v 524288; timeout -k 5 20 <cmd> ) 9>{ROOT}/evidence/G5/native.lock 1><out> 2><err>",
+ "compiler": "Icarus Verilog 12.0",
+ "static_preflight": "bench top watchdog_tb instantiates wrapper tt_um_g3_c128_256 (byte-identical d205a9e0, same ports); D07-v2 host exposes the exact port set the wrapper expects; all 7 D07-v2 modules defined; D07-v2 sources verified to match candidate-source-sha256.json pins",
+ "written_before_execution": false,
+ "commands": {
+  "compile": "iverilog -g2012 -s watchdog_tb -o /home/dev/protocol-emulator-asic-qwen/evidence/G5/g504-sensitivity-2026-11-21/watchdog-d07v2-case3-2026-12-05/attempt-1/build/watchdog.vvp /home/dev/protocol-emulator-asic-qwen/evidence/G5/d07-candidate-v1/watchdog-priority/watchdog_tb.sv /home/dev/protocol-emulator-asic-qwen/candidates/d07-v2/src/tt_um_g3_c128_256.v /home/dev/protocol-emulator-asic-qwen/candidates/d07-v2/src/g303_nibble_host.sv /home/dev/protocol-emulator-asic-qwen/candidates/d07-v2/src/g2_c128.sv /home/dev/protocol-emulator-asic-qwen/candidates/d07-v2/src/g2_record_fetch.sv /home/dev/protocol-emulator-asic-qwen/candidates/d07-v2/src/g2_ac_scalar_decode.sv /home/dev/protocol-emulator-asic-qwen/candidates/d07-v2/src/g2_ac_serial_payload.sv /home/dev/protocol-emulator-asic-qwen/candidates/d07-v2/src/g2_ac_pins.sv",
+  "case3": "vvp /home/dev/protocol-emulator-asic-qwen/evidence/G5/g504-sensitivity-2026-11-21/watchdog-d07v2-case3-2026-12-05/attempt-1/build/watchdog.vvp +CASE=3"
+ },
+ "compiled_vvp": {
+  "path": "evidence/G5/g504-sensitivity-2026-11-21/watchdog-d07v2-case3-2026-12-05/attempt-1/build/watchdog.vvp",
+  "sha256": "a194e44f9d60d735ad4bce6813b0fdee3a6ba76adc4aded4f80aec12e8dc7339",
+  "size_bytes": 357874,
+  "note": "regeneratable build artifact; digest recorded, binary NOT committed (G5.01 .vvp discipline; .gitignore *.vvp)"
+ },
+ "execution_result": {
+  "compile": {
+   "rc": 0,
+   "log": "attempt-1/compile.log",
+   "err": "attempt-1/compile.err",
+   "empty": true,
+   "note": "one compile; rc 0; empty log/err; vvp generated"
+  },
+  "case3": {
+   "rc": 0,
+   "duration_s": 0.186,
+   "log": "attempt-1/case3.log",
+   "err": "attempt-1/case3.err",
+   "log_sha256": "5dd3bbd77dee3207705da61ee3dc857f91a0aecf1bea9d08068b9f82951f732f",
+   "log_lines": 5,
+   "final_line": "watchdog_tb.sv:140: $finish called at 99426000 (1ps)",
+   "bench_verdict": "PASS",
+   "terminal": {
+    "before_edge": "ticks=623 Now=2000000 STOP=1 overflow=1 reject_reason=10 (watchdog armed to fire at deadline edge)",
+    "after_edge": "ticks=2000000 running=0 fault=0 reason=03 OE=00 rx=1 consumed=2",
+    "settled_STATUS": "state=7 reason=03 ticks=2000000 partial=1 valid=0 rx=1"
+   },
+   "mechanism": "D07-v2 STOP-first arbitration resolves the deadline-edge collision to STOPPED (0x03) with no watchdog FAULT (0x10); host registers core_stop in time so the core's STOP-first arbiter sees stop=1 at the deadline edge. This is the exact case B17 failed (B17: host registered core_stop one cycle late -> core saw stop=0 -> latched watchdog FAULT 0x10).",
+   "bench_expectation": "CASE 3 expects reason 0x03 STOPPED, fault=0, running=0, OE=0, ticks=2000000, settled STATUS state 0x7 reason 0x03 ticks 2000000, READ_RX rx=1 consumed=2 \u2014 ALL MET"
+  },
+  "cases_not_run": "CASE 0,1,2,4 NOT run (grant is CASE 3 only)",
+  "stop_rule": "one compile + one CASE 3 attempt; first outcome preserved; no retries",
+  "disposition": "PASS is EVIDENCE for the owner's baseline disposition decision; it is NOT permission to install D07-v2, NOT a re-freeze, and NOT acceptance. Per owner recommendation, if v2 passes, review which other checks need repeating before ANY baseline change (separate owner decision)."
+ },
+ "result_appended_after_execution": true
+}

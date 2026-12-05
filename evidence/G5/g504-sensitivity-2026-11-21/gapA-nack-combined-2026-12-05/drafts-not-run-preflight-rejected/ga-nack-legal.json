@@ -1,0 +1,466 @@
+{
+ "name": "ga-nack-legal-recovery",
+ "desc": "G5.04 Gap A (REQ-011/016) digital NACK-recovery check on frozen B17. Same per-wait variant image as the verified 22k check (224 B/14 rows, row7 LIMITEVT 22000, row8 WAIT). Peer (ideal wired-AND, qualified pad) legally NACKs BOTH bytes (resp=[1,1]) and does NOT stretch. The DUT must complete the programmed image to a legal DONE terminal (no execution FAULT, no per-wait timeout, no ALERT) and the NACK must be observed on the wire. Establishes: a legal NACK does not break the clock-stretch/per-wait mechanism; the engine recovers (completes) legally.",
+ "items": [
+  {
+   "type": "frame",
+   "op": 0,
+   "payload": []
+  },
+  {
+   "type": "frame",
+   "op": 1,
+   "payload": []
+  },
+  {
+   "type": "pinmode",
+   "od": 3
+  },
+  {
+   "type": "peer_on",
+   "peer": "i2c_st"
+  },
+  {
+   "type": "frame",
+   "op": 16,
+   "payload": [
+    40,
+    193,
+    1,
+    224,
+    0,
+    0,
+    0,
+    95,
+    128,
+    3,
+    3,
+    2,
+    0
+   ]
+  },
+  {
+   "type": "frame",
+   "op": 17,
+   "payload": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    196,
+    0,
+    0,
+    1,
+    1
+   ]
+  },
+  {
+   "type": "frame",
+   "op": 17,
+   "payload": [
+    16,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    32,
+    2
+   ]
+  },
+  {
+   "type": "frame",
+   "op": 17,
+   "payload": [
+    32,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    64,
+    0,
+    128,
+    32,
+    3
+   ]
+  },
+  {
+   "type": "frame",
+   "op": 17,
+   "payload": [
+    48,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    128,
+    66,
+    36
+   ]
+  },
+  {
+   "type": "frame",
+   "op": 17,
+   "payload": [
+    64,
+    0,
+    32,
+    24,
+    0,
+    255,
+    25,
+    0,
+    0,
+    8,
+    255,
+    0,
+    25,
+    0,
+    0,
+    24,
+    87,
+    21
+   ]
+  },
+  {
+   "type": "frame",
+   "op": 17,
+   "payload": [
+    80,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    64,
+    0,
+    128,
+    80,
+    6
+   ]
+  },
+  {
+   "type": "frame",
+   "op": 17,
+   "payload": [
+    96,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    32,
+    0,
+    192,
+    96,
+    7
+   ]
+  },
+  {
+   "type": "frame",
+   "op": 17,
+   "payload": [
+    112,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    192,
+    87,
+    1,
+    137,
+    8
+   ]
+  },
+  {
+   "type": "frame",
+   "op": 17,
+   "payload": [
+    128,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    8,
+    0,
+    0,
+    154,
+    9
+   ]
+  },
+  {
+   "type": "frame",
+   "op": 17,
+   "payload": [
+    144,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    64,
+    0,
+    128,
+    160,
+    10
+   ]
+  },
+  {
+   "type": "frame",
+   "op": 17,
+   "payload": [
+    160,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    128,
+    178,
+    43
+   ]
+  },
+  {
+   "type": "frame",
+   "op": 17,
+   "payload": [
+    176,
+    0,
+    32,
+    24,
+    0,
+    255,
+    25,
+    0,
+    0,
+    8,
+    255,
+    0,
+    25,
+    0,
+    0,
+    24,
+    199,
+    28
+   ]
+  },
+  {
+   "type": "frame",
+   "op": 17,
+   "payload": [
+    192,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    160,
+    212,
+    45
+   ]
+  },
+  {
+   "type": "frame",
+   "op": 17,
+   "payload": [
+    208,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    4,
+    0,
+    128,
+    218,
+    13
+   ]
+  },
+  {
+   "type": "frame",
+   "op": 18,
+   "payload": []
+  },
+  {
+   "type": "frame",
+   "op": 32,
+   "payload": [
+    2,
+    0,
+    5,
+    164
+   ]
+  },
+  {
+   "type": "frame",
+   "op": 33,
+   "payload": [
+    195,
+    60
+   ]
+  },
+  {
+   "type": "wait_terminal",
+   "label": "run_i2c_st",
+   "bound": 80000
+  },
+  {
+   "type": "peer_off",
+   "peer": "i2c_st"
+  },
+  {
+   "type": "frame",
+   "op": 127,
+   "payload": []
+  },
+  {
+   "type": "pin_probe",
+   "label": "p_i2c_st"
+  },
+  {
+   "type": "frame",
+   "op": 1,
+   "payload": []
+  }
+ ],
+ "peers": [
+  {
+   "type": "i2c_target",
+   "mode": "write",
+   "resp": [
+    1,
+    1
+   ],
+   "stretch_byte": null,
+   "stretch_ticks": 0,
+   "label": "i2c_st"
+  }
+ ],
+ "expect": {
+  "expect_runstarts": 1,
+  "segments": [
+   {
+    "label": "run_i2c_st",
+    "peer": "i2c_st",
+    "kind": null,
+    "term_override": {
+     "done": 1,
+     "fault": 0,
+     "ticks": null,
+     "tx": 2,
+     "rx": 0,
+     "reason": "01"
+    }
+   }
+  ],
+  "status_frames": {
+   "1": {
+    "state": 1,
+    "flags": 0
+   }
+  }
+ },
+ "timeout_s": 30,
+ "family": "G5.04-GapA-nack",
+ "test_ids": "G5.04-GapA digital NACK recovery (REQ-011/016)",
+ "claim": "legal NACK (no stretch) does not cause an execution fault or hang; DUT completes to a legal DONE terminal with the NACK observed on the wire"
+}
