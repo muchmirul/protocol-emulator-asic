@@ -43,6 +43,8 @@
 | G4.05 per-row budgets (15/15) | complete | maybe (`run_ticks` + STOP/fault) | **MUST RE-VERIFY** | the `run_ticks` and STOP/fault rework may change cycle counts. |
 | G4.06 PPA (8×4 die, 69.2233% util, DRC 0, LVS match, 0 tv) | complete (evidence level) | yes (RTL changed) | **MUST RE-RUN** | placement/routing/DRC/LVS/STA must be re-run on D07-v2; a re-freeze would be required (NOT approved). |
 
+> **G5.02 refinement (2026-12-05, append-only; supersedes the G5.02 row's "MUST RE-DERIVE" framing, which the erratum already softened):** the owner-accepted REQ-022 scoped fallback (directed simulation + inspection; owner "yes i accept" 2026-11-23, `g502-formal-2026-11-19/review-2026-11-21/owner-fallback-acceptance.md`) **already includes D07-v2 directed candidate validation** — `ffe5f64` + `797df2b` (switching/interruption/reload) + `189bcbe` (record-fetch block on C3); `evidence/G5/d07-candidate-v2/report.md` (10/10 host-interface regression, 5/5 integrated address bounds, SPI overflow/preservation, etc.). So for a D07-v2 baseline the **directed-simulation fallback is already done** (not a new Path B cost); the only item not re-derived is the **formal proof**, which is **inconclusive and not a mandatory requirement** (erratum, correction 3 — rederive affected obligations or rely on the accepted fallback, not a full proof as a given). D07-v2 directed results are candidate-only and do not replace B17.
+
 ## 4. Acceptance oracles (what "pass" means on D07-v2)
 
 - **G5.01:** 149/149 PASS with the same 10 named oracle pins and 3/3 negative controls detected (named independent checker, not exit 0).
