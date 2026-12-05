@@ -14,7 +14,7 @@
 
 **Execution boundary (unchanged):** no RTL, freeze, budget/capacity, waiver, gate, or publication change; D07-v2 **not installed**; B17 **frozen and unchanged**; no further native execution under any current authorization (the three-check grant is spent). The combined+stretch image design, further HDL, waiver/install/re-freeze, and public disclosure are **not** approved under the closed check grant. Local only, no push.
 
-**Tip:** this commit (local only, no push). Baseline B17 `57c21a7` unchanged; public branch `e51c321` unchanged.
+**Tip:** `45ce24d` (this records-only follow-up; local only, no push). Baseline B17 `57c21a7` unchanged; public branch `e51c321` unchanged.
 
 **Next:** (1) **owner decision on the B17 baseline disposition** — see the requalification checklist for what carries forward vs must repeat; (2) **Gap A combined+stretch scope** — future grant with the image design (or defer); (3) Gap A electrical/pad timing under G5.03; (4) G5.06/G5.07 blocked until G5.02–G5.05 dispositions are acceptable; (5) G6 and G7.06 held. No further native execution under any current authorization.
 
