@@ -3883,3 +3883,15 @@ All live-fetched from Notion 2026-12-03 (stage page + all 3 cards + D08 + 8 REQ 
 - **Notion:** **no write** — the G5.04 Notion closeout is **not pending** (advisor independently read back one "Git follow-up verified" note citing `afa5495`; G5 stays In review, G5.01/G5.02/G5.04 stay Backlog, G5.05 stays Blocked). Not duplicated.
 - **Execution boundary (unchanged):** D07-v2 **not installed**; B17 **frozen** (`57c21a7`); the D07-v2 CASE 3 PASS is unchanged; no run/install/re-freeze/waiver/disclosure; no push. Local-only.
 - **Status / next:** navigation is now consistent (closed scope + routing first; erratum relabeled; later evidence checkpoint identified). The critical path remains blocked on **owner decisions**: (1) the B17 baseline disposition (Path A is not a sign-off route; Path B = full requalification) and (2) the Gap A combined+stretch scope. No further native execution under any current authorization.
+
+
+## 2026-12-06 — Heartbeat 2 on-track monitor for the recovered session (new owner instruction)
+
+- **Owner instruction (user channel, 2026-12-06):** "make sure the 'dev chip janestreet - recovered' is still on track on janestreet limitation, instruction and rule, add it to heartbeat 2."
+- **Scope / interpretation:** "dev chip janestreet - recovered" is this session (`01a20af1-a7e9-7366-8269-12f2ab23d644`, active `0dc5f8654069`). No agent-owned heartbeats existed, so "heartbeat 2" was created as a new recurring monitor.
+- **Action taken:**
+  - Confirmed this session is on track: repo tip unchanged at owner-decision-hold anchor `7d59ddb`, tracked tree clean; execution boundary respected (no native simulation without `evidence/G5/native.lock`; no install/synthesis/STA/release/hardware); no publication/push (no new explicit owner authorization); progress records append-only and consistent; G5 still blocked on the owner's B17 baseline disposition and Gap A combined+stretch scope.
+  - Created agent-owned heartbeat `dee90b28-77ae-4436-8a6c-b758e0ecf938`, label **"janestreet-recovered-ontrack (heartbeat 2)"**, cron `*/20 * * * *`, delivery `follow_up`. Each wake re-verifies on-track state (tip/anchor, clean tree, execution boundary, no unauthorized publish, append-only records, G5 blocked) and, on an unchanged wake, makes no repo/Notion/execution changes and does not call `goal.complete()`.
+- **Repo / Notion:** repository state **unchanged** at `7d59ddb` (this entry is the only tracked change). **No Notion write** for this operational setup (Notion is decision/tracking authority; no decision changed).
+- **Execution boundary (unchanged):** D07-v2 not installed; B17 frozen (`57c21a7`); D07-v2 CASE 3 PASS unchanged; no run/install/re-freeze/waiver; no push. Local-only.
+- **Status / next:** heartbeat 2 is active (first run 08:00). Critical path remains blocked on the owner's B17 baseline disposition and Gap A combined+stretch scope. No new native-execution grant.
