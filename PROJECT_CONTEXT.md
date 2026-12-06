@@ -1,5 +1,17 @@
 # Current project context
 
+## 2026-12-06 — Heartbeat 2 on-track monitor recorded for the recovered session (new owner instruction; docs-only)
+
+**Supersedes the checkpoint below as the latest state** (all engineering records, the D07-v2 CASE 3 PASS, the Gap A/B dispositions, the B17/D07-v2 baseline, and the decision table unchanged; operational setup + navigation only).
+
+**Owner instruction (user channel, 2026-12-06):** "make sure the 'dev chip janestreet - recovered' is still on track on janestreet limitation, instruction and rule, add it to heartbeat 2." "dev chip janestreet - recovered" is this session (`01a20af1-a7e9-7366-8269-12f2ab23d644`).
+
+**Actions:** (1) Confirmed this session is on track — repo tip unchanged, tracked tree clean, execution boundary respected (no native simulation without `evidence/G5/native.lock`; no install/synthesis/STA/release/hardware), no publication/push (no new owner authorization), progress records append-only and consistent, and G5 still blocked on the owner's B17 baseline disposition and the Gap A combined+stretch scope. (2) Created agent-owned heartbeat `dee90b28-77ae-4436-8a6c-b758e0ecf938`, label **"janestreet-recovered-ontrack (heartbeat 2)"**, cron `*/20 * * * *`, delivery `follow_up`; each wake re-verifies the on-track state and, on an unchanged wake, makes no repo/Notion/execution changes and does not call `goal.complete()`.
+
+**Tip at writing:** `f896064` (tracked paths clean; local only, no push). Latest **engineering** evidence checkpoint unchanged: `afa5495` (G5.02 qualification). Baseline B17 `57c21a7` frozen; D07-v2 not installed. Public branch `e51c321` unchanged.
+
+**Notion:** **no write** — operational monitoring setup; no decision changed.
+
 ## 2026-12-05 — Records-only follow-up — D07-v2 mechanism attribution corrected (append-only) + D07-v2 requalification checklist (provisional) + navigation supersession
 
 **Supersedes the checkpoint below as the latest state** (all prior records, the D07-v2 CASE 3 PASS, the Gap A disposition, and the decision table unchanged; navigation + correction only).
