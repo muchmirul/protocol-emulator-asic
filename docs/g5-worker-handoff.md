@@ -35,6 +35,8 @@ The single G5.01 `h4-arm-noimg` smoke is **complete** (attempt-1 PASS; receipt [
 > [PROJECT_CONTEXT.md](../PROJECT_CONTEXT.md) (tip `daac304`) and the [D07-v2 requalification
 > checklist (provisional)](../evidence/G5/g504-sensitivity-2026-11-21/d07v2-requalification-checklist-2026-12-05/report.md).
 
+> **Routing pointer (2026-12-07, added later — supersedes the 2026-12-05 pointers above as current routing; dated text unchanged):** the owner’s two pending actions are now answered. **Path B approved and in force** (B17 `57c21a7` frozen; D07-v2 requalification staged, not installed). **Gap A combined+stretch: records closeout complete** (commits `f4bb457` + `c5adedc`, plus the 2026-12-07 snapshot-retention follow-up): no valid combined workload fits the 16-row draft image under the listed mapping (19-row budget vs 16-row image; `docs/workloads.md:156`), the model dry-run preflight is FAIL (behavioral, not native), and no validated oracle exists (exact drafts retained as non-executable evidence). **The bounded native attempt was NOT spent; no native attempt until a qualifying fit is demonstrated AND a validated checker exists** (delayed-arm positive-trace qualification + negative controls open). **G5.01 acceptance HELD** (14 originals not recovered). No push, no baseline change, no waiver. Current routing: [PROJECT_CONTEXT.md](../PROJECT_CONTEXT.md) (2026-12-07 section).
+
 ## Next action *(superseded — see the 2026-12-05 routing pointer above: the smoke was run PASS and the G5.04 gap checks executed under the owner's grant; the owner's next actions are the B17 baseline disposition + Gap A combined+stretch scope)*
 
 **The owner runs the first smoke test; the worker does not run or dispatch it.**

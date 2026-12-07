@@ -1,5 +1,13 @@
 # Current project context
 
+## 2026-12-07 — Current routing after the Gap A records closeout (supersedes the “execute now” status in the dated section below as the latest state)
+
+- **Path B remains approved** (owner decision 2026-12-06): keep frozen B17 (`57c21a7`) as the baseline; D07-v2 requalification continues per the checklist. D07-v2 is **not installed**.
+- **Gap A combined+stretch: records closeout complete** (commits `f4bb457` + `c5adedc`, plus the 2026-12-07 snapshot-retention follow-up commit): the 16-row draft image (sha256 `703dfb22…`) has **no qualifying fit** for a valid combined workload under the listed mapping (19-row budget vs 16-row image; `docs/workloads.md:156`); the model dry-run preflight is **FAIL** (behavioral, not RTL/native); **no validated oracle exists** (exact drafts retained; parse state recorded). The bounded native attempt was **NOT spent**, and **no native attempt is made until a qualifying fit is demonstrated AND a validated checker exists** (delayed-arm positive-trace qualification + negative controls remain open).
+- **G5.01 acceptance: HELD** (14 original first-failure waveforms + per-run verdicts not recovered).
+- **Boundary (unchanged):** local-only, no push; no waiver, install, re-freeze, gate change, synthesis/STA, release; B17 frozen; no `goal.complete()`.
+- **Routing:** the 2026-12-06 section below stays as the dated record of the owner decision (its “Execute … now” status line is superseded by this section); D07-v2 requalification program per [PROGRESS.md](PROGRESS.md) + the checklist; Gap A evidence per `evidence/G5/g504-sensitivity-2026-11-21/gapA-combined-stretch-d07v2-2026-12-06/` (manifest v2 + snapshot provenance sidecar).
+
 ## 2026-12-06 — Owner decision: B17 baseline Path B (requalify D07-v2; B17 stays frozen) + bounded Gap A combined+stretch fixture work (engineering in flight)
 
 - **Owner decision (user channel, 2026-12-06):** "i approve" — approval of the two-part recommendation presented in response to the owner's "why stuck" (2026-12-06):
