@@ -2735,3 +2735,16 @@ No refinement events in the scanned window. One paired Notion event-index entry 
 - **Missing inputs identified (not run):** D07-v2 GA3 capture; D07-v2 T*; D07-v2 WAITEND.ticks/E alignment; D07-v2 GA4 in-bound control (separate optional check, own grant).
 - **Boundary:** no grant; no native execution/compile/test/rerun; no cap change; no RTL/baseline change; no waiver; local-only, no push; no `goal.complete()`.
 - **Commit:** records-only commit after the erratum commit (tip recorded on read-back).
+
+### 2026-12-07 — `G5-20261207-d07v2-checker-qual-r1`
+- **Event:** offline checker-qualification + run-card follow-up (advisor-delegated on behalf of the owner) after the GA3 proposal 283206d was not approved for native execution as submitted.
+- **Defects confirmed in rejected oracle `0751a998…`:** (1) L128–150 OE/ALERT search from bench start, not measured RUN window; (2) L158–171 G2 single-instant, not continuity; (3) L81–84 val_before 1-ns exclusion in 1 ps VCD (not strict pre-edge); (4) L182–184 G7 double RUNSTART subtraction (22537−22000=537, not −588); structural: bind to pinned stimulus + fixture-ABI adjudication (docs/interfaces.md STATUS payload; state STOPPED=7), WAITEND = bench debug.
+- **Qualified revision:** `check_gapA_d07v2_r1.py` SHA-256 `95712e18730d4d2c8042fff55695698c1f0b1d3be58af4ee587f803bc67faca3` (separately named; rejected source preserved).
+- **First-outcome rule:** first build `c81f2b41` FAIL at R-run on the saved trace — recorded as a qualification finding (checker-side), not a B17 result; 5 intermediate builds preserved in build-chain; final build PASS.
+- **Acceptance:** positive (saved B17 GA3, pins re-verified) 28/28 PASS rc=0, delta exactly 22,000×50ns; n1 changed expiry edge → W4 FAIL (intended); n2 intervening SCL high → W5 FAIL only (intended); n3 bad terminal STATUS → T3 FAIL only (intended). Negative inputs/verdicts preserved distinctly; original capture untouched.
+- **Run card:** phases A–E exact invocations; iverilog 12.0 (stable)/vvp/python 3.12.3; attempt-d07v2-ga3/; scenario→TB transform pinned; lock (flock -n → 75) / cap (ulimit -v 524288, timeout -k 5 20 → 124); first-failure stop + product preservation; ChipSim NOT applicable (native path).
+- **Erratum reading correction recorded:** digital modeled timing only; no physical/electrical carry-forward or closure.
+- **Boundary:** no native execution/compile/vvp/candidate execution; no HDL/baseline edits; no push/disclosure; combined-transfer grant conditional/unspent; G5.01 acceptance held; no gate changes/C3/installation/re-freeze/release; returned for separate execution review.
+### 2026-12-07 — `G5-20261207-auto-refinement-local-runstate-memory` (harness event, recorded per owner rule)
+- **Event:** auto-refinement applied (harness notification this turn): local memory `[local:asic-qwen-gapA-inprogress-gapC-complete-runstate]` updated with the 2026-12-07 D07-v2 erratum, first-execution proposal, and pinned unexecuted oracle state; new title "ASIC Qwen: D07-v2 first-execution proposal awaiting grant; G5.04 GA3 run unspent"; content head references local tip `283206da…`.
+- **Status:** completed event (applied edits reported by the harness message). No agent-authored local memory edit this turn beyond this record. Superseded by the r1-qualification state recorded in the entry above (memory update to follow this commit).

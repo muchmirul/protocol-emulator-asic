@@ -1,0 +1,19 @@
+{
+ "control": "n2-intervening-scl-high",
+ "derived_from": "trace.vcd",
+ "derived_from_sha256": "246e9e90f6a41500b18d62915ff44549a00f002fb2f8adba21f57324469b8c59",
+ "transform": "VCD: insert one sampled SCL-high blip mid-wait: at 633,075,000 ps (= T* + 11,000 ticks, inside (T*, ALERT)) set observed_pins_g (code '&') to b11111101 (0xFD, SCL bit0=1) and restore to b11111100 (0xFC) at 633,125,000 ps. No other line touched; the original wait interval (83,075,000 -> 1,183,075,000 ps) has no other events.",
+ "derived_input_sha256": "4651187224402ca99ed54da2f1458d4d7e78e7640011c527025ccc3608c6698b",
+ "intended_failure": "W5 (continuity: sampled SCL high during the wait)",
+ "oracle_sha256": "95712e18730d4d2c8042fff55695698c1f0b1d3be58af4ee587f803bc67faca3",
+ "interpreter": "/usr/bin/python3 (Python 3.12.3)",
+ "result": {
+  "rc": 1,
+  "overall_pass": false,
+  "failed_predicates": [
+   "W5 continuity over (T*, ALERT): sampled SCL low and peer holds low at every instant (strict pre-edge at ALERT)"
+  ],
+  "intended_reason_observed": true
+ },
+ "scratch_only": "derived in bounded scratch /tmp/qual_r1; inputs and verdicts preserved here, distinctly, from the original capture"
+}

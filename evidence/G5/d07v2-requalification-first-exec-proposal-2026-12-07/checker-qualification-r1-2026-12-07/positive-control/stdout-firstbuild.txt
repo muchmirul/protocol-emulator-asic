@@ -1,0 +1,8 @@
+PASS S-image image bytes exact (224 B, CRC 0x805F, SHA pinned) | len=224 crc=0x805f sha=2779f0883cd7e4c2
+PASS S-frames frame indices exactly 0..n-1 vs pinned scenario (n = scenario frame items) | actual=22 expected=22 first/last=[0, 1]..[20, 21]
+PASS S-accept every host response CRC-ok (crcok=1) | crcok all-1 over 22 frames
+PASS S-status every frame status = S_OK (0x00) per G1.03 response codes | statuses=00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00
+PASS S-budget BUDGET records exact (one per frame) and all ok=1 | budgets=22 frames=22
+PASS S-statusframe STATUS frame 1 (pinned expect) state/flags | state=01 flags=00 expected state=01 flags=00
+FAIL R-run RUNSTART present (measures run window start) | runstart_tick=None
+VERDICT: FAIL

@@ -1,0 +1,19 @@
+{
+ "control": "n3-bad-terminal-status",
+ "derived_from": "native.log",
+ "derived_from_sha256": "1ba2ea618099a6141be41fb62c3873717e775a593bf8ab3961c7b3d8e01afae3",
+ "transform": "native.log: corrupt the terminal STATUS frame (FRAME 21) result bytes only: resb[1] 0x10 -> 0x20, i.e. result=8710...0000 -> 8720...0000. Fixture-ABI decode changes execution_reason 0x11 -> 0x12; state (STOPPED), flags, ticks and all other frames unchanged.",
+ "derived_input_sha256": "707b896123807423abd3b28a5bfb5b9365e9f0ffa65604670f2ee53ad770fcb4",
+ "intended_failure": "T3 (settled STATUS ABI execution_reason != 0x11)",
+ "oracle_sha256": "95712e18730d4d2c8042fff55695698c1f0b1d3be58af4ee587f803bc67faca3",
+ "interpreter": "/usr/bin/python3 (Python 3.12.3)",
+ "result": {
+  "rc": 1,
+  "overall_pass": false,
+  "failed_predicates": [
+   "T3 ABI execution_reason = 0x11 (WAIT limit expiry, retained per ABI)"
+  ],
+  "intended_reason_observed": true
+ },
+ "scratch_only": "derived in bounded scratch /tmp/qual_r1; inputs and verdicts preserved here, distinctly, from the original capture"
+}

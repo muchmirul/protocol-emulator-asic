@@ -1,0 +1,22 @@
+{
+ "control": "n1-changed-expiry-edge",
+ "derived_from": "trace.vcd",
+ "derived_from_sha256": "246e9e90f6a41500b18d62915ff44549a00f002fb2f8adba21f57324469b8c59",
+ "transform": "VCD: shift ONLY the alert rise event ('1-') by +50000 ps (one core edge): insert '#1183125000' before it and '#1183075000' after it (original group at 1183075000 otherwise untouched). The expiry edge is independently moved; all other events (peer release, raw_pins, uo) remain at 1183075000.",
+ "derived_input_sha256": "bf8039029c13b659dfb1e03e6b2772075e040edb6e19693b17e6f4c08ffc04b7",
+ "intended_failure": "W4 (raw delta ALERT - T* != 22,000 periods)",
+ "oracle_sha256": "95712e18730d4d2c8042fff55695698c1f0b1d3be58af4ee587f803bc67faca3",
+ "interpreter": "/usr/bin/python3 (Python 3.12.3)",
+ "result": {
+  "rc": 1,
+  "overall_pass": false,
+  "failed_predicates": [
+   "W4 ALERT rises exactly once in RUN window; ALERT - T* = 22,000 * 50 ns EXACTLY (raw delta, exact ticks)",
+   "W5 continuity over (T*, ALERT): sampled SCL low and peer holds low at every instant (strict pre-edge at ALERT)",
+   "W6 peer released at the ALERT timestamp (post-edge peer_oe[0]=0)",
+   "T5 WAITEND.ticks == ALERT tick (run-relative) + 1"
+  ],
+  "intended_reason_observed": true
+ },
+ "scratch_only": "derived in bounded scratch /tmp/qual_r1; inputs and verdicts preserved here, distinctly, from the original capture"
+}

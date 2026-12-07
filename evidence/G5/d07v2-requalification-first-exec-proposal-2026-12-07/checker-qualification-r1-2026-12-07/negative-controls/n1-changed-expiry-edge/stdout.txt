@@ -1,0 +1,29 @@
+PASS S-image image bytes exact (224 B, CRC 0x805F, SHA pinned) | len=224 crc=0x805f sha=2779f0883cd7e4c2
+PASS S-frames frame indices exactly 0..n-1 vs pinned scenario (n = scenario frame items) | actual=22 expected=22 first/last=[0, 1]..[20, 21]
+PASS S-accept every host response CRC-ok (crcok=1) | crcok all-1 over 22 frames
+PASS S-status every frame status = S_OK (0x00) per G1.03 response codes | statuses=00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00
+PASS S-budget BUDGET records exact (one per frame) and all ok=1 | budgets=22 frames=22
+PASS S-statusframe STATUS frame 1 (pinned expect) state/flags | state=01 flags=00 expected state=01 flags=00
+PASS R-run RUNSTART present (measures run window start) | runstart_tick=1125
+PASS R-window run window [RUNSTART, $finish] justified (run is the only executing interval) | lo=56275000ps hi=4186600000ps
+PASS W1 exactly one SCL OE[0] 1->0 in RUN window with peer actively driving low (measures T*) | oe_drops_in_window=[62425000, 64925000, 67425000, 69925000, 72425000, 74925000, 77425000, 79925000, 83075000] peer_driven=[83075000]
+PASS W2 [record] T* measured from capture (no B17 absolute assumed) | T*=83075000ps
+PASS W3 T* on the 50 ns clock grid; run-relative offset recorded (B17: 536, NOT asserted) | runstart=1125 rel=536
+FAIL W4 ALERT rises exactly once in RUN window; ALERT - T* = 22,000 * 50 ns EXACTLY (raw delta, exact ticks) | alert_rises=[1183125000] delta=1100050000ps = 22001 periods
+FAIL W5 continuity over (T*, ALERT): sampled SCL low and peer holds low at every instant (strict pre-edge at ALERT) | violations=['peer oe[0] held@1183075000ps=0', 'pre-edge@ALERT scl=252 peer_oe=0 peer_val=0']
+FAIL W6 peer released at the ALERT timestamp (post-edge peer_oe[0]=0) | peer_oe@ALERT=None
+PASS W7 stretch held to fault (0 STRETCHEND, 1 PEERABORT in log) | STRETCHEND=0 PEERABORT=1
+PASS T1 WAITEND present (bench debug terminal, recorded) | {'label': 'run_i2c_st', 'wt': 22539, 'running': 0, 'done': 0, 'fault': 1, 'ticks': 22537, 'tx': 1, 'rx': 0, 'reason': '11'}
+PASS T1 WAITEND bench-debug fields (running=0 done=0 fault=1 tx=1 rx=0 reason=11) | {'label': 'run_i2c_st', 'wt': 22539, 'running': 0, 'done': 0, 'fault': 1, 'ticks': 22537, 'tx': 1, 'rx': 0, 'reason': '11'}
+PASS T2 framed STOP (op 0x7F) response status = S_OK (DUT accepts STOP after fault) | stop_frame=20 status=00
+PASS T3 settled terminal STATUS frame present, len=16, CRC-ok | frame=21 len=10 crcok=1
+PASS T3 ABI state = STOPPED (0x7): post-STOP snapshot after the stimulus STOP | state=07
+PASS T3 ABI execution_reason = 0x11 (WAIT limit expiry, retained per ABI) | reason=11
+PASS T3 ABI sticky_host_error = 0 | sreason=00
+PASS T3 ABI consumed_TX_count = 1 (pinned image: one transfer before the WAIT fault) | ctx=1
+PASS T3 [record] ABI decoded fields (no B17 payload constants asserted) | flags=08 dlen=0000 acc=00e0 atx=2 arx=0 rx=0 elapsed_RUN_cycles=22537
+PASS T4 consistency: STATUS elapsed_RUN_cycles == WAITEND.ticks (same run_ticks observation) | status=22537 waitend=22537
+FAIL T5 WAITEND.ticks == ALERT tick (run-relative) + 1 | alert_tick_rel=22537 waitend_ticks=22537
+PASS T6 pin probe: released (oe=00 val=00 raw=11111111), run=0, alert=1 (sticky, per scenario expect) | oe=00 val=00 raw=11111111 run=0 alert=1 hrdy=1 rval=0
+PASS I1 [inferred, NOT directly observed] core stamp E = WAITEND.ticks - 22000 (run-relative, single subtraction); L = WAITEND.ticks; E_rel vs T*_rel | E_rel=537 L_rel=22537 T*_rel=536 (B17 reference: E = T*+1; D07-v2 value measured, not assumed)
+VERDICT: FAIL
