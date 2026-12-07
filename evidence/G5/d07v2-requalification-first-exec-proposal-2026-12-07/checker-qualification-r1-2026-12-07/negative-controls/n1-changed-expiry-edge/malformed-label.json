@@ -1,0 +1,9 @@
+{
+ "label": "MALFORMED \u2014 non-monotonic timing; NOT a well-formed timing negative",
+ "control": "n1-changed-expiry-edge (original, v1)",
+ "why_malformed": "The transform inserted '#1183125000' before the alert rise ('1-') and then wrote '#1183075000' AFTER it, so the VCD timestamp sequence moves BACKWARD from 1,183,125,000 ps to 1,183,075,000 ps. VCD timestamps must be non-decreasing; this derivative is not a well-formed timing trace.",
+ "status": "Preserved as-is (derived-trace-malformed-v1.txt, sha256 below). Its r1 verdict (W4 FAIL) stands as recorded evidence that r1 is sensitive to a moved alert edge, but it does not qualify as a well-formed changed-expiry-edge negative control. The well-formed replacement is n1b-monotonic-alert-shift (see archive-pins.json).",
+ "sha256_archived_copy": "bf8039029c13b659dfb1e03e6b2772075e040edb6e19693b17e6f4c08ffc04b7",
+ "derived_from_sha256": "246e9e90f6a41500b18d62915ff44549a00f002fb2f8adba21f57324469b8c59",
+ "labeled_by": "advisor execution review 2026-12-07 on 519f9aa (not approved for native execution)"
+}

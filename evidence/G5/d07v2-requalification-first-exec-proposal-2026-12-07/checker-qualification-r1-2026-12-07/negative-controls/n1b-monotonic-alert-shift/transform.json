@@ -1,0 +1,28 @@
+{
+ "control": "n1b-monotonic-alert-shift",
+ "role": "well-formed changed-expiry-edge negative control (replaces n1-changed-expiry-edge v1, labeled MALFORMED)",
+ "derived_from": "trace.vcd (saved B17 GA3 capture)",
+ "derived_from_sha256": "246e9e90f6a41500b18d62915ff44549a00f002fb2f8adba21f57324469b8c59",
+ "transform": "Remove the alert-rise event line '1-' from the #1183075000 time group; insert the same line as the last event of the EXISTING #1183125000 time group (which already exists in the original trace). Only the ALERT rise moves, by exactly +1 core edge (+50,000 ps). No other event changes timestamp; no event added or removed. Timestamps remain non-decreasing (1008 time groups, verified); (time-group,event) pair multiset identical to the original after the single move (verified). Monotonic; well-formed VCD.",
+ "derived_input": "derived-trace-v1.txt (byte-identical archive; the working .vcd is gitignored)",
+ "derived_input_sha256": "c4e3fa0451d6fbc9085f490f76ab35f59821d769c93b8581260d3eaec217b820",
+ "native.log_sha256": "1ba2ea618099a6141be41fb62c3873717e775a593bf8ab3961c7b3d8e01afae3 (saved B17, unchanged)",
+ "scenario.json_sha256": "d91c33d830edfe84a5903c70d18d7574431ec7d264b228d45315854cc405a63a (saved B17, unchanged)",
+ "intended_failure": "W4 (raw delta ALERT - T* != 22,000 periods)",
+ "oracle_sha256": "95712e18730d4d2c8042fff55695698c1f0b1d3be58af4ee587f803bc67faca3",
+ "run_rule": "ONE execution of the pinned checker; no retests on unexpected results",
+ "result": {
+  "rc": 1,
+  "overall_pass": false,
+  "predicates": 28,
+  "failed": [
+   "W4",
+   "W5",
+   "W6",
+   "T5"
+  ],
+  "w4_detail": "alert_rises=[1183125000] delta=1100050000ps = 22001 periods",
+  "collaterals_consistent": "W5: peer release (1183075000) now inside (T*,ALERT) + pre-edge@ALERT sees peer_oe=0; W6: peer not released at ALERT ts; T5: alert_tick_rel=22537 vs WAITEND.ticks=22537 (off by one). T6 (probe alert=1), W7 (PEERABORT=1), all S-*, T3, T4, T1-T3b pass as expected from the unchanged native.log."
+ },
+ "scratch_only": "derived in bounded scratch /tmp/qual_r1/n1b; input archive, verdict and stdout preserved here, distinctly, from the original capture"
+}
