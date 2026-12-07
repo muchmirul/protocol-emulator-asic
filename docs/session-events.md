@@ -2719,3 +2719,10 @@ No refinement events in the scanned window. One paired Notion event-index entry 
 - **Gates:** every MUST-REPEAT native item (G5.01 149-case, G5.03, Gap A expiry + LIMITABS, Gap B 0–4, Gap D, loader/STOP + boundary/branch, G4.05) awaits its own per-check grant (§5.1/§7); G4.06 additionally gated on §5.4 (chipsim/GPU + re-freeze, NOT approved). Nothing executed.
 - **Boundary:** B17 `57c21a7` frozen; D07-v2 uninstalled; no install/re-freeze/waiver; local-only, no push; no `goal.complete()`.
 - **Commit:** records-only commit after `864c3dd` (tip recorded on read-back).
+
+### 2026-12-07 — `G5-20261207-d07v2-prep-erratum-qualifications`
+- **Event:** advisor-delegated records-only follow-up (corrections 4–5) at the quiet single-writer handoff on unchanged `58bec51`.
+- **Preconditions verified:** HEAD `58bec514eb5840c4c8b5919ea677a13693d450fb`; clean tracked tree; no active subagents; single writer (parent only).
+- **Change:** new `erratum-qualifications-2026-12-07.md` beside report/JSON (files unmodified; results intact). Qualifications: Gap B 0–4 optional (CASE 3 = directed candidate evidence only; fault vs framed STOP, watchdog vs normal completion open); LIMITABS GA1/GA2 legacy (not the mandatory 22k-edge check); carry-forward = leaf file bytes only (not pin timing/electrical behavior); G4.06 screening/release validation separate from candidate-only digital evidence and from baseline re-freeze; §5.2 required run-time guard, not established by hashing.
+- **Boundary:** no gate properties changed; no execution; no install/re-freeze/waiver; local-only, no push; no `goal.complete()`.
+- **Commit:** records-only commit after `58bec51` (tip recorded on read-back).
