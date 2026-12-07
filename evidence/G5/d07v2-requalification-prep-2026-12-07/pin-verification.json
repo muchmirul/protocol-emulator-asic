@@ -1,0 +1,87 @@
+{
+ "title": "D07-v2 requalification static prerequisite pin verification (Path B, checklist \u00a75.3 + input integrity)",
+ "date": "2026-12-07",
+ "session": "01a20af1-a7e9-7366-8269-12f2ab23d644 (dev chip janestreet - recovered)",
+ "anchor_before": "864c3ddf4c883a209bc8fc35c6151190de0078a7",
+ "scope": "records-only static hash verification; no compile, no simulation, no native execution, no new grants",
+ "authority": "Path B owner decision 2026-12-06 (requalify D07-v2 per the checklist); checklist prerequisite 3 (re-pin before each run) \u2014 static part performed now",
+ "results": {
+  "d07v2_source_set": {
+   "pinned_against": "evidence/G5/d07-candidate-v2/candidate-source-sha256.json",
+   "dir": "candidates/d07-v2/src/",
+   "files": {
+    "g2_c128.sv": "c36a5bef01152c15c50bd116f77ddfa8391d310d7489f4782758a610006d7d79",
+    "g2_record_fetch.sv": "b06f115ea22895b3866c1ac9104e7158f7fcb5a288d924b05df04a94c5512cc7",
+    "g303_nibble_host.sv": "5a3ece45a9954836cceaf5a3e72e8682db4b9483aa0121d9c33fe9b76351a2c6",
+    "g2_ac_pins.sv": "00c2aee19a1d8e23af1893825e36dc217cda977d7ff1d99c5d750587029d19f4",
+    "g2_ac_scalar_decode.sv": "a7c3c95166c83d1dea9d067e2cadf1fdf7cc4369b8b5f895196ae9c62394b7e4",
+    "g2_ac_serial_payload.sv": "647f631c7a39e278e787f81fd95ab49093946767b72924be250293c6135acf84",
+    "tt_um_g3_c128_256.v": "d205a9e07bcdcb10cbcb5b8ca8a1858bf57e0c98105be934d1c06a2e6b26a751"
+   },
+   "status": "7/7 MATCH"
+  },
+  "b17_set_and_bench": {
+   "pinned_against": "watchdog-collision-b17-2026-12-05/provenance.json (2026-12-05 run inputs) + freeze-manifest.json hashes",
+   "files": {
+    "candidates/d07-v1/src/tt_um_g3_c128_256.v": "d205a9e07bcdcb10cbcb5b8ca8a1858bf57e0c98105be934d1c06a2e6b26a751",
+    "evidence/G4/g404-switching-2026-11-17/rtl/g303_nibble_host.sv": "5d9b29037c153e718d553506e7579ceac16d752f86402f229dcf5d8472181e10",
+    "evidence/G4/g404-switching-2026-11-17/rtl/dut/g2_c128.sv": "1ff81bd578b7334f0573c4c83f8de8d17367d7932b4acc80924ac247ee89a253",
+    "evidence/G4/g404-switching-2026-11-17/rtl/dut/g2_record_fetch.sv": "197b805d23d834724d05fde53a02679e79c5635fc63e7b20d31e87be57815150",
+    "evidence/G4/g404-switching-2026-11-17/rtl/dut/g2_ac_scalar_decode.sv": "a7c3c95166c83d1dea9d067e2cadf1fdf7cc4369b8b5f895196ae9c62394b7e4",
+    "evidence/G4/g404-switching-2026-11-17/rtl/dut/g2_ac_serial_payload.sv": "647f631c7a39e278e787f81fd95ab49093946767b72924be250293c6135acf84",
+    "evidence/G4/g404-switching-2026-11-17/rtl/dut/g2_ac_pins.sv": "00c2aee19a1d8e23af1893825e36dc217cda977d7ff1d99c5d750587029d19f4",
+    "evidence/G5/d07-candidate-v1/watchdog-priority/watchdog_tb.sv": "e677c2114b7da5e2a952780707965fbcee21fac7d38128bbf6ba3d9b5d610380"
+   },
+   "status": "8/8 MATCH"
+  },
+  "g501_b17_rtl_set": {
+   "pinned_against": "B17 freeze-manifest hashes (rtl_and_reviewed_semantics)",
+   "dir": "evidence/G5/g501-adversarial-seeded-2026-11-19/rtl/",
+   "files": {
+    "rtl/dut/g2_c128.sv": "1ff81bd578b7334f0573c4c83f8de8d17367d7932b4acc80924ac247ee89a253",
+    "rtl/dut/g2_record_fetch.sv": "197b805d23d834724d05fde53a02679e79c5635fc63e7b20d31e87be57815150",
+    "rtl/dut/g2_ac_scalar_decode.sv": "a7c3c95166c83d1dea9d067e2cadf1fdf7cc4369b8b5f895196ae9c62394b7e4",
+    "rtl/dut/g2_ac_serial_payload.sv": "647f631c7a39e278e787f81fd95ab49093946767b72924be250293c6135acf84",
+    "rtl/dut/g2_ac_pins.sv": "00c2aee19a1d8e23af1893825e36dc217cda977d7ff1d99c5d750587029d19f4",
+    "rtl/g303_nibble_host.sv": "5d9b29037c153e718d553506e7579ceac16d752f86402f229dcf5d8472181e10"
+   },
+   "status": "6/6 MATCH"
+  },
+  "ga3_v2_image": {
+   "file": "evidence/G5/g504-sensitivity-2026-11-21/clock-stretch-2026-12-05/images/ga3-gate22k-v2-224B.bin",
+   "pinned_against": "clock-stretch-2026-12-05/capture-manifest.json (files[25], 224 B)",
+   "sha256": "2779f0883cd7e4c2dc3d3e28bcd3cd88f60c9f5f1cf9da22c46d561eac62b402",
+   "status": "MATCH"
+  }
+ },
+ "prerequisites_checklist_section5": {
+  "1_owner_decision_or_per_check_grant": "Path B program approved (owner, 2026-12-06); individual MUST-REPEAT native checks each still require an explicit per-check grant (checklist \u00a75.1/\u00a77) \u2014 GATED",
+  "2_fresh_native_lock_envelope_per_check": "ready to apply at run time; nothing executed now",
+  "3_d07v2_source_re_pin": "SATISFIED for current on-disk state (7/7, this verification); re-verify at each run per \u00a75.3",
+  "4_g406_chipsim_gpu_plus_refreeze": "NOT approved (checklist \u00a75.4); G4.06 MUST-RE-RUN stays gated",
+  "5_no_duplicate_jobs_cap_bumps_fixes": "n/a \u2014 no runs performed"
+ },
+ "gated_native_items_checklist_section3": [
+  "G5.01 adversarial+seeded 149-case (MUST REPEAT)",
+  "G5.03 host/no-progress/TX16 (MUST RE-EVALUATE)",
+  "G5.04 Gap A 22,000-edge per-wait expiry (MUST REPEAT)",
+  "G5.04 Gap A LIMITABS GA1/GA2 (MUST REPEAT)",
+  "G5.04 Gap B CASE set 0-4 (MUST REPEAT; CASE 3 precedent PASS exists for D07-v2)",
+  "G5.04 Gap D START/STOP order/count (MUST REPEAT)",
+  "G5.04 loader/STOP 12/12 + boundary/branch 5/5 (MUST REPEAT)",
+  "G4.05 per-row budgets 15/15 (MUST RE-VERIFY)",
+  "G4.06 PPA (MUST RE-RUN; plus \u00a75.4 gate)"
+ ],
+ "carry_forward_per_checklist_section8": [
+  "4 unchanged files + wrapper (pin-level electrical unchanged)",
+  "bench watchdog_tb.sv e677c211\u2026 + fixture images/programs (inputs, not DUT)",
+  "B17 freeze manifest + G0/G1 evidence",
+  "Gap C fault-validity runs already on D07-v2 (e366083) \u2014 confirm pins at run time",
+  "G5.02 reusable exact candidate observations (ffe5f64 + 797df2b + 189bcbe) per the qualification note"
+ ],
+ "limitations": [
+  "static hash verification only; no compile/simulation/execution; no functional claims",
+  "pins verified read-only against on-disk state at 2026-12-07; re-verification required at each run (\u00a75.3)",
+  "sequencing of the gated native checks is an owner/advisor decision; the checklist does not mandate an order"
+ ]
+}

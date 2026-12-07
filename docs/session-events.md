@@ -2712,3 +2712,10 @@ No refinement events in the scanned window. One paired Notion event-index entry 
 - **Navigation:** stale CURRENT navigation superseded in PROJECT_CONTEXT.md (new 2026-12-07 section; the “execute now” line preserved in the dated 2026-12-06 section and explicitly superseded), PROGRESS.md (new 2026-12-07 checkpoint; 2026-12-05 paragraph → dated history, text preserved), docs/g5-worker-handoff.md (new 2026-12-07 routing pointer). Dated history preserved; AGENTS.md unchanged.
 - **Boundary:** no test/rerun/native run (bounded attempt UNSPENT; none until qualifying fit + validated checker exist), no new grant/waiver, no C3, no RTL/baseline change, no push/disclosure/release; B17 `57c21a7` frozen; D07-v2 not installed; no `goal.complete()`.
 - **Commit:** records-only follow-up commit after `c5adedc` (tip recorded on read-back).
+
+### 2026-12-07 — `G5-20261207-d07v2-prep-static-pin-verify`
+- **Event:** first executable static step of the Path B requalification program (goal-continuation wake; no new owner/advisor instruction beyond the standing Path B approval). Performed the static part of checklist §5.3 (re-pin) + input-integrity checks for the gated native items.
+- **Result (all read-only sha256, MATCH):** D07-v2 source set 7/7 vs `candidate-source-sha256.json`; B17 set + bench 8/8 vs the 2026-12-05 collision provenance + freeze manifest; G5.01 B17 RTL set 6/6; GA3 v2 224 B image (`2779f088…62b402`) vs capture-manifest. Records-only: `evidence/G5/d07v2-requalification-prep-2026-12-07/{report.md, pin-verification.json}`.
+- **Gates:** every MUST-REPEAT native item (G5.01 149-case, G5.03, Gap A expiry + LIMITABS, Gap B 0–4, Gap D, loader/STOP + boundary/branch, G4.05) awaits its own per-check grant (§5.1/§7); G4.06 additionally gated on §5.4 (chipsim/GPU + re-freeze, NOT approved). Nothing executed.
+- **Boundary:** B17 `57c21a7` frozen; D07-v2 uninstalled; no install/re-freeze/waiver; local-only, no push; no `goal.complete()`.
+- **Commit:** records-only commit after `864c3dd` (tip recorded on read-back).
