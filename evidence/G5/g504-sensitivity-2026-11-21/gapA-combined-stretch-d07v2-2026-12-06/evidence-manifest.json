@@ -1,0 +1,101 @@
+{
+ "manifest": "gapA-combined-stretch evidence manifest \u2014 records-only closeout 2026-12-07",
+ "session": "01a20af1-a7e9-7366-8269-12f2ab23d644 (dev chip janestreet - recovered)",
+ "anchor_before": "88b7a35",
+ "routing": {
+  "bounded_run": "UNSPENT \u2014 single 20 s / 512 MiB attempt under evidence/G5/native.lock; conditional on qualifying fit + validated oracle (decoder-settled delayed arm + negative controls); first result preserved as-is",
+  "push": "none \u2014 local-only repository, no remote, no push",
+  "scope_status_change": "none"
+ },
+ "excluded": [
+  "__pycache__/ (Python bytecode cache, not evidence; left untracked)"
+ ],
+ "recovered_by_advisor": {
+  "scratch_dir": "/tmp/gapA-oracle-hash-recovery-752q6hwi (local private, advisor)",
+  "pins": {
+   "original-d6a13b80.py.txt": "d6a13b80ec777f628ac0fe4f67d9b10c26fd4baf19343e7555e3799235089dbe",
+   "revision-2d7c5d98.py.txt": "2d7c5d98184e048d2cb5f9199dfca8067cd770ad1021fcb73ab6d5374b88d03b"
+  },
+  "rehash_verification": "both MATCH (verified by session 01a20af1\u2026 on 2026-12-07)"
+ },
+ "files": [
+  {
+   "name": "build_tb.py",
+   "bytes": 10169,
+   "sha256": "bb836973de4a74c53fcc4896270cd6bd91b55f2e2aa9d3fd05c1bc5eb472d178",
+   "role": "TB builder (worker design phase)"
+  },
+  {
+   "name": "combined-stretch.bin",
+   "bytes": 256,
+   "sha256": "703dfb223a93e5c62b3cdef39aef069ca656e88b5318a18fc133f4337a55ae99",
+   "role": "draft image, 16 rows / 256 B, sha 703dfb22\u2026 (address-only write leg; not a valid C per workloads.md:156)"
+  },
+  {
+   "name": "combined-stretch.lst",
+   "bytes": 1328,
+   "sha256": "b2556467c52fefbcb52874163498e098664890e256e0101b2654a4be8eda0644",
+   "role": "listing of draft image"
+  },
+  {
+   "name": "combined-stretch.meta.json",
+   "bytes": 3972,
+   "sha256": "fdf75b8fd702e9d4de662b126917a2e0ca5960def3d7df9ade3f573923256395",
+   "role": "meta incl. listed minimum-C mapping (19-row budget) + reuse assumptions"
+  },
+  {
+   "name": "combined_stretch_peer.sv",
+   "bytes": 5915,
+   "sha256": "de960cd6f994eda3a532917a21eb869a8a80875d0b6bdada6564dc364531b334",
+   "role": "stretching peer (2000-tick in-bound stretch on write-addr ACK slot)"
+  },
+  {
+   "name": "original-d6a13b80.py.txt",
+   "bytes": 10366,
+   "sha256": "d6a13b80ec777f628ac0fe4f67d9b10c26fd4baf19343e7555e3799235089dbe",
+   "role": "RECOVERED EXACT original draft (advisor, 2026-12-07); non-executable evidence; parse FAIL line 202 (dict(pass=True))"
+  },
+  {
+   "name": "preflight.py",
+   "bytes": 26438,
+   "sha256": "6f9fb8b4e98f44d982399f8405c5e79c8be73c14814432272b259c5ece0f0add",
+   "role": "DRAFT preflight (no executable driver)"
+  },
+  {
+   "name": "program.json",
+   "bytes": 5031,
+   "sha256": "2158753386606421453359b3c75bab574d5d9c58c65fe54f5392e20dbfb8a813",
+   "role": "worker program"
+  },
+  {
+   "name": "revision-2d7c5d98.py.txt",
+   "bytes": 10455,
+   "sha256": "2d7c5d98184e048d2cb5f9199dfca8067cd770ad1021fcb73ab6d5374b88d03b",
+   "role": "RECOVERED EXACT revision draft (advisor, 2026-12-07); non-executable evidence; parse FAIL line 204 (dict(pass=True))"
+  },
+  {
+   "name": "tb.sv",
+   "bytes": 7811,
+   "sha256": "174005376482333c9c555638caa58a76358875a84aa009ad0c10f9d4ca98d671",
+   "role": "testbench"
+  },
+  {
+   "name": "wire_oracle_gapA.py",
+   "bytes": 10491,
+   "sha256": "96c731e4f22bcb5a0914f97952fadea49cabfc8038e7e6a98e786bf571c2ccbe",
+   "role": "current main = DERIVATIVE dfc33107\u2026 (revision + fatal:/levels/pass-workaround edits; newline lost at line 212); parse FAIL; NOT a validated checker"
+  },
+  {
+   "name": "wire_oracle_gapA_derivative-copy-0cd84fe5.py",
+   "bytes": 10482,
+   "sha256": "0cd84fe5d69eeffc8ba9f646134820894295b3faab43fcfeff94ec298fbf810a",
+   "role": "DERIVATIVE (revision + 2 edits); parse FAIL line 205"
+  },
+  {
+   "name": "wire_oracle_gapA_derivative-recon-d952b736.py",
+   "bytes": 10393,
+   "sha256": "d952b73660bd900d2006d29d98dad24f0cce59ed2764f879c6ae2ba976d24490",
+   "role": "DERIVATIVE (original + 2 edits); parse FAIL line 203"
+  }
+ ]
+}
