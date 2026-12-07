@@ -1,0 +1,82 @@
+{
+ "cases": [
+  {
+   "case": "neg-timescale",
+   "input": {
+    "path": "/home/dev/protocol-emulator-asic-qwen/evidence/G5/g504-sensitivity-2026-11-21/clock-stretch-2026-12-05/measurement/ga3-gate22k-out-of-bound/trace.vcd",
+    "sha256": "246e9e90f6a41500b18d62915ff44549a00f002fb2f8adba21f57324469b8c59"
+   },
+   "output": {
+    "path": "/home/dev/protocol-emulator-asic-qwen/evidence/G5/d07v2-requalification-first-exec-proposal-2026-12-07/preflight-offline-suite-2026-12-08/scratch/neg-timescale/trace.vcd",
+    "sha256": "c69bc1ac7e4e857ccfba191cf088eeb24585d081c6ed0a3ae4c9f86b80fcf57d"
+   },
+   "operation": "replace the unique $timescale section content '\\t1ps' with '\\t1ns' (wrong timescale); all other bytes unchanged"
+  },
+  {
+   "case": "neg-xz-interrupt",
+   "input": {
+    "path": "/home/dev/protocol-emulator-asic-qwen/evidence/G5/g504-sensitivity-2026-11-21/clock-stretch-2026-12-05/measurement/ga3-gate22k-out-of-bound/trace.vcd",
+    "sha256": "246e9e90f6a41500b18d62915ff44549a00f002fb2f8adba21f57324469b8c59"
+   },
+   "output": {
+    "path": "/home/dev/protocol-emulator-asic-qwen/evidence/G5/d07v2-requalification-first-exec-proposal-2026-12-07/preflight-offline-suite-2026-12-08/scratch/neg-xz-interrupt/trace.vcd",
+    "sha256": "d75ee7f6a3a78fcf8f7e7c5781a4d6bc2e3ad670f019540f6a5833735c50b071"
+   },
+   "operation": "replace the unique alert data event line '1-' (t=1,183,075,000 ps, >= T_settle=75,000 ps) with 'x-' (relevant X/Z interruption); all other bytes unchanged"
+  },
+  {
+   "case": "neg-missing-init",
+   "input": {
+    "path": "/home/dev/protocol-emulator-asic-qwen/evidence/G5/g504-sensitivity-2026-11-21/clock-stretch-2026-12-05/measurement/ga3-gate22k-out-of-bound/trace.vcd",
+    "sha256": "246e9e90f6a41500b18d62915ff44549a00f002fb2f8adba21f57324469b8c59"
+   },
+   "output": {
+    "path": "/home/dev/protocol-emulator-asic-qwen/evidence/G5/d07v2-requalification-first-exec-proposal-2026-12-07/preflight-offline-suite-2026-12-08/scratch/neg-missing-init/trace.vcd",
+    "sha256": "b28aa745e714eb53723568b218ddacd75672006d29e425c8c9d870d45fb649fc"
+   },
+   "operation": "replace the unique alert $dumpvars initial line '0-' with 'x-' AND the unique alert data event line '1-' with 'x-' (required signal never holds a known value); all other bytes unchanged"
+  },
+  {
+   "case": "neg-missing-signal",
+   "input": {
+    "path": "/home/dev/protocol-emulator-asic-qwen/evidence/G5/g504-sensitivity-2026-11-21/clock-stretch-2026-12-05/measurement/ga3-gate22k-out-of-bound/trace.vcd",
+    "sha256": "246e9e90f6a41500b18d62915ff44549a00f002fb2f8adba21f57324469b8c59"
+   },
+   "output": {
+    "path": "/home/dev/protocol-emulator-asic-qwen/evidence/G5/d07v2-requalification-first-exec-proposal-2026-12-07/preflight-offline-suite-2026-12-08/scratch/neg-missing-signal/trace.vcd",
+    "sha256": "e997a1f466cdc1a87c8d0decc8ad920306702055fbc2d776772d74c6289ba682"
+   },
+   "operation": "delete the unique declaration line '$var wire 1 - alert $end' (required signal identity missing; the dumpvars line '0-' and data event '1-' then reference an undeclared code); all other bytes unchanged"
+  },
+  {
+   "case": "neg-log-misordered-stop",
+   "input": {
+    "path": "/home/dev/protocol-emulator-asic-qwen/evidence/G5/g504-sensitivity-2026-11-21/clock-stretch-2026-12-05/measurement/ga3-gate22k-out-of-bound/native.log",
+    "sha256": "1ba2ea618099a6141be41fb62c3873717e775a593bf8ab3961c7b3d8e01afae3"
+   },
+   "output": {
+    "path": "/home/dev/protocol-emulator-asic-qwen/evidence/G5/d07v2-requalification-first-exec-proposal-2026-12-07/preflight-offline-suite-2026-12-08/scratch/neg-log-misordered-stop/native.log",
+    "sha256": "87a60ff6a46eb81f42e184c9ec16e5a5b1a435732b0d3106f81f268d894cff0a"
+   },
+   "operation": "move the 3 lines [BUDGET 20 (line 69), FRAME 20 (line 70), RESPEND (line 71)] to immediately after the PIN probe line (line 72); STOP frame now sits between the PIN probe and the final STATUS frame (misordered STOP landmark); all other lines unchanged"
+  },
+  {
+   "case": "neg-log-missing-status",
+   "input": {
+    "path": "/home/dev/protocol-emulator-asic-qwen/evidence/G5/g504-sensitivity-2026-11-21/clock-stretch-2026-12-05/measurement/ga3-gate22k-out-of-bound/native.log",
+    "sha256": "1ba2ea618099a6141be41fb62c3873717e775a593bf8ab3961c7b3d8e01afae3"
+   },
+   "output": {
+    "path": "/home/dev/protocol-emulator-asic-qwen/evidence/G5/d07v2-requalification-first-exec-proposal-2026-12-07/preflight-offline-suite-2026-12-08/scratch/neg-log-missing-status/native.log",
+    "sha256": "a3730e438bd898eaf088d0b7a419f8794d6a6a143ae3b59650dbb7d925a590c6"
+   },
+   "operation": "delete the 3 lines [BUDGET 21 (line 73), FRAME 21 (line 74), RESPEND (line 75)] (final STATUS frame landmark missing); all other lines unchanged"
+  }
+ ],
+ "archived_negative_input": {
+  "case": "neg-n1",
+  "note": "no scratch copy: the archived pinned malformed N1 (r1 qualification, commit 519f9aa) is used directly as input",
+  "path": "/home/dev/protocol-emulator-asic-qwen/evidence/G5/d07v2-requalification-first-exec-proposal-2026-12-07/checker-qualification-r1-2026-12-07/negative-controls/n1-changed-expiry-edge/derived-trace-malformed-v1.txt",
+  "sha256": "bf8039029c13b659dfb1e03e6b2772075e040edb6e19693b17e6f4c08ffc04b7"
+ }
+}
