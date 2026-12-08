@@ -1,5 +1,7 @@
 # Current project context
 
+**Owner-requested pause (2026-12-08).** Engineering is paused until the owner resumes work. The latest technical records checkpoint is `fd7d374`; see the [GA3 handoff erratum](evidence/G5/d07v2-requalification-first-exec-proposal-2026-12-07/handoff-record-erratum-2026-12-08.md) and the [Notion Progression index](https://www.notion.so/41bc71b6018381559afaf8749d4242bf). The erratum did not qualify the candidate or authorize a run. Tracking audit: `G5-20261208-project-pause-tracking-audit`.
+
 ## 2026-12-08 — Current routing: D07-v2 GA3 execution program (adjudication-contract amendment under advisor review; execution NOT approved)
 
 - **Path B remains in force** (owner decision 2026-12-06): B17 `57c21a7` frozen; D07-v2 **not installed**.
