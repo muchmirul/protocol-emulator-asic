@@ -4269,3 +4269,20 @@ Outcome: Saved session `01a20af1-a7e9-7366-8269-12f2ab23d644`: compaction `cb025
 - **Checkers (pinned, first outcomes):** r1 `preflight_capture_r1.py` rc=0 **PREFLIGHT ACCEPT** (RUN window [56225000, 1183075000] ps from uo[6]). r2 `check_gapA_d07v2_r2.py --mode control` (pinned invocation per psaw_checker) rc=1 **27/29**: all pre-STOP predicates PASS (W1–W7, BD1/BD2, T2, T5, P1–P3, T6a, I1); the 2 failures are the control-mode B17-observed post-STOP value assertions (C1 execution_reason: observed 0x03 HOST_STOP vs B17 0x11; C5 pin-probe alert: observed 0 vs B17 1) — both matching the D07-v2 source-based predictions, i.e. mode-specific assertions, not DUT failures. Supplemental (labeled, not the pinned invocation): r2 `--mode control` replay vs frozen B17 capture **29/29 PASS** (pinned-tool qualification per r2 header); r2 `--mode candidate` vs this bundle **29/29 PASS** (post-STOP values recorded: reason=03, alert=0, elapsed_RUN_cycles=22537).
 - **Assessment (per contract §3/§6):** the bundle satisfies the advisor's evidence contract (attempt bundle + continuity + same-attempt alignment + T5 facts); with uninterrupted RUN / stable up / unique fresh expiry / no competing terminal cause independently established and exact modulo/quotient timing applied (T*=536 rel, E=537=T*+1, L=22537, exact 22,000-edge bound), **candidate T5 (pre-STOP per-wait expiry) is established on the D07-v2 run**; post-STOP observations match the D07-v2 source predictions (recorded in candidate mode). Detailed limits and full SHA table in the bundle's report.md.
 - **Boundary/next:** no gate move, no push, no C3, no combined-attempt spend; B17 remains frozen. Next eligible step per run-card §D: G5.03 closure (D07-v2 install + test) reusing this same attempt bundle + instrumentation (owner-granted).
+
+## 2026-12-09 — GA3 D07-v2 T5 adjudicated ESTABLISHED (owner's independent call)
+- **What**: independently verified the `ga3-rerun-2026-12-09` attempt bundle (commit `b914ec8`,
+  subagent `ga3-phaseA-B-rerun`) and adjudicated candidate T5. Subagent produced the bundle;
+  the owner adjudicated.
+- **Verification (read-only)**: 6/6 raw + 5/5 source-tool SHAs match run-manifest (rc=0,
+  writer_complete=true); reconciliation 191,733/191,733 ledger↔VCD matches, 0 gaps, 46
+  same-tick conflicts, streams complete through $finish (RECONCILED); tick-align all_align=true
+  (math re-verified); r1 (pinned) PREFLIGHT ACCEPT rc=0; r2 (pinned, control) 27/29 — all
+  pre-STOP predicates pass incl. W4 (ALERT−T*=22,000×50 ns exact) and T5 (WAITEND.ticks==ALERT
+  tick+1); the 2 fails (C1 reason 0x03 vs B17 0x11; C5 alert 0 vs B17 1) are B17-observed
+  post-STOP value assertions the D07-v2 reset/STOP fix changes by design.
+- **Adjudication**: bundle SATISFIES the advisor's evidence contract; **T5 (pre-STOP per-wait
+  expiry) ESTABLISHED** on the D07-v2 run. Not a full control-mode pass (27/29); not a release
+  or gate closure. Durable doc: `evidence/G5/d07v2-requalification-first-exec-proposal-2026-12-07/ga3-rerun-t5-adjudication-2026-12-09.md`.
+- **Boundary**: no push, no C3, no combined-attempt; B17 frozen; D07-v2 candidate-scoped.
+- **Next**: G5.03 closure (D07-v2 install + test) reusing this bundle; G5.04 stage-review gate decision.

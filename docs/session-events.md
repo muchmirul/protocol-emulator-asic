@@ -2956,3 +2956,14 @@ Saved session `01a20af1-a7e9-7366-8269-12f2ab23d644`: compaction `cb0257a2` (03:
 ### 2026-12-09 — `G5-20261209-owner-do-all-recommended-grant` (owner grant + disposition)
 
 - **Owner: "do all the recommended"** (2026-12-09). Grant scope: (1) G5.04 — owner accepts the five recommended dispositions (recorded in the disposition analysis; first of two G5.04 closure conditions; gate still NOT closed pending the stage-review gate decision); (2) GA3 — owner grants the bench/instrumentation modification + native run (supersedes the advisor's review-time scoping by owner authority); (3) G5.03 — owner grants the D07-v2 install + test (execution). Boundary: no push / C3 / combined-attempt spend; B17 frozen; D07-v2 candidate-scoped. New run-card: `evidence/G5/d07v2-requalification-first-exec-proposal-2026-12-07/ga3-next-run-proposal-2026-12-09.md`. Next: Phase A bench modification -> pin -> Phase B native run -> adjudicate T5; then G5.03 closure.
+
+## [G5-20261209-ga3-rerun-t5-adjudication-b914ec8] 2026-12-09 — T5 adjudicated ESTABLISHED (owner)
+- **Type**: engineering adjudication (owner's independent call on the subagent-produced bundle).
+- **Event**: GA3 D07-v2 requalification attempt bundle `ga3-rerun-2026-12-09` (commit `b914ec8`)
+  independently verified; candidate T5 (pre-STOP per-wait expiry) **ESTABLISHED**.
+- **Evidence**: 6/6 raw + 5/5 source-tool SHAs match run-manifest; reconciliation 191,733/191,733
+  ledger↔VCD matches (0 gaps, RECONCILED); tick-align all_align=true; r1 ACCEPT rc=0; r2 control
+  27/29 (all pre-STOP pass incl. W4/T5; 2 post-STOP B17-observed value asserts C1/C5 fail by design).
+- **Durable doc**: `evidence/G5/d07v2-requalification-first-exec-proposal-2026-12-07/ga3-rerun-t5-adjudication-2026-12-09.md`.
+- **Not**: a full control-mode pass, a release, or a gate closure. B17 frozen; C3 reserved; no push.
+- **Next**: G5.03 closure (D07-v2 install + test) reusing this bundle.
