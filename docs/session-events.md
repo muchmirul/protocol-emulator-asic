@@ -2870,3 +2870,38 @@ No refinement events in the scanned window. One paired Notion event-index entry 
 - **Decision received (advisor disposition on the supplement at `55b26ad`):** the paper-only PSAW supplement is VERIFIED; the matching Notion Progression entry and the G5.04 review were independently read back; the original handoff, erratum, and pinned inputs are unchanged. The supplement is **not ready to execute**: (1) omits retention of the first r2 stderr; (2) omits explicit recording of a missing JSON output after an invocation; (3) leaves the exact interpreter and arguments unresolved; (4) the saved trace establishes its recorded extent, not uninterrupted dump coverage or candidate timing. **No new work was authorized**; checker implementation and all qualification runs remain on hold; candidate T5 unadjudicated; framed STOP separate; Glasgow C3 owner-reserved.
 - **Delivered per the delegated records-only scope (append-only, quiet sole writer from tracked-clean `55b26adc560a16f57602b5377cf560c03ab9fa54`, pins unchanged, supplement bytes preserved):** `evidence/G5/d07v2-requalification-first-exec-proposal-2026-12-07/psaw-matrix-supplement-correction-2026-12-08.md` (SHA-256 `4dfc8ab407a14d9c97ca106c1e703bae90e128bbce7c29639d7f188977599264`) — supersedes exactly the four named passages: §2(a) r2 first-stderr retention (verbatim, retained even when empty, explicit empty file + SHA); §2(b) three distinct verdict-JSON states (WRITTEN / INVOKED-NO-JSON explicitly recorded / NOT RUN); §2(c) exact interpreter `/usr/bin/python3` (Python 3.12.3, verified), exact cwd, exact command lines (r1: s1, s2, s3, s4, check-b; r2: s1, s2, s4; Check C: none); §2(d) saved-trace extent = recorded extent, not uninterrupted dump coverage or candidate timing (T5 NOT ADJUDICATED unchanged; S1 expected outcome unchanged; S1 not execution-ready flag stands).
 - **Boundary/stop:** no checker implementation, generated controls, invocations, offline qualification, simulation, native/candidate runs, hardware, gate move, or push; nothing in the correction is a grant; stop on revision/pin/writer/authority drift; report once. B17 frozen (`57c21a7`); D07-v2 uninstalled; C3 owner-reserved; combined-transfer conditional/unused; local-only, no remotes; goal not complete.
+
+### 2026-12-09 — `G5-20261209-context-overflow-tracking-audit`
+
+**Advisor receipt (2026-12-08 14:11:45.643 UTC, `agentmsg_5a4e22a7-6f8d-4462-85ee-726cd05be7d0`):** The advisor verified the contents of the paper correction at `88536c6` and the matching Notion entry, not its authorization. The review of `55b26ad` did not extend the one-commit grant (`agentmsg_4adc7f56-1b3e-46aa-8940-1ff62765eebd`); no separate prospective authorization for `88536c6` was verified. “Per advisor disposition” describes technical findings only. The original commit, records and evidence are preserved. D07-v2 GA3 still lacks reproducible offline qualification evidence. Recorded trace extent does not prove uninterrupted dump coverage (including for derived S4) or same-attempt candidate T5 alignment; candidate T5 remains **NOT ADJUDICATED**. The saved B17 capture does not supply candidate calibration or a native-invocation record. G5.04 stays **Backlog** and G5.01 remains held. No checker implementation, fixture construction, qualification, native GA3, or candidate-mode execution is approved. B17 stays frozen, D07-v2 uninstalled, framed STOP separate, Glasgow C3 owner-reserved, and the distinct combined attempt unused.
+
+**Scope:** exposed saved rows in session `01a20af1-a7e9-7366-8269-12f2ab23d644`, post-pause-checkpoint through 2026-12-09T00:35:30Z; summary only, not a claim about hidden or earlier history.
+
+**17 saved compaction records** (not 17 proven recoveries):
+- 2026-12-08T12:59:26.613Z — `d5f0a0f3-6b37-4b1b-a2c5-aeeda47bb556`; 153,878 tokens before compaction.
+- 2026-12-08T13:56:00.655Z — `48e2f358-f5a9-4663-b0f9-ef687b096f28`; 213,654 tokens before compaction.
+- 2026-12-08T14:24:33.949Z — `9a240943-34d3-4e95-bd64-34865fdf9269`; 147,689 tokens before compaction.
+- 2026-12-08T14:44:02.787Z — `738896c4-28db-400d-a9fe-fda3e8ee6709`; 148,074 tokens before compaction.
+- 2026-12-08T15:03:23.010Z — `be521be6-8de7-4c7d-bb78-de9535786eb9`; 147,479 tokens before compaction.
+- 2026-12-08T15:11:01.910Z — `fad728dd-96f0-4c20-b936-5b2179bbdde9`; 147,770 tokens before compaction.
+- 2026-12-08T15:15:21.886Z — `01f91de0-a1e0-443d-94cb-07362359f0ab`; 153,854 tokens before compaction.
+- 2026-12-08T15:20:50.379Z — `173b69f0-4c1b-41cb-bf53-9a238b886b55`; 154,846 tokens before compaction.
+- 2026-12-08T15:25:52.505Z — `07a88cfe-b388-438d-b497-03ebb77d0931`; 168,107 tokens before compaction.
+- 2026-12-08T15:31:16.310Z — `855471b7-9d54-4be2-af5a-33ef0950447b`; 180,837 tokens before compaction.
+- 2026-12-08T15:37:24.562Z — `f2e7a1c4-34a5-41f0-b541-44d6e86d3358`; 193,507 tokens before compaction.
+- 2026-12-08T15:44:05.751Z — `48985db8-de1c-4481-a9a5-86ebf14909f1`; 206,258 tokens before compaction.
+- 2026-12-08T15:52:06.425Z — `d13f4f35-e19d-4f49-9f46-8adda6566753`; 218,928 tokens before compaction.
+- 2026-12-08T16:01:16.570Z — `4277147f-b198-498d-be1a-0e55ad6bee88`; 231,674 tokens before compaction.
+- 2026-12-08T16:10:03.439Z — `f516365d-9cbc-434a-813b-1d37d217b1f8`; 242,776 tokens before compaction.
+- 2026-12-08T16:19:21.027Z — `4ca3e666-18c1-442d-895d-7ae8d4520557`; 255,851 tokens before compaction.
+- 2026-12-08T16:19:32.814Z — `84b676b3-e267-47bc-85f7-1bb67afac0b6`; 264,796 tokens before compaction.
+
+**Four applied refinements** (paired notices are not separate edits; none changes engineering authority):
+- 2026-12-08T14:00:29.158Z — outcome `93527141-b506-46c9-9295-e92c3d22952b`; paired notice `799e0bd4-1b70-431f-a213-4e0163df0193`. Updated two local run-state memories (GA3 and G5.05 preflight) and created a local Notion event-pairing prompt.
+- 2026-12-08T14:30:00.395Z — outcome `b4f6d83e-32f6-4b4e-87a6-d8dc358d4377`; paired notice `e1220cf8-ea57-44ca-bc86-50e3b53e6bb7`. Updated the local unchanged-wake prompt to require silence without polling or no-change replies.
+- 2026-12-08T14:55:07.020Z — outcome `d294b90d-4f7a-4027-b20b-13bc522616d2`; paired notice `95ac9e65-d968-4b7b-846f-436039ce7548`. Updated the same prompt to prohibit observation calls and status output on unchanged wakes.
+- 2026-12-08T16:00:59.979Z — outcome `c3acf3bd-e265-48e9-84d2-641c3aa32954`; paired notice `dc9fbf2d-a64f-4228-801a-9914d883b9a2`. Updated the same prompt to require empty output and zero polling.
+
+**Overflow outcome:** 2026-12-08T16:19:33.607Z, `e8e66f06-6ab8-400f-b1ca-5a7f46f869a4`: one compact-and-retry recovery failed. The rejected provider responses are `274a8c73-088e-421a-927c-37ef1c4cf741` and `64ced151-924a-4d48-a66b-9ae8ecfcdcca`. The saved compaction row immediately before the failed outcome is not proof of a successful recovery.
+
+**Recovery (2026-12-09 UTC):** The provider rejected requests of 268,582 and 280,736 tokens against its 262,144-token ceiling. Repeated compactions retained an old boundary and large Python namespace notices. The persisted `openai-codex/gpt-6.2-sol` model context setting was corrected from 500,000 to 262,144. Clean handoff session `01a25839-1745-71d7-bb53-d4ab735e9860` verified approximately 10,847 tokens loaded of 262,144, then parked. The original session and goal `652d011e-a258-4787-8647-8c079710799e` remain preserved; the goal is in harness `error`, not complete. No project execution, push, release or change in gate authority resulted.
