@@ -4286,3 +4286,18 @@ Outcome: Saved session `01a20af1-a7e9-7366-8269-12f2ab23d644`: compaction `cb025
   or gate closure. Durable doc: `evidence/G5/d07v2-requalification-first-exec-proposal-2026-12-07/ga3-rerun-t5-adjudication-2026-12-09.md`.
 - **Boundary**: no push, no C3, no combined-attempt; B17 frozen; D07-v2 candidate-scoped.
 - **Next**: G5.03 closure (D07-v2 install + test) reusing this bundle; G5.04 stage-review gate decision.
+
+## 2026-12-09 — G5.03 D07-v2 install+test: install step BLOCKED by wire-compat defect; records brought current
+- **What**: investigated the G5.03 D07-v2 install+test closure (owner-granted `c5309d3`) to route it through the
+  primary tools. Found the "test" is substantively covered by the verified GA3 bundle (T5 ESTABLISHED, r2 27/29),
+  but the "install" step is BLOCKED.
+- **Blocker**: `evidence/G5/g503-cdc-2026-11-21/d07-v2-wire-compatibility/report.md` documents that none of the
+  234 archived D07-v2 replies is valid under the documented interface §4 — the response **length byte is off by one**
+  (LEN excludes STATUS; §4 expects LEN to include STATUS). This "rules out treating the candidate's passing regression
+  as evidence that the documented adapter can load it." Installing D07-v2 as a loadable baseline is therefore blocked
+  by a known wire-incompatibility. This is a **nondelegated owner decision**.
+- **Records**: brought PROJECT_CONTEXT.md + PROGRESS.md current (new top paragraph: T5 ESTABLISHED, goal `e93fccd1`
+  active, G5.03 install blocked); old pre-requalification paragraph preserved below as historical. Commit `6bf941a`.
+- **Boundary**: no push, no C3, no combined-attempt; B17 frozen; D07-v2 candidate-scoped (not installed).
+- **Next**: owner decision on the G5.03 install (waive/fix/defer the wire-compat defect); G5.04 stage-review gate
+  decision; route remaining verification through chipsim/pi-durateam per the owner's primary-tools directive.

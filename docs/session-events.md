@@ -2967,3 +2967,15 @@ Saved session `01a20af1-a7e9-7366-8269-12f2ab23d644`: compaction `cb0257a2` (03:
 - **Durable doc**: `evidence/G5/d07v2-requalification-first-exec-proposal-2026-12-07/ga3-rerun-t5-adjudication-2026-12-09.md`.
 - **Not**: a full control-mode pass, a release, or a gate closure. B17 frozen; C3 reserved; no push.
 - **Next**: G5.03 closure (D07-v2 install + test) reusing this bundle.
+
+## [G5-20261209-g503-install-blocked-wirecompat-6bf941a] 2026-12-09 — G5.03 D07-v2 install step BLOCKED (wire-compat)
+- **Type**: blocker discovery + records update (grant-safe; no native execution).
+- **Event**: while routing the G5.03 D07-v2 install+test (owner-granted `c5309d3`) through the primary tools, found
+  the "install" step is blocked by the D07-v2 wire-compatibility defect (response length byte off-by-one vs
+  documented interface §4; documented adapter cannot load it). The "test" is substantively covered by the verified
+  GA3 bundle (T5 ESTABLISHED, r2 27/29, commit `eaeec81`).
+- **Records**: PROJECT_CONTEXT.md + PROGRESS.md brought current (commit `6bf941a`); old pre-requalification
+  paragraph preserved below as historical.
+- **Not**: a native execution, an install, or a gate closure. B17 frozen; C3 reserved; no push.
+- **Next**: owner decision on the G5.03 install (waive/fix/defer the wire-compat defect); G5.04 stage-review gate
+  decision.
