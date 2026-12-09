@@ -3125,3 +3125,12 @@ Saved session `01a20af1-a7e9-7366-8269-12f2ab23d644`: compaction `cb0257a2` (03:
   probe); residual = a documented 1-tick STOP-release timing difference (G5.03 close-out decision).
 - **Boundary**: records-only; no G5.04 gate closure; B17 frozen; D07-v2 candidate-scoped; no push, no C3, no
   combined-attempt.
+
+## [G5-20261209-g503-noprogress-closeout-ds-1e1ca42] 2026-12-09 — G5.03 no-progress close-out decision support
+- **Type**: decision-support record (records-only).
+- **Event**: created the G5.03 no-progress close-out decision support (commit `1e1ca42`) presenting the material
+  for the owner's close-out decision: option 1 (accept + document the 1-tick STOP-release difference, recommended)
+  vs option 2 (relax `tb_timeout.sv:87` + re-run, needs a grant). Documents the 1-tick difference (D07-v2
+  `stop_sampled` 1-cycle `hready` delay vs B17 immediate; 50 ns; D07-v2 stricter/safer; NOT a DUT bug).
+- **Boundary**: records-only; no G5.03 no-progress close-out; B17 frozen; D07-v2 candidate-scoped; no push, no
+  C3, no combined-attempt.

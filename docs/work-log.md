@@ -4544,3 +4544,19 @@ Outcome: Saved session `01a20af1-a7e9-7366-8269-12f2ab23d644`: compaction `cb025
   (decision-support + addendum ready: `acf79a0` + `2fd7bfa`).
 - **Boundary**: navigation-summary update only (does not replace the log); B17 frozen `57c21a7`; D07-v2
   candidate-scoped (not installed); no push, no C3, no combined-attempt.
+
+## 2026-12-09 — G5.03 no-progress close-out decision support (1-tick STOP-release difference documented)
+- **What**: created `evidence/G5/g503-cdc-2026-11-21/g503-noprogress-closeout-decision-support-2026-12-09.md`
+  (commit `1e1ca42`). DECISION-SUPPORT (records-only) presenting the material for the owner's G5.03 no-progress
+  close-out decision: option 1 (accept + document the 1-tick STOP-release difference, **recommended**) vs option
+  2 (relax `tb_timeout.sv:87` + re-run, needs a grant).
+- **Content**: (1) G5.03 no-progress result on D07-v2 (executed, 3/4): the no-progress **block** at +65,536 is
+  confirmed (3/3 block checks pass); the single "fail" is the physical-STOP recovery witness (`tb_timeout.sv:87`).
+  (2) STOP-release probe (VERIFIED, rc=0): link BLOCKED at +65,536; host idle after 1 tick; DISCOVER accepted
+  after STOP; root cause = D07-v2 `stop_sampled` (1-cycle `hready` delay) vs B17 immediate; **NOT a DUT bug**.
+  (3) The 1-tick STOP-release difference documented: magnitude 1 cycle = 50 ns (functionally negligible);
+  direction D07-v2 stricter/safer (holds STOP for a full cycle); effect only observable if a host checks for
+  idle at 0 ticks. (4) Options: option 1 accept+document (recommended; no testbench change/re-run/grant); option
+  2 relax testbench + re-run (needs a grant to modify the frozen B17 testbench). (5) Recommendation: option 1.
+- **Boundary**: records-only (no new simulation/HDL/native run/checker/mutation/fixture); no G5.03 no-progress
+  close-out; B17 frozen `57c21a7`; D07-v2 candidate-scoped (not installed); no push, no C3, no combined-attempt.
