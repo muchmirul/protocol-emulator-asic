@@ -3269,3 +3269,11 @@ Backfill from the exposed session log for 2026-12-09. The entries are provenance
 ## [G5-20261209-g504-gap4-g503-reset-stop-handoff-outcome] 2026-12-09 — archived exceptional-control evidence mapped to G5.03
 
 - Independent review `sub-6918931f` corroborated the [handoff](../evidence/G5/g504-sensitivity-2026-11-21/gap4-g503-reset-stop-handoff-2026-12-09.md). Scoped pre-LEN controls remain creditable; exact LEN-fixed and installed-target qualification are open. G5.04 stage review only stays closed; Gap 4 remains deferred to G5.03. No execution, gate action or grant.
+
+## 2026-12-09 — G5-20261209-session-compaction-8f5e7ff3
+
+Observed: session compaction `8f5e7ff3` (`2026-12-09T15:46:41.113Z` UTC), from the exposed session event. Retained checkout `5fd8ca4`, the records-only G5.03/G6.01 electrical handoff in flight, completed pre-LEN GA3/T5 with its original scope, and the authorization-held Option B boundary card. No new engineering verdict or grant follows from compaction. Readback: the two proposed local memory entries are not visible in the supported local snapshot and no refinement is pending/in flight; application remains unverified. Resume the archival constraint review, not the held run.
+
+## 2026-12-09 — G5-20261209-g503-g601-electrical-handoff-review
+
+The G5.03/G6.01 release constraint handoff was independently reviewed by `g601-host-constraint-review` (`sub-42b437d5`) and `g503-i2c-electrical-review` (`sub-bad2a29c`). Saved values and effective B17 screening assumptions were checked; installed timing, exact release target and deferred gates were not adjudicated. No execution, constraints or authority changed. See `evidence/G5/g503-cdc-2026-11-21/g503-g601-electrical-handoff-2026-12-09.md`.
