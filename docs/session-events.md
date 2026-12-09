@@ -2931,3 +2931,6 @@ No refinement events in the scanned window. One paired Notion event-index entry 
 
 - **Owner direction (2026-12-09):** continue to pursue the goal (after the offline-qualification grant was executed).
 - **Completed:** window-eligibility cross-reference against the offline qualification — new doc `window-eligibility-offline-qualification-crossref-2026-12-09.md`. Confirms the §3 boundary with measured values (T* = X − 22,000·P, a = X, exact); candidate T5 NOT ADJUDICATED in every case (same-attempt alignment record ABSENT); tooling soundness (S2/S3/S4/Check B/Check C). Analysis only; no new grant; §4 decision options remain open for the execution review.
+
+### 2026-12-09 — G5-20261209-window-review-handoff-events (records only)
+Saved session `01a20af1-a7e9-7366-8269-12f2ab23d644`: compaction `cb0257a2` (03:05:45Z; 206575 tokens before) retained the offline-qualification handoff. Refinement outcome `b4c5b241` / notice `33718eff` (03:24:03Z) refreshed two local runstate entries (`asic-qwen-gapA-inprogress-gapC-complete-runstate`, `asic-qwen-g505-ds18b20-preflight-state`) through `df83b67`. No engineering run, approval, or gate change. Next: recommend correcting the coverage inference before advisor review.

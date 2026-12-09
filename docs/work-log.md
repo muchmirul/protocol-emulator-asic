@@ -4209,3 +4209,8 @@ All live-fetched from Notion 2026-12-03 (stage page + all 3 cards + D08 + 8 REQ 
 - **Finding 2 (T5, distinct):** pre-STOP T5 predicate (bench-debug consistency) — S1 **pass**, S4 **fail** (injected fault detected, 25/29). **Candidate T5 adjudication** (D07-v2 candidate STOP) is **separate**, requires a same-attempt alignment record, and is **NOT ADJUDICATED in every case** — the offline run is offline/pre-STOP on the pinned saved capture and produces no same-attempt candidate alignment record. The run does **not** qualify D07-v2.
 - **Finding 3 (tooling soundness):** S2 NOT ADJUDICATED (no overclaim past recorded extent); S3 REJECT (fail-closed); S4 FAIL (sensitivity); Check B bounded Class B; Check C guard drift. Consistent with the window-eligibility assumptions.
 - **Boundary:** analysis only; no code/fixtures/new runs/card change; no native/candidate execution; no gate move; no push. The window-eligibility §4 decision options (Option A record-only / Option B implementation / advisor-defined covered window) remain open for the execution review; no decision made, no new grant claimed. Pins unchanged.
+
+### 2026-12-09 — G5-20261209-window-review-handoff-events (records only)
+Scope: reconcile exposed harness events.
+
+Outcome: Saved session `01a20af1-a7e9-7366-8269-12f2ab23d644`: compaction `cb0257a2` (03:05:45Z; 206575 tokens before) retained the offline-qualification handoff. Refinement outcome `b4c5b241` / notice `33718eff` (03:24:03Z) refreshed two local runstate entries (`asic-qwen-gapA-inprogress-gapC-complete-runstate`, `asic-qwen-g505-ds18b20-preflight-state`) through `df83b67`. No engineering run, approval, or gate change. Next: recommend correcting the coverage inference before advisor review.
