@@ -3006,3 +3006,17 @@ Saved session `01a20af1-a7e9-7366-8269-12f2ab23d644`: compaction `cb0257a2` (03:
   the owner/advisor's call.
 - **Durable**: `evidence/G5/g504-sensitivity-2026-11-21/g504-stage-review-decision-support-2026-12-09.md`; commit `acf79a0`.
 - **Not**: a gate closure, pass, or acceptance. B17 frozen; D07-v2 candidate-scoped; no push.
+
+## [MCP-20261209-chipsim-usage-report-blocked] 2026-12-09 — chipsim MCP usage problem recorded; direct report to MCP-report sessions blocked
+- **Type**: MCP usage report + limitation record (no broadcast, no direct message delivered).
+- **Event**: recorded the chipsim MCP usage problem (the only live chipsim connection is bound to the fixture
+  root `/home/dev/chipsim-projects/mcp-workbench`, not the ASIC repo `/home/dev/protocol-emulator-asic-qwen`, so
+  it cannot drive the ASIC DUT without a second connection). Not a chipsim bug (works on the fixture, job
+  `3eefc4b4`); a root-binding / connection-scope limitation.
+- **Report attempt**: `agent_message.send` to the chipsim dev (`01a23709…`) and pi-durateam dev (`01a23703…`)
+  sessions failed with "No sibling matches" (by name + session ID). These sessions are listed as siblings in
+  `agent_observe.list_agents()` but are NOT in the send's nuclear-family sibling roster. So direct MCP-usage
+  reporting to them is **not reachable** from this session.
+- **Limitation**: recorded here + Notion for the owner/advisor to relay. No broadcast forced.
+- **No pi-durateam usage problem** (works fine).
+- **Not**: a delivered MCP report, a push, or a gate action. B17 frozen; D07-v2 candidate-scoped; no push.

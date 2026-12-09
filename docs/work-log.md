@@ -4337,3 +4337,26 @@ Outcome: Saved session `01a20af1-a7e9-7366-8269-12f2ab23d644`: compaction `cb025
   action**; this record only presents the material. Baseline `57c21a7` unchanged; B17 frozen; D07-v2
   candidate-scoped; no push.
 - Durable: `evidence/G5/g504-sensitivity-2026-11-21/g504-stage-review-decision-support-2026-12-09.md`; commit `acf79a0`.
+
+## 2026-12-09 — MCP usage problem recorded (chipsim fixture-root binding); direct report to chipsim session blocked
+- **What**: recorded the chipsim MCP usage problem for the Jane Street ASIC project (per the goal requirement to
+  report MCP usage problems).
+- **Usage problem**: the only live chipsim MCP connection (connectionId `chipsim`, confirmed via
+  `mcp.list_connections()` 2026-12-09) is bound to the fixture project root `/home/dev/chipsim-projects/mcp-workbench`
+  (project `programmable-fixture`, id `js-challenge`, G0.03 counter smoke test), NOT the ASIC repo
+  `/home/dev/protocol-emulator-asic-qwen` (which has its own `chipsim.design.json` + the D07-v2 candidate DUT).
+  So chipsim can simulate the fixture but cannot drive the ASIC DUT without a second connection bound to the
+  ASIC root. **Not a chipsim bug** (demonstrated working on the fixture, job `3eefc4b4`); it is a root-binding /
+  connection-scope limitation. Per the connections guide, a root mismatch requires a separate client connection.
+- **Report attempt**: attempted to send the usage report directly to the chipsim dev session
+  (`01a23709-2473-7015-8be6-4ac4d96f7f60`, "chipsim dev") and the pi-durateam dev session
+  (`01a23703-a29e-741d-85f9-3d31bb95cb60`, "pi durateam dev") — both are listed as siblings in
+  `agent_observe.list_agents()`, but `agent_message.send` returned **"No sibling matches"** for both (by name
+  and by session ID). The send's sibling roster is a narrower nuclear-family subset than the full `list_agents`
+  roster, so these MCP-report sessions are **not reachable** for direct `agent_message` from this session.
+- **Limitation recorded** (per the owner rule: if a destination is unavailable, record the limitation and
+  reconcile when possible): the MCP usage problem is recorded here + in Notion for the owner/advisor to relay to
+  the chipsim team if they wish. No broadcast was forced (avoiding spamming the 119-sibling roster).
+- **No pi-durateam usage problem**: pi-durateam works fine (regular + evolution jobs discovered; `helper_info` +
+  `job_list` clean). No report needed for pi-durateam.
+- **Boundary**: no push, no C3, no combined-attempt; B17 frozen; D07-v2 candidate-scoped.
