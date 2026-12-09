@@ -3217,3 +3217,9 @@ Backfill from the exposed session log for 2026-12-09. The entries are provenance
 
 ## [G5-20261209-g503-option-b-wire-boundary-prep-outcome] 2026-12-09 — static review and authorization boundary
 - `g503-boundary-review` (`sub-53714382`) found no blocker for this ideal RTL boundary sampling and flagged the draft’s 1 ns hold. The pinned bench increases it to 6 ns and requests a VCD. Offline ledger/shell/hash checks passed. No compile, simulation or job. See `evidence/G5/g503-cdc-2026-11-21/d07-v2-wire-compatibility/lenfix-wire-boundary-proposal-2026-12-09/run-card.md`.
+
+## [G5-20261209-project-runstate-memory-correction-intent] 2026-12-09 — targeted harness memory correction
+- At local checkpoint `5c39062`, correct the project-qualified run-state memory v25. It still lists three owner decisions as pending and mislabels original no-progress coverage. The authoritative evidence is `b2f15f0`, `cb495de`, `00f6eac`, and `83c29e6`; this is a memory correction, not an authority or gate change.
+
+## [G5-20261209-project-runstate-memory-correction-outcome] 2026-12-09 — harness memory corrected
+- Updated and read back project-qualified memory `asic-qwen-gapA-inprogress-gapC-complete-runstate` v25 → v26 (refinement `G5-20261209-project-runstate-memory-correction`). Corrected the original no-progress coverage, the three resolved owner decisions, and current authorization: saved byte sequences passed offline; whole wire and exit evidence remain NOT ADJUDICATED; the pinned candidate-only attempt at `83c29e6` has not run. No authority changed.

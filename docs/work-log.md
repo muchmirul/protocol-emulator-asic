@@ -4650,3 +4650,6 @@ Local `00f6eac` mirrored and read back: [Progression](https://app.notion.com/p/4
 
 ### 2026-12-09 — Notion readback — G5.03 Option B boundary-check proposal
 Local `83c29e6` mirrored and read back: [Progression](https://app.notion.com/p/41bc71b6018381559afaf8749d4242bf), [G5.03](https://app.notion.com/p/3f8c71b601838179963feb5c89ec05c9), [G5 stage](https://app.notion.com/p/3f8c71b601838109b8d9f26a969db79a), [Event journal](https://app.notion.com/p/41bc71b6018381b9936ddf4a5315dae0). Verified one `G5-20261209-g503-option-b-wire-boundary-prep-outcome` marker on each, including the applicable pin transfer counts, offline-only qualification, scope and independent review; the G5.03 in-flight marker remains. No task properties or gate dispositions changed. No push.
+
+### 2026-12-09 — G5-20261209-project-runstate-memory-correction-outcome
+Updated and read back project-qualified memory `asic-qwen-gapA-inprogress-gapC-complete-runstate` v25 → v26 (refinement `G5-20261209-project-runstate-memory-correction`). Corrected the original no-progress coverage, the three resolved owner decisions, and current authorization: saved byte sequences passed offline; whole wire and exit evidence remain NOT ADJUDICATED; the pinned candidate-only attempt at `83c29e6` has not run. No authority changed. Mirrored and read back in Notion Progression and the event journal.
