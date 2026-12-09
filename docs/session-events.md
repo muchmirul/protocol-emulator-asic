@@ -3253,3 +3253,7 @@ Backfill from the exposed session log for 2026-12-09. The entries are provenance
 ## [G5-20261209-option-b-deferred-read-rx-audit-outcome] 2026-12-09 — Option B response scope and next grant
 
 - [Audit](../evidence/G5/g503-cdc-2026-11-21/d07-v2-wire-compatibility/lenfix-deferred-read-rx-audit-2026-12-09.md) and `option-b-readrx-review` (`sub-3fd5b196`): deferred READ_RX remains NOT ADJUDICATED on the LEN-fixed host; its captured DISCOVER advertises 20,041,728 Hz, not the required 20,000,000 Hz. No new run or grant. Read-only chipsim and job status checks reproduce the known fixture/blocked-job constraints, and the target run directory remains absent. Notion requests a single bounded decision, not installation or a gate move.
+
+## [G5-20261209-gap5-local-memory-reconciliation-requested] 2026-12-09 — reconcile two local ASIC Qwen memory summaries
+
+- At `cc54d5b`, request a local-only refinement of `asic-qwen-gapA-inprogress-gapC-complete-runstate` and `asic-qwen-g504-start-stop-order-complete`. The earlier Gap 5 refinement notice was recorded, but readback did not show either local entry. Use `bd78038`, `7f4baea` and `cc54d5b` as the evidence anchors; do not alter global entries or execution authority. Keep the summaries short and qualify the separate held boundary test. Verify readback after the requested refinement; no result is claimed here.
