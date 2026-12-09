@@ -4689,3 +4689,23 @@ Local `ba2e327` mirrored and read back: [Progression](https://app.notion.com/p/4
 The unchanged G6.05 draft’s T3.4 ordinary STOP and optional T3.6 watchdog-only spin don't establish REQ-015 priority. Recommend an owner-reviewed exact-target evidence plan: undeposited elapsed deadline; physical STOP/fault, valid framed STOP/fault and deadline/END collisions; coherent host STATUS, invalidation, prefix freeze/no extra work, OE/ALERT and recovery. If mapped ports cannot establish coincident intent or hidden side effects, require audited mapped probes or explicitly scoped RTL correspondence; do not assume internal RTL names or deposit are available. No RTL, constants, acceptance criteria, freeze or gate changed. No new compile, sim, job, installation, synthesis, push or release. Separate Option B boundary attempt remains held.
 
 - Next: review target and G6.05 supplemental evidence scope with owner/advisor. Do not infer execution authority; the narrow Option B wire-boundary grant is a separate decision.
+
+## [G5-20261209-gap5-auto-refinement-notice] 2026-12-09 — automatic refinement notice (outcome unverified)
+
+- The continuation context exposed an `[auto-refinement]` notice to refresh `asic-qwen-gapA-inprogress-gapC-complete-runstate` and `asic-qwen-g504-start-stop-order-complete` with the completed Gap 5 archive audit (`bd78038`). The notice does not include a result ID. The session's local harness readback did not expose either memory, so an applied outcome is not claimed. The committed Gap 5 crosswalk remains the evidence anchor; Gap 5 remains open and the pinned boundary attempt is still held. No grant or state change inferred.
+
+## 2026-12-09 — G5-20261209-option-b-deferred-read-rx-audit-in-flight
+
+Records only: trace successful deferred READ_RX in the pinned Option B host and compare it with the documented wire/terminal-prefix contract and existing artifacts. Distinguish static source facts and historical pre-LEN controls from same-revision wire evidence; plan the minimum evidence still needed without expanding the frozen three-reply run card. No RTL/checker/runner edits, native execution, job, candidate install or gate action.
+
+## 2026-12-09 — G5-20261209-option-b-deferred-read-rx-audit-outcome
+
+- Completed the independently reviewed [deferred READ_RX and DISCOVER scope audit](../evidence/G5/g503-cdc-2026-11-21/d07-v2-wire-compatibility/lenfix-deferred-read-rx-audit-2026-12-09.md). Rechecked current input SHA-256, compared six pre-LEN sibling pins and looked up the settled-prefix transcript. Independently computed CRC arithmetic for paper-only expected examples and decoded the advertised clock from exact archived LEN-fixed stdout. No constants, RTL, checkers, runner or run card changed, and nothing was compiled, simulated or submitted.
+
+**Successful deferred READ_RX is NOT ADJUDICATED on the LEN-fixed host.** Static inspection found no length/CRC/drain arithmetic blocker for a clean settled terminal prefix. The pre-LEN prefix archive is a fixture precedent only. Any positive READ_RX witness is a separate follow-up, not part of the frozen card. Independent read-only review `sub-3fd5b196` corroborated.
+
+**The saved LEN-fixed DISCOVER reply has a capability mismatch:** its CRC-valid bytes advertise 20,041,728 Hz, versus the specified 20,000,000 Hz. This is an incorrect field, not a clock measurement. The previous 3/3 byte verdict checked frame shape/CRC/opcode/LEN/STATUS, not capability values or complete physical termination. Keep that verdict scoped; do not normalize the field or infer install readiness from a narrow boundary pass.
+
+Read-only MCP checks are unchanged: chipsim is still bound to `programmable-fixture` at `/home/dev/chipsim-projects/mcp-workbench`, and has no root argument; original pi-durateam job `9f187c30` is still blocked at rev 1554 with no acceptance criteria/receipts. Prior direct reports to `01a23709-2473-7015-8be6-4ac4d96f7f60` and `01a23703-a29e-741d-85f9-3d31bb95cb60` reported `No sibling matches`; no new issue, delivery or retry claimed. The owner/advisor can relay the still-open route issues. Twelve run-card pins match and the intended output directory is absent.
+
+Owner decision requested: authorize one candidate-only attempt exactly as pinned at `83c29e6`, after confirming an ASIC-root chipsim connection that can retain the evidence, or explicitly permit one fresh regular pi-durateam job with the pinned evidence criteria. No retry or reuse of the blocked original job. Keep this grant to the three-reply framing/termination test; it would not cover the DISCOVER capability field, a new READ_RX check, installation, or a gate move.

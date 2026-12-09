@@ -3245,3 +3245,11 @@ Backfill from the exposed session log for 2026-12-09. The entries are provenance
 ## [G5-20261209-g504-gap2-g605-watchdog-handoff-outcome] 2026-12-09 — archived watchdog/error-priority evidence mapped to G6.05
 
 - Read-only review `sub-ac7a0f87` and [handoff](../evidence/G5/g504-sensitivity-2026-11-21/gap2-g605-watchdog-handoff-2026-12-09.md). B17 CASE 3 FAIL before wire terminal; CASE 0–2 `valid=1` in FAULT is an additional mismatch outside the bench assertions. D07-v2 CASE 3 PASS is pre-LEN, injected near-deadline, uninstalled. True-elapsed G2 C128 is fixture-only. G6.05 draft left intact; REQ-015 release disposition open. No native action or grant.
+
+## [G5-20261209-gap5-auto-refinement-notice] 2026-12-09 — automatic refinement notice (outcome unverified)
+
+- The continuation context exposed an `[auto-refinement]` notice to refresh `asic-qwen-gapA-inprogress-gapC-complete-runstate` and `asic-qwen-g504-start-stop-order-complete` with the completed Gap 5 archive audit (`bd78038`). The notice does not include a result ID. The session's local harness readback did not expose either memory, so an applied outcome is not claimed. The committed Gap 5 crosswalk remains the evidence anchor; Gap 5 remains open and the pinned boundary attempt is still held. No grant or state change inferred.
+
+## [G5-20261209-option-b-deferred-read-rx-audit-outcome] 2026-12-09 — Option B response scope and next grant
+
+- [Audit](../evidence/G5/g503-cdc-2026-11-21/d07-v2-wire-compatibility/lenfix-deferred-read-rx-audit-2026-12-09.md) and `option-b-readrx-review` (`sub-3fd5b196`): deferred READ_RX remains NOT ADJUDICATED on the LEN-fixed host; its captured DISCOVER advertises 20,041,728 Hz, not the required 20,000,000 Hz. No new run or grant. Read-only chipsim and job status checks reproduce the known fixture/blocked-job constraints, and the target run directory remains absent. Notion requests a single bounded decision, not installation or a gate move.
