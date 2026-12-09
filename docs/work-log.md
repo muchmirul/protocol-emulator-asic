@@ -4747,3 +4747,15 @@ No RTL, constraints, constants, simulation, STA, hardware action, target selecti
 ## 2026-12-09 — G5-20261209-g503-g601-electrical-handoff-readback
 
 Verified `6f2dd4f` report and read back matching outcome on G5.03, G6.01, Progression and engineering journal (4/4). G6.01 remains Backlog; draft SHA-256 `8b24906020d5ee3d96411d02d9399daaf354b9376466914fc04f52da1ee035be` is unchanged. Held Option B card: 12/12 pinned inputs match, the attempt directory is absent, and neither read-only MCP status nor the records work supplies the required per-check authorization. No new delivery to the two MCP maintainers; their designated sessions remain inactive in the supported roster. Ask for a reachable route or an intermediary; do not claim the earlier failed deliveries succeeded. Goal remains active: GA3 complete in scope, remaining G5 checks open, G6/G7 authorization-held.
+
+## 2026-12-09 — G5-20261209-g506-requirement-delta-in-flight
+
+Records-only at `71e450f`: prepare the G5.06 requirement-to-evidence delta from the retained 26-Must matrix and current source/decision receipts. Map confirmed scope, blocking results, conditional claims and exact evidence still required for G5.07; do not treat a deferral, fallback or task label as release acceptance. No candidate selection, execution, source or constraint edit, promotion, gate state or grant change.
+
+## 2026-12-09 — G5-20261209-g506-requirement-delta-outcome
+
+Prepared [G5.06 requirement-to-evidence delta](../evidence/G5/g506-closure-prep-2026-12-09/requirement-evidence-delta.md) at evidence basis `71e450f`, independently reviewed by `sub-147b4930` and `sub-64df9fab`. It covers 26 Musts, one Should and one Could; the source receipt pins 62 linked archives. Classified frozen B17, pre-LEN, LEN-fixed and installed evidence separately. G5.01 held; G5.03 open; G5.04 stage review alone closed, waivers 1/3 scoped, deferrals 2/4/5 open; G5.05 blocked without a qualified held-out result. G5.06 / G5.07 are not accepted. Re-read the 12 boundary pins (12/12 match), attempt directory absent. Read-only source and digest checks only; no RTL/constraint/constants, target, run, grant, install, push, release or gate change. Next: owner decision on the unspent boundary card and reachable maintainer route.
+
+## 2026-12-09 — G5-20261209-g506-requirement-delta-mcp-delivery
+
+Retried the two user-requested MCP issue reports via the supported family messaging API using the exact roster `sessionName` values. Chipsim owner `01a23709-2473-7015-8be6-4ac4d96f7f60` and pi-durateam owner `01a23703-a29e-741d-85f9-3d31bb95cb60` were listed idle/inactive. Both sends returned `No sibling matches`; no delivery receipt, no acknowledgement. The prior routing and supervisor blockers remain, and a reachable reporting route is still needed. No MCP submit/control or qualified simulation performed.

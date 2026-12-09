@@ -3285,3 +3285,23 @@ At `6f2dd4f`, two prior local-only refinement requests have no verified applicat
 ## 2026-12-09 — G5-20261209-local-memory-readback-repair-outcome
 
 Restored and verified both scoped local v1 memories via the supported local API: `asic-qwen-gapA-inprogress-gapC-complete-runstate` and `asic-qwen-g504-start-stop-order-complete`. Read back record `G5-20261209-local-memory-readback-repair` and both contents, anchored to `eaeec81`, `cb495de`, `cc54d5b`, `db29df6`, `7f4baea`, `5fd8ca4`, `bd78038`, `6f2dd4f`. This is verified application of the new local operation, not belated proof that the earlier notices applied. Separate global run-state v26 stayed identical. No engineering or authority change.
+
+## 2026-12-09 — G5-20261209-session-compaction-0edb9d8b
+
+Observed compaction `0edb9d8b` at `2026-12-09T16:01:34.202Z` UTC (retained entry `463cb7f4`). Retained checkout `71e450f` and the records-only G5.06 requirement delta with two independent reviews, no new simulation or gate authority. The Option B boundary attempt remains held. The following local-memory notice for the in-flight map had no visible entry or pending refinement on readback; reconcile only the scoped local handoff.
+
+## 2026-12-09 — G5-20261209-g506-local-memory-readback-in-flight
+
+Reconcile the local-only G5.06 in-flight handoff proposed in the automatic notice. The functional review (`sub-147b4930`) and assurance review (`sub-64df9fab`) have now replied. Record those replies as received, not as an uncompleted delegation, and do not change global state or execution authority.
+
+## 2026-12-09 — G5-20261209-g506-local-memory-readback-outcome
+
+Created and read back local `asic-qwen-g506-evidence-map-in-flight` (v1) and event `G5-20261209-g506-local-memory-readback`. The memo records the in-flight 28-row mapping (26 Musts, one Should, one Could), both received independent reviews and the unchanged run/gate holds. Neither the earlier notice nor this local update confers authority. No global refinement.
+
+## 2026-12-09 — G5-20261209-g506-requirement-delta-outcome
+
+Independent archival reviews `sub-147b4930` and `sub-64df9fab` returned. The [28-row matrix](../evidence/G5/g506-closure-prep-2026-12-09/requirement-evidence-delta.md) records their bounded results and the open Musts; no gate or grant change. Compaction and local-memory append were both read back on Notion Progression and Event journal.
+
+## 2026-12-09 — G5-20261209-g506-requirement-delta-mcp-delivery
+
+Supported sends to the two designated MCP maintainers returned `No sibling matches`, despite listed idle/inactive records. No confirmed delivery, so retain the reporting blocker rather than claiming escalation succeeded.
