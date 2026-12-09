@@ -4482,3 +4482,33 @@ Outcome: Saved session `01a20af1-a7e9-7366-8269-12f2ab23d644`: compaction `cb025
   (phase `blocked`, correction limit reached).
 - **Boundary**: no push, no C3, no combined-attempt, no hardware; B17 frozen `57c21a7` (untouched); D07-v2
   candidate-scoped (NOT installed); no interface/timing/fixture changes.
+
+## 2026-12-09 — G5.03 STOP-release directed probe on D07-v2: VERIFIED — NOT a DUT bug; testbench 0-tick check is B17-tuned
+- **What**: a directed probe (`tb_stopprobe.sv` + `check_stopprobe_d07v2.py`, new artifact under
+  `evidence/G5/g503-cdc-2026-11-21/stop-probe-2026-12-09/`) was run on the D07-v2 candidate DUT via pi-durateam
+  job `659a2ef7-de2a-4aeb-8f9a-43110b98f0b6` (phase **`verified`**, rc=0). The probe reaches the blocked state
+  (no-progress timeout at +65,536), asserts a physical STOP for 1 cycle, deasserts, and **polls** (up to 16
+  ticks) for the host to return to idle, then verifies DISCOVER is accepted after the STOP.
+- **Result (measured)**:
+  - Link confirmed **BLOCKED** at +65,536 (no-progress timeout reached).
+  - Physical STOP asserted/deasserted.
+  - **Host returned to idle after 1 tick** post-deassert (release_cyc=1).
+  - **DISCOVER accepted after STOP** (link genuinely unblocked).
+- **Root cause (confirmed by static analysis + probe)**: `uo_out[7:4] = {ALERT, RUNNING, R_VALID, H_READY}`;
+  "idle" (4'b0001) requires `hready=1`.
+  - **B17**: `hready = up && !link_blocked && !resp_active && !wire_stop` → `hready=1` **immediately** after STOP
+    deassert (no `stop_sampled`). Original `tb_timeout.sv:87` (0-tick idle check) **passes** on B17.
+  - **D07-v2**: adds `reg stop_sampled; always @(posedge clk) stop_sampled <= up && wire_stop;` and
+    `hready = … && !wire_stop && !stop_sampled` → after STOP deassert, `stop_sampled` holds for **one cycle**, so
+    `hready=0` for 1 tick (host not idle), then `hready=1` (idle) 1 tick later. Original `tb_timeout.sv:87`
+    (0-tick check) **fails** on D07-v2; the probe's poll loop captures the release (release_cyc=1).
+- **Conclusion**: **NOT a D07-v2 DUT bug.** The D07-v2 STOP path is correct (arguably safer — `stop_sampled`
+  holds STOP for a full cycle, preventing a STOP glitch from being missed). The link *is* unblocked
+  (`link_blocked` cleared in `if(wire_stop)`), the host returns to idle in 1 tick, and DISCOVER is accepted. The
+  `tb_timeout.sv:87` check is a **B17-tuned 0-tick artifact** that is too early for D07-v2's 1-tick `hready`
+  recovery. This is a **testbench↔D07-v2 tuning issue** (owner decision (b)), not a DUT failure (decision (a)).
+- **Evidence**: `runs/g503-stopprobe-d07v2/run.stdout` + `run-manifest.json` (release_cyc=1); probe job
+  `659a2ef7…` (phase `verified`); static analysis of `g303_nibble_host.sv` (B17 `5d9b29037c15` vs D07-v2
+  `5a3ece45a995`).
+- **Boundary**: no push, no C3, no combined-attempt, no hardware; B17 frozen `57c21a7` (untouched); D07-v2
+  candidate-scoped (NOT installed); no interface/timing/fixture changes.

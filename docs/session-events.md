@@ -3101,3 +3101,17 @@ Saved session `01a20af1-a7e9-7366-8269-12f2ab23d644`: compaction `cb0257a2` (03:
   needed: (a) D07-v2 DUT bug (failure), or (b) testbench↔D07-v2 tuning issue (adapt the testbench, needs a grant)?
 - **Evidence**: `runs/g503-noprogress-d07v2/run.stdout` + `run.stderr`; job `f0b25c20…`.
 - **Boundary**: B17 frozen; D07-v2 candidate-scoped; no push, no C3, no combined-attempt.
+
+## [G5-20261209-g503-stopprobe-d07v2-verified-not-dut-bug] 2026-12-09 — G5.03 STOP-release probe on D07-v2: VERIFIED, NOT a DUT bug
+- **Type**: native run (diagnostic probe; via pi-durateam job `659a2ef7-de2a-4aeb-8f9a-43110b98f0b6`, phase
+  `verified`, rc=0).
+- **Event**: the G5.03 STOP-release directed probe on the D07-v2 DUT **VERIFIED**: link BLOCKED at +65,536;
+  physical STOP asserted/deasserted; **host idle after 1 tick** (release_cyc=1); **DISCOVER accepted after STOP**
+  (link unblocked).
+- **Root cause**: D07-v2 added `stop_sampled` (1-cycle hold of `wire_stop`), which delays `hready` by 1 cycle
+  after STOP deassert. B17 has no `stop_sampled` (immediate `hready`). The original `tb_timeout.sv:87` 0-tick
+  idle check is B17-tuned and too early for D07-v2. **NOT a DUT bug** — a testbench↔D07-v2 tuning issue
+  (owner decision (b)).
+- **Evidence**: `runs/g503-stopprobe-d07v2/run.stdout` + `run-manifest.json`; probe job `659a2ef7…`; static
+  analysis of `g303_nibble_host.sv`.
+- **Boundary**: B17 frozen; D07-v2 candidate-scoped; no push, no C3, no combined-attempt.
