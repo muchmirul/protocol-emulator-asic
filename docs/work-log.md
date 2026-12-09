@@ -4397,3 +4397,21 @@ Outcome: Saved session `01a20af1-a7e9-7366-8269-12f2ab23d644`: compaction `cb025
   populated.
 - **Not**: a successful submission, a job, a native run, an install, or a gate closure. B17 frozen; D07-v2
   candidate-scoped; no push.
+
+## 2026-12-09 — G5.03 no-progress testbench: existing tb is self-checking but DUT-internally-coupled
+- **What**: inspected the existing G5.03 no-progress machinery
+  (`evidence/G5/g503-cdc-2026-11-21/timeout-bounds-2026-11-21/`: `tb_timeout.sv` + `run_timeout.py` +
+  `timeout-replay.log`) to plan the executable checks for the pi-durateam job.
+- **Finding**: `tb_timeout.sv` is a **self-checking** testbench (runs the 3 directed witnesses — partial DISCOVER
+  request; DISCOVER response under backpressure; START last nibble withheld — and confirms the link blocks at
+  exactly +65,536 via `$fatal` on failure, `$display` on success). So the "executable check" for the no-progress
+  criteria is: compile the testbench with the DUT + run it (vvp) + confirm rc=0 (no `$fatal`).
+- **Blocker**: the testbench is **tightly coupled to the DUT's internal structure** — it accesses `dut.dut.link_blocked`,
+  `dut.dut.np_cnt`, `dut.dut.state`, `dut.dut.image_valid`, `dut.dut.armed`, `dut.dut.core_start`, etc. The D07-v2 DUT
+  changed the host link (`g303_nibble_host.sv`, one of the 3 changed files), so these internal-signal accesses
+  **may not compile** against D07-v2 (the internal structure of the reset/STOP / no-progress path was changed).
+- **Implication**: reusing the existing testbench as the executable check requires **verifying it compiles + runs
+  against the D07-v2 DUT** (a native run), or **adapting the testbench** to the D07-v2 internal structure (an RTL
+  change to the testbench, which needs a grant). This is the next concrete step for the pi-durateam job.
+- **Not**: a successful compilation, a native run, a job submission, an install, or a gate closure. B17 frozen;
+  D07-v2 candidate-scoped; no push.

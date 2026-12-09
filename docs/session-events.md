@@ -3045,3 +3045,16 @@ Saved session `01a20af1-a7e9-7366-8269-12f2ab23d644`: compaction `cb0257a2` (03:
 - **Next**: write executable checks (scripts) for the four criteria, then re-submit with `command` fields.
 - **Not**: a successful submission, a job, a native run, an install, or a gate closure. B17 frozen; D07-v2
   candidate-scoped; no push.
+
+## [G5-20261209-noprogress-tb-dut-coupling] 2026-12-09 — G5.03 no-progress testbench is DUT-internally-coupled
+- **Type**: investigation finding (read-only; no native execution).
+- **Event**: inspected the existing G5.03 no-progress machinery (`tb_timeout.sv` + `run_timeout.py`) to plan the
+  executable checks for the pi-durateam job.
+- **Finding**: `tb_timeout.sv` is self-checking (3 directed witnesses, `$fatal` on failure, `$display` on success),
+  so the executable check is compile + run + confirm rc=0. But the testbench is **tightly coupled to the DUT's
+  internal structure** (accesses `dut.dut.link_blocked`, `dut.dut.np_cnt`, `dut.dut.state`, etc.). The D07-v2 DUT
+  changed the host link (`g303_nibble_host.sv`), so these accesses **may not compile** against D07-v2.
+- **Implication**: reusing the testbench requires verifying it compiles + runs against D07-v2 (a native run), or
+  adapting the testbench to the D07-v2 internal structure (an RTL change to the testbench, which needs a grant).
+- **Not**: a successful compilation, a native run, a job submission, an install, or a gate closure. B17 frozen;
+  D07-v2 candidate-scoped; no push.
