@@ -3181,3 +3181,27 @@ Backfill from the exposed session log for 2026-12-09. The entries are provenance
 - 2026-12-09T11:49:26.783Z · `dbe32cd8` — session compaction; resumed from the retained checkpoint.
 - 2026-12-09T12:05:51.174Z · `5a2368e9` — local refinement `refine_20261209120111811`: update `asic-qwen-gapA-inprogress-gapC-complete-runstate`, update `asic-qwen-g505-ds18b20-preflight-state`.
 - 2026-12-09T12:38:18.582Z · `25f22abb` — session compaction; resumed from the retained checkpoint.
+
+## [G5-20261209-g503-option-b-lenfix-verify] 2026-12-09 — G5.03 Option B: LEN fix applied + documented-adapter verification (in flight)
+- **Type:** candidate RTL change + native verification (via pi-durateam).
+- **Event:** owner Option B applied to the D07-v2 candidate — response LEN byte now includes STATUS per
+  G1.03 sec.4 (`{3'b0,d_len}` → `{3'b0,d_len+5'd1}`; host SHA `5a3ece45a995` → `94300d1f04d6`). Focused
+  bench + documented-adapter checker created; verification run in flight.
+- **Boundary:** candidate-scoped, NOT installed; B17 frozen; no push, no C3, no combined-attempt.
+
+## [G5-20261209-harness-refinement-runstate-refresh] 2026-12-09 — Auto-refinement: run-state memory refresh (refine_20261209124430323)
+- **Type:** harness refinement (local scope; observed `refinement_outcome`).
+- **Event:** auto-refinement refreshed the local run-state memories to the post-Option-2-rerun state — pre-LEN
+  rerun verified (job `4bd95cbc`, rev 523), Option B LEN fix as the approved next step, G5.04 stage-review
+  closure scoped (waivers 1/3, deferrals 2/4/5). Memory updates only; no engineering authority change.
+- **Boundary:** records/provenance only; supersedes the stale run-state memory text, not the evidence.
+
+## [G5-20261209-g503-option-b-capture-checker-interrupted] 2026-12-09 — G5.03 Option B capture and checker outcome
+- Candidate host SHA-256 `94300d1f04d6…` now emits STATUS-inclusive LEN; B17 unchanged and D07-v2 uninstalled. Job `9f187c30-00fb-42f2-88bf-a98dd339c63f`: retained wire capture includes DISCOVER, STATUS and rejected-op replies (LEN 24/17/1); bench completion marker observed, no native exit receipt or supervisor verification in the last observed snapshot (rev 1212, working, round 3).
+- Pi Durable reported two worker aborts and a provider 400; service-owner report delivery failed (`No sibling matches`). The separate local checker exited 1 with a tuple-unpacking exception, not a wire rejection. §4 verdict **NOT ADJUDICATED**. Source, transcripts and limits: `evidence/G5/g503-cdc-2026-11-21/d07-v2-wire-compatibility/lenfix-verify-2026-12-09/report.md`. No duplicate run, install or gate change.
+
+## [G5-20261209-harness-option-b-events] 2026-12-09 — Exposed harness events since the prior sync
+- 2026-12-09T12:45:01.818Z · `4a281593` · `refine_20261209124430323` — local memory updates: `asic-qwen-gapA-inprogress-gapC-complete-runstate`, `asic-qwen-g505-ds18b20-preflight-state`, `asic-qwen-g504-start-stop-order-complete`. Refresh three local ASIC Qwen memories with the verified G5.03 rerun, the approved Option B next step, and the scoped G5.04 stage-review closure. No authority changed.
+- 2026-12-09T13:44:44.271Z · `53aa08fa` — session compaction; retained the LEN fix, job and open records sync; resumed with the job snapshot and capture audit.
+- 2026-12-09T14:04:35.617Z · `6d57bef7` · `refine_20261209140006297` — local memory updates: `asic-qwen-gapA-inprogress-gapC-complete-runstate`, `asic-qwen-g505-ds18b20-preflight-state`. Update the local ASIC Qwen G5.03 run-state memories to reflect that Option B LEN fix is applied, verification artifacts exist, and repo/Notion record sync is still pending. No authority changed.
+- These are safe session provenance summaries; the earlier standalone entry for `refine_20261209124430323` is retained. No execution or gate authority changed.

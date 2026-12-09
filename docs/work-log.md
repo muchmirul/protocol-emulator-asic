@@ -4594,3 +4594,27 @@ Reconcile the recent owner decisions, G5.03 coverage and rerun, G5.04 closure, a
 
 ### 2026-12-09 — Notion readback verified
 - Engineering checkpoint `cb495de`: read back the appended records on [Progression](https://app.notion.com/p/41bc71b6018381559afaf8749d4242bf?pvs=204), [G5.03](https://app.notion.com/p/3f8c71b601838179963feb5c89ec05c9?pvs=204), [G5.04](https://app.notion.com/p/3f8c71b6018381ed88bbf2b4e737bf80?pvs=204), [G5 stage](https://app.notion.com/p/3f8c71b601838109b8d9f26a969db79a?pvs=204), [Event journal](https://app.notion.com/p/41bc71b6018381b9936ddf4a5315dae0?pvs=204). Verified the checkpoint and per-page decision/result/event identifiers; the Notion event journal contains all 17 backfilled event IDs. This is a tracking receipt, not technical approval.
+
+## 2026-12-09 — G5.03 install Option B: LEN fix applied + documented-adapter verification (in flight)
+- **Owner decision (`b2f15f0`):** G5.03 install **Option B** — apply the one-line LEN fix so the response
+  LEN byte includes STATUS per G1.03 sec.4, then **verify with the documented adapter** before installing.
+- **Applied (candidate-scoped, NOT installed):** `candidates/d07-v2/src/g303_nibble_host.sv` LEN byte
+  `{3'b0,d_len}` → `{3'b0,d_len+5'd1}` (host SHA `5a3ece45a995` → `94300d1f04d6`); header comment corrected
+  to the documented LEN semantics. The CRC span (`3+d_len` = OPCODE|0x80, LEN, STATUS, RESULT) and physical
+  byte count are unchanged; the corrected LEN byte is inside the CRC, so the CRC value follows. This is a
+  new D07-v2 revision; B17 `57c21a7` untouched; D07-v2 still candidate-scoped (not installed).
+- **Verification (in flight):** focused candidate bench `tb_lenfix.sv` drives the fixed D07-v2 with
+  DISCOVER (LEN 24), STATUS (LEN 17), invalid-opcode (LEN 1) and captures each raw reply;
+  `check_lenfix.py` validates every reply against the documented G1.03 sec.4 adapter (LEN 1..24,
+  CRC over OPCODE|0x80+LEN+STATUS+RESULT, no trailing bytes). Executing via pi-durateam (primary tool).
+- **Boundary:** candidate-scoped; no install/promotion, no push, no C3, no combined-attempt; the
+  pre-LEN no-progress pass does not validate this new revision.
+
+## 2026-12-09 — G5-20261209-g503-option-b-records-sync (in flight)
+- Owner requested a records checkpoint in this local repository and Notion. Reconcile Option B source and existing capture/checker evidence, refresh current navigation, and mirror observed harness events since the previous `e7f5d76` checkpoint. Records only: no new simulations, job changes, installation, gate moves or push.
+
+## 2026-12-09 — G5-20261209-g503-option-b-records-sync (outcome)
+- **Option B applied, candidate-only:** host SHA-256 `5a3ece45a995…` → `94300d1f04d6…`; response LEN includes STATUS, with the existing CRC span and physical frame size unchanged. This supersedes earlier “not applied” status, not the pre-LEN rerun or the 0/234 historical wire audit.
+- **Attempt, not a pass:** Pi Durable job `9f187c30-00fb-42f2-88bf-a98dd339c63f` produced retained DISCOVER, STATUS and rejected-op replies with LEN 24/17/1. Raw stdout shows `PASS lenfix reply capture` and `$finish`; observed stderr empty. The last observed snapshot was working/round 3/rev 1212 after two worker aborts and a provider 400, without supervisor criterion receipts. Owner contact did not route (`No sibling matches`). The separate local checker exited 1 with `ValueError` before a frame verdict; §4 adapter **NOT ADJUDICATED**. No independent drain/trailing-byte or simulator exit receipt. See the [attempt evidence](../evidence/G5/g503-cdc-2026-11-21/d07-v2-wire-compatibility/lenfix-verify-2026-12-09/report.md), raw logs, manifest and exact commands.
+- **Next:** correct and qualify the adapter checker before claiming an adapter result on this revision; address any missing capture boundary or provenance evidence, then seek separate installation authority as appropriate. The pre-LEN no-progress rerun remains verified on its own inputs; D07-v2 is uninstalled. G5.04 stage review closed with scoped waivers 1/3, open deferrals 2/4/5; overall G5 not closed. G5.05 remains blocked; G6/G7 held. B17 frozen, C3 reserved, combined attempt unused, no push. No simulation or job change was initiated for this records checkpoint.
+- **Harness provenance:** see `G5-20261209-harness-option-b-events` in `docs/session-events.md` for two auto-refinements and one compaction. Notion readbacks follow in a separate receipt.

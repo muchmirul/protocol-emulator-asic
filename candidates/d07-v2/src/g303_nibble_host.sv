@@ -13,8 +13,8 @@
 // Frame/response byte order: bytes travel MSB-nibble first. Request:
 // OPCODE, LEN, PAYLOAD[LEN], CRC_LO, CRC_HI (CRC over OPCODE+LEN+PAYLOAD).
 // Response: OPCODE|0x80, LEN, STATUS, RESULT[LEN-1], CRC_LO, CRC_HI (LEN =
-// number of RESULT bytes, 0..23; CRC over OPCODE|0x80, LEN, STATUS and the
-// RESULT bytes). Multi-byte fields are little-endian.
+// STATUS + RESULT byte count, 1..24 per G1.03 sec.4; CRC over OPCODE|0x80,
+// LEN, STATUS and the RESULT bytes). Multi-byte fields are little-endian.
 //
 // Design notes (docs/g303-results-v1.0-draft.md):
 //  * One nibble accepted per clock. H_READY=0 in reset, on STOP, when the
@@ -407,7 +407,7 @@ module g303_nibble_host #(parameter integer IMAGE_BYTES=256)(
    endcase
   end
   // body: byte0=op|80, byte1=LEN, byte2=STATUS, byte3..=RESULT, 30B total
-  d_body = {32'h0, d_result, d_status, {3'b0, d_len}, f_opcode | 8'h80};
+  d_body = {32'h0, d_result, d_status, {3'b0, d_len + 5'd1}, f_opcode | 8'h80};
   d_crc = crc16(d_body, 3'd3 + d_len);
  end
 

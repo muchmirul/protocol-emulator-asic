@@ -1,0 +1,90 @@
+{
+  "job_id": "9f187c30-00fb-42f2-88bf-a98dd339c63f",
+  "owner_decision": "b2f15f0",
+  "scope": "G5.03 D07-v2 Option B; focused candidate-only check; no installation",
+  "job_status_snapshot": {
+    "phase": "working",
+    "revision": 1212,
+    "round": 3,
+    "correctionsUsed": 3,
+    "nextAction": "wait",
+    "feedback": [
+      "Worker stopped: aborted",
+      "Worker stopped: aborted",
+      "Worker stopped: 400: {\"code\":400,\"message\":\"model name=inkling-2-mini is not running\",\"type\":\"invalid_request_error\"} (after 1 automatic retries; consider another provider)"
+    ],
+    "criteria": [],
+    "model": {
+      "model": "llama-cpp/inkling-2-mini",
+      "thinking": "high"
+    }
+  },
+  "supervisor_check_receipts_observed": [],
+  "submitted_criteria_commands": [
+    {
+      "id": "compile",
+      "command": [
+        "bash",
+        "-c",
+        "cd /home/dev/protocol-emulator-asic-qwen/runs/g503-lenfix-d07v2 && iverilog -g2012 -o tb.vvp /home/dev/protocol-emulator-asic-qwen/evidence/G5/g503-cdc-2026-11-21/d07-v2-wire-compatibility/lenfix-verify-2026-12-09/tb_lenfix.sv /home/dev/protocol-emulator-asic-qwen/candidates/d07-v2/src/tt_um_g3_c128_256.v /home/dev/protocol-emulator-asic-qwen/candidates/d07-v2/src/g303_nibble_host.sv /home/dev/protocol-emulator-asic-qwen/candidates/d07-v2/src/g2_c128.sv /home/dev/protocol-emulator-asic-qwen/candidates/d07-v2/src/g2_ac_pins.sv /home/dev/protocol-emulator-asic-qwen/candidates/d07-v2/src/g2_ac_scalar_decode.sv /home/dev/protocol-emulator-asic-qwen/candidates/d07-v2/src/g2_ac_serial_payload.sv /home/dev/protocol-emulator-asic-qwen/candidates/d07-v2/src/g2_record_fetch.sv && test -s tb.vvp && echo COMPILE_OK"
+      ]
+    },
+    {
+      "id": "run",
+      "command": [
+        "bash",
+        "-c",
+        "cd /home/dev/protocol-emulator-asic-qwen/runs/g503-lenfix-d07v2 && vvp tb.vvp > run.stdout 2> run.stderr; echo rc=$?; echo '--- stdout ---'; cat run.stdout"
+      ]
+    },
+    {
+      "id": "check",
+      "command": [
+        "bash",
+        "-c",
+        "cd /home/dev/protocol-emulator-asic-qwen/runs/g503-lenfix-d07v2 && python3 /home/dev/protocol-emulator-asic-qwen/evidence/G5/g503-cdc-2026-11-21/d07-v2-wire-compatibility/lenfix-verify-2026-12-09/check_lenfix.py run.stdout; echo checker_rc=$?"
+      ]
+    }
+  ],
+  "input_pin_scope": "SHA-256 observed at records checkpoint, not an independent worker-side at-launch receipt",
+  "input_sha256": {
+    "candidates/d07-v2/src/g2_ac_pins.sv": "00c2aee19a1d8e23af1893825e36dc217cda977d7ff1d99c5d750587029d19f4",
+    "candidates/d07-v2/src/g2_ac_scalar_decode.sv": "a7c3c95166c83d1dea9d067e2cadf1fdf7cc4369b8b5f895196ae9c62394b7e4",
+    "candidates/d07-v2/src/g2_ac_serial_payload.sv": "647f631c7a39e278e787f81fd95ab49093946767b72924be250293c6135acf84",
+    "candidates/d07-v2/src/g2_c128.sv": "c36a5bef01152c15c50bd116f77ddfa8391d310d7489f4782758a610006d7d79",
+    "candidates/d07-v2/src/g2_record_fetch.sv": "b06f115ea22895b3866c1ac9104e7158f7fcb5a288d924b05df04a94c5512cc7",
+    "candidates/d07-v2/src/g303_nibble_host.sv": "94300d1f04d6befcdc374e17897f60a7e36472cbb8e8a76c3d9cd08f304897e8",
+    "candidates/d07-v2/src/tt_um_g3_c128_256.v": "d205a9e07bcdcb10cbcb5b8ca8a1858bf57e0c98105be934d1c06a2e6b26a751",
+    "evidence/G5/g503-cdc-2026-11-21/d07-v2-wire-compatibility/lenfix-verify-2026-12-09/tb_lenfix.sv": "1cb57de9df41153b3ca0a67b437a3d3b5a863e32b691a9b1872fc770b7cf3402",
+    "evidence/G5/g503-cdc-2026-11-21/d07-v2-wire-compatibility/lenfix-verify-2026-12-09/check_lenfix.py": "27da96d2685e9e6b396f4df78d9488bc8010c8d4857a46c962c4c6e1f1b5dd86"
+  },
+  "prior_host_sha256": "5a3ece45a9954836cceaf5a3e72e8682db4b9483aa0121d9c33fe9b76351a2c6",
+  "retained_evidence": {
+    "run.stdout": {
+      "sha256": "2b12ef72ad083bf2020e165ce86e26ef6f1f1f4bdd49b0f5f2d89e01f26c7a77",
+      "bytes": 390
+    },
+    "run.stderr": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "checker-attempt.log": {
+      "sha256": "e9506a17d78e7ee404280002d92f88efdb0634816e2291d89bf17a9ab8626bf9",
+      "bytes": 585
+    }
+  },
+  "generated_artifact_observed_not_committed": {
+    "path": "runs/g503-lenfix-d07v2/tb.vvp",
+    "sha256": "43e3b1ba83dbc89ab040dda72077b17aae3911ae2bfb446e9f622cca3d0aae9a",
+    "bytes": 330024
+  },
+  "local_checker_command": [
+    "python3",
+    "/home/dev/protocol-emulator-asic-qwen/evidence/G5/g503-cdc-2026-11-21/d07-v2-wire-compatibility/lenfix-verify-2026-12-09/check_lenfix.py",
+    "/home/dev/protocol-emulator-asic-qwen/runs/g503-lenfix-d07v2/run.stdout"
+  ],
+  "local_checker_exit": 1,
+  "simulation_exit_receipt": null,
+  "adapter_verdict": "NOT ADJUDICATED",
+  "caveat": "Raw capture reached PASS and $finish in the bench, but that is not an independently recorded simulation exit or adapter verdict. This observation is of the retained shared job artifacts, not a per-round immutable execution receipt."
+}
