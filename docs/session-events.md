@@ -3020,3 +3020,17 @@ Saved session `01a20af1-a7e9-7366-8269-12f2ab23d644`: compaction `cb0257a2` (03:
 - **Limitation**: recorded here + Notion for the owner/advisor to relay. No broadcast forced.
 - **No pi-durateam usage problem** (works fine).
 - **Not**: a delivered MCP report, a push, or a gate action. B17 frozen; D07-v2 candidate-scoped; no push.
+
+## [G5-20261209-g503-test-candscoped-run-card-e56e504] 2026-12-09 — G5.03 test (candidate-scoped) trimmed run-card prepared
+- **Type**: records-only (dispatch-ready proposal; no submission, no job ID, no native execution).
+- **Event**: prepared a trimmed pi-durateam regular-job run-card for the G5.03 **test-only** half (no install
+  step), runnable as a **candidate-scoped** native run on the D07-v2 DUT in `candidates/d07-v2/src/`.
+- **Grant basis**: owner grant `c5309d3` (2026-12-09) grants the D07-v2 install + test (execution), boundary
+  D07-v2 candidate-scoped. The no-progress check exercises the host link (`g303_nibble_host.sv:449-462`),
+  independent of the wire-compat length-byte defect. So the test can run as a candidate-scoped run (without the
+  install step), within the grant.
+- **Key point**: the install-step blocker (wire-compat) does NOT affect the no-progress check. So the test half
+  can proceed as a candidate-scoped run; the install half remains blocked on the owner's a/b/c decision.
+- **Durable**: `evidence/G5/g503-cdc-2026-11-21/g503-test-candidate-scoped-pi-durateam-run-card-2026-12-09.md`;
+  commit `e56e504`.
+- **Not**: a submission, a job, an install, or a gate closure. B17 frozen; D07-v2 candidate-scoped; no push.

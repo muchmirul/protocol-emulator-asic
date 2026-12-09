@@ -4360,3 +4360,25 @@ Outcome: Saved session `01a20af1-a7e9-7366-8269-12f2ab23d644`: compaction `cb025
 - **No pi-durateam usage problem**: pi-durateam works fine (regular + evolution jobs discovered; `helper_info` +
   `job_list` clean). No report needed for pi-durateam.
 - **Boundary**: no push, no C3, no combined-attempt; B17 frozen; D07-v2 candidate-scoped.
+
+## 2026-12-09 — G5.03 test (candidate-scoped, no install): trimmed pi-durateam run-card prepared
+- **What**: prepared a **trimmed** pi-durateam regular-job run-card (PROPOSAL, not submitted) for the G5.03
+  **test-only** half (no install step), runnable as a **candidate-scoped** native run on the D07-v2 DUT in
+  `candidates/d07-v2/src/`.
+- **Grant basis**: owner grant `c5309d3` (2026-12-09): "(3) G5.03 — owner grants the D07-v2 install + test
+  (execution). Boundary: no push / C3 / combined-attempt spend; B17 frozen; D07-v2 candidate-scoped." The
+  **test** is explicitly granted; the **no-progress check** exercises the **host link**
+  (`g303_nibble_host.sv:449-462`), which is **independent of the wire-compat length-byte defect**. So the test
+  can run as a candidate-scoped run (without the install step), within the grant boundary.
+- **Key point**: the install-step blocker (wire-compat length byte off-by-one vs §4) does **not** affect the
+  no-progress check. So the **test** half can proceed as a candidate-scoped run; the **install** half remains
+  blocked on the owner's a/b/c decision.
+- **Scope**: re-evaluate the G5.03 host no-progress-at-65,536-edges check on the D07-v2 DUT (3 directed
+  witnesses: partial DISCOVER; DISCOVER response under backpressure; START last nibble withheld), confirming the
+  link blocks at exactly edge 65,536. Run manifest + complete raw dump retained.
+- **Not submitted; no job ID.** Pending the owner's one-word confirmation ("run the G5.03 test candidate-scoped
+  via pi-durateam").
+- **Boundary**: no push, no C3, no combined-attempt, no hardware; B17 frozen; D07-v2 candidate-scoped (NOT
+  installed).
+- Durable: `evidence/G5/g503-cdc-2026-11-21/g503-test-candidate-scoped-pi-durateam-run-card-2026-12-09.md`;
+  commit `e56e504`.
