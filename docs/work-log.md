@@ -4415,3 +4415,21 @@ Outcome: Saved session `01a20af1-a7e9-7366-8269-12f2ab23d644`: compaction `cb025
   change to the testbench, which needs a grant). This is the next concrete step for the pi-durateam job.
 - **Not**: a successful compilation, a native run, a job submission, an install, or a gate closure. B17 frozen;
   D07-v2 candidate-scoped; no push.
+
+## 2026-12-09 — pi-durateam job SUBMITTED: G5.03 no-progress re-evaluation (D07-v2, candidate-scoped)
+- **What**: submitted the pi-durateam regular job for the G5.03 no-progress-at-65,536-edges re-evaluation on the
+  D07-v2 candidate DUT (candidate-scoped; no install).
+- **Job ID**: `5b230ba8-ff58-411e-abc5-881b5f2038de` (requestId `g503-d07v2-noprogress-candscoped-20261209`),
+  phase `queued`, revision 1.
+- **Executable checks**: `check_noprogress_d07v2.py` (compiles + runs the existing self-checking testbench
+  `tb_timeout.sv` against the D07-v2 DUT + confirms rc=0) for the 3 no-progress criteria; `check_manifest.py`
+  (confirms the run manifest is complete) for the manifest criterion.
+- **Grant basis**: owner grant `c5309d3` (2026-12-09) grants the D07-v2 install + test (execution), boundary
+  D07-v2 candidate-scoped. The test is explicitly granted; the no-progress check exercises the host link
+  (independent of the wire-compat defect). Delegated authority (routine decision within the grant).
+- **Verification**: all testbench internal-signal accesses (`link_blocked`, `np_cnt`, `state`, `image_valid`,
+  `armed`, `core_start`) confirmed present in `g303_nibble_host.sv` (the D07-v2 DUT's loader module); `dut` is
+  an instance of `g303_nibble_host`. So the testbench will compile against D07-v2.
+- **Next**: monitor the job to `verified`/`cancelled`; report the `[FINAL]` result with evidence.
+- **Boundary**: no push, no C3, no combined-attempt, no hardware; B17 frozen; D07-v2 candidate-scoped (NOT
+  installed).

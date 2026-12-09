@@ -3058,3 +3058,14 @@ Saved session `01a20af1-a7e9-7366-8269-12f2ab23d644`: compaction `cb0257a2` (03:
   adapting the testbench to the D07-v2 internal structure (an RTL change to the testbench, which needs a grant).
 - **Not**: a successful compilation, a native run, a job submission, an install, or a gate closure. B17 frozen;
   D07-v2 candidate-scoped; no push.
+
+## [G5-20261209-pi-durateam-job-submitted-5b230ba8] 2026-12-09 — pi-durateam job SUBMITTED (G5.03 no-progress, D07-v2)
+- **Type**: job submission (durable; runs in the background).
+- **Event**: submitted the pi-durateam regular job for the G5.03 no-progress-at-65,536-edges re-evaluation on the
+  D07-v2 candidate DUT (candidate-scoped; no install). Job ID `5b230ba8-ff58-411e-abc5-881b5f2038de`, phase
+  `queued`, revision 1.
+- **Executable checks**: `check_noprogress_d07v2.py` (compile + run + rc=0) + `check_manifest.py` (manifest
+  complete).
+- **Grant basis**: owner grant `c5309d3` (test explicitly granted, candidate-scoped). Delegated authority.
+- **Next**: monitor to `verified`/`cancelled`; report `[FINAL]`.
+- **Boundary**: no push, no C3, no combined-attempt; B17 frozen; D07-v2 candidate-scoped.
