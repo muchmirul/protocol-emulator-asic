@@ -1,0 +1,35 @@
+$ bash -n evidence/G5/g503-cdc-2026-11-21/d07-v2-wire-compatibility/lenfix-wire-boundary-proposal-2026-12-09/run_once.sh
+
+exit=0
+
+$ bash -n evidence/G5/g503-cdc-2026-11-21/d07-v2-wire-compatibility/lenfix-wire-boundary-proposal-2026-12-09/review_receipts.sh
+
+exit=0
+
+$ sha256sum -c evidence/G5/g503-cdc-2026-11-21/d07-v2-wire-compatibility/lenfix-wire-boundary-proposal-2026-12-09/inputs.sha256
+candidates/d07-v2/src/tt_um_g3_c128_256.v: OK
+candidates/d07-v2/src/g303_nibble_host.sv: OK
+candidates/d07-v2/src/g2_c128.sv: OK
+candidates/d07-v2/src/g2_ac_pins.sv: OK
+candidates/d07-v2/src/g2_ac_scalar_decode.sv: OK
+candidates/d07-v2/src/g2_ac_serial_payload.sv: OK
+candidates/d07-v2/src/g2_record_fetch.sv: OK
+evidence/G5/g503-cdc-2026-11-21/d07-v2-wire-compatibility/lenfix-wire-boundary-proposal-2026-12-09/tb_lenfix_boundary.sv: OK
+evidence/G5/g503-cdc-2026-11-21/d07-v2-wire-compatibility/lenfix-wire-boundary-proposal-2026-12-09/check_boundary.py: OK
+evidence/G5/g503-cdc-2026-11-21/d07-v2-wire-compatibility/lenfix-wire-boundary-proposal-2026-12-09/run_once.sh: OK
+evidence/G5/g503-cdc-2026-11-21/d07-v2-wire-compatibility/lenfix-offline-qualification-2026-12-09/check_capture.py: OK
+docs/interfaces.md: OK
+exit=0
+
+$ python3 -B evidence/G5/g503-cdc-2026-11-21/d07-v2-wire-compatibility/lenfix-wire-boundary-proposal-2026-12-09/test_boundary.py -v
+test_extra_transfer (__main__.LedgerControls.test_extra_transfer) ... ok
+test_nibble_byte_disagreement (__main__.LedgerControls.test_nibble_byte_disagreement) ... ok
+test_no_witness (__main__.LedgerControls.test_no_witness) ... ok
+test_scoped_positive (__main__.LedgerControls.test_scoped_positive) ... ok
+test_wrong_end_sample (__main__.LedgerControls.test_wrong_end_sample) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.002s
+
+OK
+exit=0

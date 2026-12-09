@@ -3211,3 +3211,9 @@ Backfill from the exposed session log for 2026-12-09. The entries are provenance
 
 ## [G5-20261209-g503-option-b-offline-resume-outcome] 2026-12-09 — G5.03 Option B offline result
 - Separate qualified checker: six test methods passed, three archived byte sequences accepted by §4. Independent bitwise CRC review (`g503-offline-review`, `sub-53525e3e`) agreed, and noted that frame ends and simulator exit remain unadjudicated. No simulation, job action, install or gate move. Evidence: `evidence/G5/g503-cdc-2026-11-21/d07-v2-wire-compatibility/lenfix-offline-qualification-2026-12-09/report.md`.
+
+## [G5-20261209-session-compaction-b5a5e933] 2026-12-09 — session compaction
+- Exposed session log records completed compaction `b5a5e933` at 2026-12-09 14:35:46.628Z. Retained handoff: offline byte evidence committed at `00f6eac` (Notion readback `ef94238`), and the proposed candidate-only frame-end bench and run card are local drafts. No bench execution, job action or grant changed. Resume by finishing the static review and pinning the proposal; native work remains held.
+
+## [G5-20261209-g503-option-b-wire-boundary-prep-outcome] 2026-12-09 — static review and authorization boundary
+- `g503-boundary-review` (`sub-53714382`) found no blocker for this ideal RTL boundary sampling and flagged the draft’s 1 ns hold. The pinned bench increases it to 6 ns and requests a VCD. Offline ledger/shell/hash checks passed. No compile, simulation or job. See `evidence/G5/g503-cdc-2026-11-21/d07-v2-wire-compatibility/lenfix-wire-boundary-proposal-2026-12-09/run-card.md`.

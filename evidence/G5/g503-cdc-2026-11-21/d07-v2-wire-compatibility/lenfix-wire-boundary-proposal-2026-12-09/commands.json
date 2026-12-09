@@ -1,0 +1,58 @@
+{
+  "cwd": "/home/dev/protocol-emulator-asic-qwen",
+  "authorization": "HELD\u2014not executed",
+  "run_directory": "runs/g503-lenfix-wire-boundary-2026-12-09",
+  "max_native_attempts": 1,
+  "argv": {
+    "runner": [
+      "bash",
+      "evidence/G5/g503-cdc-2026-11-21/d07-v2-wire-compatibility/lenfix-wire-boundary-proposal-2026-12-09/run_once.sh"
+    ],
+    "supervisor_read_only": [
+      "bash",
+      "evidence/G5/g503-cdc-2026-11-21/d07-v2-wire-compatibility/lenfix-wire-boundary-proposal-2026-12-09/review_receipts.sh"
+    ],
+    "compile": [
+      "timeout",
+      "--kill-after=2s",
+      "30s",
+      "iverilog",
+      "-g2012",
+      "-s",
+      "tb_lenfix_boundary",
+      "-o",
+      "runs/g503-lenfix-wire-boundary-2026-12-09/tb.vvp",
+      "evidence/G5/g503-cdc-2026-11-21/d07-v2-wire-compatibility/lenfix-wire-boundary-proposal-2026-12-09/tb_lenfix_boundary.sv",
+      "candidates/d07-v2/src/tt_um_g3_c128_256.v",
+      "candidates/d07-v2/src/g303_nibble_host.sv",
+      "candidates/d07-v2/src/g2_c128.sv",
+      "candidates/d07-v2/src/g2_ac_pins.sv",
+      "candidates/d07-v2/src/g2_ac_scalar_decode.sv",
+      "candidates/d07-v2/src/g2_ac_serial_payload.sv",
+      "candidates/d07-v2/src/g2_record_fetch.sv"
+    ],
+    "simulation": [
+      "timeout",
+      "--kill-after=2s",
+      "30s",
+      "vvp",
+      "runs/g503-lenfix-wire-boundary-2026-12-09/tb.vvp",
+      "+wave=runs/g503-lenfix-wire-boundary-2026-12-09/pins.vcd"
+    ],
+    "adapter": [
+      "timeout",
+      "--kill-after=2s",
+      "30s",
+      "python3",
+      "-B",
+      "evidence/G5/g503-cdc-2026-11-21/d07-v2-wire-compatibility/lenfix-wire-boundary-proposal-2026-12-09/check_boundary.py",
+      "runs/g503-lenfix-wire-boundary-2026-12-09/simulation.stdout"
+    ],
+    "offline_control_tests": [
+      "python3",
+      "-B",
+      "evidence/G5/g503-cdc-2026-11-21/d07-v2-wire-compatibility/lenfix-wire-boundary-proposal-2026-12-09/test_boundary.py",
+      "-v"
+    ]
+  }
+}
