@@ -3034,3 +3034,14 @@ Saved session `01a20af1-a7e9-7366-8269-12f2ab23d644`: compaction `cb0257a2` (03:
 - **Durable**: `evidence/G5/g503-cdc-2026-11-21/g503-test-candidate-scoped-pi-durateam-run-card-2026-12-09.md`;
   commit `e56e504`.
 - **Not**: a submission, a job, an install, or a gate closure. B17 frozen; D07-v2 candidate-scoped; no push.
+
+## [G5-20261209-pi-durateam-submit-blocked-exec-checks] 2026-12-09 — pi-durateam job submit blocked (executable checks required)
+- **Type**: submission attempt + blocker record (no job created, no native execution).
+- **Event**: attempted `pi-durateam job_submit` for the G5.03 test (candidate-scoped, no install) run-card
+  (`g503-test-candidate-scoped-pi-durateam-run-card-2026-12-09.md`, commit `e56e504`).
+- **Result**: MCP error -32602 — "Coding requires executable checks or the Chipsim verification adapter." The
+  `brief.criteria` had no `command` field (descriptive, not executable). pi-durateam regular jobs (kind `coding`)
+  require each criterion to have an executable check (`command`).
+- **Next**: write executable checks (scripts) for the four criteria, then re-submit with `command` fields.
+- **Not**: a successful submission, a job, a native run, an install, or a gate closure. B17 frozen; D07-v2
+  candidate-scoped; no push.

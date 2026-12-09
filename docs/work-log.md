@@ -4382,3 +4382,18 @@ Outcome: Saved session `01a20af1-a7e9-7366-8269-12f2ab23d644`: compaction `cb025
   installed).
 - Durable: `evidence/G5/g503-cdc-2026-11-21/g503-test-candidate-scoped-pi-durateam-run-card-2026-12-09.md`;
   commit `e56e504`.
+
+## 2026-12-09 — pi-durateam job submit attempt (G5.03 test candidate-scoped): blocked on executable checks
+- **What**: attempted to submit the trimmed pi-durateam regular job (G5.03 test, candidate-scoped, no install;
+  run-card `g503-test-candidate-scoped-pi-durateam-run-card-2026-12-09.md`, commit `e56e504`).
+- **Result**: `job_submit` failed with **MCP error -32602**: "Input validation error: Invalid arguments for tool
+  job_submit: **Coding requires executable checks or the Chipsim verification adapter.** at brief."
+- **Cause**: the `brief.criteria` had `id` + `description` but **no `command`** field. pi-durateam regular jobs
+  (kind `coding`) require each criterion to have an **executable check** (`command`) or the Chipsim verification
+  adapter. My run-card's criteria were descriptive, not executable.
+- **Next**: write **executable checks** (scripts) for the four criteria (noprogress-partial-discover,
+  noprogress-backpressure, noprogress-start-withheld, manifest-complete) that parse the run manifest/log and
+  confirm the link blocks at exactly +65,536 + the manifest is complete. Then re-submit with the `command` fields
+  populated.
+- **Not**: a successful submission, a job, a native run, an install, or a gate closure. B17 frozen; D07-v2
+  candidate-scoped; no push.
