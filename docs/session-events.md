@@ -3088,3 +3088,16 @@ Saved session `01a20af1-a7e9-7366-8269-12f2ab23d644`: compaction `cb0257a2` (03:
   streaming).
 - **Next**: monitor to `verified`/`cancelled`; report `[FINAL]`.
 - **Boundary**: no push, no C3, no combined-attempt; B17 frozen; D07-v2 candidate-scoped.
+
+## [G5-20261209-g503-noprogress-d07v2-fail-tb87] 2026-12-09 — G5.03 no-progress on D07-v2: FAILED at physical-STOP recovery
+- **Type**: native run (candidate-scoped; via pi-durateam v4 job `f0b25c20…`).
+- **Event**: the G5.03 no-progress re-evaluation on the D07-v2 DUT **FAILED** at `tb_timeout.sv:87` ("physical STOP
+  did not unblock link"). The first 3 checks (IDLE, REQUEST at +65535, REQUEST blocks at +65536) **passed**; the
+  RECOVERY scenario (physical STOP unblocks the link) **failed**.
+- **Diagnosis**: the D07-v2 STOP path clears `link_blocked` in `if(wire_stop)`, but the testbench's 1-tick STOP
+  check (uo[7:4] === 4'b0001) fails — a **behavior difference** between B17 and D07-v2 (the reset/STOP fix). The
+  testbench is tuned to B17; D07-v2's STOP path is different.
+- **Implication**: the G5.03 no-progress check (as written for B17) does not pass on D07-v2. Owner decision
+  needed: (a) D07-v2 DUT bug (failure), or (b) testbench↔D07-v2 tuning issue (adapt the testbench, needs a grant)?
+- **Evidence**: `runs/g503-noprogress-d07v2/run.stdout` + `run.stderr`; job `f0b25c20…`.
+- **Boundary**: B17 frozen; D07-v2 candidate-scoped; no push, no C3, no combined-attempt.

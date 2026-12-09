@@ -4458,3 +4458,27 @@ Outcome: Saved session `01a20af1-a7e9-7366-8269-12f2ab23d644`: compaction `cb025
 - **Next**: monitor v4 to `verified`/`cancelled`; report the `[FINAL]` result with evidence.
 - **Boundary**: no push, no C3, no combined-attempt, no hardware; B17 frozen; D07-v2 candidate-scoped (NOT
   installed).
+
+## 2026-12-09 — G5.03 no-progress re-evaluation on D07-v2: FAILED at physical-STOP recovery (tb_timeout.sv:87)
+- **What**: the pi-durateam v4 job (ID `f0b25c20-48b9-4e05-93ac-c4b9d3fdc07b`) ran the G5.03 no-progress
+  re-evaluation on the D07-v2 candidate DUT (candidate-scoped; no install). **Single guarded pass; first outcome
+  retained; no retry.**
+- **Result**: `check_noprogress_d07v2.py` **compiled + ran** (rc=1). The self-checking testbench `tb_timeout.sv`
+  **FATAL'd at line 87** ("physical STOP did not unblock link"). The first 3 checks **passed**:
+  - `IDLE no timeout at +65537` (PASS)
+  - `REQUEST at +65535 still ready; accept at +65536 resets count` (PASS)
+  - `REQUEST after last progress: blocks exactly at +65536 and ignores requests` (PASS)
+  - **`physical STOP did not unblock link` (FAIL, line 87)** — the RECOVERY scenario.
+- **Diagnosis**: the D07-v2 STOP path *does* clear `link_blocked` in the `if(wire_stop)` branch
+  (`g303_nibble_host.sv`, char 19109). But the testbench's check (line 87: `uo[7:4] !== 4'b0001` after a **1-tick**
+  physical STOP) fails — the host state is not idle after the physical STOP on D07-v2. This is a **behavior
+  difference** between B17 and D07-v2 (the D07-v2 reset/STOP fix changed the STOP path). The testbench is tuned
+  to B17's STOP behavior; D07-v2's is different.
+- **Implication**: the G5.03 no-progress check (as written for B17) does **not** pass on D07-v2. This is a
+  **candidate-specific behavior difference** (not necessarily a DUT failure — it may be a testbench↔D07-v2 tuning
+  issue). The owner needs to decide: (a) is this a D07-v2 DUT bug (a failure), or (b) is the testbench's STOP
+  check tuned to B17 and needs adaptation to D07-v2 (a testbench change, which needs a grant)?
+- **Evidence**: `runs/g503-noprogress-d07v2/run.stdout` (the FATAL line) + `run.stderr`; job ID `f0b25c20…`
+  (phase `blocked`, correction limit reached).
+- **Boundary**: no push, no C3, no combined-attempt, no hardware; B17 frozen `57c21a7` (untouched); D07-v2
+  candidate-scoped (NOT installed); no interface/timing/fixture changes.
