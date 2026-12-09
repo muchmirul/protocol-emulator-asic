@@ -3229,3 +3229,11 @@ Backfill from the exposed session log for 2026-12-09. The entries are provenance
 
 ## [G5-20261209-g503-waveform-reconciliation-prep-outcome] 2026-12-09 — waveform review and MCP evidence recovery
 - `g503-vcd-review` (`sub-b29e3782`) independently found three issues; repaired and tested offline. `g503-mcp-readback` (`sub-7485e7f5`) independently checked the MCP fixture root and blocked job; root rechecked the exact worker capture and rc. Both owner contact attempts failed to route. No HDL or job change. Evidence: `evidence/G5/g503-cdc-2026-11-21/d07-v2-wire-compatibility/lenfix-vcd-reconciliation-prep-2026-12-09/report.md`.
+
+## [G5-20261209-session-compaction-4b86aba7] 2026-12-09 — session compaction
+- Exposed session log: completed compaction `4b86aba7` at 15:00:32.568Z. Retained the records-only G5.04 Gap 5 audit in flight, pre-LEN versus LEN-fixed evidence scope, and the separate authorization hold on the pinned G5.03 wire-boundary run.
+- No test, evidence acceptance, or execution grant resulted. Resumed by reconciling the archived RUN-entry edge and independent evidence review.
+
+## [G5-20261209-g504-gap5-evidence-crosswalk-outcome] 2026-12-09 — engineering evidence review
+- `sub-7c89b51b` returned independent read-only review. Parent cross-checked the archived GA3 RUN/OE timestamp and the 16 ordered reads in the integrated address-bounds log/VCD. Report: `evidence/G5/g504-sensitivity-2026-11-21/gap5-evidence-crosswalk-2026-12-09.md`.
+- Recording this outcome does not qualify Gap 5 or grant any execution. Goal `c8c997f4` remains active.
