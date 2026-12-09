@@ -1,0 +1,96 @@
+{
+ "case": "s4",
+ "recipe": "T4 = three exact line edits on base trace.vcd per corrected recipe (correction note 2): delete ln2666 (1-); replace ln2669 (b10010000 ') with b10000 ' (=0x10=U_prev bit6 cleared); insert after ln2674 (b11111111 &) the two lines 1- and b10010000 ' (alert+uo at X'+P=1183125000); log/scenario base",
+ "guard": {
+  "result": "PASS",
+  "recomputed": {
+   "trace.vcd": "5523ac5587d2cf5cb9f879954884562aa23dd5f5cd83b9776d1b88fc9c3efec4",
+   "native.log": "1ba2ea618099a6141be41fb62c3873717e775a593bf8ab3961c7b3d8e01afae3",
+   "scenario.json": "d91c33d830edfe84a5903c70d18d7574431ec7d264b228d45315854cc405a63a",
+   "r1": "ef80360100a7d859ce05acea587fb243c51774d49d87928f1345c13f207e298a",
+   "r2": "79c14f983d7b3dcdde963e5562d64f0e46c04051fe6d022d9cff18dd6d8d0776"
+  },
+  "expected": {
+   "trace.vcd": "5523ac5587d2cf5cb9f879954884562aa23dd5f5cd83b9776d1b88fc9c3efec4",
+   "native.log": "1ba2ea618099a6141be41fb62c3873717e775a593bf8ab3961c7b3d8e01afae3",
+   "scenario.json": "d91c33d830edfe84a5903c70d18d7574431ec7d264b228d45315854cc405a63a",
+   "r1": "ef80360100a7d859ce05acea587fb243c51774d49d87928f1345c13f207e298a",
+   "r2": "79c14f983d7b3dcdde963e5562d64f0e46c04051fe6d022d9cff18dd6d8d0776"
+  },
+  "mismatches": []
+ },
+ "invocations": {
+  "r1": {
+   "argv": [
+    "/usr/bin/python3",
+    "/home/dev/protocol-emulator-asic-qwen/evidence/G5/d07v2-requalification-first-exec-proposal-2026-12-07/preflight_capture_r1.py",
+    "--trace",
+    "/home/dev/protocol-emulator-asic-qwen/evidence/G5/d07v2-requalification-first-exec-proposal-2026-12-07/runs/s4/trace.vcd",
+    "--log",
+    "/home/dev/protocol-emulator-asic-qwen/evidence/G5/d07v2-requalification-first-exec-proposal-2026-12-07/runs/s4/native.log",
+    "--scenario",
+    "/home/dev/protocol-emulator-asic-qwen/evidence/G5/d07v2-requalification-first-exec-proposal-2026-12-07/runs/s4/scenario.json",
+    "--out",
+    "/home/dev/protocol-emulator-asic-qwen/evidence/G5/d07v2-requalification-first-exec-proposal-2026-12-07/runs/s4/r1-verdict.json"
+   ],
+   "cwd": "/home/dev/protocol-emulator-asic-qwen",
+   "interpreter": "/usr/bin/python3",
+   "rc": 0,
+   "stdout_sha256": "e918c62f24f1b0356cdfef660b41d637bdc41a4385415bab3da174502980e99d",
+   "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "stdout_file": "r1-stdout.txt",
+   "stderr_file": "r1-stderr.txt",
+   "rc_file": "r1-rc.txt",
+   "verdict_json": "r1-verdict.json",
+   "verdict_json_state": "WRITTEN",
+   "verdict_json_sha256": "a40b4b843845c7a9e7d391d5110a98e292e136e2d958fdbaa2a91f15c7b7f964"
+  },
+  "r2": {
+   "argv": [
+    "/usr/bin/python3",
+    "/home/dev/protocol-emulator-asic-qwen/evidence/G5/d07v2-requalification-first-exec-proposal-2026-12-07/check_gapA_d07v2_r2.py",
+    "/home/dev/protocol-emulator-asic-qwen/evidence/G5/d07v2-requalification-first-exec-proposal-2026-12-07/runs/s4",
+    "/home/dev/protocol-emulator-asic-qwen/evidence/G5/d07v2-requalification-first-exec-proposal-2026-12-07/runs/s4/r2-verdict.json",
+    "--mode",
+    "control"
+   ],
+   "cwd": "/home/dev/protocol-emulator-asic-qwen",
+   "interpreter": "/usr/bin/python3",
+   "rc": 1,
+   "stdout_sha256": "19451d169c4e2cb70bb36e816b473f12d8088eef925b7da9657b2eaa33be9900",
+   "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "stdout_file": "r2-stdout.txt",
+   "stderr_file": "r2-stderr.txt",
+   "rc_file": "r2-rc.txt",
+   "verdict_json": "r2-verdict.json",
+   "verdict_json_state": "WRITTEN",
+   "verdict_json_sha256": "c84e34d42a6b26c3832e5ef451e63c0fd518a96a90dc6939fb13f3e9aea22b05"
+  }
+ },
+ "observed_r1": {
+  "rc": 0,
+  "status": "ACCEPT",
+  "reasons": [],
+  "stdout_head": [
+   "PREFLIGHT ACCEPT"
+  ],
+  "stderr_head": []
+ },
+ "observed_r2": {
+  "rc": 1,
+  "n_predicates": 29,
+  "fail": [
+   "W4",
+   "W5",
+   "W6",
+   "T5"
+  ],
+  "all_pass": false
+ },
+ "fields": {
+  "case_match": "MATCH",
+  "mismatches": [],
+  "behavior_result": "FAIL - a verdict, recorded (W4-delta, W5, W6, P6 on complete evidence; T5 NOT ADJUDICATED)",
+  "stop_decision": "none"
+ }
+}

@@ -1,0 +1,60 @@
+{
+ "status": "ACCEPT",
+ "reasons": [],
+ "observations": {
+  "cross_stream_alignment": "NOT asserted by this tool: bench log lines carry no timestamps; the log-tick to VCD-ps alignment is a documented prerequisite of the run record, not a preflight assertion. The RUN window below is derived from the VCD uo[6] (RUNNING) waveform itself, not from log records.",
+  "run_entry_ps": 56225000,
+  "run_exit_ps": 1183075000,
+  "run_window_source": "uo[6] (RUNNING) waveform, measured in VCD ps",
+  "vcd_first_marker_ps": 0,
+  "vcd_last_marker_ps": 4186600000,
+  "vcd_marker_count": 1007,
+  "runstart_tick": "1125",
+  "finish_ps": 4186600000,
+  "waitend_line": "WAITEND run_i2c_st wt=22539 running=0 done=0 fault=1 ticks=22537 tx=1 rx=0 reason=11",
+  "stretch_count": 1,
+  "stretchend_count": 0,
+  "peerabort_count": 1,
+  "stop_frame_line": "FRAME 20 status=00 len=00 result=0000000000000000000000000000000000000000000000 crcok=1",
+  "status_frame_line": "FRAME 21 status=00 len=10 result=8710010000000e20020009580000000000000000000000 crcok=1",
+  "pin_lines": [
+   "PIN p_i2c_st oe=00 val=00 raw=11111111 run=0 alert=1 hrdy=1 rval=0"
+  ],
+  "banner": "VCD info: dumpfile /home/dev/protocol-emulator-asic-qwen/evidence/G5/g504-sensitivity-2026-11-21/clock-stretch-2026-12-05/measurement/ga3-gate22k-out-of-bound/trace.vcd opened for output.",
+  "n_frames": 22,
+  "stop_frame_index": 20,
+  "status_frame_index": 21
+ },
+ "behavior_findings": {
+  "note": "Recorded, NOT judged: behavior failure is not malformed evidence; adjudication belongs to the oracle (r2 candidate mode) under a separate grant. All times are VCD-internal ps.",
+  "scl_high_in_run_window": {
+   "intervals": 9,
+   "first_start_ps": 56225000,
+   "last_end_ps": 82175000
+  },
+  "peer_release_in_run_window": {
+   "time_ps": 1183075000,
+   "alert_first_rise_ps": 1183075000,
+   "relation": "simultaneous"
+  },
+  "alert_first_rise_ps": 1183075000
+ },
+ "inputs": {
+  "trace": {
+   "path": "/home/dev/protocol-emulator-asic-qwen/evidence/G5/d07v2-requalification-first-exec-proposal-2026-12-07/runs/s1/trace.vcd",
+   "sha256": "246e9e90f6a41500b18d62915ff44549a00f002fb2f8adba21f57324469b8c59"
+  },
+  "log": {
+   "path": "/home/dev/protocol-emulator-asic-qwen/evidence/G5/d07v2-requalification-first-exec-proposal-2026-12-07/runs/s1/native.log",
+   "sha256": "1ba2ea618099a6141be41fb62c3873717e775a593bf8ab3961c7b3d8e01afae3"
+  },
+  "scenario": {
+   "path": "/home/dev/protocol-emulator-asic-qwen/evidence/G5/d07v2-requalification-first-exec-proposal-2026-12-07/runs/s1/scenario.json",
+   "sha256": "d91c33d830edfe84a5903c70d18d7574431ec7d264b228d45315854cc405a63a"
+  }
+ },
+ "tool": {
+  "name": "preflight_capture_r1.py",
+  "sha256": "ef80360100a7d859ce05acea587fb243c51774d49d87928f1345c13f207e298a"
+ }
+}

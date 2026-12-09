@@ -1,0 +1,91 @@
+{
+ "case": "s2",
+ "recipe": "T2 = base trace.vcd lines 1-2676 (through last value event of #1183125000 marker group); log/scenario base",
+ "guard": {
+  "result": "PASS",
+  "recomputed": {
+   "trace.vcd": "1d30a20142ff797f1ed3772bf692fbd7448dbbcda36791891f54872f4c2065c7",
+   "native.log": "1ba2ea618099a6141be41fb62c3873717e775a593bf8ab3961c7b3d8e01afae3",
+   "scenario.json": "d91c33d830edfe84a5903c70d18d7574431ec7d264b228d45315854cc405a63a",
+   "r1": "ef80360100a7d859ce05acea587fb243c51774d49d87928f1345c13f207e298a",
+   "r2": "79c14f983d7b3dcdde963e5562d64f0e46c04051fe6d022d9cff18dd6d8d0776"
+  },
+  "expected": {
+   "trace.vcd": "1d30a20142ff797f1ed3772bf692fbd7448dbbcda36791891f54872f4c2065c7",
+   "native.log": "1ba2ea618099a6141be41fb62c3873717e775a593bf8ab3961c7b3d8e01afae3",
+   "scenario.json": "d91c33d830edfe84a5903c70d18d7574431ec7d264b228d45315854cc405a63a",
+   "r1": "ef80360100a7d859ce05acea587fb243c51774d49d87928f1345c13f207e298a",
+   "r2": "79c14f983d7b3dcdde963e5562d64f0e46c04051fe6d022d9cff18dd6d8d0776"
+  },
+  "mismatches": []
+ },
+ "invocations": {
+  "r1": {
+   "argv": [
+    "/usr/bin/python3",
+    "/home/dev/protocol-emulator-asic-qwen/evidence/G5/d07v2-requalification-first-exec-proposal-2026-12-07/preflight_capture_r1.py",
+    "--trace",
+    "/home/dev/protocol-emulator-asic-qwen/evidence/G5/d07v2-requalification-first-exec-proposal-2026-12-07/runs/s2/trace.vcd",
+    "--log",
+    "/home/dev/protocol-emulator-asic-qwen/evidence/G5/d07v2-requalification-first-exec-proposal-2026-12-07/runs/s2/native.log",
+    "--scenario",
+    "/home/dev/protocol-emulator-asic-qwen/evidence/G5/d07v2-requalification-first-exec-proposal-2026-12-07/runs/s2/scenario.json",
+    "--out",
+    "/home/dev/protocol-emulator-asic-qwen/evidence/G5/d07v2-requalification-first-exec-proposal-2026-12-07/runs/s2/r1-verdict.json"
+   ],
+   "cwd": "/home/dev/protocol-emulator-asic-qwen",
+   "interpreter": "/usr/bin/python3",
+   "rc": 0,
+   "stdout_sha256": "0cc4e1a6df5b409559502fb1226a99c3253ebb533e445a8fd015bb248f63345c",
+   "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "stdout_file": "r1-stdout.txt",
+   "stderr_file": "r1-stderr.txt",
+   "rc_file": "r1-rc.txt",
+   "verdict_json": "r1-verdict.json",
+   "verdict_json_state": "WRITTEN",
+   "verdict_json_sha256": "38e3e9dcb5e12f5124cdddd854d0930276825313eb6ae3684db621d9e81b0c3e"
+  },
+  "r2": {
+   "argv": [
+    "/usr/bin/python3",
+    "/home/dev/protocol-emulator-asic-qwen/evidence/G5/d07v2-requalification-first-exec-proposal-2026-12-07/check_gapA_d07v2_r2.py",
+    "/home/dev/protocol-emulator-asic-qwen/evidence/G5/d07v2-requalification-first-exec-proposal-2026-12-07/runs/s2",
+    "/home/dev/protocol-emulator-asic-qwen/evidence/G5/d07v2-requalification-first-exec-proposal-2026-12-07/runs/s2/r2-verdict.json",
+    "--mode",
+    "control"
+   ],
+   "cwd": "/home/dev/protocol-emulator-asic-qwen",
+   "interpreter": "/usr/bin/python3",
+   "rc": 0,
+   "stdout_sha256": "7d0751ab3c593d6e7675b23ecd7e0b3f257cef757f0aa1dd477e96d8708cfcec",
+   "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "stdout_file": "r2-stdout.txt",
+   "stderr_file": "r2-stderr.txt",
+   "rc_file": "r2-rc.txt",
+   "verdict_json": "r2-verdict.json",
+   "verdict_json_state": "WRITTEN",
+   "verdict_json_sha256": "2a1e5479ae50a6cdcd3bf7490e7e60ed2b99078876a62dba0190f63d185a0155"
+  }
+ },
+ "observed_r1": {
+  "rc": 0,
+  "status": "ACCEPT",
+  "reasons": [],
+  "stdout_head": [
+   "PREFLIGHT ACCEPT"
+  ],
+  "stderr_head": []
+ },
+ "observed_r2": {
+  "rc": 0,
+  "n_predicates": 29,
+  "fail": [],
+  "all_pass": true
+ },
+ "fields": {
+  "case_match": "MATCH",
+  "mismatches": [],
+  "behavior_result": "NOT ADJUDICATED - not PASS (P3'(a) fails: final marker 1,183,125,000 < hi' 4,186,600,000; tail unverified; recorded divergence r1 rc0 + r2 raw rc0 do not establish the tail)",
+  "stop_decision": "none"
+ }
+}

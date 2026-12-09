@@ -1,0 +1,91 @@
+{
+ "case": "s1",
+ "recipe": "base capture, no transform",
+ "guard": {
+  "result": "PASS",
+  "recomputed": {
+   "trace.vcd": "246e9e90f6a41500b18d62915ff44549a00f002fb2f8adba21f57324469b8c59",
+   "native.log": "1ba2ea618099a6141be41fb62c3873717e775a593bf8ab3961c7b3d8e01afae3",
+   "scenario.json": "d91c33d830edfe84a5903c70d18d7574431ec7d264b228d45315854cc405a63a",
+   "r1": "ef80360100a7d859ce05acea587fb243c51774d49d87928f1345c13f207e298a",
+   "r2": "79c14f983d7b3dcdde963e5562d64f0e46c04051fe6d022d9cff18dd6d8d0776"
+  },
+  "expected": {
+   "trace.vcd": "246e9e90f6a41500b18d62915ff44549a00f002fb2f8adba21f57324469b8c59",
+   "native.log": "1ba2ea618099a6141be41fb62c3873717e775a593bf8ab3961c7b3d8e01afae3",
+   "scenario.json": "d91c33d830edfe84a5903c70d18d7574431ec7d264b228d45315854cc405a63a",
+   "r1": "ef80360100a7d859ce05acea587fb243c51774d49d87928f1345c13f207e298a",
+   "r2": "79c14f983d7b3dcdde963e5562d64f0e46c04051fe6d022d9cff18dd6d8d0776"
+  },
+  "mismatches": []
+ },
+ "invocations": {
+  "r1": {
+   "argv": [
+    "/usr/bin/python3",
+    "/home/dev/protocol-emulator-asic-qwen/evidence/G5/d07v2-requalification-first-exec-proposal-2026-12-07/preflight_capture_r1.py",
+    "--trace",
+    "/home/dev/protocol-emulator-asic-qwen/evidence/G5/d07v2-requalification-first-exec-proposal-2026-12-07/runs/s1/trace.vcd",
+    "--log",
+    "/home/dev/protocol-emulator-asic-qwen/evidence/G5/d07v2-requalification-first-exec-proposal-2026-12-07/runs/s1/native.log",
+    "--scenario",
+    "/home/dev/protocol-emulator-asic-qwen/evidence/G5/d07v2-requalification-first-exec-proposal-2026-12-07/runs/s1/scenario.json",
+    "--out",
+    "/home/dev/protocol-emulator-asic-qwen/evidence/G5/d07v2-requalification-first-exec-proposal-2026-12-07/runs/s1/r1-verdict.json"
+   ],
+   "cwd": "/home/dev/protocol-emulator-asic-qwen",
+   "interpreter": "/usr/bin/python3",
+   "rc": 0,
+   "stdout_sha256": "e918c62f24f1b0356cdfef660b41d637bdc41a4385415bab3da174502980e99d",
+   "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "stdout_file": "r1-stdout.txt",
+   "stderr_file": "r1-stderr.txt",
+   "rc_file": "r1-rc.txt",
+   "verdict_json": "r1-verdict.json",
+   "verdict_json_state": "WRITTEN",
+   "verdict_json_sha256": "cfb751bd833b121585a4bbe2a6a72b1d43affcd71ce6c0fb0c381e61ba9b8bb3"
+  },
+  "r2": {
+   "argv": [
+    "/usr/bin/python3",
+    "/home/dev/protocol-emulator-asic-qwen/evidence/G5/d07v2-requalification-first-exec-proposal-2026-12-07/check_gapA_d07v2_r2.py",
+    "/home/dev/protocol-emulator-asic-qwen/evidence/G5/d07v2-requalification-first-exec-proposal-2026-12-07/runs/s1",
+    "/home/dev/protocol-emulator-asic-qwen/evidence/G5/d07v2-requalification-first-exec-proposal-2026-12-07/runs/s1/r2-verdict.json",
+    "--mode",
+    "control"
+   ],
+   "cwd": "/home/dev/protocol-emulator-asic-qwen",
+   "interpreter": "/usr/bin/python3",
+   "rc": 0,
+   "stdout_sha256": "7d0751ab3c593d6e7675b23ecd7e0b3f257cef757f0aa1dd477e96d8708cfcec",
+   "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "stdout_file": "r2-stdout.txt",
+   "stderr_file": "r2-stderr.txt",
+   "rc_file": "r2-rc.txt",
+   "verdict_json": "r2-verdict.json",
+   "verdict_json_state": "WRITTEN",
+   "verdict_json_sha256": "1cea541ba8924d31433127acf246732e4d7382b4433ab7d08d43254dd071f728"
+  }
+ },
+ "observed_r1": {
+  "rc": 0,
+  "status": "ACCEPT",
+  "reasons": [],
+  "stdout_head": [
+   "PREFLIGHT ACCEPT"
+  ],
+  "stderr_head": []
+ },
+ "observed_r2": {
+  "rc": 0,
+  "n_predicates": 29,
+  "fail": [],
+  "all_pass": true
+ },
+ "fields": {
+  "case_match": "MATCH",
+  "mismatches": [],
+  "behavior_result": "PASS on the merits; T5 NOT ADJUDICATED (same-attempt alignment record ABSENT)",
+  "stop_decision": "none"
+ }
+}

@@ -2920,3 +2920,9 @@ No refinement events in the scanned window. One paired Notion event-index entry 
 
 - **Owner direction (2026-12-09):** approved checker implementation + deterministic offline qualification on the pinned r2 base under the corrected PSAW contract (six cases). Native GA3, candidate mode, WC-1, push, and hardware are NOT granted. Local repository only.
 - **Baseline:** local tip `4bd3c29`, tracked-clean. No engineering run started yet; in-flight scope recorded in the work log.
+
+### 2026-12-09 — `G5-20261209-ga3-offline-qualification-first-pass` (owner grant executed)
+
+- **Owner direction (2026-12-09):** approved checker implementation + deterministic offline qualification (six cases); native/candidate/push NOT granted.
+- **Completed:** checker `psaw_checker.py` implemented (commit `c11c1d5`); official first pass into `runs/` — all six cases MATCH, expected stops honored (Check B terminates its check; Check C terminal), no unexpected STOP. Candidate T5 NOT ADJUDICATED in every case; offline/pre-STOP only.
+- **Evidence:** `runs/program-record.json` + six per-case run-records + verbatim first-outcome artifacts (committed, `git add -f` past the `runs` gitignore pattern). Full results in the work log.
