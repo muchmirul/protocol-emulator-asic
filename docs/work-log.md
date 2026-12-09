@@ -4512,3 +4512,22 @@ Outcome: Saved session `01a20af1-a7e9-7366-8269-12f2ab23d644`: compaction `cb025
   `5a3ece45a995`).
 - **Boundary**: no push, no C3, no combined-attempt, no hardware; B17 frozen `57c21a7` (untouched); D07-v2
   candidate-scoped (NOT installed); no interface/timing/fixture changes.
+
+## 2026-12-09 — G5.04 stage-review decision-support ADDENDUM (latest G5.03 evidence; substantively addresses Gap 4)
+- **What**: created an addendum to the G5.04 stage-review decision-support (`acf79a0`, preserved unchanged) at
+  `evidence/G5/g504-sensitivity-2026-11-21/g504-stage-review-decision-support-2026-12-09-addendum-2026-12-09.md`
+  (commit `2fd7bfa`). The original §3 predates the G5.03 no-progress test + STOP-release probe; this addendum
+  appends the latest G5.03 evidence, both of which directly address **Gap 4** (exceptional-control / reset-STOP,
+  DEFER → G5.03 D07-v2).
+- **Content**: (1) G5.03 no-progress test (executed, 3/4): the no-progress **block** at +65,536 is confirmed on
+  D07-v2 (3/3 block checks pass); the single "fail" is the physical-STOP recovery witness. (2) G5.03 STOP-release
+  probe (VERIFIED, rc=0): link BLOCKED at +65,536; physical STOP asserted/deasserted; host idle after 1 tick
+  (release_cyc=1); DISCOVER accepted after STOP. Root cause: D07-v2 `stop_sampled` (1-cycle hold) delays `hready`
+  by 1 cycle; B17 has no `stop_sampled` (immediate `hready`). `tb_timeout.sv:87` is a B17-tuned 0-tick artifact.
+  **NOT a DUT bug.** (3) Effect on Gap 4: the deferral condition (re-evaluate reset/STOP on D07-v2) is now
+  **substantially addressed** (T5 + no-progress block + STOP-release probe); residual = a documented 1-tick
+  STOP-release timing difference (a G5.03 close-out decision: accept+document [recommended] vs relax testbench
+  + re-run [needs grant]). (4) Updated recommendation: the stage-review gate decision may CLOSE the G5.04 gate
+  with the deferrals tracked as carry-forward + waivers scoped; closing does not resolve the deferrals.
+- **Boundary**: records-only (no new simulation/HDL/native run/checker/mutation/fixture); no G5.04 gate
+  closure; B17 frozen `57c21a7`; D07-v2 candidate-scoped (not installed); no push, no C3, no combined-attempt.

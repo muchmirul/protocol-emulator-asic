@@ -3115,3 +3115,13 @@ Saved session `01a20af1-a7e9-7366-8269-12f2ab23d644`: compaction `cb0257a2` (03:
 - **Evidence**: `runs/g503-stopprobe-d07v2/run.stdout` + `run-manifest.json`; probe job `659a2ef7…`; static
   analysis of `g303_nibble_host.sv`.
 - **Boundary**: B17 frozen; D07-v2 candidate-scoped; no push, no C3, no combined-attempt.
+
+## [G5-20261209-g504-stage-review-addendum-2fd7bfa] 2026-12-09 — G5.04 stage-review decision-support addendum (latest G5.03 evidence)
+- **Type**: decision-support record (records-only).
+- **Event**: created an addendum to the G5.04 stage-review decision-support (`acf79a0`, preserved) appending the
+  latest G5.03 evidence (no-progress test 3/4 + STOP-release probe VERIFIED, NOT a DUT bug). Both directly address
+  **Gap 4** (reset/STOP, DEFER → G5.03 D07-v2). The addendum updates the material for the stage-review gate
+  decision: Gap 4's deferral condition is now substantially addressed (T5 + no-progress block + STOP-release
+  probe); residual = a documented 1-tick STOP-release timing difference (G5.03 close-out decision).
+- **Boundary**: records-only; no G5.04 gate closure; B17 frozen; D07-v2 candidate-scoped; no push, no C3, no
+  combined-attempt.
