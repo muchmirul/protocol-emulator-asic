@@ -3277,3 +3277,11 @@ Observed: session compaction `8f5e7ff3` (`2026-12-09T15:46:41.113Z` UTC), from t
 ## 2026-12-09 — G5-20261209-g503-g601-electrical-handoff-review
 
 The G5.03/G6.01 release constraint handoff was independently reviewed by `g601-host-constraint-review` (`sub-42b437d5`) and `g503-i2c-electrical-review` (`sub-bad2a29c`). Saved values and effective B17 screening assumptions were checked; installed timing, exact release target and deferred gates were not adjudicated. No execution, constraints or authority changed. See `evidence/G5/g503-cdc-2026-11-21/g503-g601-electrical-handoff-2026-12-09.md`.
+
+## 2026-12-09 — G5-20261209-local-memory-readback-repair-in-flight
+
+At `6f2dd4f`, two prior local-only refinement requests have no verified application: the supported local state shows neither intended entry. Use the documented local memory API to reconcile those two summaries and verify readback separately from global state. Scope: project continuity only; no change to global entries, engineering gates, or authority.
+
+## 2026-12-09 — G5-20261209-local-memory-readback-repair-outcome
+
+Restored and verified both scoped local v1 memories via the supported local API: `asic-qwen-gapA-inprogress-gapC-complete-runstate` and `asic-qwen-g504-start-stop-order-complete`. Read back record `G5-20261209-local-memory-readback-repair` and both contents, anchored to `eaeec81`, `cb495de`, `cc54d5b`, `db29df6`, `7f4baea`, `5fd8ca4`, `bd78038`, `6f2dd4f`. This is verified application of the new local operation, not belated proof that the earlier notices applied. Separate global run-state v26 stayed identical. No engineering or authority change.
