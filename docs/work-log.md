@@ -4672,3 +4672,20 @@ Local `ba2e327` mirrored and read back: [Progression](https://app.notion.com/p/4
 - Records-only Gap 5 review: [gap5-evidence-crosswalk-2026-12-09.md](evidence/G5/g504-sensitivity-2026-11-21/gap5-evidence-crosswalk-2026-12-09.md) (SHA-256 `d6102e2bd9e87f9233ebb0e6957529ed98da56b50721bb0cf315759b2d1816ec`). On the saved pre-LEN I²C RUN edge at 56,225,000 ps / tick 1124, OE went from 00 to 02; later RUNSTART is a falling-edge observation. Reviewed source, log, manifest, and same-attempt VCD; GA3 does not trace fetch or physical STOP.
 - The paired SPI bench checks first eligible RUN at E+1 (OE=0b), first fetch acceptance at E+2 and no work after STOP against pending START. Address-bounds case 0 separately reconciles 16 integrated RAM read strobes and addresses (F0–FF) at consecutive edges against the log and VCD. These are pre-LEN results, not complete integrated lifecycle/cancellation or physical I/O qualification.
 - **Gap 5 stays OPEN / DEFER → G5.03 / G6**. Exact-revision combined edge/lifecycle and I/O timing evidence remain missing; wire-boundary card `83c29e6` is separate and held. No simulator/job, RTL/constants, install, push, release, or gate change.
+
+## 2026-12-09 — G5-20261209-g504-gap2-g605-watchdog-handoff-in-flight
+- Records-only Gap 2 handoff to G6.05: reconcile archived watchdog/priority controls and errata against REQ-015 and the G6.05 draft, then specify missing exact-release witnesses without replacing the baseline test plan. No simulation, durable job, tool/RTL change or gate action.
+
+## [G5-20261209-session-compaction-289d23ac] 2026-12-09 — session compaction
+
+- Exposed session log: completed compaction `289d23ac` at 15:13:15.211Z. Retained G5.04 Gap 2 → G6.05 watchdog/error-priority handoff in flight, including the B17 negative and pre-LEN candidate result; the independent read-only review arrived on resumption. No engineering outcome or grant is created by this event. Next: finish and mirror the records-only handoff; keep execution held.
+
+## 2026-12-09 — G5-20261209-g504-gap2-g605-watchdog-handoff-outcome
+
+- Completed the [records-only watchdog/error-priority handoff](../evidence/G5/g504-sensitivity-2026-11-21/gap2-g605-watchdog-handoff-2026-12-09.md). Cross-checked seven B17 pins, seven pre-LEN candidate source inputs, the shared bench and five execution stdout pins; matched five G2 C128 core/shared file pins to the B17 set. Read the exact G6.05 draft and REQ-015 policies; independent read-only audit `sub-ac7a0f87` agreed.
+
+**Gap 2 remains OPEN / DEFER → G6; no waiver.** Frozen B17 `57c21a7` CASE 3 failed physical STOP + deadline + real RX overflow: FAULT `10` instead of STOPPED `03`, before wire STATUS. Its CASE 0–2 bench PASS verdicts stand for the checked predicates; settled CRC-checked pre-LEN STATUS still reports `image-valid=1` in FAULT, a separate contract mismatch not asserted by the bench. The same directed CASE 3 passed on uninstalled pre-LEN D07-v2 `ffe5f64`; no result on current LEN-fixed host. Near-deadline tick injection is not actual elapsed 2M; G2 C128 supplies true elapsed evidence on the separate 128-byte fixture, not the full G3 wrapper or mapped release netlist.
+
+The unchanged G6.05 draft’s T3.4 ordinary STOP and optional T3.6 watchdog-only spin don't establish REQ-015 priority. Recommend an owner-reviewed exact-target evidence plan: undeposited elapsed deadline; physical STOP/fault, valid framed STOP/fault and deadline/END collisions; coherent host STATUS, invalidation, prefix freeze/no extra work, OE/ALERT and recovery. If mapped ports cannot establish coincident intent or hidden side effects, require audited mapped probes or explicitly scoped RTL correspondence; do not assume internal RTL names or deposit are available. No RTL, constants, acceptance criteria, freeze or gate changed. No new compile, sim, job, installation, synthesis, push or release. Separate Option B boundary attempt remains held.
+
+- Next: review target and G6.05 supplemental evidence scope with owner/advisor. Do not infer execution authority; the narrow Option B wire-boundary grant is a separate decision.

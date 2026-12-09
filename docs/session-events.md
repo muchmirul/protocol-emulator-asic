@@ -3237,3 +3237,11 @@ Backfill from the exposed session log for 2026-12-09. The entries are provenance
 ## [G5-20261209-g504-gap5-evidence-crosswalk-outcome] 2026-12-09 — engineering evidence review
 - `sub-7c89b51b` returned independent read-only review. Parent cross-checked the archived GA3 RUN/OE timestamp and the 16 ordered reads in the integrated address-bounds log/VCD. Report: `evidence/G5/g504-sensitivity-2026-11-21/gap5-evidence-crosswalk-2026-12-09.md`.
 - Recording this outcome does not qualify Gap 5 or grant any execution. Goal `c8c997f4` remains active.
+
+## [G5-20261209-session-compaction-289d23ac] 2026-12-09 — session compaction
+
+- Exposed session log: completed compaction `289d23ac` at 15:13:15.211Z. Retained G5.04 Gap 2 → G6.05 watchdog/error-priority handoff in flight, including the B17 negative and pre-LEN candidate result; the independent read-only review arrived on resumption. No engineering outcome or grant is created by this event. Next: finish and mirror the records-only handoff; keep execution held.
+
+## [G5-20261209-g504-gap2-g605-watchdog-handoff-outcome] 2026-12-09 — archived watchdog/error-priority evidence mapped to G6.05
+
+- Read-only review `sub-ac7a0f87` and [handoff](../evidence/G5/g504-sensitivity-2026-11-21/gap2-g605-watchdog-handoff-2026-12-09.md). B17 CASE 3 FAIL before wire terminal; CASE 0–2 `valid=1` in FAULT is an additional mismatch outside the bench assertions. D07-v2 CASE 3 PASS is pre-LEN, injected near-deadline, uninstalled. True-elapsed G2 C128 is fixture-only. G6.05 draft left intact; REQ-015 release disposition open. No native action or grant.
