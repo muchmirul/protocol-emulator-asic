@@ -50,3 +50,16 @@ The remaining cases confirm the pinned tools behave as the window-eligibility an
 ## 6. Boundary
 
 Analysis only: no code edits, no tests, no replays, no native or candidate execution, no trace generation, no fixture/RTL/baseline change, no card change, no C3, no gate move, no push, no disclosure or release. Pins unchanged (r1 `ef803601…`, r2 `79c14f98…`, capture `246e9e90…/1ba2ea61…/d91c33d8…`). B17 frozen `57c21a7`; D07-v2 uninstalled; Glasgow C3 owner-reserved; combined-transfer attempt unused. The window-eligibility analysis §4 decision options (Option A record-only / Option B implementation / advisor-defined covered window) remain open for the execution review; **no decision is made here** and **no new grant is claimed**. `goal.complete()` not called.
+
+## 7. Correction (2026-12-09) — §2 overstates coverage; §3 boundary confirmed only arithmetically
+
+**Superseded claim (from §2):** the heading "Uninterrupted waveform coverage" and the sentence *"every VCD value/edge r2 consumes in W1–W6 lies inside Phase-0's covered interval [E, X], and the pre-STOP expiry verdict (W1–W6, BD1–BD2, T5) is adjudicable on this capture."*
+
+**Why it is corrected:** that sentence conflates two distinct things. (a) The **§3 arithmetic boundary** (T* = X − 22,000·P, a = X) **is** confirmed by the S1 measured values in the §2 table — that part stands. (b) **Uninterrupted waveform coverage is NOT established** by the offline run, for two stated reasons:
+1. **W4's uniqueness scan spans [lo, $finish], beyond Phase-0's covered [E, X]** — the exact residual the window-eligibility analysis §3 already states ("W4's uniqueness count spans [lo′, $finish] — beyond X′. r2 silently drops X/Z there"). The ALERT edge *a* lands at X (inside [E, X]), but the "exactly once" count is evaluated over [lo, $finish], so knownness of that count is not proven by Phase-0.
+2. **S2 (incomplete tail) demonstrates r2 returns 29/29 without the tail:** S2 r1 **ACCEPT** with `vcd_last_marker_ps` = 1,183,125,000 < `finish_ps` = 4,186,600,000, yet r2 raw **rc0 29/29** (recorded divergence; behavior **NOT ADJUDICATED — not PASS**, tail unverified). So r2's 29/29 is **not** a proof of uninterrupted coverage to $finish.
+3. The S1 recorded **extent** [0, $finish] (1,007 markers) is first-to-last, **not** proven gap-free.
+
+**Corrected statement:** the offline run confirms, with measured values, that the pinned B17 capture sits **exactly on the §3 proven-restriction boundary** (T* = X − 22,000·P, a = X). The pre-STOP expiry verdict (W1–W6, BD1–BD2, T5) is **adjudicable on this capture under that proven restriction**, with the W4 beyond-X′ uniqueness-count residual **stated, not papered over**. The offline run does **not** establish uninterrupted dump coverage (S2 divergence; §3 residual; extent ≠ coverage) and does **not** qualify D07-v2 (candidate T5 NOT ADJUDICATED; §3). §5 already states the offline run does not establish uninterrupted coverage for a candidate attempt; §2's stronger wording is superseded by this correction.
+
+**Effect:** no change to the six-case MATCH results, the first-outcome records, the pins, the holds, or the gate. This narrows one analytical sentence to what the evidence supports. The window-eligibility §4 decision options remain open for the execution review.

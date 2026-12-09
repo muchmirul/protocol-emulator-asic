@@ -2934,3 +2934,9 @@ No refinement events in the scanned window. One paired Notion event-index entry 
 
 ### 2026-12-09 — G5-20261209-window-review-handoff-events (records only)
 Saved session `01a20af1-a7e9-7366-8269-12f2ab23d644`: compaction `cb0257a2` (03:05:45Z; 206575 tokens before) retained the offline-qualification handoff. Refinement outcome `b4c5b241` / notice `33718eff` (03:24:03Z) refreshed two local runstate entries (`asic-qwen-gapA-inprogress-gapC-complete-runstate`, `asic-qwen-g505-ds18b20-preflight-state`) through `df83b67`. No engineering run, approval, or gate change. Next: recommend correcting the coverage inference before advisor review.
+
+### 2026-12-09 — `G5-20261209-ga3-window-crossref-coverage-correction` (append-only correction)
+
+- **Corrected:** the 2026-12-09 window-eligibility cross-reference §2 overclaim ("every W1–W6 VCD edge lies inside Phase-0's covered [E, X]" / "Uninterrupted waveform coverage"). **New §7** added to the doc; original preserved.
+- **Basis:** W4 uniqueness scan spans [lo, $finish] beyond [E, X] (window-eligibility §3 residual); S2 shows r2 rc0 29/29 with the tail truncated (last marker 1,183,125,000 < finish 4,186,600,000; NOT ADJUDICATED); S1 extent [0,$finish] is not proven gap-free.
+- **Unchanged:** §3 arithmetic boundary confirmed (T* = X − 22,000·P, a = X); six-case MATCH results; pins; holds; gate; candidate T5 NOT ADJUDICATED. No new grant; no push.

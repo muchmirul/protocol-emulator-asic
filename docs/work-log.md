@@ -4214,3 +4214,13 @@ All live-fetched from Notion 2026-12-03 (stage page + all 3 cards + D08 + 8 REQ 
 Scope: reconcile exposed harness events.
 
 Outcome: Saved session `01a20af1-a7e9-7366-8269-12f2ab23d644`: compaction `cb0257a2` (03:05:45Z; 206575 tokens before) retained the offline-qualification handoff. Refinement outcome `b4c5b241` / notice `33718eff` (03:24:03Z) refreshed two local runstate entries (`asic-qwen-gapA-inprogress-gapC-complete-runstate`, `asic-qwen-g505-ds18b20-preflight-state`) through `df83b67`. No engineering run, approval, or gate change. Next: recommend correcting the coverage inference before advisor review.
+
+## 2026-12-09T03:40Z — G5-20261209-ga3-window-crossref-coverage-correction — CORRECTION (append-only; supersedes one analytical sentence)
+
+- **What is corrected:** in the 2026-12-09 window-eligibility cross-reference (commit `df83b67`), §2's heading "Uninterrupted waveform coverage" and its sentence *"every VCD value/edge r2 consumes in W1–W6 lies inside Phase-0's covered interval [E, X]"* overstate what the evidence shows. This is recorded as an appended correction; the original text is preserved in the doc (new §7) and in this log.
+- **Reason + new evidence:**
+  1. **W4's uniqueness scan spans [lo, $finish], beyond Phase-0's covered [E, X]** — the exact residual the 2026-12-08 window-eligibility analysis §3 already states. The ALERT edge *a* lands at X (inside [E, X]), but the "exactly once" count is evaluated over [lo, $finish], so that count's knownness is not proven by Phase-0.
+  2. **S2 proves r2 returns 29/29 without the tail:** S2 r1 **ACCEPT** with `vcd_last_marker_ps`=1,183,125,000 < `finish_ps`=4,186,600,000, yet r2 raw **rc0 29/29** (recorded divergence; behavior **NOT ADJUDICATED — not PASS**, tail unverified). So r2's 29/29 is **not** a proof of uninterrupted coverage to $finish.
+  3. S1's recorded **extent** [0, $finish] (1,007 markers) is first-to-last, **not** proven gap-free.
+- **What stands:** the §3 **arithmetic boundary** (T* = X − 22,000·P, a = X) **is** confirmed by the S1 measured values; the pre-STOP expiry verdict is **adjudicable on this capture under that proven restriction** with the W4 beyond-X′ residual stated. The six-case MATCH results, first-outcome records, pins, holds and gate are **unchanged**; candidate T5 remains **NOT ADJUDICATED**; the offline run still does **not** qualify D07-v2.
+- **Effect:** one analytical sentence is narrowed to what the evidence supports. Doc correction committed with this entry; navigation banners checked (no overclaim present). The window-eligibility §4 decision options remain open for the execution review.
