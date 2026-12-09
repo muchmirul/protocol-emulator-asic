@@ -3069,3 +3069,13 @@ Saved session `01a20af1-a7e9-7366-8269-12f2ab23d644`: compaction `cb0257a2` (03:
 - **Grant basis**: owner grant `c5309d3` (test explicitly granted, candidate-scoped). Delegated authority.
 - **Next**: monitor to `verified`/`cancelled`; report `[FINAL]`.
 - **Boundary**: no push, no C3, no combined-attempt; B17 frozen; D07-v2 candidate-scoped.
+
+## [G5-20261209-pi-durateam-v1-blocked-v2-resubmitted-6288c0d3] 2026-12-09 — pi-durateam v1 blocked (no execute tool); v2 resubmitted
+- **Type**: job submission (v1 blocked; v2 active).
+- **Event**: v1 (ID `5b230ba8…`) went blocked — the worker lacked an execute tool (I specified `tools` without
+  execute). Resubmitted as v2 (ID `6288c0d3-c16a-4a9f-b82a-b21c215f25f0`, requestId
+  `g503-d07v2-noprogress-candscoped-v2-20261209`) with `tools: ["read", "grep", "find", "ls", "execute"]`.
+- **Note**: `job_control` cancel on v1 failed ("REQUEST_CONFLICT: requestId reused with different arguments").
+  v1 is inert (blocked); v2 is the active job.
+- **Next**: monitor v2 to `verified`/`cancelled`; report `[FINAL]`.
+- **Boundary**: no push, no C3, no combined-attempt; B17 frozen; D07-v2 candidate-scoped.

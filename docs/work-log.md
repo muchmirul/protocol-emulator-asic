@@ -4433,3 +4433,17 @@ Outcome: Saved session `01a20af1-a7e9-7366-8269-12f2ab23d644`: compaction `cb025
 - **Next**: monitor the job to `verified`/`cancelled`; report the `[FINAL]` result with evidence.
 - **Boundary**: no push, no C3, no combined-attempt, no hardware; B17 frozen; D07-v2 candidate-scoped (NOT
   installed).
+
+## 2026-12-09 — pi-durateam job v1 BLOCKED (no execute tool); v2 RESUBMITTED with execute tool
+- **What**: the first pi-durateam job (ID `5b230ba8-ff58-411e-abc5-881b5f2038de`, requestId
+  `g503-d07v2-noprogress-candscoped-20261209`) went **blocked** — the worker reported: "I lack an execute tool
+  in this session" (I had specified `tools: ["read", "grep", "find", "ls"]` with no execute tool).
+- **Fix**: resubmitted as job **v2** (ID `6288c0d3-c16a-4a9f-b82a-b21c215f25f0`, requestId
+  `g503-d07v2-noprogress-candscoped-v2-20261209`) with `tools: ["read", "grep", "find", "ls", "execute"]`. Phase
+  `queued`, revision 1.
+- **Note**: `job_control` cancel on v1 failed with "REQUEST_CONFLICT: requestId reused with different
+  arguments" (the requestId can't be reused with different args). v1 is inert (blocked, no execute tool) and
+  will hit its activeMs limit; v2 is the active job.
+- **Next**: monitor v2 to `verified`/`cancelled`; report the `[FINAL]` result with evidence.
+- **Boundary**: no push, no C3, no combined-attempt, no hardware; B17 frozen; D07-v2 candidate-scoped (NOT
+  installed).
