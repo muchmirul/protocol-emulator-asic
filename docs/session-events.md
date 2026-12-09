@@ -3265,3 +3265,7 @@ Backfill from the exposed session log for 2026-12-09. The entries are provenance
 ## [G5-20261209-gap5-local-memory-reconciliation-readback] 2026-12-09 — local memory reconciliation notice, no verified application
 
 - The exposed `[self-refinement]` message proposed edits to `asic-qwen-gapA-inprogress-gapC-complete-runstate` and `asic-qwen-g504-start-stop-order-complete`. No outcome ID was exposed. At `87fe418`, the supported local-state and direct backing-file readback exposed neither entry; the separate global run-state entry (v26) was found and left unchanged. The proposed summaries remain anchored to `eaeec81`, `cb495de`, `cc54d5b`, `db29df6`, `7f4baea`, and `bd78038`; no new local entries were inferred from the notice. No action on engineering gates or execution grants.
+
+## [G5-20261209-g504-gap4-g503-reset-stop-handoff-outcome] 2026-12-09 — archived exceptional-control evidence mapped to G5.03
+
+- Independent review `sub-6918931f` corroborated the [handoff](../evidence/G5/g504-sensitivity-2026-11-21/gap4-g503-reset-stop-handoff-2026-12-09.md). Scoped pre-LEN controls remain creditable; exact LEN-fixed and installed-target qualification are open. G5.04 stage review only stays closed; Gap 4 remains deferred to G5.03. No execution, gate action or grant.
