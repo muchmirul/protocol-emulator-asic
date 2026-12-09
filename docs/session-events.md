@@ -2905,3 +2905,13 @@ No refinement events in the scanned window. One paired Notion event-index entry 
 **Overflow outcome:** 2026-12-08T16:19:33.607Z, `e8e66f06-6ab8-400f-b1ca-5a7f46f869a4`: one compact-and-retry recovery failed. The rejected provider responses are `274a8c73-088e-421a-927c-37ef1c4cf741` and `64ced151-924a-4d48-a66b-9ae8ecfcdcca`. The saved compaction row immediately before the failed outcome is not proof of a successful recovery.
 
 **Recovery (2026-12-09 UTC):** The provider rejected requests of 268,582 and 280,736 tokens against its 262,144-token ceiling. Repeated compactions retained an old boundary and large Python namespace notices. The persisted `openai-codex/gpt-6.2-sol` model context setting was corrected from 500,000 to 262,144. Clean handoff session `01a25839-1745-71d7-bb53-d4ab735e9860` verified approximately 10,847 tokens loaded of 262,144, then parked. The original session and goal `652d011e-a258-4787-8647-8c079710799e` remain preserved; the goal is in harness `error`, not complete. No project execution, push, release or change in gate authority resulted.
+
+### 2026-12-09 — `G5-20261209-harness-recovery-events-reconciliation`
+
+**Scope:** harness events exposed after the `G5-20261209-context-overflow-tracking-audit` cutoff (`2026-12-09T00:35:30Z`), from session `01a20af1-a7e9-7366-8269-12f2ab23d644`. Records-only; no engineering authority change.
+
+- **Auto-refinement (request + completed outcome):** `2026-12-09T00:38:32Z` — outcome `59bfc2d5-6406-4966-94f4-27584133fd4c`, paired notice `a9ee9871-e6d0-4b15-be29-955c532545b2`. "Record the verified ASIC Qwen overflow recovery and clean handoff without changing GA3 authority." Created local memory `asic-qwen-context-overflow-clean-handoff` (parked clean handoff = Prime Agent session `01a25839-1745-71d7-bb53-d4ab735e9860`; GA3 still held).
+- **Auto-compaction failed:** `2026-12-09T01:38:51.928Z` — `d16cb22b-a0f2-49c8-9dd4-2908cf55410c`: summarization 400 (269,552 tokens > 262,144-token ceiling).
+- **Context-overflow recovery failed:** `2026-12-09T01:39:08.886Z` — `7be555ff-80ce-4ec4-b0ae-870a49c06b3c`, same 400.
+- **Compaction (current context):** `2026-12-09T02:03:23.639Z` — `b9e41803`, 340,035 tokens before compaction; summary generated, session continues with retained context.
+- **Limitation:** the created local memory was not independently re-verified from the current REPL (local harness state reads empty here); the record rests on the saved session events.
