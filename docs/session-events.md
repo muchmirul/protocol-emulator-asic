@@ -3257,3 +3257,11 @@ Backfill from the exposed session log for 2026-12-09. The entries are provenance
 ## [G5-20261209-gap5-local-memory-reconciliation-requested] 2026-12-09 — reconcile two local ASIC Qwen memory summaries
 
 - At `cc54d5b`, request a local-only refinement of `asic-qwen-gapA-inprogress-gapC-complete-runstate` and `asic-qwen-g504-start-stop-order-complete`. The earlier Gap 5 refinement notice was recorded, but readback did not show either local entry. Use `bd78038`, `7f4baea` and `cc54d5b` as the evidence anchors; do not alter global entries or execution authority. Keep the summaries short and qualify the separate held boundary test. Verify readback after the requested refinement; no result is claimed here.
+
+## [G5-20261209-session-compaction-c6c7ba20] 2026-12-09 — session compaction
+
+- Exposed session log: `c6c7ba20`, 15:31:18.982Z. Retained checkpoint `87fe418`: successful deferred READ_RX on LEN-fixed D07-v2 is NOT ADJUDICATED; the archived DISCOVER capability value is wrong; the one-shot three-reply boundary card remains held. Resumed with a local-only memory reconciliation request and no change to authority.
+
+## [G5-20261209-gap5-local-memory-reconciliation-readback] 2026-12-09 — local memory reconciliation notice, no verified application
+
+- The exposed `[self-refinement]` message proposed edits to `asic-qwen-gapA-inprogress-gapC-complete-runstate` and `asic-qwen-g504-start-stop-order-complete`. No outcome ID was exposed. At `87fe418`, the supported local-state and direct backing-file readback exposed neither entry; the separate global run-state entry (v26) was found and left unchanged. The proposed summaries remain anchored to `eaeec81`, `cb495de`, `cc54d5b`, `db29df6`, `7f4baea`, and `bd78038`; no new local entries were inferred from the notice. No action on engineering gates or execution grants.
