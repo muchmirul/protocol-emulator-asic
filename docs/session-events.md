@@ -3079,3 +3079,12 @@ Saved session `01a20af1-a7e9-7366-8269-12f2ab23d644`: compaction `cb0257a2` (03:
   v1 is inert (blocked); v2 is the active job.
 - **Next**: monitor v2 to `verified`/`cancelled`; report `[FINAL]`.
 - **Boundary**: no push, no C3, no combined-attempt; B17 frozen; D07-v2 candidate-scoped.
+
+## [G5-20261209-pi-durateam-v4-working-f0b25c20] 2026-12-09 — pi-durateam v4 WORKING (tool-auth iteration resolved)
+- **Type**: job submission (v4 active; working).
+- **Event**: v1 (no execute tool) + v2 (`execute` blocked) + v3 (`bash` without edit authorization) all blocked.
+  v4 (ID `f0b25c20-48b9-4e05-93ac-c4b9d3fdc07b`) submitted with `tools: ["read", "grep", "find", "ls", "bash"]` +
+  `authorizedActions: ["read", "edit", "execute"]`. Phase **`working`** (worker dispatched, progress events
+  streaming).
+- **Next**: monitor to `verified`/`cancelled`; report `[FINAL]`.
+- **Boundary**: no push, no C3, no combined-attempt; B17 frozen; D07-v2 candidate-scoped.

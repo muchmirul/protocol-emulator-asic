@@ -4447,3 +4447,14 @@ Outcome: Saved session `01a20af1-a7e9-7366-8269-12f2ab23d644`: compaction `cb025
 - **Next**: monitor v2 to `verified`/`cancelled`; report the `[FINAL]` result with evidence.
 - **Boundary**: no push, no C3, no combined-attempt, no hardware; B17 frozen; D07-v2 candidate-scoped (NOT
   installed).
+
+## 2026-12-09 — pi-durateam v4 WORKING (tool-authorization iteration resolved)
+- **What**: after v1 (no execute tool → blocked), v2 (`execute` blocked → "Tools [execute] are blocked; permitted:
+  … bash …"), and v3 (`bash` without edit authorization → "Write tools require edit authorization"), submitted
+  **v4** (ID `f0b25c20-48b9-4e05-93ac-c4b9d3fdc07b`, requestId `g503-d07v2-noprogress-candscoped-v4-20261209`)
+  with `tools: ["read", "grep", "find", "ls", "bash"]` + `authorizedActions: ["read", "edit", "execute"]`.
+- **Status**: phase **`working`** (worker dispatched, progress events streaming). The worker is running the
+  executable check (`check_noprogress_d07v2.py`: compile + run `tb_timeout.sv` against the D07-v2 DUT + rc=0).
+- **Next**: monitor v4 to `verified`/`cancelled`; report the `[FINAL]` result with evidence.
+- **Boundary**: no push, no C3, no combined-attempt, no hardware; B17 frozen; D07-v2 candidate-scoped (NOT
+  installed).
