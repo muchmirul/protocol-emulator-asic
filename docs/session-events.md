@@ -2915,3 +2915,8 @@ No refinement events in the scanned window. One paired Notion event-index entry 
 - **Context-overflow recovery failed:** `2026-12-09T01:39:08.886Z` — `7be555ff-80ce-4ec4-b0ae-870a49c06b3c`, same 400.
 - **Compaction (current context):** `2026-12-09T02:03:23.639Z` — `b9e41803`, 340,035 tokens before compaction; summary generated, session continues with retained context.
 - **Limitation:** the created local memory was not independently re-verified from the current REPL (local harness state reads empty here); the record rests on the saved session events.
+
+### 2026-12-09 — `G5-20261209-ga3-execution-grant` (owner grant received)
+
+- **Owner direction (2026-12-09):** approved checker implementation + deterministic offline qualification on the pinned r2 base under the corrected PSAW contract (six cases). Native GA3, candidate mode, WC-1, push, and hardware are NOT granted. Local repository only.
+- **Baseline:** local tip `4bd3c29`, tracked-clean. No engineering run started yet; in-flight scope recorded in the work log.
