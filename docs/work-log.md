@@ -4224,3 +4224,10 @@ Outcome: Saved session `01a20af1-a7e9-7366-8269-12f2ab23d644`: compaction `cb025
   3. S1's recorded **extent** [0, $finish] (1,007 markers) is first-to-last, **not** proven gap-free.
 - **What stands:** the §3 **arithmetic boundary** (T* = X − 22,000·P, a = X) **is** confirmed by the S1 measured values; the pre-STOP expiry verdict is **adjudicable on this capture under that proven restriction** with the W4 beyond-X′ residual stated. The six-case MATCH results, first-outcome records, pins, holds and gate are **unchanged**; candidate T5 remains **NOT ADJUDICATED**; the offline run still does **not** qualify D07-v2.
 - **Effect:** one analytical sentence is narrowed to what the evidence supports. Doc correction committed with this entry; navigation banners checked (no overclaim present). The window-eligibility §4 decision options remain open for the execution review.
+
+## 2026-12-09T04:05Z — G5-20261209-ga3-evidence-to-advisor-5205d06f — handoff (corrected evidence to advisor for the 5205d06f execution review)
+
+- **Action:** sent the advisor (`fpga chip js`) the corrected GA3 evidence for the `5205d06f` execution review (records only; no new grant, no push, no native/candidate run). Referenced commits `c11c1d5`+`ce44dfd` (offline qualification), `df83b67` (cross-ref), `e422bc6` (coverage correction §7).
+- **Content:** §3 arithmetic boundary confirmed (T* = X − 22,000·P, a = X); uninterrupted coverage NOT established (W4 [lo,$finish] residual; S2 r2 rc0 29/29 with tail truncated; extent ≠ coverage); six-case MATCH + pins + holds + gate unchanged; candidate T5 NOT ADJUDICATED.
+- **Question posed to the advisor:** what must a candidate attempt retain to (a) prove full-window dump coverage [E′, $finish] (not just extent) and (b) align its log ticks to its waveform timestamps (the same-attempt alignment record T5 needs)? — this decides the run-card addendum (Option A) vs implementation scope (Option B).
+- **Boundary:** coordination only; no engineering run; no gate move; no push. Awaiting the advisor's execution-review call.
