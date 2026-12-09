@@ -4321,3 +4321,19 @@ Outcome: Saved session `01a20af1-a7e9-7366-8269-12f2ab23d644`: compaction `cb025
   connection). **Not submitted; no job ID.**
 - **Boundary**: no push, no C3, no combined-attempt, no hardware; B17 frozen; D07-v2 candidate-scoped.
 - Durable: `evidence/G5/g503-cdc-2026-11-21/d07v2-install-test-pi-durateam-run-card-2026-12-09.md`; commit `4eb3cfc`.
+
+## 2026-12-09 — G5.04 stage-review decision-support prepared (second closure condition)
+- **What**: prepared a **G5.04 stage-review decision-support** document to prepare the material for the
+  **stage-review gate decision** — the **second of the two** G5.04 closure conditions (the first — the owner
+  disposition of the five gaps — was recorded 2026-12-09, commit `c5309d3`).
+- **Content**: (1) the G5.04 stage evidence (all four fault categories — timing/branch/data/loader-valid —
+  have named fault-injection evidence with negative controls; substantively satisfies the live acceptance at
+  the evidence level); (2) the five 26-Must gaps + the recorded owner disposition (2 scoped waivers, 3
+  deferrals with stated conditions); (3) the interaction with the D07-v2 GA3 requalification (T5 ESTABLISHED
+  addresses Gap 4's reset/STOP deferral condition); (4) a recommendation that the stage-review gate decision
+  **may be made to CLOSE the G5.04 gate** with the deferrals tracked as carry-forward to G5.03/G6 and the
+  waivers recorded as scoped; (5) what would block closure.
+- **Not**: a gate closure, pass, or acceptance. The stage-review gate decision is a **separate owner/advisor
+  action**; this record only presents the material. Baseline `57c21a7` unchanged; B17 frozen; D07-v2
+  candidate-scoped; no push.
+- Durable: `evidence/G5/g504-sensitivity-2026-11-21/g504-stage-review-decision-support-2026-12-09.md`; commit `acf79a0`.

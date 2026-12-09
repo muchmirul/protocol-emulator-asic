@@ -2991,3 +2991,18 @@ Saved session `01a20af1-a7e9-7366-8269-12f2ab23d644`: compaction `cb0257a2` (03:
 - **Prerequisites**: owner install option (a/b/c) + routing confirmation. Assumes (a).
 - **Durable**: `evidence/G5/g503-cdc-2026-11-21/d07v2-install-test-pi-durateam-run-card-2026-12-09.md`; commit `4eb3cfc`.
 - **Not**: a submission, a job, an install, or a gate closure. B17 frozen; C3 reserved; no push.
+
+## [G5-20261209-g504-stage-review-decision-support-acf79a0] 2026-12-09 — G5.04 stage-review decision-support prepared
+- **Type**: records-only (decision-support for the stage-review gate decision; no gate closure).
+- **Event**: prepared a G5.04 stage-review decision-support document to prepare the material for the stage-review
+  gate decision (the second of the two G5.04 closure conditions). The first (the owner disposition of the five
+  gaps) was recorded 2026-12-09 (commit `c5309d3`).
+- **Key point**: T5 (pre-STOP per-wait expiry) adjudicated ESTABLISHED on D07-v2 (commit `eaeec81`) directly
+  addresses Gap 4's reset/STOP deferral condition. The full Gap 4/5 re-evaluation is part of the G5.03 D07-v2
+  install+test (run-card `d07v2-install-test-pi-durateam-run-card-2026-12-09.md`), blocked on the owner's
+  install-option decision (a/b/c) + routing.
+- **Recommendation**: the stage-review gate decision **may be made to CLOSE the G5.04 gate** with the deferrals
+  (Gaps 2, 4, 5) tracked as carry-forward to G5.03/G6 and the waivers (Gaps 1, 3) recorded as scoped. This is
+  the owner/advisor's call.
+- **Durable**: `evidence/G5/g504-sensitivity-2026-11-21/g504-stage-review-decision-support-2026-12-09.md`; commit `acf79a0`.
+- **Not**: a gate closure, pass, or acceptance. B17 frozen; D07-v2 candidate-scoped; no push.
