@@ -2926,3 +2926,8 @@ No refinement events in the scanned window. One paired Notion event-index entry 
 - **Owner direction (2026-12-09):** approved checker implementation + deterministic offline qualification (six cases); native/candidate/push NOT granted.
 - **Completed:** checker `psaw_checker.py` implemented (commit `c11c1d5`); official first pass into `runs/` — all six cases MATCH, expected stops honored (Check B terminates its check; Check C terminal), no unexpected STOP. Candidate T5 NOT ADJUDICATED in every case; offline/pre-STOP only.
 - **Evidence:** `runs/program-record.json` + six per-case run-records + verbatim first-outcome artifacts (committed, `git add -f` past the `runs` gitignore pattern). Full results in the work log.
+
+### 2026-12-09 — `G5-20261209-ga3-window-eligibility-crossref` (goal continuation, analysis only)
+
+- **Owner direction (2026-12-09):** continue to pursue the goal (after the offline-qualification grant was executed).
+- **Completed:** window-eligibility cross-reference against the offline qualification — new doc `window-eligibility-offline-qualification-crossref-2026-12-09.md`. Confirms the §3 boundary with measured values (T* = X − 22,000·P, a = X, exact); candidate T5 NOT ADJUDICATED in every case (same-attempt alignment record ABSENT); tooling soundness (S2/S3/S4/Check B/Check C). Analysis only; no new grant; §4 decision options remain open for the execution review.
