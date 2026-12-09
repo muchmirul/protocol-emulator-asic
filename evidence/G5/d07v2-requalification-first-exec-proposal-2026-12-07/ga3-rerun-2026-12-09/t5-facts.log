@@ -1,0 +1,7 @@
+T5 START ps=0 tick=0 timescale=1ns/1ps clock_origin=0ns clock_period=50ns first_clock_edge_expected_ps=25000 (clk=0 at t=0; reg clk=0; always #25 clk=~clk)
+T5 RUNNING_rise ps=56225000 tick=1124 src=running(test-model obs; pad uo[6]=up?running:0)
+T5 RUNSTART ps=56250000 tick=1125 (negedge-observed running=1; the running rise itself is at the preceding posedge, see RUNNING_rise)
+T5 TERMINAL_fault_rise ps=1183075000 tick=23661 reason=00 done=0
+T5 ALERT_rise ps=1183075000 tick=23661 source=uo[7](=up?(fault||sticky||link_blocked):0)
+T5 WAITEND ps=1183100000 tick=23662 wt_guard=22539 running=0 done=0 fault=1 run_ticks=22537 tx=1 rx=0 reason=11 exit=fault (wt_guard=bench wait-loop guard count, kept separate from run_ticks core ticks; negedge-observed)
+T5 END ps=4186600000 tick=83732 clock_first_edge_ps=25000 clock_last_edge_ps=-108392296 clock_last_v=00000000000000000000000000000001 clock_edges_observed=167463 (timescale=1ns/1ps origin=0ns period=50ns)

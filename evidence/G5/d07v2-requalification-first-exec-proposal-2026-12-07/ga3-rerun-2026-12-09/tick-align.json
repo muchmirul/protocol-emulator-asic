@@ -1,0 +1,67 @@
+{
+ "attempt": "ga3-rerun-2026-12-09",
+ "model": {
+  "timescale": "1ns/1ps",
+  "clock_origin_ns": 0,
+  "clock_period_ns": 50,
+  "negedge_ps_formula": "tick*50000 (clk negedges at 50k ns multiples)",
+  "posedge_ps_formula": "tick*50000+25000 (clk posedges at 25+50k ns)"
+ },
+ "events": [
+  {
+   "event": "RUNNING_rise",
+   "tick": 1124,
+   "ps": 56225000,
+   "expected_ps": 56225000,
+   "anchor": "posedge",
+   "ps_matches_expected": true,
+   "evidence": "t5-facts.log RUNNING_rise (posedge running); ps cross-checked vs ledger/VCD"
+  },
+  {
+   "event": "RUNSTART",
+   "tick": 1125,
+   "ps": 56250000,
+   "expected_ps": 56250000,
+   "anchor": "negedge",
+   "ps_matches_expected": true,
+   "evidence": "native.log RUNSTART tick; ps=tick*50000; cross-checked vs ledger (running=1, clk=0 at that ps)"
+  },
+  {
+   "event": "ALERT_rise",
+   "tick": 23661,
+   "ps": 1183075000,
+   "expected_ps": 1183075000,
+   "anchor": "posedge",
+   "ps_matches_expected": true,
+   "evidence": "t5-facts.log ALERT_rise (posedge alert=uo[7])"
+  },
+  {
+   "event": "TERMINAL_fault_rise",
+   "tick": 23661,
+   "ps": 1183075000,
+   "expected_ps": 1183075000,
+   "anchor": "posedge",
+   "ps_matches_expected": true,
+   "evidence": "t5-facts.log terminal rise"
+  },
+  {
+   "event": "WAITEND",
+   "tick": 23662,
+   "ps": 1183100000,
+   "expected_ps": 1183100000,
+   "anchor": "negedge",
+   "ps_matches_expected": true,
+   "evidence": "native.log WAITEND (wt=22539; ticks=22537) + t5-facts.log WAITEND ps; wt_guard=22539 kept separate from run_ticks=22537"
+  },
+  {
+   "event": "$finish",
+   "tick": 83732,
+   "ps": 4186600000,
+   "expected_ps": 4186600000,
+   "anchor": "negedge",
+   "ps_matches_expected": true,
+   "evidence": "native.log $finish; bench waits @(negedge clk) immediately before $finish"
+  }
+ ],
+ "all_align": true
+}

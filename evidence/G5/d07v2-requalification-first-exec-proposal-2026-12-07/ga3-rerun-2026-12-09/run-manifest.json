@@ -1,0 +1,62 @@
+{
+ "run_id": "ga3-rerun-2026-12-09",
+ "acquired_at": "2026-12-09T07:19:10Z",
+ "completed_at": "2026-12-09T07:19:14Z",
+ "writer_complete": true,
+ "writer_complete_evidence": "last trace.vcd timestamp marker (4186600000 ps) == $finish time in native.log; see reconciliation.json vcd.writer_complete",
+ "source": {
+  "dut_sha256": "5a3ece45a9954836cceaf5a3e72e8682db4b9483aa0121d9c33fe9b76351a2c6",
+  "dut_sha256_note": "primary DUT g303_nibble_host.sv (D07-v2, pinned 5a3ece45a995...); full elaborated module set in dut_sources",
+  "dut_sources": {
+   "g303_nibble_host.sv": "5a3ece45a9954836cceaf5a3e72e8682db4b9483aa0121d9c33fe9b76351a2c6",
+   "g2_c128.sv": "c36a5bef01152c15c50bd116f77ddfa8391d310d7489f4782758a610006d7d79",
+   "g2_record_fetch.sv": "b06f115ea22895b3866c1ac9104e7158f7fcb5a288d924b05df04a94c5512cc7",
+   "g2_ac_pins.sv": "00c2aee19a1d8e23af1893825e36dc217cda977d7ff1d99c5d750587029d19f4",
+   "g2_ac_scalar_decode.sv": "a7c3c95166c83d1dea9d067e2cadf1fdf7cc4369b8b5f895196ae9c62394b7e4",
+   "g2_ac_serial_payload.sv": "647f631c7a39e278e787f81fd95ab49093946767b72924be250293c6135acf84"
+  },
+  "bench_sha256": "f358bf7e2c3092b7d46f06f75f4d96b1dbd7ffca7d387a713365685132c7477e",
+  "bench_sha256_note": "instrumented bench (Phase A modification; frozen original 87174acf... unchanged at measurement dir)",
+  "scenario_sha256": "d91c33d830edfe84a5903c70d18d7574431ec7d264b228d45315854cc405a63a",
+  "tools": {
+   "r1_sha256": "ef80360100a7d859ce05acea587fb243c51774d49d87928f1345c13f207e298a",
+   "r2_sha256": "79c14f983d7b3dcdde963e5562d64f0e46c04051fe6d022d9cff18dd6d8d0776",
+   "reconciler_sha256": "1256ff7dbfb081053a22144c0ef5b82a6841ec21b060814a2ce6aa9de5679128"
+  }
+ },
+ "argv": {
+  "compile": [
+   "/home/dev/.local/bin/iverilog",
+   "-g2012",
+   "-o",
+   "sim.vvp",
+   "tb.sv",
+   "g303_nibble_host.sv",
+   "g2_c128.sv",
+   "g2_record_fetch.sv",
+   "g2_ac_pins.sv",
+   "g2_ac_scalar_decode.sv",
+   "g2_ac_serial_payload.sv"
+  ],
+  "run": [
+   "/home/dev/.local/bin/vvp",
+   "sim.vvp"
+  ],
+  "run_stdout_redirect": "run.stdout",
+  "run_stderr_redirect": "run.stderr"
+ },
+ "argv_note": "run-card command 'iverilog -o sim.vvp tb.sv <DUT>.sv' executed with -g2012 (required: pinned D07-v2 DUT uses SystemVerilog size casts) and the full D07-v2 module set (DUT instantiates g2_c128 which instantiates 4 submodules; tt_um_g3_c128_256.v is the candidate's own TB and is not part of the DUT). See report.md deviations.",
+ "cwd": "/home/dev/protocol-emulator-asic-qwen/evidence/G5/d07v2-requalification-first-exec-proposal-2026-12-07/ga3-rerun-2026-12-09",
+ "sim_binary_sha256": "95b7d241b375c012f299e73f37ec183cb289381ee4fe3e51c4cdc69639cc252a",
+ "raw": {
+  "trace.vcd_sha256": "372190e2812c40645593e9b0238a5b98769f61a46aa1ad05457b8763a2c3ac81",
+  "native.log_sha256": "514a1f9f3a47cf585247b833573ed83cc0d42c820d4aa8bcd7e0d6ddbfec1285",
+  "ledger.log_sha256": "07ddb35320db9e29faa9ae46cd332652008289beb8de5049fa91eb43216efdd4",
+  "run.stdout_sha256": "514a1f9f3a47cf585247b833573ed83cc0d42c820d4aa8bcd7e0d6ddbfec1285",
+  "run.stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "t5-facts.log_sha256": "f7df51ea33c99a20106b064a821dab7f39b1e114e70789fedd110c7e4c5eeb4b",
+  "rc": 0
+ },
+ "native.log_note": "byte-identical copy of run.stdout (vvp stdout IS the bench log stream; SHAs equal)",
+ "iverilog_version": "Icarus Verilog version 12.0 (stable)"
+}

@@ -1,0 +1,155 @@
+{
+ "oracle": "check_gapA_d07v2_r2.py (G5.04 Gap A, D07-v2 single-capture per-wait oracle r2, 2026-12-07; pre-STOP/post-STOP split)",
+ "mode": "control",
+ "supersedes": "check_gapA_d07v2_r1.py (95712e18730d4d2c8042fff55695698c1f0b1d3be58af4ee587f803bc67faca3, qualified on the saved B17 capture; preserved)",
+ "unvalidated": "r2 is UNVALIDATED (parse-verified only; no execution in the producing follow-up). control mode must replay 29/29 on the saved B17 GA3 capture at the next handoff before any candidate use; candidate mode is unvalidated by design (no candidate capture exists yet)",
+ "capture": "/home/dev/protocol-emulator-asic-qwen/evidence/G5/d07v2-requalification-first-exec-proposal-2026-12-07/ga3-rerun-2026-12-09",
+ "pass": false,
+ "predicates": [
+  {
+   "name": "S-image image bytes exact (224 B, CRC 0x805F, SHA pinned)",
+   "pass": true,
+   "detail": "len=224 crc=0x805f sha=2779f0883cd7e4c2"
+  },
+  {
+   "name": "S-frames frame indices exactly 0..n-1 vs pinned scenario (n = scenario frame items)",
+   "pass": true,
+   "detail": "actual=22 expected=22 first/last=[0, 1]..[20, 21]"
+  },
+  {
+   "name": "S-accept every host response CRC-ok (crcok=1)",
+   "pass": true,
+   "detail": "crcok all-1 over 22 frames"
+  },
+  {
+   "name": "S-status every frame status = S_OK (0x00) per G1.03 response codes",
+   "pass": true,
+   "detail": "statuses=00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00"
+  },
+  {
+   "name": "S-budget BUDGET records exact (one per frame) and all ok=1",
+   "pass": true,
+   "detail": "budgets=22 frames=22"
+  },
+  {
+   "name": "S-statusframe STATUS frame 1 (pinned expect) state/flags",
+   "pass": true,
+   "detail": "state=01 flags=00 expected state=01 flags=00"
+  },
+  {
+   "name": "R-run RUNSTART present (measures run window start)",
+   "pass": true,
+   "detail": "runstart_tick=1125"
+  },
+  {
+   "name": "R-window run window [RUNSTART, $finish] justified (run is the only executing interval)",
+   "pass": true,
+   "detail": "lo=56275000ps hi=4186600000ps"
+  },
+  {
+   "name": "W1 exactly one SCL OE[0] 1->0 in RUN window with peer actively driving low (measures T*)",
+   "pass": true,
+   "detail": "oe_drops_in_window=[62425000, 64925000, 67425000, 69925000, 72425000, 74925000, 77425000, 79925000, 83075000] peer_driven=[83075000]"
+  },
+  {
+   "name": "W2 [record] T* measured from capture (no B17 absolute assumed)",
+   "pass": true,
+   "detail": "T*=83075000ps"
+  },
+  {
+   "name": "W3 T* on the 50 ns clock grid; run-relative offset recorded (B17: 536, NOT asserted)",
+   "pass": true,
+   "detail": "runstart=1125 rel=536"
+  },
+  {
+   "name": "W4 ALERT rises exactly once in RUN window; ALERT - T* = 22,000 * 50 ns EXACTLY (raw delta, exact ticks)",
+   "pass": true,
+   "detail": "alert_rises=[1183075000] delta=1100000000ps = 22000 periods"
+  },
+  {
+   "name": "W5 continuity over (T*, ALERT): sampled SCL low and peer holds low at every instant (strict pre-edge at ALERT)",
+   "pass": true,
+   "detail": "OK"
+  },
+  {
+   "name": "W6 peer released at the ALERT timestamp (post-edge peer_oe[0]=0)",
+   "pass": true,
+   "detail": "peer_oe@ALERT=0"
+  },
+  {
+   "name": "W7 stretch held to fault (0 STRETCHEND, 1 PEERABORT in log)",
+   "pass": true,
+   "detail": "STRETCHEND=0 PEERABORT=1"
+  },
+  {
+   "name": "BD1 WAITEND present (BENCH DEBUG terminal, recorded; NOT a host STATUS observation)",
+   "pass": true,
+   "detail": "{'label': 'run_i2c_st', 'wt': 22539, 'running': 0, 'done': 0, 'fault': 1, 'ticks': 22537, 'tx': 1, 'rx': 0, 'reason': '11'}"
+  },
+  {
+   "name": "BD2 WAITEND bench-debug fields (running=0 done=0 fault=1 tx=1 rx=0 reason=11) - pre-STOP expiry behavior",
+   "pass": true,
+   "detail": "{'label': 'run_i2c_st', 'wt': 22539, 'running': 0, 'done': 0, 'fault': 1, 'ticks': 22537, 'tx': 1, 'rx': 0, 'reason': '11'}"
+  },
+  {
+   "name": "T2 framed STOP (op 0x7F) response status = S_OK (DUT accepts STOP after fault)",
+   "pass": true,
+   "detail": "stop_frame=20 status=00"
+  },
+  {
+   "name": "T5 bench-debug consistency (pre-STOP): WAITEND.ticks == ALERT tick (run-relative) + 1",
+   "pass": true,
+   "detail": "alert_tick_rel=22536 waitend_ticks=22537"
+  },
+  {
+   "name": "P1 post-STOP STATUS frame present, len=16, CRC-ok (structural)",
+   "pass": true,
+   "detail": "frame=21 len=10 crcok=1"
+  },
+  {
+   "name": "P2 post-STOP STATUS ABI state = STOPPED (0x7) (structural)",
+   "pass": true,
+   "detail": "state=07"
+  },
+  {
+   "name": "P3 [record] post-STOP STATUS ABI decoded fields (no post-STOP values asserted in candidate mode)",
+   "pass": true,
+   "detail": "reason=03 sreason=00 flags=08 dlen=0000 acc=00e0 atx=2 ctx=1 arx=0 rx=0 elapsed_RUN_cycles=22537"
+  },
+  {
+   "name": "C1 [control/B17-observed] post-STOP execution_reason = 0x11 (retained through STOP on B17)",
+   "pass": false,
+   "detail": "reason=03"
+  },
+  {
+   "name": "C2 [control/B17-observed] post-STOP sticky_host_error = 0",
+   "pass": true,
+   "detail": "sreason=00"
+  },
+  {
+   "name": "C3 [control/B17-observed] post-STOP consumed_TX_count = 1",
+   "pass": true,
+   "detail": "ctx=1"
+  },
+  {
+   "name": "C4 [control/B17-observed] STATUS elapsed_RUN_cycles == WAITEND.ticks (same run_ticks observation)",
+   "pass": true,
+   "detail": "status=22537 waitend=22537"
+  },
+  {
+   "name": "T6a pin probe: released (oe=00 val=00 raw=11111111), run=0 (structural, both modes)",
+   "pass": true,
+   "detail": "oe=00 val=00 raw=11111111 run=0"
+  },
+  {
+   "name": "C5 [control/B17-observed] pin probe alert=1 (sticky on B17)",
+   "pass": false,
+   "detail": "alert=0 hrdy=1 rval=0"
+  },
+  {
+   "name": "I1 [inferred, NOT directly observed] core stamp E = WAITEND.ticks - 22000 (run-relative, single subtraction); L = WAITEND.ticks; E_rel vs T*_rel",
+   "pass": true,
+   "detail": "E_rel=537 L_rel=22537 T*_rel=536 (B17 reference: E = T*+1; D07-v2 value measured, not assumed)"
+  }
+ ]
+}
