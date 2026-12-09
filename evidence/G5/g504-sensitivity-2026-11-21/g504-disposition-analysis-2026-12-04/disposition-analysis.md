@@ -207,3 +207,22 @@ This is a **dated handoff with open gaps**. The G5.04 gate remains **NOT closed*
 | first-edge OE | REQ-008/019 | defer → G5.03/G6 | integrated edge contract | crossing-inventory (REQ-019) |
 
 **Non-claims:** records-only; no new execution/push/release/hardware; no gate/REQ/status change; no Notion write (advisor owns the G5.04 task qualification); no new protocol selection inferred; D07-v2 candidate-only; baseline `57c21a7` unchanged.
+
+
+---
+
+## Owner disposition decision — 2026-12-09 (appended; supersedes nothing, records the decision)
+
+**Authority:** owner instruction "do all the recommended" (2026-12-09), accepting the five recommended dispositions in the summary table above. This is an **owner disposition record**, not a stage-review gate pass.
+
+| Gap | Must(s) | Owner disposition (2026-12-09) |
+|---|---|---|
+| 1. clock-stretch | REQ-011/016 | **NAMED WAIVER (scoped)** — accepted |
+| 2. watchdog/error-priority | REQ-015 | **DEFER → G6** — accepted |
+| 3. integrated bounds/valid guards | REQ-013/014 | **NAMED WAIVER (scoped to fixed B17)** — accepted |
+| 4. exceptional-control / reset-STOP | REQ-008/015/019 | **DEFER → G5.03 (D07-v2)** — accepted |
+| 5. first-edge OE / per-cycle fetch | REQ-008/019 | **DEFER → G5.03 / G6** — accepted |
+
+**Effect:** the owner has now **recorded a disposition of the five gaps** (the first of the two conditions for G5.04 closure). The G5.04 gate remains **NOT closed** until the **stage-review gate decision** is also made (separate owner/advisor action). The deferrals (Gaps 2, 4, 5) carry forward to G6 / G5.03 as stated; the waivers (Gaps 1, 3) are scoped as stated and do not assert a missing property as satisfied.
+
+**Cross-reference:** the owner's same instruction also grants the GA3 requalification bench/instrumentation modification + native run, and the G5.03 D07-v2 install + test (execution). See work-log `G5-20261209-owner-do-all-recommended-grant` and the GA3 next-run proposal.
