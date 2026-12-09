@@ -3134,3 +3134,13 @@ Saved session `01a20af1-a7e9-7366-8269-12f2ab23d644`: compaction `cb0257a2` (03:
   `stop_sampled` 1-cycle `hready` delay vs B17 immediate; 50 ns; D07-v2 stricter/safer; NOT a DUT bug).
 - **Boundary**: records-only; no G5.03 no-progress close-out; B17 frozen; D07-v2 candidate-scoped; no push, no
   C3, no combined-attempt.
+
+## [G5-20261209-owner-decisions-g503-g504] 2026-12-09 — Owner decisions on G5.03 + G5.04 (in flight)
+- **Type**: owner decision + execution start.
+- **Event**: owner confirmed (1) G5.03 no-progress Option 2 (candidate-only testbench copy, allow one clock for
+  STOP recovery, re-run the full test), (2) G5.03 install Option B (apply the one-line LEN fix, verify with the
+  documented adapter before installing), (3) G5.04 stage-review CLOSE (waivers 1/3 scoped, deferrals 2/4/5 open).
+- **In-flight**: decision 3 = records-only gate closure; decisions 1–2 = native executions via pi-durateam under
+  the owner's explicit per-check authorization.
+- **Boundary**: candidate-scoped; B17 frozen (frozen testbench not modified); D07-v2 not installed until
+  documented-adapter verification passes; no push, no C3, no combined-attempt.

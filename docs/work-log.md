@@ -4560,3 +4560,22 @@ Outcome: Saved session `01a20af1-a7e9-7366-8269-12f2ab23d644`: compaction `cb025
   2 relax testbench + re-run (needs a grant to modify the frozen B17 testbench). (5) Recommendation: option 1.
 - **Boundary**: records-only (no new simulation/HDL/native run/checker/mutation/fixture); no G5.03 no-progress
   close-out; B17 frozen `57c21a7`; D07-v2 candidate-scoped (not installed); no push, no C3, no combined-attempt.
+
+## 2026-12-09 — G503-D07v2-coverage-after-stop-87 (in flight)
+Review archived candidate stdout, manifests and the sequential bench for checks reached after the STOP assertion. Records only; no native run, bench change or gate action.
+
+## 2026-12-09 — OWNER DECISIONS (G5.03 no-progress, G5.03 install, G5.04 stage-review) — in flight
+- **Owner decisions (confirmed 2026-12-09):**
+  1. **G5.03 no-progress — Option 2:** relax the STOP-recovery witness to allow one clock, in a **candidate-only
+     testbench copy** (the frozen B17 `tb_timeout.sv` is NOT modified), then **re-run the full** no-progress test
+     on D07-v2 (the response + pending-START checks never ran; the bench died at the STOP assertion).
+  2. **G5.03 install — Option B:** apply the **one-line LEN fix** (`g303_nibble_host.sv:410`, LEN byte `d_len` →
+     `d_len+1` so LEN includes STATUS per §4; new D07-v2 revision), then **verify with the documented adapter**
+     before installing.
+  3. **G5.04 stage-review — CLOSE:** keep the two waivers (Gaps 1, 3) scoped and the three deferrals (Gaps 2, 4, 5)
+     open (tracked as carry-forward to G5.03/G6).
+- **In-flight:** executing decisions 1–3. Decision 3 is records-only (gate closure). Decisions 1–2 are native
+  executions via pi-durateam (the primary tool), under the owner's explicit per-check authorization.
+- **Boundary:** candidate-scoped; B17 frozen `57c21a7` (the frozen testbench is NOT modified — a candidate-only
+  copy is used); D07-v2 not installed until the documented-adapter verification passes; no push, no C3, no
+  combined-attempt.
