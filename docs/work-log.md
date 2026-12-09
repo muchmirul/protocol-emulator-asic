@@ -4531,3 +4531,16 @@ Outcome: Saved session `01a20af1-a7e9-7366-8269-12f2ab23d644`: compaction `cb025
   with the deferrals tracked as carry-forward + waivers scoped; closing does not resolve the deferrals.
 - **Boundary**: records-only (no new simulation/HDL/native run/checker/mutation/fixture); no G5.04 gate
   closure; B17 frozen `57c21a7`; D07-v2 candidate-scoped (not installed); no push, no C3, no combined-attempt.
+
+## 2026-12-09 — PROJECT_CONTEXT.md + PROGRESS.md current paragraph updated (post G5.03 no-progress test + STOP-release probe)
+- **What**: inserted a new current paragraph at the top of `PROJECT_CONTEXT.md` + `PROGRESS.md` (commit `44ec841`)
+  reflecting the latest state: GA3 requalification COMPLETE (T5 ESTABLISHED, `eaeec81`); G5.03 no-progress test
+  EXECUTED (3/4 — no-progress block at +65,536 confirmed; single "fail" = physical-STOP recovery witness
+  `tb_timeout.sv:87`); G5.03 STOP-release probe VERIFIED (rc=0; host idle after 1 tick; DISCOVER accepted after
+  STOP; root cause = D07-v2 `stop_sampled` 1-cycle `hready` delay; **NOT a DUT bug**). The prior
+  post-GA3-requalification paragraph is preserved below as history.
+- **Next (owner decisions)**: (1) G5.03 no-progress close-out (option 1 accept+document [recommended] vs option
+  2 relax testbench + re-run [needs grant]); (2) G5.03 install option a/b/c; (3) G5.04 stage-review gate decision
+  (decision-support + addendum ready: `acf79a0` + `2fd7bfa`).
+- **Boundary**: navigation-summary update only (does not replace the log); B17 frozen `57c21a7`; D07-v2
+  candidate-scoped (not installed); no push, no C3, no combined-attempt.
