@@ -3305,3 +3305,11 @@ Independent archival reviews `sub-147b4930` and `sub-64df9fab` returned. The [28
 ## 2026-12-09 — G5-20261209-g506-requirement-delta-mcp-delivery
 
 Supported sends to the two designated MCP maintainers returned `No sibling matches`, despite listed idle/inactive records. No confirmed delivery, so retain the reporting blocker rather than claiming escalation succeeded.
+
+## 2026-12-09 — G5-20261209-g506-evidence-map-checkpoint-in-flight
+
+Review the saved requirement report and the four Notion readbacks for `7e7b024`. Refresh only the local in-flight memory to point to the completed records draft; no engineering, waiver, publication, or global memory change.
+
+## 2026-12-09 — G5-20261209-g506-evidence-map-checkpoint-outcome
+
+The records-only draft at `7e7b024` has 28 mapped rows and matching readback of its digest and all 62 linked-file SHA-256 pins. Verified 4/4 Notion append readbacks (G5.06, G5.07, Progression, Event journal); properties unchanged, both cards still Backlog. Updated and read back local `asic-qwen-g506-evidence-map-in-flight` v2 and the refinement event `G5-20261209-g506-evidence-map-checkpoint`. No global update, release status, new evidence verdict, or authority change. The unchanged Option B boundary attempt is still held and the two maintainer sends remain unconfirmed.
