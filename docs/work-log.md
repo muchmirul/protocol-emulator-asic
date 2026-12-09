@@ -4301,3 +4301,23 @@ Outcome: Saved session `01a20af1-a7e9-7366-8269-12f2ab23d644`: compaction `cb025
 - **Boundary**: no push, no C3, no combined-attempt; B17 frozen; D07-v2 candidate-scoped (not installed).
 - **Next**: owner decision on the G5.03 install (waive/fix/defer the wire-compat defect); G5.04 stage-review gate
   decision; route remaining verification through chipsim/pi-durateam per the owner's primary-tools directive.
+
+## 2026-12-09 — G5.03 D07-v2 install+test: dispatch-ready pi-durateam run-card (PROPOSAL)
+- **What**: prepared a complete, dispatch-ready **pi-durateam regular-job run-card** (PROPOSAL, not submitted) for
+  the G5.03 D07-v2 install+test, to route the next execution work through the primary tools per the owner's
+  2026-12-09 directive.
+- **Why pi-durateam**: the only live chipsim connection is bound to the fixture root (confirmed via
+  `mcp.list_connections()` 2026-12-09 — no ASIC-root connection); pi-durateam regular jobs run in the project cwd
+  with objective/constraints/authorizedActions/tools/criteria + independent reviewer (correct vehicle); the
+  chipsim *evaluator* is fixture-connection-only.
+- **Scope**: install D07-v2 (candidate-scoped) + re-evaluate the G5.03 host **no-progress-at-65,536-edges** check
+  (the reset/deselect/handshake path changed vs B17; `g303_nibble_host.sv:449-462`) on the three directed witnesses
+  (partial DISCOVER; DISCOVER response under backpressure; START last nibble withheld), confirming the link blocks
+  at exactly edge 65,536. Run manifest + complete raw dump retained.
+- **Assumes install option (a)** (install on the candidate's own convention; §4 incompatibility recorded as a known
+  limitation). For (b) the objective becomes "fix the length byte, recompile, re-run + re-adjudicate T5." For (c)
+  not dispatched.
+- **Prerequisites (owner)**: (1) install option a/b/c; (2) routing confirmation (pi-durateam vs second chipsim
+  connection). **Not submitted; no job ID.**
+- **Boundary**: no push, no C3, no combined-attempt, no hardware; B17 frozen; D07-v2 candidate-scoped.
+- Durable: `evidence/G5/g503-cdc-2026-11-21/d07v2-install-test-pi-durateam-run-card-2026-12-09.md`; commit `4eb3cfc`.

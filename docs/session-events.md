@@ -2979,3 +2979,15 @@ Saved session `01a20af1-a7e9-7366-8269-12f2ab23d644`: compaction `cb0257a2` (03:
 - **Not**: a native execution, an install, or a gate closure. B17 frozen; C3 reserved; no push.
 - **Next**: owner decision on the G5.03 install (waive/fix/defer the wire-compat defect); G5.04 stage-review gate
   decision.
+
+## [G5-20261209-pi-durateam-run-card-g503-4eb3cfc] 2026-12-09 — pi-durateam run-card for G5.03 D07-v2 install+test (PROPOSAL)
+- **Type**: records-only (dispatch-ready proposal; no submission, no job ID, no native execution).
+- **Event**: prepared a complete pi-durateam regular-job run-card for the G5.03 D07-v2 install+test (install
+  D07-v2 candidate-scoped + re-evaluate the no-progress-at-65,536-edges check on 3 directed witnesses), to route
+  the next execution work through the primary tools.
+- **Routing recon**: `mcp.list_connections()` 2026-12-09 — only ONE chipsim connection (fixture root); no
+  ASIC-root connection; pi-durateam regular jobs confirmed as the available vehicle; job_list shows only one
+  unrelated cancelled fixture evolution job.
+- **Prerequisites**: owner install option (a/b/c) + routing confirmation. Assumes (a).
+- **Durable**: `evidence/G5/g503-cdc-2026-11-21/d07v2-install-test-pi-durateam-run-card-2026-12-09.md`; commit `4eb3cfc`.
+- **Not**: a submission, a job, an install, or a gate closure. B17 frozen; C3 reserved; no push.
