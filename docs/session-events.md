@@ -3205,3 +3205,9 @@ Backfill from the exposed session log for 2026-12-09. The entries are provenance
 - 2026-12-09T13:44:44.271Z · `53aa08fa` — session compaction; retained the LEN fix, job and open records sync; resumed with the job snapshot and capture audit.
 - 2026-12-09T14:04:35.617Z · `6d57bef7` · `refine_20261209140006297` — local memory updates: `asic-qwen-gapA-inprogress-gapC-complete-runstate`, `asic-qwen-g505-ds18b20-preflight-state`. Update the local ASIC Qwen G5.03 run-state memories to reflect that Option B LEN fix is applied, verification artifacts exist, and repo/Notion record sync is still pending. No authority changed.
 - These are safe session provenance summaries; the earlier standalone entry for `refine_20261209124430323` is retained. No execution or gate authority changed.
+
+## [G5-20261209-g503-option-b-offline-resume] 2026-12-09 — Owner resumed pursuit of the ASIC goal
+- Goal `e93fccd1-fa92-4f15-a268-d3561457a70a` was observed in harness `error`, not complete. On the owner's explicit resume request, replacement `c8c997f4-13c3-410e-a967-856cc6808bd7` became active with the same objective. The immediate work is G5.03 Option B offline checker recovery under existing authority. No new execution or gate authority.
+
+## [G5-20261209-g503-option-b-offline-resume-outcome] 2026-12-09 — G5.03 Option B offline result
+- Separate qualified checker: six test methods passed, three archived byte sequences accepted by §4. Independent bitwise CRC review (`g503-offline-review`, `sub-53525e3e`) agreed, and noted that frame ends and simulator exit remain unadjudicated. No simulation, job action, install or gate move. Evidence: `evidence/G5/g503-cdc-2026-11-21/d07-v2-wire-compatibility/lenfix-offline-qualification-2026-12-09/report.md`.

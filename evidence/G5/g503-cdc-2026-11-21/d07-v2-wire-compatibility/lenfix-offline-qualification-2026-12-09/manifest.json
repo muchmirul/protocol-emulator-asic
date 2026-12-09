@@ -1,0 +1,74 @@
+{
+  "original_checkpoint": "68d2a7f",
+  "original_job_id": "9f187c30-00fb-42f2-88bf-a98dd339c63f",
+  "goal_id": "c8c997f4-13c3-410e-a967-856cc6808bd7",
+  "scope": "offline checks of retained byte sequences only",
+  "inputs_sha256": {
+    "docs/interfaces.md": "fce995ade0b95fd6f4be451c90ac5a6d2fa5d7d698165d4e3f5af46393976ad3",
+    "evidence/G5/g503-cdc-2026-11-21/d07-v2-wire-compatibility/lenfix-verify-2026-12-09/record-manifest.json": "721e20fe28440dac1f7fc0e630a4fdb954ba1dfd3330563ddd393ffc1a01c90e",
+    "evidence/G5/g503-cdc-2026-11-21/d07-v2-wire-compatibility/lenfix-verify-2026-12-09/run.stdout": "2b12ef72ad083bf2020e165ce86e26ef6f1f1f4bdd49b0f5f2d89e01f26c7a77",
+    "evidence/G5/g503-cdc-2026-11-21/d07-v2-wire-compatibility/lenfix-verify-2026-12-09/run.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "evidence/G5/g503-cdc-2026-11-21/d07-v2-wire-compatibility/lenfix-verify-2026-12-09/tb_lenfix.sv": "1cb57de9df41153b3ca0a67b437a3d3b5a863e32b691a9b1872fc770b7cf3402",
+    "evidence/G5/g503-cdc-2026-11-21/d07-v2-wire-compatibility/lenfix-verify-2026-12-09/check_lenfix.py": "27da96d2685e9e6b396f4df78d9488bc8010c8d4857a46c962c4c6e1f1b5dd86",
+    "candidates/d07-v2/src/g303_nibble_host.sv": "94300d1f04d6befcdc374e17897f60a7e36472cbb8e8a76c3d9cd08f304897e8"
+  },
+  "original_input_pins_matched": {
+    "candidates/d07-v2/src/g2_ac_pins.sv": true,
+    "candidates/d07-v2/src/g2_ac_scalar_decode.sv": true,
+    "candidates/d07-v2/src/g2_ac_serial_payload.sv": true,
+    "candidates/d07-v2/src/g2_c128.sv": true,
+    "candidates/d07-v2/src/g2_record_fetch.sv": true,
+    "candidates/d07-v2/src/g303_nibble_host.sv": true,
+    "candidates/d07-v2/src/tt_um_g3_c128_256.v": true,
+    "evidence/G5/g503-cdc-2026-11-21/d07-v2-wire-compatibility/lenfix-verify-2026-12-09/tb_lenfix.sv": true,
+    "evidence/G5/g503-cdc-2026-11-21/d07-v2-wire-compatibility/lenfix-verify-2026-12-09/check_lenfix.py": true
+  },
+  "original_retained_artifacts_matched": {
+    "run.stdout": true,
+    "run.stderr": true,
+    "checker-attempt.log": true
+  },
+  "outputs_sha256": {
+    "check_capture.py": "26e6a5c338cca02879d24f36791afeeff1700baa416dd47800890852ae44b628",
+    "test_check_capture.py": "d907776b1bb388ca1385fecde67a1123cdc5da72a38d58fa04d42a4ef1c81e7a",
+    "qualification.log": "b48692aa916983b23881db624bd04cb7ffd2545b1893711ee1036cf3d8f8e1ee",
+    "offline-capture.log": "a65332df04b1e004f70242480412287b96a2cde5c5531a4857573b71bec9943e"
+  },
+  "commands": [
+    {
+      "argv": [
+        "python3",
+        "-B",
+        "evidence/G5/g503-cdc-2026-11-21/d07-v2-wire-compatibility/lenfix-offline-qualification-2026-12-09/test_check_capture.py",
+        "-v"
+      ],
+      "exit": 0
+    },
+    {
+      "argv": [
+        "python3",
+        "-B",
+        "evidence/G5/g503-cdc-2026-11-21/d07-v2-wire-compatibility/lenfix-offline-qualification-2026-12-09/check_capture.py",
+        "evidence/G5/g503-cdc-2026-11-21/d07-v2-wire-compatibility/lenfix-verify-2026-12-09/run.stdout"
+      ],
+      "exit": 0
+    }
+  ],
+  "verdicts": {
+    "captured_byte_sequences": "PASS 3/3",
+    "simulated_wire_frame_end": "NOT ADJUDICATED",
+    "simulator_exit": "no independent receipt",
+    "installation": "not authorized or performed"
+  },
+  "independent_review": {
+    "agent": "g503-offline-review",
+    "child_id": "sub-53525e3e",
+    "method": "MSB-first bitwise CRC independently agreed with crc_hqx",
+    "captured_crc_words": [
+      "9fd8",
+      "555d",
+      "1173"
+    ],
+    "boundary": "First two subsequent exchanges support eventual readiness only. Third has no following request. No direct end or exit receipt."
+  }
+}
