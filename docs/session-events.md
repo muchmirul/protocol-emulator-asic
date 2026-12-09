@@ -3223,3 +3223,9 @@ Backfill from the exposed session log for 2026-12-09. The entries are provenance
 
 ## [G5-20261209-project-runstate-memory-correction-outcome] 2026-12-09 — harness memory corrected
 - Updated and read back project-qualified memory `asic-qwen-gapA-inprogress-gapC-complete-runstate` v25 → v26 (refinement `G5-20261209-project-runstate-memory-correction`). Corrected the original no-progress coverage, the three resolved owner decisions, and current authorization: saved byte sequences passed offline; whole wire and exit evidence remain NOT ADJUDICATED; the pinned candidate-only attempt at `83c29e6` has not run. No authority changed.
+
+## [G5-20261209-session-refinement-0d849ba1] 2026-12-09 — automatic refinement outcome
+- Exposed refinement outcome `0d849ba1` at 2026-12-09 14:42:04.933Z (`refine_20261209144143393`) reports refreshing the two local ASIC Qwen run-state summaries: Option B saved-byte verification completed, the pinned boundary test awaits an explicit grant, and G5.05 remains blocked. This is a record of the notification, not a new engineering result or grant.
+
+## [G5-20261209-g503-waveform-reconciliation-prep-outcome] 2026-12-09 — waveform review and MCP evidence recovery
+- `g503-vcd-review` (`sub-b29e3782`) independently found three issues; repaired and tested offline. `g503-mcp-readback` (`sub-7485e7f5`) independently checked the MCP fixture root and blocked job; root rechecked the exact worker capture and rc. Both owner contact attempts failed to route. No HDL or job change. Evidence: `evidence/G5/g503-cdc-2026-11-21/d07-v2-wire-compatibility/lenfix-vcd-reconciliation-prep-2026-12-09/report.md`.

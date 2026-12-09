@@ -1,0 +1,89 @@
+{
+  "purpose": "Read-only recheck of existing MCP evidence; not a new attempt",
+  "chipsim": {
+    "root": "/home/dev/chipsim-projects/mcp-workbench",
+    "id": "programmable-fixture",
+    "serverVersion": "0.3.0",
+    "revision": "ec93f137bf3affd217e4a8bdcae5cf2e0dd2dce2581db72e06ff68bbc71f3816",
+    "toolInventorySha256": "5435d68345283d3c1f80d64c342011d729b3a07ce38991821fb3136e19a90eb0"
+  },
+  "pi_durateam": {
+    "id": "9f187c30-00fb-42f2-88bf-a98dd339c63f",
+    "revision": 1554,
+    "phase": "blocked",
+    "round": 3,
+    "correctionsUsed": 3,
+    "blocker": "Correction limit reached: Worker stopped: aborted",
+    "nextAction": "resolve_blocker",
+    "limits": {
+      "corrections": 3,
+      "activeMs": 7200000,
+      "externalMs": 86400000,
+      "elapsedMs": 604800000
+    },
+    "supervisor_criteria_count": 0,
+    "operation_count": 0,
+    "structured_source_count": 0,
+    "worker_deadline_evidence": [
+      {
+        "worker": 0,
+        "termination": {
+          "reason": "deadline",
+          "limit": 900000,
+          "observed": 900001,
+          "at": "2026-12-09T13:23:57.060Z"
+        }
+      },
+      {
+        "worker": 1,
+        "termination": {
+          "reason": "deadline",
+          "limit": 900000,
+          "observed": 900001,
+          "at": "2026-12-09T13:39:05.229Z"
+        }
+      },
+      {
+        "worker": 3,
+        "termination": {
+          "reason": "deadline",
+          "limit": 900000,
+          "observed": 900000,
+          "at": "2026-12-09T14:00:41.501Z"
+        }
+      }
+    ],
+    "worker_2_provider_error": "Worker stopped: 400: {\"code\":400,\"message\":\"model name=inkling-2-mini is not running\",\"type\":\"invalid_request_error\"} (after 1 automatic retries; consider another provider)",
+    "observed_simulation_text_receipt": {
+      "worker": "work-1",
+      "tool_call_id": "mUWQd4Gw1Wxg2TRjtGrsf7u0bhjIc2Hh",
+      "tool_call_seq": 2,
+      "command": "cd /home/dev/protocol-emulator-asic-qwen/runs/g503-lenfix-d07v2 && vvp tb.vvp > run.stdout 2> run.stderr; echo rc=$?; echo '--- stdout ---'; cat run.stdout; echo '--- stderr ---'; cat run.stderr",
+      "vvp_rc_echo": 0,
+      "stdout_matches_archived_exactly": true,
+      "stdout_sha256": "2b12ef72ad083bf2020e165ce86e26ef6f1f1f4bdd49b0f5f2d89e01f26c7a77",
+      "stderr_matches_archived_exactly": true,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "classification": "worker-side command transcript; no independent supervisor criterion"
+    }
+  },
+  "owner_report_attempts": {
+    "chipsim": {
+      "sessionId": "01a23709-2473-7015-8be6-4ac4d96f7f60",
+      "activeSessionId": "01a23709-2473-7015-8be6-4ac4d96f7f60",
+      "sessionName": "chipsim dev",
+      "relationship": "sibling",
+      "status": "idle",
+      "error": "No sibling matches \"chipsim dev\""
+    },
+    "pi-durateam": {
+      "sessionId": "01a23703-a29e-741d-85f9-3d31bb95cb60",
+      "activeSessionId": "01a23703-a29e-741d-85f9-3d31bb95cb60",
+      "sessionName": "pi durateam dev",
+      "relationship": "sibling",
+      "status": "idle",
+      "error": "No sibling matches \"pi durateam dev\""
+    }
+  },
+  "independent_read_only_check": "sub-7485e7f5"
+}
