@@ -3144,3 +3144,40 @@ Saved session `01a20af1-a7e9-7366-8269-12f2ab23d644`: compaction `cb0257a2` (03:
   the owner's explicit per-check authorization.
 - **Boundary**: candidate-scoped; B17 frozen (frozen testbench not modified); D07-v2 not installed until
   documented-adapter verification passes; no push, no C3, no combined-attempt.
+
+## [G503-D07v2-coverage-after-stop-87] 2026-12-09 — First-run coverage correction (completed)
+- First-run correction (G503-D07v2-coverage-after-stop-87): `f0b25c20` passed the IDLE and REQUEST witnesses, then failed the immediate physical STOP assertion (`tb_timeout.sv:87`). RESPONSE, START_PENDING, post-STOP DISCOVER and the complete-START control were not reached. This supersedes “3/4” and “3/3 block checks” in the earlier summaries. The separate `659a2ef7` probe showed recovery after one clock and DISCOVER accepted, not full-suite coverage. Option 1 was superseded by the approved candidate-only Option 2.
+- Evidence: `evidence/G5/g503-cdc-2026-11-21/g503-noprogress-coverage-correction-2026-12-09.md`. Original failed output remains unchanged.
+
+## [G5-20261209-g503-d07v2-option2-rerun] 2026-12-09 — Candidate-only full no-progress rerun verified
+- G5.03 Option 2 (`b2f15f0`): Pi Durable job `4bd95cbc-7ec9-40b4-ae94-5caf2f1211fb` is **verified** (rev 523; compile and run criteria pass). Pre-LEN D07-v2 bench `rc=0`: IDLE, REQUEST, RESPONSE, START_PENDING, STOP/DISCOVER recovery, and complete-START control all reached and passed. The pending START timeout at +65,536 prevented RUN, invalidated image and arm, and held OE=0. The candidate bench adds one post-STOP clock and renames the module; frozen B17 and DUT RTL were not edited.
+- Evidence: `evidence/G5/g503-cdc-2026-11-21/noprogress-d07v2-rerun-2026-12-09/report.md`; recorded request `req-220fe68ba6a4`. Pi Durable reviewer/provider issues recorded; routing to the service owner did not deliver: `No sibling matches "pi durateam dev"`.
+
+## [G5-20261209-g503-option-b-selected] 2026-12-09 — Owner selected G5.03 Option B
+- G5.03 Option B (`b2f15f0`; static plan `e13a053`): correct wire LEN to include STATUS, then verify with the documented §4 adapter. The one-line patch is not applied; no compatibility result or install. The pre-LEN rerun does not validate the new revision. The original wire audit found 0/234 §4-compatible replies; valid CRC over sent bytes does not cure the length mismatch.
+
+## [G5-20261209-g504-stage-review-closed] 2026-12-09 — Owner closed G5.04 stage review
+- G5.04 stage review **closed** by owner (`b2f15f0`, `db29df6`). Gap 1 clock-stretch and Gap 3 integrated guards (fixed B17 only) are scoped waivers. Gap 2 watchdog/error-priority → G6, Gap 4 reset/STOP → G5.03, Gap 5 first-edge OE/per-cycle fetch → G5.03/G6 remain open. Gap 4 now has a passing pre-LEN candidate rerun, but is not dispositioned as resolved. Stage-review closure does not advance the overall G5 gate or authorize G6 execution, G7 release or candidate installation.
+- Evidence: `evidence/G5/g504-sensitivity-2026-11-21/g504-stage-review-gate-closure-2026-12-09.md`. B17 frozen at `57c21a7`; D07-v2 candidate-only and uninstalled; Glasgow C3 and the combined attempt remain unused; no push. GA3 T5 remains ESTABLISHED (`eaeec81`). G5.05/DS18B20 remains blocked without a qualified held-out candidate.
+
+## 2026-12-09 — G5-20261209-harness-event-backfill
+
+Backfill from the exposed session log for 2026-12-09. The entries are provenance for retained handoffs and observed local harness edits only. Historical memory wording is not current project status or engineering authority; consult the current navigation and linked evidence.
+
+- 2026-12-09T00:38:32.066Z · `59bfc2d5-6406-4966-94f4-27584133fd4c` — already in local journal; Notion backfill only; local refinement `refine_20261209003820184`: create `asic-qwen-context-overflow-clean-handoff`.
+- 2026-12-09T02:03:23.639Z · `b9e41803` — already in local journal; Notion backfill only; session compaction; resumed from the retained checkpoint.
+- 2026-12-09T03:05:45.352Z · `cb0257a2` — already in local journal; Notion backfill only; session compaction; resumed from the retained checkpoint.
+- 2026-12-09T03:24:03.108Z · `b4c5b241` — already in local journal; Notion backfill only; local refinement `refine_20261209032133441`: update `asic-qwen-gapA-inprogress-gapC-complete-runstate`, update `asic-qwen-g505-ds18b20-preflight-state`.
+- 2026-12-09T04:10:25.817Z · `d09e1393` — session compaction; resumed from the retained checkpoint.
+- 2026-12-09T04:32:31.869Z · `a58b29dd` — local refinement `refine_20261209042514727`: update `asic-qwen-gapA-inprogress-gapC-complete-runstate`.
+- 2026-12-09T05:34:11.088Z · `646aa476` — session compaction; resumed from the retained checkpoint.
+- 2026-12-09T06:17:31.712Z · `d6a2e248` — local refinement `refine_20261209061212303`: update `asic-qwen-gapA-inprogress-gapC-complete-runstate`, update `asic-qwen-g505-ds18b20-preflight-state`, update `asic-qwen-g504-start-stop-order-complete`.
+- 2026-12-09T08:13:12.088Z · `bd2f4228` — session compaction; resumed from the retained checkpoint.
+- 2026-12-09T08:34:05.509Z · `f5f0eac5` — local refinement `refine_20261209083022559`: update `asic-qwen-gapA-inprogress-gapC-complete-runstate`, update `asic-qwen-g505-ds18b20-preflight-state`.
+- 2026-12-09T08:54:31.590Z · `8e66ffd1` — session compaction; resumed from the retained checkpoint.
+- 2026-12-09T09:04:49.616Z · `521230c1` — local refinement `refine_20261209090059425`: update `asic-qwen-gapA-inprogress-gapC-complete-runstate`, update `asic-qwen-g505-ds18b20-preflight-state`, update `asic-qwen-g504-start-stop-order-complete`.
+- 2026-12-09T10:50:05.915Z · `54d8c9ca` — session compaction; resumed from the retained checkpoint.
+- 2026-12-09T11:27:18.932Z · `5f7d34ba` — local refinement `refine_20261209112119701`: update `asic-qwen-gapA-inprogress-gapC-complete-runstate`, update `asic-qwen-g505-ds18b20-preflight-state`, create `asic-qwen-pi-durateam-native-check-job-config`.
+- 2026-12-09T11:49:26.783Z · `dbe32cd8` — session compaction; resumed from the retained checkpoint.
+- 2026-12-09T12:05:51.174Z · `5a2368e9` — local refinement `refine_20261209120111811`: update `asic-qwen-gapA-inprogress-gapC-complete-runstate`, update `asic-qwen-g505-ds18b20-preflight-state`.
+- 2026-12-09T12:38:18.582Z · `25f22abb` — session compaction; resumed from the retained checkpoint.

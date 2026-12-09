@@ -1,0 +1,127 @@
+{
+  "job_id": "4bd95cbc-7ec9-40b4-ae94-5caf2f1211fb",
+  "request_id": "req-220fe68ba6a4",
+  "captured_utc": "2026-12-09T12:41:53Z",
+  "phase_at_capture": "verified",
+  "revision_at_capture": 523,
+  "model": {
+    "model": "llama-cpp/inkling-2-mini",
+    "thinking": "high"
+  },
+  "worker_round": 2,
+  "service_criteria_at_capture": [
+    {
+      "id": "compile",
+      "verdict": "pass",
+      "reason": "Compile evidence present: tb.vvp exists in the run dir (~398KB per prior directory listing), the recorded compile check returned COMPILE_OK with code 0, and the e2e VVP run subsequently executed, which requires a valid compiled image.",
+      "evidence": [
+        "runs/g503-noprogress-d07v2-rerun/tb.vvp",
+        "goal-...-checks:1 compile result: code=0, output COMPILE_OK"
+      ]
+    },
+    {
+      "id": "run",
+      "verdict": "pass",
+      "reason": "run.stdout contains 8 expected lines ending with 'PASS no-progress boundary checks' and the $finish line; run.stderr is empty; recorded check code=0 with rc=0. All 4 scenarios (IDLE/REQUEST/RECOVERY/RESPONSE/START_PENDING) plus CONTROL appear present.",
+      "evidence": [
+        "runs/g503-noprogress-d07v2-rerun/run.stdout",
+        "runs/g503-noprogress-d07v2-rerun/run.stderr",
+        "goal-...-checks:1 run result: code=0, output rc=0"
+      ]
+    }
+  ],
+  "publication": {
+    "state": "none"
+  },
+  "caveat": "Supervisor commands ran against absolute paths in the owner checkout. DUT SHA-256 pins are post-run local observations against unchanged ffe5f64 source bytes, not supervisor worktree attestations. Each criterion re-executed and wrote the same output paths. Captured stdout matches the preserved transcript for every shown round. Inspect printed simulator rc; wrapper shell success alone is insufficient.",
+  "input_sha256": {
+    "evidence/G5/g503-cdc-2026-11-21/noprogress-d07v2-rerun-2026-12-09/tb_timeout_d07v2.sv": "c7c3462546e9215446765d96232df866e17d3021d5db9e2f5c4bc3ce29736a15",
+    "candidates/d07-v2/src/g2_ac_pins.sv": "00c2aee19a1d8e23af1893825e36dc217cda977d7ff1d99c5d750587029d19f4",
+    "candidates/d07-v2/src/g2_ac_scalar_decode.sv": "a7c3c95166c83d1dea9d067e2cadf1fdf7cc4369b8b5f895196ae9c62394b7e4",
+    "candidates/d07-v2/src/g2_ac_serial_payload.sv": "647f631c7a39e278e787f81fd95ab49093946767b72924be250293c6135acf84",
+    "candidates/d07-v2/src/g2_c128.sv": "c36a5bef01152c15c50bd116f77ddfa8391d310d7489f4782758a610006d7d79",
+    "candidates/d07-v2/src/g2_record_fetch.sv": "b06f115ea22895b3866c1ac9104e7158f7fcb5a288d924b05df04a94c5512cc7",
+    "candidates/d07-v2/src/g303_nibble_host.sv": "5a3ece45a9954836cceaf5a3e72e8682db4b9483aa0121d9c33fe9b76351a2c6",
+    "candidates/d07-v2/src/tt_um_g3_c128_256.v": "d205a9e07bcdcb10cbcb5b8ca8a1858bf57e0c98105be934d1c06a2e6b26a751"
+  },
+  "original_bench_sha256": "7c708c6a48190507fcc7943bcaecedecc4f6cb6491a0561ca9aa5054013fbbcf",
+  "staged_include_sha256": "a7e181d4176c6d9ef63877b660850f95e780527d5925f19196f0913518b34147",
+  "original_stdout_sha256": "f1a644cee92b77dcbb0f83e29fa19ef1673d3cd8ad5c030ffdcb7e9e63027442",
+  "retained_artifact_sha256": {
+    "run.stdout": "ac109bd50904b8f0e66ab7e914964b6515acd933b0d7e10ba0ccc4a85026aa5d",
+    "run.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "arm_uart_tx.svh": "a7e181d4176c6d9ef63877b660850f95e780527d5925f19196f0913518b34147"
+  },
+  "observed_generated_tb_vvp_sha256_not_retained": "0eb49de4585138650f6d422d685dbbea7570dfece5abaaf85ae5170414cf8ea1",
+  "execution": {
+    "summary": "Compile succeeded (COMPILE_OK, tb.vvp non-empty, rc=0) and vvp run completed rc=0 with all 4 no-progress scenarios passing plus CONTROL: IDLE no timeout at +65537; REQUEST blocks exactly at +65536 and resets on accept; RECOVERY physical STOP restores framing and DISCOVER accepted; RESPONSE resets count at +65536 then blocks; START_PENDING timeout at +65536 invalidates image/arm (OE=0); CONTROL complete START reply enters RUN and drives P0; final line 'PASS no-progress boundary checks'. rc=0, full stdout saved in run.stdout, empty stderr. 7-line file / run.stdout contains the $finish line as expected.",
+    "evidence": [
+      "/home/dev/protocol-emulator-asic-qwen/runs/g503-noprogress-d07v2-rerun/tb.vvp",
+      "/home/dev/protocol-emulator-asic-qwen/runs/g503-noprogress-d07v2-rerun/run.stdout",
+      "/home/dev/protocol-emulator-asic-qwen/runs/g503-noprogress-d07v2-rerun/run.stderr"
+    ],
+    "actions": []
+  },
+  "feedback": [
+    "Worker stopped: Request timed out.: This operation was aborted (20) (after 3 automatic retries; consider another provider)",
+    "Independent review unavailable/incomplete"
+  ],
+  "supervisor_check_receipts": {
+    "checks:1": {
+      "digest": "4e7ddfd31a08d488fa03f3a2b84b19aa81a2ce7b77ba8cd0361f7f92ec2d9368",
+      "before": "4e7ddfd31a08d488fa03f3a2b84b19aa81a2ce7b77ba8cd0361f7f92ec2d9368",
+      "results": {
+        "compile": {
+          "argv": [
+            "bash",
+            "-c",
+            "cd /home/dev/protocol-emulator-asic-qwen/runs/g503-noprogress-d07v2-rerun && iverilog -g2012 -o tb.vvp /home/dev/protocol-emulator-asic-qwen/evidence/G5/g503-cdc-2026-11-21/noprogress-d07v2-rerun-2026-12-09/tb_timeout_d07v2.sv /home/dev/protocol-emulator-asic-qwen/candidates/d07-v2/src/tt_um_g3_c128_256.v /home/dev/protocol-emulator-asic-qwen/candidates/d07-v2/src/g303_nibble_host.sv /home/dev/protocol-emulator-asic-qwen/candidates/d07-v2/src/g2_c128.sv /home/dev/protocol-emulator-asic-qwen/candidates/d07-v2/src/g2_ac_pins.sv /home/dev/protocol-emulator-asic-qwen/candidates/d07-v2/src/g2_ac_scalar_decode.sv /home/dev/protocol-emulator-asic-qwen/candidates/d07-v2/src/g2_ac_serial_payload.sv /home/dev/protocol-emulator-asic-qwen/candidates/d07-v2/src/g2_record_fetch.sv && test -s tb.vvp && echo COMPILE_OK"
+          ],
+          "code": 0,
+          "output": "COMPILE_OK\n",
+          "timedOut": false,
+          "elapsedMs": 36
+        },
+        "run": {
+          "argv": [
+            "bash",
+            "-c",
+            "cd /home/dev/protocol-emulator-asic-qwen/runs/g503-noprogress-d07v2-rerun && vvp tb.vvp > run.stdout 2> run.stderr; echo rc=$?; echo '--- stdout ---'; cat run.stdout"
+          ],
+          "code": 0,
+          "output": "rc=0\n--- stdout ---\nIDLE no timeout at +65537\nREQUEST at +65535 still ready; accept at +65536 resets count\nREQUEST after last progress: blocks exactly at +65536 and ignores requests\nRECOVERY physical STOP restored framing; DISCOVER accepted\nRESPONSE valid at +65535; accept at +65536 resets count; after no progress blocks exactly at +65536\nSTART_PENDING final response nibble: no RUN; timeout at +65536 invalidates image and arm, OE=0\nCONTROL complete START reply enters RUN and drives P0\nPASS no-progress boundary checks\n/home/dev/protocol-emulator-asic-qwen/evidence/G5/g503-cdc-2026-11-21/noprogress-d07v2-rerun-2026-12-09/tb_timeout_d07v2.sv:128: $finish called at 19782876000 (1ps)\n",
+          "timedOut": false,
+          "elapsedMs": 2829
+        }
+      }
+    },
+    "checks:2": {
+      "digest": "4e7ddfd31a08d488fa03f3a2b84b19aa81a2ce7b77ba8cd0361f7f92ec2d9368",
+      "before": "4e7ddfd31a08d488fa03f3a2b84b19aa81a2ce7b77ba8cd0361f7f92ec2d9368",
+      "results": {
+        "compile": {
+          "argv": [
+            "bash",
+            "-c",
+            "cd /home/dev/protocol-emulator-asic-qwen/runs/g503-noprogress-d07v2-rerun && iverilog -g2012 -o tb.vvp /home/dev/protocol-emulator-asic-qwen/evidence/G5/g503-cdc-2026-11-21/noprogress-d07v2-rerun-2026-12-09/tb_timeout_d07v2.sv /home/dev/protocol-emulator-asic-qwen/candidates/d07-v2/src/tt_um_g3_c128_256.v /home/dev/protocol-emulator-asic-qwen/candidates/d07-v2/src/g303_nibble_host.sv /home/dev/protocol-emulator-asic-qwen/candidates/d07-v2/src/g2_c128.sv /home/dev/protocol-emulator-asic-qwen/candidates/d07-v2/src/g2_ac_pins.sv /home/dev/protocol-emulator-asic-qwen/candidates/d07-v2/src/g2_ac_scalar_decode.sv /home/dev/protocol-emulator-asic-qwen/candidates/d07-v2/src/g2_ac_serial_payload.sv /home/dev/protocol-emulator-asic-qwen/candidates/d07-v2/src/g2_record_fetch.sv && test -s tb.vvp && echo COMPILE_OK"
+          ],
+          "code": 0,
+          "output": "COMPILE_OK\n",
+          "timedOut": false,
+          "elapsedMs": 37
+        },
+        "run": {
+          "argv": [
+            "bash",
+            "-c",
+            "cd /home/dev/protocol-emulator-asic-qwen/runs/g503-noprogress-d07v2-rerun && vvp tb.vvp > run.stdout 2> run.stderr; echo rc=$?; echo '--- stdout ---'; cat run.stdout"
+          ],
+          "code": 0,
+          "output": "rc=0\n--- stdout ---\nIDLE no timeout at +65537\nREQUEST at +65535 still ready; accept at +65536 resets count\nREQUEST after last progress: blocks exactly at +65536 and ignores requests\nRECOVERY physical STOP restored framing; DISCOVER accepted\nRESPONSE valid at +65535; accept at +65536 resets count; after no progress blocks exactly at +65536\nSTART_PENDING final response nibble: no RUN; timeout at +65536 invalidates image and arm, OE=0\nCONTROL complete START reply enters RUN and drives P0\nPASS no-progress boundary checks\n/home/dev/protocol-emulator-asic-qwen/evidence/G5/g503-cdc-2026-11-21/noprogress-d07v2-rerun-2026-12-09/tb_timeout_d07v2.sv:128: $finish called at 19782876000 (1ps)\n",
+          "timedOut": false,
+          "elapsedMs": 2872
+        }
+      }
+    }
+  }
+}
