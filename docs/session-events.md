@@ -3341,3 +3341,7 @@ Read-only sweep of both Notion tracker data sources (8 stage rows, 56 task rows)
 ## 2026-12-09 — G5-20261209-boundary-attempt-readiness-recheck
 
 Read-only recheck: frozen `83c29e6` boundary package verified at tip `915f13f` — 12/12 pins match `inputs.sha256`, both shell scripts pass `bash -n`, attempt directory absent. pi-durateam: 37 jobs (25 verified / 10 blocked / 2 cancelled), zero in flight, `9f187c30` still blocked rev 1554 (3/3 corrections, `resolve_blocker`). chipsim: 0.3.0, fixture root only, no ASIC-root override. Package execution-ready; execution authorization-held. No gate or grant change.
+
+## 2026-12-09 — G5-20261209-g507-closure-readiness-gap-analysis
+
+Read-only G5.07 closure-readiness gap analysis added (`evidence/G5/g507-closure-readiness-2026-12-09/`). Live G5.07 acceptance mapped clause-by-clause: (1) required-evidence review BLOCKED on G5.06 acceptance + non-passing Must rows; (2) held-out-vs-freeze check BLOCKED on G5.05 (no qualified held-out); (3) unknown/conditional disclosure READY (inventory cited); (4) exact-version handoff PARTIAL (G6.01/G6.05/Gap 4/Gap 5 handoffs pinned; G5.07 output artifacts unauthored; D07-v2 uninstalled). G5.07 not startable under current grants; authorization-held set: G5.06 acceptance, G5.05 held-out, `83c29e6` grant, G5.01 acceptance. No gate or grant change.
