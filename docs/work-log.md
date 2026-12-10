@@ -4845,3 +4845,35 @@ Requested a local harness refinement (prompt addendum) to prevent a repeated rec
 ## 2026-12-09 — G5-20261209-standing-verification-pass-memory
 
 Verification pass first (all unchanged: tip `54ec9db` no tracked changes; both MCP maintainers dormant; 37 pi jobs 25/10/2 zero in flight; Progression page ends at our last entry; G5.05 status still `Blocked` — no new owner input on Notion). Then codified the standing verification pass as local memory `asic_qwen_standing_verification_pass` v1 (readback verified): on goal-continuation wakes with no owner input, check (1) git tip + tracked changes, (2) maintainer roster (retry MCP report delivery if active), (3) pi job phase counts (baseline 37 = 25/10/2), (4) Notion owner-input scan (Progression tail + G5.05 status); all unchanged → no new journal entry; owner input on Notion → record before acting, act only within the new grant. Purpose: keep the full pass (incl. the Notion owner-input scan added ad hoc yesterday) stable across compactions and future sessions. Records/harness-only; no gate or status change.
+
+## 2026-12-10 — Owner decision list D-20261210 (in-flight)
+
+Owner instruction in this session (2026-12-10): "then do it as the recommendation list" — approves the 8-item recommendation list presented 2026-12-10:
+
+1. Ratify the PS/2 corrected static study as the G5.05 held-out selection (G4.07-D5). HDL/native execution of the images remains a separate decision.
+2. Run the `83c29e6` frozen one-shot boundary attempt via a newly authorized pi-durateam regular job (option b; chipsim route unavailable — fixture root only; amend would invalidate verification).
+3. Accept the G5.06 requirement-to-evidence delta (28 rows, two independent reviews incorporated, 62 pinned hashes).
+4. Hold G5.01 acceptance; agent produces the G5.01 evidence package for the owner's decision.
+5. Hold G6/G7 grants until G5.07 closes; then G6 via a new pi-durateam job, G7 on G6 results.
+6. Grant the candidate-only DISCOVER clock-field correction `8'hD0` → `8'h2D` at `candidates/d07-v2/src/g303_nibble_host.sv:276` (B17 stays frozen; no simulation under this grant).
+7. Confirm waiver scope: waivers 1/3 are stage-scoped (not release-scoped); deferrals 2/4/5 and overall G5 remain open.
+8. MCP maintainer reports: retry delivery now; if the harness-side block persists, owner is informed in this channel and the reports stay queued.
+
+Scope of this turn: decision records (this entry + session-events + Notion pair), item 6 one-line candidate-only correction with static verification (no execution), item 4 evidence package (read-only), item 2 new authorized pi-durateam job, item 8 delivery retry. No push, release, install, or gate move beyond the recorded decisions. In flight.
+
+## 2026-12-10 — Owner decision list D-20261210 — outcomes (part 1)
+
+Executed under owner instruction "then do it as the recommendation list" (recorded above):
+
+- **Item 1 — G5.05 ratified (Done).** Owner ratifies the PS/2 corrected static study (`ab167bf`; replay 21/21 ALL PASS; independent review `b12cee4` ACCEPT-WITH-NOTES, 0 FAIL) as the G5.05 held-out selection (G4.07-D5). Notion G5.05 status `Blocked` → `Done` (readback verified). HDL/native execution of the images remains a separate decision, not granted.
+- **Item 2 — `83c29e6` boundary job submitted (in flight).** New pi-durateam regular job `59dadfa2-e529-41bd-bfdd-e875a753e149` (model llama-cpp/inkling-2-mini, thinking high): one invocation of the frozen runner `run_once.sh` (12 pinned inputs, pre/post SHA-256, one compile/simulation/adapter stage, 30 s bounds), single read-only supervisor criterion `review_receipts.sh`. Preflight at submission: attempt dir absent, 12/12 pins match, card frozen. Disclosed in the job objective: pre-correction DISCOVER clock field 20,041,728 Hz (isolated metadata defect, audited). **Ordering constraint:** item 6 clock correction is held until this attempt completes, because the card pins `g303_nibble_host.sv` at `94300d1f…` and `run_once.sh` re-checks pins post-run; the run card requires the pre-correction value disclosure, which the job carries.
+- **Item 3 — G5.06 delta accepted (Done).** Owner accepts the G5.06 requirement-to-evidence delta (`7e7b024`/`23d726c`, 28 rows, two independent reviews, 62 pinned hashes). Notion G5.06 status `Backlog` → `Done` (readback verified).
+- **Item 7 — waiver scope confirmed.** Waivers 1/3 are stage-scoped (not release-scoped); deferrals 2/4/5 and overall G5 remain open. Confirmed as recorded; no waiver text changed.
+- **Item 8 — MCP maintainer delivery retried, still harness-blocked.** Both designated maintainer sessions unreachable ("No sibling matches"; both `isSessionActive=false`). Reports are delivered to the owner in this channel (see session report) and remain queued for the designated sessions.
+- **Item 4 — G5.01 evidence package** and **item 5 — G6/G7 hold** recorded in the same turn (separate entries).
+
+G5.07: with G5.05 ratified and G5.06 accepted, clauses 1 and 2 of the gap analysis (`5132199`) are unblocked; clause 4 (exact-version handoff; D07-v2 not installed) reassessed in the follow-up entry. No gate moved beyond the recorded decisions; no push/release/install.
+
+## 2026-12-10 — G5-20261210-boundary-job-block-resume
+
+Boundary job `59dadfa2-e529-41bd-bfdd-e875a753e149` blocked at rev 878 after round 1: worker performed 4 read-only turns (card listing, runs/ listing, run_once.sh + run-card.md reads), hit repeated provider timeouts (07:45, 07:51 UTC) and the 900 s worker time budget (wrap-up requested at 07:53:30), then aborted with blocker "Error: Unselected connection in action" (same 900 s worker-timeout failure mode as prior jobs; no new class of failure). **No attempt ran**: attempt dir `runs/g503-lenfix-wire-boundary-2026-12-09` absent, no tracked repo changes from the worker. Resumed with `job_control action=resume` (rev 879; requestId conflict on reuse of the submission requestId — control calls need their own requestId, noted for the pi-durateam report). Job now working, round 2, 1/3 corrections used. The attempt itself remains unexecuted and will run exactly once via the frozen runner if the worker completes; per the run card, a stage timeout/interruption is not a DUT failure and no attempt-level retry will occur. This is an MCP usage problem reported to the owner in-channel (designated pi-durateam maintainer session still unreachable).

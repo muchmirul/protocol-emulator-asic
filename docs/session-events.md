@@ -3397,3 +3397,15 @@ Local memory `asic_qwen_standing_verification_pass` v1 created (readback verifie
 ## 2026-12-10 — G5-20261210-session-compaction-603e3199
 
 Observed compaction `603e3199` at `2026-12-10T07:09:16.575Z` UTC from the exposed session event (33,156-character summary). Immediately before it: the `[python-state]` kernel enumeration and repeated unchanged standing-verification passes (tip `c7d2b03`, tracked tree clean; maintainers dormant; 37 jobs 25 verified / 10 blocked / 2 cancelled, zero in flight; Progression ends at our last entry; G5.05 `Blocked`; no refinement pending). No new engineering verdict or grant follows from compaction; post-compaction context is 89,641 tokens (17.9% of the 500K window), nothing scheduled. All forward work remains authorization-held.
+
+## 2026-12-10 — G5-20261210-owner-decision-list-in-flight
+
+Owner approved the 8-item recommendation list (ratify G5.05 PS/2 held-out selection; new pi-durateam job for `83c29e6`; accept G5.06 delta; G5.01 hold + evidence package; G6/G7 held; DISCOVER clock-field candidate-only correction `8'hD0`→`8'h2D`; waiver scope 1/3 stage-scoped confirmed; MCP report delivery retry). In-flight record; outcomes to follow as separate entries. Work-log entry: "Owner decision list D-20261210 (in-flight)". Tip at entry: `49eb70e`.
+
+## 2026-12-10 — G5-20261210-owner-decision-list-outcomes-part1
+
+Decision list D-20261210 part 1 executed: (1) G5.05 PS/2 held-out selection ratified — Notion status `Done` (readback verified); (2) `83c29e6` boundary attempt submitted as pi-durateam job `59dadfa2-e529-41bd-bfdd-e875a753e149` (preflight: attempt dir absent, 12/12 pins, card frozen; pre-correction clock field disclosed per run card); (3) G5.06 delta accepted — Notion status `Done` (readback verified); (7) waiver scope 1/3 stage-scoped confirmed; (8) MCP maintainer delivery retried, still harness-blocked (reports delivered to owner in-channel, queued for designated sessions). Item 6 clock correction deferred until the boundary attempt completes (card pins the pre-correction host SHA and re-checks post-run). See work-log "Owner decision list D-20261210 — outcomes (part 1)". Tip at entry: `49eb70e`.
+
+## 2026-12-10 — G5-20261210-boundary-job-block-resume
+
+Job <code>59dadfa2</code> blocked at rev 878 (worker: 4 read-only turns, provider timeouts, 900 s budget wrap-up, aborted "Error: Unselected connection in action"); no attempt ran (attempt dir absent, no repo changes). Resumed (rev 879, round 2, 1/3 corrections used; control-call requestId must differ from the submission requestId). Attempt remains exactly-once via the frozen runner. MCP usage issue reported to owner in-channel; designated maintainer unreachable. See work-log "G5-20261210-boundary-job-block-resume".
