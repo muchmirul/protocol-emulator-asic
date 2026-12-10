@@ -1,0 +1,40 @@
+{
+ "scope": "Records-only G5.03 DISCOVER capability-field audit at tip 23d726c; no RTL/contract/checker/pin/sim/MCP/install/push/gate change.",
+ "evidence_source_commit": "23d726c",
+ "audit_file": "evidence/G5/g503-cdc-2026-11-21/discover-clock-field/capability-field-audit-2026-12-09.md",
+ "audit_file_sha256": "7910d08f8f2ec1d890a407740d11302ec73327af6a51f63bae6aa17b27e8d322",
+ "inputs_sha256": {
+  "evidence/G5/g503-cdc-2026-11-21/arm-reload-backpressure/capture/transcript.json": "7e7193ac1ae4e895b092d7e83ece00c0931eb76b0cd3b2eabeeadd72a869e973",
+  "evidence/G5/g503-cdc-2026-11-21/d07-v2-wire-compatibility/lenfix-verify-2026-12-09/run.stdout": "2b12ef72ad083bf2020e165ce86e26ef6f1f1f4bdd49b0f5f2d89e01f26c7a77",
+  "candidates/d07-v2/src/g303_nibble_host.sv": "94300d1f04d6befcdc374e17897f60a7e36472cbb8e8a76c3d9cd08f304897e8",
+  "evidence/G5/g501-adversarial-seeded-2026-11-19/rtl/g303_nibble_host.sv": "5d9b29037c153e718d553506e7579ceac16d752f86402f229dcf5d8472181e10",
+  "docs/interfaces.md": "fce995ade0b95fd6f4be451c90ac5a6d2fa5d7d698165d4e3f5af46393976ad3",
+  "docs/g303-host-protocol-analysis-v0.1-draft.md": "10a2a57191f813f6cf1cc0e6cce391f85884b5b0e30c00b73aa2d7da5fb8789c",
+  "docs/g303-results-v1.0-draft.md": "92e26799c497ee64da2c09ec5a7e2a1afbf12bf4a63cc4d5376fda6c6bfad61d",
+  "evidence/G3/g303-2026-11-12/common/build_cases.py": "715e9db4e5d480e34bea81f65d54f9ab84bf4925b4fb818e5a9810631637fb5a",
+  "evidence/G3/g305-end-to-end-2026-11-15/tb/build_scenarios.py": "299503138952e9b76882ab0846a06ebbd8bb2d491286ee43f8a10f6ce9cb6350",
+  "evidence/G3/g305-end-to-end-2026-11-15/report.md": "bc4d215146ba6e1004b71ada9fcd504efdc11047889b772c983767afeac5f9eb",
+  "evidence/G5/g503-cdc-2026-11-21/discover-clock-field/report.md": "d1a457f7cbc77b705993ca793561bca84e1dc264524e8c153033bf534b87942a",
+  "evidence/G5/g503-cdc-2026-11-21/discover-clock-field/independent-review.md": "00a6cfe93efa357faffb072d7f24e5e6c6898a387c3463601ee4fb887acf38f0",
+  "evidence/G5/g503-cdc-2026-11-21/discover-clock-field/result.json": "2e8736c1bf71c164150cec59fce6f876b6b0b6a52536006462562afd9aa25249",
+  "evidence/G5/g503-cdc-2026-11-21/d07-v2-wire-compatibility/lenfix-deferred-read-rx-audit-2026-12-09.md": "c0da8ea6202f4852350d6ca56f5f9593308772b0660908d19093f9afed00d549"
+ },
+ "findings": {
+  "off_spec_fields": [
+   "nominal_clock_hz (both B17 and LEN-fixed captures)"
+  ],
+  "b17_clock_hz": 20041728,
+  "len_fixed_clock_hz": 20041728,
+  "specified_clock_hz": 20000000,
+  "error_ppm": 2086.4,
+  "provenance": "hard-coded host RTL literal, inherited B17 -> D07-v2 candidate; G3.03 B4 intent was 20 MHz; no repo-approved exception found",
+  "consumer_scan": "no repo host tool validates the spec value or uses the field for timing; legacy G3.03/G3.05 oracles are DUT-matched (build_cases.py:19, build_scenarios.py:44, g305 report.md:129); documented host model uses spec 20 MHz (g303-host-protocol-analysis lines 63-82)",
+  "disposition": "isolated metadata defect, not a capability-level mismatch; saved 3/3 byte verdict valid in scope; deferred READ_RX remains NOT ADJUDICATED; B17 unchanged",
+  "corrected_len_fixed_frame": {
+   "body": "80 18 00 01 28 c1 01 00 01 10 10 18 00 2d 31 01 80 84 1e 00 f0 55 00 00 01 00",
+   "crc": "0x00e0",
+   "trailer": "e0 00"
+  }
+ },
+ "delegation_disclosure": "sub-54821cbf (g503-discover-consumer-review) exited without reply due to provider usage-limit park; consumer scan completed inline under the same read-only bounds."
+}
