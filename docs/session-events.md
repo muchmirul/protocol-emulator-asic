@@ -3373,3 +3373,7 @@ New G5.05 artifact: corrected PS/2 static rework (records-only + model-level, un
 ## 2026-12-09 — G5-20261209-g505-poststate-records-update
 
 Records-only: appended Addendum 1 (dated, tip `ab167bf`) to the owner decision checklist (item 4 now: PS/2 statically qualified; remaining action = owner ratification per G4.07-D5) and to the G5.07 closure-readiness gap analysis (clause 2 still BLOCKED; block nature changed to "ratification of a statically qualified candidate"). Original snapshot text preserved in both; G5.07 receipt left unmodified (immutable point-in-time snapshot). Verification pass unchanged: tip `ab167bf`, 37 jobs zero in flight, maintainers dormant. No gate or status change. Same turn, run-state memories refreshed (readback-verified): local v3 → v4, global v28 → v29, both pinned to settled tip `54b8914` with the PS/2 static-qualification state.
+
+## 2026-12-09 — G5-20261209-ps2-corrected-review (in-flight)
+
+Independent delegated review of the PS/2 corrected static study started (reviewer `ps2-corrected-review` / `sub-77484126`, read-only + model-level bounds, no HDL/MCP/hardware/gate changes). Outcome entry to follow.
