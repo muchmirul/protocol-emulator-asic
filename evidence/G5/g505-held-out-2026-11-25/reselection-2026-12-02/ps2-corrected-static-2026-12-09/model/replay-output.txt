@@ -1,0 +1,36 @@
+### PS/2 CORRECTED static study - B17 tick-level model replay (model-level, not HDL) ###
+
+===== A' device->host (byte 0xFA, DEVICE clocks) =====  ticks=15954  (797.6 us)
+  B17 fault=None done=1 F=1 rx_mem=[250]
+  CLK falls: 11  fall->fall (us): [62.5, 62.5, 62.5, 62.5, 62.5, 62.5, 62.5, 62.5, 62.5, 45.1]  min=45.1 max=62.5
+  DUT CLK drive ticks: 3000
+
+===== B' host->device (byte 0xFF, DEVICE clocks, stop+ACK verified) =====  ticks=13404  (670.1 us)
+  B17 fault=None done=1 F=0 rx_mem=[]
+  CLK falls: 11  fall->fall (us): [62.5, 62.5, 62.5, 62.5, 62.5, 62.5, 62.5, 62.5, 62.5, 62.5]  min=62.5 max=62.5
+  DUT CLK drive ticks: 0
+
+===== ASSERTIONS =====
+  [PASS] A': frozen start-policy (L83-84) accepts the config  
+  [PASS] A': clean END (no fault)  fault=None done=1
+  [PASS] A': device clocked exactly 10 cells (8 data + parity + stop)  nrising=10
+  [PASS] A': DUT never drives CLK while the device drives it  
+  [PASS] A': start framing witnessed (clean run reached the data cells)  
+  [PASS] A': stop framing - device released DATA before the stop cell; DUT WAIT(DATA High) passed  
+  [PASS] A': odd parity of 0xFA == 1 (peer) and DUT F==1 (parity branch taken)  parity=1 F=1
+  [PASS] A': correct data 0xFA in rx_mem  rx_mem=['0xfa']
+  [PASS] A': ACK is a real transaction - device sampled host DATA Low at the falling edge  ack_value=0
+  [PASS] A': host ACK pulse 100-200 us (150 us)  ack_dur=149.9850015 us
+  [PASS] A': data clock 10-16.7 kHz (60-100 us intervals)  min=62.5 max=62.5
+  [PASS] B': frozen start-policy (L83-84) accepts the corrected config (gap 3)  initial_value=0x00, initial_oe=0x02 (DATA driven Low = implicit start)
+  [PASS] B': clean END (no fault)  fault=None done=1
+  [PASS] B': device clocked 11 edges (10 data/parity/stop + 1 ACK) (gap 2)  got 11
+  [PASS] B': framing - device witnessed start + stop High  
+  [PASS] B': odd parity of 0xFF checked by device  parity_ok=True
+  [PASS] B': correct data 0xFF received by device  recv=0xff
+  [PASS] B': clock-qualified ACK - DUT sampled DATA Low on the ACK cell (F==0) and END  F=0
+  [PASS] B': DUT never drives CLK (device owns the clock)  b_oe0_ticks=0
+  [PASS] B': clock 10-16.7 kHz (60-100 us intervals)  min=62.5 max=62.5
+  [PASS] A'+B': no open-drain policy fault (release = oe off, Low pulls only)  no PolicyFault raised
+
+  OVERALL: ALL PASS
