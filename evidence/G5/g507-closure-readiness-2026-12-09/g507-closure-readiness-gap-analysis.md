@@ -85,3 +85,20 @@ that the eventual G5.07 review does not have to rediscover it.
   (Engineering Work Packages, `collection://7ad58721-c149-4291-a23b-aeecb6cf597d`);
   G5.07 page `3f8c71b601838187bbcff9dbc67345b2` (Backlog at fetch).
 - Evidence basis repo tip at analysis time: `2c34bd1`.
+
+---
+
+## Addendum 1 (2026-12-09, tip `ab167bf`)
+
+Clause 2 status update (superseded claim: "no qualified held-out candidate
+exists"). As of 2026-12-09 PS/2 was triaged (`4ac039e`) and its corrected
+static rework completed (`ab167bf`,
+`evidence/G5/g505-held-out-2026-11-25/reselection-2026-12-02/ps2-corrected-static-2026-12-09/`,
+replay ALL PASS 21/21, rc=0): PS/2 is now a statically qualified (model-level,
+source-conformant in both directions) held-out candidate. Clause 2 remains
+**BLOCKED** — G5.05 is not complete: owner ratification of the PS/2 selection
+(G4.07-D5) is still pending, and HDL/native execution of the corrected images
+requires separate authorization — but the nature of the block changed from
+"no qualified candidate" to "ratification of a statically qualified
+candidate". Clause 1 is unchanged (G5.06 acceptance still pending; the
+non-passing-Must-evidence caveat still applies). Clauses 3–4 unchanged.

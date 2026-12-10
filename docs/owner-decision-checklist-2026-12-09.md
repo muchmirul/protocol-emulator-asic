@@ -50,3 +50,23 @@ options, and what the decision unblocks. No item here grants itself authority.
 **Dependency order (for planning):** 3 (route) → 1 (route or job grant) → G5.03
 closure input → 5 (G5.06 acceptance) → 4 (held-out) → G5.07 → 8 (G6/G7). Item 2
 can land any time before the next G5.03 wire evidence is taken.
+
+---
+
+## Addendum 1 (2026-12-09, tip `ab167bf`)
+
+Item 4's state changed this date (superseded claim: "no qualified held-out
+candidate exists"). PS/2 was triaged (commit `4ac039e`) and its corrected
+static rework completed (commit `ab167bf`,
+`evidence/G5/g505-held-out-2026-11-25/reselection-2026-12-02/ps2-corrected-static-2026-12-09/`):
+all three 2026-12-03 advisor gaps fixed (device-clocking A' with a real host
+ACK transaction; full 11-edge device clock in B' incl. stop=release and the
+clock-qualified ACK; gap 3 confirmed a report error — corrected initial config
+passes the frozen start-policy) and the tick-level B17 model replay passes
+21/21 (rc=0). PS/2 is now a **statically qualified** (model-level,
+source-conformant) held-out candidate. The owner action remaining for item 4
+is **ratification of the PS/2 selection** (G4.07-D5); HDL/native execution of
+the corrected images remains a separate authorization. Items 1, 2, 3, 5–8 are
+unchanged as of this addendum. Verification at addendum time: tip `ab167bf`,
+37 pi-durateam jobs (25 verified / 10 blocked / 2 cancelled, zero in flight),
+designated maintainer sessions still inactive.
