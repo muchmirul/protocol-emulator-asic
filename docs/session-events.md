@@ -3349,3 +3349,7 @@ Read-only G5.07 closure-readiness gap analysis added (`evidence/G5/g507-closure-
 ## 2026-12-09 — G5-20261209-g506-delta-discover-audit-addendum
 
 Append-only addendum added to the G5.06 requirement-to-evidence delta recording the postdating DISCOVER capability-field audit (`4ab8290`): 11/12 §5 fields exact on both saved replies; `nominal_clock_hz` +2,086.4 ppm on both (hard-coded host literal, B17-inherited, no consumer dependency); isolated metadata defect. No row dispositions change; saved-3/3 scope statement preserved with the disclosed field exception; `83c29e6` future-PASS disclosure requirement restated. No gate or grant change.
+
+## 2026-12-09 — G5-20261209-owner-decision-checklist
+
+New records-only artifact `docs/owner-decision-checklist-2026-12-09.md`: the eight authorization-held owner decisions in one dated list (83c29e6 grant, DISCOVER correction, maintainer route, G5.05 held-out, G5.06 acceptance, G5.01 acceptance, waiver clarification, G6/G7 grants), each with options and unblocked work, plus a dependency order. Snapshot at tip 3776062; grants no authority. No gate or grant change.
