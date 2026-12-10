@@ -3333,3 +3333,7 @@ Read-only recheck of pi-durateam after the provider reset: 37 jobs listed, none 
 ## 2026-12-09 — G5-20261209-global-runstate-memory-v27
 
 Updated the global run-state memory `asic-qwen-gapA-inprogress-gapC-complete-runstate` v26 → v27: added the DISCOVER capability-field audit verdict (`4ab8290`, isolated metadata defect, +2,086.4 ppm, hard-coded host RTL literal), the pi-durateam recovery-options readback (resume preserves budgets; amend invalidates verification; clean path is a new authorized job or authorized amend), and the three failed maintainer send attempts (harness-side delivery block). Verified on disk at `/home/dev/.prime/agent/harness/harness_state.json` (16/16 content checks); the harness readback API briefly served the stale v26 (readback lag, same pattern as earlier local readback repairs). No engineering, gate or grant change.
+
+## 2026-12-09 — G5-20261209-notion-tracker-consistency-sweep
+
+Read-only sweep of both Notion tracker data sources (8 stage rows, 56 task rows): all G5/G6/G7 task statuses consistent with local records (G5.03 In progress, G5.05 Blocked, G5.01–G5.02/G5.04–G5.07 and all G6/G7 tasks Backlog). G5 stage row now reads `In review` (last locally recorded read: `Planned`/`NOT REVIEWED` on 2026-11-21 — dated snapshot preserved; no pass implied, no permission granted). G6/G7 stages Planned; G3 In review. No property writes, no gate or grant change.
