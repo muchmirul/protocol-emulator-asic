@@ -3377,3 +3377,7 @@ Records-only: appended Addendum 1 (dated, tip `ab167bf`) to the owner decision c
 ## 2026-12-09 — G5-20261209-ps2-corrected-review (in-flight)
 
 Independent delegated review of the PS/2 corrected static study started (reviewer `ps2-corrected-review` / `sub-77484126`, read-only + model-level bounds, no HDL/MCP/hardware/gate changes). Outcome entry to follow.
+
+## 2026-12-09 — G5-20261209-ps2-corrected-review-outcome
+
+Independent review of the PS/2 corrected static study complete: ACCEPT-WITH-NOTES (8 PASS, 0 FAIL, 4 NOTE on items 1/5/6/7 — all narrative/hygiene, no engineering result changed). Reviewer verified integrity, assembler acceptance, model faithfulness, replay reproducibility, protocol conformance, frozen inputs, assertion substance, non-claims. Parent independently recomputed NOTE 6a (original B config faults clause 2 only) and NOTE 5a/1a attributions. Report and receipt left unmodified; corrections recorded in this entry + the review document; report.md.sha256 sidecar added. Review files committed. G5.05: PS/2 statically qualified and now independently reviewed; owner ratification (G4.07-D5) remains the next step.
