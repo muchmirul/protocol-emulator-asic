@@ -3393,3 +3393,7 @@ Local harness refinement requested: prompt addendum — use `edit.run` (not `xap
 ## 2026-12-09 — G5-20261209-standing-verification-pass-memory
 
 Local memory `asic_qwen_standing_verification_pass` v1 created (readback verified) codifying the standing wake-verification pass (repo tip, maintainer roster, pi job counts, Notion owner-input scan; unchanged → no new records; owner input → record first, act within the grant). Verification pass itself found no changes (tip `54ec9db`, maintainers dormant, 37 jobs 25/10/2, G5.05 `Blocked`). Records/harness-only.
+
+## 2026-12-10 — G5-20261210-session-compaction-603e3199
+
+Observed compaction `603e3199` at `2026-12-10T07:09:16.575Z` UTC from the exposed session event (33,156-character summary). Immediately before it: the `[python-state]` kernel enumeration and repeated unchanged standing-verification passes (tip `c7d2b03`, tracked tree clean; maintainers dormant; 37 jobs 25 verified / 10 blocked / 2 cancelled, zero in flight; Progression ends at our last entry; G5.05 `Blocked`; no refinement pending). No new engineering verdict or grant follows from compaction; post-compaction context is 89,641 tokens (17.9% of the 500K window), nothing scheduled. All forward work remains authorization-held.
