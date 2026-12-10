@@ -3389,3 +3389,7 @@ Navigation sync: PROJECT_CONTEXT.md + PROGRESS.md current-checkpoint sections up
 ## 2026-12-09 — G5-20261209-harness-refinement-request (in-flight)
 
 Local harness refinement requested: prompt addendum — use `edit.run` (not `xappend`) when extending/correcting the last line of an already-appended journal entry; fresh variable names for new journal text. Rationale: two duplicate-line incidents on 2026-12-09 (both reverted before commit). Outcome: the refinement notification claimed creation of local prompt `journal-entry-editing-discipline`, but the persisted state did not reflect it (entry and refinement event absent from readback, both scopes); repaired via direct `harness.create_prompt_note` (local, v1) — readback verified, content exact. Harness-state refinement history still lacks the event (recorded limitation). Records/harness-only; no gate or status change.
+
+## 2026-12-09 — G5-20261209-standing-verification-pass-memory
+
+Local memory `asic_qwen_standing_verification_pass` v1 created (readback verified) codifying the standing wake-verification pass (repo tip, maintainer roster, pi job counts, Notion owner-input scan; unchanged → no new records; owner input → record first, act within the grant). Verification pass itself found no changes (tip `54ec9db`, maintainers dormant, 37 jobs 25/10/2, G5.05 `Blocked`). Records/harness-only.
