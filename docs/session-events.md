@@ -3357,3 +3357,7 @@ New records-only artifact `docs/owner-decision-checklist-2026-12-09.md`: the eig
 ## 2026-12-09 — G5-20261209-local-navigation-sync
 
 Local navigation sync: PROJECT_CONTEXT.md and PROGRESS.md top checkpoint sections updated with one dated Records checkpoint bullet (tip 915cb27) covering the five post-delta records-only turns (delta DISCOVER addendum, G5.07 gap analysis, tracker sweep, 83c29e6 readiness recheck, owner decision checklist). Existing text preserved. No gate or grant change.
+
+## 2026-12-09 — G5-20261209-global-runstate-memory-v28
+
+Global run-state memory v27 → v28: checkpoint line refreshed from stale `5c39062` to settled tip `5864a7e` with pointer to the six post-delta records-only commits; all other content preserved (verified still accurate). Readback verified. No gate or grant change.
