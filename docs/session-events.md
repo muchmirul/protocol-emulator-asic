@@ -3361,3 +3361,7 @@ Local navigation sync: PROJECT_CONTEXT.md and PROGRESS.md top checkpoint section
 ## 2026-12-09 — G5-20261209-global-runstate-memory-v28
 
 Global run-state memory v27 → v28: checkpoint line refreshed from stale `5c39062` to settled tip `5864a7e` with pointer to the six post-delta records-only commits; all other content preserved (verified still accurate). Readback verified. No gate or grant change.
+
+## 2026-12-09 — G5-20261209-g505-ps2-gap-triage
+
+New records-only G5.05 artifact: four-candidate status consolidation (1-Wire/Microwire/JTAG qualified-negative or excluded; PS/2 qualified-not-approved) plus triage of the three advisor gaps against the pinned ps2-gpio.c (TX: stop = release on a clocked edge; ACK = clocked bit → 11 device-clocked edges; RX: device clocks the frame, host drives only the ACK pulse) and frozen B17 g2_c128.sv (sha256 1ff81bd5… verified on-disk; start_policy_bad L83–84). All three gaps fixable paper-only (A ≈15–16 rows WAIT-based clock-following; B ≈15 rows with clock-qualified ACK; gap 3 = report error, model already used the conformant initial setup). PS/2 is the only remaining viable candidate; owner decision points recorded (corrected rework authorization, selection ratification, or stretch/redefinition/waiver). No gate or status change.
