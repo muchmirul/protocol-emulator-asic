@@ -3337,3 +3337,7 @@ Updated the global run-state memory `asic-qwen-gapA-inprogress-gapC-complete-run
 ## 2026-12-09 — G5-20261209-notion-tracker-consistency-sweep
 
 Read-only sweep of both Notion tracker data sources (8 stage rows, 56 task rows): all G5/G6/G7 task statuses consistent with local records (G5.03 In progress, G5.05 Blocked, G5.01–G5.02/G5.04–G5.07 and all G6/G7 tasks Backlog). G5 stage row now reads `In review` (last locally recorded read: `Planned`/`NOT REVIEWED` on 2026-11-21 — dated snapshot preserved; no pass implied, no permission granted). G6/G7 stages Planned; G3 In review. No property writes, no gate or grant change.
+
+## 2026-12-09 — G5-20261209-boundary-attempt-readiness-recheck
+
+Read-only recheck: frozen `83c29e6` boundary package verified at tip `915f13f` — 12/12 pins match `inputs.sha256`, both shell scripts pass `bash -n`, attempt directory absent. pi-durateam: 37 jobs (25 verified / 10 blocked / 2 cancelled), zero in flight, `9f187c30` still blocked rev 1554 (3/3 corrections, `resolve_blocker`). chipsim: 0.3.0, fixture root only, no ASIC-root override. Package execution-ready; execution authorization-held. No gate or grant change.
