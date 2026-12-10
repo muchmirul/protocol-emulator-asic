@@ -3353,3 +3353,7 @@ Append-only addendum added to the G5.06 requirement-to-evidence delta recording 
 ## 2026-12-09 — G5-20261209-owner-decision-checklist
 
 New records-only artifact `docs/owner-decision-checklist-2026-12-09.md`: the eight authorization-held owner decisions in one dated list (83c29e6 grant, DISCOVER correction, maintainer route, G5.05 held-out, G5.06 acceptance, G5.01 acceptance, waiver clarification, G6/G7 grants), each with options and unblocked work, plus a dependency order. Snapshot at tip 3776062; grants no authority. No gate or grant change.
+
+## 2026-12-09 — G5-20261209-local-navigation-sync
+
+Local navigation sync: PROJECT_CONTEXT.md and PROGRESS.md top checkpoint sections updated with one dated Records checkpoint bullet (tip 915cb27) covering the five post-delta records-only turns (delta DISCOVER addendum, G5.07 gap analysis, tracker sweep, 83c29e6 readiness recheck, owner decision checklist). Existing text preserved. No gate or grant change.
