@@ -92,3 +92,33 @@ complete evidence is a FAIL; incomplete or ambiguous evidence is NOT
 ADJUDICATED. Keep source-derived failures labeled at their own scope; do not
 invent a measured byte, pad transition or observed STATUS. Do not change target,
 contracts, gates or execution authority in order to fill this matrix.
+
+## Addendum 2026-12-09 (postdating this delta) — DISCOVER capability-field audit `4ab8290`
+
+**Reason:** the G5.03 DISCOVER capability-field audit (commit `4ab8290`, report
+`evidence/G5/g503-cdc-2026-11-21/discover-clock-field/capability-field-audit-2026-12-09.md`,
+SHA-256 `7910d08f8f2ec1d890a407740d11302ec73327af6a51f63bae6aa17b27e8d322`) postdates this delta and is not reflected in any row. This
+addendum records it in the matrix; it appends, it does not supersede — the
+existing rows and their dispositions are unchanged.
+
+**New evidence:** both saved DISCOVER replies (B17 frame 0, LEN 0x17, CRC
+`5a17`; LEN-fixed candidate, LEN 0x18, CRC `9fd8`) decode against §5 with **11
+of 12 capability fields matching exactly**; only `nominal_clock_hz` is off spec
+on both — bytes `00 d0 31 01` = **20,041,728 Hz** vs the §5 **20,000,000 Hz**
+(`00 2d 31 01`), **+2,086.4 ppm**. Provenance: hard-coded host RTL literal
+(`candidates/d07-v2/src/g303_nibble_host.sv:276`, byte `8'hD0`), inherited from
+frozen B17 (`evidence/G5/g501-adversarial-seeded-2026-11-19/rtl/g303_nibble_host.sv`);
+G3.03 B4 intent was "clock 16 → 20 MHz"; no repository-approved exception found.
+Consumer scan: no repository host tool validates the spec value or uses the
+field for timing; legacy G3.03/G3.05 oracles are DUT-matched. **Disposition:
+isolated metadata defect, not a capability-level mismatch.** B17 unchanged.
+
+**Row impact:** none of the 28 row dispositions change. The LEN-fixed row's
+saved-3/3 statement remains valid in its stated scope (frame
+shape/opcode/LEN/STATUS/CRC) and now also carries this disclosed field
+exception. REQ-014 remains "B17 diagnostic and pre-LEN framing negatives; exact
+LEN-fixed partial"; successful exact-LEN READ_RX remains NOT ADJUDICATED. Any
+future PASS of the frozen `83c29e6` boundary card must disclose this field (the
+audit's correction checklist — `8'hD0` → `8'h2D`, recomputed DISCOVER CRC with
+trailer `e0 00`, LEN 18 / 28 wire bytes / all other fields byte-identical — is
+on record and is candidate-only, requiring its own grant).

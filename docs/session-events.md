@@ -3345,3 +3345,7 @@ Read-only recheck: frozen `83c29e6` boundary package verified at tip `915f13f` �
 ## 2026-12-09 — G5-20261209-g507-closure-readiness-gap-analysis
 
 Read-only G5.07 closure-readiness gap analysis added (`evidence/G5/g507-closure-readiness-2026-12-09/`). Live G5.07 acceptance mapped clause-by-clause: (1) required-evidence review BLOCKED on G5.06 acceptance + non-passing Must rows; (2) held-out-vs-freeze check BLOCKED on G5.05 (no qualified held-out); (3) unknown/conditional disclosure READY (inventory cited); (4) exact-version handoff PARTIAL (G6.01/G6.05/Gap 4/Gap 5 handoffs pinned; G5.07 output artifacts unauthored; D07-v2 uninstalled). G5.07 not startable under current grants; authorization-held set: G5.06 acceptance, G5.05 held-out, `83c29e6` grant, G5.01 acceptance. No gate or grant change.
+
+## 2026-12-09 — G5-20261209-g506-delta-discover-audit-addendum
+
+Append-only addendum added to the G5.06 requirement-to-evidence delta recording the postdating DISCOVER capability-field audit (`4ab8290`): 11/12 §5 fields exact on both saved replies; `nominal_clock_hz` +2,086.4 ppm on both (hard-coded host literal, B17-inherited, no consumer dependency); isolated metadata defect. No row dispositions change; saved-3/3 scope statement preserved with the disclosed field exception; `83c29e6` future-PASS disclosure requirement restated. No gate or grant change.
