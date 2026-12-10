@@ -3385,3 +3385,7 @@ Independent review of the PS/2 corrected static study complete: ACCEPT-WITH-NOTE
 ## 2026-12-09 — G5-20261209-navigation-sync-ps2
 
 Navigation sync: PROJECT_CONTEXT.md + PROGRESS.md current-checkpoint sections updated with the G5.05 PS/2 record (triage `4ac039e`, corrected rework `ab167bf` replay 21/21, independent review `b12cee4` ACCEPT-WITH-NOTES) and the Scope line now reflects PS/2 as the statically qualified + reviewed held-out candidate (owner ratification pending). History preserved. No gate or status change.
+
+## 2026-12-09 — G5-20261209-harness-refinement-request (in-flight)
+
+Local harness refinement requested: prompt addendum — use `edit.run` (not `xappend`) when extending/correcting the last line of an already-appended journal entry; fresh variable names for new journal text. Rationale: two duplicate-line incidents on 2026-12-09 (both reverted before commit). Outcome entry to follow.
