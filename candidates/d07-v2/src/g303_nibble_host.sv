@@ -271,9 +271,13 @@ module g303_nibble_host #(parameter integer IMAGE_BYTES=256)(
       d_len = 5'd23;
       // result bytes [0..22]: wire_rev, arch LE, fmt, cap LE, tx, rx, maxp,
       // clock LE(4), watchdog LE(4), short_wait LE(2), host_gap LE(4)
+      // 2026-12-10 D-20261210 item 6 (candidate-only grant): clock literal 8'hD0 -> 8'h2D
+      // so nominal_clock_hz [10:13] = 00 2d 31 01 (20,000,000), per
+      // evidence/G5/g503-cdc-2026-11-21/discover-clock-field/capability-field-audit-2026-12-09.md.
+      // B17 untouched. Pre-correction captures advertised 00 d0 31 01 (20,041,728).
       d_result = {8'h00, 8'h01, 8'h00, 8'h00, 8'h55, 8'hF0,
                   8'h00, 8'h1E, 8'h84, 8'h80,
-                  8'h01, 8'h31, 8'hD0, 8'h00,
+                  8'h01, 8'h31, 8'h2D, 8'h00,
                   8'h18, 8'h10, 8'h10,
                   8'h01, 8'h00,
                   8'h01, 8'hC1, 8'h28, 8'h01};
