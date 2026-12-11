@@ -4933,3 +4933,21 @@ In-flight: pi-durateam regular job submission next (requestId `g503-discover-ree
 ## 2026-12-11 — harness event: auto-refinement (a8689f75 recovery path) — not applied
 
 An [auto-refinement] request (create local memory `asic-qwen-a8689f75-reemit-recovery-resume-path`) ran at the end of the provider-watch turn. Readback (heartbeat run #5, 2026-12-11): memory NOT present in local harness state; existing entries unchanged — refinement not reflected (consistent with the known non-reflection pattern; no regression observed, no repair triggered). The recovery path itself remains fully specified by the active heartbeat `cad5066f` instruction and the in-flight work-log entry, so no capability is lost. Provider still down; job `a8689f75` retained blocked; one-shot unspent.
+
+## 2026-12-11 — G6-20261211-worker-model-investigation-and-provider-recovery
+
+Owner question: "why we use inkling and not using qwen mtp?" — investigation (read-only):
+
+- **Worker model is not a job-level option.** `job_submit` briefs carry no model field (verified: job `a8689f75` body in the helper's supervisor.sqlite has no model key). The delegate worker inherits pi's machine default because `PI_DELEGATE_MODEL` is unset in `/home/dev/.local/state/pi-durable-helper/service.env`.
+- **Pi global config** (`~/.pi/agent/settings.json`): `defaultProvider: llama-cpp`, `defaultModel: inkling-2-mini`, `defaultThinkingLevel: high` — this is why every pi-durateam worker (and new interactive pi sessions) defaults to `llama-cpp/inkling-2-mini`.
+- **Provider architecture:** the `llama-cpp` provider in `~/.pi/agent/models.json` points at `http://127.0.0.1:8080/v1` — an **ssh tunnel to a remote inference box** (ssh pid on 8080). Local `ps aux | grep llama` is blind to this; the correct recovery indicator is `GET /v1/models` with the configured key. The cancelled heartbeat's `ps`-based check was the wrong indicator for this architecture.
+- **Registered models (7):** `local` / `local-uncensored` (Qwen3.8 27B), `MTP_qwen38` / `MTP_qwen38_uncensored` (Qwen3.8 27B MTP), `MTP_orcasaq` / `orcasaq-2-cyber-27b`, `inkling-2-mini`.
+- **Provider RECOVERED:** `GET /v1/models` now returns 8 running models: `DFLASH_orcanano, MTP_orcasaq, MTP_qwen38, MTP_qwen38_uncensored, inkling-2-mini, inkling-pi, orcanano, orcasaq-2-cyber-27b`. The 08:21 `model name=inkling-2-mini is not running` 400 was a transient outage, now cleared. Blocked job `a8689f75` is resumable; the one-shot is still unspent.
+- **Heartbook correction of record:** heartbeat `cad5066f` (10-min provider watch) was cancelled at 2026-12-11T10:14:49Z (by owner or harness; not by the agent).
+- **Goal state:** goal `c8c997f4` is `status: error` (since 2026-12-11T06:15Z), terminal; no automatic continuation; replacement requires an owner request (not yet given).
+
+Owner direction (in-channel): save all progress to repo + Notion first, before further action.
+
+**Pending owner decisions (no action taken yet):**
+1. Switch pi-durateam delegate model: set `PI_DELEGATE_MODEL=llama-cpp/MTP_qwen38` in the helper `service.env` (delegate-only; does not change interactive pi defaults or this session; requires helper restart; no job in flight, nothing lost).
+2. Resume blocked job `a8689f75` (one-shot unspent): now on the current default (`inkling-2-mini`, running), or after decision 1 so the worker runs on `MTP_qwen38`. Recommendation given in-channel: switch first, then resume.
