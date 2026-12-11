@@ -3437,3 +3437,11 @@ Harness event: `[python-state-restored]` on this wake — the Python kernel stat
 ## 2026-12-10 — G5-20261210-auto-refinement-postaudit-refresh (in-flight)
 
 New `[auto-refinement]` received with this wake: refresh the two local run-state memories to the post-audit tip (`affe6bd`), recording the completed records-consistency audit and the stale `49eb70e` auto-refinement; also targets `local:asic-qwen-g505-ds18b20-preflight-state`, which is **absent from the current local state** (update may create it or no-op). Purpose: runstate continuity after the audit and kernel restoration. Checkpoint at request: tip `affe6bd`, runstate local v7 / global v31 pinned to `cf7079d`. Outcome pending the refinement notification; readback will verify on the next wake. Records/harness-only; no gate, grant or execution change.
+
+## 2026-12-11 — G5-20261211-session-compaction-4d4be7b4
+
+Session compaction `4d4be7b4-5972-4263-b381-1df14a941865` (2026-12-11T06:12:55.202Z) — detected via the session log (`01a20af1-a7e9-7366-8269-12f2ab23d644.jsonl`, `type:"compaction"` line 63858) and the `[python-state]` kernel-persistence notice. Python kernel persisted through the compaction (variables/helpers retained). Harness state readback verified after the event: local runstate v7 (checkpoint `cf7079d`), global runstate v31, 15 global + 4 local memories, 2 local prompt notes — all intact. Bookkeeping only; no engineering result, authorization or gate change.
+
+## 2026-12-11 — G5-20261210-auto-refinement-postaudit-refresh (outcome)
+
+Outcome of the in-flight post-audit `[auto-refinement]` (proposed: refresh local runstate to `affe6bd` + target `local:asic-qwen-g505-ds18b20-preflight-state`): **not applied** — readback at this wake shows local runstate still v7 (checkpoint `cf7079d`), global v31, the g505 preflight-state memory was not created, and no refinement event was persisted locally or globally. This is the second consecutive auto-refinement in this session whose result is not reflected in the harness state readback (first: the stale `49eb70e` refresh). Pattern recorded as a repeated observation; the run-state memories remain correct at v7/v31 (pinned to `cf7079d`), so no repair is needed. Records/harness-only; no gate, grant or execution change.
