@@ -4899,3 +4899,20 @@ Findings:
 - **Historical gap found and corrected:** three 2026-12-03 session compactions (`736f8b18-81d1-4743-9593-fe181198732a` 04:16:42.178Z; `aa4afeeb-8091-422e-ae5f-62422ba70657` 04:58:28.809Z; `5828a610-75f0-4eae-abe6-16cf11a609ab` 06:18:56.237Z) were recorded in session-events + Progression at the time but never mirrored to the EVJ (the canonical event journal, in place since the 2026-11-17 retrospective). Corrected by appending EVJ backfill entry `G5-20261210-evj-backfill-20261203-compactions` (append-only; prior entries untouched; local record in session-events).
 - **Engineering claims re-verified on disk (tip `b245283`, tracked tree clean):** attempt dir `runs/g503-lenfix-wire-boundary-2026-12-09/` 21 files (18 manifest + 2 receipts + manifest); host sha `89adb9de0a4b…` (clock-corrected); G5.01 evidence package present (55 lines); G5.05 and G5.06 Notion pages both read back `"Status":"Done"`.
 - **In-flight harness event:** the `[auto-refinement]` request for this turn (runstate + G5.05 memory refresh) proposes tip `49eb70e`, which is stale — current tip is `b245283` and the runstate memories are already local v7 / global v31 pinned to `cf7079d`. Recorded as in-flight; outcome to be appended when the notification is visible (expected regression to be repaired on the next wake if applied). Records/harness-only; no gate, grant or execution change.
+
+## 2026-12-11 — G5-20261211-owner-decision + G5.01 acceptance (A) + G5.07 closure record
+
+Owner decision D-20261211 (in-channel 2026-12-11, "ok, i approve implement all of it"), covering the recommended list of 2026-12-11:
+- **G5.01: option A** — accept, with the 14 unrecovered first-run waveforms labeled unavailable (limitation, not mismatch).
+- **G5.07 closure authoring: go.**
+- **G6 execution: granted** — new pi-durateam regular job after G5.07 closes.
+- **DISCOVER re-emit (post clock-fix): granted** — bounded one-shot, `83c29e6` pattern.
+- **D07-v2 install: folded into the G6 grant** (materializes REQ-020 installed evidence).
+- **G7 release: remains held** until G6 results; release acceptance stays with the owner.
+
+G5.07 closure output authored (records-only, no HDL/simulation/execution/install/release):
+- Record: `evidence/G5/g507-closure-2026-12-11/g507-closure-record-2026-12-11.md` (+ `receipt.json`, basis tip `f34082b`).
+- Contents: clause-by-clause satisfaction of the live G5.07 acceptance (all four clauses SATISFIED); G5 review record per substage (G5.01 accepted A; G5.02 accepted within scope; G5.03 complete incl. GA3 bundle `b914ec8`, T5 `eaeec81`, `83c29e6` PASS; G5.04 stage review closed with deferrals 2/4/5 as disclosures; G5.05 PS/2 ratified G4.07-D5, static 21/21, independent ACCEPT-WITH-NOTES `sub-77484126`; G5.06 delta accepted D-20261210); verification baseline (frozen B17 `57c21a7cb1eef068f5973191520fc33b270c0293`, frozen c128 core `1ff81bd5…`, D07-v2 core `c36a5bef…` / host `89adb9de…`, assembler `2a4aa29d…`, G4 freeze, attempt manifest; D07-v2 uninstalled → physical versions = frozen B17 + pinned candidate deltas); 8 qualified claims with qualifiers; full disclosure inventory (waivers 1/3, deferrals 2/4/5, G5.01 waveforms, DISCOVER clock fix pending re-emit, REQ-020/REQ-021, chipsim fixture-root limit, pi-durateam provider timeouts, Glasgow C3 reserved, tracker drift, harness auto-refinement observations).
+- Notion: G5.07 page entry `G5-20261211-g507-closure-record` appended; Status Backlog → **Review** (owner acceptance pending). Readback verified.
+
+Next: owner acceptance of the G5.07 record (one word), then G6 — job brief + launch (install + DISCOVER re-emit + execution), G7 held. No gate move beyond G5.07 → Review; no execution in this step.
