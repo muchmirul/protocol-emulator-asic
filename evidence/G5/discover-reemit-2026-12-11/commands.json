@@ -1,0 +1,58 @@
+{
+ "cwd": "/home/dev/protocol-emulator-asic-qwen",
+ "authorization": "D-20261211 (owner, in-channel 2026-12-11): DISCOVER re-emit granted \u2014 bounded one-shot, 83c29e6 pattern",
+ "run_directory": "runs/discover-reemit-2026-12-11",
+ "max_native_attempts": 1,
+ "argv": {
+  "runner": [
+   "bash",
+   "evidence/G5/discover-reemit-2026-12-11/run_once.sh"
+  ],
+  "supervisor_read_only": [
+   "bash",
+   "evidence/G5/discover-reemit-2026-12-11/review_receipts.sh"
+  ],
+  "compile": [
+   "timeout",
+   "--kill-after=2s",
+   "30s",
+   "iverilog",
+   "-g2012",
+   "-s",
+   "tb_lenfix_boundary",
+   "-o",
+   "runs/discover-reemit-2026-12-11/tb.vvp",
+   "evidence/G5/discover-reemit-2026-12-11/tb_lenfix_boundary.sv",
+   "candidates/d07-v2/src/tt_um_g3_c128_256.v",
+   "candidates/d07-v2/src/g303_nibble_host.sv",
+   "candidates/d07-v2/src/g2_c128.sv",
+   "candidates/d07-v2/src/g2_ac_pins.sv",
+   "candidates/d07-v2/src/g2_ac_scalar_decode.sv",
+   "candidates/d07-v2/src/g2_ac_serial_payload.sv",
+   "candidates/d07-v2/src/g2_record_fetch.sv"
+  ],
+  "simulation": [
+   "timeout",
+   "--kill-after=2s",
+   "30s",
+   "vvp",
+   "runs/discover-reemit-2026-12-11/tb.vvp",
+   "+wave=runs/discover-reemit-2026-12-11/pins.vcd"
+  ],
+  "adapter": [
+   "timeout",
+   "--kill-after=2s",
+   "30s",
+   "python3",
+   "-B",
+   "evidence/G5/discover-reemit-2026-12-11/check_reemit.py",
+   "runs/discover-reemit-2026-12-11/simulation.stdout"
+  ],
+  "offline_control_tests": [
+   "python3",
+   "-B",
+   "evidence/G5/discover-reemit-2026-12-11/test_reemit.py",
+   "-v"
+  ]
+ }
+}
