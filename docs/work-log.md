@@ -4916,3 +4916,16 @@ G5.07 closure output authored (records-only, no HDL/simulation/execution/install
 - Notion: G5.07 page entry `G5-20261211-g507-closure-record` appended; Status Backlog → **Review** (owner acceptance pending). Readback verified.
 
 Next: owner acceptance of the G5.07 record (one word), then G6 — job brief + launch (install + DISCOVER re-emit + execution), G7 held. No gate move beyond G5.07 → Review; no execution in this step. Memory refresh: local runstate v7→v8, global v31→v32, both pinned to 9786dd7 (readback to follow).
+
+## 2026-12-11 — G6-20261211-discover-reemit-in-flight
+
+Owner wake "continue to pursue goal" (2026-12-11). Standing verification pass first: tip unchanged, G5.07 still Review (no owner acceptance recorded), no new owner input, no new/in-flight pi jobs (41 jobs; `78399d2f` still blocked rev 1731). No project state change from the prior turn.
+
+Proceeding under the explicit D-20261211 grant line "DISCOVER re-emit (post clock fix): granted — bounded one-shot, 83c29e6 pattern" (independent of G5.07 acceptance, which continues to gate the D07-v2 install, full G6 execution and G7).
+
+**Re-emit one-shot package prepared and committed `2519b65`** (records-only so far; no simulation run yet):
+- `evidence/G5/discover-reemit-2026-12-11/`: `run-card.md` (frozen card, authorization D-20261211), `run_once.sh` (one-shot runner, mirrors 83c29e6 structure; reserves `runs/discover-reemit-2026-12-11`), `check_reemit.py` (superset checker: frozen 83c29e6 boundary verification + DISCOVER capability-field assertion, expected corrected frame `80 18 … 00 2d 31 01 … e0 00`), `review_receipts.sh` (read-only supervisor criterion), `commands.json`, `test_reemit.py` (offline controls), `inputs.sha256` (13 pins; host now `89adb9de…`), `tb_lenfix_boundary.sv` (byte-identical copy of the frozen bench, `cb50be2f…`).
+- Offline qualification (no simulator): pins 13/13 OK; negative control — saved pre-fix frame FAILs exactly on `nominal_clock_hz` (wire `00 d0 31 01`); positive control — corrected frame PASSes (crc `00e0`, 20,000,000 Hz); inherited structural controls pass (test rc=0).
+- Expected corrected DISCOVER frame (offline-predicted, CRC-verified): `80 18 00 01 28 c1 01 00 01 10 10 18 00 2d 31 01 80 84 1e 00 f0 55 00 00 01 00 e0 00`.
+
+In-flight: pi-durateam regular job submission next (requestId `g503-discover-reemit-20261211`; kind coding; tools read/grep/find/ls/edit; authorizedActions read/edit/execute; single supervisor read-only criterion). Runner invoked exactly once by the worker; attempt dir fresh. On completion: verify attempt artifacts, run the supervisor criterion locally (read-only), archive receipts + manifest, force-add the attempt directory per 83c29e6 precedent, update records.
