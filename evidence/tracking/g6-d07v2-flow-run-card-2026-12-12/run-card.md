@@ -77,15 +77,26 @@ launch (evidence must match one commit, G6 exit criterion 4).
 
 Structural note (verified 2026-12-12): the qwen repo has **no separate in-repo "installed design" tree** for C128 — B17 exists as the frozen baseline (`57c21a7`) + the G4.06 flow project files, D07-v2 as `candidates/d07-v2/src/`. The installed image is therefore materialized as the release flow project dir (the physical release candidate's design set); the in-repo artifact of the install is the receipt with the pre/post pin tables. Module graph is closed: `tt_um_g3_c128_256 → g303_nibble_host → g2_c128 → {g2_record_fetch, g2_ac_scalar_decode}` (+ `g2_ac_pins`, `g2_ac_serial_payload`); the 7-file set equals G4.06's `VERILOG_FILES`. **Re-freeze (new baseline tag) is owner-only** and is not part of this step.
 
-## 5. Post-run (only on success)
+## 5. Post-run (success or failure — failed runs are preserved and flagged)
 
-- Copy reports/metrics/DEF/ODB + launch log into the qwen repo `evidence/G6/<g6-d07v2-run>/`
-  with a `manifest.sha256` (83c29e6/83c29e6-attempt precedent).
-- Append the run report (results vs G4.06 B17 deltas: timing corners, utilization, DRC/LVS,
-  antenna) + paired work-log/Progression entry.
-- G6.01 constraint review then proceeds against these actual outputs (draft + delta are the
-  inputs, not the closure).
-- Re-freeze of D07-v2 (if the release uses it) is a separate owner action after this run.
+**[collect.sh](collect.sh)** (same directory; inert unless `collect.sh --go "<reference>"`;
+functionally dry-run tested 2026-12-12 against a fake run tree, success and failure paths):
+- run status read (72-step count, `error.log` bytes, `run_completed` flag);
+- selected reports copied to `evidence/G6/g6-d07v2-run-<date>/reports/` (metrics,
+  manufacturability, magic-drc, netgen-lvs, DRT end summary, error/warning logs,
+  resolved.json, flow.log, per-stage STA `.rpt`/metrics from the five STA stages 12/31/36/38/43 —
+  never the multi-MB STA logs);
+- `run-artifacts.json` = sha256+size of the large/identity-critical outputs (G4.06's 9-set +
+  `final/` def/nl/odb + 3 corner SDFs); `manifest.sha256` over the copied set;
+  `collection-receipt-<date>.json` (status + collected set);
+- the full 2.8 GB-class run tree stays in the physical repo; nothing is deleted.
+
+Follow-on (manual, records): append the run report (results vs G4.06 B17 deltas: timing
+corners, utilization, DRC/LVS, antenna) + paired work-log/Progression entry; G6.01 constraint
+review then proceeds against these actual outputs (draft + delta are the inputs, not the
+closure). Re-freeze of D07-v2 (if the release uses it) is a separate owner action after this
+run. The full lifecycle is now turnkey: **install.sh → launch.sh → collect.sh**, each inert
+without its `--go` reference.
 
 ## 6. Boundaries
 
