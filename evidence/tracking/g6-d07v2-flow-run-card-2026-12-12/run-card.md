@@ -98,6 +98,46 @@ closure). Re-freeze of D07-v2 (if the release uses it) is a separate owner actio
 run. The full lifecycle is now turnkey: **install.sh → launch.sh → collect.sh**, each inert
 without its `--go` reference.
 
+## 5b. Integration audit of the three-script lifecycle (2026-12-12, records-only)
+
+Handoff contracts verified end-to-end (read-only review + sandboxed functional tests of the
+install failure/success paths with a stub iverilog; no real execution, no real side effects):
+
+- **install → launch**: project dir `g6-d07v2-<date>/c128` (install creates; launch globs
+  `g6-d07v2-*/c128` latest); install receipt `evidence/G6/g6-d07v2-run-<date>/install-receipt-<date>.json`
+  (launch globs `g6-d07v2-run-*/install-receipt-*.json` latest); launch re-verifies the same
+  11-file WANT table + tt/ count of 21 that install verified. ✓
+- **launch → collect**: flow run dir `<project>/runs/phys-d07v2-01` (G4.06 run-tag-directory
+  precedent); collect reads the same `NEW/runs/phys-d07v2-01`. ✓
+- **launch exec route**: `cd "$OWN"` precedes the relative `exec scripts/run-tool.sh` — the
+  owner wrapper path is correct. ✓
+- **Cross-date evidence split (by design)**: install writes under `g6-d07v2-run-<D1>/`, collect
+  under `g6-d07v2-run-<D2>/` when the run finishes on a later day; the launch receipt carries
+  the full `install_receipt` path, so the chain is traceable. No change made.
+- **Defects found and fixed in this audit** (all three scripts were DRAFT and had never
+  executed; the sandbox tests were the first functional exercise of these paths):
+  1. `install.sh` compile-failure path was **unreachable**: the `(cd … && iverilog …)`
+     subshell runs under `set -e`, so a non-zero iverilog rc terminated the script (raw rc
+     pass-through) before `CCRC=$?` — no failure receipt, no `exit 4`, no message. Fixed with
+     `set +e` / `set -e` around the subshell.
+  2. `install.sh` failure receipt was written **before it could exist** (a `sed` update of
+     `$RECEIPT` ran before the receipt's `cat >`), so even if the path had been reached, no
+     failure record would have landed in evidence/. Replaced with a `write_receipt` function
+     used by both paths: failure path now writes a complete receipt (`status: "FAILED at
+     compile check"`, `compile_rc`, both pin tables, log path) and exits 4.
+  3. The receipt's pin-table builder (`echo -e "$PRE_PINS" | sed '$ s/,$//'`) produced
+     **invalid JSON**: the variable ends with a literal `\n`, so `echo -e` emitted a phantom
+     empty last line that defeated the trailing-comma strip (verified: JSONDecodeError on the
+     sandbox receipt). Replaced with direct ANSI-C-quoted building (real newlines,
+     comma-separated, no trailing comma) + `printf '%s\n'`; unit-tested to valid JSON.
+  4. `launch.sh` did not gate on the install receipt's content (existence only): a failed
+     install (exit 4) could be ignored and `launch.sh --go` would still launch the flow.
+     Added a preflight check: `compile_rc` must be `0` in the install receipt, else refuse.
+- **Sandbox verification (stub iverilog, path-rewritten copies in /tmp, removed after)**:
+  failure path rc=4 with valid failure receipt (`compile_rc: 9`, 7+7 pin tables, tt 21);
+  success path rc=0 with `status: "complete"`, `compile_rc: 0`; launch gate unit-tested to
+  refuse the failed receipt and accept the successful one.
+
 ## 6. Boundaries
 
 - DRAFT only; no launch, no Notion write, no gate move. D07-v2 remains uninstalled.

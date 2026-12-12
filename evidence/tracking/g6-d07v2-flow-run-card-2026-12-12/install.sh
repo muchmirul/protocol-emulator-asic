@@ -64,7 +64,8 @@ echo "=== PRE pin table (currently installed = frozen B17, G4.06 project) ==="
 PRE_PINS=""
 for f in $FILES; do
   h=$(sha256sum "$G406/src/$f" | cut -d' ' -f1)
-  PRE_PINS="$PRE_PINS\"$f\": \"$h\",\n"
+  [[ -n $PRE_PINS ]] && PRE_PINS+=$',\n'
+  PRE_PINS+="\"$f\": \"$h\""
   echo "  $f $h"
 done
 
@@ -99,47 +100,57 @@ ttcount=$(find "$NEW/tt" -type f | wc -l)
 POST_PINS=""
 for f in $FILES; do
   h=$(sha256sum "$NEW/src/$f" | cut -d' ' -f1)
-  POST_PINS="$POST_PINS\"$f\": \"$h\",\n"
+  [[ -n $POST_PINS ]] && POST_PINS+=$',\n'
+  POST_PINS+="\"$f\": \"$h\""
 done
 echo "  OK tt/ ($ttcount files)"
 
 echo "=== compile check (compile only, no simulation) ==="
 COMPILE_LOG=$EVID/compile-check-$DATE.log
+set +e
 (cd "$NEW" && iverilog -g2012 -o /tmp/g6-d07v2-install-check.vvp \
   src/tt_um_g3_c128_256.v src/g303_nibble_host.sv src/g2_c128.sv \
   src/g2_record_fetch.sv src/g2_ac_scalar_decode.sv src/g2_ac_serial_payload.sv \
   src/g2_ac_pins.sv) > "$COMPILE_LOG" 2>&1
 CCRC=$?
+set -e
 echo "  iverilog rc=$CCRC (log: $COMPILE_LOG)"
-if [[ $CCRC -ne 0 ]]; then
-  tail -20 "$COMPILE_LOG" || true
-  # retain the staged image and the log; record the failure; do NOT delete
-  sed 's/^"compile_rc": [0-9]*/"compile_rc": '"$CCRC"',' "$RECEIPT" >/dev/null 2>&1 || true
-  echo "INSTALL FAILED at compile; staged image + logs retained for review." >&2
-  exit 4
-fi
-
-echo "=== receipt ==="
-cat > "$RECEIPT" <<EOF
+write_receipt() { # $1=status $2=compile_rc $3=notes
+  cat > "$RECEIPT" <<EOF
 {
   "timestamp_utc": "$(date -u +%Y-%m-%dT%H:%M:%SZ)",
   "go_reference": "$GO_REF",
   "step": "G6 D07-v2 install (materialization of the installed image)",
+  "status": "$1",
   "qwen_repo_tip": "$TIP",
   "installed_image_dir": "$NEW",
   "pre_pins_b17": {
-$(echo -e "$PRE_PINS" | sed '$ s/,$//')
+$(printf '%s\n' "$PRE_PINS")
   },
   "post_pins_d07v2": {
-$(echo -e "$POST_PINS" | sed '$ s/,$//')
+$(printf '%s\n' "$POST_PINS")
   },
   "flow_files_byte_identical_to_g406": true,
   "tt_file_count": $ttcount,
-  "compile_rc": $CCRC,
+  "compile_rc": $2,
   "compile_tool": "$IVID",
   "compile_log": "$COMPILE_LOG",
-  "notes": "B17 remains frozen (57c21a7); G4.06 project dir untouched; re-freeze is owner-only."
+  "notes": "$3"
 }
 EOF
-echo "receipt: $RECEIPT"
+  echo "receipt: $RECEIPT"
+}
+
+if [[ $CCRC -ne 0 ]]; then
+  tail -20 "$COMPILE_LOG" || true
+  # retain the staged image, the log, AND a failure receipt; do NOT delete
+  write_receipt "FAILED at compile check" "$CCRC" \
+    "Install failed at the iverilog compile check; staged image + compile log retained for review. B17 remains frozen (57c21a7); G4.06 project dir untouched; re-freeze is owner-only. launch.sh refuses to proceed on a non-zero compile_rc."
+  echo "INSTALL FAILED at compile; receipt + staged image + logs retained for review." >&2
+  exit 4
+fi
+
+echo "=== receipt ==="
+write_receipt "complete" 0 \
+  "B17 remains frozen (57c21a7); G4.06 project dir untouched; re-freeze is owner-only."
 echo "=== install complete ==="

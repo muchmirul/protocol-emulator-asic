@@ -46,6 +46,8 @@ fail() { echo "PREFLIGHT FAIL: $*" >&2; exit 1; }
 echo "=== preflight (read-only) ==="
 [[ -n $NEW && -d $NEW ]] || fail "no installed image (run install.sh --go first)"
 [[ -n $RECEIPT && -f $RECEIPT ]] || fail "no install receipt under $EVID"
+CCRC=$(python3 -c "import json,sys; print(json.load(open(sys.argv[1])).get('compile_rc',''))" "$RECEIPT")
+[[ "$CCRC" == "0" ]] || fail "install receipt reports compile_rc=$CCRC (non-zero) — resolve the install failure before launching"
 docker image inspect "$IMG" >/dev/null 2>&1 || fail "pinned image $IMG not present"
 [[ -x $OWN/scripts/run-tool.sh ]] || fail "owner wrapper missing"
 [[ -f $OWN/.venv/bin/activate ]] || fail "owner venv missing"
