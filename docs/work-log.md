@@ -4983,3 +4983,20 @@ Round 5 of job `a8689f75` (worker on `MTP_qwen38`) ended `aborted` at the per-se
 - **Provider fully degraded:** router alive (`GET /v1/models` 200 in 75 ms) but all nine model slots time out on real completions (including `MTP_qwen38`, which was healthy at 03:05). `MTP_qwen4_35b_a3b` returns 500 "failed to load". The remote inference engine behind the ssh tunnel is hung.
 - **Job paused** (rev 2049 → 2050) to avoid burning correction rounds on the dead provider. Resume plan: on next wake, probe a model with a real completion; only resume when one serves; prefer a fast healthy model for the 15 min session window (a Qwen MTP 27B turn budget is marginal).
 - Owner options if the box does not recover: (a) restart the inference service on the remote box; (b) authorize an alternative delegate LLM backend (auth.json carries `openai-codex`/`openai` credentials; models.json currently defines only the llama-cpp provider).
+
+## 2026-12-12 — G6-20261212-discover-reemit-outcome: one-shot PASS
+
+**G5.03 DISCOVER re-emit one-shot: PASS.** The bounded one-shot (D-20261211) was invoked exactly once and PASSed.
+
+- **Attempt:** `runs/discover-reemit-2026-12-11/` (reserved by the runner's `mkdir` gate; single invocation — worker `work-7` tool call 5, 04:19:28Z, `RUNNER_RC=0`; no retries, no substitutes).
+- **Stage receipts:** `attempt.rc=0`; compile/simulation/adapter rc all 0; 13/13 SHA-256 pins OK pre and post, pre == post (cmp clean); tb.vvp 331,766 B, pins.vcd 5,375 B nonempty.
+- **Simulation ledger (byte-for-byte the frozen 83c29e6 boundary behavior on the corrected host):** DISC 56 / STAT 42 / REJ 10 accepted nibbles, three-sample idle tails, no gaps, §4 framing, `$finish` at 7,581,000 ps — identical to the frozen 83c29e6 PASS.
+- **DISCOVER capability fields (the point of the re-emit):** runtime DISCOVER reply is the expected corrected frame — all twelve §5 fields exact, **`nominal_clock_hz` = 20,000,000 Hz (wire `00 2d 31 01`), body CRC-16/CCITT-FALSE `00e0`** (frozen 83c29e6 had disclosed the defective `00 d0 31 01` / crc `9fd8`). STAT `crc=555d` and REJ `crc=1173` unchanged (byte-identical to frozen).
+- **Read-only supervisor criterion** (`review_receipts.sh`, executed locally per the run card): rc=0, full PASS (pin re-verification, rc re-check, checker re-run on the retained ledger). Receipt archived as `supervisor-receipt-2026-12-12.txt`.
+- **Independent reconciler** (`lenfix-vcd-reconciliation-prep-2026-12-09/reconcile.py`, no simulator): PASS — 120 records, three directed replies only, pin VCD ↔ stdout edge ledgers agree. Archived as `vcd-reconciliation-2026-12-12.txt`.
+- **Archive:** 18 runner outputs + `manifest.sha256` + 2 receipts = 21 files, force-added (83c29e6 precedent), commit `62ccf8c`.
+- **pins.vcd delta vs frozen (5,375 B vs 5,385 B):** expected — the corrected DISC payload bytes (`00 2d` vs `00 d0` clock field) transit the pins in those bit intervals; the reconciler confirms the full edge ledger.
+- **Job `a8689f75` state: blocked** (rev 2504, round 7) — the worker's final-answer turn was cut by the hard 15 min/session deadline (27B model speed) after the attempt had already completed and been retained; the engine counted the abort as a correction round. **Retained blocked (not cancelled) for maintainer investigation**, per the 83c29e6 precedent: the engineering verdict is the retained attempt + locally executed supervisor criterion + independent reconciler, not the job phase.
+- **One-shot grant fully spent** (invoked exactly once, outcome retained as-is).
+- **History note:** work-6 (2 turns, aborted) was the provider-down dispatch between the amend and my pause; rounds 1–4 died on the dead inkling slot; work-5 aborted on the 15 min deadline with the (since-fixed) no-bash brief.
+- **Next gate:** owner one-word acceptance of the G5.07 closure record (all four clauses SATISFIED) — then D07-v2 install + full G6 execution, then G7 (held).
