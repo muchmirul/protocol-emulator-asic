@@ -25,7 +25,7 @@ combined, 2026-12-03 audit §4).
 | top | `tt_um_g3_c128_256`, 8x4 tiles, die `0 0 1724.16 710.64` |
 | corners | nom_fast_1p32V_m40C, nom_typ_1p20V_25C, nom_slow_1p08V_125C |
 | run tag | `phys-d07v2-01` (new; G4.06 used `phys-01`) |
-| launch | `run-tool.sh` (physical repo) -> `python -m librelane --docker-no-tty --dockerized --manual-pdk -p ihp-sg13cmos5l --run-tag phys-d07v2-01 --overwrite <abs>/config.json <abs>/user_config.json` |
+| launch | owner wrapper `/home/dev/protocol-emulator-asic/scripts/run-tool.sh` (pinned digest + venv + PDK env) -> `python -m librelane --docker-no-tty --dockerized --manual-pdk -p ihp-sg13cmos5l --run-tag phys-d07v2-01 --overwrite <abs>/config.json <abs>/user_config.json`. **Turnkey script: [`launch.sh`](launch.sh)** (same directory) — preflight (image/wrapper/venv/PDK/repo-clean/target-absent), stages the sha-pinned project dir, verifies all 11 file shas + `tt/` (21 files), writes a launch receipt into `evidence/G6/g6-d07v2-run-<date>/`, then execs the command with `OPENROAD_THREADS=8` (explicit, G4.06 follow-up; = nproc = G4.06 successful-run effective default). **Inert unless invoked `launch.sh --go "<owner go reference>"`** (refuses otherwise, exit 3). Launch-mechanism verified read-only 2026-12-12: `python -m librelane --version` rc=0 through the owner wrapper; nproc=8. |
 | threads | single-core routing bug (LibreLane `openroad.py:519` `str(None)`); `OPENROAD_THREADS` workaround as in G4.06 report |
 | walltime ref | 11h45 (G4.06 attempt 2, host ~0.9–1.0 GHz powersave) |
 
