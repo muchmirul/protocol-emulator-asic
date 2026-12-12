@@ -25,7 +25,7 @@ combined, 2026-12-03 audit §4).
 | top | `tt_um_g3_c128_256`, 8x4 tiles, die `0 0 1724.16 710.64` |
 | corners | nom_fast_1p32V_m40C, nom_typ_1p20V_25C, nom_slow_1p08V_125C |
 | run tag | `phys-d07v2-01` (new; G4.06 used `phys-01`) |
-| launch | owner wrapper `/home/dev/protocol-emulator-asic/scripts/run-tool.sh` (pinned digest + venv + PDK env) -> `python -m librelane --docker-no-tty --dockerized --manual-pdk -p ihp-sg13cmos5l --run-tag phys-d07v2-01 --overwrite <abs>/config.json <abs>/user_config.json`. **Turnkey script: [`launch.sh`](launch.sh)** (same directory) — preflight (image/wrapper/venv/PDK/repo-clean/target-absent), stages the sha-pinned project dir, verifies all 11 file shas + `tt/` (21 files), writes a launch receipt into `evidence/G6/g6-d07v2-run-<date>/`, then execs the command with `OPENROAD_THREADS=8` (explicit, G4.06 follow-up; = nproc = G4.06 successful-run effective default). **Inert unless invoked `launch.sh --go "<owner go reference>"`** (refuses otherwise, exit 3). Launch-mechanism verified read-only 2026-12-12: `python -m librelane --version` rc=0 through the owner wrapper; nproc=8. |
+| launch | owner wrapper `/home/dev/protocol-emulator-asic/scripts/run-tool.sh` (pinned digest + venv + PDK env) -> `python -m librelane --docker-no-tty --dockerized --manual-pdk -p ihp-sg13cmos5l --run-tag phys-d07v2-01 --overwrite <abs>/config.json <abs>/user_config.json`. **Turnkey script: [`launch.sh`](launch.sh)** (same directory) — preflight (image/owner-wrapper/venv/librelane/PDK/repo-clean/**installed image + install receipt present**), re-verifies all 11 file shas + `tt/` (21 files) against drift since install, writes a launch receipt into `evidence/G6/g6-d07v2-launch-<date>/`, then execs the command with `OPENROAD_THREADS=8` (explicit, G4.06 follow-up; = nproc = G4.06 successful-run effective default). **Inert unless invoked `launch.sh --go "<owner go reference>"`** (refuses otherwise, exit 3). **Consumes the installed image created by [`install.sh`](install.sh) (§4b)** — the two-step sequence install → launch is the post-acceptance path. Launch-mechanism verified read-only 2026-12-12: `python -m librelane --version` rc=0 through the owner wrapper; nproc=8. |
 | threads | single-core routing bug (LibreLane `openroad.py:519` `str(None)`); `OPENROAD_THREADS` workaround as in G4.06 report |
 | walltime ref | 11h45 (G4.06 attempt 2, host ~0.9–1.0 GHz powersave) |
 
@@ -64,6 +64,18 @@ launch (evidence must match one commit, G6 exit criterion 4).
    macro-boundary setup overrun (28/42; worst 36.19862 ns vs 10 ns offered) is a
    host-macro-boundary modeling issue carried from G5.03; the flow STA covers internal
    timing, not pad/board qualification.
+
+## 4b. Install step (granted; precedes the launch; materializes REQ-020 installed evidence)
+
+**[install.sh](install.sh)** (same directory; inert unless `install.sh --go "<owner go reference>"`):
+1. preflight (read-only): candidate + G4.06 flow-file presence, repo clean, target absent, `iverilog` on PATH;
+2. **PRE pin table** — currently-installed set = frozen B17, read live from the G4.06 flow project's `src/` (7 shas);
+3. stages the **installed image** = NEW project dir (see §3) — G4.06 project dir untouched;
+4. verifies all 11 staged shas + `tt/` count; **POST pin table** = the 7 installed D07-v2 shas (83c29e6 pre/post pin pattern);
+5. **compile check** — `iverilog -g2012` of the 7 installed files (compile only, no simulation; tool identity + version + rc recorded; on failure the staged image + logs are retained and the install fails loud);
+6. writes `evidence/G6/g6-d07v2-run-<date>/install-receipt-<date>.json` (pre/post pin tables, compile rc + tool, repo tip, installed-image dir).
+
+Structural note (verified 2026-12-12): the qwen repo has **no separate in-repo "installed design" tree** for C128 — B17 exists as the frozen baseline (`57c21a7`) + the G4.06 flow project files, D07-v2 as `candidates/d07-v2/src/`. The installed image is therefore materialized as the release flow project dir (the physical release candidate's design set); the in-repo artifact of the install is the receipt with the pre/post pin tables. Module graph is closed: `tt_um_g3_c128_256 → g303_nibble_host → g2_c128 → {g2_record_fetch, g2_ac_scalar_decode}` (+ `g2_ac_pins`, `g2_ac_serial_payload`); the 7-file set equals G4.06's `VERILOG_FILES`. **Re-freeze (new baseline tag) is owner-only** and is not part of this step.
 
 ## 5. Post-run (only on success)
 

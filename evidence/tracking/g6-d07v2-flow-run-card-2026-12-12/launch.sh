@@ -1,22 +1,22 @@
 #!/usr/bin/env bash
 # ============================================================================
-# G6 D07-v2 official-flow launch — DRAFT, AUTHORIZATION-HELD (2026-12-12)
+# G6 D07-v2 official-flow LAUNCH — DRAFT, AUTHORIZATION-HELD (2026-12-12)
 #
-# Gate: owner acceptance of the G5.07 closure record (D-20261211 grant line:
-# G6 execution granted, after G5.07 closes). This script MUST NOT be run
-# until the gate is open AND a per-run go is given. Refuses to run unless
-# invoked as:  launch.sh --go "<reason/owner-go reference>"
+# Gate: owner acceptance of the G5.07 closure record (D-20261211: G6 execution
+# granted, after G5.07 closes; D07-v2 install folded into the G6 grant).
+# Prerequisite: the INSTALL step has been run (install.sh --go ...) and its
+# receipt exists. This script MUST NOT be run until the gate is open AND a
+# per-run go is given. Refuses to run unless invoked as:
+#   launch.sh --go "<owner go reference>"
 #
 # What it does (single ~12 h LibreLane run, tag phys-d07v2-01):
-#   1. preflight (read-only): pinned image, wrapper/venv, PDK root, candidate
-#      file shas, G4.06 flow-file shas, repo clean, target dir absent
-#   2. stages a NEW project dir in the physical repo (G4.06 dir untouched):
-#        <phys>/g6-d07v2-<YYYYMMDD>/c128/{config.json,user_config.json,
-#        info.yaml,constraints/screening.sdc,tt/...,src/<7 D07-v2 files>}
-#      and sha256-verifies every staged file against the pinned table
+#   1. preflight (read-only): pinned image, owner wrapper/venv/librelane,
+#      PDK root, repo clean, INSTALLED IMAGE present (project dir + receipt)
+#   2. re-verifies every staged file sha (defense against drift since install)
 #   3. writes a launch receipt into the qwen repo evidence dir
-#   4. launches via the OWNER wrapper (pinned digest + venv + PDK env),
-#      explicit OPENROAD_THREADS (G4.06 follow-up), log to the project dir
+#   4. execs the flow via the OWNER wrapper (pinned digest + venv + PDK env),
+#      explicit OPENROAD_THREADS=8 (G4.06 follow-up; == nproc == G4.06
+#      successful-run effective default), log to the project dir
 #
 # Verified on this host 2026-12-12 (read-only): image d109140b8f17... present;
 # owner wrapper `python -m librelane --version` rc=0; nproc=8; PDK root present.
@@ -32,41 +32,29 @@ GO_REF="$2"
 QWEN=/home/dev/protocol-emulator-asic-qwen
 OWN=/home/dev/protocol-emulator-asic
 PHYS=/home/dev/protocol-emulator-asic-g3-physical
-G406=$PHYS/g406-hardening-20261118/c128
-CAND=$QWEN/candidates/d07-v2/src
 IMG=ghcr.io/librelane/librelane@sha256:d109140b8f17fc54f4fca998beb8124f4949404ec52e339eebd2250854a18b5a
 RUN_TAG=phys-d07v2-01
-THREADS=8   # explicit positive integer (G4.06 follow-up); == nproc, == G4.06 successful-run effective default
-DATE=$(date +%Y%m%d)
-NEW=$PHYS/g6-d07v2-$DATE/c128
-EVID=$QWEN/evidence/G6/g6-d07v2-run-$DATE
-mkdir -p "$EVID"
-RECEIPT=$EVID/launch-receipt-$DATE.json
-LOG=$NEW/launch-$RUN_TAG.log
+THREADS=8
+# locate the installed project (latest g6-d07v2-<date>/c128)
+NEW=$(ls -d "$PHYS"/g6-d07v2-*/c128 2>/dev/null | sort | tail -1 || true)
+EVID="$QWEN/evidence/G6"
+RECEIPT=$(ls "$EVID"/g6-d07v2-run-*/install-receipt-*.json 2>/dev/null | sort | tail -1 || true)
+LOG="$NEW/launch-$RUN_TAG.log"
+
+fail() { echo "PREFLIGHT FAIL: $*" >&2; exit 1; }
 
 echo "=== preflight (read-only) ==="
-fail() { echo "PREFLIGHT FAIL: $*" >&2; exit 1; }
+[[ -n $NEW && -d $NEW ]] || fail "no installed image (run install.sh --go first)"
+[[ -n $RECEIPT && -f $RECEIPT ]] || fail "no install receipt under $EVID"
 docker image inspect "$IMG" >/dev/null 2>&1 || fail "pinned image $IMG not present"
 [[ -x $OWN/scripts/run-tool.sh ]] || fail "owner wrapper missing"
 [[ -f $OWN/.venv/bin/activate ]] || fail "owner venv missing"
 $OWN/.venv/bin/python -c "import librelane" 2>/dev/null || fail "librelane not importable in owner venv"
 [[ -d $HOME/opt/asic-tools/pdk/ihp-sg13cmos5l ]] || fail "PDK root missing"
-[[ ! -e $NEW ]] || fail "target project dir already exists: $NEW"
 git -C "$QWEN" status --porcelain | grep -v '^?? evidence/G5/g504-sensitivity-2026-11-21/watchdog-.*build/$' >/dev/null && fail "qwen repo not clean"
-TIP=$(git -C "$QWEN" rev-parse HEAD)
-echo "preflight OK (tip $TIP)"
+echo "preflight OK; installed image: $NEW; install receipt: $RECEIPT"
 
-echo "=== stage $NEW ==="
-mkdir -p "$NEW/src" "$NEW/constraints"
-cp -p "$G406/config.json" "$G406/user_config.json" "$G406/info.yaml" "$NEW/"
-cp -p "$G406/constraints/screening.sdc" "$NEW/constraints/"
-cp -rp "$G406/tt" "$NEW/tt"
-for f in tt_um_g3_c128_256.v g303_nibble_host.sv g2_c128.sv g2_record_fetch.sv \
-         g2_ac_scalar_decode.sv g2_ac_serial_payload.sv g2_ac_pins.sv; do
-  cp -p "$CAND/$f" "$NEW/src/$f"
-done
-
-echo "=== sha256 verification (staged) ==="
+echo "=== re-verify installed image (shas) ==="
 declare -A WANT=(
   [config.json]=75cee057a2d21d68
   [user_config.json]=e59b3e2a16766d8b
@@ -89,13 +77,16 @@ ttcount=$(find "$NEW/tt" -type f | wc -l)
 [[ $ttcount -eq 21 ]] || fail "tt/ file count $ttcount != 21"
 echo "  OK tt/ ($ttcount files)"
 
-echo "=== receipt ==="
-cat > "$RECEIPT" <<EOF
+echo "=== launch receipt ==="
+mkdir -p "$EVID/g6-d07v2-launch-$(date +%Y%m%d)"
+LR="$EVID/g6-d07v2-launch-$(date +%Y%m%d)/launch-receipt-$(date +%Y%m%d).json"
+cat > "$LR" <<EOF
 {
   "timestamp_utc": "$(date -u +%Y-%m-%dT%H:%M:%SZ)",
   "go_reference": "$GO_REF",
   "run_tag": "$RUN_TAG",
-  "qwen_repo_tip": "$TIP",
+  "qwen_repo_tip": "$(git -C "$QWEN" rev-parse HEAD)",
+  "install_receipt": "$RECEIPT",
   "image": "$IMG",
   "openroad_threads": $THREADS,
   "project_dir": "$NEW",
@@ -103,7 +94,7 @@ cat > "$RECEIPT" <<EOF
   "launch_route": "$OWN/scripts/run-tool.sh python -m librelane --docker-no-tty --dockerized --manual-pdk -p ihp-sg13cmos5l --run-tag $RUN_TAG --overwrite <abs>/config.json <abs>/user_config.json"
 }
 EOF
-echo "receipt: $RECEIPT"
+echo "receipt: $LR"
 
 echo "=== launch (foreground; ~12 h) ==="
 cd "$OWN"
