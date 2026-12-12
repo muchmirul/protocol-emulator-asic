@@ -1,0 +1,82 @@
+# G6 D07-v2 official-flow run — run card (DRAFT, 2026-12-12)
+
+**Status: DRAFT — authorization-held.** Gate: owner acceptance of the G5.07 closure record.
+Grant: D-20261211 ("G6 execution granted; D07-v2 install folded into G6"). This card is
+records-only; nothing here has been launched. Do not launch until the gate is open and a
+per-run go is given (owner in-channel). No gate/status change by this card.
+
+## 1. Purpose
+
+Run the official flow (LibreLane on the pinned image, PDK `ihp-sg13cmos5l`) on the D07-v2
+candidate RTL to produce the D07-v2 physical closure evidence required by G6 (timing at the
+three corners, DRC/LVS/antenna, utilization, mapped netlist/DEF). The D07-v2 core differs
+from the frozen B17 baseline in 3 of 7 RTL files (`framed_stop` core paths, LEN + clock host
+fixes — see [G6.01 constraint delta](../../g601-d07v2-constraint-delta-2026-12-12/delta.md)),
+so the G4.06 B17 checkpoint **cannot** be reused as D07-v2 evidence (result sets cannot be
+combined, 2026-12-03 audit §4).
+
+## 2. Flow identity (pinned, unchanged from G4.06)
+
+| item | value |
+|---|---|
+| flow | LibreLane 3.1.0.dev3 |
+| image | `ghcr.io/librelane/librelane@sha256:d109140b8f17fc54f4fca998beb8124f4949404ec52e339eebd2250854a18b5a` (verified present on this host 2026-12-12) |
+| PDK | `ihp-sg13cmos5l`, root `/home/dev/opt/asic-tools/pdk` |
+| top | `tt_um_g3_c128_256`, 8x4 tiles, die `0 0 1724.16 710.64` |
+| corners | nom_fast_1p32V_m40C, nom_typ_1p20V_25C, nom_slow_1p08V_125C |
+| run tag | `phys-d07v2-01` (new; G4.06 used `phys-01`) |
+| launch | `run-tool.sh` (physical repo) -> `python -m librelane --docker-no-tty --dockerized --manual-pdk -p ihp-sg13cmos5l --run-tag phys-d07v2-01 --overwrite <abs>/config.json <abs>/user_config.json` |
+| threads | single-core routing bug (LibreLane `openroad.py:519` `str(None)`); `OPENROAD_THREADS` workaround as in G4.06 report |
+| walltime ref | 11h45 (G4.06 attempt 2, host ~0.9–1.0 GHz powersave) |
+
+## 3. Project layout (created at execution, in the physical repo)
+
+New directory `/home/dev/protocol-emulator-asic-g3-physical/g6-d07v2-<YYYYMMDD>/c128/`
+(the G4.06 project directory is never touched). Contents:
+
+| file | source | sha256 (first 16) |
+|---|---|---|
+| config.json | byte-identical to G4.06 | `75cee057a2d21d68` |
+| user_config.json | byte-identical to G4.06 | `e59b3e2a16766d8b` |
+| info.yaml | byte-identical to G4.06 | `b836b13ee19c215d` |
+| constraints/screening.sdc | byte-identical to G4.06 (frozen) | `78ac1cd6570f25a6` |
+| tt/ | byte-identical DEF template tree | per G4.07 freeze manifest |
+| src/tt_um_g3_c128_256.v | D07-v2 (= B17, identical) | `d205a9e07bcdcb10` |
+| src/g303_nibble_host.sv | **D07-v2 (LEN + clock fixes)** | `89adb9de0a4b0620` |
+| src/g2_c128.sv | **D07-v2 (framed_stop paths)** | `c36a5bef01152c15` |
+| src/g2_record_fetch.sv | **D07-v2 (invalidate/revoke)** | `b06f115ea22895b3` |
+| src/g2_ac_scalar_decode.sv | D07-v2 (= B17, identical) | `a7c3c95166c83d1d` |
+| src/g2_ac_serial_payload.sv | D07-v2 (= B17, identical) | `647f631c7a39e278` |
+| src/g2_ac_pins.sv | D07-v2 (= B17, identical) | `00c2aee19a1d8e23` |
+
+Pre-launch check (read-only, in the run script): sha256-verify every file above against this
+table before `run-tool.sh`; abort on any mismatch. Also record the qwen-repo commit SHA at
+launch (evidence must match one commit, G6 exit criterion 4).
+
+## 4. Success criteria (from G6 stage card + G4.06 reference)
+
+1. 72/72 flow steps complete; `error.log` empty; no flow errors.
+2. `manufacturability.rpt`: Antenna Passed, LVS Passed, DRC Passed.
+3. Setup/hold pass at all three corners (no unreviewed required timing failures).
+4. Utilization <= 100% (G4.06 B17 reference: 69.2233%).
+5. Mapped netlist/DEF/ODB + timing reports + metrics retained.
+6. Known open items (not failures of this run, must be disclosed in the report): STOP
+   macro-boundary setup overrun (28/42; worst 36.19862 ns vs 10 ns offered) is a
+   host-macro-boundary modeling issue carried from G5.03; the flow STA covers internal
+   timing, not pad/board qualification.
+
+## 5. Post-run (only on success)
+
+- Copy reports/metrics/DEF/ODB + launch log into the qwen repo `evidence/G6/<g6-d07v2-run>/`
+  with a `manifest.sha256` (83c29e6/83c29e6-attempt precedent).
+- Append the run report (results vs G4.06 B17 deltas: timing corners, utilization, DRC/LVS,
+  antenna) + paired work-log/Progression entry.
+- G6.01 constraint review then proceeds against these actual outputs (draft + delta are the
+  inputs, not the closure).
+- Re-freeze of D07-v2 (if the release uses it) is a separate owner action after this run.
+
+## 6. Boundaries
+
+- DRAFT only; no launch, no Notion write, no gate move. D07-v2 remains uninstalled.
+- Frozen B17 `57c21a7` and the G4.06 project/artifacts are untouched.
+- A failed run is preserved and reported; no silent retry without a per-run go.
