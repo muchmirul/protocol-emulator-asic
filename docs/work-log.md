@@ -4951,3 +4951,13 @@ Owner direction (in-channel): save all progress to repo + Notion first, before f
 **Pending owner decisions (no action taken yet):**
 1. Switch pi-durateam delegate model: set `PI_DELEGATE_MODEL=llama-cpp/MTP_qwen38` in the helper `service.env` (delegate-only; does not change interactive pi defaults or this session; requires helper restart; no job in flight, nothing lost).
 2. Resume blocked job `a8689f75` (one-shot unspent): now on the current default (`inkling-2-mini`, running), or after decision 1 so the worker runs on `MTP_qwen38`. Recommendation given in-channel: switch first, then resume.
+
+## 2026-12-12 — G6-20261212-reemit-resumed-after-provider-recovery
+
+Owner wake (goal continuation): "edit goal, use chipsim and pi durateam, to continue the progress jane street asic competition, check notion and repo to track and record progress."
+
+- **Goal edit:** owner requested a goal rewrite. The goal API has no edit; `goal.create` fails while a goal is active (current goal `798d2747` "finish to jane steet asic challenge" remains active; same intent). Replacement requires the owner's `/goal clear`, after which I will create the new objective (text prepared in-channel).
+- **Session-export tidy (owner request):** the only export of this session was `prime-agent-session-01a20af1-a7e9-7366-8269-12f2ab23d644.html` (pi "Session Export" snapshot, 167.5 MB, generated 2026-12-11T21:01, untracked, not ignored) in the repo root. Renamed to `prime-agent-session-01a20af1-2026-12-11.html` (8-hex session prefix + export date) and added `prime-agent-session-*.html` to `.gitignore` (commit `bca37a2`). Live session log/artifacts under `~/.prime/agent/` were left untouched (harness working state, not exports).
+- **Provider re-verified RUNNING:** `GET /v1/models` (tunnel 127.0.0.1:8080) → 200 with 9 models: `DFLASH_orcanano, MTP_orcasaq, MTP_qwen38, MTP_qwen38_uncensored, MTP_qwen4_35b_a3b, inkling-2-mini, inkling-pi, orcanano, orcasaq-2-cyber-27b`.
+- **Job `a8689f75` RESUMED** (D-20261211 grant; one-shot unspent): `job_control resume` rev 1250 → 1251, phase `working`, worker progress events flowing, no blocker. Note: the helper's per-`requestId` idempotency guard rejects control calls reusing the submission requestId — control operations need their own idempotency key (`…-resume-1`). Worker runs on the current pi default `llama-cpp/inkling-2-mini` (running; the `MTP_qwen38` delegate switch remains an owner decision for future jobs).
+- In-flight: watch for `runs/discover-reemit-2026-12-11/attempt.rc` (main repo); on completion: stage rcs + 13/13 pins pre/post, read-only supervisor criterion (`review_receipts.sh`), receipt + SHA-256 manifest, force-add attempt dir per 83c29e6 precedent, commit, paired records.
