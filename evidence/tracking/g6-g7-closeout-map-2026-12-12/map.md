@@ -41,7 +41,7 @@ the Jan 18 2027 cutoff).
 
 1. Record the owner's G5.07 acceptance (work-log + Progression, stable event ID); update the G5.07 Notion card to **Done** with readback.
 2. `install.sh --go "<acceptance reference>"` → verify install receipt (pre/post pin tables, compile rc=0).
-3. `launch.sh --go "<acceptance reference>"` → monitor the ~12 h run (log: project dir; receipts: `evidence/G6/`).
+3. `launch.sh --go "<acceptance reference>"` → monitor the ~12 h run (log: project dir; receipts: `evidence/G6/`) → on finish, `collect.sh --go "<reference>"` (archives selected reports + STA `.rpt` + `run-artifacts.json` hashes + manifest + receipt; failed runs preserved flagged, `ef96683`).
 4. Evaluate G6.03/G6.04 against run-card §4 success criteria (72/72 steps, clean DRC/LVS/antenna, setup/hold at 3 corners, utilization ≤ 100%); STOP macro-boundary overrun (28/42) carried as the disclosed host-macro-boundary item.
 5. G6.05 per `f5092b4`: **Step 0 D07-v2 RTL baseline first**; record the Gap-2 release-target disposition (owner/advisor) before GLS; T1–T4 + T6 + SDF subset + dispositions; failed results retained.
 6. G6.06: fill the skeleton (`g606-draft.md`) from G6.01–G6.05 evidence; single-commit release set (local commit only; no push).
