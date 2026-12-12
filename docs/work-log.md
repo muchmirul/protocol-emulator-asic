@@ -4970,3 +4970,16 @@ Goal-continuation wake. The default worker model `inkling-2-mini` proved unusabl
 - **Delegate default switched** (delegated decision under the active goal + the owner's named model preference; disclosed, reversible): `~/.pi/agent/settings.json` `defaultModel` `inkling-2-mini` → `MTP_qwen38` (backup `settings.json.bak-before-delegate-model-20261212T030446Z`). Effective immediately at worker launch (the delegate reads this config at runtime; no helper restart). Side effect: new interactive `pi` sessions also default to `MTP_qwen38` — acceptable since the old default cannot serve completions; revert by restoring the backup.
 - **Job `a8689f75` resumed** (D-20261211 grant): rev 1499 → 1500, phase `working`, round 5; worker now on `llama-cpp/MTP_qwen38` (thinking high).
 - In-flight: watch for `runs/discover-reemit-2026-12-11/attempt.rc`; on completion: stage rcs + 13/13 pins pre/post, read-only supervisor criterion, receipt + SHA-256 manifest, force-add attempt dir per 83c29e6 precedent, commit, paired records.
+
+## 2026-12-12 — G6-20261212-round5-rootcause-brief-amend-provider-down-paused
+
+Round 5 of job `a8689f75` (worker on `MTP_qwen38`) ended `aborted` at the per-session 15 min deadline (03:05:01 → 03:20:01 UTC). Root causes, from the durable worker session record (`workers/durable/v2/jobs/bd535b52-…/session.sqlite`):
+
+1. **Brief defect (mine):** the re-emit brief's `tools` was `["read","grep","find","ls","edit"]` — the worker had **no execute tool**, while the successful 83c29e6 job's brief had `["read","grep","find","ls","bash"]`. The worker spent all 5 turns on read-only due diligence and was planning an unverified `actions:[{connection:"local",tool:"execute"}]` workaround; it could never have invoked the runner.
+2. **Model too slow for the window:** per-session worker cap is hard-coded `min(900000, remaining activeMs)` (15 min, `supervisor/engine.js` — not brief-configurable). `MTP_qwen38` (27B) took 80–220 s per turn plus one 300 s request timeout; read → run → report cannot finish inside one 15 min session on it.
+
+**Actions taken:**
+- **Brief amended** (rev 1953 → 1954) with the corrected `tools: ["read","grep","find","ls","bash"]`; diff verified to show the `tools` field as the only change. Amend invalidated no verification (the runner was never invoked). One-shot still unspent.
+- **Provider fully degraded:** router alive (`GET /v1/models` 200 in 75 ms) but all nine model slots time out on real completions (including `MTP_qwen38`, which was healthy at 03:05). `MTP_qwen4_35b_a3b` returns 500 "failed to load". The remote inference engine behind the ssh tunnel is hung.
+- **Job paused** (rev 2049 → 2050) to avoid burning correction rounds on the dead provider. Resume plan: on next wake, probe a model with a real completion; only resume when one serves; prefer a fast healthy model for the 15 min session window (a Qwen MTP 27B turn budget is marginal).
+- Owner options if the box does not recover: (a) restart the inference service on the remote box; (b) authorize an alternative delegate LLM backend (auth.json carries `openai-codex`/`openai` credentials; models.json currently defines only the llama-cpp provider).
