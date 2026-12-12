@@ -1,0 +1,16 @@
+PASS DISC: op=80 LEN=24 STATUS=00 captured_bytes=28 crc=00e0
+PASS STAT: op=81 LEN=17 STATUS=00 captured_bytes=21 crc=555d
+PASS REJ: op=b0 LEN=1 STATUS=01 captured_bytes=5 crc=1173
+PASS field status: wire=00 spec=0x00 OK
+PASS field wire_revision: wire=01 spec=1
+PASS field architecture_id: wire=28 c1 spec=0xC128
+PASS field image_format_revision: wire=01 spec=1
+PASS field image_capacity: wire=00 01 spec=256
+PASS field tx_capacity: wire=10 spec=16
+PASS field rx_capacity: wire=10 spec=16
+PASS field max_frame_payload: wire=18 spec=24
+PASS field nominal_clock_hz: wire=00 2d 31 01 spec=20,000,000
+PASS field run_watchdog_cycles: wire=80 84 1e 00 spec=2,000,000
+PASS field short_wait_timeout_cycles: wire=f0 55 spec=22,000
+PASS field host_gap_timeout_cycles: wire=00 00 01 00 spec=65,536
+PASS reemit: DISCOVER reply is the expected corrected frame; nominal_clock_hz=20000000 (wire 00 2d 31 01), crc=00e0
