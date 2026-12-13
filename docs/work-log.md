@@ -5216,3 +5216,23 @@ Heartbeat ticks #7/#8 (12:00/13:00 UTC queue consolidated; single check at 13:00
 **Collection verified.** `evidence/G6/g6-d07v2-run-20261213/`: 84 files / 120M (reports/ incl. manufacturability.rpt, magic-drc.log, netgen-lvs.log, metrics.json/csv, drt-end-summary.txt, flow.log; reports/sta/ for the 5 STA stages 12/31/36/38/43 with full .rpt sets; run-artifacts.json sha256s incl. final def/nl/odb + 3 corner SDFs; manifest.sha256 over the copied set — `sha256sum -c` OK, 81 entries; collection-receipt-20261213.json: run_completed true, 72 steps, error_log 0 bytes, go_reference recorded). Full run tree retained in the physical repo. Committed `b051f0a` (evidence + collect.sh fix).
 
 **Next:** G6.03/G6.04 evaluation against run card §4 (manufacturability Antenna/LVS/DRC, per-corner STA, utilization vs 69.2233% B17 reference) from the collected reports, then report to owner and STOP for owner decisions (Gap-2 disposition before GLS; human release review). Heartbeat monitoring role ends after §4 verification is recorded; deletion will be recorded then.
+
+
+## 2026-12-13 — G6-20261213-g603-g604-evaluation (run card §4 — PASS)
+
+G6.03 (setup/hold closure) and G6.04 (physical checks) evaluated against run card §4 from the collected reports (`evidence/G6/g6-d07v2-run-20261213/reports/`):
+
+1. **72/72 steps; error.log 0 bytes** — PASS (collection receipt `run_completed: true`).
+2. **manufacturability.rpt: Antenna Passed ✅, LVS Passed ✅, DRC Passed ✅** — PASS (§4.2; underlying `magic-drc.log`, `netgen-lvs.log` retained).
+3. **Setup/hold at all three corners — PASS, zero violations:**
+   - `nom_fast_1p32V_m40C`: setup ws 28.402 ns, TNS 0, vio 0; hold ws 0.1057 ns, TNS 0, vio 0
+   - `nom_typ_1p20V_25C`: setup ws 19.988 ns, TNS 0, vio 0; hold ws 0.4131 ns, TNS 0, vio 0
+   - `nom_slow_1p08V_125C`: setup ws 4.331 ns, TNS 0, vio 0; hold ws 0.9663 ns, TNS 0, vio 0
+   (worst setup margin at the slow corner: 4.33 ns; per-stage STA reports retained under `reports/sta/` for stages 12/31/36/38/43.)
+4. **Utilization 68.716% ≤ 100%** — PASS (B17 reference 69.2233%; D07-v2 slightly lower, consistent with the changed design). 106,883 instances, 0 inferred latches, 0 lint errors.
+5. **Mapped netlist/DEF/ODB + timing + metrics retained** — PASS (`run-artifacts.json` sha256s for `final/def`, `final/nl`, `final/odb`, 3 corner SDFs; manifest verify OK).
+6. **Disclosure carried (not a run failure, per §4.6):** STOP macro-boundary setup overrun (28/42; worst 36.19862 ns vs 10 ns offered) is the host-macro-boundary modeling issue from G5.03; flow STA covers internal timing, not pad/board qualification.
+
+**Verdict: run card §4 PASS — G6.03/G6.04 satisfied for this run.** Next per closeout map: G6.05 GLS — Step 0 RTL baseline first, then the **Gap-2 release-target disposition (owner/advisor) must be recorded BEFORE GLS**, then the T-matrix on the mapped netlist; G6.06 manifest; G6.07 human release review. **STOPPING for owner decisions** (Gap-2 disposition; release review).
+
+**Heartbeat retired.** `g6-phys-monitor` (53050433-4687-4646-9d78-6d6f5b0dde20) deleted (status cancelled) after flow completion + collection + §4 verification were all recorded — its monitoring role is complete; no active heartbeats remain. It can be recreated if the owner wants monitoring resumed (e.g., around a future job resume).
