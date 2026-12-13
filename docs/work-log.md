@@ -5089,3 +5089,15 @@ Round 5 of job `a8689f75` (worker on `MTP_qwen38`) ended `aborted` at the per-se
 
 **Sandbox verification**: failure path rc=4 with valid failure receipt (`compile_rc: 9`, 7+7 pin tables, tt 21, image + log retained); success path rc=0 (`status: "complete"`, `compile_rc: 0`); launch gate unit-tested (refuses the failed receipt, accepts the successful one). All `bash -n` clean; no-`--go` invocations still exit 3.
 - **Boundary:** records + script fixes only; no G6 execution; no `--go` invocation; gate state unchanged (G5.07 owner acceptance pending; B17 frozen; D07-v2 uninstalled).
+
+
+## 2026-12-12 — ASIC-20261212-fresh-session-handoff (scope / in flight)
+
+Owner requested a checked handoff for an optional fresh session. Records only: verify the saved engineering checkpoint, live harness status and tracker access; write and validate a local restart guide and navigation pointer. Engineering basis `c1fbec5`. Do not create or stop a session, create or complete a goal, alter jobs or heartbeats, run tests/flow, change gates, or publish.
+
+
+## 2026-12-12 — ASIC-20261212-fresh-session-handoff (outcome)
+
+- Saved [the fresh-session guide](session-resume.md) and linked it from `PROJECT_CONTEXT.md` and `PROGRESS.md`. Start in the same checkout with the guide's read-only prompt; use the old session ID only to reopen the old chat. Live `goal.get()` reports `798d2747` as **error**, not complete; the dated “active” snapshot is historical for harness state. No goal was started or completed.
+- Checked engineering basis `c1fbec5` and frozen B17 `57c21a7`, both D07-v2 pins, DISCOVER `attempt.rc=0` and all 18 manifest checks from `runs/`. Notion G5.07 fetched at **Review**; existing Progression lifecycle and re-emit entries read back. DISCOVER job last read back blocked at revision 2504, round 7; the one-shot was spent and is not a resume target. D07-v2 remains uninstalled. G5.07 still needs an in-channel owner decision; the run card requires a separate per-run go.
+- Verified guide paths and parsed the startup command against installed Prime Agent 0.10.0 help; did not execute the startup command. No tests, engineering tools, install, job changes, new session, schedule changes, gate changes, or publication. Same-host checkout and access to the linked evidence are assumed. No design or tool constants changed.

@@ -3445,3 +3445,8 @@ Session compaction `4d4be7b4-5972-4263-b381-1df14a941865` (2026-12-11T06:12:55.2
 ## 2026-12-11 — G5-20261210-auto-refinement-postaudit-refresh (outcome)
 
 Outcome of the in-flight post-audit `[auto-refinement]` (proposed: refresh local runstate to `affe6bd` + target `local:asic-qwen-g505-ds18b20-preflight-state`): **not applied** — readback at this wake shows local runstate still v7 (checkpoint `cf7079d`), global v31, the g505 preflight-state memory was not created, and no refinement event was persisted locally or globally. This is the second consecutive auto-refinement in this session whose result is not reflected in the harness state readback (first: the stale `49eb70e` refresh). Pattern recorded as a repeated observation; the run-state memories remain correct at v7/v31 (pinned to `cf7079d`), so no repair is needed. Records/harness-only; no gate, grant or execution change.
+
+
+## 2026-12-12 — ASIC-20261212-fresh-session-handoff (outcome)
+
+Source session `01a20af1-a7e9-7366-8269-12f2ab23d644`; live harness goal `798d2747` read back `error` (not completed). The [restart guide](session-resume.md) preserves the engineering checkpoint `c1fbec5` and distinguishes starting a fresh session from reopening this chat or retrying a spent job. No new session, goal, heartbeat, or job was created or changed. See the matching work-log entry and Notion Progression.
