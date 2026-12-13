@@ -1,6 +1,6 @@
 # G6 D07-v2 official-flow run — run card (DRAFT, 2026-12-12)
 
-**Status: DRAFT — authorization-held.** Gate: owner acceptance of the G5.07 closure record.
+**Status: AUTHORIZED — 2026-12-13.** Gate conditions satisfied and recorded; see §7. The DRAFT/authorization-held history below is preserved.
 Grant: D-20261211 ("G6 execution granted; D07-v2 install folded into G6"). This card is
 records-only; nothing here has been launched. Do not launch until the gate is open and a
 per-run go is given (owner in-channel). No gate/status change by this card.
@@ -143,3 +143,14 @@ install failure/success paths with a stub iverilog; no real execution, no real s
 - DRAFT only; no launch, no Notion write, no gate move. D07-v2 remains uninstalled.
 - Frozen B17 `57c21a7` and the G4.06 project/artifacts are untouched.
 - A failed run is preserved and reported; no silent retry without a per-run go.
+
+
+## 7. Authorization — recorded 2026-12-13 (owner decisions, in-channel)
+
+The DRAFT gate conditions are satisfied and recorded:
+
+- **G5.07 acceptance (gate):** owner, 2026-12-13: "I accept the G5.07 closure record." Recorded in work-log `G6-20261213-owner-decisions`; Notion G5.07 card set to Done with readback.
+- **Per-run go:** owner, 2026-12-13: "I authorize one D07-v2 install and one official G6 physical-flow run, including monitoring and evidence collection, through a fresh regular pi-durateam MCP job under the existing G6 run card."
+- **Not authorized:** retries, constraint changes, a push, G7 release or submission.
+- **Execution:** one fresh regular pi-durateam job (requestId `g6-d07v2-phys-01`), lifecycle `install.sh --go` → verify receipt `compile_rc == 0` → `launch.sh --go` → monitor → `collect.sh --go`, go reference "owner in-channel 2026-12-13 (G5.07 acceptance + G6 per-run go)". The worker commits the script-generated evidence under `evidence/G6/` in the qwen repo between lifecycle steps (required by launch.sh's repo-clean preflight); no other repo writes; no push.
+- This section records the owner decisions; it does not broaden them. The DRAFT text above is retained as history.
