@@ -5118,3 +5118,16 @@ Preflight findings (2026-12-13, before submission):
 - **Lifecycle interaction found (records-only, no script edits):** install.sh writes its receipt INTO the qwen repo, which makes the main checkout dirty; launch.sh's preflight requires the repo clean. Therefore the worker must commit the install evidence (`evidence/G6/…`) in the main checkout between install and launch — established practice (DISCOVER artifacts commit `62ccf8c`). The coordinator makes no repo commits while the job is active to avoid racing launch's clean check.
 - **ChipSim limitation (reported per owner instruction):** the chipsim MCP is bound to the workbench fixture (`programmable-fixture`, root `/home/dev/chipsim-projects/mcp-workbench`, hardware role `engine.sv`); a search for `tt_um_g3_c128_256` returns 0 items. ChipSim cannot provide D07-v2 evidence from this binding; the fixture is NOT run as a substitute. The authorized physical flow (pinned LibreLane 3.1.0.dev3 via the owner wrapper, PDK ihp-sg13cmos5l) is independent of the ChipSim route, so it proceeds.
 - Constants assumed for the job brief: `corrections=0` (enforces the owner's no-retry rule at the service level), `activeMs=86400000` (24 h, covers the ~12 h flow + polling), `externalMs/elapsedMs=604800000` (7 d). Worker model is assigned by the service and will be reported.
+
+
+## 2026-12-13 — G6-20261213-g6-job-submitted (outcome)
+
+ONE fresh regular pi-durateam job submitted for the authorized G6 physical flow.
+
+- **Durable job ID:** `740e07d1-d800-4ab6-9be9-199b590a9bf0`; **requestId:** `g6-d07v2-phys-01`; worktree `/home/dev/.local/state/pi-durable-helper/worktrees/740e07d1-d800-4ab6-9be9-199b590a9bf0`.
+- **Effective worker model:** `llama-cpp/MTP_qwen38`, thinking `high` (assigned by the service at dispatch).
+- **Limits (assumed constants):** corrections=0 (enforces the owner's no-retry rule), activeMs=24 h, externalMs/elapsedMs=7 d. Criteria: install receipt compile_rc==0+status complete; 72/72 steps + empty error.log; collection receipt run_completed=true; collected reports + manifest verify.
+- **Dispatch incident (preserved):** first submission blocked at dispatch — `brief.inputs: .../candidates/d07-v2/src is not a regular file` (events seq 12904-12905; no artifacts, no side effects). Fixed via `job_control amend` (requestId `g6-d07v2-phys-01-amend-inputs-1`) listing the 7 candidate files individually; preflight passed, dispatched (seq 12906-12909). Reported to `/home/dev/pi-durateam/feedback.md`.
+- **Planned evidence paths:** install/collect `evidence/G6/g6-d07v2-run-<date>/` (receipts, reports/, manifest.sha256), launch `evidence/G6/g6-d07v2-launch-<date>/`, full run tree `/home/dev/protocol-emulator-asic-g3-physical/g6-d07v2-<date>/c128/runs/phys-d07v2-01`.
+- The worker commits script-generated `evidence/G6` in this repo between lifecycle steps (required by launch.sh's clean-check); no push. This session makes no repo commits while the job is in the pre-launch window (see monitor protocol in the following entries).
+- A submitted job is not a passed run; results will be recorded from actual receipts and reports.
