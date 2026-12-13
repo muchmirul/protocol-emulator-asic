@@ -3450,3 +3450,14 @@ Outcome of the in-flight post-audit `[auto-refinement]` (proposed: refresh local
 ## 2026-12-12 — ASIC-20261212-fresh-session-handoff (outcome)
 
 Source session `01a20af1-a7e9-7366-8269-12f2ab23d644`; live harness goal `798d2747` read back `error` (not completed). The [restart guide](session-resume.md) preserves the engineering checkpoint `c1fbec5` and distinguishes starting a fresh session from reopening this chat or retrying a spent job. No new session, goal, heartbeat, or job was created or changed. See the matching work-log entry and Notion Progression.
+
+
+## 2026-12-13 — ASIC-20261213-handoff-harness-events
+
+- Completed compaction `256dbd0a-f75e-43dc-9c09-2f6a4ce790b9` at `2026-12-12T08:39:18.624Z` (session log; 177,560 pre-compaction tokens; summary saved).
+- Completed compaction `7bc32f04-88d1-4325-b50b-62ab9d81f83f` at `2026-12-12T09:03:17.713Z` (session log; 147,626 pre-compaction tokens; summary saved).
+- Completed compaction `bf25f06a-2a1d-4c06-a246-687870f60f8b` at `2026-12-13T02:51:19.882Z` (session log; 121,635 pre-compaction tokens; summary saved).
+- Completed compaction `73b1a527-5960-4149-9ead-24b1092fd731` at `2026-12-13T03:02:01.619Z` (session log; 157,689 pre-compaction tokens; summary saved).
+- Automatic refinement at `2026-12-13T03:02:56Z` (outcome `4594bd95-bcfc-4080-bd6c-cac9bf1eea12`, notice `9a109a1e-4bc5-4fb7-99bf-0df4d5c000e2`) proposed updating the local runstate to handoff `f1071de`. **Not applied on verified local readback:** the local entry remained at v8 (`9786dd7`), with no matching refinement-history entry in the session-local state. No memory repair was attempted. The verified handoff in `docs/session-resume.md` remains the fresh-session source.
+
+Source: saved session `01a20af1-a7e9-7366-8269-12f2ab23d644`; event timestamps are UTC. The exposed Python-state notice confirms kernel persistence, not a new project result. Scope and outcome: append-only harness bookkeeping; engineering basis `c1fbec5`, handoff `f1071de`. No model default, project constant, gate, grant, job, or schedule changed. G5.07 still awaits owner acceptance, separately from the G6 per-run go.
