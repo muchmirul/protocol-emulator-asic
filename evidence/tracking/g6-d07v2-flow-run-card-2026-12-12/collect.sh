@@ -61,8 +61,10 @@ cp -p "$RUNDIR/62-magic-drc/magic-drc.log" "$DEST/reports/"
 cp -p "$RUNDIR/66-netgen-lvs/netgen-lvs.log" "$DEST/reports/"
 cp -p "$RUNDIR/error.log" "$RUNDIR/warning.log" "$RUNDIR/flow.log" "$RUNDIR/resolved.json" "$DEST/reports/"
 # DRT end summary (G4.06 precedent: from the first 'Total wire length' line, capped)
-sed -n '/^Total wire length/,$p' "$RUNDIR/44-openroad-detailedrouting/openroad-detailedrouting.log" \
-  | head -200 > "$DEST/reports/drt-end-summary.txt"
+# SIGPIPE-tolerant: head may exit before sed finishes on >200-line sections;
+# pipefail would otherwise abort the script (observed 2026-12-13, exit 141).
+# The -s guard below still catches a genuinely empty extraction.
+{ sed -n '/^Total wire length/,$p' "$RUNDIR/44-openroad-detailedrouting/openroad-detailedrouting.log" | head -200 > "$DEST/reports/drt-end-summary.txt"; } || true
 [[ -s $DEST/reports/drt-end-summary.txt ]] || fail "drt-end-summary.txt extraction empty"
 # STA stages: small .rpt files + metrics/runtime only (never the multi-MB .log)
 for st in 12-openroad-staprepnr 31-openroad-stamidpnr 36-openroad-stamidpnr-1 38-openroad-stamidpnr-2 43-openroad-stamidpnr-3; do
