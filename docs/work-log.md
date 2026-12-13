@@ -5158,3 +5158,10 @@ Usage issue (worker sessions abort at ~3 turns/~15 min active on this host, repe
 Worker session 3 executed the launch phase; the job is now **blocked** (rev 1361; corrections=0 makes the post-work session end terminal). The flow is unaffected. Remaining phases: hourly monitor heartbeat `g6-phys-monitor` → after flow completion, resume job `740e07d1` for collect.sh (fallback: coordinator runs collect directly under the same grant; record which path was used) → verify artifacts vs run card §4 → G6.03–07 review → STOP for owner decisions (Gap-2 disposition before GLS; human release review). A submitted/launched job is not a passed run.
 
 Context policy update (owner, in-channel 2026-12-13): context checkpoint moved to **~80%** (supersedes the startup 60%/70% rule); recorded as global prompt note `context-checkpoint-80pct`. Context at this record: ~66%.
+
+
+## 2026-12-13 — G6-20261213-collect-phase-brief (outcome)
+
+Hazard prevention: job `740e07d1` was blocked while still carrying the LAUNCH-phase brief ("the RUN has NOT been launched… launch it"). Resuming that brief after launch could invoke `launch.sh` a second time — its `--overwrite` would destroy the running flow. Amended the SAME job to a COLLECT-phase brief (requestId `g6-d07v2-phys-01-amend-collect-phase-1`, rev 1362): never run install.sh or launch.sh in any session of this job; check flow state; run collect.sh only after the flow process has exited; otherwise report "FLOW IN PROGRESS" and stop. The amend re-queued the job; the transient session will report progress and return to blocked — the expected steady state until flow completion (~16:30 UTC estimate: 04:31 UTC start + ~12 h).
+
+Flow state at this record (04:40 UTC): 28/72 step dirs (global placement active; `GRT-0281` fanout warning is known LibreLane noise), error.log 0 bytes, flow process alive. Heartbeat `g6-phys-monitor` active (next 05:00 UTC). Job is now safe to resume for collection at any time after flow completion.
