@@ -5294,3 +5294,8 @@ Step 0 attempt 4 (after the attempt1–3 harness-bug fixes): the harness now run
 **Impact:** G6.05 Step 0 (RTL baseline) blocked → GLS matrix and release timeline held. Bears on the just-recorded Gap-2 disposition (`D-20261213-gap2-disposition-A` = D07-v2 as release target): if D07-v2 has an execution-start defect, that is release-relevant.
 
 **Action:** escalated to the owner for direction (investigate D07-v2 start path vs adapt the harness for D07-v2 vs reconsider scope). NOT adapting the harness unilaterally — that could mask a real defect and would amount to inferring a pass, which the owner rules forbid. Attempt 4 work dir preserved as `runs/step0-d07v2-20261214-attempt4-failed/`; failed results retained per policy.
+
+
+## 2026-12-13 — G6-20261213-owner-model-preference (receipt; no grant change)
+
+Owner instruction relayed by recovered session `01a20af1` (~15:0x UTC): use Qwen 4 for the remaining Jane Street ASIC work; continue in this existing `llama-cpp/MTP_qwen4_35b_a3b` session (already the case); for any authorized future Pi Durateam step use its Qwen 4 default and verify the effective worker model. Explicitly: do NOT resume blocked job `740e07d1` to change its displayed model, reinstall, relaunch, or create a duplicate — the physical run is already collected+verified. This is a **model preference, not a new execution or release grant**; recorded approvals unchanged. Ack delivered (agentmsg_8b5f4884). Step 0 blocker escalation remains pending owner direction; proceeding with read-only RTL root-cause investigation (option 1) under existing authority.
