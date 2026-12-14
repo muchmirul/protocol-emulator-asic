@@ -116,7 +116,7 @@ tb = pathlib.Path(sys.argv[1]); rec = pathlib.Path(sys.argv[2]); key = sys.argv[
 gen = tb / f"gen_tb_{key}.py"
 t = gen.read_text()
 old = '    A(" reg clk=0; always #25 clk=~clk;")'
-new = '    A(" reg clk=0;")\n    A(" always begin #24998 clk=1; #24997 clk=0; end")  # STEP0: period 49995 ps (spec 49.9950005 ns at 1ps grid; -0.01 ppm)'
+new = '    A(" reg clk=0;")\n    A(" always begin #24.998 clk=1; #24.997 clk=0; end")  # STEP0: period 49995 ps (spec 49.9950005 ns; TB timescale 1ns/1ps -> fractional-ns delays on the 1 ps precision grid; -0.01 ppm)'
 n = t.count(old)
 if n != 1: sys.exit(f"clock line not uniquely found in {gen.name} (count={n})")
 pre = hashlib.sha256(t.encode()).hexdigest()
