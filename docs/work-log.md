@@ -5259,3 +5259,10 @@ G6.05 Step 0 first execution attempt (launched ~14:42 UTC under `D-20261213-gap2
 3. Receipt block used `work / f"receipt-…"` with `work` a raw argv string (`TypeError: str / str`). Fix: `pathlib.Path(work)`.
 
 Fix committed with this record. Re-run launched immediately under the same go reference.
+
+
+## 2026-12-13 — G6-20261213-step0-attempt2-failed (harness bug; fixed; attempt3 launched)
+
+Step 0 attempt 2 (after the attempt1 fixes) failed again at harness level — still NOT a design failure: every scenario exited rc=1 0 s with `SyntaxError: invalid decimal literal` at `gen_tb_g40x.py` import. Root cause: the Step 0 clock patch appended a **`//` (Verilog-style) comment to a Python file** (`gen_tb_g40x.py`), where `//` is floor-division — the generated TB module failed to parse before any simulation. Fix: comment changed to Python `#` style (single occurrence verified by grep; patch logic otherwise sound: unique old-line match, pre/post sha recorded, half-periods 24998/24997 ps ≈ 49995 ps). Attempt 2 work dir preserved as `runs/step0-d07v2-20261214-attempt2-failed/`.
+
+Pattern note: the draft `step0-run.sh` run loop has now been exercised end-to-end for the first time; four harness bugs found across two attempts (dry-run qualified staging only). Expected-delta context for interpretation: some scenarios may legitimately FAIL the B17-era checker because D07-v2 changes fault/cancel/STOP-edge paths — per the GLS plan the Step 0 PASS criterion is that **every non-empty delta vs the B17 s3 table is attributable to a named D07-v2 change**, not that all checker runs pass; failed results are retained.
