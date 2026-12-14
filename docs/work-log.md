@@ -5247,3 +5247,15 @@ Owner in-channel approval 2026-12-13 (~14:35 UTC): "ok i approve both" — accep
 **D-20261213-g607-review-protocol — G6.07 human release-review protocol adopted as recommended.** Review conducted AFTER G6.05 GLS + G6.06 manifest completion; owner-led (REQ-026/027 make human review mandatory; coordinator assembles the packet and cannot substitute). Packet contents: run card + §4 evaluation; collection evidence + manifest hashes; install/launch receipts + pre/post pin tables; G6.01 constraint delta; GLS results incl. gate-level CASE-3 verdict; the Gap-2 disposition record; G6.06 manifest; full disclosure list; toolchain identities (Icarus 12.0, LibreLane image sha, PDK, OpenROAD version); exact release-candidate identity (D07-v2 commit + GDS/precheck status). **Conditional approval criteria:** (a) Gap-2 disposition recorded as A — SATISFIED by D-20261213-gap2-disposition-A; (b) GLS passes incl. gate-level CASE-3 — pending G6.05; (c) §4 artifacts verified — SATISFIED (`c300e4d`); (d) disclosures accepted — pending review. Any failure → no release; record and re-decide. Verdict recorded append-only with a stable event ID; approved candidate hands to G7.
 
 Next per closeout map: G6.05 **Step 0 D07-v2 RTL baseline first**, then the GLS matrix on the mapped netlist.
+
+
+## 2026-12-13 — G6-20261213-step0-attempt1-failed (failed attempt preserved; tooling bugs fixed)
+
+G6.05 Step 0 first execution attempt (launched ~14:42 UTC under `D-20261213-gap2-disposition-A` authorization) **failed at the harness level, NOT a D07-v2 design failure**: all 34 scenarios exited rc=1 in 0 s before iverilog ran. Work dir preserved as `runs/step0-d07v2-20261214-attempt1-failed/` (staged trees, terminals-d07v2.json, delta-vs-b17.json all retained; the 145/145 "deltas" are artifacts of empty runs, meaningless until a successful execution).
+
+**Root causes (three bugs in the draft `step0-run.sh`, all fixed; the 2026-12-12 dry-run qualified staging only and never exercised the run loop):**
+1. `out/` directory not created in the staged harness trees — the shell redirect `> "out/$name.rc.log"` failed before the runner's own `outdir.mkdir` could run (`line 151: out/…rc.log: No such file or directory`). Fix: `mkdir -p out` after each harness `cd`.
+2. Spec passed without the `.json` extension (`scenarios/$name`); the G4 runner reads `Path(spec_path)` verbatim (proven `run_matrix.sh` pattern passes `$s.json`). Fix: pass `scenarios/$name.json`.
+3. Receipt block used `work / f"receipt-…"` with `work` a raw argv string (`TypeError: str / str`). Fix: `pathlib.Path(work)`.
+
+Fix committed with this record. Re-run launched immediately under the same go reference.
