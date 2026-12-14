@@ -5645,3 +5645,26 @@ No harness adaptation, no gate change, no physical re-run performed. Physical ru
   design change (D07-v2 RTL changes are owner-reserved, would require
   re-freeze + downstream reruns)? (3) chipsim physical — record failure and
   stop the optional track, or authorize a flow-config-adjusted single retry?
+
+
+### DECISIONS 2026-12-14 — owner approved coordinator recommendations ("go with recommendations")
+
+- `D-20261214-g605-gls-evidence-class` — ACCEPT (disclosed): G6.05 evidence
+  class = functional zero-delay GLS (iverilog v12 + PDK cell models) with
+  3-corner STA as timing-closure basis; no SDF-annotated verdict claimed;
+  functional cell-model variant + tb xmon edit disclosed (stock untouched).
+- `D-20261214-g605-x-finding-disposition` — ACCEPT + DISCLOSE (no RTL
+  change): 129 un-reset datapath FFs (by design); X is simulation
+  semantics; control state resets per spec; all official gates pass;
+  silicon-facing disclosure + board bring-up note (host keeps bidir pins
+  tri-state, ignore status ~first 1-2 us after reset) carried into G7 docs.
+- G6.05 disposition — CLOSED as completed with disclosed limitations;
+  attempt1 FAIL preserved as evidence (runs/gls-d07v2-20261214/attempt1/).
+- `D-20261214-chipsim-physical-stop` — RECORD-AND-STOP: chipsim release
+  physical failure (DPL-0036) preserved; no retry; official G6 evidence
+  remains the submission basis; chipsim value retained (bootstrap +
+  synthesis + 6/6 acceptance tests).
+- Decision record:
+  evidence/tracking/g605-gls-disposition-2026-12-14/decision-record.md.
+- Next core-path step: G6.06 manifest (per frozen prep draft), then G6.07
+  owner release review, then G7.
