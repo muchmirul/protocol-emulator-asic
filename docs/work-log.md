@@ -5534,3 +5534,32 @@ No harness adaptation, no gate change, no physical re-run performed. Physical ru
   chipsim docs/MANUFACTURING.md: tb top `tb`, xUnit results.xml matching
   declared cases, same tb must pass RTL and gate-level). Full release target
   includes a physical hardening run — owner decision pending (not started).
+
+
+### Chipsim acceptance tests PASS (simulation target) — result (2026-12-14)
+
+- Worker session `chipsim-acceptance-tests` (sub-df0c0019) replaced the
+  intentional-failure stubs in /home/dev/chipsim-projects/js-challenge-d07v2
+  with independent acceptance tests; deliverables: test/tb.sv,
+  acceptance.json, docs/acceptance-notes.md. src/ untouched.
+- Cases (acceptance.json == results.xml, exact match, coordinator-verified):
+  reset_idle_contract; framed_crc_reject (bad CRC -> STATUS 0x03 + sticky
+  ALERT, illegal opcode -> 0x01, OP_RECOVER clears); load_arm_run_tx (Step 0
+  uart_tx image, independent 8N1 receiver on P0 captures 16 bytes,
+  ST_DONE); stop_returns_ready (STOP -> ST_STOPPED, safe pads);
+  limit_expiry_fault (reason 0x11, ST_FAULT, ALERT=1); reinit_after_reset.
+  CRCs computed at runtime in the tb (no hardcoded derived constants);
+  B17/s7 legacy ALERT behavior NOT encoded.
+- Local iverilog v12: 6/6 pass (~13.1 ms sim time; tb watchdog 30 ms).
+  Mutation sanity check (ALERT tied to 0) caught by cases 2 and 5.
+- Official chipsim check: job 7f0a4d5a-d1de-46d2-82ea-5611868f554f
+  (target simulation, run dddaecddfba65ed50327f8f36602c93d16b47a2ab5d14807
+  6cd3ec7f19544fbf) state=completed ready=true; checks execution=pass,
+  rtl:tests=pass (6/0/0, missingCases=[]), rtl:outputs=pass. results.xml in
+  the managed job workspace (.chipsim/design/jobs/.../work/be933087-.../).
+- Coordinator re-verified independently: deliverables exist; all 7 src files
+  still match frozen G6 post_pins_d07v2 hashes; job state and results.xml
+  case names confirmed via chipsim CLI.
+- NOT done (owner decision pending): `release` target run (includes physical
+  hardening, ~hours of docker compute) and release_package. No other chipsim
+  state changed; no push.
