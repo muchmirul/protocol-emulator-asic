@@ -5460,3 +5460,27 @@ No harness adaptation, no gate change, no physical re-run performed. Physical ru
 - Status: coordination only; no engineering change; no chipsim state mutated;
   no push. Core submission path (GLS -> manifest -> review -> G7) unaffected;
   chipsim packaging remains optional/parallel.
+
+
+## 2026-12-14 — Chipsim blocker root cause CONFIRMED (old-server coexistence)
+
+- Sibling chipsim session `01a2735b-bca1` replied: fresh sessions load the
+  configured ChipSim **1.0.0** workspace (57 tools, workspace calls present);
+  old `--project /home/dev/chipsim-projects/mcp-workbench` servers coexist with
+  new `--workspace` servers; this session's 42-tool connection matches an old
+  server — **not** a workspace-config error. No processes/settings/projects
+  changed by the sibling.
+- Independently verified via `ps`: 5 old servers (repo `/home/dev/chipsim`,
+  package.json v0.3.0, `--project mcp-workbench`, PIDs 10498/13021/42927/
+  106267/161567, Dec 12–14) and 4 new servers (installed
+  `~/.local/lib/node_modules/chipsim` v1.0.0, `--workspace workspace.json`,
+  PIDs 274210/276490/276879/277256, today 13:56–14:02).
+- Sibling-flagged gotcha for the fix: in 1.0.0, bootstrap reads environment
+  run evidence from the **target root**, not only the shared cache — do not
+  assume run `c1962be1...` resolves in a new root; do not bootstrap the fixture.
+- Ack sent (agentmsg_711862fa, queued) asking: (1) whether a headless
+  freshly-spawned workspace-mode stdio server is an intended bootstrap path vs.
+  owner session restart; (2) exact target-root evidence requirements + exact
+  bootstrap arguments for js-challenge-d07v2.
+- Status: resolution path in progress; exact commands pending from sibling.
+  No chipsim state mutated by this session; no push.
