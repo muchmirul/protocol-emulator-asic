@@ -131,6 +131,32 @@ PY
   else
     echo "period 50ns: original clock line retained (G4 RTL convention)"
   fi
+  # STEP0-LENFIX (owner path A, event D-20261214-step0-owner-path-A): adapt the response
+  # parser to D07-v2 spec-correct LEN (G1.03 sec.4: LEN includes STATUS, so RESULT is
+  # LEN-1 bytes and the CRC span is 3+(LEN-1)). Staged-copy only; frozen trees untouched.
+  python3 - "$dst/tb" "$PATCHREC" "$key" <<'PY'
+import sys, json, hashlib, pathlib
+tb = pathlib.Path(sys.argv[1]); rec = pathlib.Path(sys.argv[2]); key = sys.argv[3]
+gen = tb / f"gen_tb_{key}.py"
+t = gen.read_text()
+repls = [
+  ("for(b=0;b<rb1;b=b+1) begin recv_byte; resb[b]=rbyte_out; end",
+   "for(b=0;b<rb1-1;b=b+1) begin recv_byte; resb[b]=rbyte_out; end"),
+  ("crc16f(crcvec, 3'd3+rb1[4:0])",
+   "crc16f(crcvec, 3'd3+(rb1[4:0]-5'd1))"),
+]
+pre = hashlib.sha256(t.encode()).hexdigest()
+for old, new in repls:
+    if old not in t: sys.exit(f"LEN-fix pattern not found in {gen.name}: {old[:40]!r}")
+    t = t.replace(old, new)
+gen.write_text(t)
+post = hashlib.sha256(gen.read_bytes()).hexdigest()
+doc = json.loads(rec.read_text())
+doc["patches"].append({"harness": key, "file": f"{key}/tb/gen_tb_{key}.py",
+  "kind": "step0-lenfix", "repls": repls, "pre_sha256": pre, "post_sha256": post})
+rec.write_text(json.dumps(doc, indent=1) + "\n")
+print(f"LEN parser patched: {key} ({pre[:12]} -> {post[:12]})")
+PY
 done
 
 if [[ $DRY == 1 ]]; then
