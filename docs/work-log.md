@@ -5273,3 +5273,24 @@ Pattern note: the draft `step0-run.sh` run loop has now been exercised end-to-en
 Step 0 attempt 3: scenarios executed for real (compile + vvp, ~4–5 s each) but **all 34 failed with zero-capture signatures** (`frame count actual=0`, `no WAITEND`, `peer did not finish`) — a harness timing failure, not design deltas. Root cause: the Step 0 clock patch wrote `#24998/#24997` as if the TB timescale were 1 ps, but `gen_tb_g40x.py` emits `` `timescale 1ns/1ps `` — the patched clock ran at a **49995 ns period, 1000x too slow** vs the 49.9950005 ns spec. Fix: fractional-ns delays `#24.998/#24.997` (quantized to the 1 ps precision grid → realized 49995 ps, -0.01 ppm, matching the script's own stated intent). Attempt 3 work dir preserved as `runs/step0-d07v2-20261214-attempt3-failed/`.
 
 Harness-bug tally (draft `step0-run.sh`, run loop never end-to-end tested at prep time): attempt1 = missing `out/` + spec `.json` + receipt pathlib; attempt2 = `//` comment in Python; attempt3 = clock delay units. Attempt 4 launched under the same go reference; success signal = scenarios show real frame captures (small attributable deltas vs B17 are expected; zero-capture is not).
+
+
+## 2026-12-13 — G6-20261213-step0-blocker-d07v2-no-run (finding; escalated to owner)
+
+Step 0 attempt 4 (after the attempt1–3 harness-bug fixes): the harness now runs correctly (compile + vvp, real simulation), but **the D07-v2 DUT completes zero scenarios** — all 34 fail with zero-capture signatures (`frame count actual=0`, `no WAITEND`, recv timeout). This is a genuine blocker, NOT a harness bug and NOT an expected design delta.
+
+**Ruled out (with evidence):**
+- Staging error: staged D07-v2 RTL shas == install receipt `post_pins_d07v2` (exact match, no mismatch).
+- Environment drift: the same frozen harness PASSES `g1-base-tx` with B17 RTL in the current environment (fresh scratch run).
+- Clock period: fails identically at 49.995 ns (patched) and 50 ns (original) — isolated via scratch single-scenario runs with the clock reverted.
+- Port/wiring mismatch: D07-v2 `g303_nibble_host` port list is identical to B17-era (same parameter, widths, directions).
+
+**Characterization (VCD, g401/g1-base-tx):** the DUT comes out of reset correctly (`rst_n` 0→1 at t=399960 ns = 8 cycles; `ena`=1 throughout), briefly pulses the host handshake (`uo_out` toggles 42×/13 values; `hready` and `rvalid` each pulse once early), then goes IDLE — `running` stays 0, `done`/`fault`/`reason`/`rx_count` stay 0 — and never enters execution. The TB's `wait_running`/`recv_byte` ops then spin to timeout (recv `$fatal` ~3×10^10 ns). Net: 0 frames, no WAITEND terminal.
+
+**Why this is a blocker, not a delta:** the Step 0 plan's delta protocol (§7) expects per-field deltas (wt/running/done/fault/ticks/tx/rx/reason) from scenarios that RUN to completion; a DUT that never asserts `running` deadlocks the corpus — outside the plan's assumed delta space, not anticipated.
+
+**Candidate causes (unconfirmed; need RTL-level investigation):** the D07-v2 changes in `g303_nibble_host`/`g2_c128`/`g2_record_fetch` (LEN fix, clock field, framed_stop/new_fault/revoke paths, STOP edge counting). Leading hypothesis: the "clock field" change (or the start/execution path) requires a configuration/command sequence the frozen B17-era harness does not send, so the DUT never starts; alternatively a real D07-v2 execution-start regression. The pre-LEN D07-v2 CASE-3 PASS was on a different bench (`watchdog_tb.sv`) with "no transfer to the current LEN-fixed host" (GLS plan), so it does not clear this.
+
+**Impact:** G6.05 Step 0 (RTL baseline) blocked → GLS matrix and release timeline held. Bears on the just-recorded Gap-2 disposition (`D-20261213-gap2-disposition-A` = D07-v2 as release target): if D07-v2 has an execution-start defect, that is release-relevant.
+
+**Action:** escalated to the owner for direction (investigate D07-v2 start path vs adapt the harness for D07-v2 vs reconsider scope). NOT adapting the harness unilaterally — that could mask a real defect and would amount to inferring a pass, which the owner rules forbid. Attempt 4 work dir preserved as `runs/step0-d07v2-20261214-attempt4-failed/`; failed results retained per policy.
