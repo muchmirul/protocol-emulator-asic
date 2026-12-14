@@ -5702,3 +5702,36 @@ No harness adaptation, no gate change, no physical re-run performed. Physical ru
   addendum (incremental output writing, mid-progress parent reports,
   smallest-next-step under instability).
 - No evidence modified; no commit content beyond this log entry.
+
+
+## 2026-12-14 — G6.06 manifest PREPARED; coordinator review found two corrections; finalize worker launched
+
+- Worker `g606-release-manifest-2` (sub-56fb8deb) delivered the markdown
+  manifest (~30.5KB) + fill-report (~8KB) at
+  evidence/G6/release-manifest-2026-12-14/ (uncommitted). Worker-verified
+  61 hashes, zero mismatches; reports verified from actual files (DRC 0
+  errors; LVS unique match; manufacturability all Passed; STA worst slow
+  setup 4.3313 ns / hold 0.1057 ns, 0 violations; util 68.716%, area
+  1,208,170 um^2; clock 49.9950005 ns). D07-v2/B17 reconciliation stated
+  explicitly; REQ-020/025/026 sections present; 16-item disclosure list.
+- Coordinator spot-checks PASSED: parent SHA 32b41f79... = current main tip;
+  source hashes match frozen post_pins_d07v2 values.
+- REVIEW FINDING 1: draft §12.4 requires the manifest of record to be
+  `release-manifest.json` (JSON) + `release-manifest.json.sha256` sidecar
+  ('<hex>  <file>' format, verified via `sha256sum -c`); the markdown is the
+  skeleton, not the manifest of record. JSON + sidecar must be produced.
+- REVIEW FINDING 2 (material): the official Tiny-Tapeout precheck has NEVER
+  been run on the D07-v2 final GDS (coordinator search: no precheck artifact
+  anywhere under the physical tree or evidence/G6). REQ-001 (submission =
+  passing official GDS/precheck) makes this an outstanding submission
+  prerequisite. The manifest §5.3 'Checker.*/manufacturability equivalent'
+  framing overstates and is being corrected.
+- Worker `g606-precheck-and-finalize` (sub-78cffd3e) launched: TASK 1 = run
+  the official TT precheck (support/precheck + precheck-venv from the pinned
+  manufacturing cache) on the final GDS with correct IHP tech/PDK, evidence
+  to evidence/G6/g606-precheck-d07v2-2026-12-14/, honest verdict (a FAIL is
+  a finding, not hidden); TASK 2 = finalize JSON manifest of record +
+  sidecar, corrected §5.3, Set C final/ re-verification per draft §12.3,
+  assembly-time hashes for unpinned final/ submission outputs, and a real
+  `sha256sum -c` run captured.
+- RELEASE COMMIT HELD until finalize completes and is reviewed. No push.
