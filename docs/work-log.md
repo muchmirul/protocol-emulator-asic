@@ -5484,3 +5484,53 @@ No harness adaptation, no gate change, no physical re-run performed. Physical ru
   bootstrap arguments for js-challenge-d07v2.
 - Status: resolution path in progress; exact commands pending from sibling.
   No chipsim state mutated by this session; no push.
+
+
+## 2026-12-14 — Chipsim bootstrap via private stdio/CLI connection (IN FLIGHT)
+
+- Scope: executing the exact path supplied by sibling chipsim session
+  `01a2735b-bca1` (owner-directed help). Create disjoint project root
+  `/home/dev/chipsim-projects/js-challenge-d07v2` (mkdir, no -p; stop if it
+  exists), then operate headlessly via the installed ChipSim 1.0.0 CLI
+  (`node ~/.local/lib/node_modules/chipsim/scripts/chipsim.mjs workbench TOOL
+  --project <root> --input <json>`) — no settings changes, no restart, no
+  fixture touch. Steps per sibling: workflow_plan -> environment_setup
+  (requestId js-challenge-d07v2-ihp-env-v1) -> poll job_status -> bootstrap
+  with the completed run id (old run c1962be1... belongs to the fixture and is
+  NOT reused). Additive only; nothing deleted/moved/rebound; no push.
+
+
+### Chipsim bootstrap EXECUTED — result (2026-12-14, sibling-supplied path)
+
+- Created disjoint root `/home/dev/chipsim-projects/js-challenge-d07v2`
+  (mkdir, no -p). Operated headlessly via installed ChipSim 1.0.0 CLI
+  (`~/.local/lib/node_modules/chipsim/scripts/chipsim.mjs workbench TOOL
+  --project <root>`); no settings/project/server changes; fixture untouched.
+- `workflow_plan` (goal tapeout) -> `environment_setup`
+  (requestId js-challenge-d07v2-ihp-env-v1, job 52d89396-69e2-405f-b81b-
+  af23f5b7c8c5) -> completed/ready after ~70s. New root-local env run:
+  `ac7b12efb7ad1e86ed75abcef24284d1659483c2ab9cc9e45cce0007d2c9825d`
+  (reuses pinned cache 0bb747d5...; old fixture run c1962be1... NOT reused).
+- `project_bootstrap` (requestId js-challenge-d07v2-ihp-bootstrap-v1) OK:
+  profile tinytapeout-ihp-v1, 12 files generated. Metadata: id
+  js-challenge-d07v2, top tt_um_g3_c128_256, 20 MHz, 8x4, Apache-2.0 full
+  text; pinout REQ/RESP/H_VALID/R_READY/STOP (ui, ui[7] reserved),
+  RESP/H_READY/R_VALID/RUNNING/ALERT (uo), P0..P7 (uio) — verified against
+  g303_nibble_host.sv port comments before use.
+- ASSUMPTION (disclosed): metadata author = "Muchmirul Yusa Setiaji" (recorded
+  proposed technical owner; no separately approved author string found).
+- Integrated frozen sources: 7 files copied byte-for-byte from
+  candidates/d07-v2/src; ALL sha256 verified equal to G6 install-receipt
+  `post_pins_d07v2` (tt_um d205a9e0..., g303 89adb9de..., g2_c128
+  c36a5bef..., g2_record_fetch b06f115e..., g2_ac_scalar_decode a7c3c951...,
+  g2_ac_serial_payload 647f631c..., g2_ac_pins 00c2aee1...). Stub
+  src/project.v removed; info.yaml source_files + chipsim.design.json
+  (hardware role, rtl/synthesis sources) updated to the 7-file canonical
+  G6 order; generated src/config.json kept (CLOCK_PERIOD 50 ns = 20 MHz).
+- `project_preflight` OK; `workflow_plan` now shows project id registered,
+  next actions toward `release`: validate + job_start.
+- Remaining before release: replace intentionally-failing test/tb.sv +
+  acceptance.json with independent acceptance tests (conventions per
+  chipsim docs/MANUFACTURING.md: tb top `tb`, xUnit results.xml matching
+  declared cases, same tb must pass RTL and gate-level). Full release target
+  includes a physical hardening run — owner decision pending (not started).
