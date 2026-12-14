@@ -5686,3 +5686,19 @@ No harness adaptation, no gate change, no physical re-run performed. Physical ru
   owner directly unless a new explicit owner instruction says otherwise; the
   delegated session can prepare and recommend those.
 - Notified the delegated session via agent_message (receipt recorded below).
+
+
+## 2026-12-14 — G6.06 worker attempt1 died (provider errors); retry launched
+
+- Worker `g606-release-manifest` (sub-5d609d15) exited without reply and
+  produced NO output (output dir never created). Transcript tail shows
+  provider_stream_failure / "Failed to read provider response body" /
+  "Connection error", retry failed after 3 attempts (llama-cpp remote
+  provider) — infrastructure failure, not a task failure. Preserved as a
+  recorded failed attempt.
+- Owner instruction "retry" executed: provider liveness probe
+  (sub-f6d09bef) replied "alive"; retry worker `g606-release-manifest-2`
+  (sub-56fb8deb) launched with the original brief plus a resilience
+  addendum (incremental output writing, mid-progress parent reports,
+  smallest-next-step under instability).
+- No evidence modified; no commit content beyond this log entry.
