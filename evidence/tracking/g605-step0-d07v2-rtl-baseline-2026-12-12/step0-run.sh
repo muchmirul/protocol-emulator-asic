@@ -143,12 +143,13 @@ echo "=== run matrix (34 frozen scenarios; DUT = D07-v2 RTL) ==="
 FAILS=0; RAN=0
 for key in g401 g402 g403 g404; do
   cd "$WORK/$key"
+  mkdir -p out  # shell redirect below needs out/ before the runner creates out/<name>/
   for s in scenarios/*.json; do
     name=$(basename "$s" .json)
     RAN=$((RAN+1))
     t0=$(date +%s)
     set +e
-    python3 "tb/run_${key}.py" "scenarios/$name" "out/$name" > "out/$name.rc.log" 2>&1
+    python3 "tb/run_${key}.py" "scenarios/$name.json" "out/$name" > "out/$name.rc.log" 2>&1
     rc=$?
     set -e
     t1=$(date +%s)
@@ -218,7 +219,7 @@ rec = {
   "work_dir": str(work),
   "note": "Failed scenarios retained in out/ (failed results preserved). Attribution of every non-empty delta is required before Step 0 PASS.",
 }
-(work/f"receipt-{date}.json").write_text(json.dumps(rec, indent=1) + "\n")
+(pathlib.Path(work)/f"receipt-{date}.json").write_text(json.dumps(rec, indent=1) + "\n")
 print(json.dumps(rec))
 PY
 [[ $FAILS -eq 0 ]] || { echo "STEP0: $FAILS scenario(s) failed — results retained for review." >&2; exit 1; }
