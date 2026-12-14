@@ -5314,3 +5314,24 @@ B17-corpus-compatible, classifying the blocker as (a) D07-v2 regression vs (b) c
 gap. The follow-up action (fix D07-v2 / adapt harness / reconsider release) remains a separate
 owner decision after the classification is presented. No harness adaptation, no gate change, no
 physical re-run authorized by this approval.
+
+### Step 0 blocker — ROOT CAUSE identified: D07-v2 host session-control rework vs frozen corpus (read-only, 2026-12-13 ~15:5x UTC)
+
+The owner-approved (c) design-intent classification review (`D-20261213-step0-classification-review-approved`) traced the D07-v2 never-runs blocker to the **host session/reset/stop control rework** in `g303_nibble_host.sv`. B17 (g406 src) -> D07-v2:
+
+| signal | B17 | D07-v2 |
+|---|---|---|
+| `up` | `!reset && (rst_cnt >= 4)` | `release_n && release_pipe[2]` (reset-observation: `selected_reset_seen` latches only if reset sampled while `ena` high; `release_n = ena && rst_n`) |
+| core `.clear_execution` | `core_clear` | `!up || (core_clear && !wire_stop)` (added `!up`) |
+| core `.stop` | `core_stop` (via host FSM) | `wire_stop = ui_in[6]` (direct STOP pin) |
+| `rvalid`/`hready` | — | added `!stop_sampled` gate (`stop_sampled <= up && wire_stop`) |
+
+The frozen g401 TB drives `ui_in = {1'b0, hstop, rready, hvalid, hnib}` (ui_in[6]=hstop=wire_stop), `ena=1` through reset. D07-v2's new protocol (reset-observation release + direct stop-pin session invalidation via `invalidate_session(stop||framed_stop)` + `stop_sampled` gating of rvalid/hready) is not aligned with the frozen harness's drive/signal-init -> the DUT session is invalidated or never properly released -> `running` never asserts (no fault). `framed_stop` RULED OUT: corpus uses op 0/16/17 = OP_DISC/OP_BEGIN/OP_WRITE; OP_STOP=0x7F never sent.
+
+**Key corroboration:** D07-v2's own qualification tests PASS and run the DUT (candidate report `evidence/G5/d07-candidate-v2/report.md`: host-interface regression 10/10, address-bounds 5/5 "drove P0 for 19 ticks", SPI-overflow 10/10) — the D07-v2 execution path works in its own harness. The 0/34 deadlock is specific to the frozen B17-era g401 harness/sequence.
+
+**Documentation gap:** the G6.01 delta (`g601-d07v2-constraint-delta-2026-12-12/delta.md`) characterized the host diff as only "two fixes" (LEN wire `:410`, DISCOVER clock-field `:276`). It did NOT document the up/release/stop/clear_execution/stop_sampled session-control changes (these may have arrived with D07-v1 rather than the D-20261210/20261211 fixes, but they are real B17->D07-v2 differences).
+
+**Classification (provisional):** the host session-control rework (part of the candidate report's "reporting, load validation and recovery" rework) appears INTENTIONAL. The frozen B17-era corpus does not accommodate it -> leans **(b) corpus-compatibility gap** (harness needs D07-v2-specific adaptation) over (a) fundamental execution regression. NOT fully settled: the exact trigger (hstop init/X in the post-reset window, reset sequence, or stop-pin behavior) needs a minimal instrumented diagnostic or design-intent confirmation.
+
+No harness adaptation, no gate change, no physical re-run performed. Physical run + §4 PASS remain valid and separate (physical closure != functional/behavioral validation).
