@@ -5735,3 +5735,38 @@ No harness adaptation, no gate change, no physical re-run performed. Physical ru
   assembly-time hashes for unpinned final/ submission outputs, and a real
   `sha256sum -c` run captured.
 - RELEASE COMMIT HELD until finalize completes and is reviewed. No push.
+
+
+## 2026-12-14 — Precheck attempt1 FINDING (U9); finalize worker interrupted; continuation launched
+
+- Worker `g606-precheck-and-finalize` (sub-78cffd3e) checkpointed all work to
+  disk then exited while waiting on the attempt-2 background KLayout DRC
+  (session ended; background processes survived under the daemon and are
+  still running: precheck.py + docker/klayout on the D07-v2 final GDS).
+- PRECHECK ATTEMPT 1 = FAIL/blocked before any check — REAL FINDING (U9):
+  the frozen, hash-pinned `info.yaml` (b836b13e...) contains unquoted
+  `": "` sequences in project.title/description; the official Tiny-TT
+  precheck's strict PyYAML load crashes at precheck.py:448. The submission
+  info.yaml as-is cannot pass the official precheck. Attempt 2 (running)
+  uses a minimally-quoted COPY (two inert text values quoted; original
+  untouched; all other inputs byte-identical) as a diagnostic. Adopting the
+  fixed info.yaml for submission is a flow change under the change rule —
+  approval point to route to the owner-delegated session per 2026-12-14
+  instruction. Evidence: evidence/G6/g606-precheck-d07v2-2026-12-14/
+  attempt1/ (precheck.log traceback, notes, input-manifest, submission
+  layout, environment snapshot).
+- Precheck methodology recorded: official TT precheck.py from the pinned
+  manufacturing cache, klayout routed into the pinned LibreLane image
+  (sha256:d109140b..., KLayout 0.30.9, digest re-verified), yowasp-yosys
+  syntax check; submission-style input layout; physical run tree untouched.
+  Final GDS hash recorded (assembly-time, unpinned): 8bcce75f...; LEF
+  04d2fec3...; netlist matches run-artifacts pin 164f1be2...
+- Manifest-of-record progress: release-manifest.json (59.6KB) +
+  verification-log.json drafted in evidence/G6/g606-release-manifest-2026-12-14/
+  (pre-dating attempt-2 results; reconciliation pending). Sidecar +
+  sha256sum -c + §5.3 correction + fill-report updates pending.
+- Continuation worker `g606-finalize-cont` (sub-1fe88499) launched with the
+  checkpointed _worker-state.json next_steps: poll attempt2 to completion
+  (do not kill/restart), fill precheck-report §6/§7 placeholders honestly,
+  correct manifest §5.3, reconcile JSON, generate + verify sidecar, update
+  fill-report. Release commit remains HELD until reviewed.
