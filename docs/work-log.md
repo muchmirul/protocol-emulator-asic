@@ -5438,3 +5438,25 @@ No harness adaptation, no gate change, no physical re-run performed. Physical ru
 - **Authorization:** the plan itself places G6.05 under the G6 execution grant (`D-20261211`); "authorization-held" reflects its 2026-12-12 draft state (Step 0 + netlist then pending). No new grant claimed; this entry records readiness only — no gate-level simulation run, no RTL/native execution, no gate/status change.
 - **chipsim (parallel):** manufacturing env READY (job `19cddd63`/run `c1962be1`); `chipsim_project_bootstrap` BLOCKED — MCP workbench root is fixed at server launch (`createWorkbench(args[1])` = `/home/dev/chipsim-projects/mcp-workbench`, owner-configured stdio) which hosts `programmable-fixture`; no per-call root param; `chipsim` CLI is a TUI workbench, not a headless clean-root bootstrap. Needs an owner workbench rebind / placement decision. Not forced.
 - **Boundary:** No gate-level simulation run; no RTL/native execution; no D07-v2 RTL/harness change; no chipsim project deleted/moved/rebound; no push; frozen artifacts preserved. Next: GLS plan revision pass + G6.05 GLS matrix execution (T1-T4 + T6 + SDF subset) under the G6 grant.
+
+
+## 2026-12-14 — Chipsim help requested from sibling session (owner-directed)
+
+- Scope: owner directed this session to ask sibling session
+  `01a2735b-bca1-72c3-bd1a-1524454cd727` (a chipsim-focused session working in
+  `/home/dev/chipsim`) for help with the chipsim MCP bootstrap blocker.
+- Action: sent a full problem brief via `agent_message` (message id
+  `agentmsg_65bf5d7c-1095-4e1a-a513-66d9148554a1`, deliveryStatus=delivered,
+  2026-12-14T07:14:31Z). Brief covers: live server bound to
+  `programmable-fixture` at `/home/dev/chipsim-projects/mcp-workbench`;
+  bootstrap refusal ("would overwrite chipsim.design.json"); settings.json
+  specifies `--workspace` mode but the running server exposes no workspace
+  tools/project handle; desired bootstrap inputs (js-challenge-d07v2, profile
+  `tinytapeout-ihp-v1`, environment run `c1962be1...`, top
+  `tt_um_g3_c128_256`, 20 MHz, 8x4, Apache-2.0); constraints (no delete/move/
+  rebind of chipsim projects, no overwrite of the fixture, no push).
+- Awaiting: sibling session reply with findings (why the live MCP is not in
+  workspace mode; clean restart/path options).
+- Status: coordination only; no engineering change; no chipsim state mutated;
+  no push. Core submission path (GLS -> manifest -> review -> G7) unaffected;
+  chipsim packaging remains optional/parallel.
