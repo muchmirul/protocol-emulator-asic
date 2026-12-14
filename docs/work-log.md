@@ -5588,3 +5588,60 @@ No harness adaptation, no gate change, no physical re-run performed. Physical ru
   (164f1be2...); outputs to runs/gls-d07v2-20261214/; SDF-capability honesty
   required (no fabricated SDF verdicts); worker does not commit.
 - No frozen evidence modified; no push; chipsim fixture untouched.
+
+
+### RESULT 2026-12-14 — Chipsim release job FAILED at physical (recorded; no retry)
+
+- Job e4d40d31-e592-4a0c-a0f9-ce516548ad1a (target release, requestId
+  js-challenge-d07v2-release-v1): rtl COMPLETED (6/6 acceptance cases again),
+  synthesis COMPLETED (yosys 0.69), physical FAILED, gate BLOCKED.
+- Failure (job log + work/468d599a.../tool.log): OpenROAD
+  `ResizerTimingPostCTS` -> `[DPL-0036] Detailed placement failed` at
+  rsz_timing_postcts.tcl line 61; "harden failed"; exit 1. Related warnings:
+  203 lint warnings; PNR_SDC_FILE/SIGNOFF_SDC_FILE undefined (generic
+  fallback SDC); GPL-0302 target density 0.60 "too low for available free
+  area"; GRT-0281 clk fanout 5613. Flow: chipsim-pinned LibreLane 3.1.0.dev4
+  image b4f7c1e0..., config PL_TARGET_DENSITY_PCT 60.
+- Failure preserved (job workspace + diagnostics artifact 2907b4cc...). NO
+  retry/relaunch performed (not authorized). Monitor heartbeat
+  ab20d5f3 cancelled (job terminally failed).
+- Scope note: this is the OPTIONAL chipsim independence track. Official G6
+  physical evidence (phys-d07v2-01: STA/DRC/LVS/antenna PASS, GDS+precheck)
+  is unaffected and remains the submission basis.
+
+### RESULT 2026-12-14 — G6.05 GLS attempt1: FAIL per X-escape contract (recorded)
+
+- Worker gls-d07v2-harness (sub-a53318d6) executed the plan; everything under
+  runs/gls-d07v2-20261214/attempt1/ (harness/, out/, rtl_control/,
+  gls-run.sh, report.md, verdicts.json, input-manifest.json). Nothing
+  committed by worker; frozen inputs untouched; hashes verified first
+  (netlist 164f1be2... MATCH; 3 SDF corners MATCH run-artifacts.json).
+- Toolchain finding: iverilog v12.0 has NO SDF back-annotation support; run
+  was FUNCTIONAL ZERO-DELAY GLS with PDK cell models. No SDF-annotated
+  verdict claimed. IHP sg13cmos5l verilog FF models route pins through
+  specify-only delayed_* wires (iverilog ignores specify -> all-X flops);
+  worker used a DISCLOSED mechanical functional variant (16 cells,
+  sg13cmos5l_stdcell_func.v + .diff; stock untouched; FF unit test PASS).
+- Results (50 ns clock, 6-case acceptance tb + pin X-monitor; one disclosed
+  tb edit = xmon instantiation, tb_gls.diff):
+  * RTL control (same tb, RTL DUT): 6/6 PASS (tb/expectations valid).
+  * GLS T1 reset_idle_contract: FAIL — RUNNING/ALERT pins X (2 errors).
+  * T2-T6: NOT RUN — X monitor auto-aborted at t=1.55 us per the plan's
+    evidence contract. SDF subset: NOT RUN (toolchain).
+- X root cause (cone analysis, out/cone3-run.log + tb_cone3): 129 core
+  datapath FF bits (record_data 104, arg 20, alt_row 4, data_unit.running 1)
+  are un-reset BY DESIGN; X at t=0; RTL if(X) fall-through masks them (RTL
+  PASS) while gate-level mux cones propagate X to uo_out[7:6] (~100 ns after
+  reset release) and uio_oe/uio_out (~1.0 us). Partial-function witness:
+  host response nibbles moved during framed_crc_reject — protocol logic
+  partially functional. Classified: RTL/gate X-semantics divergence; not a
+  tb defect; not an SDF artifact.
+- Timings: compile ~4-5 s; vvp ~7.8 us-sim/s idle; full 13.1 ms acceptance
+  ~30-60 min if re-run after an X disposition.
+- DECISIONS REQUESTED (owner): (1) evidence class — is disclosed zero-delay
+  functional GLS acceptable for G6.05 with STA-corner coverage as the timing
+  basis (no local SDF-capable simulator)? (2) X finding — accept+disclose as
+  documented observation (analysis evidence retained), or pursue a reset/
+  design change (D07-v2 RTL changes are owner-reserved, would require
+  re-freeze + downstream reruns)? (3) chipsim physical — record failure and
+  stop the optional track, or authorize a flow-config-adjusted single retry?
