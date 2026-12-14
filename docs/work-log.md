@@ -5304,3 +5304,13 @@ Owner instruction relayed by recovered session `01a20af1` (~15:0x UTC): use Qwen
 ### Step 0 blocker — root-cause refinement (read-only, 2026-12-13 ~15:2x UTC)
 
 Further diagnosis narrows the blocker. The frozen g401 corpus loads the program via frames (op 0 / op 16 / op 17 image-writes at addr 0,16,32…) then the TB waits for `running==1` (RUN entry), which never asserts. D07-v2 `g2_c128` start path: `start_accept` requires `executable_valid && armed` (`start && (!executable_valid||!armed)` is `host_illegal`); new `invalidate_session(stop||framed_stop)` and `revoke_execution(new_fault)` reset/drop session state (`executable_valid`, `loaded_count`) in `g2_record_fetch`. The host LEN fix is in the RESPONSE body (`d_body` LEN byte `d_len+5'd1`) + DISCOVER clock-field fix — response encoding, not the load path; the DISCOVER re-emit one-shot PASSED on this D07-v2 host (2026-12-12, `62ccf8c`), so the host is not fundamentally broken. **Working conclusion:** D07-v2's new load/arm/start session semantics are incompatible with the frozen B17-era corpus command sequence — the DUT never reaches a runnable armed+executable state, so `running` stays 0 (no fault; commands silently not producing execution). Classification as (a) D07-v2 regression vs (b) corpus-compatibility gap requires the G5-reviewed design intent; escalated to the owner. Physical run + §4 PASS remain valid and separate (physical closure ≠ functional/behavioral validation). No harness adaptation, no gate change made.
+
+### Owner approval — Step 0 classification review go (2026-12-13, in-channel "yes i approve all")
+
+`D-20261213-step0-classification-review-approved`: owner approved proceeding with the
+recommended **(c) design-intent classification review** for the G6.05 Step 0 D07-v2 never-runs
+blocker (read-only). Scope: determine whether D07-v2's load/arm/start path was intended to remain
+B17-corpus-compatible, classifying the blocker as (a) D07-v2 regression vs (b) corpus-compatibility
+gap. The follow-up action (fix D07-v2 / adapt harness / reconsider release) remains a separate
+owner decision after the classification is presented. No harness adaptation, no gate change, no
+physical re-run authorized by this approval.
