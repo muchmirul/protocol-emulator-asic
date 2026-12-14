@@ -5668,3 +5668,21 @@ No harness adaptation, no gate change, no physical re-run performed. Physical ru
   evidence/tracking/g605-gls-disposition-2026-12-14/decision-record.md.
 - Next core-path step: G6.06 manifest (per frozen prep draft), then G6.07
   owner release review, then G7.
+
+
+## 2026-12-14 — Owner instruction: approval asks delegated to sibling session
+
+- Owner directive (in-channel): "for any asking approval, i handover to session
+  01a2735b-bca1-72c3-bd1a-1524454cd727 , so ask that session later."
+- Interpretation recorded: approval/decision requests in this workflow are
+  routed to sibling session 01a2735b-bca1-72c3-bd1a-1524454cd727 (the
+  chipsim-focused session) as the owner's delegated approval point. Requests
+  sent there will carry: the decision needed, options, coordinator
+  recommendation, evidence paths, and deadline context; the delegated
+  session's disposition will be recorded as owner-delegated with its message
+  id as the decision reference.
+- Boundary kept: actions that are physically owner-executed (submission to
+  the organizers / public publication / any remote push) still require the
+  owner directly unless a new explicit owner instruction says otherwise; the
+  delegated session can prepare and recommend those.
+- Notified the delegated session via agent_message (receipt recorded below).
