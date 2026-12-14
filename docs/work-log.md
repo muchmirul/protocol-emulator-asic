@@ -5770,3 +5770,37 @@ No harness adaptation, no gate change, no physical re-run performed. Physical ru
   (do not kill/restart), fill precheck-report §6/§7 placeholders honestly,
   correct manifest §5.3, reconcile JSON, generate + verify sidecar, update
   fill-report. Release commit remains HELD until reviewed.
+
+
+## 2026-12-14 — G6.06 RELEASE COMMIT: f70f42e575cf814060fbe9b96b69e26fc8f6d9a7
+
+- Chicken-and-egg checkpoint entry (draft §1): the G6.06 release commit is
+  `f70f42e575cf814060fbe9b96b69e26fc8f6d9a7` on main; parent
+  `840b596329dbc5280d3b1379eed9a8680b91d661` = the manifest's recorded
+  parent_sha (v1.2), re-checked immediately before committing (U12 resolved:
+  parent_sha updated 32b41f7 -> 840b596 in JSON + markdown before the commit;
+  version_history 1.2 appended).
+- Commit content (107 files): manifest of record
+  evidence/G6/g606-release-manifest-2026-12-14/release-manifest.json (v1.2) +
+  release-manifest.json.sha256 (273 entries; `sha256sum -c` from repo root:
+  273/273 OK, rc=0, output captured sidecar-check-output.txt) +
+  verification-log.json; markdown companion v1.1
+  (evidence/G6/release-manifest-2026-12-14/); official TT precheck evidence
+  (evidence/G6/g606-precheck-d07v2-2026-12-14/: attempt1 FAIL = U9 finding,
+  attempt2 PASS 10/10 incl. full SG13CMOS5L KLayout DRC 332 rule categories
+  0 violations ~83 min + yowasp-yosys clean; results.xml + reports + logs +
+  re-runnable scripts + environment snapshots).
+- Coordinator independent review PASSED before commit: results.xml verified
+  directly (10 testcases, 0 failure elements); sidecar re-run by coordinator
+  (0 failures; note: worker report said 166 files — actual sidecar has 273
+  unique entries, all OK; report count corrected here); JSON validated;
+  placeholders gone; parent SHA re-checked at commit time.
+- Excluded from the commit (kept on disk, hashes recorded in
+  input-manifest.json + precheck-report.md §2): the two byte-copies of the
+  40,411,592 B final GDS under attempt*/submission/ (byte-identical to
+  physical run final/gds/tt_um_g3_c128_256.gds, sha256
+  8bcce75f...dbc36; binding reference per draft — avoids duplicating large
+  binaries whose authority is the physical tree).
+- No push (local repository only; owner clarification). G6.07 release review
+  + U9 info.yaml adoption decision: approval asks routed to owner-delegated
+  session 01a2735b-bca1-72c3-bd1a-1524454cd727 per 2026-12-14 instruction.
