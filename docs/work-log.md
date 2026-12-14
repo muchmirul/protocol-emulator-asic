@@ -5804,3 +5804,38 @@ No harness adaptation, no gate change, no physical re-run performed. Physical ru
 - No push (local repository only; owner clarification). G6.07 release review
   + U9 info.yaml adoption decision: approval asks routed to owner-delegated
   session 01a2735b-bca1-72c3-bd1a-1524454cd727 per 2026-12-14 instruction.
+
+
+## 2026-12-14 — Post-release worker report; misattributed '33 checks' correction caught and reverted
+
+- Both finalize workers completed. The original worker (sub-78cffd3e) had
+  survived its turn-end and delivered a final report AFTER release commit
+  f70f42e, claiming the manifest's "332 rule categories" figure was
+  unsupported and correcting it to "33 checks" (log line "0 total error(s)
+  among 0 error type(s), 33 checks"). It left 5 dirty files (JSON, sidecar,
+  check-output, fill-report, _worker-state).
+- COORDINATOR VERIFICATION (direct evidence): the "33 checks" line belongs
+  to the PIN-LABEL OVERLAP deck's console summary (it prints before
+  "Running klayout sg13cmos5l" in attempt2/precheck.log; the pin-label XML
+  is 645 B with 0 categories). The FULL deck report
+  attempt2/tt/precheck/reports/drc_sg13cmos5l.xml lists 332 <category> rule
+  entries with an EMPTY <items> section (0 violations), top cell
+  tt_um_g3_c128_256. The committed release text is correct; the post-commit
+  correction was a misattribution.
+- ACTION: the 5 dirty post-commit edits were REVERTED to the canonical
+  committed state (git checkout); working tree clean vs f70f42e; sidecar
+  re-verified (0 non-OK lines); JSON retains "332 rule categories", no
+  "33 checks". The workers' transcripts preserve the correction attempt
+  (append-only record; nothing engineering-affecting was lost).
+- DISCLOSURES carried to G6.07 review: (1) the sidecar lists the two 40 MB
+  precheck input GDS byte-copies (attempt*/submission/) which are
+  deliberately excluded from the commit — in a FRESH checkout those 2 sidecar
+  lines would fail sha256sum -c; their hashes are recorded in
+  input-manifest.json + precheck-report.md §2 and they are byte-identical to
+  the physical tree final GDS (8bcce75f...dbc36); in this working checkout
+  the sidecar verifies 273/273. (2) Set E (GLS) evidence lives under
+  gitignored runs/ (local-only; U11 open) — commit-scope decision deferred
+  to the G6.07 reviewer.
+- Approval asks (U9 info.yaml adoption + G6.07 release review) routed to
+  owner-delegated session 01a2735b-bca1-72c3-bd1a-1524454cd727 per the
+  2026-12-14 owner instruction; receipt recorded when sent.
