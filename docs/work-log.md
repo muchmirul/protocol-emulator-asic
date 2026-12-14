@@ -5350,3 +5350,10 @@ No harness adaptation, no gate change, no physical re-run performed. Physical ru
 - **Approach:** candidate-only adapted TB (frozen g401 TB + the 4 failed attempt dirs preserved), per the `b2f15f0` candidate-only-testbench pattern. Scope the exact parser/CRC/golden change from the frozen TB parse + `check_lenfix.py`, implement, re-run Step 0, and report the exact diff + results.
 - **In-flight:** read-only scoping of the Step 0 harness structure, the frozen TB parse/CRC, and the documented adapter.
 - **Boundary:** no D07-v2 RTL change; no physical re-run; frozen artifacts preserved; no push.
+
+
+## 2026-12-14T05:13:44Z — G6-20261214-step0-lenfix-rerun-launch (in-flight)
+- **Scope:** Execute owner path (A) (`D-20261214-step0-owner-path-A`): re-run G6.05 Step 0 (34 frozen scenarios, DUT = D07-v2 RTL) with the candidate-only LEN parser fix staged into `step0-run.sh` (STEP0-LENFIX, commit `bf1dcd3`).
+- **In-flight:** launching `step0-run.sh --go "D-20261214-step0-owner-path-A"` (period 499950005) into `runs/step0-d07v2-20261214`; dry-run staging removed (no results; reproducible). Attempt dirs 1-4 + diag dir preserved. Log: /tmp/step0-run-real.log.
+- **Expectation:** frame-0 no longer over-reads; per-scenario `crcok=1`; no `recv: no rvalid`; WAITEND terminals; deltas vs B17 attributed to the LEN fix. PASS requires delta attribution.
+- **Boundary:** no D07-v2 RTL change; no physical re-run; frozen evidence untouched; no push; not a defect mask.
