@@ -5563,3 +5563,28 @@ No harness adaptation, no gate change, no physical re-run performed. Physical ru
 - NOT done (owner decision pending): `release` target run (includes physical
   hardening, ~hours of docker compute) and release_package. No other chipsim
   state changed; no push.
+
+
+## 2026-12-14 — Owner directive: complete the challenge; two tracks IN FLIGHT
+
+- Owner direction (in-channel): "do anything to pursue the goal of completing
+  jane street asic challenge"; earlier option 3 selected (chipsim release +
+  GLS in parallel). Routine transparent/reversible engineering judgments
+  delegated; owner may override.
+- TRACK A (chipsim release): `job_start {target:"release", reuse:false,
+  requestId:"js-challenge-d07v2-release-v1"}` accepted — job
+  `e4d40d31-e592-4a0c-a0f9-ce516548ad1a` (project js-challenge-d07v2;
+  plan ce4cbae9...; snapshot 1c30e7a7...). Flow: RTL tests -> synthesis ->
+  physical hardening -> precheck -> gate tests. Monitoring heartbeat
+  `ab20d5f3-ce71-425d-8e06-475115bfc8a8` (*/30 min, follow_up): on
+  pass -> release_status -> release_package (requestId
+  js-challenge-d07v2-package-v1) -> verify archive -> log + Notion + owner
+  report; on fail -> log + report, NO retry (not authorized).
+- TRACK B (GLS G6.05): worker `gls-d07v2-harness` (sub-a53318d6) building +
+  running the gate-level simulation per
+  evidence/tracking/g605-d07v2-gls-plan-2026-12-12/plan.md (+ rev addendum:
+  50 ns clock, SDF per corner, T1-T4+T6+typ subset, Step 0 expectations with
+  s7 disclosed). Netlist of record hash-verified before use
+  (164f1be2...); outputs to runs/gls-d07v2-20261214/; SDF-capability honesty
+  required (no fabricated SDF verdicts); worker does not commit.
+- No frozen evidence modified; no push; chipsim fixture untouched.
