@@ -77,3 +77,52 @@ Draft only — no gate-level simulation, no RTL run, no native execution of any 
 G6.05 remains Backlog (G6.04 dependency unclosed). The DUT netlist does not yet exist (G6.02
 pending). No board/FPGA/silicon, no publication. B17 frozen `57c21a7` unchanged; D07-v2
 uninstalled until the granted install step runs.
+
+---
+
+## Revision addendum (2026-12-14) — status update + clock reconciliation (record; pre-execution)
+
+This addendum updates the 2026-12-12 DRAFT to reflect work completed since. It runs **no**
+gate-level simulation; G6.05 execution is the next step under the G6 execution grant
+(`D-20261211`). The original DRAFT body above is preserved unchanged.
+
+1. **Step 0 (section 2) is CLOSED.** D07-v2 RTL baseline established: **33/34 PASS + 0
+   unattributed deltas + 1 disclosed deviation** (g403/s7 post-stop ALERT `uo_out[7]`) at the
+   corpus-native symmetric **50 ns** clock; all 145 runs match the B17 WAITEND terminals. s7
+   disposition = accept-with-disclosure (`D-20261214-step0-s7-accept-disclose`): real / narrow
+   (one observability pin) / attributable to the intentional session-control rework; core
+   limit-expiry timeout policy CORRECT (fault=0x11 @ tick 100000). The D07-v2 RTL reference
+   terminal table for T3.1/T3.4 = the 50 ns Step 0 run
+   (`runs/step0-d07v2-20261214-50ns-crosscheck/`), with the s7 deviation disclosed.
+
+2. **Netlist of record (section 1) now EXISTS + is verified** (the "not yet in existence" note is
+   superseded by the completed G6.02 flow): `final/nl/tt_um_g3_c128_256.nl.v`, 7,741,254 bytes,
+   sha256 `164f1be251c3836f6afb3998b87e59cf8a16250ae810f8966e216c764173dd3b`, matching
+   `evidence/G6/g6-d07v2-run-20261213/run-artifacts.json`. SDF + cell lib present for all 3
+   nominal corners (nom_fast_1p32V_m40C / nom_slow_1p08V_125C / nom_typ_1p20V_25C).
+
+3. **Clock reconciliation (section 1 "clock / env" + section 2 period) — revises the
+   49.9950005 ns statement.** Step 0 established that the frozen B17 goldens and the valid
+   D07-v2 reference are the corpus-native **symmetric 50 ns** clock; the asymmetric 49.995 ns
+   clock (`#24.998/#24.997`) produced SCL-window / run_i2c_st artifacts (5 failures + 2 +1-tick
+   deltas at 49.995 ns vs 0 at 50 ns). **Engineering judgment (flagged for owner review): run
+   GLS at the 50 ns target period + SDF annotation per corner**, expected observations from the
+   50 ns Step 0 reference. Basis: (a) tick/window counts must be compared against the valid
+   corpus-native reference (50 ns); (b) setup/hold timing is already verified by STA at all 3
+   corners (G6.03 PASS, worst slow 4.331 ns); (c) 49.995 ns is a PnR screening margin
+   (20.002 MHz fmax), not the GLS simulation clock. The 49.995 ns asymmetric Step 0 run is kept
+   as a clock-sensitivity data point, not the comparison basis.
+
+4. **Interface contract (section 1) — path-A note.** The top wrapper `tt_um_g3_c128_256` is
+   byte-identical to B17 (port list unchanged), so the pin/interface contract applies unchanged.
+   Under owner path (A) (`D-20261214-step0-owner-path-A`) the host response LEN convention is
+   spec-correct (LEN includes STATUS; result count = LEN-1, total LEN+4). GLS expected
+   observations must use the D07-v2 LEN convention (the Step 0 reference), which section 5's
+   "expected values swap to the Step 0 D07-v2 RTL reference" already covers.
+
+5. **Precondition (section 4) met.** Gap-2 release-target disposition recorded
+   (`D-20261213-gap2-disposition-A`, Option A = D07-v2 installed image); G6.04 dependency closed
+   (run card sec.4 PASS).
+
+6. **Status:** ready for G6.05 GLS matrix execution (T1-T4 + T6 + SDF subset) under the G6 grant.
+   Not yet executed. No gate/status change from this addendum; failed results will be retained.
