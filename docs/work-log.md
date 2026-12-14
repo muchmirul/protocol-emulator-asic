@@ -5851,3 +5851,47 @@ No harness adaptation, no gate change, no physical re-run performed. Physical ru
   an earlier notice today (agentmsg_12b35424), so it became inactive since.
 - Request preserved for reconciliation; limitation reported to owner with
   fallback options. No approval inferred; U9 not adopted; G6.07 not started.
+
+
+## 2026-12-14 — Checked updated Notion pages: Organizer FAQ engineering-details refresh (2026-12-14T13:33Z)
+
+- Owner asked to check the updated Notion competition info. Fetched both
+  pages updated 2026-12-14T13:33Z: MASTER - Jane Street ASIC Project Map
+  (3f8c71b6-0183-8101-840c-f744c4af3f58; new section "Organizer FAQ —
+  engineering details, checked 2026-12-14") and the curriculum page
+  (3e2c71b6-0183-8115-a9b3-d4a8e4f0e326; matching "Source refresh" pointer).
+- Content (official announcement/FAQ + Tiny Tapeout competition page, still
+  agreeing with the Dec-5 rules snapshot; no later rules change found; final
+  submission form NOT linked on checked public pages):
+  - Allocation: 32 tiles (8x4), ~202x155 um/tile, nominal ~1.0 mm^2,
+    indicative ~32k cells; 8x4 supply 1.2 V; smaller entries legal.
+  - I/O/clock: 24 digital I/O + clk/reset; pad/mux round trip ~10 ns;
+    output ceiling ~66 MHz (estimates, not measured silicon); demo board
+    60 MHz supported; measured duty 50%; crystal error +92 ppm (one board);
+    output-path jitter a few ns; external oscillator advised only for tight
+    Ethernet tolerance.
+  - SRAM: ExtendPowerStripes + PDN verification guidance; macro-internal
+    Magic DRC markers may be nonfatal; KLayout DRC remains binding. (N/A —
+    our design has macros=0.)
+  - Timing: custom PNR_SDC_FILE/SIGNOFF_SDC_FILE in src/config.json replace
+    defaults (clock + I/O definitions); they do not constrain the external
+    TT mux/pad path. Local hardening + custom GDS upload: use ttihp27a.
+  - Judging/release: flexibility primary; verification + clear write-up
+    matter heavily; March 2027 shuttle + ~4 designs remain plans; deadline
+    unchanged Jan 18 2027 23:59 AoE (= Jan 19 18:59 WIB).
+- Page's own follow-up framing: proposed checks, NOT new approvals; do not
+  alter frozen RTL/acceptance/gate statuses/publication holds from this
+  refresh. Consistent with our discipline — nothing frozen changed.
+- Impact on current work: (1) the FAQ follow-up "check the official
+  flow/precheck on the exact release revision" is SATISFIED by today's
+  official precheck attempt2 PASS on the release GDS (KLayout DRC binding —
+  exactly the tool the FAQ names); (2) release timing vs pad/board
+  assumptions: our 20 MHz internal design, worst slow 4.3313 ns / 50 ns
+  period, has wide margin vs the ~10 ns pad round-trip and ~66 MHz ceiling
+  estimates — board timing data points (60 MHz board clock, +92 ppm, few-ns
+  jitter) go into G7 board-plan docs; (3) "final submission form not linked"
+  keeps G7.05 (recheck final form + cutoff) as a real pre-submission task;
+  (4) 1.2 V supply is covered by our STA corners (1.32/1.20/1.08 V);
+  (5) boundary/area: official precheck Boundary check PASS on the release
+  GDS is the binding compliance evidence. No gate, hold, or frozen artifact
+  changes result from this refresh.
