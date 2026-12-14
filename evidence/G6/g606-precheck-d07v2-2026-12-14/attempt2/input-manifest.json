@@ -1,0 +1,102 @@
+{
+  "recorded_at": "2026-12-14T12:42:48.847274+00:00",
+  "task": "G6.06 official Tiny-Tapeout precheck on D07-v2 final GDS (attempt 2)",
+  "delta_vs_attempt1": "Only submission/info.yaml differs: the project info.yaml (sha256 b836b13e..., the frozen pinned flow file) is NOT strict YAML \u2014 unquoted ': ' sequences in the 'title' and 'description' values. Attempt 1 crashed in yaml.safe_load before any check ran (no results.xml produced). In attempt 2 the SAME file content is used with only those two values wrapped in double quotes (inner text byte-preserved; diff = 2 lines). The original file is NOT modified. precheck.py reads only top_module/tiles/analog_pins/uses_vapwr/pinout from this file; title/description are inert text for all checks.",
+  "inputs": {
+    "/home/dev/protocol-emulator-asic-qwen/evidence/G6/g606-precheck-d07v2-2026-12-14/attempt1/submission/info.yaml": {
+      "source": "/home/dev/protocol-emulator-asic-g3-physical/g6-d07v2-20261213/c128/info.yaml",
+      "sha256": "b836b13ee19c215d24ba6da8fc4e95096da4052d58a59a2b89a02c4b902869fc",
+      "copy_matches_source": true,
+      "size": 1614
+    },
+    "/home/dev/protocol-emulator-asic-qwen/evidence/G6/g606-precheck-d07v2-2026-12-14/attempt1/submission/tt_um_g3_c128_256.gds": {
+      "source": "/home/dev/protocol-emulator-asic-g3-physical/g6-d07v2-20261213/c128/runs/phys-d07v2-01/final/gds/tt_um_g3_c128_256.gds",
+      "sha256": "8bcce75fba820198cdd5666c6ea3cea9c7ccee6901e0e93a2fa6f571567dbc36",
+      "copy_matches_source": true,
+      "size": 40411592
+    },
+    "/home/dev/protocol-emulator-asic-qwen/evidence/G6/g606-precheck-d07v2-2026-12-14/attempt1/submission/tt_um_g3_c128_256.lef": {
+      "source": "/home/dev/protocol-emulator-asic-g3-physical/g6-d07v2-20261213/c128/runs/phys-d07v2-01/final/lef/tt_um_g3_c128_256.lef",
+      "sha256": "04d2fec3f9f31d327e86f719fc3be4da0967670a51bf9fd915deef78ac2abd94",
+      "copy_matches_source": true,
+      "size": 19739
+    },
+    "/home/dev/protocol-emulator-asic-qwen/evidence/G6/g606-precheck-d07v2-2026-12-14/attempt1/submission/tt_um_g3_c128_256.v": {
+      "source": "/home/dev/protocol-emulator-asic-g3-physical/g6-d07v2-20261213/c128/runs/phys-d07v2-01/final/nl/tt_um_g3_c128_256.nl.v",
+      "sha256": "164f1be251c3836f6afb3998b87e59cf8a16250ae810f8966e216c764173dd3b",
+      "copy_matches_source": true,
+      "size": 7741254
+    }
+  },
+  "info_yaml": {
+    "original": {
+      "path": "/home/dev/protocol-emulator-asic-g3-physical/g6-d07v2-20261213/c128/info.yaml",
+      "sha256": "b836b13ee19c215d24ba6da8fc4e95096da4052d58a59a2b89a02c4b902869fc",
+      "strict_yaml_valid": false
+    },
+    "attempt2_copy": {
+      "path": "/home/dev/protocol-emulator-asic-qwen/evidence/G6/g606-precheck-d07v2-2026-12-14/attempt2/submission/info.yaml",
+      "sha256": "9bf435727314260a1072255a44c894f3fa1e938d823aec9c18c2c801c049f521",
+      "strict_yaml_valid": true,
+      "change": "title & description values double-quoted; nothing else"
+    }
+  },
+  "precheck_tool_source": {
+    "root": "/home/dev/.cache/chipsim/manufacturing/0bb747d594079d6c104c8407a8fc3c4624d527e6e3b76267959cf11c688b991e/support/precheck",
+    "copied_to": "/home/dev/protocol-emulator-asic-qwen/evidence/G6/g606-precheck-d07v2-2026-12-14/attempt1/tt/precheck",
+    "files": {
+      "/home/dev/protocol-emulator-asic-qwen/evidence/G6/g606-precheck-d07v2-2026-12-14/attempt1/tt/precheck/precheck.py": {
+        "sha256": "099e43d90af79d91d132be6eb06b1bc38ebaacf7f2f2e0a0d57a72d8e7c5dd7b",
+        "size": 22741
+      },
+      "/home/dev/protocol-emulator-asic-qwen/evidence/G6/g606-precheck-d07v2-2026-12-14/attempt1/tt/precheck/pin_check.py": {
+        "sha256": "890647b9b8a3fe861004c91450ac343e4ce4d9938df8d3de394220c0ff3449ce",
+        "size": 18292
+      },
+      "/home/dev/protocol-emulator-asic-qwen/evidence/G6/g606-precheck-d07v2-2026-12-14/attempt1/tt/precheck/precheck_failure.py": {
+        "sha256": "da88e75a22052948f4d8bd3abba4f6f2a608acd232ccea94df1a1b6728c45990",
+        "size": 43
+      },
+      "/home/dev/protocol-emulator-asic-qwen/evidence/G6/g606-precheck-d07v2-2026-12-14/attempt1/tt/precheck/tech_data.py": {
+        "sha256": "cc3e86c1ff3e13de2335ca7554ba0b961ef039bdaff8a634e96522481b164734",
+        "size": 15126
+      },
+      "/home/dev/protocol-emulator-asic-qwen/evidence/G6/g606-precheck-d07v2-2026-12-14/attempt1/tt/precheck/klayout_tools.py": {
+        "sha256": "e4200989b636a1d205374ce444730e500b7410c6b48da82fcf24a4a68c52e578",
+        "size": 2662
+      },
+      "/home/dev/protocol-emulator-asic-qwen/evidence/G6/g606-precheck-d07v2-2026-12-14/attempt1/tt/precheck/tech-files/zeroarea.rb.drc": {
+        "sha256": "d36b0ac0d2c85901453d8308a0e04650ccaaeec0aac069b85430249742302b10",
+        "size": 2402
+      },
+      "/home/dev/protocol-emulator-asic-qwen/evidence/G6/g606-precheck-d07v2-2026-12-14/attempt1/tt/precheck/tech-files/pin_label_purposes_overlapping_drawing.rb.drc": {
+        "sha256": "b11c7ef94bb7b6e064b92d6b650e5695c880cbce2429eb58b5014fc6c85580dc",
+        "size": 9045
+      },
+      "/home/dev/protocol-emulator-asic-qwen/evidence/G6/g606-precheck-d07v2-2026-12-14/attempt1/tt/precheck/tech-files/nwell_urpm.drc": {
+        "sha256": "96ff4a69b3f6a31d8286327c7766caa14c2ecfbae2053196d173d1f956467338",
+        "size": 283
+      },
+      "/home/dev/protocol-emulator-asic-qwen/evidence/G6/g606-precheck-d07v2-2026-12-14/attempt1/tt/precheck/requirements.txt": {
+        "sha256": "1f0dcef016d1772b80a9bca63fb76f751b5926c9f6b93ddececa2e91ac634cf8",
+        "size": 745
+      }
+    }
+  },
+  "pdk": {
+    "root": "/home/dev/.cache/chipsim/manufacturing/0bb747d594079d6c104c8407a8fc3c4624d527e6e3b76267959cf11c688b991e/pdk",
+    "name": "ihp-sg13cmos5l",
+    "drc_deck": "/home/dev/.cache/chipsim/manufacturing/0bb747d594079d6c104c8407a8fc3c4624d527e6e3b76267959cf11c688b991e/pdk/ihp-sg13cmos5l/libs.tech/klayout/tech/drc/ihp-sg13cmos5l.drc",
+    "drc_deck_sha256": "12b03e309986ed7f079ca9283eb29d6635918f53ddd09c3c82ea232cca739567",
+    "lyp": "/home/dev/.cache/chipsim/manufacturing/0bb747d594079d6c104c8407a8fc3c4624d527e6e3b76267959cf11c688b991e/pdk/ihp-sg13cmos5l/libs.tech/klayout/tech/sg13cmos5l.lyp",
+    "lyp_sha256": "eca546db8246bcb44f2960577f11a6414048b97955fa10dad143a427c90b389f"
+  },
+  "toolchain": {
+    "precheck_python": "/home/dev/.cache/chipsim/manufacturing/0bb747d594079d6c104c8407a8fc3c4624d527e6e3b76267959cf11c688b991e/precheck-venv/bin/python (3.12.3)",
+    "klayout_cli": "KLayout 0.30.9 inside ghcr.io/librelane/librelane@sha256:d109140b8f17fc54f4fca998beb8124f4949404ec52e339eebd2250854a18b5a (docker shim out/bin/klayout)",
+    "yosys_for_syntax_check": "yowasp-yosys 0.63.0.0.post1107 (wasmtime 42.0.0) from precheck venv",
+    "gdstk": "0.9.52",
+    "klayout_python_module": "0.30.13",
+    "invocation_pattern_source": "chipsim scripts/tinytapeout_precheck.py run_precheck() \u2014 native precheck.py + klayout via pinned image; evidence expectation tt/precheck/reports/results.xml (src/design/tinytapeout.js)"
+  }
+}

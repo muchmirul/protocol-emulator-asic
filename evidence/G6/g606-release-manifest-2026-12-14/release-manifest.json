@@ -1,0 +1,1124 @@
+{
+  "manifest_id": "release-manifest-g6-2026-12-14",
+  "manifest_version": "1.2",
+  "created": "2026-12-14T12:25:24+00:00",
+  "finalized": "2026-12-14T12:51:04+00:00",
+  "created_by": "session 01a26d68-7fec-7253-89af-6d6fb471d2b8 documentation worker (G6.06; not the owner \u2014 no owner identity claimed)",
+  "task": "G6.06 \"Assemble signoff reports and release manifest\" (card https://app.notion.com/p/3f8c71b6018381158110db7a3827c246)",
+  "status": "PREPARED (precheck finalized + sidecar generated 2026-12-14)",
+  "structure_source": {
+    "draft_skeleton": "evidence/tracking/g605-g606-prep-draft-2026-12-03/g606-draft.md (2026-12-03)",
+    "identity_rules": "evidence/tracking/release-input-crosswalk-2026-12-03/crosswalk.md \u00a73",
+    "manifest_of_record_rule": "draft \u00a712.4: this JSON is the manifest of record; the markdown at evidence/G6/release-manifest-2026-12-14/release-manifest.md is the skeleton/companion",
+    "markdown_companion": "evidence/G6/release-manifest-2026-12-14/release-manifest.md (v1.0 + revision note; carries the same verified values in human-readable form)"
+  },
+  "version_history": [
+    {
+      "version": "1.0",
+      "date": "2026-12-14T12:25:24+00:00",
+      "change": "markdown skeleton + fill-report prepared (documentation worker attempt g606-release-manifest-2)"
+    },
+    {
+      "version": "1.1",
+      "date": "2026-12-14T12:51:04+00:00",
+      "change": "JSON manifest of record created per draft \u00a712.4; official Tiny-Tapeout precheck executed (evidence/G6/g606-precheck-d07v2-2026-12-14/); markdown \u00a75.3 \"equivalent\" framing replaced with the actual precheck result; all carried hashes re-verified read-only (verification-log.json); sha256 sidecar generated and checked"
+    },
+    {
+      "version": "1.2",
+      "date": "2026-12-14T15:05:32+00:00",
+      "change": "Coordinator pre-commit update (U12): release_commit.parent_sha re-checked and updated to 840b596329dbc5280d3b1379eed9a8680b91d661 (git rev-parse main immediately before the release commit); sidecar regenerated and re-verified"
+    }
+  ],
+  "release_commit": {
+    "sha256_of_commit": "<RELEASE_COMMIT_SHA \u2014 NOT claimed here; recorded by the chicken-and-egg checkpoint entry in docs/work-log.md / Notion after the commit>",
+    "parent_sha": "840b596329dbc5280d3b1379eed9a8680b91d661",
+    "parent_note": "main tip at markdown assembly time 2026-12-14T12:25:24+00:00. Main tip at JSON finalization: 91af89a34168332ee47b8045941bd9d1dc45d209 (work-log commits landed in between). The coordinator MUST re-check git rev-parse main immediately before committing. RESOLVED (U12): coordinator re-checked immediately before the release commit - git rev-parse main = 840b596329dbc5280d3b1379eed9a8680b91d661 - and parent_sha above was updated to that value.",
+    "branch": "main",
+    "date": "<ISO-8601 UTC at commit \u2014 pending>",
+    "message": "G6.06: release candidate manifest + G6 evidence (one-commit release set)",
+    "self_reference_pattern": "The commit cannot contain its own hash; the release commit SHA is recorded in the subsequent checkpoint entry (docs/work-log.md / Notion receipt). All release content (files + hashes) is complete inside the release commit itself.",
+    "must_not_contain": [
+      "any artifact from a different baseline combined with these (no B17 phys-01 result merging \u2014 REQ-025)",
+      "any unreviewed report (every report listed has a recorded disposition)",
+      "private/credential material (owner review boundary, G7 entry rule)"
+    ]
+  },
+  "baseline_identity": {
+    "baseline_tag": "baseline-hw-v0.1",
+    "baseline_commit": "57c21a7cb1eef068f5973191520fc33b270c0293",
+    "baseline_status": "FROZEN; reference only; append-only evidence; NOT the release input set (owner decision D-20261213-gap2-disposition-A)",
+    "freeze_of_record": "evidence/G4/g407-freeze-20261118/ (freeze-manifest.json, manifest.sha256, freeze-decision-20261119.md, owner-decision-packet-20261119.md, review-record.md) \u2014 referenced, not modified",
+    "source": "freeze-decision + crosswalk \u00a71; 140/140 hashes verified at freeze 2026-11-20 (not re-verified here)"
+  },
+  "release_candidate_identity": {
+    "candidate": "D07-v2 frozen sources (7 files), hash-pinned by install receipt post_pins_d07v2; candidate input set \u2014 NOT a new baseline tag (re-freeze is a separate owner action after G6.07)",
+    "owner_decision": "D-20261213-gap2-disposition-A (owner, in-channel 2026-12-13, \"ok i approve both\"); docs/work-log.md entry D-20261213-owner-decisions-gap2-g607",
+    "install_receipt": "evidence/G6/g6-d07v2-run-20261213/install-receipt-20261213.json (2026-12-13T04:11:32Z)",
+    "constraint_delta": "evidence/tracking/g601-d07v2-constraint-delta-2026-12-12/delta.md (3 of 7 RTL files differ from B17; screening.sdc byte-identical)"
+  },
+  "flow_identity": {
+    "flow": "LibreLane 3.1.0.dev3",
+    "image": "ghcr.io/librelane/librelane@sha256:d109140b8f17fc54f4fca998beb8124f4949404ec52e339eebd2250854a18b5a",
+    "image_verification": "docker image inspect at manifest finalization 2026-12-14: image Id == pinned digest (exact match)",
+    "pdk": "ihp-sg13cmos5l",
+    "pdk_root": "/home/dev/opt/asic-tools/pdk",
+    "pdk_revision": "PENDING \u2014 deck hash-pinned instead (21/21 files re-verified vs G4.07 freeze inventory)",
+    "tile_die": "8x4 tiles; die 0 0 1724.16 710.64 um",
+    "clock": "clk period 49.9950005 ns (20,002,000 Hz), uncertainty 0.5 ns, transition 0.15 ns (resolved.json CLOCK_PERIOD verified from run)",
+    "corners": [
+      "nom_fast_1p32V_m40C",
+      "nom_typ_1p20V_25C",
+      "nom_slow_1p08V_125C"
+    ],
+    "launch_command": "run-tool.sh -> python -m librelane --docker-no-tty --dockerized --manual-pdk -p ihp-sg13cmos5l --run-tag phys-d07v2-01 --overwrite <abs>/config.json <abs>/user_config.json (OPENROAD_THREADS=8)",
+    "launch_receipt": "evidence/G6/g6-d07v2-launch-20261213/launch-receipt-20261213.json (2026-12-13T04:31:29Z; repo tip at launch f7d0413a4b673276d5421fbd4785b9e08bf18f80)"
+  },
+  "release_run": {
+    "run_tag": "phys-d07v2-01",
+    "run_dir": "/home/dev/protocol-emulator-asic-g3-physical/g6-d07v2-20261213/c128/runs/phys-d07v2-01",
+    "binding_identifier": "run dir + evidence/G6/g6-d07v2-run-20261213/run-artifacts.json (generated 2026-12-13T14:06:23Z)",
+    "run_completed": true,
+    "steps": "72/72",
+    "error_log_bytes": 0,
+    "collection_receipt": "evidence/G6/g6-d07v2-run-20261213/collection-receipt-20261213.json (2026-12-13T14:06:30Z; 84 files copied, full run tree retained in the physical repo)",
+    "note": "Run outputs live OUTSIDE this repo; they are bound by run dir + run-artifacts.json, not by repo-relative paths. Collected report copies under evidence/G6/g6-d07v2-run-20261213/reports/ are the in-repo evidence copies."
+  },
+  "artifact_sets": {
+    "A_rtl_sources": [
+      {
+        "path": "candidates/d07-v2/src/tt_um_g3_c128_256.v",
+        "sha256": "d205a9e07bcdcb10cbcb5b8ca8a1858bf57e0c98105be934d1c06a2e6b26a751",
+        "size": 1132,
+        "provenance": "Set A RTL \u2014 D07-v2 frozen sources; re-verified 2026-12-14 vs install-receipt post_pins_d07v2 (MATCH)",
+        "classification": "baseline",
+        "repo_relative": true,
+        "installed_image_copy_verified": true
+      },
+      {
+        "path": "candidates/d07-v2/src/g303_nibble_host.sv",
+        "sha256": "89adb9de0a4b06205a419a6d18447e4efdb6a177172aeb5e2734e851bc2335cf",
+        "size": 27290,
+        "provenance": "Set A RTL \u2014 D07-v2 frozen sources; re-verified 2026-12-14 vs install-receipt post_pins_d07v2 (MATCH)",
+        "classification": "baseline",
+        "repo_relative": true,
+        "installed_image_copy_verified": true
+      },
+      {
+        "path": "candidates/d07-v2/src/g2_c128.sv",
+        "sha256": "c36a5bef01152c15c50bd116f77ddfa8391d310d7489f4782758a610006d7d79",
+        "size": 21722,
+        "provenance": "Set A RTL \u2014 D07-v2 frozen sources; re-verified 2026-12-14 vs install-receipt post_pins_d07v2 (MATCH)",
+        "classification": "baseline",
+        "repo_relative": true,
+        "installed_image_copy_verified": true
+      },
+      {
+        "path": "candidates/d07-v2/src/g2_record_fetch.sv",
+        "sha256": "b06f115ea22895b3866c1ac9104e7158f7fcb5a288d924b05df04a94c5512cc7",
+        "size": 7564,
+        "provenance": "Set A RTL \u2014 D07-v2 frozen sources; re-verified 2026-12-14 vs install-receipt post_pins_d07v2 (MATCH)",
+        "classification": "baseline",
+        "repo_relative": true,
+        "installed_image_copy_verified": true
+      },
+      {
+        "path": "candidates/d07-v2/src/g2_ac_scalar_decode.sv",
+        "sha256": "a7c3c95166c83d1dea9d067e2cadf1fdf7cc4369b8b5f895196ae9c62394b7e4",
+        "size": 6488,
+        "provenance": "Set A RTL \u2014 D07-v2 frozen sources; re-verified 2026-12-14 vs install-receipt post_pins_d07v2 (MATCH)",
+        "classification": "baseline",
+        "repo_relative": true,
+        "installed_image_copy_verified": true
+      },
+      {
+        "path": "candidates/d07-v2/src/g2_ac_serial_payload.sv",
+        "sha256": "647f631c7a39e278e787f81fd95ab49093946767b72924be250293c6135acf84",
+        "size": 7231,
+        "provenance": "Set A RTL \u2014 D07-v2 frozen sources; re-verified 2026-12-14 vs install-receipt post_pins_d07v2 (MATCH)",
+        "classification": "baseline",
+        "repo_relative": true,
+        "installed_image_copy_verified": true
+      },
+      {
+        "path": "candidates/d07-v2/src/g2_ac_pins.sv",
+        "sha256": "00c2aee19a1d8e23af1893825e36dc217cda977d7ff1d99c5d750587029d19f4",
+        "size": 5006,
+        "provenance": "Set A RTL \u2014 D07-v2 frozen sources; re-verified 2026-12-14 vs install-receipt post_pins_d07v2 (MATCH)",
+        "classification": "baseline",
+        "repo_relative": true,
+        "installed_image_copy_verified": true
+      }
+    ],
+    "B_flow_project": [
+      {
+        "path": "/home/dev/protocol-emulator-asic-g3-physical/g6-d07v2-20261213/c128/config.json",
+        "sha256": "75cee057a2d21d685098463d1f8b252b6b48b940f9b719ab372d5228795ebd2d",
+        "size": 875,
+        "provenance": "Set B flow configuration; installed-image copy re-verified 2026-12-14 vs G4.07 freeze manifest (MATCH) and g406 tree (MATCH)",
+        "classification": "configuration",
+        "in_repo": false,
+        "note": "byte-identical to the G4.07-frozen B17 flow files (install receipt: flow_files_byte_identical_to_g406)"
+      },
+      {
+        "path": "/home/dev/protocol-emulator-asic-g3-physical/g6-d07v2-20261213/c128/user_config.json",
+        "sha256": "e59b3e2a16766d8be7e9a7086722a4985bb858de1554d6d8d61aeaec09bb0fca",
+        "size": 494,
+        "provenance": "Set B flow configuration; installed-image copy re-verified 2026-12-14 vs G4.07 freeze manifest (MATCH) and g406 tree (MATCH)",
+        "classification": "configuration",
+        "in_repo": false,
+        "note": "byte-identical to the G4.07-frozen B17 flow files (install receipt: flow_files_byte_identical_to_g406)"
+      },
+      {
+        "path": "/home/dev/protocol-emulator-asic-g3-physical/g6-d07v2-20261213/c128/info.yaml",
+        "sha256": "b836b13ee19c215d24ba6da8fc4e95096da4052d58a59a2b89a02c4b902869fc",
+        "size": 1614,
+        "provenance": "Set B flow configuration; installed-image copy re-verified 2026-12-14 vs G4.07 freeze manifest (MATCH) and g406 tree (MATCH)",
+        "classification": "configuration",
+        "in_repo": false,
+        "note": "byte-identical to the G4.07-frozen B17 flow files (install receipt: flow_files_byte_identical_to_g406)"
+      },
+      {
+        "path": "/home/dev/protocol-emulator-asic-g3-physical/g6-d07v2-20261213/c128/constraints/screening.sdc",
+        "sha256": "78ac1cd6570f25a6a90a6d97252b3c4a06675e87a93baecbc56ac7778d0e0dae",
+        "size": 3373,
+        "provenance": "Set B flow configuration; installed-image copy re-verified 2026-12-14 vs G4.07 freeze manifest (MATCH) and g406 tree (MATCH)",
+        "classification": "configuration",
+        "in_repo": false,
+        "note": "byte-identical to the G4.07-frozen B17 flow files (install receipt: flow_files_byte_identical_to_g406)"
+      },
+      {
+        "path": "/home/dev/protocol-emulator-asic-g3-physical/g6-d07v2-20261213/c128/tt/tech/ihp-sg13cmos5l/categories.json",
+        "sha256": "65c368dff26c280263de1badd4ca3d1fae404558b738a93330f58e2be2038ba2",
+        "size": 1233,
+        "provenance": "Set B tt/ deck; re-verified 2026-12-14 vs G4.07 freeze tt_deck_full_hash_inventory (MATCH)",
+        "classification": "configuration",
+        "in_repo": false
+      },
+      {
+        "path": "/home/dev/protocol-emulator-asic-g3-physical/g6-d07v2-20261213/c128/tt/tech/ihp-sg13cmos5l/cells.json",
+        "sha256": "75645457eb03b5dbff0d041ce03b958731f15b0c7acdda95ef6d14c5c4b40dea",
+        "size": 6256,
+        "provenance": "Set B tt/ deck; re-verified 2026-12-14 vs G4.07 freeze tt_deck_full_hash_inventory (MATCH)",
+        "classification": "configuration",
+        "in_repo": false
+      },
+      {
+        "path": "/home/dev/protocol-emulator-asic-g3-physical/g6-d07v2-20261213/c128/tt/tech/ihp-sg13cmos5l/tile_sizes.yaml",
+        "sha256": "1fc6eb5ee12cd6f18c93f96f429a81a86005e9245e461c2dcf4f05959dcd0cca",
+        "size": 432,
+        "provenance": "Set B tt/ deck; re-verified 2026-12-14 vs G4.07 freeze tt_deck_full_hash_inventory (MATCH)",
+        "classification": "configuration",
+        "in_repo": false
+      },
+      {
+        "path": "/home/dev/protocol-emulator-asic-g3-physical/g6-d07v2-20261213/c128/tt/tech/ihp-sg13cmos5l/tt_logo_corner.gds",
+        "sha256": "6c0cea33d2809e2abf3bdb7520dfe38aeccfb90b842483b5b8f4dd1a97f48716",
+        "size": 16638,
+        "provenance": "Set B tt/ deck; re-verified 2026-12-14 vs G4.07 freeze tt_deck_full_hash_inventory (MATCH)",
+        "classification": "configuration",
+        "in_repo": false
+      },
+      {
+        "path": "/home/dev/protocol-emulator-asic-g3-physical/g6-d07v2-20261213/c128/tt/tech/ihp-sg13cmos5l/tt_logo_corner.lef",
+        "sha256": "0f46e0b87c44b170b89274cb53783747fec34632544396a0b2102637eea2f0e4",
+        "size": 11201,
+        "provenance": "Set B tt/ deck; re-verified 2026-12-14 vs G4.07 freeze tt_deck_full_hash_inventory (MATCH)",
+        "classification": "configuration",
+        "in_repo": false
+      },
+      {
+        "path": "/home/dev/protocol-emulator-asic-g3-physical/g6-d07v2-20261213/c128/tt/tech/ihp-sg13cmos5l/tt_logo_corner.v",
+        "sha256": "1e79981d9a56ee6da3ad1cf6d31128a3cf4c2a56198019450b958ac85f287918",
+        "size": 59,
+        "provenance": "Set B tt/ deck; re-verified 2026-12-14 vs G4.07 freeze tt_deck_full_hash_inventory (MATCH)",
+        "classification": "configuration",
+        "in_repo": false
+      },
+      {
+        "path": "/home/dev/protocol-emulator-asic-g3-physical/g6-d07v2-20261213/c128/tt/tech/ihp-sg13cmos5l/def/tt_block_1x1_pgvdd.def",
+        "sha256": "de99d06c15fb1362bf9dcd0c8e53299d92851027e95d2c075ae3391704d7e0c1",
+        "size": 12133,
+        "provenance": "Set B tt/ deck; re-verified 2026-12-14 vs G4.07 freeze tt_deck_full_hash_inventory (MATCH)",
+        "classification": "configuration",
+        "in_repo": false
+      },
+      {
+        "path": "/home/dev/protocol-emulator-asic-g3-physical/g6-d07v2-20261213/c128/tt/tech/ihp-sg13cmos5l/def/tt_block_1x2_pgvdd.def",
+        "sha256": "255feefc136ef4ac5b8c48eb1cef635aa41a960822a036acfc02a3a8e94f7bf7",
+        "size": 14633,
+        "provenance": "Set B tt/ deck; re-verified 2026-12-14 vs G4.07 freeze tt_deck_full_hash_inventory (MATCH)",
+        "classification": "configuration",
+        "in_repo": false
+      },
+      {
+        "path": "/home/dev/protocol-emulator-asic-g3-physical/g6-d07v2-20261213/c128/tt/tech/ihp-sg13cmos5l/def/tt_block_2x2_pgvdd.def",
+        "sha256": "b823a2c21d2fb04d53ca875226631904dc7a5d994560b763780203b07ae4ef01",
+        "size": 14634,
+        "provenance": "Set B tt/ deck; re-verified 2026-12-14 vs G4.07 freeze tt_deck_full_hash_inventory (MATCH)",
+        "classification": "configuration",
+        "in_repo": false
+      },
+      {
+        "path": "/home/dev/protocol-emulator-asic-g3-physical/g6-d07v2-20261213/c128/tt/tech/ihp-sg13cmos5l/def/tt_block_3x2_pgvdd.def",
+        "sha256": "528d63c4db3fb5ce4d73dfc2eac269ec2d4582e5ea038f862287804c4522b0a3",
+        "size": 14719,
+        "provenance": "Set B tt/ deck; re-verified 2026-12-14 vs G4.07 freeze tt_deck_full_hash_inventory (MATCH)",
+        "classification": "configuration",
+        "in_repo": false
+      },
+      {
+        "path": "/home/dev/protocol-emulator-asic-g3-physical/g6-d07v2-20261213/c128/tt/tech/ihp-sg13cmos5l/def/tt_block_3x4_pgvdd.def",
+        "sha256": "258f88b78afbf3b4103b6dc342bf3ebcfafcfd6d741b6dc15482acc12f71fa89",
+        "size": 21162,
+        "provenance": "Set B tt/ deck; re-verified 2026-12-14 vs G4.07 freeze tt_deck_full_hash_inventory (MATCH)",
+        "classification": "configuration",
+        "in_repo": false
+      },
+      {
+        "path": "/home/dev/protocol-emulator-asic-g3-physical/g6-d07v2-20261213/c128/tt/tech/ihp-sg13cmos5l/def/tt_block_4x2_pgvdd.def",
+        "sha256": "73668d9694e6836a936560ef163a4d43ddbc7fe8fbbe4793d86405349626dfd9",
+        "size": 14719,
+        "provenance": "Set B tt/ deck; re-verified 2026-12-14 vs G4.07 freeze tt_deck_full_hash_inventory (MATCH)",
+        "classification": "configuration",
+        "in_repo": false
+      },
+      {
+        "path": "/home/dev/protocol-emulator-asic-g3-physical/g6-d07v2-20261213/c128/tt/tech/ihp-sg13cmos5l/def/tt_block_4x4_pgvdd.def",
+        "sha256": "bc399dac5fa07be5dfccafb57effc9e8cc90a4028388596d3d192055ca1fd4d7",
+        "size": 21162,
+        "provenance": "Set B tt/ deck; re-verified 2026-12-14 vs G4.07 freeze tt_deck_full_hash_inventory (MATCH)",
+        "classification": "configuration",
+        "in_repo": false
+      },
+      {
+        "path": "/home/dev/protocol-emulator-asic-g3-physical/g6-d07v2-20261213/c128/tt/tech/ihp-sg13cmos5l/def/tt_block_5x4_pgvdd.def",
+        "sha256": "8dfebe3afcc32375ca2953fac527883e6d34b46852aace606f57f2c65f9e94ff",
+        "size": 21163,
+        "provenance": "Set B tt/ deck; re-verified 2026-12-14 vs G4.07 freeze tt_deck_full_hash_inventory (MATCH)",
+        "classification": "configuration",
+        "in_repo": false
+      },
+      {
+        "path": "/home/dev/protocol-emulator-asic-g3-physical/g6-d07v2-20261213/c128/tt/tech/ihp-sg13cmos5l/def/tt_block_6x2_pgvdd.def",
+        "sha256": "4612f495a07188df60e14b6fec938d5356f485f6e07a62374e56f0a5ab2ff7bf",
+        "size": 14720,
+        "provenance": "Set B tt/ deck; re-verified 2026-12-14 vs G4.07 freeze tt_deck_full_hash_inventory (MATCH)",
+        "classification": "configuration",
+        "in_repo": false
+      },
+      {
+        "path": "/home/dev/protocol-emulator-asic-g3-physical/g6-d07v2-20261213/c128/tt/tech/ihp-sg13cmos5l/def/tt_block_6x4_pgvdd.def",
+        "sha256": "b46d9a0ee8352160e48dbc8312f092f985629061df736c7f46d58686535a76f4",
+        "size": 21163,
+        "provenance": "Set B tt/ deck; re-verified 2026-12-14 vs G4.07 freeze tt_deck_full_hash_inventory (MATCH)",
+        "classification": "configuration",
+        "in_repo": false
+      },
+      {
+        "path": "/home/dev/protocol-emulator-asic-g3-physical/g6-d07v2-20261213/c128/tt/tech/ihp-sg13cmos5l/def/tt_block_8x2_pgvdd.def",
+        "sha256": "2d0596eb4329e3ee1c1a5625f0617dfaf55d28433fd81d77aa103176d144fec1",
+        "size": 14720,
+        "provenance": "Set B tt/ deck; re-verified 2026-12-14 vs G4.07 freeze tt_deck_full_hash_inventory (MATCH)",
+        "classification": "configuration",
+        "in_repo": false
+      },
+      {
+        "path": "/home/dev/protocol-emulator-asic-g3-physical/g6-d07v2-20261213/c128/tt/tech/ihp-sg13cmos5l/def/tt_block_8x4_pgvdd.def",
+        "sha256": "64b52f2150f699edc7fb500c2f486a51eca66fd91d3efb7347200bd2cf83a2ee",
+        "size": 21163,
+        "provenance": "Set B tt/ deck; re-verified 2026-12-14 vs G4.07 freeze tt_deck_full_hash_inventory (MATCH)",
+        "classification": "configuration",
+        "in_repo": false
+      },
+      {
+        "path": "/home/dev/protocol-emulator-asic-g3-physical/g6-d07v2-20261213/c128/tt/tech/ihp-sg13cmos5l/def/analog/magic_init_project.tcl",
+        "sha256": "064094fb59e3d139ed2bf114f72b34d6170f03b5a6b7cd844d9784554924b528",
+        "size": 1700,
+        "provenance": "Set B tt/ deck; re-verified 2026-12-14 vs G4.07 freeze tt_deck_full_hash_inventory (MATCH)",
+        "classification": "configuration",
+        "in_repo": false
+      },
+      {
+        "path": "/home/dev/protocol-emulator-asic-g3-physical/g6-d07v2-20261213/c128/tt/tech/ihp-sg13cmos5l/def/analog/tt_analog_1x2.def",
+        "sha256": "0997659f0cb30ac804f76f6cbb16ca2c6f6137c1667f1581acd69101890f0eee",
+        "size": 16229,
+        "provenance": "Set B tt/ deck; re-verified 2026-12-14 vs G4.07 freeze tt_deck_full_hash_inventory (MATCH)",
+        "classification": "configuration",
+        "in_repo": false
+      },
+      {
+        "path": "/home/dev/protocol-emulator-asic-g3-physical/g6-d07v2-20261213/c128/tt/tech/ihp-sg13cmos5l/def/analog/tt_analog_2x2.def",
+        "sha256": "6935b1d1cd4a3eb9c061df187257ae7afc3b353f10bfe33f14d7ea3b36bfe989",
+        "size": 16230,
+        "provenance": "Set B tt/ deck; re-verified 2026-12-14 vs G4.07 freeze tt_deck_full_hash_inventory (MATCH)",
+        "classification": "configuration",
+        "in_repo": false
+      }
+    ],
+    "C_release_run_outputs": {
+      "pinned_15": [
+        {
+          "path": "runs/phys-d07v2-01/final/metrics.json",
+          "sha256": "a16ffd872011cb5a906b115bc76337188fdc41ba9610d26e569f7a3b32c11402",
+          "size": 10059,
+          "provenance": "Set C release-run output; pinned by run-artifacts.json (2026-12-13T14:06:23Z); hash+size re-verified 2026-12-14 (MATCH)",
+          "classification": "post-route",
+          "in_repo": false,
+          "pinned_by_run_artifacts": true
+        },
+        {
+          "path": "runs/phys-d07v2-01/final/metrics.csv",
+          "sha256": "120f48028f005c343418242cf35566d79531100ecdc1ddba567616c3ed98d380",
+          "size": 8929,
+          "provenance": "Set C release-run output; pinned by run-artifacts.json (2026-12-13T14:06:23Z); hash+size re-verified 2026-12-14 (MATCH)",
+          "classification": "post-route",
+          "in_repo": false,
+          "pinned_by_run_artifacts": true
+        },
+        {
+          "path": "runs/phys-d07v2-01/72-misc-reportmanufacturability/manufacturability.rpt",
+          "sha256": "038bd8e28c459644f9838180d7a82ccd04cac768605e2348af10b43fa259cf29",
+          "size": 58,
+          "provenance": "Set C release-run output; pinned by run-artifacts.json (2026-12-13T14:06:23Z); hash+size re-verified 2026-12-14 (MATCH)",
+          "classification": "post-route",
+          "in_repo": false,
+          "pinned_by_run_artifacts": true
+        },
+        {
+          "path": "runs/phys-d07v2-01/66-netgen-lvs/netgen-lvs.log",
+          "sha256": "5bd1e4252f09188f23ebeb9a1580419ed0e5275d5ab011ceceecf4560e17d7b0",
+          "size": 54781,
+          "provenance": "Set C release-run output; pinned by run-artifacts.json (2026-12-13T14:06:23Z); hash+size re-verified 2026-12-14 (MATCH)",
+          "classification": "post-route",
+          "in_repo": false,
+          "pinned_by_run_artifacts": true
+        },
+        {
+          "path": "runs/phys-d07v2-01/62-magic-drc/magic-drc.log",
+          "sha256": "4e79fc42e7453763f2b859da40901c9e2269751d803f7ac3b3a716301021f950",
+          "size": 4430,
+          "provenance": "Set C release-run output; pinned by run-artifacts.json (2026-12-13T14:06:23Z); hash+size re-verified 2026-12-14 (MATCH)",
+          "classification": "post-route",
+          "in_repo": false,
+          "pinned_by_run_artifacts": true
+        },
+        {
+          "path": "runs/phys-d07v2-01/44-openroad-detailedrouting/tt_um_g3_c128_256.def",
+          "sha256": "a2855bcbd287dead272b716410dc1018073e25423e82a40482101ce39c5e9d1d",
+          "size": 44545453,
+          "provenance": "Set C release-run output; pinned by run-artifacts.json (2026-12-13T14:06:23Z); hash+size re-verified 2026-12-14 (MATCH)",
+          "classification": "post-route",
+          "in_repo": false,
+          "pinned_by_run_artifacts": true
+        },
+        {
+          "path": "runs/phys-d07v2-01/44-openroad-detailedrouting/tt_um_g3_c128_256.nl.v",
+          "sha256": "02845ea9dc574133ff59ff8496203602758846db31feadf95211bbdbd5cabb79",
+          "size": 5712773,
+          "provenance": "Set C release-run output; pinned by run-artifacts.json (2026-12-13T14:06:23Z); hash+size re-verified 2026-12-14 (MATCH)",
+          "classification": "post-route",
+          "in_repo": false,
+          "pinned_by_run_artifacts": true
+        },
+        {
+          "path": "runs/phys-d07v2-01/44-openroad-detailedrouting/tt_um_g3_c128_256.odb",
+          "sha256": "5bb87970015550e16795d5ff29511e3282ca8b75bfd7370a149df26ecfc6d44e",
+          "size": 62283421,
+          "provenance": "Set C release-run output; pinned by run-artifacts.json (2026-12-13T14:06:23Z); hash+size re-verified 2026-12-14 (MATCH)",
+          "classification": "post-route",
+          "in_repo": false,
+          "pinned_by_run_artifacts": true
+        },
+        {
+          "path": "runs/phys-d07v2-01/final/def/tt_um_g3_c128_256.def",
+          "sha256": "a2a5a560c15373500b3718ad07a734df91f7bc1a4e1a774b492bc75739e91a7b",
+          "size": 49026206,
+          "provenance": "Set C release-run output; pinned by run-artifacts.json (2026-12-13T14:06:23Z); hash+size re-verified 2026-12-14 (MATCH)",
+          "classification": "post-route",
+          "in_repo": false,
+          "pinned_by_run_artifacts": true
+        },
+        {
+          "path": "runs/phys-d07v2-01/final/nl/tt_um_g3_c128_256.nl.v",
+          "sha256": "164f1be251c3836f6afb3998b87e59cf8a16250ae810f8966e216c764173dd3b",
+          "size": 7741254,
+          "provenance": "Set C release-run output; pinned by run-artifacts.json (2026-12-13T14:06:23Z); hash+size re-verified 2026-12-14 (MATCH)",
+          "classification": "post-route",
+          "in_repo": false,
+          "pinned_by_run_artifacts": true
+        },
+        {
+          "path": "runs/phys-d07v2-01/final/odb/tt_um_g3_c128_256.odb",
+          "sha256": "9b8e488f24640efc5dac0fa8440c4b2dd91075b186fe8d7e648bedb7a0b3efbd",
+          "size": 73871388,
+          "provenance": "Set C release-run output; pinned by run-artifacts.json (2026-12-13T14:06:23Z); hash+size re-verified 2026-12-14 (MATCH)",
+          "classification": "post-route",
+          "in_repo": false,
+          "pinned_by_run_artifacts": true
+        },
+        {
+          "path": "runs/phys-d07v2-01/final/sdf/nom_fast_1p32V_m40C/tt_um_g3_c128_256__nom_fast_1p32V_m40C.sdf",
+          "sha256": "805f46190aa68ea5d215b4dfa2517dfbdcc3852687e502f0d8acab0c13e2407b",
+          "size": 26735866,
+          "provenance": "Set C release-run output; pinned by run-artifacts.json (2026-12-13T14:06:23Z); hash+size re-verified 2026-12-14 (MATCH)",
+          "classification": "post-route",
+          "in_repo": false,
+          "pinned_by_run_artifacts": true
+        },
+        {
+          "path": "runs/phys-d07v2-01/final/sdf/nom_typ_1p20V_25C/tt_um_g3_c128_256__nom_typ_1p20V_25C.sdf",
+          "sha256": "f9d3d2b3ee0497cbb80bed4b0d758b3ec9111172e97e1f48ce391f50512a028d",
+          "size": 26735864,
+          "provenance": "Set C release-run output; pinned by run-artifacts.json (2026-12-13T14:06:23Z); hash+size re-verified 2026-12-14 (MATCH)",
+          "classification": "post-route",
+          "in_repo": false,
+          "pinned_by_run_artifacts": true
+        },
+        {
+          "path": "runs/phys-d07v2-01/final/sdf/nom_slow_1p08V_125C/tt_um_g3_c128_256__nom_slow_1p08V_125C.sdf",
+          "sha256": "afb54b906915d5cdad70693f46bd9c0ba078ed05c8ea7d3c2e6d751f1aeb3606",
+          "size": 26735866,
+          "provenance": "Set C release-run output; pinned by run-artifacts.json (2026-12-13T14:06:23Z); hash+size re-verified 2026-12-14 (MATCH)",
+          "classification": "post-route",
+          "in_repo": false,
+          "pinned_by_run_artifacts": true
+        },
+        {
+          "path": "runs/phys-d07v2-01/error.log",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "size": 0,
+          "provenance": "Set C release-run output; pinned by run-artifacts.json (2026-12-13T14:06:23Z); hash+size re-verified 2026-12-14 (MATCH)",
+          "classification": "post-route",
+          "in_repo": false,
+          "pinned_by_run_artifacts": true
+        }
+      ],
+      "assembly_time_unpinned": [
+        {
+          "path": "runs/phys-d07v2-01/final/gds/tt_um_g3_c128_256.gds",
+          "sha256": "8bcce75fba820198cdd5666c6ea3cea9c7ccee6901e0e93a2fa6f571567dbc36",
+          "size": 40411592,
+          "provenance": "recorded at manifest assembly 2026-12-14, NOT pinned by run-artifacts.json (unpinned final/ submission-critical output)",
+          "classification": "post-route",
+          "in_repo": false,
+          "pinned_by_run_artifacts": false
+        },
+        {
+          "path": "runs/phys-d07v2-01/final/lef/tt_um_g3_c128_256.lef",
+          "sha256": "04d2fec3f9f31d327e86f719fc3be4da0967670a51bf9fd915deef78ac2abd94",
+          "size": 19739,
+          "provenance": "recorded at manifest assembly 2026-12-14, NOT pinned by run-artifacts.json (unpinned final/ submission-critical output)",
+          "classification": "post-route",
+          "in_repo": false,
+          "pinned_by_run_artifacts": false
+        },
+        {
+          "path": "runs/phys-d07v2-01/final/sdc/tt_um_g3_c128_256.sdc",
+          "sha256": "a4bf148348fb7b63ad656d77db52a34d1ce6e4f06b360af9ee1c507837d19c1c",
+          "size": 12317,
+          "provenance": "recorded at manifest assembly 2026-12-14, NOT pinned by run-artifacts.json (unpinned final/ submission-critical output)",
+          "classification": "post-route",
+          "in_repo": false,
+          "pinned_by_run_artifacts": false
+        },
+        {
+          "path": "runs/phys-d07v2-01/final/vh/tt_um_g3_c128_256.vh",
+          "sha256": "d1eddcea86218a379009e572acdb233e64e781dba43f819381e9ef811532567f",
+          "size": 275,
+          "provenance": "recorded at manifest assembly 2026-12-14, NOT pinned by run-artifacts.json (unpinned final/ submission-critical output)",
+          "classification": "post-route",
+          "in_repo": false,
+          "pinned_by_run_artifacts": false
+        }
+      ],
+      "assembly_time_note": "final/nl is already pinned (in pinned_15). final/gds, final/lef, final/sdc, final/vh hashes are recorded at manifest assembly (2026-12-14), clearly labeled as not in the original run-artifacts.json. Other final/ contents (mag/, spef/, spice/, lib/, pnl/, render/, json_h/, klayout_gds/, mag_gds/) are bound by the run dir and not individually pinned."
+    },
+    "D_required_reports": [
+      {
+        "report": "flow completion",
+        "paths": [
+          "runs/phys-d07v2-01/error.log (0 bytes)",
+          "evidence/G6/g6-d07v2-run-20261213/reports/error.log"
+        ],
+        "disposition": "PASS \u2014 72/72 steps, error.log empty (collection receipt + run-artifacts.json)",
+        "class": "post-route"
+      },
+      {
+        "report": "STA per corner (post-PnR)",
+        "paths": [
+          "runs/phys-d07v2-01/55-openroad-stapostpnr/<corner>/{summary.rpt,clock.rpt,max.rpt,min.rpt}",
+          "evidence/G6/g6-d07v2-run-20261213/reports/sta/{12,31,36,38,43}-*/"
+        ],
+        "disposition": "PASS \u2014 0 setup/hold violations at all 3 corners; worst setup slack 4.3313 ns (slow), worst hold 0.1057 ns (fast); read verbatim from summary.rpt 2026-12-14",
+        "class": "simulated"
+      },
+      {
+        "report": "DRC (magic, full)",
+        "paths": [
+          "runs/phys-d07v2-01/62-magic-drc/magic-drc.log",
+          "evidence/G6/g6-d07v2-run-20261213/reports/magic-drc.log"
+        ],
+        "disposition": "PASS \u2014 \"No errors found. COUNT: 0\"; magic__drc_error__count = 0",
+        "class": "post-route"
+      },
+      {
+        "report": "LVS (netgen)",
+        "paths": [
+          "runs/phys-d07v2-01/66-netgen-lvs/netgen-lvs.log",
+          "evidence/G6/g6-d07v2-run-20261213/reports/netgen-lvs.log"
+        ],
+        "disposition": "PASS \u2014 \"Circuits match uniquely.\" (54,277 devices / 54,185 nets both sides); design__lvs_unmatched_pin__count = 0",
+        "class": "post-route"
+      },
+      {
+        "report": "manufacturability",
+        "paths": [
+          "runs/phys-d07v2-01/72-misc-reportmanufacturability/manufacturability.rpt",
+          "evidence/G6/g6-d07v2-run-20261213/reports/manufacturability.rpt"
+        ],
+        "disposition": "PASS \u2014 Antenna Passed, LVS Passed, DRC Passed (read verbatim)",
+        "class": "post-route"
+      },
+      {
+        "report": "antenna",
+        "paths": [
+          "runs/phys-d07v2-01/46-openroad-checkantennas-1/, 61-odb-checkdesignantennaproperties/ (step outputs)"
+        ],
+        "disposition": "PASS at flow level \u2014 0 violations after repair; 1 recorded flow warning ORD-0039 (1 input pin without antenna-gate information; flow__warnings__count = 1) disclosed",
+        "class": "post-route"
+      },
+      {
+        "report": "IR drop",
+        "paths": [
+          "runs/phys-d07v2-01/56-openroad-irdropreport/{irdrop.rpt,net-VGND.csv,net-VPWR.csv}"
+        ],
+        "disposition": "PASS \u2014 0 violations; worst 9.731e-05 V (VGND), 7.76e-05 V (VPWR); corner-library simulation",
+        "class": "simulated"
+      },
+      {
+        "report": "disconnected pins",
+        "paths": [
+          "runs/phys-d07v2-01/48/49 checker steps + metrics.json"
+        ],
+        "disposition": "PASS \u2014 design__critical_disconnected_pin__count = 0",
+        "class": "post-route"
+      },
+      {
+        "report": "illegal overlap",
+        "paths": [
+          "runs/phys-d07v2-01/65-checker-illegaloverlap/"
+        ],
+        "disposition": "PASS \u2014 0",
+        "class": "post-route"
+      },
+      {
+        "report": "violation checkers (setup/hold/maxslew/maxcap)",
+        "paths": [
+          "runs/phys-d07v2-01/68..71-checker-*"
+        ],
+        "disposition": "PASS \u2014 0 setup/hold; max-slew 0; max-cap 0 (metrics.json + checker states)",
+        "class": "simulated"
+      },
+      {
+        "report": "wire length",
+        "paths": [
+          "runs/phys-d07v2-01/50-odb-reportwirelength/wire_lengths.csv"
+        ],
+        "disposition": "recorded \u2014 1,949,438 um routed (2,696,716 um global-route estimate)",
+        "class": "post-route"
+      },
+      {
+        "report": "lint",
+        "paths": [
+          "runs/phys-d07v2-01/01..04 checker steps + metrics.json"
+        ],
+        "disposition": "PASS \u2014 0 lint errors; 0 inferred latches",
+        "class": "post-route"
+      },
+      {
+        "report": "required-checks audit (G6.04)",
+        "paths": [
+          "docs/work-log.md entry G6-20261213-g603-g604-evaluation (evaluation recorded there; no separate evidence dir)"
+        ],
+        "disposition": "recorded \u2014 official-flow mandatory check set evaluated from the run itself; see work-log entry. The official LibreLane flow has no step named \"precheck\" (see precheck section).",
+        "class": "post-route"
+      },
+      {
+        "report": "official Tiny-Tapeout precheck (REQ-001 submission prerequisite)",
+        "paths": [
+          "evidence/G6/g606-precheck-d07v2-2026-12-14/ (see precheck section)"
+        ],
+        "disposition": "PENDING-AT-ASSEMBLY \u2014 filled below from the executed precheck",
+        "class": "post-route"
+      }
+    ],
+    "E_gate_level": {
+      "location": "runs/gls-d07v2-20261214/attempt1/ (LOCAL ONLY \u2014 runs/ is gitignored; not part of any repo commit; coordinator decision needed)",
+      "verdicts": {
+        "input_verification": {
+          "verdict": "PASS",
+          "detail": "netlist 7741254 B sha256 164f1be2...dd3b; 3 SDF corners match run-artifacts.json"
+        },
+        "cell_model_unit_test": {
+          "verdict": "PASS",
+          "detail": "sg13cmos5l_dfrbpq_1 reset/data/async-reset OK under functional variant"
+        },
+        "reset_idle_probe_gate": {
+          "verdict": "FAIL",
+          "detail": "after reset release uo_out[7:6] (ALERT/RUNNING) X; uio_oe X by t~1.2us"
+        },
+        "acceptance_tb_rtl_control": {
+          "verdict": "PASS",
+          "detail": "6/6 cases PASS at D07-v2 RTL, 50 ns clock (tb+expectations valid)"
+        },
+        "T1_reset_idle_contract_gls": {
+          "verdict": "FAIL",
+          "detail": "RUNNING/ALERT pins X instead of 0 (2 check errors)"
+        },
+        "T2_T3_T4_remaining_gls": {
+          "verdict": "NOT-RUN",
+          "detail": "run auto-aborted by X-escape monitor at t=1.55us per plan evidence contract"
+        },
+        "T6_family_gls": {
+          "verdict": "NOT-RUN",
+          "detail": "blocked by the same X determinism failure"
+        },
+        "SDF_subset": {
+          "verdict": "NOT-RUN",
+          "detail": "iverilog v12 cannot annotate SDF; timing closure separately covered by STA at 3 corners (G6.03)"
+        }
+      },
+      "sim_mode": "functional zero-delay GLS (iverilog v12.0; NO SDF annotation support in iverilog/vvp)",
+      "clock_ns": 50,
+      "dut_netlist": {
+        "path": "runs/phys-d07v2-01/final/nl/tt_um_g3_c128_256.nl.v",
+        "sha256": "164f1be251c3836f6afb3998b87e59cf8a16250ae810f8966e216c764173dd3b",
+        "verified": true
+      },
+      "sdf_inputs_verified": {
+        "nom_fast_1p32V_m40C": true,
+        "nom_typ_1p20V_25C": true,
+        "nom_slow_1p08V_125C": true
+      },
+      "cell_models_reverified_2026_12_14": {
+        "cellmodel:sg13cmos5l_stdcell.v": true,
+        "cellmodel:sg13cmos5l_udp.v": true,
+        "harness:tb_gls.sv": true
+      },
+      "harness_deviation": "functional cell-model variant sg13cmos5l_stdcell_func.v (16 cells; specify-only delayed_* wires direct-connected; FF unit test PASS) + one tb edit (X-escape monitor; tb_gls.diff); stock inputs untouched",
+      "x_finding": "Un-reset datapath registers (record_data[127:0] minus written bits, arg[19:0], alt_row[3:0], data_unit.running = 129 bits X at t=0) are X in RTL by design; RTL if(X) fall-through masks them. Gate-level mux cones propagate the X to uo_out[7:6] and uio_oe after reset release.",
+      "dispositions": [
+        "D-20261214-g605-gls-evidence-class (functional zero-delay GLS; no SDF support in toolchain; no SDF-annotated verdict claimed)",
+        "D-20261214-g605-x-finding-disposition (129 un-reset core FF bits; X at t=0; RTL if(X) masks; gate-level T1 FAIL per plan X-escape contract; attempt1 FAIL preserved)"
+      ],
+      "decision_record": "evidence/tracking/g605-gls-disposition-2026-12-14/decision-record.md",
+      "classification": "simulated"
+    },
+    "F_constraint_audit": {
+      "final_constraint_inventory": "evidence/tracking/g601-d07v2-constraint-delta-2026-12-12/delta.md (2026-12-12; records-only; G6.01 draft inventory unchanged)",
+      "constraint_file": "constraints/screening.sdc sha256 78ac1cd6570f25a6a90a6d97252b3c4a06675e87a93baecbc56ac7778d0e0dae (byte-identical to G4.06/B17; delta = 0 constraint-file change)",
+      "resolved_flow_defaults": "runs/phys-d07v2-01/resolved.json (in run; collected copy evidence/G6/g6-d07v2-run-20261213/reports/resolved.json \u2014 CLOCK_PERIOD 49.9950005 verified from run data)",
+      "exception_log": "zero-exception baseline \u2014 no exceptions added for this release (no waiver records referenced by the run)",
+      "classification": "configuration"
+    },
+    "G_programs": {
+      "status": "No new frozen program set was created for D07-v2 (markdown \u00a74); re-freeze of a program set is an owner action with the re-freeze",
+      "frozen_reference": "G4.07 freeze-manifest sets.baseline_loaded_programs \u2014 15 baseline cases (B17); all 45 referenced program/scenario/image files re-checked present in-repo 2026-12-14 (0 missing)",
+      "d07v2_workload_evidence": [
+        "Step 0 corpus: 34 scenarios at corpus-native 50 ns; 33/34 PASS + 1 disclosed deviation (s7 ALERT) \u2014 work-log D-20261214-step0-s7-accept-disclose (commits 06e4f67, d99899f)",
+        "6-case independent acceptance tb (chipsim track + GLS RTL control 6/6 PASS)"
+      ],
+      "classification": "baseline"
+    },
+    "H_toolchain": [
+      {
+        "tool": "LibreLane",
+        "version": "3.1.0.dev3",
+        "identity": "image sha256:d109140b8f17fc54f4fca998beb8124f4949404ec52e339eebd2250854a18b5a",
+        "provenance": "launch receipt + run card; image digest re-verified via docker inspect 2026-12-14"
+      },
+      {
+        "tool": "Yosys",
+        "version": "0.66 (git sha1 86f2ddebce7e98ce7cacc27e8a5c14cb53b51b51, clang++ 21.1.8)",
+        "provenance": "runs/phys-d07v2-01/06-yosys-synthesis/yosys-synthesis.log banner"
+      },
+      {
+        "tool": "Magic",
+        "version": "8.3 revision 674",
+        "provenance": "runs/phys-d07v2-01/62-magic-drc/magic-drc.log"
+      },
+      {
+        "tool": "Netgen",
+        "version": "1.5.320",
+        "provenance": "runs/phys-d07v2-01/66-netgen-lvs/netgen-lvs.log"
+      },
+      {
+        "tool": "Icarus Verilog",
+        "version": "12.0 (stable)",
+        "provenance": "install receipt compile_tool; GLS simulator"
+      },
+      {
+        "tool": "OpenROAD / KLayout (flow)",
+        "version": "version banners not present at step-log heads; identity = pinned image digest",
+        "provenance": "disclosed limitation (fill-report \u00a73.1)"
+      },
+      {
+        "tool": "GLS simulator",
+        "version": "iverilog v12.0, no SDF back-annotation support",
+        "provenance": "GLS report \u00a72; disclosure \u00a79.2"
+      },
+      {
+        "tool": "precheck toolchain (Task 1)",
+        "version": "precheck.py (chipsim support tree, hashes in precheck input-manifest.json); KLayout 0.30.9 in the pinned LibreLane image; yowasp-yosys 0.63.0.0.post1107 (wasmtime 42.0.0); gdstk 0.9.52; klayout python module 0.30.13; Python 3.12.3",
+        "provenance": "evidence/G6/g606-precheck-d07v2-2026-12-14/attempt*/input-manifest.json + environment.txt"
+      }
+    ]
+  },
+  "performance_table": {
+    "rule": "every row carries exactly one class \u2208 {modeled, simulated, post-route, estimated, measured}; measured set is empty (hardware not received)",
+    "rows": [
+      {
+        "quantity": "cell area (stdcell instances)",
+        "value": "830,208 um\u00b2 (54,273 stdcell of 106,883 total instances incl. fill/tie/decap)",
+        "scope": "D07-v2 final",
+        "source": "final/metrics.json (hash Set C)",
+        "class": "post-route",
+        "limitation": null
+      },
+      {
+        "quantity": "macro area",
+        "value": "0 (no macros; no pad cells)",
+        "scope": "D07-v2 final",
+        "source": "final/metrics.json",
+        "class": "post-route",
+        "limitation": null
+      },
+      {
+        "quantity": "sequential cells",
+        "value": "5,613 x sg13cmos5l_dfrbpq_1 (274,974 um\u00b2)",
+        "scope": "D07-v2 final",
+        "source": "netgen-lvs.log + metrics.json",
+        "class": "post-route",
+        "limitation": null
+      },
+      {
+        "quantity": "fill cell area",
+        "value": "377,965 um\u00b2",
+        "scope": "D07-v2 final",
+        "source": "final/metrics.json",
+        "class": "post-route",
+        "limitation": null
+      },
+      {
+        "quantity": "die area",
+        "value": "1,225,260 um\u00b2 (core/instance area 1,208,170 um\u00b2)",
+        "scope": "D07-v2 final",
+        "source": "final/metrics.json",
+        "class": "post-route",
+        "limitation": null
+      },
+      {
+        "quantity": "utilization",
+        "value": "68.716% (B17 reference 69.2233%)",
+        "scope": "D07-v2 final",
+        "source": "final/metrics.json",
+        "class": "post-route",
+        "limitation": null
+      },
+      {
+        "quantity": "routed wire length",
+        "value": "1,949,438 um (route); 2,696,716 um (global route estimate)",
+        "scope": "D07-v2 final",
+        "source": "final/metrics.json",
+        "class": "post-route",
+        "limitation": null
+      },
+      {
+        "quantity": "total power",
+        "value": "8.30 mW (internal 6.90, switching 1.37, leakage 0.031 mW)",
+        "scope": "D07-v2 final, STA",
+        "source": "final/metrics.json",
+        "class": "simulated",
+        "limitation": "corner-library based"
+      },
+      {
+        "quantity": "clock period",
+        "value": "49.9950005 ns (20,002,000 Hz) \u00b1 0.5 ns uncertainty",
+        "scope": "constraint",
+        "source": "resolved.json",
+        "class": "modeled",
+        "limitation": "internal clock only (constraint value)"
+      },
+      {
+        "quantity": "setup slack",
+        "value": "28.4020 / 19.9879 / 4.3313 ns (fast/typ/slow)",
+        "scope": "3 corners",
+        "source": "55-openroad-stapostpnr/summary.rpt",
+        "class": "simulated",
+        "limitation": "internal timing; not pad/board"
+      },
+      {
+        "quantity": "hold slack",
+        "value": "0.1057 / 0.4131 / 0.9663 ns (fast/typ/slow)",
+        "scope": "3 corners",
+        "source": "55-openroad-stapostpnr/summary.rpt",
+        "class": "simulated",
+        "limitation": null
+      },
+      {
+        "quantity": "IR drop worst",
+        "value": "9.731e-05 V (VGND)",
+        "scope": "typ corner",
+        "source": "metrics.json / 56-openroad-irdropreport",
+        "class": "simulated",
+        "limitation": null
+      },
+      {
+        "quantity": "Step 0 corpus (RTL)",
+        "value": "33/34 PASS + 0 unattributed deltas + 1 disclosed deviation (s7 ALERT)",
+        "scope": "50 ns corpus-native",
+        "source": "work-log D-20261214-step0-s7-accept-disclose (commits 06e4f67, d99899f)",
+        "class": "simulated",
+        "limitation": "disclosure \u00a79.1"
+      },
+      {
+        "quantity": "GLS acceptance tb (RTL control)",
+        "value": "6/6 PASS",
+        "scope": "50 ns, D07-v2 RTL",
+        "source": "GLS report \u00a74, rtl_control/rtl_accept-run.log",
+        "class": "simulated",
+        "limitation": null
+      },
+      {
+        "quantity": "GLS gate-level",
+        "value": "T1 FAIL (X on RUNNING/ALERT); T2\u2013T6 NOT RUN; no SDF verdict",
+        "scope": "50 ns, functional zero-delay",
+        "source": "GLS verdicts.json + decision record",
+        "class": "simulated",
+        "limitation": "disclosures \u00a79.2\u20139.4"
+      },
+      {
+        "quantity": "protocol speeds (UART 8N1-equivalent, SPI 16 B, I2C 100/400 kHz)",
+        "value": "functional at internal clock",
+        "scope": "simulated scope",
+        "source": "Step 0 / acceptance tb",
+        "class": "simulated",
+        "limitation": "explicitly NOT pad/board or silicon results; screening I/O delays 5.0/0.0 ns are screening assumptions; CMOS5L pad data unavailable"
+      },
+      {
+        "quantity": "measured",
+        "value": "NONE \u2014 silicon measurements unavailable until hardware is received and tested",
+        "scope": null,
+        "source": "card body",
+        "class": "measured",
+        "limitation": "explicit limitation \u00a79.12; measured set empty by design"
+      }
+    ],
+    "per_case_run_performance": "The draft \u00a77 envisioned 15 per-case rows (RTL reference B17 s3 + gate-level re-measurement). For D07-v2 the per-case evidence of record is the Step 0 corpus row + acceptance-tb row above; the gate-level per-case matrix was NOT completed (T2\u2013T6 NOT-RUN, Set E). No estimated rows exist."
+  },
+  "limitations_disclosures": [
+    {
+      "id": "D1-s7",
+      "text": "s7 ALERT disclosed deviation (Step 0): post-stop ALERT pin uo_out[7] D07-v2=0 vs B17=1 fails at both clock bases; disposition D-20261214-step0-s7-accept-disclose (coordinator, delegated authority; owner may override); non-functional session-control difference; Step 0 = 33/34 PASS + 0 unattributed deltas at corpus-native 50 ns. Evidence: work-log G6-20261214-step0-s7-mechanism-refined (06e4f67), step0-s7-disposition (d99899f)."
+    },
+    {
+      "id": "D2-gls-class",
+      "text": "GLS evidence class (accepted with disclosure): functional zero-delay GLS (iverilog v12.0 + IHP sg13cmos5l PDK cell models); toolchain has NO SDF back-annotation support; no SDF-annotated verdict claimed anywhere. Timing closure basis = 3-corner STA (worst slow 4.331 ns). Decision D-20261214-g605-gls-evidence-class."
+    },
+    {
+      "id": "D3-x-finding",
+      "text": "GLS X-finding (accepted + disclosed; no RTL change): 129 core datapath FF bits un-reset by design; X at t=0 gate-level; RTL if(X) masks them (RTL control 6/6 PASS); gate-level T1 reset_idle_contract FAIL per plan X-escape contract; T2\u2013T6 + SDF subset NOT RUN; attempt1 FAIL preserved. Decision D-20261214-g605-x-finding-disposition."
+    },
+    {
+      "id": "D4-bringup",
+      "text": "Board bring-up note (silicon-facing, carried into G7 submission docs): for ~1\u20132 us after reset release and until first host configuration, uo_out[6:7] (ALERT/RUNNING) and uio_oe/uio_out may be undefined; host must keep bidirectional pins tri-state and ignore status outputs during that window."
+    },
+    {
+      "id": "D5-gls-harness",
+      "text": "GLS harness deviations (disclosed; stock inputs untouched): functional cell-model variant sg13cmos5l_stdcell_func.v (16 cells; FF unit test PASS) + one tb edit (X-escape monitor, tb_gls.diff). Evidence runs/gls-d07v2-20261214/attempt1/."
+    },
+    {
+      "id": "D6-chipsim-track",
+      "text": "Chipsim optional track (NOT official evidence; clearly separated): bootstrap + independent acceptance tests job 7f0a4d5a-d1de-46d2-82ea-5611868f554f completed (rtl:tests 6/6 PASS); release job e4d40d31-e592-4a0c-a0f9-ce516548ad1a (LibreLane 3.1.0.dev4) FAILED at physical (OpenROAD ResizerTimingPostCTS -> DPL-0036 detailed placement failed). Disposition D-20261214-chipsim-physical-stop = RECORD-AND-STOP. Official G6 physical evidence (phys-d07v2-01, LibreLane 3.1.0.dev3 pinned image) remains the submission basis."
+    },
+    {
+      "id": "D7-stop-macro-boundary",
+      "text": "STOP macro-boundary setup overrun (carried, not a run failure): 28/42 paths; worst 36.19862 ns vs 10 ns offered \u2014 host-macro-boundary modeling issue from G5.03. Flow STA covers internal timing, not pad/board qualification."
+    },
+    {
+      "id": "D8-heldout-gap",
+      "text": "G5.05 held-out qualified-negative (primary release gap, carried): DS18B20/JTAG attempts retained; no qualified held-out image exists. Must be disclosed at G7, not omitted."
+    },
+    {
+      "id": "D9-tx16",
+      "text": "TX16 deferral (carried): 16-row image not executable within budget; deferral is image-specific, not an impossibility proof."
+    },
+    {
+      "id": "D10-pdk-rev",
+      "text": "PDK revision string pending (carried): deck hash-pinned instead; 21/21 files re-verified against the G4.07 freeze inventory for this manifest."
+    },
+    {
+      "id": "D11-pad-board",
+      "text": "Pad/board uncharacterized (REQ-020): screening I/O delays (5.0/0.0 ns) and PDK-driver/6 fF assumptions are screening assumptions, not pad/board qualification. CMOS5L pad data unavailable \u2014 explicit limitation. All protocol-speed rows simulated at internal clock only."
+    },
+    {
+      "id": "D12-no-silicon",
+      "text": "No silicon / no FPGA: silicon measurements unavailable until hardware received and tested; Glasgow C3 owner-reserved (no project FPGA access); bring-up plan is documentation only."
+    },
+    {
+      "id": "D13-g3-cd",
+      "text": "G3 owner acceptance + CD-1/CD-2 sign-off not evidenced locally (owner-only item; carried)."
+    },
+    {
+      "id": "D14-b17-scope",
+      "text": "B17 screening scope (reference-only): B17 phys-01 was a checkpoint, not a release sign-off (no pad timing, no gate-level mapped behavior, not the full mandatory submission evidence set) \u2014 and is reference-only per owner decision D-20261213."
+    },
+    {
+      "id": "D15-flow-warning",
+      "text": "One recorded flow warning in phys-d07v2-01: ORD-0039 (1 input pin without antenna-gate information; flow__warnings__count = 1). No check failed; disclosed for completeness."
+    },
+    {
+      "id": "D16-tool-version-gap",
+      "text": "Tool-version capture gap: OpenROAD and KLayout version banners not found at step-log heads; identity bound to the pinned LibreLane image digest. Yosys/Magic/Netgen/iverilog verified from logs."
+    }
+  ],
+  "unresolved_issues": [
+    {
+      "id": "U1",
+      "text": "G6.07 review: actual recorded human reviewer identity + disposition (REQ-026) \u2014 owner/coordinator action",
+      "status": "open"
+    },
+    {
+      "id": "U2",
+      "text": "D07-v2 re-freeze as a new baseline tag \u2014 separate owner action after G6.07",
+      "status": "open"
+    },
+    {
+      "id": "U3",
+      "text": "G5.05 held-out qualified-negative gap (no qualified held-out image) \u2014 primary release gap; disclose at G7",
+      "status": "open"
+    },
+    {
+      "id": "U4",
+      "text": "TX16 image deferral",
+      "status": "open"
+    },
+    {
+      "id": "U5",
+      "text": "G3 owner acceptance + CD-1/CD-2 sign-off not evidenced locally",
+      "status": "open"
+    },
+    {
+      "id": "U6",
+      "text": "PDK revision string (deck hash-pinned instead)",
+      "status": "open"
+    },
+    {
+      "id": "U7",
+      "text": "Pad/board characterization + CMOS5L pad data (REQ-020)",
+      "status": "open"
+    },
+    {
+      "id": "U8",
+      "text": "Silicon measurements (hardware not received)",
+      "status": "open"
+    },
+    {
+      "id": "U9",
+      "text": "NEW (Task 1): project info.yaml is not strict YAML (unquoted \": \" in title/description) \u2014 the official precheck cannot load it as-is; the submission info.yaml must be fixed (quote the two values) before REQ-001 submission. Attempt-1 evidence preserved; fix candidate documented in the precheck evidence dir. Owner/coordinator decision on updating the frozen flow file (it is hash-pinned b836b13e... \u2014 changing it is a flow change under the change rule). ATTEMPT-2 CONFIRMATION: with the minimally-quoted copy the official precheck passes 10/10 (0 DRC violations) \u2014 the quoting fix is sufficient for the precheck; adoption for submission still requires owner/coordinator approval (flow change to hash-pinned file). Evidence: evidence/G6/g606-precheck-d07v2-2026-12-14/attempt2/.",
+      "status": "open"
+    },
+    {
+      "id": "U10",
+      "text": "Precheck attempt-2 outcome: PASS \u2014 all 10 checks PASS, exit 0, full SG13CMOS5L DRC 0 violations (332 categories). No failed check => no new unresolved submission issue from the precheck itself; the submission-blocking item remains U9 (info.yaml adoption decision).",
+      "status": "resolved-by-evidence"
+    },
+    {
+      "id": "U11",
+      "text": "Set E (GLS) evidence lives under gitignored runs/ \u2014 coordinator decision: force-add key files, retain local-only with disclosure, or relocate",
+      "status": "open"
+    },
+    {
+      "id": "U12",
+      "text": "Release commit parent_sha re-check immediately before coordinator commit (main moved 32b41f7 -> 91af89a during assembly). RESOLVED at release-commit time: git rev-parse main = 840b596329dbc5280d3b1379eed9a8680b91d661; release_commit.parent_sha updated accordingly",
+      "status": "resolved"
+    },
+    {
+      "id": "U13",
+      "text": "Pre-existing sidecar staleness in referenced frozen records: G4.06 manifest.sha256 PROGRESS.md entry incorrect even at its commit; G4.07 manifest.sha256 review-record.md is a draft-time snapshot superseded by gate-close commits. Freeze content referenced, not modified; no action taken (append-only discipline).",
+      "status": "disclosed"
+    }
+  ],
+  "change_control": {
+    "hashes_resolved": "every release artifact listed with full sha256; all cited hashes recomputed read-only 2026-12-14 (verification-log.json); no placeholder hashes except the release-commit SHA (chicken-and-egg)",
+    "change_record": "release input set changed B17 -> D07-v2 by owner decision D-20261213-gap2-disposition-A (2026-12-13). G6.02 rerun as phys-d07v2-01 (complete); G6.03 3-corner STA rerun PASS; G6.04 physical checks rerun PASS; G6.05 GLS executed on D07-v2 netlist with disclosed limitations. B17 phys-01 results preserved, NOT reused (no combined result sets).",
+    "no_reuse_after_invalidating_change": "no B17 screening report is cited as D07-v2 signoff anywhere in this manifest",
+    "standing_change_rule": "any post-freeze hardware/flow change invalidates affected held-out evidence: preserve attempt, re-freeze, new post-freeze case decision; scoped waivers need evidence/risk/expiry + owner approval; never for mandatory checks. A D07-v2 RTL change would invalidate phys-d07v2-01 evidence and require re-run before G7.",
+    "refreeze_status": "D07-v2 is NOT a new baseline tag; re-freeze is a separate owner action after G6.07"
+  },
+  "provenance_review": {
+    "freeze_of_record": "evidence/G4/g407-freeze-20261118/ (referenced, not modified; sidecar finding U13 disclosed)",
+    "stage_evidence": "G6.01 delta (evidence/tracking/g601-d07v2-constraint-delta-2026-12-12/); G6.02/G6.03/G6.04 run evidence (evidence/G6/g6-d07v2-run-20261213/ + run dir binding); G6.05 GLS (runs/gls-d07v2-20261214/attempt1 local + decision record evidence/tracking/g605-gls-disposition-2026-12-14/); Task 1 precheck (evidence/G6/g606-precheck-d07v2-2026-12-14/)",
+    "reviewer": "PENDING \u2014 to be filled by the G6.07 human release review",
+    "disposition": "PENDING-G6.07",
+    "review_date": "pending",
+    "self_review_limitation": "This manifest was assembled by an AI documentation worker (session 01a26d68...). It is a preparation, not a review. G6.07 must record an actual human reviewer identity and disposition; if no independent reviewer is available, the self-review label and its limits must be recorded explicitly (REQ-026). AI must not be recorded as, or impersonate, a human reviewer.",
+    "unresolved_issues": "see unresolved_issues (re-check against live Notion at review time)"
+  },
+  "verification": {
+    "procedure": "draft \u00a711 + task instruction: re-verify (do not trust) every carried hash at fill time; sha256sum -c sidecar over every in-repo Set entry file + release-manifest.json",
+    "re_verification_2026_12_14": {
+      "A_sources_vs_post_pins_d07v2": "7/7 MATCH",
+      "B_installed_image_src_vs_post_pins": "7/7 MATCH",
+      "C_run_artifacts_vs_run_artifacts_json": "15/15 MATCH (sha256 + size)",
+      "C_unpinned_final_assembly_hashes": "4 recorded (gds/lef/sdc/vh)",
+      "E_flow_files_vs_g407_freeze_manifest": "5/5 MATCH (g406 tree copies also still match)",
+      "F_tt_deck_vs_freeze_inventory": "21/21 MATCH",
+      "S12.3_draft_time_setC_B17_phys01": "13/13 reproduced against the surviving B17 tree; 1 draft truncated-suffix transcription typo (LEF \"ade01\" vs actual \"ede01\") \u2014 full value confirmed by two independent repo records",
+      "E_gls_set_files": "3/3 MATCH (cell models + harness tb); GLS netlist/SDF bindings consistent with run-artifacts.json",
+      "set_G_program_files": "45/45 referenced files present in-repo",
+      "detail": "verification-log.json (this directory)"
+    },
+    "sidecar": "release-manifest.json.sha256 (this directory) \u2014 '<hex>  <file>' lines, repo-relative paths from repo root, covering every file in the _worker-state.json sidecar_groups (manifest_of_record_dir, markdown_dir, set_A_sources, g6_run_launch_evidence, set_F_constraint_delta, set_G_programs) that exists in-repo; checked with sha256sum -c in the repo root at finalization",
+    "sidecar_check_result": "ALL-OK (166/166 files) at 2026-12-14T14:27:30+00:00 (pre-finalization snapshot; sidecar_check snapshot rc=0). Authoritative final check: sidecar regenerated after this JSON edit, then `sha256sum -c` re-run in repo root \u2014 full output captured in sidecar-check-output.txt (this directory; intentionally outside the sidecar to avoid a self-hash cycle)."
+  },
+  "non_claims": [
+    "The release commit does not exist. No commit was made by this task; no hash of a release commit is claimed (placeholders only).",
+    "No gate/status change: G6.06 remains pending coordinator commit; G6.07 is the review. No tag, no freeze, no acceptance.",
+    "No publication, no remote push (owner-authorized separately; repository stays private).",
+    "No Notion writes by this task (paired entry is the coordinator's per the owner rule).",
+    "The physical run tree was not modified; all precheck inputs are byte-verified copies.",
+    "No SDF-annotated simulation verdict is claimed anywhere (no SDF-capable simulator on this machine).",
+    "No measured quantity exists in this release."
+  ],
+  "precheck": {
+    "status": "COMPLETE \u2014 attempt 2 PASS (all 10 checks, exit 0); attempt 1 FAIL (U9 info.yaml YAML-load defect) preserved as finding",
+    "tool": "Tiny Tapeout precheck.py (pinned chipsim support tree, cache 0bb747d5...) + klayout CLI in pinned LibreLane image ghcr.io/librelane/librelane@sha256:d109140b... (KLayout 0.30.9); yowasp-yosys 0.63 syntax check; same invocation chipsim uses (scripts/tinytapeout_precheck.py::run_precheck)",
+    "run_date": "2026-12-14",
+    "attempt1": {
+      "result": "FAIL_BLOCKED",
+      "detail": "exit 1 before any check; yaml.scanner.ScannerError at precheck.py:448 on project info.yaml (b836b13e...): unquoted ': ' in project.title/description; no results.xml produced. Real REQ-001 submission-readiness defect = U9.",
+      "evidence": "evidence/G6/g606-precheck-d07v2-2026-12-14/attempt1/ (precheck.log traceback, attempt-notes.md)"
+    },
+    "attempt2": {
+      "result": "PASS",
+      "exit_code": 0,
+      "checks": {
+        "KLayout pin label overlapping drawing": "PASS",
+        "KLayout SG13CMOS5L DRC": "PASS (332 rule categories, 0 violations, 4982.02 s)",
+        "KLayout zero area": "PASS",
+        "KLayout Checks (top name/forbidden layers/prBoundary)": "PASS",
+        "Pin check": "PASS",
+        "Boundary check": "PASS",
+        "Layer check": "PASS",
+        "Cell name check": "PASS",
+        "Analog pin check": "PASS (no-op, analog_pins=0)",
+        "Verilog syntax check": "PASS (yowasp-yosys 0.63)"
+      },
+      "counts": "10/10 PASS; 0 failed checks; full DRC violations = 0",
+      "info_yaml_context": "U9 context: attempt2 ran with the minimally-quoted COPY of info.yaml (9bf43572...; title/description double-quoted, inner text byte-preserved, 2-line diff). Frozen original b836b13e... NOT modified; physical run tree read-only. This is a diagnostic of what a REQ-001 submission would do after adopting the U9 fix; adoption is an owner-delegated flow-change decision (U9), not taken here.",
+      "evidence": "evidence/G6/g606-precheck-d07v2-2026-12-14/attempt2/ (tt/precheck/reports/results.xml + results.md, precheck.log EXIT_CODE=0, attempt-notes.md, input-manifest.json)"
+    },
+    "report": "evidence/G6/g606-precheck-d07v2-2026-12-14/precheck-report.md (\u00a76 attempt2 results, \u00a77 verdict: PASS with U9 condition)"
+  }
+}

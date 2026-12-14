@@ -1,0 +1,11 @@
+#!/usr/bin/env python3
+# klayout CLI shim: routes klayout invocations into the pinned LibreLane image,
+# mirroring chipsim scripts/tinytapeout_precheck.py (run_precheck).
+import os, sys
+os.execvp('docker', ['docker', 'run', '--rm', '--user', '1000:1000',
+    '-v', '/home/dev/protocol-emulator-asic-qwen/evidence/G6/g606-precheck-d07v2-2026-12-14/attempt1:/home/dev/protocol-emulator-asic-qwen/evidence/G6/g606-precheck-d07v2-2026-12-14/attempt1',
+    '-v', '/home/dev/.cache/chipsim/manufacturing/0bb747d594079d6c104c8407a8fc3c4624d527e6e3b76267959cf11c688b991e/pdk:/home/dev/.cache/chipsim/manufacturing/0bb747d594079d6c104c8407a8fc3c4624d527e6e3b76267959cf11c688b991e/pdk:ro',
+    '-e', 'PDK_ROOT=/home/dev/.cache/chipsim/manufacturing/0bb747d594079d6c104c8407a8fc3c4624d527e6e3b76267959cf11c688b991e/pdk',
+    '-w', '/home/dev/protocol-emulator-asic-qwen/evidence/G6/g606-precheck-d07v2-2026-12-14/attempt1/tt/precheck',
+    '--entrypoint', 'klayout',
+    'ghcr.io/librelane/librelane@sha256:d109140b8f17fc54f4fca998beb8124f4949404ec52e339eebd2250854a18b5a'] + sys.argv[1:])

@@ -1,0 +1,51 @@
+INFO: PDK_ROOT: /home/dev/.cache/chipsim/manufacturing/0bb747d594079d6c104c8407a8fc3c4624d527e6e3b76267959cf11c688b991e/pdk
+INFO: Tech: ihp-sg13cmos5l
+Traceback (most recent call last):
+  File "/home/dev/protocol-emulator-asic-qwen/evidence/G6/g606-precheck-d07v2-2026-12-14/attempt1/tt/precheck/precheck.py", line 626, in <module>
+    main()
+  File "/home/dev/protocol-emulator-asic-qwen/evidence/G6/g606-precheck-d07v2-2026-12-14/attempt1/tt/precheck/precheck.py", line 448, in main
+    yaml_data = yaml.safe_load(open(yaml_file))
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/dev/.cache/chipsim/manufacturing/0bb747d594079d6c104c8407a8fc3c4624d527e6e3b76267959cf11c688b991e/precheck-venv/lib/python3.12/site-packages/yaml/__init__.py", line 125, in safe_load
+    return load(stream, SafeLoader)
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/dev/.cache/chipsim/manufacturing/0bb747d594079d6c104c8407a8fc3c4624d527e6e3b76267959cf11c688b991e/precheck-venv/lib/python3.12/site-packages/yaml/__init__.py", line 81, in load
+    return loader.get_single_data()
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/dev/.cache/chipsim/manufacturing/0bb747d594079d6c104c8407a8fc3c4624d527e6e3b76267959cf11c688b991e/precheck-venv/lib/python3.12/site-packages/yaml/constructor.py", line 49, in get_single_data
+    node = self.get_single_node()
+           ^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/dev/.cache/chipsim/manufacturing/0bb747d594079d6c104c8407a8fc3c4624d527e6e3b76267959cf11c688b991e/precheck-venv/lib/python3.12/site-packages/yaml/composer.py", line 36, in get_single_node
+    document = self.compose_document()
+               ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/dev/.cache/chipsim/manufacturing/0bb747d594079d6c104c8407a8fc3c4624d527e6e3b76267959cf11c688b991e/precheck-venv/lib/python3.12/site-packages/yaml/composer.py", line 55, in compose_document
+    node = self.compose_node(None, None)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/dev/.cache/chipsim/manufacturing/0bb747d594079d6c104c8407a8fc3c4624d527e6e3b76267959cf11c688b991e/precheck-venv/lib/python3.12/site-packages/yaml/composer.py", line 84, in compose_node
+    node = self.compose_mapping_node(anchor)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/dev/.cache/chipsim/manufacturing/0bb747d594079d6c104c8407a8fc3c4624d527e6e3b76267959cf11c688b991e/precheck-venv/lib/python3.12/site-packages/yaml/composer.py", line 133, in compose_mapping_node
+    item_value = self.compose_node(node, item_key)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/dev/.cache/chipsim/manufacturing/0bb747d594079d6c104c8407a8fc3c4624d527e6e3b76267959cf11c688b991e/precheck-venv/lib/python3.12/site-packages/yaml/composer.py", line 84, in compose_node
+    node = self.compose_mapping_node(anchor)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/dev/.cache/chipsim/manufacturing/0bb747d594079d6c104c8407a8fc3c4624d527e6e3b76267959cf11c688b991e/precheck-venv/lib/python3.12/site-packages/yaml/composer.py", line 127, in compose_mapping_node
+    while not self.check_event(MappingEndEvent):
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/dev/.cache/chipsim/manufacturing/0bb747d594079d6c104c8407a8fc3c4624d527e6e3b76267959cf11c688b991e/precheck-venv/lib/python3.12/site-packages/yaml/parser.py", line 98, in check_event
+    self.current_event = self.state()
+                         ^^^^^^^^^^^^
+  File "/home/dev/.cache/chipsim/manufacturing/0bb747d594079d6c104c8407a8fc3c4624d527e6e3b76267959cf11c688b991e/precheck-venv/lib/python3.12/site-packages/yaml/parser.py", line 428, in parse_block_mapping_key
+    if self.check_token(KeyToken):
+       ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/dev/.cache/chipsim/manufacturing/0bb747d594079d6c104c8407a8fc3c4624d527e6e3b76267959cf11c688b991e/precheck-venv/lib/python3.12/site-packages/yaml/scanner.py", line 116, in check_token
+    self.fetch_more_tokens()
+  File "/home/dev/.cache/chipsim/manufacturing/0bb747d594079d6c104c8407a8fc3c4624d527e6e3b76267959cf11c688b991e/precheck-venv/lib/python3.12/site-packages/yaml/scanner.py", line 223, in fetch_more_tokens
+    return self.fetch_value()
+           ^^^^^^^^^^^^^^^^^^
+  File "/home/dev/.cache/chipsim/manufacturing/0bb747d594079d6c104c8407a8fc3c4624d527e6e3b76267959cf11c688b991e/precheck-venv/lib/python3.12/site-packages/yaml/scanner.py", line 577, in fetch_value
+    raise ScannerError(None, None,
+yaml.scanner.ScannerError: mapping values are not allowed here
+  in "/home/dev/protocol-emulator-asic-qwen/evidence/G6/g606-precheck-d07v2-2026-12-14/attempt1/submission/info.yaml", line 2, column 25
+EXIT_CODE=1
