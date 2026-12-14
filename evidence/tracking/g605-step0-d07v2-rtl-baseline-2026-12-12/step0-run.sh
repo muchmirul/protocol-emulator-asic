@@ -157,6 +157,36 @@ doc["patches"].append({"harness": key, "file": f"{key}/tb/gen_tb_{key}.py",
 rec.write_text(json.dumps(doc, indent=1) + "\n")
 print(f"LEN parser patched: {key} ({pre[:12]} -> {post[:12]})")
 PY
+  # STEP0-G404-CHECKLEN (owner continuation goal 2026-12-14): the g404 checker
+  # hardcoded the B17 status-frame LEN==16 convention. D07-v2 spec-correct LEN
+  # includes STATUS (G1.03 sec.4), so the STATUS result count is LEN-1. Verify the
+  # result count (=16) instead of the raw LEN byte. Staged-copy only; frozen trees
+  # untouched. Skips harnesses without this check (only g404 carries it).
+  python3 - "$dst/tb" "$PATCHREC" "$key" <<'PY'
+import sys, json, hashlib, pathlib
+tb = pathlib.Path(sys.argv[1]); rec = pathlib.Path(sys.argv[2]); key = sys.argv[3]
+chk = tb / f"check_{key}.py"
+if not chk.exists():
+    sys.exit(0)
+t = chk.read_text()
+old = 'if fr["len"] != 16:'
+if old not in t:
+    print(f"status-len check absent in {chk.name} (skip)")
+    sys.exit(0)
+new = 'if fr["len"] - 1 != 16:'
+oldmsg = "result length={fr['len']} expected=16"
+newmsg = "result length={fr['len']-1} expected=16"
+pre = hashlib.sha256(t.encode()).hexdigest()
+t = t.replace(old, new).replace(oldmsg, newmsg)
+chk.write_text(t)
+post = hashlib.sha256(chk.read_bytes()).hexdigest()
+doc = json.loads(rec.read_text())
+doc["patches"].append({"harness": key, "file": f"{key}/tb/check_{key}.py",
+  "kind": "step0-g404-checklen", "repls": [[old, new], [oldmsg, newmsg]],
+  "pre_sha256": pre, "post_sha256": post})
+rec.write_text(json.dumps(doc, indent=1) + "\n")
+print(f"status-len check patched: {key} ({pre[:12]} -> {post[:12]})")
+PY
 done
 
 if [[ $DRY == 1 ]]; then
