@@ -5839,3 +5839,15 @@ No harness adaptation, no gate change, no physical re-run performed. Physical ru
 - Approval asks (U9 info.yaml adoption + G6.07 release review) routed to
   owner-delegated session 01a2735b-bca1-72c3-bd1a-1524454cd727 per the
   2026-12-14 owner instruction; receipt recorded when sent.
+
+
+## 2026-12-14 — Approval asks prepared; delegated session unreachable (limitation recorded)
+
+- The U9 info.yaml adoption + G6.07 release-review approval asks (see
+  evidence/tracking/g606-g607-approval-ask-2026-12-14/request.md) could not
+  be delivered: agent_message.send to the owner-delegated session
+  01a2735b-bca1-72c3-bd1a-1524454cd727 failed ("No sibling matches"; roster
+  shows isSessionActive=False, attachedClients=0). The same target received
+  an earlier notice today (agentmsg_12b35424), so it became inactive since.
+- Request preserved for reconciliation; limitation reported to owner with
+  fallback options. No approval inferred; U9 not adopted; G6.07 not started.
