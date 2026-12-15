@@ -666,3 +666,20 @@ drift of the living decision record is expected, not corruption. No other
 sidecar-covered file drifted at HEAD. Canonical validation remains: the
 sidecar validates the release revision from its own commit (as the v1.4
 receipt e0bcd62c and the advisor's independent checks did).
+
+
+### D-20261215-handoff-index-advisor-verified (append-only note)
+
+- Event: after the human review handoff INDEX commit 6b8adaac
+  (evidence/tracking/g7-human-review-handoff-2026-12-15/INDEX.md,
+  sha256 e7923e17...), the advisor session independently verified the
+  commit and the reported sha from its own transcript (message: "Verified:
+  the handoff INDEX.md is at commit 6b8adaac, and its SHA-256 matches the
+  reported e7923e17...").
+- Significance: the handoff organizer is acknowledged by the delegated
+  advisor; the placeholder-commit reference in the original note
+  (287f25e...) was disregarded per the sent correction. No decision,
+  approval, gate, or grant changed. This note records an observed
+  verification, not a review of the INDEX contents by the advisor.
+- Recorded by coordinator session 01a26d68, 2026-12-15, alongside the
+  session-events backfill commit e951f0fc.
