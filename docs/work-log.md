@@ -6980,3 +6980,29 @@ monitoring — web rechecked repeatedly 2026-12-15 with form still not posted,
 owner-only items, Notion sync). Repo clean at ff94cf29 + this commit; no new
 harness events; advisor idle with the sync acknowledged; no engineering
 state changed.
+
+
+## 2026-12-15 — G7.05 web sweep: newer post found + assessed (no impact); sign-up form identified
+
+Broader web check beyond the two known pages (websearch API unavailable — no
+Serper key; used direct fetches):
+- Scanned the Jane Street blog index: found a NEWER post than the challenge
+  announcement — "Results from the ASIC puzzle" (2026-10-02,
+  blog.janestreet.com/asic-puzzle-results/). Assessed in full: it reports
+  results of the EARLIER reverse-engineering puzzle (chip handed as GDS,
+  revealed to be an 11x11 Star Battle "Two Not Touch" hardware checker,
+  SKY130, ~400 submissions). Keyword scan: zero hits for deadline /
+  submission form / protocol-emulator rule changes; the single
+  "competition" mention is a cross-promotion back to our challenge.
+  NO impact on our submission status; no rule/timeline change.
+- The challenge post's Google-Forms link resolves to "Jane Street ASIC
+  Competition Sign-Up" (docs.google.com/forms/d/e/
+  1FAIpQLSeF7fq756MegxZRQxotBwUJYZx-cL9MrGjxV0z4uD_J0sADxQ/viewform) —
+  the optional updates-only sign-up intentionally skipped per the standing
+  decision. It is NOT the final submission form, which remains unpublished
+  ("We'll add a final submission form to this page closer to the deadline").
+  Record clarified: sign-up form (exists, optional, skipped) vs final
+  submission form (not yet posted; G7.05 monitoring continues).
+- No new harness events; advisor idle with the tracker sync acknowledged;
+  repo clean at e76368d1 before this entry. No engineering state, gate,
+  grant, job, or schedule change.
