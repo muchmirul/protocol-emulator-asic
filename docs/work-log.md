@@ -6672,3 +6672,44 @@ routing).
   settle>2 distinguished from future drivers; option-(a) heading "Hold;
   retain the evidence for human review"); focused diff requested for the
   advisor's read-only confirmation.
+
+
+## 2026-12-15 — Sanitized public-candidate package ASSEMBLED + verified (local staging; not published)
+
+- Candidate dir /home/dev/js-challenge-public-candidate-20261215/ (OUTSIDE the
+  dev repo; not a git repo; structure preserved): 278 files ~58.5 MB = 273
+  copied payload + 5 package-local records (NOTICE, PACKAGE-NOTES.md,
+  SCRUB-MAPPING.md, INVENTORY.csv 276 rows, MANIFEST.sha256 277 entries
+  sha 79ae2d2f...12476). Worker sanitized-pkg-asm sub-a1d64081.
+- Copy/hash verification: 273/273 copied; 237 verbatim hash-of-record OK; 32
+  verified-then-scrubbed; 4 no-sha-record documented (3 dependency files —
+  Packet C textual pins 9/9 + 77 lock pkgs; g404/manifest.sha256 self-hash);
+  ZERO mismatches. A1.15 netlist+LEF carried once inside A1.19 attempt2
+  copies (pins 164f1be2.../04d2fec3... verified); A1.17 deck 21/21 vs freeze
+  inventory; A1.13 45/45 vs G4.07 freeze; Set E 30/30 + bundled 29/29
+  pre-scrub. GDS independently re-verified by coordinator: 8bcce75f...dbc36,
+  40,411,592 B MATCH.
+- Scrubs: 32 sanitized variants per Packet E §3; mapping w/ original+post-
+  scrub sha256; all 76 JSONs re-validated; dev-repo originals UNCHANGED.
+- Coordinator privacy re-scan (independent): classes Notion-URLs / /home
+  paths / agentmsg / UUIDs / muchmirul / keys = ZERO hits; emails = exactly
+  6 public tool-banner attributions (claire@yosyshq.com x1, steve@icarus.com
+  x5 — Yosys/Icarus version banners, retained w/ disposition); chipsim =
+  benign tool-name mentions + [local-path]-scrubbed cache paths (coordinator
+  count 17 files vs worker's 16 — minor count discrepancy noted, likely the
+  package-local records; retained-class dispositions stand).
+- REPORT: evidence/tracking/g7-sanitized-package-asm-2026-12-15/REPORT.md
+  (14,523 B, sha256 e25854a2...f79196) — committed here; the only repo-side
+  artifact.
+- GAPS recorded (REPORT §6): A1.21 AI-use disclosure NOT included (Packet D
+  approved for internal packet only; final entrant statement owner-pending);
+  tt/requirements.txt not copyable (tt submodule empty); g501-*/g504
+  per-WP harnesses NOT copied (allowlist cites them but hash-of-record covers
+  none — default-deny applied; reviewer disposition needed); g404 subset
+  scope documented; runtime/ + verification-log.json not in rows; Set B
+  historical info.yaml not shipped (quoted variant is the release info.yaml);
+  dangling pointers in external-artifacts public variant noted; bundled
+  manifests intentionally mismatch scrubbed files by design.
+- GATES: publication NOT authorized; human release review PENDING (reviewer
+  unassigned); candidate dir = local staging artifact, not a repo; dev repo
+  private. Nothing pushed/published/submitted.
