@@ -6900,3 +6900,38 @@ routing).
 - This is independent preparation while the human gate stays open, per
   D-20261215-owner-delegation-to-advisor ("otherwise leave that specific
   gate open and continue independent prep").
+
+
+## 2026-12-15 — Notion tracker drift inventory prepared (no labels changed)
+
+- Found the Engineering Work Packages database stale for most G2-G7 rows
+  (56 rows queried: Backlog 29 / Done 21 / In progress 6; G6.01-G6.07 and
+  G7.01-G7.07 all still Backlog; G2.02-G2.06 In progress; G3.x/G4.01-G4.06/
+  G5.02/G5.04 Backlog) while the repository records their actual
+  dispositions.
+- Established practice check: the project has consistently RECORDED tracker
+  drift locally without silently relabeling (G5.02 "drift recorded 915f13f,
+  not corrected" in the owner-accepted G5.07 closure record; g3-history.md
+  lists "record properties" sync as an owner decision still requested;
+  g4-history.md "UI property was not changed"). Therefore NO Notion
+  property was changed by this step.
+- Prepared evidence/tracking/g7-tracker-drift-2026-12-15/
+  TRACKER-DRIFT-INVENTORY.md (8,751 B, sha256 2a00509e...): per-row current
+  label vs evidence-backed status vs proposed label vs required authority
+  (A = advisor-approvable routine sync; O = owner-required because gate
+  acceptance/sign-off was never established). Class A: 24 rows (G2.02-G2.06,
+  G4.01-G4.03, G4.05, G4.06, G5.02-G5.04, G6.01-G6.04, G6.06, G6.07,
+  G7.01, G7.02, G7.04, G7.05->In progress, G7.06->Blocked), each with the
+  required disclosure note. Class O: G3.01-G3.07 (owner acceptance +
+  CD-1/CD-2 sign-off never established; integrity caveats travel), G4.04
+  (remains open per AGENTS.md), G6.05 (acceptance not met at gate level:
+  T1 FAIL/CASE-3 INCONCLUSIVE/T2-T6 HOLD — proposed Review, never Done),
+  G7.03 (physical-build re-invocation not performed — proposed Review).
+  G7.07 unchanged (reserved; "Not activated" if never used).
+- Evidence read for this inventory: g3-history.md, g4-history.md,
+  task-progress-inventory.json, g405/g406 PROGRESS.md, g502 review-gate.md,
+  g504 independent-review.md + disposition-analysis, g507-closure-record
+  (owner-accepted) substage table, data-source query of all 56 rows.
+- Next: route the sync proposal to the owner-delegated advisor for the
+  class-A batch; class-O rows stay untouched pending explicit owner
+  decision records. Notion Progression index receives the summary.
