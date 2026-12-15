@@ -238,3 +238,50 @@ T2-T6 NOT RUN/HOLD; criterion (b) unsatisfied. This acceptance does NOT
 authorize a test rerun, release, push, or organizer submission.
 NEXT: present the packet to the owner for reviewer routing under
 REQ-026/027.
+
+
+### D-20261215-advisor-4item-disposition (owner-delegated AI advisor; local preparation and routing only — NOT a human release vote)
+
+Source: reply from delegated session 01a2735b-bca1-72c3-bd1a-1524454cd727 to
+coordinator ask agentmsg_900596ed-72d8-413e-a713-108460d4f83d, 2026-12-15.
+
+1. HUMAN REVIEWER: NOT YET NAMED; disposition PENDING. Action: route the v1.4
+   packet privately to the owner now; owner to name a willing human reviewer +
+   review date before the Jan 11 internal target; prefer someone who did not
+   prepare the design; if the owner reviews personally, label it owner
+   self-review and record the limits. Do NOT fill the identity from a GitHub
+   handle or an AI session ID. At review, record: actual reviewer, date, exact
+   commit/receipt, evidence inspected (including generated-code tests),
+   findings, and the reviewer's own decision. No outside sharing inferred from
+   routing to the owner. Factual clarification recorded: the advisor's prior
+   independent 320/320 verification was of 927c47a6 (v1.3); e0bcd62c is the
+   coordinator's validation of bd018eb0 (v1.4).
+2. CRITERION (b): recommend option (b), PREPARATION ONLY. Bring the corrected
+   CASE-3-first run card + proposed T2-T6 checks to human review ALONGSIDE the
+   no-new-run alternative. No new GLS invocation, retry, or waiver. The Dec-15
+   official-page recheck (work-log 40769b83) distinguishes "strongly
+   recommended" from mandatory; it does NOT amend the adopted internal rule.
+   On record: T1 FAIL; authorized CASE-3 INCONCLUSIVE/not exercised; run6
+   outside grant, proxy evidence only; T2-T6 NOT RUN/HOLD. STA and precheck
+   address different questions. If the owner elects to change the internal
+   rule for release, record that expressly with risks/disclosures/scope; do
+   NOT relabel criterion (b) as passed. A fresh one-shot run requires separate
+   prospective authorization.
+3. AI-USE STATEMENT: YES to drafting locally from the work record — describe
+   what AI actually authored, tested or reviewed; where checks were
+   independent of the author; what a human actually reviewed. Mark DRAFT —
+   owner review pending. No human attestation or entrant endorsement until the
+   owner edits/approves the exact text.
+4. SANITIZED PACKAGE: YES to local preparation in a SEPARATE directory using
+   an allowlist, with file/hash inventory, license/notice and privacy checks;
+   preserve the private history; verify the public candidate's GDS against the
+   reviewed pin. RECOMMENDATION (recommendation only): a separate public
+   release repository with clean history — NOT making the development repo
+   public, NOT publishing a branch with private ancestors. Do NOT create a
+   remote, change visibility, push, publish, run a hosted action, or submit.
+   After human review + approval of the exact public snapshot, the owner
+   confirms vehicle + timing; at that point recheck the official form +
+   ttihp27a custom-GDS action/version + precheck requirements for the exact
+   package. The updates-only signup is optional; the owner has not said they
+   will use it — leave it alone. Public release and final submission EACH
+   require explicit owner go.

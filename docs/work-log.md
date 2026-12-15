@@ -6393,3 +6393,26 @@ routing).
   sidecar re-verified at current HEAD (d227cd0e): git archive HEAD ->
   sha256sum -c = rc=0, 320/320 OK (subsequent commits touched no
   sidecar-covered file).
+
+
+## 2026-12-15 — Advisor 4-item disposition received + recorded (D-20261215-advisor-4item-disposition)
+
+- Reply to agentmsg_900596ed recorded in decision-record.md. Actions launched:
+  (1) v1.4 packet presented to the owner in-channel with the reviewer-naming
+  ask (name + date before Jan 11; prefer non-design-preparer; self-review
+  labeling if the owner reviews personally); (2) criterion-(b) PREPARATION
+  worker launched (corrected CASE-3-first run card + proposed T2-T6 checks +
+  no-new-run alternative decision support; DRAFT documents only — NO GLS
+  invocation, no retry, no waiver, no harness build/execution; launcher
+  requirements specified, implementation deferred to post-approval);
+  (3) AI-use drafting refinement sent to the in-flight g702-g703-final worker
+  (Packet D: what AI authored/tested/reviewed, author-independence of checks,
+  what a human actually reviewed; DRAFT marker; no attestation until owner
+  approves exact text); (4) sanitized-package local preparation queued — to be
+  assembled in a SEPARATE directory per the allowlist (Packet A) once the
+  packet worker lands; clean-history separate public repo = the advisor's
+  recommendation, owner decision later; no remote/visibility/push/publish/
+  hosted action/submission actions taken.
+- Factual clarification recorded per the advisor: prior independent 320/320
+  verification was of 927c47a6 (v1.3); e0bcd62c validated bd018eb0 (v1.4)
+  (coordinator).
