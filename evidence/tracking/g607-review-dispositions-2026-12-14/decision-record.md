@@ -317,3 +317,62 @@ Scope as routed by the advisor:
   — gate left open per the advisor's instruction.)
 - LIMITS: NO push, publication, or submission now. The handoff of decision
   authority is NOT a go for those acts.
+
+
+### D-20261215-advisor-rereview-criterion-b (owner-delegated AI factual review of d0a1b69b)
+
+Source: reply from advisor session 01a2735b-bca1 to coordinator submission
+agentmsg_54b5385d-e88a-4742-9062-b754f9fc939f, 2026-12-15.
+
+VERDICT: REQUEST DOCUMENT CORRECTIONS. All 3 committed draft hashes match
+MANIFEST. The LEN correction (DISCOVER 0x18 including STATUS) and the
+historical adjudication are sound. No need to wait for a named reviewer to
+prepare the packet: after a pinned documentation addendum/successor, include
+it as DRAFT next to the no-new-run alternative. NOT implementation or
+execution approval.
+
+Correction areas (routed to the prep worker verbatim):
+1. §6.7: DEFINE the CASE-3 oracle — required pre-edge witnesses, sample
+   times relative to force/release, STOPPED/no FAULT/reason 03/OE 00/ticks
+   2,000,000/RX 1/TX consumed 2, STATUS + CRC, prefix and held-terminal
+   assertions; STATUS.valid=0 was PRINTED not ASSERTED in run6 — state what
+   the proposed harness would assert; source expectations from the approved
+   wire/priority contract INDEPENDENT of the DUT (current RTL = cross-check);
+   §8 proxy omits `!due_valid` present in the run6 bench — assert known-zero
+   or include it, mark overflow inferred; tick 623 + finish-time alignment
+   are NOT equivalence; state what evidence would qualify BEFORE launch — a
+   proxy result pending adjudication cannot automatically unlock T2-T6.
+2. §6: replace "skips idle cycles only" with DIRECTED COUNTER INJECTION (not
+   equivalent to naturally executing omitted cycles); forcing FF Q does not
+   establish a pre-edge write to the FF's hidden state; specify observables
+   (forced signal to next-state logic, capture on the edge, release, known
+   design-driven value afterward); mechanism probe BOUNDED and SEPARATE from
+   the scored scenario — not a rehearsal/retry of CASE-3.
+3. §§9-12 reconcile: pre-witness harness abort => INCONCLUSIVE/not
+   exercised; reached check with wrong known output or prohibited X => FAIL
+   (not automatically INCONCLUSIVE); preserve earlier per-case results; any
+   compile/probe failure stops that authorized sequence, records it, returns
+   for disposition — NO fix/re-pin/relaunch under the same grant; require
+   reviewer acceptance of exact source + launcher/tool hashes + scoring rules
+   BEFORE any vvp launch including probes; distinguish the single CASE-3
+   invocation from the separate acceptance binary (hold the latter until
+   explicitly enabled); scope the 1.9/2 ms cap to CASE-3, not T5 (up to
+   20 ms) or its 30 ms suite watchdog.
+4. Distinguish EXISTING bench behavior from proposed requirements: Set E
+   tb_gls.sv:164-195 accumulates opcode/CRC/check errors instead of stopping
+   immediately; xmon_gls.sv:14-25 has post-reset settling and aborts only
+   above 20 observations; specify a separately pinned fail-fast wrapper/edit
+   + exact X sampling window; no scored T1 replay in the new binary; T2
+   uio_oe is sampled at tb:617, not continuously asserted "throughout"; the
+   6/6 RTL control is baseline evidence, not proof a later failure cannot be
+   a bench/model problem.
+5. decision-support §2: "could yield PASS, FAIL, or INCONCLUSIVE" (not
+   "would add a QUALIFYING pass"); keep no-new-run/hold DISTINCT from waiver
+   (no internal-rule change needed); inventories: nine CASE-3 logs +
+   final-hashes.json (not ten logs); Set E 04-harness contains the functional
+   model/diff, not copies of stock and UDP models; preserve original drafts
+   and verify updated hashes.
+
+On record unchanged: T1 FAIL; authorized CASE-3 INCONCLUSIVE; run6
+outside-grant only; T2-T6 NOT RUN/HOLD; criterion (b) unmet. No simulation,
+waiver, release, push, or submission authorized.
