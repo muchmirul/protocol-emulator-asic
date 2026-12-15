@@ -6416,3 +6416,29 @@ routing).
 - Factual clarification recorded per the advisor: prior independent 320/320
   verification was of 927c47a6 (v1.3); e0bcd62c validated bd018eb0 (v1.4)
   (coordinator).
+
+
+## 2026-12-15 — Owner delegation of human decisions to the advisor session RECORDED (D-20261215-owner-delegation-to-advisor)
+
+- Direct owner instruction via the advisor session: "all human decision i
+  handover to you." Recorded verbatim in decision-record.md. Consequences:
+  delegable owner-side choices route to the advisor (attributed to the
+  owner-delegated AI advisor, not a human reviewer); the earlier in-channel
+  reviewer-naming ask to the owner is SUPERSEDED — not repeated.
+- Standing decisions (advisor): local G7 docs + sanitized clean-history
+  release package proceed; separate release repo if/when publication is
+  authorized; dev repo stays private; optional signup skipped; AI-use draft
+  goes to the advisor as delegate for factual approval (no fabricated
+  attestation); corrected CASE-3-first run card/harness submitted for
+  prospective review WITHOUT execution (no waiver/retry); criterion (b)
+  remains UNMET.
+- Human examination gate stays OPEN (reviewer unassigned; no review performed
+  by the delegation); no willing qualified human besides the owner is known —
+  gate left open, independent prep continues; owner self-review option noted
+  but not elected.
+- LIMITS: no push/publication/submission now — the delegation is not a go for
+  those acts.
+- Actions: sanitized-package assembly proceeds once the G7.02/G7.03 packet
+  worker lands (allowlist Packet A already written); Packet D AI-use draft ->
+  advisor for delegate approval when complete; criterion-(b) prep worker
+  continues (documents only).

@@ -285,3 +285,35 @@ coordinator ask agentmsg_900596ed-72d8-413e-a713-108460d4f83d, 2026-12-15.
    package. The updates-only signup is optional; the owner has not said they
    will use it — leave it alone. Public release and final submission EACH
    require explicit owner go.
+
+
+### D-20261215-owner-delegation-to-advisor (direct owner instruction via advisor session)
+
+Verbatim owner instruction (received in the delegated advisor session
+01a2735b-bca1-72c3-bd1a-1524454cd727, 2026-12-15):
+"all human decision i handover to you."
+
+Scope as routed by the advisor:
+- Delegable owner-side choices for this ASIC workflow route to the advisor
+  session; decisions are attributed to the OWNER-DELEGATED AI ADVISOR, not to
+  a human reviewer. Do not repeatedly ask the owner to choose between options
+  the advisor can decide.
+- STANDING DECISIONS (advisor): proceed with the local G7 docs and the
+  sanitized clean-history release package; use a SEPARATE release repository
+  if/when publication is authorized; keep the development repo private; skip
+  the optional interest signup; send the exact AI-use draft to the advisor
+  for factual review/approval as delegate — NOT as a fabricated first-person
+  entrant or human-review attestation; submit the corrected CASE-3-first run
+  card/harness for prospective review WITHOUT executing it — no waiver or
+  retry now; GLS criterion (b) REMAINS UNMET.
+- HUMAN EXAMINATION GATE REMAINS OPEN: actual human examination of generated
+  tests/release evidence is still required by the adopted review protocol.
+  Reviewer UNASSIGNED; NO review performed by this delegation. If a willing
+  qualified human is already available inside the project, route their
+  name/availability to the advisor for selection; no external sharing.
+  Otherwise leave the gate open and continue independent prep. (Coordinator
+  note 2026-12-15: no willing qualified human besides the owner is known;
+  the owner has delegated decisions and has not offered to examine personally
+  — gate left open per the advisor's instruction.)
+- LIMITS: NO push, publication, or submission now. The handoff of decision
+  authority is NOT a go for those acts.
