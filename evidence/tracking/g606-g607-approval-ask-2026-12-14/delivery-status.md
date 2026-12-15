@@ -13,3 +13,14 @@
   fallback options (owner answers here, or owner reactivates the delegated
   session). No approval is inferred; nothing is adopted or finalized pending
   the U9/G6.07 dispositions.
+
+
+## RETRY 2026-12-14 (later) — DELIVERED
+
+- Session 01a2735b-bca1-72c3-bd1a-1524454cd727 reachable again (new active
+  instance 7cc7d2ce74ce; attachedClients=1; activity=user).
+- Full approval request (request.md, items U9 + G6.07) DELIVERED:
+  message id agentmsg_5a65c377-7177-4969-ab83-95b728f740ff.
+- This message id is the decision-request reference; dispositions will be
+  recorded as owner-delegated citing it. Nothing is inferred or adopted in
+  the meantime; U9 not adopted; G6.07 not started.
