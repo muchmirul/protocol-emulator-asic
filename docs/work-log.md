@@ -7065,3 +7065,30 @@ work). Recorded in docs/session-events.md entry
 `ASIC-20261215-autocompaction-blocker-ask`; matching Notion event report
 appended. Post-compaction checks: HEAD 9c91da20, clean tree, advisor
 idle, no other unrecorded events. Harness/records-only.
+
+
+## 2026-12-15 — Owner instruction: pause goal pursuit in this session
+
+Owner directive (in-channel, 2026-12-15): "pause pursuing goal on this
+session". Scope: this session only. The thread goal (Jane Street ASIC
+challenge finish objective; goal.get() id `9555dbc7`, referenced as
+`02eda6ee` in earlier docs) was NOT marked complete: it is not achieved
+(no owner-verified submission exists) and goal rules forbid completing it
+merely because work stops.
+
+Effect: no further engineering or documentation work toward the goal in
+this session; automated continuation wakes are treated as no-ops (no
+checks, commits, Notion writes, or new artifacts unless the owner asks or
+a real change requiring escalation appears). The harness-side goal API
+supports only create/get/complete (probe: `goal.pause` request type not
+available), so the goal stays ACTIVE in harness state; the owner can
+pause/delete it from their side to stop continuation wakes.
+
+State at pause: HEAD 6a1f0353, clean tree, advisor idle (queuedCount 0),
+no unrecorded harness events after the 11:53Z cutoff. All agent-side work
+complete and documented (tracker sync ff94cf29; records through 6a1f0353;
+Notion Progression index synced and read-back verified). Remaining gates
+are human/external: release-review reviewer unassigned (REQ-026/027);
+owner-only entrant AI-use statement; owner-only publication vehicle and
+submission execution; official submission form not yet posted (G7.05
+monitoring); deadline 2027-01-18 23:59 AoE.

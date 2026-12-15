@@ -1,5 +1,18 @@
 # Current project context
 
+> **2026-12-15 — Owner pause instruction:** the owner directed (in-channel) to
+> pause pursuing the thread goal in this session. All agent-side work is
+> complete and documented (repo + Notion synced); the goal was NOT marked
+> complete — it is not achieved (no owner-verified submission exists) and the
+> goal rules forbid completing it merely because work stops. Automated
+> continuation wakes are to be treated as no-ops unless the owner requests
+> work or a real change requiring escalation appears. The harness-side goal
+> API supports only create/get/complete (probe: no `goal.pause` handler), so
+> the goal stays ACTIVE in harness state; the owner can pause or delete it
+> from their side to stop the continuation wakes. Details:
+> docs/work-log.md entry "Owner instruction: pause goal pursuit in this
+> session".
+
 **Current checkpoint — 2026-12-15 (late update; supersedes the earlier same-day checkpoint and the historical 2026-12-12 checkpoint below).** Goal `02eda6ee` active. AUTHORITY: the owner delegated human decisions to the advisor session `01a2735b-bca1-72c3-bd1a-1524454cd727` ("all human decision i handover to you" — `D-20261215-owner-delegation-to-advisor`, `4cb1a8ff`); delegable choices route there; decisions are attributed to the owner-delegated AI advisor, NOT a human reviewer; do not re-ask the owner for options the advisor can decide. The human examination gate (REQ-026/027) stays OPEN — reviewer UNASSIGNED; no review performed by the delegation. No push/publication/submission/run without explicit authorization.
 
 - **G6.01–G6.06 complete**: physical run `phys-d07v2-01` (§4 PASS 72/72; STA 3-corner 0 violations, worst slow 4.3313 ns; DRC 0 errors; LVS unique match; manufacturability Passed); official Tiny-TT precheck attempt2 PASS 10/10 (U9 finding fixed via adopted quoted `info.yaml` `9bf43572...`, historical pin `b836b13e...` retained, provenance in the packet); release commit `f70f42e`.
