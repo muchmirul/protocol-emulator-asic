@@ -1,0 +1,54 @@
+{
+ "run": "gls-d07v2-20261214/attempt1",
+ "date": "2026-12-14",
+ "dut": "tt_um_g3_c128_256 (D07-v2, phys-d07v2-01 final netlist)",
+ "netlist_sha256_verified": true,
+ "sdf_sha256_verified": {
+  "nom_fast_1p32V_m40C": true,
+  "nom_typ_1p20V_25C": true,
+  "nom_slow_1p08V_125C": true
+ },
+ "sim_mode": "functional zero-delay GLS (iverilog v12.0; NO SDF annotation support in iverilog/vvp)",
+ "clock_ns": 50,
+ "cell_models": "IHP sg13cmos5l PDK verilog; functional variant (delayed_* specify wires direct-connected; disclosed)",
+ "tests": {
+  "input_verification": {
+   "verdict": "PASS",
+   "detail": "netlist 7741254 B sha256 164f1be2...dd3b; 3 SDF corners match run-artifacts.json"
+  },
+  "cell_model_unit_test": {
+   "verdict": "PASS",
+   "detail": "sg13cmos5l_dfrbpq_1 reset/data/async-reset OK under functional variant"
+  },
+  "reset_idle_probe_gate": {
+   "verdict": "FAIL",
+   "detail": "after reset release uo_out[7:6] (ALERT/RUNNING) X; uio_oe X by t~1.2us"
+  },
+  "acceptance_tb_rtl_control": {
+   "verdict": "PASS",
+   "detail": "6/6 cases PASS at D07-v2 RTL, 50 ns clock (tb+expectations valid)"
+  },
+  "T1_reset_idle_contract_gls": {
+   "verdict": "FAIL",
+   "detail": "RUNNING/ALERT pins X instead of 0 (2 check errors)"
+  },
+  "T2_T3_T4_remaining_gls": {
+   "verdict": "NOT-RUN",
+   "detail": "run auto-aborted by X-escape monitor at t=1.55us per plan evidence contract"
+  },
+  "T6_family_gls": {
+   "verdict": "NOT-RUN",
+   "detail": "blocked by the same X determinism failure"
+  },
+  "SDF_subset": {
+   "verdict": "NOT-RUN",
+   "detail": "iverilog v12 cannot annotate SDF; timing closure separately covered by STA at 3 corners (G6.03)"
+  }
+ },
+ "x_root_cause": {
+  "summary": "Un-reset datapath registers (record_data[127:0] minus written bits, arg[19:0], alt_row[3:0], data_unit.running = 129 bits X at t=0) are X in RTL by design; RTL if(X) fall-through masks them. Gate-level mux cones propagate the X to uo_out[7:6] and uio_oe after reset release.",
+  "rtl_vs_gate": "RTL control 6/6 PASS vs gate-level X at pins: RTL/gate X-semantics divergence, not a tb defect.",
+  "partial_function_witness": "During framed_crc_reject the host response nibbles moved on uo_out[3:0]/rvalid (log t=1.30-1.55us): host protocol logic is partially functional at gate level."
+ },
+ "g605_disposition": "FAIL per plan X-escape contract (auto-FAIL on X/Z outside reset window). Full matrix not completed. Decision needed: X-prop analysis / design reset fix / alternative simulator with SDF+X-init support / owner acceptance."
+}

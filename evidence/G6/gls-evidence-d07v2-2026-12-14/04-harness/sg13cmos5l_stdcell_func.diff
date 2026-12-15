@@ -1,0 +1,581 @@
+--- sg13cmos5l_stdcell.v	2026-12-14 14:58:20.776228406 +0700
++++ sg13cmos5l_stdcell_func.v	2026-12-14 15:04:12.756173074 +0700
+@@ -827,15 +827,16 @@
+ 	output Q, Q_N;
+ 	input CLK, D, RESET_B;
+ 	reg notifier;
+-	wire delayed_D, delayed_RESET_B, delayed_CLK;
++	// G6.05 harness fix (disclosed): specify-driver wire decl removed; iverilog has no
++	// specify support, so cell signals are connected directly (zero-delay functional models).
+ 
+ 	// Function
+ 	wire int_fwire_IQ, int_fwire_IQN, int_fwire_r;
+ 	wire xcr_0;
+ 
+-	not (int_fwire_r, delayed_RESET_B);
++	not (int_fwire_r, RESET_B);
+ 	buf (xcr_0, 0);
+-	ihp_dff_r (int_fwire_IQ, notifier, delayed_CLK, delayed_D, int_fwire_r, xcr_0);
++	ihp_dff_r (int_fwire_IQ, notifier, CLK, D, int_fwire_r, xcr_0);
+ 	buf (Q, int_fwire_IQ);
+ 	not (int_fwire_IQN, int_fwire_IQ);
+ 	buf (Q_N, int_fwire_IQN);
+@@ -849,9 +850,9 @@
+ 		(negedge RESET_B => (Q_N :1'b0)) = (0.0,0.0);
+ 		(posedge CLK => (Q_N : D)) = (0.0,0.0);
+ 		(negedge CLK => (Q_N : D)) = (0.0,0.0);
+-		$setuphold (posedge CLK, posedge D, 0.0, 0.0, notifier,,, delayed_CLK, delayed_D);
+-		$setuphold (posedge CLK, negedge D, 0.0, 0.0, notifier,,, delayed_CLK, delayed_D);
+-		$recrem (posedge RESET_B, posedge CLK, 0.0, 0.0, notifier,,, delayed_RESET_B, delayed_CLK);
++		$setuphold (posedge CLK, posedge D, 0.0, 0.0, notifier,,, CLK, D);
++		$setuphold (posedge CLK, negedge D, 0.0, 0.0, notifier,,, CLK, D);
++		$recrem (posedge RESET_B, posedge CLK, 0.0, 0.0, notifier,,, RESET_B, CLK);
+ 		$width (negedge RESET_B, 0.0, 0, notifier);
+ 		$width (posedge CLK, 0.0, 0, notifier);
+ 		$width (negedge CLK, 0.0, 0, notifier);
+@@ -874,15 +875,16 @@
+ 	output Q, Q_N;
+ 	input CLK, D, RESET_B;
+ 	reg notifier;
+-	wire delayed_D, delayed_RESET_B, delayed_CLK;
++	// G6.05 harness fix (disclosed): specify-driver wire decl removed; iverilog has no
++	// specify support, so cell signals are connected directly (zero-delay functional models).
+ 
+ 	// Function
+ 	wire int_fwire_IQ, int_fwire_IQN, int_fwire_r;
+ 	wire xcr_0;
+ 
+-	not (int_fwire_r, delayed_RESET_B);
++	not (int_fwire_r, RESET_B);
+ 	buf (xcr_0, 0);
+-	ihp_dff_r (int_fwire_IQ, notifier, delayed_CLK, delayed_D, int_fwire_r, xcr_0);
++	ihp_dff_r (int_fwire_IQ, notifier, CLK, D, int_fwire_r, xcr_0);
+ 	buf (Q, int_fwire_IQ);
+ 	not (int_fwire_IQN, int_fwire_IQ);
+ 	buf (Q_N, int_fwire_IQN);
+@@ -896,9 +898,9 @@
+ 		(negedge RESET_B => (Q_N :1'b0)) = (0.0,0.0);
+ 		(posedge CLK => (Q_N : D)) = (0.0,0.0);
+ 		(negedge CLK => (Q_N : D)) = (0.0,0.0);
+-		$setuphold (posedge CLK, posedge D, 0.0, 0.0, notifier,,, delayed_CLK, delayed_D);
+-		$setuphold (posedge CLK, negedge D, 0.0, 0.0, notifier,,, delayed_CLK, delayed_D);
+-		$recrem (posedge RESET_B, posedge CLK, 0.0, 0.0, notifier,,, delayed_RESET_B, delayed_CLK);
++		$setuphold (posedge CLK, posedge D, 0.0, 0.0, notifier,,, CLK, D);
++		$setuphold (posedge CLK, negedge D, 0.0, 0.0, notifier,,, CLK, D);
++		$recrem (posedge RESET_B, posedge CLK, 0.0, 0.0, notifier,,, RESET_B, CLK);
+ 		$width (negedge RESET_B, 0.0, 0, notifier);
+ 		$width (posedge CLK, 0.0, 0, notifier);
+ 		$width (negedge CLK, 0.0, 0, notifier);
+@@ -921,14 +923,15 @@
+ 	output Q;
+ 	input CLK, D, RESET_B;
+ 	reg notifier;
+-	wire delayed_D, delayed_RESET_B, delayed_CLK;
++	// G6.05 harness fix (disclosed): specify-driver wire decl removed; iverilog has no
++	// specify support, so cell signals are connected directly (zero-delay functional models).
+ 
+ 	// Function
+ 	wire int_fwire_IQ, int_fwire_r, xcr_0;
+ 
+-	not (int_fwire_r, delayed_RESET_B);
++	not (int_fwire_r, RESET_B);
+ 	buf (xcr_0, 0);
+-	ihp_dff_r (int_fwire_IQ, notifier, delayed_CLK, delayed_D, int_fwire_r, xcr_0);
++	ihp_dff_r (int_fwire_IQ, notifier, CLK, D, int_fwire_r, xcr_0);
+ 	buf (Q, int_fwire_IQ);
+ 
+         // Timing
+@@ -937,9 +940,9 @@
+ 		(negedge RESET_B => (Q :1'b0)) = (0.0,0.0);
+ 		(posedge CLK => (Q : D)) = (0.0,0.0);
+ 		(negedge CLK => (Q : D)) = (0.0,0.0);
+-		$setuphold (posedge CLK, posedge D, 0.0, 0.0, notifier,,, delayed_CLK, delayed_D);
+-		$setuphold (posedge CLK, negedge D, 0.0, 0.0, notifier,,, delayed_CLK, delayed_D);
+-		$recrem (posedge RESET_B, posedge CLK, 0.0, 0.0, notifier,,, delayed_RESET_B, delayed_CLK);
++		$setuphold (posedge CLK, posedge D, 0.0, 0.0, notifier,,, CLK, D);
++		$setuphold (posedge CLK, negedge D, 0.0, 0.0, notifier,,, CLK, D);
++		$recrem (posedge RESET_B, posedge CLK, 0.0, 0.0, notifier,,, RESET_B, CLK);
+ 		$width (negedge RESET_B, 0.0, 0, notifier);
+ 		$width (posedge CLK, 0.0, 0, notifier);
+ 		$width (negedge CLK, 0.0, 0, notifier);
+@@ -962,14 +965,15 @@
+ 	output Q;
+ 	input CLK, D, RESET_B;
+ 	reg notifier;
+-	wire delayed_D, delayed_RESET_B, delayed_CLK;
++	// G6.05 harness fix (disclosed): specify-driver wire decl removed; iverilog has no
++	// specify support, so cell signals are connected directly (zero-delay functional models).
+ 
+ 	// Function
+ 	wire int_fwire_IQ, int_fwire_r, xcr_0;
+ 
+-	not (int_fwire_r, delayed_RESET_B);
++	not (int_fwire_r, RESET_B);
+ 	buf (xcr_0, 0);
+-	ihp_dff_r (int_fwire_IQ, notifier, delayed_CLK, delayed_D, int_fwire_r, xcr_0);
++	ihp_dff_r (int_fwire_IQ, notifier, CLK, D, int_fwire_r, xcr_0);
+ 	buf (Q, int_fwire_IQ);
+ 
+         // Timing
+@@ -978,9 +982,9 @@
+ 		(negedge RESET_B => (Q :1'b0)) = (0.0,0.0);
+ 		(posedge CLK => (Q : D)) = (0.0,0.0);
+ 		(negedge CLK => (Q : D)) = (0.0,0.0);
+-		$setuphold (posedge CLK, posedge D, 0.0, 0.0, notifier,,, delayed_CLK, delayed_D);
+-		$setuphold (posedge CLK, negedge D, 0.0, 0.0, notifier,,, delayed_CLK, delayed_D);
+-		$recrem (posedge RESET_B, posedge CLK, 0.0, 0.0, notifier,,, delayed_RESET_B, delayed_CLK);
++		$setuphold (posedge CLK, posedge D, 0.0, 0.0, notifier,,, CLK, D);
++		$setuphold (posedge CLK, negedge D, 0.0, 0.0, notifier,,, CLK, D);
++		$recrem (posedge RESET_B, posedge CLK, 0.0, 0.0, notifier,,, RESET_B, CLK);
+ 		$width (negedge RESET_B, 0.0, 0, notifier);
+ 		$width (posedge CLK, 0.0, 0, notifier);
+ 		$width (negedge CLK, 0.0, 0, notifier);
+@@ -1003,13 +1007,14 @@
+ 	output Q;
+ 	input D, GATE;
+ 	reg notifier;
+-	wire delayed_D, delayed_GATE;
++	// G6.05 harness fix (disclosed): specify-driver wire decl removed; iverilog has no
++	// specify support, so cell signals are connected directly (zero-delay functional models).
+ 
+ 	// Function
+ 
+ 	wire int_fwire_IQ;
+ 
+-	ihp_latch (int_fwire_IQ, notifier, delayed_GATE, delayed_D);
++	ihp_latch (int_fwire_IQ, notifier, GATE, D);
+ 	buf (Q, int_fwire_IQ);
+ 
+         // Timing
+@@ -1019,8 +1024,8 @@
+ 		(negedge D => (Q : D)) = (0.0,0.0);
+ 		(posedge GATE => (Q : D)) = (0.0,0.0);
+ 		(negedge GATE => (Q : D)) = (0.0,0.0);
+-		$setuphold (negedge GATE, posedge D, 0.0, 0.0, notifier,,, delayed_GATE, delayed_D);
+-		$setuphold (negedge GATE, negedge D, 0.0, 0.0, notifier,,, delayed_GATE, delayed_D);
++		$setuphold (negedge GATE, posedge D, 0.0, 0.0, notifier,,, GATE, D);
++		$setuphold (negedge GATE, negedge D, 0.0, 0.0, notifier,,, GATE, D);
+ 		$width (posedge GATE, 0.0, 0, notifier);
+ 	endspecify
+ 
+@@ -1041,14 +1046,15 @@
+ 	output Q, Q_N;
+ 	input D, GATE, RESET_B;
+ 	reg notifier;
+-	wire delayed_D, delayed_RESET_B, delayed_GATE;
++	// G6.05 harness fix (disclosed): specify-driver wire decl removed; iverilog has no
++	// specify support, so cell signals are connected directly (zero-delay functional models).
+ 
+ 	// Function
+ 
+ 	wire int_fwire_IQ, int_fwire_IQN, int_fwire_r;
+ 
+-	not (int_fwire_r, delayed_RESET_B);
+-	ihp_latch_r (int_fwire_IQ, notifier, delayed_GATE, delayed_D, int_fwire_r);
++	not (int_fwire_r, RESET_B);
++	ihp_latch_r (int_fwire_IQ, notifier, GATE, D, int_fwire_r);
+ 	buf (Q, int_fwire_IQ);
+ 	not (int_fwire_IQN, int_fwire_IQ);
+ 	buf (Q_N, int_fwire_IQN);
+@@ -1066,9 +1072,9 @@
+ 		(negedge RESET_B => (Q_N :1'b0)) = (0.0,0.0);
+ 		(posedge GATE => (Q_N : D)) = (0.0,0.0);
+ 		(negedge GATE => (Q_N : D)) = (0.0,0.0);
+-		$setuphold (negedge GATE, posedge D, 0.0, 0.0, notifier,,, delayed_GATE, delayed_D);
+-		$setuphold (negedge GATE, negedge D, 0.0, 0.0, notifier,,, delayed_GATE, delayed_D);
+-		$recrem (posedge RESET_B, negedge GATE, 0.0, 0.0, notifier,,, delayed_RESET_B, delayed_GATE);
++		$setuphold (negedge GATE, posedge D, 0.0, 0.0, notifier,,, GATE, D);
++		$setuphold (negedge GATE, negedge D, 0.0, 0.0, notifier,,, GATE, D);
++		$recrem (posedge RESET_B, negedge GATE, 0.0, 0.0, notifier,,, RESET_B, GATE);
+ 		$width (negedge RESET_B, 0.0, 0, notifier);
+ 		$width (posedge GATE, 0.0, 0, notifier);
+ 	endspecify
+@@ -1091,14 +1097,15 @@
+ 	output Q;
+ 	input D, GATE, RESET_B;
+ 	reg notifier;
+-	wire delayed_D, delayed_RESET_B, delayed_GATE;
++	// G6.05 harness fix (disclosed): specify-driver wire decl removed; iverilog has no
++	// specify support, so cell signals are connected directly (zero-delay functional models).
+ 
+ 	// Function
+ 
+ 	wire int_fwire_IQ, int_fwire_r;
+ 
+-	not (int_fwire_r, delayed_RESET_B);
+-	ihp_latch_r (int_fwire_IQ, notifier, delayed_GATE, delayed_D, int_fwire_r);
++	not (int_fwire_r, RESET_B);
++	ihp_latch_r (int_fwire_IQ, notifier, GATE, D, int_fwire_r);
+ 	buf (Q, int_fwire_IQ);
+ 
+         // Timing
+@@ -1109,9 +1116,9 @@
+ 		(negedge RESET_B => (Q :1'b0)) = (0.0,0.0);
+ 		(posedge GATE => (Q : D)) = (0.0,0.0);
+ 		(negedge GATE => (Q : D)) = (0.0,0.0);
+-		$setuphold (negedge GATE, posedge D, 0.0, 0.0, notifier,,, delayed_GATE, delayed_D);
+-		$setuphold (negedge GATE, negedge D, 0.0, 0.0, notifier,,, delayed_GATE, delayed_D);
+-		$recrem (posedge RESET_B, negedge GATE, 0.0, 0.0, notifier,,, delayed_RESET_B, delayed_GATE);
++		$setuphold (negedge GATE, posedge D, 0.0, 0.0, notifier,,, GATE, D);
++		$setuphold (negedge GATE, negedge D, 0.0, 0.0, notifier,,, GATE, D);
++		$recrem (posedge RESET_B, negedge GATE, 0.0, 0.0, notifier,,, RESET_B, GATE);
+ 		$width (negedge RESET_B, 0.0, 0, notifier);
+ 		$width (posedge GATE, 0.0, 0, notifier);
+ 	endspecify
+@@ -1134,16 +1141,17 @@
+ 	output Q, Q_N;
+ 	input D, GATE_N, RESET_B;
+ 	reg notifier;
+-	wire delayed_D, delayed_RESET_B, delayed_GATE_N;
++	// G6.05 harness fix (disclosed): specify-driver wire decl removed; iverilog has no
++	// specify support, so cell signals are connected directly (zero-delay functional models).
+ 
+ 	// Function
+ 
+ 	wire int_fwire_clk, int_fwire_IQ, int_fwire_IQN;
+ 	wire int_fwire_r;
+ 
+-	not (int_fwire_clk, delayed_GATE_N);
+-	not (int_fwire_r, delayed_RESET_B);
+-	ihp_latch_r (int_fwire_IQ, notifier, int_fwire_clk, delayed_D, int_fwire_r);
++	not (int_fwire_clk, GATE_N);
++	not (int_fwire_r, RESET_B);
++	ihp_latch_r (int_fwire_IQ, notifier, int_fwire_clk, D, int_fwire_r);
+ 	buf (Q, int_fwire_IQ);
+ 	not (int_fwire_IQN, int_fwire_IQ);
+ 	buf (Q_N, int_fwire_IQN);
+@@ -1161,9 +1169,9 @@
+ 		(negedge RESET_B => (Q_N :1'b0)) = (0.0,0.0);
+ 		(negedge GATE_N => (Q_N : D)) = (0.0,0.0);
+ 		(posedge GATE_N => (Q_N : D)) = (0.0,0.0);
+-		$setuphold (posedge GATE_N, posedge D, 0.0, 0.0, notifier,,, delayed_GATE_N, delayed_D);
+-		$setuphold (posedge GATE_N, negedge D, 0.0, 0.0, notifier,,, delayed_GATE_N, delayed_D);
+-		$recrem (posedge RESET_B, posedge GATE_N, 0.0, 0.0, notifier,,, delayed_RESET_B, delayed_GATE_N);
++		$setuphold (posedge GATE_N, posedge D, 0.0, 0.0, notifier,,, GATE_N, D);
++		$setuphold (posedge GATE_N, negedge D, 0.0, 0.0, notifier,,, GATE_N, D);
++		$recrem (posedge RESET_B, posedge GATE_N, 0.0, 0.0, notifier,,, RESET_B, GATE_N);
+ 		$width (negedge RESET_B, 0.0, 0, notifier);
+ 		$width (negedge GATE_N, 0.0, 0, notifier);
+ 	endspecify
+@@ -1186,15 +1194,16 @@
+ 	output Q;
+ 	input D, GATE_N, RESET_B;
+ 	reg notifier;
+-	wire delayed_D, delayed_RESET_B, delayed_GATE_N;
++	// G6.05 harness fix (disclosed): specify-driver wire decl removed; iverilog has no
++	// specify support, so cell signals are connected directly (zero-delay functional models).
+ 
+ 	// Function
+ 
+ 	wire int_fwire_clk, int_fwire_IQ, int_fwire_r;
+ 
+-	not (int_fwire_clk, delayed_GATE_N);
+-	not (int_fwire_r, delayed_RESET_B);
+-	ihp_latch_r (int_fwire_IQ, notifier, int_fwire_clk, delayed_D, int_fwire_r);
++	not (int_fwire_clk, GATE_N);
++	not (int_fwire_r, RESET_B);
++	ihp_latch_r (int_fwire_IQ, notifier, int_fwire_clk, D, int_fwire_r);
+ 	buf (Q, int_fwire_IQ);
+ 
+         // Timing
+@@ -1206,9 +1215,9 @@
+ 		(posedge RESET_B => (Q :1'b1)) = (0.0,0.0);
+ 		(negedge GATE_N => (Q : D)) = (0.0,0.0);
+ 		(posedge GATE_N => (Q : D)) = (0.0,0.0);
+-		$setuphold (posedge GATE_N, posedge D, 0.0, 0.0, notifier,,, delayed_GATE_N, delayed_D);
+-		$setuphold (posedge GATE_N, negedge D, 0.0, 0.0, notifier,,, delayed_GATE_N, delayed_D);
+-		$recrem (posedge RESET_B, posedge GATE_N, 0.0, 0.0, notifier,,, delayed_RESET_B, delayed_GATE_N);
++		$setuphold (posedge GATE_N, posedge D, 0.0, 0.0, notifier,,, GATE_N, D);
++		$setuphold (posedge GATE_N, negedge D, 0.0, 0.0, notifier,,, GATE_N, D);
++		$recrem (posedge RESET_B, posedge GATE_N, 0.0, 0.0, notifier,,, RESET_B, GATE_N);
+ 		$width (negedge RESET_B, 0.0, 0, notifier);
+ 		$width (negedge GATE_N, 0.0, 0, notifier);
+ 	endspecify
+@@ -1729,23 +1738,24 @@
+ 	output GCLK;
+ 	input CLK, GATE;
+ 	reg notifier;
+-	wire delayed_GATE, delayed_CLK;
++	// G6.05 harness fix (disclosed): specify-driver wire decl removed; iverilog has no
++	// specify support, so cell signals are connected directly (zero-delay functional models).
+ 
+ 	// Function
+ 
+ 	wire int_fwire_clk, int_fwire_int_GATE;
+ 
+-	not (int_fwire_clk, delayed_CLK);
+-	ihp_latch (int_fwire_int_GATE, notifier, int_fwire_clk, delayed_GATE);
+-	and (GCLK, delayed_CLK, int_fwire_int_GATE);
++	not (int_fwire_clk, CLK);
++	ihp_latch (int_fwire_int_GATE, notifier, int_fwire_clk, GATE);
++	and (GCLK, CLK, int_fwire_int_GATE);
+ 
+         // Timing
+ 
+ 	specify
+ 		(posedge CLK => (GCLK :CLK)) = (0.0,0.0);
+ 		(negedge CLK => (GCLK :CLK)) = (0.0,0.0);
+-		$setuphold (posedge CLK, posedge GATE, 0.0, 0.0, notifier,,, delayed_CLK, delayed_GATE);
+-		$setuphold (posedge CLK, negedge GATE, 0.0, 0.0, notifier,,, delayed_CLK, delayed_GATE);
++		$setuphold (posedge CLK, posedge GATE, 0.0, 0.0, notifier,,, CLK, GATE);
++		$setuphold (posedge CLK, negedge GATE, 0.0, 0.0, notifier,,, CLK, GATE);
+ 		$width (posedge CLK, 0.0, 0, notifier);
+ 		$width (negedge CLK, 0.0, 0, notifier);
+ 	endspecify
+@@ -2706,17 +2716,18 @@
+ 	output Q, Q_N;
+ 	input CLK, D, RESET_B, SCD, SCE, SET_B;
+ 	reg notifier;
+-	wire delayed_D, delayed_SCD, delayed_SCE, delayed_RESET_B, delayed_SET_B, delayed_CLK;
++	// G6.05 harness fix (disclosed): specify-driver wire decl removed; iverilog has no
++	// specify support, so cell signals are connected directly (zero-delay functional models).
+ 
+ 	// Function
+ 	wire int_fwire_d, int_fwire_IQ, int_fwire_IQN;
+ 	wire int_fwire_r, int_fwire_s, xcr_0;
+ 
+-	ihp_mux2 (int_fwire_d, delayed_D, delayed_SCD, delayed_SCE);
+-	not (int_fwire_s, delayed_SET_B);
+-	not (int_fwire_r, delayed_RESET_B);
++	ihp_mux2 (int_fwire_d, D, SCD, SCE);
++	not (int_fwire_s, SET_B);
++	not (int_fwire_r, RESET_B);
+ 	buf (xcr_0, 0);
+-	ihp_dff_sr_1 (int_fwire_IQ, notifier, delayed_CLK, int_fwire_d, int_fwire_s, int_fwire_r, xcr_0);
++	ihp_dff_sr_1 (int_fwire_IQ, notifier, CLK, int_fwire_d, int_fwire_s, int_fwire_r, xcr_0);
+ 	buf (Q, int_fwire_IQ);
+ 	not (int_fwire_IQN, int_fwire_IQ);
+ 	buf (Q_N, int_fwire_IQN);
+@@ -2744,15 +2755,15 @@
+ 			(posedge CLK => (Q_N : D)) = (0.0,0.0);
+ 		ifnone 
+ 			(negedge CLK => (Q_N : D)) = (0.0,0.0);
+-		$setuphold (posedge CLK, posedge D, 0.0, 0.0, notifier,,, delayed_CLK, delayed_D);
+-		$setuphold (posedge CLK, negedge D, 0.0, 0.0, notifier,,, delayed_CLK, delayed_D);
+-		$setuphold (posedge CLK, posedge SCD, 0.0, 0.0, notifier,,, delayed_CLK, delayed_SCD);
+-		$setuphold (posedge CLK, negedge SCD, 0.0, 0.0, notifier,,, delayed_CLK, delayed_SCD);
+-		$setuphold (posedge CLK, posedge SCE, 0.0, 0.0, notifier,,, delayed_CLK, delayed_SCE);
+-		$setuphold (posedge CLK, negedge SCE, 0.0, 0.0, notifier,,, delayed_CLK, delayed_SCE);
+-		$recrem (posedge RESET_B, posedge CLK, 0.0, 0.0, notifier,,, delayed_RESET_B, delayed_CLK);
+-		$recrem (posedge SET_B, posedge CLK, 0.0, 0.0, notifier,,, delayed_SET_B, delayed_CLK);
+-		$setuphold (posedge RESET_B, posedge SET_B, 0.0, 0.0, notifier,,, delayed_RESET_B, delayed_SET_B);
++		$setuphold (posedge CLK, posedge D, 0.0, 0.0, notifier,,, CLK, D);
++		$setuphold (posedge CLK, negedge D, 0.0, 0.0, notifier,,, CLK, D);
++		$setuphold (posedge CLK, posedge SCD, 0.0, 0.0, notifier,,, CLK, SCD);
++		$setuphold (posedge CLK, negedge SCD, 0.0, 0.0, notifier,,, CLK, SCD);
++		$setuphold (posedge CLK, posedge SCE, 0.0, 0.0, notifier,,, CLK, SCE);
++		$setuphold (posedge CLK, negedge SCE, 0.0, 0.0, notifier,,, CLK, SCE);
++		$recrem (posedge RESET_B, posedge CLK, 0.0, 0.0, notifier,,, RESET_B, CLK);
++		$recrem (posedge SET_B, posedge CLK, 0.0, 0.0, notifier,,, SET_B, CLK);
++		$setuphold (posedge RESET_B, posedge SET_B, 0.0, 0.0, notifier,,, RESET_B, SET_B);
+ 		$width (negedge RESET_B, 0.0, 0, notifier);
+ 		$width (negedge SET_B, 0.0, 0, notifier);
+ 		$width (posedge CLK, 0.0, 0, notifier);
+@@ -2777,16 +2788,17 @@
+ 	output Q, Q_N;
+ 	input CLK, D, RESET_B, SCD, SCE;
+ 	reg notifier;
+-	wire delayed_D, delayed_SCD, delayed_SCE, delayed_RESET_B, delayed_CLK;
++	// G6.05 harness fix (disclosed): specify-driver wire decl removed; iverilog has no
++	// specify support, so cell signals are connected directly (zero-delay functional models).
+ 
+ 	// Function
+ 	wire int_fwire_d, int_fwire_IQ, int_fwire_IQN;
+ 	wire int_fwire_r, xcr_0;
+ 
+-	ihp_mux2 (int_fwire_d, delayed_D, delayed_SCD, delayed_SCE);
+-	not (int_fwire_r, delayed_RESET_B);
++	ihp_mux2 (int_fwire_d, D, SCD, SCE);
++	not (int_fwire_r, RESET_B);
+ 	buf (xcr_0, 0);
+-	ihp_dff_r (int_fwire_IQ, notifier, delayed_CLK, int_fwire_d, int_fwire_r, xcr_0);
++	ihp_dff_r (int_fwire_IQ, notifier, CLK, int_fwire_d, int_fwire_r, xcr_0);
+ 	buf (Q, int_fwire_IQ);
+ 	not (int_fwire_IQN, int_fwire_IQ);
+ 	buf (Q_N, int_fwire_IQN);
+@@ -2812,13 +2824,13 @@
+ 			(posedge CLK => (Q_N : D)) = (0.0,0.0);
+ 		ifnone 
+ 			(negedge CLK => (Q_N : D)) = (0.0,0.0);
+-		$setuphold (posedge CLK, posedge D, 0.0, 0.0, notifier,,, delayed_CLK, delayed_D);
+-		$setuphold (posedge CLK, negedge D, 0.0, 0.0, notifier,,, delayed_CLK, delayed_D);
+-		$setuphold (posedge CLK, posedge SCD, 0.0, 0.0, notifier,,, delayed_CLK, delayed_SCD);
+-		$setuphold (posedge CLK, negedge SCD, 0.0, 0.0, notifier,,, delayed_CLK, delayed_SCD);
+-		$setuphold (posedge CLK, posedge SCE, 0.0, 0.0, notifier,,, delayed_CLK, delayed_SCE);
+-		$setuphold (posedge CLK, negedge SCE, 0.0, 0.0, notifier,,, delayed_CLK, delayed_SCE);
+-		$recrem (posedge RESET_B, posedge CLK, 0.0, 0.0, notifier,,, delayed_RESET_B, delayed_CLK);
++		$setuphold (posedge CLK, posedge D, 0.0, 0.0, notifier,,, CLK, D);
++		$setuphold (posedge CLK, negedge D, 0.0, 0.0, notifier,,, CLK, D);
++		$setuphold (posedge CLK, posedge SCD, 0.0, 0.0, notifier,,, CLK, SCD);
++		$setuphold (posedge CLK, negedge SCD, 0.0, 0.0, notifier,,, CLK, SCD);
++		$setuphold (posedge CLK, posedge SCE, 0.0, 0.0, notifier,,, CLK, SCE);
++		$setuphold (posedge CLK, negedge SCE, 0.0, 0.0, notifier,,, CLK, SCE);
++		$recrem (posedge RESET_B, posedge CLK, 0.0, 0.0, notifier,,, RESET_B, CLK);
+ 		$width (negedge RESET_B, 0.0, 0, notifier);
+ 		$width (posedge CLK, 0.0, 0, notifier);
+ 	endspecify
+@@ -2841,16 +2853,17 @@
+ 	output Q, Q_N;
+ 	input CLK, D, RESET_B, SCD, SCE;
+ 	reg notifier;
+-	wire delayed_D, delayed_SCD, delayed_SCE, delayed_RESET_B, delayed_CLK;
++	// G6.05 harness fix (disclosed): specify-driver wire decl removed; iverilog has no
++	// specify support, so cell signals are connected directly (zero-delay functional models).
+ 
+ 	// Function
+ 	wire int_fwire_d, int_fwire_IQ, int_fwire_IQN;
+ 	wire int_fwire_r, xcr_0;
+ 
+-	ihp_mux2 (int_fwire_d, delayed_D, delayed_SCD, delayed_SCE);
+-	not (int_fwire_r, delayed_RESET_B);
++	ihp_mux2 (int_fwire_d, D, SCD, SCE);
++	not (int_fwire_r, RESET_B);
+ 	buf (xcr_0, 0);
+-	ihp_dff_r (int_fwire_IQ, notifier, delayed_CLK, int_fwire_d, int_fwire_r, xcr_0);
++	ihp_dff_r (int_fwire_IQ, notifier, CLK, int_fwire_d, int_fwire_r, xcr_0);
+ 	buf (Q, int_fwire_IQ);
+ 	not (int_fwire_IQN, int_fwire_IQ);
+ 	buf (Q_N, int_fwire_IQN);
+@@ -2876,13 +2889,13 @@
+ 			(posedge CLK => (Q_N : D)) = (0.0,0.0);
+ 		ifnone 
+ 			(negedge CLK => (Q_N : D)) = (0.0,0.0);
+-		$setuphold (posedge CLK, posedge D, 0.0, 0.0, notifier,,, delayed_CLK, delayed_D);
+-		$setuphold (posedge CLK, negedge D, 0.0, 0.0, notifier,,, delayed_CLK, delayed_D);
+-		$setuphold (posedge CLK, posedge SCD, 0.0, 0.0, notifier,,, delayed_CLK, delayed_SCD);
+-		$setuphold (posedge CLK, negedge SCD, 0.0, 0.0, notifier,,, delayed_CLK, delayed_SCD);
+-		$setuphold (posedge CLK, posedge SCE, 0.0, 0.0, notifier,,, delayed_CLK, delayed_SCE);
+-		$setuphold (posedge CLK, negedge SCE, 0.0, 0.0, notifier,,, delayed_CLK, delayed_SCE);
+-		$recrem (posedge RESET_B, posedge CLK, 0.0, 0.0, notifier,,, delayed_RESET_B, delayed_CLK);
++		$setuphold (posedge CLK, posedge D, 0.0, 0.0, notifier,,, CLK, D);
++		$setuphold (posedge CLK, negedge D, 0.0, 0.0, notifier,,, CLK, D);
++		$setuphold (posedge CLK, posedge SCD, 0.0, 0.0, notifier,,, CLK, SCD);
++		$setuphold (posedge CLK, negedge SCD, 0.0, 0.0, notifier,,, CLK, SCD);
++		$setuphold (posedge CLK, posedge SCE, 0.0, 0.0, notifier,,, CLK, SCE);
++		$setuphold (posedge CLK, negedge SCE, 0.0, 0.0, notifier,,, CLK, SCE);
++		$recrem (posedge RESET_B, posedge CLK, 0.0, 0.0, notifier,,, RESET_B, CLK);
+ 		$width (negedge RESET_B, 0.0, 0, notifier);
+ 		$width (posedge CLK, 0.0, 0, notifier);
+ 	endspecify
+@@ -2905,16 +2918,17 @@
+ 	output Q;
+ 	input CLK, D, RESET_B, SCD, SCE;
+ 	reg notifier;
+-	wire delayed_D, delayed_SCD, delayed_SCE, delayed_RESET_B, delayed_CLK;
++	// G6.05 harness fix (disclosed): specify-driver wire decl removed; iverilog has no
++	// specify support, so cell signals are connected directly (zero-delay functional models).
+ 
+ 	// Function
+ 	wire int_fwire_d, int_fwire_IQ, int_fwire_r;
+ 	wire xcr_0;
+ 
+-	ihp_mux2 (int_fwire_d, delayed_D, delayed_SCD, delayed_SCE);
+-	not (int_fwire_r, delayed_RESET_B);
++	ihp_mux2 (int_fwire_d, D, SCD, SCE);
++	not (int_fwire_r, RESET_B);
+ 	buf (xcr_0, 0);
+-	ihp_dff_r (int_fwire_IQ, notifier, delayed_CLK, int_fwire_d, int_fwire_r, xcr_0);
++	ihp_dff_r (int_fwire_IQ, notifier, CLK, int_fwire_d, int_fwire_r, xcr_0);
+ 	buf (Q, int_fwire_IQ);
+ 
+         // Timing
+@@ -2933,13 +2947,13 @@
+ 			(posedge CLK => (Q : D)) = (0.0,0.0);
+ 		ifnone 
+ 			(negedge CLK => (Q : D)) = (0.0,0.0);
+-		$setuphold (posedge CLK, posedge D, 0.0, 0.0, notifier,,, delayed_CLK, delayed_D);
+-		$setuphold (posedge CLK, negedge D, 0.0, 0.0, notifier,,, delayed_CLK, delayed_D);
+-		$setuphold (posedge CLK, posedge SCD, 0.0, 0.0, notifier,,, delayed_CLK, delayed_SCD);
+-		$setuphold (posedge CLK, negedge SCD, 0.0, 0.0, notifier,,, delayed_CLK, delayed_SCD);
+-		$setuphold (posedge CLK, posedge SCE, 0.0, 0.0, notifier,,, delayed_CLK, delayed_SCE);
+-		$setuphold (posedge CLK, negedge SCE, 0.0, 0.0, notifier,,, delayed_CLK, delayed_SCE);
+-		$recrem (posedge RESET_B, posedge CLK, 0.0, 0.0, notifier,,, delayed_RESET_B, delayed_CLK);
++		$setuphold (posedge CLK, posedge D, 0.0, 0.0, notifier,,, CLK, D);
++		$setuphold (posedge CLK, negedge D, 0.0, 0.0, notifier,,, CLK, D);
++		$setuphold (posedge CLK, posedge SCD, 0.0, 0.0, notifier,,, CLK, SCD);
++		$setuphold (posedge CLK, negedge SCD, 0.0, 0.0, notifier,,, CLK, SCD);
++		$setuphold (posedge CLK, posedge SCE, 0.0, 0.0, notifier,,, CLK, SCE);
++		$setuphold (posedge CLK, negedge SCE, 0.0, 0.0, notifier,,, CLK, SCE);
++		$recrem (posedge RESET_B, posedge CLK, 0.0, 0.0, notifier,,, RESET_B, CLK);
+ 		$width (negedge RESET_B, 0.0, 0, notifier);
+ 		$width (posedge CLK, 0.0, 0, notifier);
+ 		$width (negedge CLK, 0.0, 0, notifier);
+@@ -2963,16 +2977,17 @@
+ 	output Q;
+ 	input CLK, D, RESET_B, SCD, SCE;
+ 	reg notifier;
+-	wire delayed_D, delayed_SCD, delayed_SCE, delayed_RESET_B, delayed_CLK;
++	// G6.05 harness fix (disclosed): specify-driver wire decl removed; iverilog has no
++	// specify support, so cell signals are connected directly (zero-delay functional models).
+ 
+ 	// Function
+ 	wire int_fwire_d, int_fwire_IQ, int_fwire_r;
+ 	wire xcr_0;
+ 
+-	ihp_mux2 (int_fwire_d, delayed_D, delayed_SCD, delayed_SCE);
+-	not (int_fwire_r, delayed_RESET_B);
++	ihp_mux2 (int_fwire_d, D, SCD, SCE);
++	not (int_fwire_r, RESET_B);
+ 	buf (xcr_0, 0);
+-	ihp_dff_r (int_fwire_IQ, notifier, delayed_CLK, int_fwire_d, int_fwire_r, xcr_0);
++	ihp_dff_r (int_fwire_IQ, notifier, CLK, int_fwire_d, int_fwire_r, xcr_0);
+ 	buf (Q, int_fwire_IQ);
+ 
+         // Timing
+@@ -2991,13 +3006,13 @@
+ 			(posedge CLK => (Q : D)) = (0.0,0.0);
+ 		ifnone 
+ 			(negedge CLK => (Q : D)) = (0.0,0.0);
+-		$setuphold (posedge CLK, posedge D, 0.0, 0.0, notifier,,, delayed_CLK, delayed_D);
+-		$setuphold (posedge CLK, negedge D, 0.0, 0.0, notifier,,, delayed_CLK, delayed_D);
+-		$setuphold (posedge CLK, posedge SCD, 0.0, 0.0, notifier,,, delayed_CLK, delayed_SCD);
+-		$setuphold (posedge CLK, negedge SCD, 0.0, 0.0, notifier,,, delayed_CLK, delayed_SCD);
+-		$setuphold (posedge CLK, posedge SCE, 0.0, 0.0, notifier,,, delayed_CLK, delayed_SCE);
+-		$setuphold (posedge CLK, negedge SCE, 0.0, 0.0, notifier,,, delayed_CLK, delayed_SCE);
+-		$recrem (posedge RESET_B, posedge CLK, 0.0, 0.0, notifier,,, delayed_RESET_B, delayed_CLK);
++		$setuphold (posedge CLK, posedge D, 0.0, 0.0, notifier,,, CLK, D);
++		$setuphold (posedge CLK, negedge D, 0.0, 0.0, notifier,,, CLK, D);
++		$setuphold (posedge CLK, posedge SCD, 0.0, 0.0, notifier,,, CLK, SCD);
++		$setuphold (posedge CLK, negedge SCD, 0.0, 0.0, notifier,,, CLK, SCD);
++		$setuphold (posedge CLK, posedge SCE, 0.0, 0.0, notifier,,, CLK, SCE);
++		$setuphold (posedge CLK, negedge SCE, 0.0, 0.0, notifier,,, CLK, SCE);
++		$recrem (posedge RESET_B, posedge CLK, 0.0, 0.0, notifier,,, RESET_B, CLK);
+ 		$width (negedge RESET_B, 0.0, 0, notifier);
+ 		$width (posedge CLK, 0.0, 0, notifier);
+ 		$width (negedge CLK, 0.0, 0, notifier);
+@@ -3021,26 +3036,27 @@
+ 	output GCLK;
+ 	input GATE, CLK, SCE;
+ 	reg notifier;
+-	wire delayed_GATE, delayed_SCE, delayed_CLK;
++	// G6.05 harness fix (disclosed): specify-driver wire decl removed; iverilog has no
++	// specify support, so cell signals are connected directly (zero-delay functional models).
+ 
+ 	// Function
+ 
+ 	wire int_fwire_clk, int_fwire_int_GATE, int_fwire_test;
+ 
+-	not (int_fwire_clk, delayed_CLK);
+-	or (int_fwire_test, delayed_GATE, delayed_SCE);
++	not (int_fwire_clk, CLK);
++	or (int_fwire_test, GATE, SCE);
+ 	ihp_latch (int_fwire_int_GATE, notifier, int_fwire_clk, int_fwire_test);
+-	and (GCLK, delayed_CLK, int_fwire_int_GATE);
++	and (GCLK, CLK, int_fwire_int_GATE);
+ 
+         // Timing
+ 
+ 	specify
+ 		(posedge CLK => (GCLK :CLK)) = (0.0,0.0);
+ 		(negedge CLK => (GCLK :CLK)) = (0.0,0.0);
+-		$setuphold (posedge CLK, posedge GATE, 0.0, 0.0, notifier,,, delayed_CLK, delayed_GATE);
+-		$setuphold (posedge CLK, negedge GATE, 0.0, 0.0, notifier,,, delayed_CLK, delayed_GATE);
+-		$setuphold (posedge CLK, posedge SCE, 0.0, 0.0, notifier,,, delayed_CLK, delayed_SCE);
+-		$setuphold (posedge CLK, negedge SCE, 0.0, 0.0, notifier,,, delayed_CLK, delayed_SCE);
++		$setuphold (posedge CLK, posedge GATE, 0.0, 0.0, notifier,,, CLK, GATE);
++		$setuphold (posedge CLK, negedge GATE, 0.0, 0.0, notifier,,, CLK, GATE);
++		$setuphold (posedge CLK, posedge SCE, 0.0, 0.0, notifier,,, CLK, SCE);
++		$setuphold (posedge CLK, negedge SCE, 0.0, 0.0, notifier,,, CLK, SCE);
+ 		$width (posedge CLK, 0.0, 0, notifier);
+ 		$width (negedge CLK, 0.0, 0, notifier);
+ 	endspecify

@@ -5956,3 +5956,31 @@ No harness adaptation, no gate change, no physical re-run performed. Physical ru
   if a separate owner-only grant is deemed required.
 - Coordinator authorization-chain assessment recorded in the decision file:
   local GLS diagnostic not on the owner-only list; owner may override.
+
+
+## 2026-12-15 — Set E curated GLS evidence subset committed (G6.07 item 2 / U11)
+
+- evidence/G6/gls-evidence-d07v2-2026-12-14/ (30 files, 284K; worker
+  g607-setE-curation sub-a73d4ab1): MANIFEST.sha256 29 entries, coordinator
+  re-verified sha256sum -c ALL OK before commit. Contents per the
+  D-20261214-g607-request-changes item-2 spec: verbatim T1 FAIL (errs=2) +
+  XMON abort t=1.55us excerpts; NOT-RUN list (follows verdicts.json; naming
+  note reconciles the task's T2-T6 labels with the 5 acceptance case names);
+  RTL control 6/6 PASS with 7 re-verified hashes; harness identity
+  (iverilog/vvp 12.0 stable captured, functional cell-model variant + 581-line
+  diff, FF cell unit test); model limitations; netlist 164f1be2... + 3 SDF
+  corners re-hashed MATCH run-artifacts pin; local-only pointers/digests;
+  third-party terms (Apache-2.0 PDK license pinned; variant+diff flagged as
+  PDK derivatives); decision context.
+- Honest gaps recorded (not fabricated): (1) original out/cell-run.log cited
+  by the G6.05 report is MISSING from the run dir — substituted a clearly
+  marked 2026-12-15 re-run of the same compiled cell.vvp (CELL-DONE errs=0);
+  (2) attempt1 input-manifest pins tb_gls.sv at pristine hash a8ffa3cc while
+  the actually-run tb was e7fa0d04 (3-line disclosed xmon edit) — noted in
+  README; (3) no VCD/waveforms exist in the run dir — recorded; (4) the
+  work-log's runs/gls-d07v2-case3-20261214/ reference is FORWARD-looking
+  (the CASE-3 worker creates that dir at its launch step; not yet present —
+  clarified here so it does not read as a broken reference).
+- No gate-level pass claimed anywhere in the subset; criterion (b) awaits
+  human disposition; the bounded CASE-3 diagnostic (D-20261214-case3-
+  disposition-b) is in flight (worker g607-case3-gls sub-61e0df58).

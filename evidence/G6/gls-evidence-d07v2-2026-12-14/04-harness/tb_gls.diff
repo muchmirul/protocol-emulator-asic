@@ -1,0 +1,12 @@
+--- /home/dev/chipsim-projects/js-challenge-d07v2/test/tb.sv	2026-12-14 14:45:55.474200302 +0700
++++ tb_gls.sv	2026-12-14 14:58:53.039041254 +0700
+@@ -25,6 +25,9 @@
+ 
+   tt_um_g3_c128_256 dut (.*) ;
+ 
++  // G6.05 harness addition (disclosed): pin-level X-escape monitor
++  xmon_gls xmon_i (.clk(clk), .rst_n(rst_n), .uo_out(uo_out), .uio_out(uio_out), .uio_oe(uio_oe), .pad(pad));
++
+   // ---- pad model: released pads read high (pull-up), as in the Step 0 harness
+   wire [7:0] pad;
+   genvar g;

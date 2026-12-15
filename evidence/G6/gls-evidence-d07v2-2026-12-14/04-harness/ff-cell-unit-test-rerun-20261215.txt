@@ -1,0 +1,13 @@
+# FF cell-model unit test - RE-RUN 2026-12-15 (2026-12-15T02:12:33Z)
+# Purpose: the run report cites out/cell-run.log as the unit-test PASS record, but that
+# file does not exist in runs/gls-d07v2-20261214/attempt1/out/ (the runner script
+# gls-run.sh step 2 ran 'vvp cell.vvp' without tee-ing it to a log - MISSING SOURCE).
+# This is a re-run of the SAME compiled artifact (out/cell.vvp, unchanged since 2026-12-14,
+# sha256 pinned below) on 2026-12-15. No DUT/netlist involvement: tb_cell.sv instantiates
+# only sg13cmos5l_dfrbpq_1 from the functional variant + stock UDPs.
+# cell.vvp sha256: 5b2567ab7fbc8923c81019e1c3a0cba68c14b88272ed6407039767618488daa4
+
+$ vvp out/cell.vvp
+CELL-DONE errs=0
+/home/dev/protocol-emulator-asic-qwen/runs/gls-d07v2-20261214/attempt1/harness/tb_cell.sv:25: $finish called at 22700 (10ps)
+exit=0
