@@ -6875,3 +6875,28 @@ routing).
   remain by design.
 - This review is an AI-coordinator review over the documented record; NOT a
   human release review, NOT a certification of the design.
+
+
+## 2026-12-15 — Human review handoff index prepared (independent prep per delegation)
+
+- evidence/tracking/g7-human-review-handoff-2026-12-15/INDEX.md (7,481 B,
+  sha256 e7923e17...): organizes the G6.07 release-packet handoff for the
+  human review gate (OPEN; reviewer unassigned), prepared per the advisor's
+  note that packet preparation need not wait for a named reviewer. Sections:
+  what is reviewed; exact review anchors (commits/receipts/pins incl. the
+  bd018eb0 sidecar model + the known living-decision-record HEAD drift);
+  read-only reviewer commands (sidecar validation from the pinned revision;
+  assembler self-test `python3 -m unittest test_assemble` in
+  examples/g2-connected-model/candidate-c — test bfefc3dd.../assembler
+  2a4aa29d... match Packet C pins; recipe pointer for flow re-invocation);
+  10-step reading order; evidence map by topic; verified-by-whom with the
+  AI-to-AI-not-human-review caveat; open/unresolved list (T1 FAIL, CASE-3
+  INCONCLUSIVE, run6 outside-grant, T2-T6 HOLD, criterion (b) unmet, form
+  not posted, owner-only items); the review record template (reviewer name,
+  role/independence, date, exact commit/receipt, evidence inspected incl.
+  generated-code tests, findings, decision — owner self-review labeling
+  option); limits. NOT a review, NOT an approval; underlying records govern
+  on any conflict.
+- This is independent preparation while the human gate stays open, per
+  D-20261215-owner-delegation-to-advisor ("otherwise leave that specific
+  gate open and continue independent prep").
