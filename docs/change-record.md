@@ -1,5 +1,21 @@
 # Baseline change record
 
+## 2026-12-14 — U9 submission info.yaml adoption (quoting only; owner-delegated)
+
+Decision **D-20261214-u9-infoyaml-adoption** (owner-delegated technical
+review; decision record
+evidence/tracking/g607-review-dispositions-2026-12-14/decision-record.md):
+versioned local submission-flow input info.yaml adopted at SHA-256
+9bf435727314260a1072255a44c894f3fa1e938d823aec9c18c2c801c049f521
+(evidence/tracking/u9-infoyaml-adoption-2026-12-14/, provenance.md). Change
+is exactly two lines (project.title/project.description quoted; inner text
+byte-identical) to pass the official precheck's strict YAML load (finding
+U9). Historical physical-run pin b836b13e... retained untouched; both
+precheck attempts preserved. Quoting only — no architecture, RTL, tests,
+configuration, clock, PDK/tool pins, or publication-permission changes. No
+submission, push, or refreeze authorized.
+
+
 ## 2026-11-10 — G2 gate accepted by owner; provisional baseline confirmed
 
 Owner accepted the G2 gate in session (2026-11-10, ~15:55Z) with the

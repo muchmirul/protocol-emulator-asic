@@ -1,0 +1,43 @@
+project:
+  title: "G4.06 hardening: complete G4 baseline checkpoint (C128 + B17 host, 8x4)"
+  author: dev (local development baseline)
+  discord: ''
+  description: "G4.06 hardening checkpoint of the complete G4 baseline: C128 core (256B/16-row FF image, frozen G2.04 candidate-C RTL) + g303_nibble_host B17 (G4.04: OP_STAT d_result concat, full 21-bit run_ticks at d_result[100:80]; B16 READ_RX-rejection CRC) + G3.04 pin/timer/buffer paths, on the G1.03 ui/uo/uio chip pin map. Only host revision differs from G3.06 (B15 e54ec537 -> B17 5d9b2903)."
+  language: SystemVerilog
+  clock_hz: 20002000
+  tiles: 8x4
+  top_module: tt_um_g3_c128_256
+  source_files:
+  - tt_um_g3_c128_256.v
+  - g303_nibble_host.sv
+  - g2_c128.sv
+  - g2_record_fetch.sv
+  - g2_ac_scalar_decode.sv
+  - g2_ac_serial_payload.sv
+  - g2_ac_pins.sv
+pinout:
+  ui[0]: H request nibble bit 0 (G1.03)
+  ui[1]: H request nibble bit 1 (G1.03)
+  ui[2]: H request nibble bit 2 (G1.03)
+  ui[3]: H request nibble bit 3 (G1.03)
+  ui[4]: H_VALID (G1.03)
+  ui[5]: R_READY (G1.03)
+  ui[6]: STOP (G1.03)
+  ui[7]: reserved, tie 0 (G1.03)
+  uo[0]: response nibble bit 0 (G1.03)
+  uo[1]: response nibble bit 1 (G1.03)
+  uo[2]: response nibble bit 2 (G1.03)
+  uo[3]: response nibble bit 3 (G1.03)
+  uo[4]: H_READY (G1.03)
+  uo[5]: R_VALID (G1.03)
+  uo[6]: RUNNING (G1.03)
+  uo[7]: ALERT (G1.03)
+  uio[0]: protocol pin P0 (UART TX baseline)
+  uio[1]: protocol pin P1 (UART RX / SPI MOSI / I2C SDA)
+  uio[2]: protocol pin P2
+  uio[3]: protocol pin P3
+  uio[4]: protocol pin P4
+  uio[5]: protocol pin P5
+  uio[6]: protocol pin P6
+  uio[7]: protocol pin P7
+yaml_version: 6
