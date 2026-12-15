@@ -6966,3 +6966,17 @@ routing).
   dispositions route to the advisor (not granted now). No simulation, waiver,
   publication, or submission authorized. Notion Progression index updated
   with read-back verification.
+
+
+## 2026-12-15 — PROJECT_CONTEXT navigation refresh (tracker sync + total review + index)
+
+Updated the live checkpoint in PROJECT_CONTEXT.md (navigation summary; logs
+unchanged): total review marked COMPLETE (697b6987, REVIEW.md fc281170...);
+human review handoff INDEX added (6b8adaac, advisor-verified commit+sha);
+tracker sync EXECUTED recorded (ff94cf29, D-20261215-advisor-tracker-sync-
+adjusted, 24/24 applied; Class-O rows + G7.07 deliberately untouched pending
+owner dispositions); Next list refreshed (human release review, G7.05 form
+monitoring — web rechecked repeatedly 2026-12-15 with form still not posted,
+owner-only items, Notion sync). Repo clean at ff94cf29 + this commit; no new
+harness events; advisor idle with the sync acknowledged; no engineering
+state changed.
