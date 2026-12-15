@@ -6816,3 +6816,37 @@ routing).
 - On record unchanged: T1 FAIL; authorized CASE-3 INCONCLUSIVE; run6
   outside-grant; T2-T6 HOLD; criterion (b) UNMET; human reviewer unassigned;
   no waiver/release/push/publication/submission.
+
+
+## 2026-12-15 — Total review progress: path sweep clean; PROJECT_CONTEXT corrected; web recheck unchanged
+
+- Cited-evidence-path sweep across the 15 release docs/packets/plan (5 G7.01
+  docs + 6 packets + board plan + 3 criterion-b docs): 455 path references
+  checked; ZERO genuinely missing. 36 flagged refs classified: cell names /
+  shuttle id / manifest keys / human shorthands (g40{1,2,3}-, spi_mode0..3,
+  evidence/G5/…/watchdog-) with all families confirmed present (g40* 7 dirs,
+  g501-* 3, watchdog-* 2, recon-i2c-* 9, recon-spi-* 4) + tt/requirements.txt
+  = the documented empty-submodule gap (REPORT §6), not a broken citation.
+- PROJECT_CONTEXT.md current checkpoint REWRITTEN to the final state
+  (navigation-summary update, logs unchanged): delegation + gate status;
+  G6.07 v1.4 + re-review accept; CORRECTED CASE-3 line — the earlier
+  same-day checkpoint's "CASE-3 diagnostic = PASS (EXERCISED)" was the
+  worker's PRE-ADJUDICATION claim, superseded by
+  D-20261215-case3-verdict-adjudication (authorized verdict INCONCLUSIVE /
+  not exercised; run6 outside-grant; T2-T6 HOLD; criterion (b) unmet);
+  criterion-(b) set accepted for internal handoff (bytes pinned f236df45);
+  G7 docs + packets + packet-D approval; sanitized candidate + dispositions;
+  competition status; next steps. Stale fresh-session handoff note refreshed
+  (goal 02eda6ee authoritative; 798d747/G5.07 note historical).
+- Sidecar validation model recorded in the checkpoint: bd018eb0 re-verifies
+  320/320 rc=0 from its own commit; HEAD drift confined to the living
+  append-only decision-record.md (expected).
+- Competition-page RECHECK (objective: current janestreet web info): both
+  pages HTTP 200; blog "We strongly recommend gate-level simulation" (verb
+  form) + "We'll add a final submission form to this page closer to the
+  deadline" (still NOT posted — G7.05 stands); TT page "Gate-level simulation
+  is strongly recommended" + same form note; Jan 18 2027 deadline markers
+  present. NO material changes since 40769b83.
+- Remaining total-review sections: doc/packet consistency vs final state
+  (largely covered by the sweep + per-commit verifications), Notion sync
+  check, open-items roll-up -> REVIEW.md report.
