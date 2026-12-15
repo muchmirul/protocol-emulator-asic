@@ -490,3 +490,62 @@ pending document review (correction worker g607-corr-b in flight).
 
 Human examination gate: OPEN (REQ-026/027; reviewer unassigned). Criterion
 (b): unmet. No push/publication/submission.
+
+
+### D-20261215-advisor-rereview-criterion-b-round2 (owner-delegated AI factual review of ba1db30b)
+
+Source: advisor session 01a2735b-bca1 reply to coordinator submission
+agentmsg_9d7ef80b-39b6-492d-9599-53bc57d1ebe1, 2026-12-15. VERDICT: REQUEST
+TARGETED DOCUMENT CORRECTIONS before endorsing the packet as internally
+consistent (advisor checked all 3 files against MANIFEST from that Git object,
+3/3, and compared the oracle to the prior bench and pinned sources). KEEP: the
+corrected proxy, directed-injection/probe separation, separate authorization
+for T2-T6, first-bad-UART-stop rule (no redesign needed). INSTRUCTION: REPLACE
+the stale sentences rather than adding a second, competing rule.
+
+Correction areas (verbatim routing to the correction worker):
+1. Run card §9.3 (392-394) still says ANY abort makes CASE-3
+   INCONCLUSIVE/not exercised — contradicts §9.5 and could erase a witnessed
+   FAIL or an already completed case. Make §9.5 the SOLE verdict rule: stop
+   on first event; wrong output/prohibited X at a reached check = FAIL even if
+   the checker calls $fatal; pre-witness harness abort/missing witness =
+   INCONCLUSIVE for the active case; later unstarted cases NOT RUN; earlier
+   outcomes unchanged. Explicitly: no scored invocation = NOT RUN if
+   compile/probe blocked it. Define X2 (§8, 354-356) as informational
+   alignment OR a required stop, not both (advisor recommends informational
+   only; any changed timing must be explained).
+2. decision-support.md:42-44 still rules out a TB defect on the basis of RTL
+   6/6, contrary to card:163-166. Replace with "6/6 on the RTL control; cause
+   of any later gate failure still requires investigation." Lines 80-95 still
+   promise an exercised collision/T2-T6 verdicts under a CASE-3-only grant:
+   state it may never reach the collision and alone cannot yield a T2-T6
+   verdict; another authorization AFTER a qualifying result is necessary; it
+   would supplement, never replace, the prior record. Label no-new-run/hold
+   as distinct from approval for release with a rule disposition.
+3. CASE-3 §4/§6.1: cited G1.03 interfaces.md:141-145 describes STATUS in BYTE
+   slots, whereas G3.03 results §5:121-134 specifies BIT-PACKING (e.g. reason
+   is [19:12], not byte-aligned); LEN=17 is not the disputed part. Separate
+   wire framing, semantic expectations (STOPPED image-valid=0 per
+   reset-recovery.md:37,54,113), and field decoding. State which packing is
+   being tested and its authority; if acceptance/precedence is not documented,
+   disclose that a check against the implemented packed format is not proof of
+   G1 byte-layout compliance. Never silently resolve a spec conflict by
+   reading the DUT. State image_valid[4]=0, armed/sticky[6:5]=0, partial[7]=1;
+   list the fields actually checked rather than "every STATUS field" unless
+   all are specified. Cite G1.06 §3 explicitly: physical STOP outranks
+   watchdog; timeout wins over normal completion, NOT over physical STOP.
+4. Preserve the pre-injection check that makes the prefix-integrity claim
+   meaningful: at the NATURAL proxy-fire negedge, prior tick 623,
+   rx_count=rx_capacity=1, rx_mem[0]=expected_byte(0) (0x00 for this pinned
+   frame), consumed=2, before forcing ticks (prior bench:321-327) — otherwise
+   a correct post-edge byte/count is not a before/after witness. Pin the
+   post-release sample unambiguously: run6 posedge+1 ns RELEASE, another +1 ns
+   then check (357-381), not sample "+1 ns, after the release." Label Q ticks
+   and pin STOP as OBSERVED, Now=rt+1 as DERIVED, overflow as INFERRED. Run-
+   card §11 and T2-T6 T5 budget note: 400k = 20 ms per wait phase (rise and
+   fall separately), not an overall T5 cap; 30 ms is the suite cap.
+
+Return: just the amended commit, hashes, and a focused diff for read-only
+confirmation. NOT a request for implementation, probes, or execution. On
+record unchanged: T1 FAIL, authorized CASE-3 INCONCLUSIVE, run6 outside
+grant, T2-T6 NOT RUN/HOLD, (b) unmet; no waiver, release, or external action.
