@@ -3471,3 +3471,65 @@ Fresh coordinating session `01a26d68-7fec-7253-89af-6d6fb471d2b8` started from d
 ## 2026-12-13 — ASIC-20261213-autorefine-4mem (automatic refinement, observed outcome)
 
 Automatic refinement notice received ~05:55 UTC in session `01a26d68` (outcome id not exposed in the truncated notice). Observed effect: four LOCAL memories created — (1) `asic-qwen-g706-cutoff-recheck-and-unpublished-form` (cutoff reconfirmed Jan 18 2027 AoE; final submission form not yet published; closeout-map step 8), (2) `asic-qwen-gap2-release-target-disposition-pending` (owner-pending, gates G6.05 GLS; brief at `5b87cbb`), (3) `asic-qwen-notion-mcp-tool-shape-notes` (notion-search takes query only; cards read via notion-fetch), (4) `asic-qwen-g6-flow-runstate-20261213` — **supersedes the older global runstate memory `asic-qwen-gapA-inprogress-gapC-complete-runstate`**; post-compaction routing should read the local runstate memory. No engineering basis, gate, grant, job, heartbeat schedule, or model default changed by this refinement. Underlying engineering records it summarizes: `5b87cbb` (Gap-2 brief + G7.06 recheck), `254614e` (heartbeat scope extension).
+
+
+## 2026-12-15 — ASIC-20261215-resumption-harness-events-backfill (compactions + auto-refinements)
+
+Resumption check after a session compaction (owner rule: inspect saved event
+log on resumption; append unrecorded events before continuing engineering
+work). Source: saved session `01a26d68-7fec-7253-89af-6d6fb471d2b8` log
+(event timestamps UTC). Findings: this session experienced 10 completed
+compactions and 8 automatic refinements; none were recorded in this journal
+until now. Backfill (append-only; stable IDs below to avoid duplicate
+publication):
+
+Completed compactions (id / timestamp / effect):
+- `dc81cec5` 2026-12-13T05:37:44Z
+- `e7c44620` 2026-12-14T01:24:45Z
+- `45522ebe` 2026-12-14T02:36:03Z
+- `17ba8eb6` 2026-12-14T04:18:15Z
+- `c3f98d00` 2026-12-14T05:57:03Z
+- `02b7f20e` 2026-12-14T07:11:49Z
+- `156e7b8b-3065-468f-a5fb-4e66bb41f709` 2026-12-14T12:36:09Z
+- `f2250356-5f61-425d-85d1-724570b0f803` 2026-12-15T03:58:50Z
+- `7fc1c992-f92b-434f-b41e-3cb978d0e759` 2026-12-15T07:19:32Z
+- `bacc676e-2ec4-43a0-92ae-b46defa69f04` 2026-12-15T10:25:56Z
+Each saved a conversation summary and persisted the Python kernel state;
+none changed project files, gates, grants, jobs, schedules, or model
+defaults. The most recent (`bacc676e`) is the compaction this resumption
+follows.
+
+Automatic refinements (outcome ids / timestamps / observed effect — all
+memory/harness-level runstate updates; none changed engineering state):
+- `5ba1cc5d` 2026-12-13T05:41:27Z — recorded three durable project facts
+  (G7.06 cutoff/form recheck; Gap-2 release-target disposition pending;
+  Notion tool-shape quirk). This is the event previously recorded as
+  `ASIC-20261213-autorefine-4mem` (~05:55 UTC) whose outcome id was not
+  exposed then; id now backfilled here (no duplicate publication).
+- `bb5ba82c` 2026-12-14T01:25:53Z — recorded the D07-v2 / G6.05 Step 0
+  "never-runs" blocker memory (ruled-out causes; characterized root cause).
+- `0c75a6a0` 2026-12-14T02:43:31Z — refreshed that blocker memory to the
+  confirmed LEN-fix over-read root cause (tip `4af8f62`) + two project
+  memories.
+- `3a5d2f9e` 2026-12-14T06:15:44Z — refreshed chipsim MCP capability
+  inventory + workbench-root memories.
+- `fd3dde96` 2026-12-14T07:12:45Z — refreshed the chipsim-MCP memory with
+  source-verified workspace-mode semantics + server/config mismatch note.
+- `d7f35c83` 2026-12-14T12:37:50Z — G6 runstate: release manifest prepared,
+  release commit held (pre-U9-adoption state).
+- `3668d389` 2026-12-15T04:35:02Z — runstate to verified 2026-12-15 state
+  (CASE-3 adjudication recorded; G6.07 fix `927c47a6`, 320-entry sidecar).
+- `25d30d7e` 2026-12-15T07:21:17Z — runstate: advisor 4-item disposition
+  boundaries, two in-flight workers, owner reviewer ask.
+
+Resumption verification performed alongside this record (no repo change
+needed): the untracked `evidence/G6/g606-precheck-d07v2-2026-12-14/
+attempt{1,2}/submission/tt_um_g3_c128_256.gds` files hash to the canonical
+final GDS (`8bcce75f...`, 40,411,592 B) and are documented as deliberately
+untracked byte-copies (external-artifacts.md, size policy); the untracked
+`watchdog-*/attempt-1/build/` dirs are documented rebuildable simulators
+(left untracked per external-artifacts.md). No orphaned artifacts found.
+
+Scope: records/harness-only backfill. No gate, grant, job, heartbeat,
+schedule, model default, or engineering file changed. Notion Progression
+index receives the matching event report.
