@@ -6027,3 +6027,27 @@ No harness adaptation, no gate change, no physical re-run performed. Physical ru
   worker's task constraint; PROJECT_CONTEXT.md and Notion updates left to the
   coordinator. Next eligible step (coordinator's call): human disposition of criterion
   (b) and/or authorization of the T2-T6 acceptance-framing binary.
+
+
+## 2026-12-15 — CASE-3 verdict verified + routed; PROJECT_CONTEXT refreshed
+
+- Coordinator verification of the CASE-3 diagnostic deliverables PASSED:
+  verdicts.md sha256 3464504a...c435a24 matches the worker report;
+  case3-run6.log key values verified verbatim (ticks=2000000, fault=0,
+  reason=03, OE=00, rx=1 consumed=2, STATUS state=7, $finish 99426000 ps
+  identical to the RTL reference); runcard diff vs the pre-results pin
+  (3af93ae0) is only a post-run enumeration clarification (netlist names
+  record bits as arg/alt_row FFs — 129 deposits cover all 128 record_data
+  bits + data_unit.running); attempt1 preservation spot-checked
+  independently (6/6 MATCH of the 57-entry presnapshot; worker verified
+  57/57). Committed 5552384c.
+- Routed to the delegated session (agentmsg_a7fc63ce, delivered): verdict
+  acceptance incl. the D1 (LEN alignment to owner-adopted G5.03 Option B /
+  s7-consistent) and D2 (force/release fast-forward after $deposit artifact
+  diagnosis) harness-deviation disclosures and the literal "exactly ONE
+  attempt" reading; QUESTION 2 = confirm T2-T6 within the existing
+  disposition (coordinator assessment: in scope; same constraints).
+- PROJECT_CONTEXT.md: new 2026-12-15 current checkpoint inserted; the
+  2026-12-12 checkpoint relabeled historical. Notion sync follows.
+- Still no push; no physical reruns; criterion (b) unsatisfied pending
+  human disposition; G6.07 stays REQUEST CHANGES.
