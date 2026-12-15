@@ -1,11 +1,11 @@
 {
   "manifest_id": "release-manifest-g6-2026-12-14",
-  "manifest_version": "1.2",
+  "manifest_version": "1.3",
   "created": "2026-12-14T12:25:24+00:00",
   "finalized": "2026-12-14T12:51:04+00:00",
   "created_by": "session 01a26d68-7fec-7253-89af-6d6fb471d2b8 documentation worker (G6.06; not the owner \u2014 no owner identity claimed)",
   "task": "G6.06 \"Assemble signoff reports and release manifest\" (card https://app.notion.com/p/3f8c71b6018381158110db7a3827c246)",
-  "status": "PREPARED (precheck finalized + sidecar generated 2026-12-14)",
+  "status": "PREPARED \u2014 v1.3 fix package for G6.07 REQUEST CHANGES (2026-12-15); release NOT approved; human release review PENDING (REQ-026/027)",
   "structure_source": {
     "draft_skeleton": "evidence/tracking/g605-g606-prep-draft-2026-12-03/g606-draft.md (2026-12-03)",
     "identity_rules": "evidence/tracking/release-input-crosswalk-2026-12-03/crosswalk.md \u00a73",
@@ -27,6 +27,11 @@
       "version": "1.2",
       "date": "2026-12-14T15:05:32+00:00",
       "change": "Coordinator pre-commit update (U12): release_commit.parent_sha re-checked and updated to 840b596329dbc5280d3b1379eed9a8680b91d661 (git rev-parse main immediately before the release commit); sidecar regenerated and re-verified"
+    },
+    {
+      "version": "1.3",
+      "date": "2026-12-15T04:31:02+00:00",
+      "change": "G6.07 REQUEST CHANGES fix package (D-20261214-g607-request-changes): five precheck reports force-tracked + hash-pinned; clean-checkout sidecar release-manifest-v1.3-clean-checkout.sha256 added (271 carried v1.2 entries minus the two submission-GDS entries, plus the five reports, U9 adoption trio, Set E subset, CASE-3 run-card/verdicts/logs, external-artifacts.md, decision-record.md); external/local artifacts separated into external-artifacts.md with canonical-GDS retrieval instructions; U9 marked resolved-adopted (D-20261214-u9-infoyaml-adoption, e179b0b); U11 marked resolved (Set E committed f78b394b); CASE-3 adjudicated status recorded (D-20261215-case3-verdict-adjudication: authorized-attempt verdict INCONCLUSIVE/not exercised; run6 = outside-grant corroborating evidence only; T2-T6 HOLD). Original v1.2 sidecar + 273/273 working-tree result preserved unchanged as scoped history. Release NOT approved; human release review PENDING (REQ-026/027)."
     }
   ],
   "release_commit": {
@@ -41,7 +46,8 @@
       "any artifact from a different baseline combined with these (no B17 phys-01 result merging \u2014 REQ-025)",
       "any unreviewed report (every report listed has a recorded disposition)",
       "private/credential material (owner review boundary, G7 entry rule)"
-    ]
+    ],
+    "fix_commit_note": "The v1.3 fix commit sha cannot be embedded in this manifest (chicken-and-egg, same self-reference pattern as v1.2); recorded post-commit in docs/work-log.md and Notion Progression. Parent lineage: f70f42e (release commit) -> ... -> 811fc3ab (adjudication record) -> <fix commit>."
   },
   "baseline_identity": {
     "baseline_tag": "baseline-hw-v0.1",
@@ -712,7 +718,9 @@
         "D-20261214-g605-x-finding-disposition (129 un-reset core FF bits; X at t=0; RTL if(X) masks; gate-level T1 FAIL per plan X-escape contract; attempt1 FAIL preserved)"
       ],
       "decision_record": "evidence/tracking/g605-gls-disposition-2026-12-14/decision-record.md",
-      "classification": "simulated"
+      "classification": "simulated",
+      "curated_tracked_subset_v1_3": "evidence/G6/gls-evidence-d07v2-2026-12-14/ (Set E curated subset, committed f78b394b; MANIFEST.sha256 29/29; honest gaps recorded: missing original out/cell-run.log -> marked 2026-12-15 re-run; attempt1 input-manifest pins pristine tb a8ffa3cc vs actually-run e7fa0d04 3-line disclosed xmon edit; no VCD/waveforms exist)",
+      "case3_diagnostic_v1_3": "evidence/tracking/g607-case3-gls-runcard-2026-12-14/ (run card pre-results pin 3af93ae0 sha 768ba147...; verdicts.md + 2026-12-15 adjudication addendum; attempt1-presnapshot.json 57 entries; logs/ 10 files + MANIFEST 10/10) \u2014 see U14 + D17-case3-adjudication"
     },
     "F_constraint_audit": {
       "final_constraint_inventory": "evidence/tracking/g601-d07v2-constraint-delta-2026-12-12/delta.md (2026-12-12; records-only; G6.01 draft inventory unchanged)",
@@ -980,6 +988,10 @@
     {
       "id": "D16-tool-version-gap",
       "text": "Tool-version capture gap: OpenROAD and KLayout version banners not found at step-log heads; identity bound to the pinned LibreLane image digest. Yosys/Magic/Netgen/iverilog verified from logs."
+    },
+    {
+      "id": "D17-case3-adjudication",
+      "text": "CASE-3 bounded GLS diagnostic (D-20261214-case3-disposition-b) executed 2026-12-15; owner-delegated adjudication D-20261215-case3-verdict-adjudication: the first scored run (out/case3-run.log) aborted on the harness LEN assertion at 1376000 BEFORE the CASE-3 collision \u2014 under pinned run-card \u00a79 (stop on first mismatch/abort) that spent the single-attempt grant, so the authorized-attempt hardware verdict is INCONCLUSIVE/not exercised. run6 PASS (LEN correction per owner-adopted G5.03 Option B revision + directed force/release across the collision edge; 129-bit zero init; functional zero-delay) is outside-grant corroborating evidence only: overflow INFERRED from the preregistered named-state proxy (raw_rx_full/rx_push/reject_reason absorbed into unnamed gates), 623-tick/$finish matches corroborate alignment not proxy equivalence; no unconditional real-overflow/CASE-3 signoff. T1 FAIL NOT erased; no timing/silicon/reset-safety claim. Evidence: evidence/tracking/g607-case3-gls-runcard-2026-12-14/ (runcard pinned pre-results 3af93ae0; verdicts.md + addendum; 10 tracked logs)."
     }
   ],
   "unresolved_issues": [
@@ -1026,7 +1038,7 @@
     {
       "id": "U9",
       "text": "NEW (Task 1): project info.yaml is not strict YAML (unquoted \": \" in title/description) \u2014 the official precheck cannot load it as-is; the submission info.yaml must be fixed (quote the two values) before REQ-001 submission. Attempt-1 evidence preserved; fix candidate documented in the precheck evidence dir. Owner/coordinator decision on updating the frozen flow file (it is hash-pinned b836b13e... \u2014 changing it is a flow change under the change rule). ATTEMPT-2 CONFIRMATION: with the minimally-quoted copy the official precheck passes 10/10 (0 DRC violations) \u2014 the quoting fix is sufficient for the precheck; adoption for submission still requires owner/coordinator approval (flow change to hash-pinned file). Evidence: evidence/G6/g606-precheck-d07v2-2026-12-14/attempt2/.",
-      "status": "open"
+      "status": "resolved-adopted: D-20261214-u9-infoyaml-adoption (quoting-only variant adopted as versioned local submission-flow input, commit e179b0b; historical pin b836b13e... retained; provenance recorded; no freeze/release rewrite)"
     },
     {
       "id": "U10",
@@ -1036,7 +1048,7 @@
     {
       "id": "U11",
       "text": "Set E (GLS) evidence lives under gitignored runs/ \u2014 coordinator decision: force-add key files, retain local-only with disclosure, or relocate",
-      "status": "open"
+      "status": "resolved: Set E curated tracked subset committed (f78b394b, evidence/G6/gls-evidence-d07v2-2026-12-14/, MANIFEST 29/29); bulky local-only data listed in external-artifacts.md with pointers/digests"
     },
     {
       "id": "U12",
@@ -1047,6 +1059,16 @@
       "id": "U13",
       "text": "Pre-existing sidecar staleness in referenced frozen records: G4.06 manifest.sha256 PROGRESS.md entry incorrect even at its commit; G4.07 manifest.sha256 review-record.md is a draft-time snapshot superseded by gate-close commits. Freeze content referenced, not modified; no action taken (append-only discipline).",
       "status": "disclosed"
+    },
+    {
+      "id": "U13",
+      "text": "G6.07 fix-package re-review: v1.3 fix commit + clean-checkout validation + decision record routed to the owner-delegated reviewer (session 01a2735b-bca1); re-review outcome pending",
+      "status": "open"
+    },
+    {
+      "id": "U14",
+      "text": "Criterion (b) 'GLS passes incl. gate-level CASE-3' remains UNSATISFIED: D-20261215-case3-verdict-adjudication \u2014 authorized attempt INCONCLUSIVE (first scored run aborted on LEN assertion before collision; grant spent); run6 = outside-grant corroborating evidence (proxy-inferred overflow; no signoff); T2-T6 HOLD; T1 FAIL stands; human disposition pending",
+      "status": "open"
     }
   ],
   "change_control": {
@@ -1080,7 +1102,10 @@
       "detail": "verification-log.json (this directory)"
     },
     "sidecar": "release-manifest.json.sha256 (this directory) \u2014 '<hex>  <file>' lines, repo-relative paths from repo root, covering every file in the _worker-state.json sidecar_groups (manifest_of_record_dir, markdown_dir, set_A_sources, g6_run_launch_evidence, set_F_constraint_delta, set_G_programs) that exists in-repo; checked with sha256sum -c in the repo root at finalization",
-    "sidecar_check_result": "ALL-OK (166/166 files) at 2026-12-14T14:27:30+00:00 (pre-finalization snapshot; sidecar_check snapshot rc=0). Authoritative final check: sidecar regenerated after this JSON edit, then `sha256sum -c` re-run in repo root \u2014 full output captured in sidecar-check-output.txt (this directory; intentionally outside the sidecar to avoid a self-hash cycle)."
+    "sidecar_check_result": "ALL-OK (166/166 files) at 2026-12-14T14:27:30+00:00 (pre-finalization snapshot; sidecar_check snapshot rc=0). Authoritative final check: sidecar regenerated after this JSON edit, then `sha256sum -c` re-run in repo root \u2014 full output captured in sidecar-check-output.txt (this directory; intentionally outside the sidecar to avoid a self-hash cycle).",
+    "sidecar_v1_3": "release-manifest-v1.3-clean-checkout.sha256 (this directory) \u2014 '<hex>  <file>' lines, repo-relative; scope: 271 carried v1.2 entries (273 minus the two submission-GDS entries), five force-tracked attempt2 precheck reports, U9 adoption trio, Set E subset (30), CASE-3 tracking files (14), external-artifacts.md, decision-record.md, and this manifest at v1.3; excludes itself; every entry must verify from a clean checkout of the fix commit alone",
+    "external_artifacts": "external-artifacts.md (this directory) \u2014 canonical GDS identity + retrieval/verification; bulky local-only run data pointers/digests; separated from the clean-checkout sidecar per D-20261214-g607-request-changes item 1",
+    "clean_checkout_validation_v1_3": "procedure: git archive <fix-commit-sha> | tar -x -C <tmpdir>; cd <tmpdir>; sha256sum -c evidence/G6/g606-release-manifest-2026-12-14/release-manifest-v1.3-clean-checkout.sha256 \u2014 all entries OK from the new commit alone; output saved post-commit (checkpoint commit) per the same pattern as the f70f42e release + d01c3dc checkpoint"
   },
   "non_claims": [
     "The release commit does not exist. No commit was made by this task; no hash of a release commit is claimed (placeholders only).",
@@ -1119,6 +1144,13 @@
       "info_yaml_context": "U9 context: attempt2 ran with the minimally-quoted COPY of info.yaml (9bf43572...; title/description double-quoted, inner text byte-preserved, 2-line diff). Frozen original b836b13e... NOT modified; physical run tree read-only. This is a diagnostic of what a REQ-001 submission would do after adopting the U9 fix; adoption is an owner-delegated flow-change decision (U9), not taken here.",
       "evidence": "evidence/G6/g606-precheck-d07v2-2026-12-14/attempt2/ (tt/precheck/reports/results.xml + results.md, precheck.log EXIT_CODE=0, attempt-notes.md, input-manifest.json)"
     },
-    "report": "evidence/G6/g606-precheck-d07v2-2026-12-14/precheck-report.md (\u00a76 attempt2 results, \u00a77 verdict: PASS with U9 condition)"
+    "report": "evidence/G6/g606-precheck-d07v2-2026-12-14/precheck-report.md (\u00a76 attempt2 results, \u00a77 verdict: PASS with U9 condition)",
+    "u9_adoption": {
+      "decision": "D-20261214-u9-infoyaml-adoption (owner-delegated, limited approval)",
+      "adopted_variant": "evidence/tracking/u9-infoyaml-adoption-2026-12-14/info.yaml sha256 9bf435727314260a1072255a44c894f3fa1e938d823aec9c18c2c801c049f521 (quoting-only fix; commit e179b0b)",
+      "historical_pin_retained": "b836b13ee19c215d24ba6da8fc4e95096da4052d58a59a2b89a02c4b902869fc (frozen physical-run pin)",
+      "provenance": "evidence/tracking/u9-infoyaml-adoption-2026-12-14/provenance.md; submission packet must carry this provenance"
+    },
+    "reports_tracking_v1_3": "The five attempt2 precheck reports (drc_pin_label_purposes_overlapping_drawing.xml, drc_sg13cmos5l.xml, drc_zero_area.xml, results.md, results.xml) were silently skipped by the TT tool's nested reports/.gitignore during the original git add; force-tracked + hash-pinned in the v1.3 fix commit (D-20261214-g607-request-changes item 1)."
   }
 }

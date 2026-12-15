@@ -6092,3 +6092,41 @@ No harness adaptation, no gate change, no physical re-run performed. Physical ru
   adjudicated status) -> clean-checkout validation -> re-review package to
   the delegated session -> human release-review routing to owner (REQ-026/
   027). Optionally prepare (no execution) the corrected T2-T6 run card.
+
+
+## 2026-12-15 — G6.07 fix package commit (manifest v1.3; clean-checkout sidecar split)
+
+Implements D-20261214-g607-request-changes item 1 + the v1.3 manifest plan:
+
+- Five attempt2 precheck reports FORCE-TRACKED (drc_pin_label_purposes_
+  overlapping_drawing.xml, drc_sg13cmos5l.xml, drc_zero_area.xml, results.md,
+  results.xml) — root cause was the TT tool's own nested reports/.gitignore
+  (line 14) silently skipping them at the original git add. Reviewer's
+  enumeration re-confirmed exactly (266 match / 7 absent at f70f42e clean
+  checkout; no other gaps — full ignored/untracked audit of the precheck
+  tree).
+- NEW clean-checkout sidecar release-manifest-v1.3-clean-checkout.sha256
+  (320 entries): 271 carried v1.2 entries (273 minus the two submission-GDS
+  entries) + 49 new release-evidence files (U9 adoption trio e179b0b; Set E
+  subset 30 files f78b394b; CASE-3 run-card/verdicts/snapshot + 10 logs
+  811fc3ab; external-artifacts.md; decision-record.md). Excludes itself;
+  all 320 verified OK on disk pre-commit.
+- EXTERNAL artifacts separated into external-artifacts.md: canonical GDS
+  (physical-tree path, sha256 8bcce75f...dbc36, 40,411,592 B — re-verified
+  on disk today) + retrieval/verification instructions; bulky local-only
+  runs/ data pointers (attempt1 57-file presnapshot; case3 out/ vvp binaries
+  pinned via final-hashes.json; SDF corners; rebuildable build/ dirs).
+- Manifest v1.2 -> v1.3 (41 insertions/9 deletions; deep structural diff
+  verified = exactly the intended 15 changes, nothing lost): U9 resolved-
+  adopted; U11 resolved; U13 (re-review pending) + U14 (criterion (b)
+  unsatisfied; CASE-3 adjudicated status) added; D17-case3-adjudication
+  disclosure; E_gate_level curated-subset + CASE-3 pointers; verification
+  sidecar_v1_3/external_artifacts/clean_checkout_validation; release_commit
+  fix_commit_note (self-reference pattern). Original v1.2 sidecar +
+  sidecar-check-output.txt preserved unchanged (273/273 working-tree
+  result kept as scoped history; re-verified 273/273 on disk today).
+- Validation from this commit alone: git archive <sha> | tar -x, then
+  sha256sum -c the v1.3 sidecar in the extracted tree (output recorded in
+  the follow-up checkpoint commit, same pattern as f70f42e -> d01c3dc).
+- Still NOT approved for release; human release review PENDING (REQ-026/
+  027); no push. Re-review package routes to session 01a2735b-bca1 next.
