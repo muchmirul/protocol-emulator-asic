@@ -7092,3 +7092,43 @@ are human/external: release-review reviewer unassigned (REQ-026/027);
 owner-only entrant AI-use statement; owner-only publication vehicle and
 submission execution; official submission form not yet posted (G7.05
 monitoring); deadline 2027-01-18 23:59 AoE.
+
+
+## 2026-12-15 — Journey-visibility audit + Notion/repo updates (goal 38365795)
+
+Owner directive (new thread goal `38365795`): make sure all progress is
+updated and appended on Notion so the journey of this Jane Street ASIC
+challenge is visible to now, and check the repo and all file outputs are
+updated on repo.
+
+**Audited (verified, no change needed):**
+- Repo: tree clean; all key file outputs present (G7 release docs
+  `d227cd0e`, board plan `8d9d5a7a`, packets+recipe `998d2208`, sanitized
+  candidate `1f667c09`, TOTAL REVIEW `697b6987`, handoff INDEX `6b8adaac`,
+  tracker-sync receipts `ff94cf29`). The 4 untracked items are documented
+  exclusions (two watchdog `build/` dirs + two large GDS submission copies;
+  authoritative netlist/GDS live in the physical repo by design). Design
+  artifacts are in `/home/dev/protocol-emulator-asic-g3-physical/...`; the
+  sanitized public candidate is local staging (unpublished) by design.
+- Notion progression journal (append-only, `41bc71b6`): complete — 308
+  dated entries spanning 2026-10-02 (challenge reference) to 2027-01-18
+  (deadline), work body 2026-11-17 -> 2026-12-15; latest entry is the owner
+  pause instruction. No gaps found.
+
+**Changed:**
+- Notion MASTER (`3f8c71b6`): inserted "Current project position — 2026-12-15
+  (journey overview)" above the retained 2026-12-02 checkpoint (before_content
+  anchor; annotate-not-replace). Content: current position, G0->G7 milestone
+  journey, open human/external gates, disclosed criterion-(b) limitation, and
+  pointers to the detailed records. Read-back verified (markers journey
+  overview / 2026-12-15 / phys-d07v2-01 / ttihp27a / ff94cf29 / Open gates /
+  C128 all present; new section precedes the old header).
+- `PROGRESS.md`: added a dated 2026-12-15 annotation pointing to
+  PROJECT_CONTEXT.md as the authoritative live state and marking the
+  2026-12-12 checkpoint (and earlier) as historical. The stale "Current
+  checkpoint — 2026-12-12" said G5 pending acceptance / G6-G7 held; current
+  state is G5.07 accepted, G6 complete, G7 release prep complete.
+
+**Limits:** this is records/documentation work only; no gate, grant, RTL,
+freeze, push, publication, submission, or physical run changed. The goal was
+NOT marked complete — submission is not owner-verified.
