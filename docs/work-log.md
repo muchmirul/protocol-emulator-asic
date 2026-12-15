@@ -6713,3 +6713,23 @@ routing).
 - GATES: publication NOT authorized; human release review PENDING (reviewer
   unassigned); candidate dir = local staging artifact, not a repo; dev repo
   private. Nothing pushed/published/submitted.
+
+
+## 2026-12-15 — Advisor dispositions on the sanitized-package questions recorded (D-20261215-advisor-assembly-dispositions)
+
+- (1) g501/g504 DEFAULT-DENY STANDS (exclusion recorded against A1.18; no
+  claim the candidate reproduces the omitted suites; later inclusion needs a
+  narrow path list + digests + license/privacy review). (2) RETAIN the bare
+  ChipSim name + 6 tool-banner copyright emails at existing locations (not a
+  general exception); advisor byte search: 71 occurrences across 17 payload
+  files, none in the 5 records — the coordinator's 17 count stands, the
+  worker's 16 and the work-log's attribution to package-local records are
+  SUPERSEDED (append-only correction added to REPORT.md; candidate snapshot
+  untouched, MANIFEST 79ae2d2f...12476 unchanged). (3) HOLD A1.21 — Packet D
+  stays out of the candidate; public-facing AI-use text needs separate exact
+  approval; only the owner may supply/endorse personal statements; delegated
+  AI must not attest as the entrant; even exact-text clearance would not
+  authorize publication/submission or satisfy the open human review.
+- Limits: integrity checks only, not release/legal signoff; preserve the
+  snapshot; bundled manifests are provenance, not verification commands; no
+  rebuild/fetch/run/repo creation/push/publication/submission authorized.

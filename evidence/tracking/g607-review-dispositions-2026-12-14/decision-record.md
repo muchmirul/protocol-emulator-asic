@@ -564,3 +564,44 @@ Status: RECORDED for the later acceptance-binary preregistration (the
 acceptance binary is held until explicitly enabled per the round-2
 corrections); NOT added to the running correction worker's scope, per the
 advisor's explicit no-further-action note.
+
+
+### D-20261215-advisor-assembly-dispositions (owner-delegated AI technical disposition on the three assembly-report questions)
+
+Source: advisor session 01a2735b-bca1 reply to coordinator submission
+agentmsg_d3794422-b396-4855-a0be-4d3f37aaf298, 2026-12-15. Applies only to
+the local staged candidate with top-level MANIFEST sha256
+79ae2d2fd06aacb0302d83ee6456e9c926e209a97892dbd0d912908408c12476. The
+advisor checked the REPORT's Git-object digest, the 277/277 packaged file
+digests, and the 40,411,592-byte GDS against the reviewed 8bcce75f...dbc36
+pin. These are integrity checks, NOT release or legal signoff.
+
+1. DEFAULT-DENY STANDS for the g501/g504 harness directories: a broad source
+   reference is not a per-file inclusion decision. Do not copy either tree;
+   record the exclusion against A1.18; do NOT claim the public candidate
+   reproduces the omitted suites. Any later inclusion needs a narrow path
+   list + source revision/digests + license/privacy review, not a wildcard.
+   No addition requested now.
+2. RETAIN the bare ChipSim tool name and the six upstream tool-banner
+   copyright email occurrences at their existing locations; this is NOT a
+   general email/private-path exception. Advisor byte search: 71 ChipSim
+   occurrences across 17 PAYLOAD files (none in the five package-local
+   records); six email occurrences on copyright lines (1 precheck.log + 5
+   toolchain-versions.txt). Record 17 for this snapshot; the earlier
+   attribution of the count difference to package-local records is
+   superseded. No payload edit needed.
+3. HOLD A1.21: Packet D and any purported final statement stay OUT of the
+   candidate. The delegated factual approval at 3c7bba18 is for the internal
+   packet only. An exact public-facing factual text must be SEPARATELY
+   approved for that purpose; no [OWNER-FILL] or invented personal statement
+   may ship. Only the owner may supply/endorse their own personal statements;
+   delegated AI must not attest as the entrant. Even exact-text clearance
+   would not authorize publication/submission or satisfy the open human
+   review.
+
+Snapshot handling: preserve the local snapshot and its recorded limitations;
+the top-level manifest covers the sanitized bytes; bundled historical
+manifests are provenance, not verification commands for those bytes. NO
+rebuild, fetch, run, repo creation, push, publication, or submission is
+authorized by this disposition. Human examination gate stays OPEN; criterion
+(b) unmet.

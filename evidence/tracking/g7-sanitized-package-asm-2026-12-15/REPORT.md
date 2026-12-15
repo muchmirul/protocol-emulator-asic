@@ -206,3 +206,19 @@ A1.13/A1.18 above; totals: 273 copied files, 0 mismatches.
 - Frozen evidence, `runs/`, gates, statuses, and decisions were not touched.
 - Estimates carried (not verified here): pad round-trip ~10 ns and ~66 MHz
   ceiling are organizer estimates — no CMOS5L silicon back yet.
+
+
+---
+
+## Correction (2026-12-15, appended — original text above preserved unchanged)
+
+The class-9 count above ("71 bare tool-name mentions in 16 files") is
+SUPERSEDED: the owner-delegated AI advisor's read-only case-insensitive byte
+search of the current candidate tree found **71 ChipSim occurrences across 17
+payload files, none in the five package-local records**. Per advisor
+disposition D-20261215-advisor-assembly-dispositions, 17 is recorded for this
+snapshot; the earlier work-log attribution of the difference to the
+package-local records is likewise superseded. The six email occurrences sit on
+copyright lines: one in precheck.log, five in toolchain-versions.txt. No
+payload edit was needed or made; the candidate snapshot is preserved as-is
+(top-level MANIFEST sha256 79ae2d2f...12476 unchanged).
