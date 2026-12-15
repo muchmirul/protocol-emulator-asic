@@ -1,11 +1,14 @@
 # Criterion (b) decision support — DRAFT (2026-12-15)
 
-> **Successor revision (2026-12-15):** successor of the d01c/d0a1b69b draft,
-> corrected per D-20261215-advisor-rereview-criterion-b + T2-T6 source-check
-> addendum (same decision record,
-> evidence/tracking/g607-review-dispositions-2026-12-14/decision-record.md).
-> Original preserved in git history at d0a1b69b. This revision is DOCUMENTS
-> ONLY: no simulation, no implementation, no execution approval.
+> **Successor revision (2026-12-15, ROUND 2):** round-2 successor of
+> ba1db30b, corrected per D-20261215-advisor-rereview-criterion-b-round2
+> (recorded at commit d43d9b81; same decision record,
+> evidence/tracking/g607-review-dispositions-2026-12-14/decision-record.md)
+> plus the T2-T6 source-check addendum. The round-1 successor (ba1db30b)
+> corrected the d01c/d0a1b69b draft per
+> D-20261215-advisor-rereview-criterion-b; the original is preserved in git
+> history at d0a1b69b. This revision is DOCUMENTS ONLY: no simulation, no
+> implementation, no execution approval.
 
 **STATUS: DRAFT FOR THE OWNER / HUMAN REVIEWER. NOT A DECISION. NOT AN
 AUTHORIZATION.** This document presents, neutrally, the no-new-run alternative
@@ -40,8 +43,11 @@ validated from its own commit):
    harness sources; the stock PDK model and UDP model are local-only in the
    attempt1 run dir (07-local-only-pointers.md), not tracked copies.
 2. **RTL control 6/6 PASS** — the same acceptance tb passes all 6 cases at
-   D07-v2 RTL (validates the tb; a gate-level failure is an RTL/gate
-   divergence, not a tb defect): Set E 03-rtl-control/.
+   D07-v2 RTL. 6/6 on the RTL control; the cause of any later gate-level
+   failure STILL REQUIRES INVESTIGATION and is not pre-attributed to a tb or
+   RTL/gate divergence (runcard-v2-draft.md section 4 discloses the same;
+   per D-20261215-advisor-rereview-criterion-b-round2 this replaces the
+   earlier "not a tb defect" claim): Set E 03-rtl-control/.
 3. **CASE-3 bounded diagnostic record** —
    evidence/tracking/g607-case3-gls-runcard-2026-12-14/ (run card pre-results
    pin at commit 3af93ae0; verdicts + adjudication addendum; nine tracked
@@ -85,11 +91,20 @@ card (runcard-v2-draft.md) would add:
    the corrected D07-v2 LEN oracle (the deviation that aborted the prior
    first scored run is fixed and preregistered), the directed counter
    injection mechanism (with a bounded, separate pre-launch probe), and the
-   hardened stop rule. A PASS relying on the overflow proxy is subject to the
+   hardened stop rule. The run MAY NEVER REACH the collision: a pre-witness
+   abort records CASE-3 INCONCLUSIVE/not exercised under the runcard section
+   9 item-5 sole verdict rule (round-2 corrected), so even a CASE-3 verdict
+   is not guaranteed. A PASS relying on the overflow proxy is subject to the
    pre-launch adjudication standard (runcard-v2-draft.md section 8) and does
    not automatically unlock T2-T6.
-2. Gate-level T2-T6 verdicts (t2-t6-checks-proposal.md): the five
-   acceptance-tb cases at gate level, against the 6/6 RTL-control baseline.
+2. NOT gate-level T2-T6 verdicts: a CASE-3-only authorization cannot yield
+   them. The CASE-3 run may never reach the collision, and alone cannot
+   produce a T2-T6 verdict; T2-T6 (t2-t6-checks-proposal.md: the five
+   acceptance-tb cases at gate level, against the 6/6 RTL-control baseline)
+   require ANOTHER authorization AFTER a qualifying CASE-3 result. That
+   future authorization would SUPPLEMENT the record and would NEVER replace
+   it — the T1 FAIL, the authorized-attempt INCONCLUSIVE, the outside-grant
+   status of run6, and all disclosures are preserved.
 3. A cleaner evidentiary story for the write-up: one authorized,
    hash-pinned, ledger-clean gate-level record instead of a spent grant plus
    outside-grant corroboration.
@@ -145,16 +160,19 @@ recorded a recommendation to PREPARE option (b) documents for human review
 alongside this alternative — that recommendation is recorded fact here; the
 decision itself belongs to the owner/human reviewer.
 
-**Option (a) — ACCEPT WITH DISCLOSURE of the current package.**
-Consequences: release decision proceeds on the existing evidence — physical
-signoff PASS, official precheck PASS 10/10, 3-corner STA 0 violations,
-RTL-control 6/6, the preserved negative gate-level record, the outside-grant
-CASE-3 corroboration, and the full disclosures. Choosing no new run is NOT
-itself a waiver: a no-new-run/hold decision needs NO change to the internal
-rule and leaves criterion (b) UNSATISFIED on record. If the reviewer instead
-wants criterion (b) recorded as not-required-for-release or waived, that is
-an express disposition — a records/rule action (option (c) below) — and must
-be recorded expressly. Risks: the write-up must honestly carry
+**Option (a) — HOLD: no new run; retain the evidence for human review.**
+Consequences: no new run is authorized; the existing evidence package —
+physical signoff PASS, official precheck PASS 10/10, 3-corner STA 0
+violations, RTL-control 6/6, the preserved negative gate-level record, the
+outside-grant CASE-3 corroboration, and the full disclosures — is retained
+as the record for human review. This option is a HOLD, NOT an approval for
+release: choosing no new run is NOT itself a waiver and NOT itself a release
+approval — a no-new-run/hold decision needs NO change to the internal rule
+and leaves criterion (b) UNSATISFIED on record. Approval for release —
+including any disposition recording criterion (b) as not-required-for-
+release or waived — is a separate, express records/rule action with its own
+disposition (option (c) below or an explicit human release decision) and
+must be recorded expressly. Risks: the write-up must honestly carry
 T1 FAIL + X-abort + INCONCLUSIVE authorized CASE-3 + no gate-level CASE-3
 pass; against an official "strongly recommended" GLS line this is a weaker
 verification story than option (b) would produce, though the official rules

@@ -1,11 +1,14 @@
 # Proposed T2-T6 gate-level acceptance checks — DRAFT (2026-12-15)
 
-> **Successor revision (2026-12-15):** successor of the d01c/d0a1b69b draft,
-> corrected per D-20261215-advisor-rereview-criterion-b + T2-T6 source-check
-> addendum (same decision record,
-> evidence/tracking/g607-review-dispositions-2026-12-14/decision-record.md).
-> Original preserved in git history at d0a1b69b. This revision is DOCUMENTS
-> ONLY: no simulation, no implementation, no execution approval.
+> **Successor revision (2026-12-15, ROUND 2):** round-2 successor of
+> ba1db30b, corrected per D-20261215-advisor-rereview-criterion-b-round2
+> (recorded at commit d43d9b81; same decision record,
+> evidence/tracking/g607-review-dispositions-2026-12-14/decision-record.md)
+> plus the T2-T6 source-check addendum. The round-1 successor (ba1db30b)
+> corrected the d01c/d0a1b69b draft per
+> D-20261215-advisor-rereview-criterion-b; the original is preserved in git
+> history at d0a1b69b. This revision is DOCUMENTS ONLY: no simulation, no
+> implementation, no execution approval.
 
 **STATUS: DRAFT FOR HUMAN REVIEW. NOT AN AUTHORIZATION. NOT EXECUTED.**
 These five cases are ELIGIBLE ONLY after a qualifying CASE-3 PASS under a
@@ -89,10 +92,26 @@ hash-pinned before any launch):
 1. Base: the acceptance tb (pristine source pin a8ffa3cc... above) with the
    one disclosed xmon edit; gate-level DUT = the pinned mapped netlist
    (164f1be2...dd3b). No RTL in the sim.
-2. Conventions (from the tb itself, unchanged): 20 MHz clock (50 ns period);
-   stimulus driven on negedge; status sampled at negedge; X tolerated ONLY
-   during reset; every wait bounded; registered pull-up pad model
+2. Conventions verified against the pinned tb source, with the round-2
+   source-check corrections below: 20 MHz clock (50 ns period); status
+   sampled at negedge; every wait bounded; registered pull-up pad model
    (uio_in <= pad; pad = oe ? out : 1); global watchdog $fatal at 30 ms sim.
+   SOURCE-CHECK CORRECTIONS (this revision REPLACES the earlier blanket
+   claims, per D-20261215-advisor-rereview-criterion-b-round2): (i) "stimulus
+   driven on negedge" is NOT universally true of the stock tb — in send_nib
+   (tb_gls.sv:90-103) the next nibble samples H_READY when called and, if
+   ready is already high, drives H_VALID/data immediately on the preceding
+   nibble's posedge; the negedge wait (tb_gls.sv:90-93) occurs only while
+   H_READY is low. (ii) "X tolerated ONLY during reset" is REMOVED as a
+   blanket claim: the X-escape monitor (xmon_gls.sv:14-21) sets `released`
+   only when settle > 2, so the first monitored negedge follows the THIRD
+   consecutive rst_n-high posedge (:16) — that monitor is NOT evidence about
+   the earlier settle window, and no general X-tolerance claim about the
+   stock tb is made here. These are HISTORICAL timings of the pinned stock
+   tb, NOT a prescription for any future driver: any future stimulus-timing
+   or X-policy requirement for the new binary is separately specified and
+   hash-pinned in the pre-launch addendum; the PROPOSED REQUIREMENTS below
+   govern the new binary independently of the stock tb's timing.
    DISCLOSED existing-bench behavior: the stock tb's waits are X-sensitive
    (`while (!hready)` / `while (!rvalid)` loops do not fire when the signal
    is X — they skip), and some handshake signals deassert at posedge (hvalid
@@ -102,14 +121,20 @@ hash-pinned before any launch):
    those waits/comparisons; the waits remain bounded timeouts only.
 3. Pin-level X-escape monitor instantiated (xmon_gls.sv, sha256
    af1fa1d4f6041b4774de72f5211c994b427eaefd007a584e1c90b5ee9393bec6).
-   DISCLOSED existing behavior (xmon_gls.sv:14-25): sampling is on negedge
-   clk after reset release plus a 2-cycle settle (:14-18); each X observation
-   PRINTS XMON-FAIL but the monitor aborts only above 20 events (:24) and
-   does not increment the tb error counter; internal-node X is not covered
-   (header lines 3-7). EXACT X sampling window for the proposed binary:
-   negedge clk, after reset release + 2-cycle settle, pins uo_out/uio_out/
-   uio_oe/pad only. PROPOSED REQUIREMENT: a separately pinned fail-fast
-   wrapper/edit treats the FIRST XMON-FAIL as an immediate case failure.
+   DISCLOSED existing behavior (xmon_gls.sv:14-25, source-checked): sampling
+   is on negedge clk once `released` is set — `released` is set only when
+   settle > 2, i.e. the first monitored negedge follows the THIRD consecutive
+   rst_n-high posedge (:14-18); the monitor is therefore NOT evidence about
+   the earlier settle window (the header comment's "+2-cycle settle"
+   wording describes this same condition); each X observation PRINTS
+   XMON-FAIL but the monitor aborts only above 20 events (:24) and does not
+   increment the tb error counter; internal-node X is not covered (header
+   lines 3-7). EXACT X sampling window for the proposed binary: negedge clk,
+   after reset release with the same settle condition (first monitored
+   negedge follows the third consecutive rst_n-high posedge), pins
+   uo_out/uio_out/uio_oe/pad only. PROPOSED REQUIREMENT: a separately pinned
+   fail-fast wrapper/edit treats the FIRST XMON-FAIL as an immediate case
+   failure.
 3a. Fail-fast vs stock accumulation (disclosed existing behavior): the stock
    acceptance tb ACCUMULATES opcode/CRC/check errors (cur_errs;
    tb_gls.sv:164-195) and reports at case end; it does NOT stop on first
@@ -207,9 +232,11 @@ values are known values; any X on a checked net fails the case.
     straddles the STATUS result byte boundary per G3.03 sec.5) — not inferred
     from X-sensitive waits.
 - Gate-level note: the watchdog/limit path (2,000,000-cycle internal counter;
-  the image's own limit fires first). Budget note: this is the longest case
-  (up to 20 ms sim at gate level — see runcard-v2-draft.md section 11
-  estimates).
+  the image's own limit fires first). Budget note: this is the longest case —
+  up to 20 ms sim per wait phase at gate level (the 400,000-cycle bound
+  applies to the RUNNING-rise and RUNNING-fall waits SEPARATELY; 20 ms is a
+  per-phase worst case, NOT an overall T5 cap), inside the 30 ms SUITE cap —
+  see runcard-v2-draft.md section 11 estimates.
 
 ### T6 reinit_after_reset
 - Stimulus: rst_n pulse (4 negedges low) after the T5 fault; then a full
@@ -232,8 +259,9 @@ the verdict mapping (PASS requires ALL checks with known values and no X on
 any checked/sampled net; a mismatch or prohibited X at a REACHED check =>
 FAIL; a harness abort BEFORE the case's checks are reached => INCONCLUSIVE /
 not exercised; earlier per-case results preserved; anything unmappable =>
-INCONCLUSIVE, not PASS — per runcard-v2-draft.md section 9 as corrected by
-D-20261215-advisor-rereview-criterion-b).
+INCONCLUSIVE, not PASS — per runcard-v2-draft.md section 9 item 5 (the sole
+verdict rule) as corrected by D-20261215-advisor-rereview-criterion-b and
+-20261215-advisor-rereview-criterion-b-round2).
 
 ## 6. Eligibility and conditions
 

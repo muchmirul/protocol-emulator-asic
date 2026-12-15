@@ -1,11 +1,14 @@
 # CORRECTED CASE-3-FIRST gate-level GLS run card — DRAFT v2 (2026-12-15)
 
-> **Successor revision (2026-12-15):** successor of the d01c/d0a1b69b draft,
-> corrected per D-20261215-advisor-rereview-criterion-b + T2-T6 source-check
-> addendum (same decision record,
-> evidence/tracking/g607-review-dispositions-2026-12-14/decision-record.md).
-> Original preserved in git history at d0a1b69b. This revision is DOCUMENTS
-> ONLY: no simulation, no implementation, no execution approval.
+> **Successor revision (2026-12-15, ROUND 2):** round-2 successor of
+> ba1db30b, corrected per D-20261215-advisor-rereview-criterion-b-round2
+> (recorded at commit d43d9b81; same decision record,
+> evidence/tracking/g607-review-dispositions-2026-12-14/decision-record.md)
+> plus the T2-T6 source-check addendum. The round-1 successor (ba1db30b)
+> corrected the d01c/d0a1b69b draft per
+> D-20261215-advisor-rereview-criterion-b; the original is preserved in git
+> history at d0a1b69b. This revision is DOCUMENTS ONLY: no simulation, no
+> implementation, no execution approval.
 
 **STATUS: DRAFT FOR HUMAN REVIEW. THIS IS NOT AN AUTHORIZATION.** No run may be
 launched from this card without a separate, prospective, explicit one-shot
@@ -146,13 +149,37 @@ ARCHITECTURE-OPERATION.md, wire-framing section):
   LEN + 5 bytes; against this design that is one byte past the host's response
   and deadlocks ("recv: no rvalid"). Every frame expectation in the new harness
   MUST be sourced from the APPROVED CONTRACT DOCS, independent of the DUT:
-  docs/interfaces.md (G1.03 — wire framing, STATUS payload layout, error
-  codes), docs/reset-recovery.md (G1.06 — STOP/recovery/priority rules), and
-  docs/workloads.md (2,000,000-tick watchdog; "timeout wins a same-cycle
-  conflict"). NOT from frozen 2026-11-22 bench constants, and NOT sourced from
-  the DUT itself: the pinned current host RTL (g303_nibble_host.sv, sha256
-  89adb9de... above) and the release-docs framing statement above are
-  OFFLINE CROSS-CHECKS only, re-verified BEFORE launch.
+  docs/interfaces.md (G1.03 — wire framing and error codes; its STATUS
+  byte-slot payload layout at :141-145 CONFLICTS with the G3.03 bit-packed
+  result layout — see the packing disclosure below), docs/reset-recovery.md
+  (G1.06 — STOP/recovery/priority rules), and docs/workloads.md
+  (2,000,000-tick watchdog; "timeout wins a same-cycle conflict"). NOT from
+  frozen 2026-11-22 bench constants, and NOT sourced from the DUT itself: the
+  pinned current host RTL (g303_nibble_host.sv, sha256 89adb9de... above) and
+  the release-docs framing statement above are OFFLINE CROSS-CHECKS only,
+  re-verified BEFORE launch.
+- STATUS FIELD PACKING — DISCLOSED SPEC CONFLICT (added per
+  D-20261215-advisor-rereview-criterion-b-round2; every cited source line
+  verified before writing): three layers must be kept separate —
+  (a) WIRE FRAMING: LEN counts STATUS; total wire bytes = LEN + 4 (G5.03
+  Option B above). LEN = 17 for a 16-result-byte STATUS read is NOT the
+  disputed part and is unaffected by (c).
+  (b) SEMANTIC EXPECTATIONS: state-level facts independent of any encoding —
+  after STOP the design is STOPPED with image-valid=0 and arm cleared, all
+  OEs released, terminal reason HOST_STOP (docs/reset-recovery.md:37, :54,
+  :113).
+  (c) FIELD DECODING: where each STATUS field sits in the result bytes. The
+  cited sources CONFLICT: docs/interfaces.md (G1.03):141-145 describes the
+  STATUS payload in BYTE slots ([0] OK; [1] state; [2] flags;
+  [3] execution_reason; ...), while the G3.03 results §5
+  (docs/g303-results-v1.0-draft.md:121-134) specifies the result region as
+  BIT-PACKED from bit 0 of a 184-bit concat — e.g. reason at [19:12], not a
+  byte-aligned field. No documented acceptance/precedence between the two
+  layouts has been found. The proposed harness tests the IMPLEMENTED PACKED
+  layout (authority: G3.03 results §5, confirmed there two independent
+  ways); a check against the packed format is therefore NOT proof of G1.03
+  byte-layout compliance. The conflict goes to the human reviewer for
+  disposition; it is NEVER silently resolved by reading the DUT.
 - Concrete correction vs the prior card: the aborted assertion expected
   LEN = 23 for the frame at t=1376000; the corrected oracle expects
   LEN = 24 (0x18) with status 0x00 — matching the observed
@@ -218,9 +245,17 @@ e677c2114b7da5e2a952780707965fbcee21fac7d38128bbf6ba3d9b5d610380):
    oracle). Then OP_ARM 0x20 LEN 18 (tx_count=16, rx_capacity=1, 16 TX bytes)
    and START via frame 21 (0x21, LEN 2).
 4. Natural execution: wait (bounded, negedge-sampled) for the genuine RX-
-   overflow condition via the section-8 proxy. At that negedge: log witness
-   values; apply the ONE-TIME directed fast-forward of run_ticks to 21'd1999999
-   (Now becomes 2,000,000 combinationally).
+   overflow condition via the section-8 proxy. At that NATURAL proxy-fire
+   negedge, BEFORE any forcing — the pre-injection checks that make the
+   later prefix-integrity claim a genuine before/after witness (prior bench
+   tb_case3_gls.sv:321-327, sha256 9e466c82...; run6 log line 5 "overflow
+   observed: prior ticks=623 ... rx_mem0=00 consumed=2"): verify and log
+   prior run_ticks === 623 (X1 cross-check), rx_count === 1, rx_capacity
+   === 1, rx_mem[0] === expected_byte(0) (=== 0x00 for this pinned frame),
+   TX consumed === 2. WITHOUT these pre-injection values a correct post-edge
+   byte/count is NOT a before/after witness. Only then apply the ONE-TIME
+   directed fast-forward of run_ticks to 21'd1999999 (Now becomes 2,000,000
+   combinationally).
 5. CORRECTED MECHANISM (fixes the $deposit/FF-state artifact): the prior card
    used $deposit on the run_ticks Q nets; the later diagnostic showed $deposit
    on an FF Q net does not update the FF's internal state (observed artifact:
@@ -260,28 +295,54 @@ No other internal writes exist besides (a) the time-zero 129-bit deposit and
 The post-edge checks are not the oracle; the full defined expectation set is:
 
 - EXPECTATION SOURCE: the approved contract docs, independent of the DUT —
-  docs/interfaces.md (G1.03 wire framing + STATUS payload + error codes),
-  docs/reset-recovery.md (G1.06 STOP/recovery/priority; STOP reason 0x03 per
-  the G1.06 STOPPED rules as recorded in docs/g303-results-v1.0-draft.md
+  docs/interfaces.md (G1.03 wire framing + error codes; the STATUS field-
+  decoding conflict with the G3.03 §5 bit-packed layout is disclosed in
+  section 4 — the field checks below use the IMPLEMENTED PACKED layout and
+  are NOT proof of G1.03 byte-layout compliance),
+  docs/reset-recovery.md (G1.06 STOP/recovery/priority — §3 "Priority at a
+  rising edge" (:58-83) is cited explicitly: physical STOP (priority 2)
+  outranks watchdog expiration (priority 3) and program completion
+  (priority 5); if watchdog expiry and normal completion coincide, timeout
+  wins (:78), but timeout does NOT outrank physical STOP; STOP reason 0x03
+  per the G1.06 STOPPED rules as recorded in docs/g303-results-v1.0-draft.md
   case e10), docs/workloads.md (2,000,000-tick watchdog; timeout wins a
   same-cycle conflict). The pinned host RTL and the RTL reference log
   (case3.log 5dd3bbd7...) are CROSS-CHECKS only.
+- PRE-INJECTION WITNESSES at the natural proxy-fire negedge, before any
+  forcing (section 6 step 4; prior bench tb_case3_gls.sv:321-327): prior
+  run_ticks === 623; rx_count === 1; rx_capacity === 1; rx_mem[0] ===
+  expected_byte(0) (=== 0x00 for this pinned frame); TX consumed === 2.
+  Required so the post-edge prefix/count checks are a before/after witness.
 - PRE-EDGE WITNESSES, sampled after the force settles and BEFORE the collision
   posedge (run6-bench timing: force, then +2 ns STOP=1, witnesses logged in
-  that window): STOP pin ui_in[6] === 1; run_ticks Q nets === 1999999 with
-  Now === 2,000,000 (combinational); overflow-live proxy === 1 (INFERRED,
-  section 8); rx_count === 1; rx_capacity === 1; held record kind === 0,
-  op === 5'h08; data_unit.running === 1; reason === 0x00 (no fault escape);
-  RUNNING pin uo_out[6] === 1.
-- TERMINAL EXPECTATIONS, sampled after the collision posedge (+1 ns, after
-  the release, run6-bench timing): host state === STOPPED (4'h7);
-  fault === 0; done === 0; reason === 0x03; uio_oe === 0x00; run_ticks ===
-  2,000,000; rx_count === 1; TX consumed === 2; RUNNING pin === 0.
-- STATUS FRAME (0x01): every STATUS field asserted as a KNOWN-VALUE check —
-  state === 4'h7, reason === 0x03, ticks === 2,000,000, partial === 1,
-  rx_count === 1 — plus the frame CRC computed per G1.03 over the received
-  bytes. DISCLOSED: in run6 the STATUS `valid` bit was PRINTED (valid=0) but
-  NOT asserted; the proposed harness asserts the valid bit as a known-value
+  that window), each labeled by evidence class: STOP pin ui_in[6] === 1
+  (OBSERVED, direct pin drive/sample); run_ticks Q nets === 1999999
+  (OBSERVED, direct named-net) with Now === 2,000,000 (DERIVED = Q ticks +
+  1, combinational — not a direct observation); overflow-live proxy === 1
+  (INFERRED, section 8); rx_count === 1; rx_capacity === 1; held record
+  kind === 0, op === 5'h08; data_unit.running === 1; reason === 0x00 (no
+  fault escape); RUNNING pin uo_out[6] === 1 (OBSERVED, direct pin).
+- TERMINAL EXPECTATIONS, sampled at the collision-posedge + 2 ns per the
+  run6 bench timing, pinned unambiguously (prior bench
+  tb_case3_gls.sv:357-381): the RELEASE occurs AT posedge + 1 ns
+  (:357-358: @(posedge clk); #1; then the release statements), and the
+  checks run one further +1 ns AFTER the release (:379-381) — i.e. at
+  posedge + 2 ns; the sample is NOT "+1 ns, after the release". Expected:
+  host state === STOPPED (4'h7); fault === 0; done === 0; reason === 0x03;
+  uio_oe === 0x00; run_ticks === 2,000,000; rx_count === 1; TX consumed
+  === 2; RUNNING pin === 0.
+- STATUS FRAME (0x01): the fields ACTUALLY CHECKED — not "every STATUS
+  field"; only the fields below are specified for this case — are asserted
+  as KNOWN-VALUE checks against the IMPLEMENTED PACKED layout (G3.03 §5 bit
+  positions; section-4 packing disclosure), with the STOPPED-state
+  semantics of reset-recovery.md:37,54,113 supplying the expected values:
+  state [3:0] === 4'h7; image_valid [4] === 0; armed [5] === 0; sticky [6]
+  === 0; partial [7] === 1; reason [19:12] === 0x03 (HOST_STOP); rx_count
+  [79:75] === 1; run_ticks [100:80] === 2,000,000 — plus the frame CRC
+  computed per G1.03 over the received bytes. A check against the packed
+  format is NOT proof of G1.03 byte-layout compliance (section 4).
+  DISCLOSED: in run6 the STATUS `valid` bit was PRINTED (valid=0) but NOT
+  asserted; the proposed harness asserts the valid bit as a known-value
   check too, with its expected value pinned from the contract docs in the
   pre-launch addendum (never print-only).
 - PREFIX ASSERTION: READ_RX (0x22, LEN 2) returns the intact RX prefix byte
@@ -351,9 +412,17 @@ Cross-checks (mandatory, logged):
   task text once said "tick 624" — the reference log records 623). A mismatch
   is logged as a fidelity failure of the proxy and handled by the section-9
   stop rule.
-- X2: $finish sim time must match the RTL reference (99,426,000 ps); a
-  mismatch is logged (corroborating alignment check, not a PASS criterion by
-  itself).
+- X2: $finish sim time is COMPARED with the RTL reference (99,426,000 ps);
+  a mismatch is logged as ALIGNMENT INFORMATION ONLY. Per
+  D-20261215-advisor-rereview-criterion-b-round2, X2 is defined as an
+  informational alignment check: it is NOT a stop trigger and NOT a PASS
+  criterion — an X2 mismatch does not end the attempt. TIMING CHANGE
+  DISCLOSED: under the earlier draft's "stop on ANY mismatch" wording
+  (section 9.1) an X2 mismatch could be read as a required stop; this
+  revision resolves that ambiguity to informational-only, per the advisor's
+  round-2 recommendation. The section-9 stop rule applies to CASE-3 checks
+  and witnesses (including the X1 proxy-fidelity cross-check above), not to
+  X2.
 - DISCLOSED: tick-623 agreement and finish-time alignment are corroborating
   ALIGNMENT evidence, NOT equivalence between the proxy and raw_rx_full.
 
@@ -380,7 +449,11 @@ INCONCLUSIVE, not PASS.
    self-certified "harness defect" exemption mid-run: the prior run corrected
    two harness defects mid-run and continued; under this rule the first
    abort would have ended the attempt (and did, under the adjudication of the
-   prior run: the grant was spent by the first scored-run abort).
+   prior run: the grant was spent by the first scored-run abort). Scope note
+   (D-20261215-advisor-rereview-criterion-b-round2): "mismatch" here means a
+   CASE-3 check/witness mismatch (including the X1 proxy-fidelity
+   cross-check); the section-8 X2 finish-time comparison is informational
+   only and does NOT trigger a stop.
 2. ANY compile, probe, or pre-launch verification failure (including bring-up
    probes B1/B2 and the section-6 mechanism probe) STOPS that authorized
    sequence: it is recorded (log, diff, reason) and the work returns for
@@ -389,19 +462,34 @@ INCONCLUSIVE, not PASS.
    authorization. Before ANY vvp launch — including probes — the reviewer
    must have accepted the exact source files, the launcher and tool hashes,
    and the scoring rules.
-3. Post-launch, ANY abort ends the attempt: the grant is spent; unfinished
-   cases are recorded NOT RUN; the CASE-3 verdict is INCONCLUSIVE/not
-   exercised; logs and waveforms are preserved; return for disposition.
+3. Post-launch, ANY abort ends the attempt: the grant is spent; logs and
+   waveforms are preserved; return for disposition. The verdict for an
+   aborted attempt is recorded ONLY by the item-5 rule (the sole verdict
+   rule) — not by any blanket "abort => INCONCLUSIVE" reading: a pre-witness
+   abort records the ACTIVE case INCONCLUSIVE/not exercised; later unstarted
+   cases record NOT RUN; a witnessed FAIL at a reached check stays FAIL;
+   earlier per-case outcomes are unchanged.
 4. NO retry. NO seed search. Exactly one scored run per authorization.
-5. Per-case verdicts recorded as PASS / FAIL / INCONCLUSIVE / NOT RUN,
-   with this reconciliation (per D-20261215-advisor-rereview-criterion-b):
-   a run that REACHES a check and produces a wrong known output or a
-   prohibited X => FAIL for that case (NOT automatically INCONCLUSIVE); a
-   harness abort BEFORE the case's checks are reached (pre-witness abort) =>
-   INCONCLUSIVE / not exercised for that case; earlier per-case results are
-   preserved and never overwritten by later cases. X never matches (all
-   checks use !== against known expected values); no check is ever skipped
-   or suppressed to let the run continue.
+5. Per-case verdicts recorded as PASS / FAIL / INCONCLUSIVE / NOT RUN. This
+   item is the SOLE verdict rule (it replaces the round-1 reconciliation and
+   any blanket abort-to-INCONCLUSIVE reading; per
+   D-20261215-advisor-rereview-criterion-b-round2):
+   - stop on the FIRST event (first check mismatch, prohibited X, timeout,
+     or abort — section 9.1);
+   - a run that REACHES a check and produces a wrong known output or a
+     prohibited X => FAIL for that case, EVEN IF the checker then calls
+     $fatal — a $fatal abort never upgrades a witnessed FAIL;
+   - a harness abort BEFORE the case's checks are reached (pre-witness
+     abort), or a missing required witness => INCONCLUSIVE / not exercised
+     for the ACTIVE case;
+   - later unstarted cases => NOT RUN;
+   - earlier per-case outcomes are preserved and never overwritten by later
+     cases or by a later abort;
+   - if NO scored invocation ever ran (compile, bring-up probe, mechanism
+     probe, or pre-launch verification blocked the launch) => NOT RUN: no
+     case is recorded as exercised or as INCONCLUSIVE-by-abort.
+   X never matches (all checks use !== against known expected values); no
+   check is ever skipped or suppressed to let the run continue.
 6. If CASE-3 FAILs, is INCONCLUSIVE, or times out: T2-T6 = NOT RUN.
 7. The CASE-3 grant covers exactly ONE CASE-3 invocation. The T2-T6
    acceptance binary is a SEPARATE invocation: it is held until explicitly
@@ -438,11 +526,17 @@ The launcher for an authorized run MUST:
   99,426,000 ps). Global sim watchdog in the CASE-3 tb ($fatal at 1.9 ms).
   SCOPE: these caps apply to the CASE-3 scored run ONLY. They do NOT apply
   to T2-T6: the limit-expiry case (T5) can legitimately run up to 400,000
-  cycles = 20 ms sim, inside the acceptance tb's own 30 ms suite watchdog.
+  cycles = 20 ms sim PER WAIT PHASE — the RUNNING-rise wait and the
+  RUNNING-fall wait are each bounded separately at 400,000 cycles
+  (t2-t6-checks-proposal.md T5; tb_gls.sv:198-210 called with 400000) — so
+  20 ms is a per-phase worst case, NOT an overall T5 cap; the acceptance
+  tb's 30 ms global watchdog is the SUITE cap, not a per-case cap.
 - Wall-clock cap: 45 min per case; 3 h total (estimates from the attempt1
   measured throughput ~7.8 us sim/s).
 - T2-T6 (only if reached, separate binary): acceptance-tb global watchdog
-  30 ms sim; the limit-expiry case waits up to 400,000 cycles (20 ms sim).
+  30 ms sim (SUITE cap); the limit-expiry case waits up to 400,000 cycles
+  (20 ms sim) in EACH wait phase (RUNNING rise and fall bounded separately —
+  not one overall T5 cap).
   Estimated gate-level wall clock for a full acceptance-tb pass: tens of
   minutes to ~1 h (ESTIMATE, extrapolated from the attempt1 throughput and
   the 13.1 ms RTL-control sim time — not measured at gate level).

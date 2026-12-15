@@ -6733,3 +6733,58 @@ routing).
 - Limits: integrity checks only, not release/legal signoff; preserve the
   snapshot; bundled manifests are provenance, not verification commands; no
   rebuild/fetch/run/repo creation/push/publication/submission authorized.
+
+
+## 2026-12-15 — Criterion-(b) ROUND-2 corrections complete (verified; documents only)
+
+- Worker g607-corr-b2 (sub-29f04767) applied all round-2 targeted corrections
+  (D-20261215-advisor-rereview-criterion-b-round2) as REPLACEMENTS (no
+  competing second rules). New state: runcard-v2-draft.md 39,813 B
+  69380aac...663d; t2-t6-checks-proposal.md 17,124 B e199d642...ffe2e;
+  decision-support.md 14,164 B d4d943a7...8cc; MANIFEST regenerated 3/3 OK;
+  focused diff round2-focused-diff.txt (31,946 B, f4b0c867...762b) for the
+  advisor's read-only confirmation.
+- Corrections: §9 item 5 = SOLE verdict rule (FAIL at a reached check even if
+  checker $fatals; pre-witness abort = INCONCLUSIVE for active case; later
+  unstarted = NOT RUN; earlier outcomes unchanged; blocked compile/probe =
+  NOT RUN); X2 informational-only with the timing change disclosed;
+  decision-support TB-defect sentence replaced ("6/6 on the RTL control;
+  cause of any later gate failure still requires investigation"); collision/
+  T2-T6 promises replaced (may never reach the collision; CASE-3-only grant
+  cannot yield T2-T6 verdicts; another authorization AFTER a qualifying
+  result; supplements never replaces); option (a) retitled "HOLD: no new run;
+  retain the evidence for human review"; STATUS FIELD PACKING spec conflict
+  DISCLOSED (G1.03 byte slots vs G3.03 §5 bit-packing, no documented
+  precedence; harness tests the implemented packed layout per G3.03 authority;
+  not proof of G1 byte-layout compliance; never resolved by reading the DUT);
+  explicit checked-field list (state=7, image_valid[4]=0, armed[5]=0,
+  sticky[6]=0, partial[7]=1, reason[19:12]=0x03, rx_count=1,
+  run_ticks=2,000,000 + CRC); G1.06 §3 priority cited (physical STOP >
+  watchdog; timeout wins over completion NOT over physical STOP); pre-
+  injection witness set preserved (prior ticks 623, rxcnt=1, rxmem0=0x00,
+  consumed=2 before forcing, bench :321-327); terminal sampling pinned
+  (RELEASE posedge+1ns, checks +2ns, :357-381); OBSERVED/DERIVED/INFERRED
+  labels; 400k = 20 ms PER WAIT PHASE (not T5 cap), 30 ms suite cap;
+  proposal :92-112 blanket negedge/X claims REMOVED (send_nib immediate
+  drive tb:90-103 + xmon settle>2 = third posedge, historical vs future
+  driver separation; xmon header-comment wording nuance disclosed).
+- Citation verification (worker, before writing): interfaces.md:141-145
+  byte-slot STATUS confirmed conflicting with G3.03 §5:121-134 bit-packing
+  (coordinator re-verified: "bit-packed, not byte-aligned", reason [19:12]
+  at :131); reset-recovery.md:37/:54/:113 + §3 priority :58-83 confirmed;
+  tb_case3_gls.sv 9e466c82... matches final-hashes.json; run6 line 5
+  "prior ticks=623 ... rx_mem0=00 consumed=2"; tb_gls.sv:90-103 immediate
+  drive confirmed (coordinator saw hvalid=1 drive right after the ready
+  wait). No advisor citation wrong.
+- Worker disclosures flagged to the advisor: card §7 ~369 "stimulus driven on
+  negedge" left unchanged (forward-looking driver spec, not a historical
+  claim); rx_capacity pin technically lands at :352-356 (rxcap===1 pre-edge
+  witness) while :321-327 checks rxcnt/rxmem0/consumed; proposal
+  "status sampled at negedge" kept (consistent with recv_byte sampling
+  tb:126-141).
+- Coordinator verification: git status = exactly the 4 intended files +
+  untracked diff; MANIFEST 3/3 rc=0; diff size/hash match; sole-rule +
+  field-list + G3.03 + reset-recovery spot-checks confirmed. Safety clean.
+- On record unchanged: T1 FAIL; authorized CASE-3 INCONCLUSIVE (grant
+  spent); run6 outside grant; T2-T6 NOT RUN/HOLD; criterion (b) UNMET. No
+  execution/waiver/release/push/submission.
