@@ -1,0 +1,35 @@
+=== compile (attempt6, fixed release) 2026-12-15T03:41:21Z ===
+compile rc=0
+=== run 2026-12-15T03:41:24Z ===
+START ok: running=1 run_ticks=0 uo[6]=1 state=5 (t=64276000)
+overflow observed: prior ticks=623 (RTL reference 623) rx_count=1 rx_mem0=00 consumed=2 running=1 state=5 ovf_proxy=1 (unmappable here: raw_rx_full/rx_push/reject_reason)
+before edge case=3 actual prior ticks=623 Now=2000000 STOP=1 overflow=1 run_ticks=1999999 rxcnt=1 rxcap=1 state=5
+after edge ticks=2000000 running=0 fault=0 reason=03 OE=00 rx=1 consumed=2 uo=00000000 done=0
+STATUS state=7 reason=03 ticks=2000000 partial=1 valid=0 rx=1
+PASS case 3
+CASE3-VERDICT PASS
+harness/tb_case3_gls.sv:404: $finish called at 99426000 (1ps)
+	Command being timed: "vvp out/case3.vvp"
+	User time (seconds): 8.21
+	System time (seconds): 0.07
+	Percent of CPU this job got: 99%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:08.35
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 185744
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 46003
+	Voluntary context switches: 1
+	Involuntary context switches: 891
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 0
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
+=== done 2026-12-15T03:41:32Z ===

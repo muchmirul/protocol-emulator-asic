@@ -1,0 +1,29 @@
+=== RTL bench re-run 2026-12-15T03:28:59Z ===
+candidates/d07-v2/src/g2_ac_scalar_decode.sv:3: error: parameter without default value requires SystemVerilog.
+candidates/d07-v2/src/g2_ac_scalar_decode.sv:3: syntax error
+I give up.
+compile rc=3
+/tmp/wd_rtl.vvp: Unable to open input file.
+vvp rc=255
+=== done ===
+=== RTL bench re-run (2) 2026-12-15T03:29:14Z ===
+evidence/G5/d07-candidate-v1/watchdog-priority/watchdog_tb.sv:8: error: Unknown module type: tt_um_g3_c128_256
+2 error(s) during elaboration.
+*** These modules were missing:
+        tt_um_g3_c128_256 referenced 1 times.
+***
+compile rc=2
+/tmp/wd_rtl.vvp: Unable to open input file.
+vvp rc=255
+=== done2 ===
+=== RTL bench re-run (3) 2026-12-15T03:29:26Z ===
+compile rc=0
+FATAL: evidence/G5/d07-candidate-v1/watchdog-priority/watchdog_tb.sv:103: bad case
+       Time: 0  Scope: watchdog_tb
+vvp rc=1
+=== done3 ===
+=== RTL bench re-run (4) +CASE=3 2026-12-15T03:30:07Z ===
+FATAL: evidence/G5/d07-candidate-v1/watchdog-priority/watchdog_tb.sv:79: case=3 op=00 expected len=23 st=00 got 80 18 00
+       Time: 1376000  Scope: watchdog_tb.response
+vvp rc=1
+=== done4 ===

@@ -181,3 +181,45 @@ forbidding even harness corrections, the record below supports that disposition.
 - evidence/G5/d07-candidate-v1/watchdog-priority/case3.log — frozen RTL reference (2026-11-22; predates D1)
 - evidence/G5/g503-cdc-2026-11-21/d07-v2-wire-compatibility/lenfix-verify-2026-12-09/report.md — LEN revision adoption evidence (owner decision b2f15f0)
 - evidence/tracking/g607-review-dispositions-2026-12-14/decision-record.md — disposition D-20261214-case3-disposition-b
+
+
+---
+
+## Addendum (2026-12-15) — owner-delegated adjudication (D-20261215-case3-verdict-adjudication)
+
+Appended per the delegated session's reply to ask agentmsg_a7fc63ce. The
+original verdicts text above is preserved untouched; this addendum corrects
+and supersedes its framing for the record.
+
+1. **Authorized-attempt outcome (grant SPENT):** the first scored run
+   `out/case3-run.log` hit `$fatal` on the LEN assertion at 1376000
+   (tb_case3_gls.sv:115; "expected len=23 st=00 got 80 18 00"; rc=1) BEFORE
+   the CASE-3 collision. Pinned run card (3af93ae0) §9 = stop on first
+   mismatch or abort. **CASE-3 hardware verdict under the authorization:
+   INCONCLUSIVE / not exercised.** The RTL reproduction (out/rtl-bench-rerun.log)
+   supports the stale-oracle explanation but does not restart the grant.
+2. **Later diagnostic (outside grant):** run2-run5 (diagnosed $deposit/FF-state
+   artifacts incl. ticks=2000016) and run6 (PASS with LEN correction aligned
+   to the owner-adopted G5.03 Option B revision + directed force/release of
+   tick bits across the collision edge; 129-bit zero init per run card;
+   functional zero-delay). run6's STOP terminal result, STATUS, RX prefix and
+   held-terminal checks are USEFUL CORROBORATING EVIDENCE. Overflow was
+   INFERRED from the preregistered named-state proxy — NOT directly observed
+   on raw_rx_full/rx_push/reject_reason. The 623-tick and $finish-time
+   matches corroborate ALIGNMENT, not proxy equivalence. NO unconditional
+   real-overflow / CASE-3 signoff.
+3. **Correction of §6's "no stop trigger in ANY attempt":** the first scored
+   run DID abort on a harness assertion (LEN-oracle mismatch) — under §9
+   that is a stop trigger, and it spent the grant. Later scored launches are
+   subsequent attempts outside the grant. B1/B2 bring-up was allowed.
+4. **Observed vs asserted:** printed values (e.g. STATUS.valid=0) are
+   observations; expected-vs-got comparisons that passed are assertions.
+   This distinction is preserved for the human reviewer.
+5. **T2-T6: HOLD** — remain NOT RUN; no new binary launch or CASE-3 rerun
+   authorized; the prerequisite (qualifying CASE-3 pass under grant) is not
+   met. Preparation (without execution) of a corrected hash-pinned run
+   card/harness for a future prospective decision is permitted. No
+   retroactive waiver.
+6. T1 FAIL and criterion (b) unsatisfied remain on record; G6.07 stays
+   REQUEST CHANGES; no release, push, or submission. Owner-delegated AI
+   technical disposition, not human signoff.

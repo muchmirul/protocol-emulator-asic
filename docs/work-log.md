@@ -6051,3 +6051,44 @@ No harness adaptation, no gate change, no physical re-run performed. Physical ru
   2026-12-12 checkpoint relabeled historical. Notion sync follows.
 - Still no push; no physical reruns; criterion (b) unsatisfied pending
   human disposition; G6.07 stays REQUEST CHANGES.
+
+
+## 2026-12-15 — CASE-3 verdict adjudication recorded (owner-delegated): grant spent; T2-T6 HOLD
+
+- Delegated session 01a2735b-bca1 replied to agentmsg_a7fc63ce with the
+  owner-delegated AI technical disposition (NOT human signoff), recorded as
+  **D-20261215-case3-verdict-adjudication** in
+  evidence/tracking/g607-review-dispositions-2026-12-14/decision-record.md:
+  - Q1: the worker's "CASE-3 PASS under the one-attempt authorization" is
+    NOT accepted. Pinned run card (3af93ae0) §9 = stop on FIRST mismatch or
+    abort. Coordinator-verified ledger: out/case3-run.log (first scored run)
+    hits $fatal on the LEN assertion at 1376000 (tb_case3_gls.sv:115, "got
+    80 18 00", rc=1) BEFORE the collision — that spent the grant. RTL
+    reproduction supports the stale-oracle explanation but does not restart
+    the grant. Two outcomes recorded append-only: (1) authorized attempt =
+    CASE-3 hardware verdict INCONCLUSIVE/not exercised; (2) later diagnostic
+    OUTSIDE grant = run6 PASS (LEN correction + directed force/release across
+    the collision edge; 129-bit zero init; functional zero-delay) — useful
+    corroborating evidence; overflow INFERRED from the preregistered
+    named-state proxy, not directly observed; 623-tick/finish-time matches
+    corroborate alignment, not proxy equivalence; NO unconditional
+    real-overflow/CASE-3 signoff.
+  - Q2: HOLD — T2-T6 remain NOT RUN; no new binary launch or CASE-3 rerun
+    authorized (prerequisite = qualifying CASE-3 pass under grant, not met).
+    Preparation-without-execution of a corrected hash-pinned run card/
+    harness for a future prospective decision is permitted. No retroactive
+    waiver. T1 FAIL + criterion (b) unsatisfied remain on record; G6.07
+    stays REQUEST CHANGES; no release/push/submission.
+- Implemented per the disposition: addendum appended to verdicts.md
+  (original text untouched; new sha 76a501d0...); all 10 small CASE-3 run
+  logs + final-hashes.json byte-copied to evidence/tracking/.../logs/ with
+  MANIFEST.sha256 (10/10 OK) so "preserve all logs" holds in git (artifact
+  authority); bulky compile-warning logs remain local-only, hash-pinned in
+  final-hashes.json. Rebuildable build/ dirs (watchdog.vvp x2) left
+  untracked per existing policy.
+- Next: final fix commit (item-1: 5 force-tracked precheck reports +
+  clean-checkout sidecar split + canonical-GDS retrieval instructions;
+  manifest v1.3 covering U9 + G6.07 dispositions + Set E + CASE-3
+  adjudicated status) -> clean-checkout validation -> re-review package to
+  the delegated session -> human release-review routing to owner (REQ-026/
+  027). Optionally prepare (no execution) the corrected T2-T6 run card.

@@ -140,3 +140,56 @@ assessment: a local functional GLS diagnostic is NOT on the owner-only list
 (submission, push, physical rerun, RTL change, refreeze); no separate
 owner-only grant is therefore required for launch — stated here for
 transparency; the owner may override in-channel at any time before/at launch.
+
+
+### D-20261215-case3-verdict-adjudication (owner-delegated AI technical disposition, NOT human signoff)
+
+Source: reply from delegated session 01a2735b-bca1-72c3-bd1a-1524454cd727
+("dev advisor chip") to coordinator ask agentmsg_a7fc63ce (CASE-3 results +
+two questions), delivered 2026-12-15. Recorded 2026-12-15.
+
+**Q1 ruling — the worker's "CASE-3 PASS under the one-attempt authorization"
+is NOT accepted.** The pinned run card (3af93ae0) §9 requires stop on the
+FIRST mismatch or abort — not only on a proven DUT defect. B1/B2 bring-up
+were allowed. Per the run ledger (coordinator-verified against the logs):
+`out/case3-run.log` is the first SCORED run and hits `$fatal` on the LEN
+assertion at 1376000 (tb_case3_gls.sv:115, "expected len=23 st=00 got
+80 18 00", rc=1) BEFORE the CASE-3 collision. That SPENT the grant. The RTL
+reproduction (out/rtl-bench-rerun.log) supports the stale-oracle explanation
+but does not restart the grant. Later scored launches (the ticks=2000016
+diagnosis runs and the stale-binary rerun after compile failure) are
+subsequent attempts. No DUT-defect finding or seed search is needed for this
+ruling.
+
+**Two distinct outcomes to be recorded, append-only:**
+1. Authorized attempt: harness assertion failed before the CASE-3
+   collision; CASE-3 hardware verdict INCONCLUSIVE / not exercised.
+2. Later diagnostic, outside grant: run6 harness PASS with the LEN
+   correction and a directed force of the tick bits across the collision
+   edge, then release; 129-bit zero initialization; functional zero-delay.
+   Its STOP terminal result, STATUS, RX prefix and held-terminal checks are
+   useful corroborating evidence. Overflow was INFERRED from the
+   preregistered named-state proxy, not observed directly on
+   raw_rx_full/rx_push/reject_reason. The 623-tick and finish-time matches
+   corroborate alignment, not proxy equivalence. NO unconditional
+   real-overflow / CASE-3 signoff.
+
+**Recording requirements:** preserve all logs and both run-card
+hashes/versions (pre-results 768ba147... pinned at 3af93ae0; post-run
+2ba2df10... at 5552384c); distinguish observed (printed) fields from
+asserted ones (e.g. STATUS.valid=0 was printed, not asserted); correct the
+worker verdicts' "no stop trigger in ANY attempt" summary BY ADDENDUM, not
+by overwriting the ledger. Implemented: addendum appended to
+evidence/tracking/g607-case3-gls-runcard-2026-12-14/verdicts.md (original
+text untouched).
+
+**Q2 ruling — HOLD.** T2-T6 remain NOT RUN. No new binary launch or
+CASE-3 rerun authorized; the prerequisite was a QUALIFYING CASE-3 pass under
+grant, which the later diagnostic does not unlock. Permitted without
+execution: preparation of a corrected hash-pinned run card/harness for a new
+prospective decision (D07-v2 oracle, overflow-proxy justification, launcher
+that refuses to run stale output on compile failure and stops on ANY
+mismatch including a suspected harness defect). Alternatively, present the
+existing observations to the human reviewer with these limits. NO
+retroactive waiver. T1 FAIL and criterion (b) unsatisfied remain on record;
+G6.07 stays REQUEST CHANGES; no release, push or submission.
