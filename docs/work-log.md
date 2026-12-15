@@ -6442,3 +6442,47 @@ routing).
   worker lands (allowlist Packet A already written); Packet D AI-use draft ->
   advisor for delegate approval when complete; criterion-(b) prep worker
   continues (documents only).
+
+
+## 2026-12-15 — Criterion-(b) preparation COMPLETE (verified; documents only)
+
+- evidence/tracking/g607-criterion-b-prep-2026-12-15/ (worker g607-criterion-
+  b-prep sub-8c9b6a6f; 3 drafts + MANIFEST 3/3 OK, coordinator-verified):
+  - runcard-v2-draft.md (26,327 B, ab4d60d1...ef168): corrected CASE-3-first
+    run card DRAFT — corrected D07-v2 LEN oracle (LEN includes STATUS, G5.03
+    Option B; concrete fix of the len=23-vs-"80 18 00" abort that spent the
+    prior grant); hash pins (netlist 164f1be2...dd3b, image 7/7, cell models,
+    cone_ff_leaves 85f4ff32..., acceptance tb a8ffa3cc...); unchanged 129-bit
+    zero-fill preregistration; CORRECTED force/release fast-forward (fixes the
+    $deposit FF-state artifact) + new pre-launch mechanism probe; overflow-
+    proxy justification (proxy def + fidelity argument + 623-tick/$finish
+    cross-checks; verdict must mark proxy-vs-direct; unmappable=>INCONCLUSIVE);
+    hardened stop rules (any mismatch incl. suspected harness defect ends the
+    attempt; pre-launch fixes require re-pin); launcher SPEC only (fresh
+    compile, refuse stale output, single scored run, ledger) — implementation
+    deferred to post-approval; budgets labeled ESTIMATES; T1 excluded;
+    mandatory conditions statement (sec.13: a clean result CANNOT erase the
+    T1 FAIL); explicit NOT-an-authorization banner.
+  - t2-t6-checks-proposal.md (10,804 B, e4d43b09...ac7): five predeclared
+    cases under the attempt1 results.xml names + labeling reconciliation
+    (broader plan T-matrix explicitly NOT covered); per-case checks verified
+    vs the pinned acceptance tb (Set E 04-harness/tb_gls.sv, recv_resp LEN-1
+    receiver = corrected convention); RTL-control 6/6 baseline; X policy
+    (X-on-checked-net = FAIL, never a match, never skip); separate-binary +
+    launcher/stop-rule requirements; eligibility only after a qualifying
+    CASE-3 pass under a future authorization.
+  - decision-support.md (11,600 B, 8f430096...3d96): NEUTRAL no-new-run
+    alternative — what the package carries vs what a new run adds vs
+    costs/risks; official "strongly recommended, not mandatory" context
+    (40769b83) WITHOUT relabeling criterion (b) or amending the internal
+    rule; options (a) accept-with-disclosure / (b) authorize corrected
+    one-shot / (c) change the internal rule expressly, with consequences;
+    on-record list unchanged (T1 FAIL; authorized CASE-3 INCONCLUSIVE; run6
+    outside-grant; T2-T6 HOLD).
+- Coordinator verification: hashes match; manifest 3/3 rc=0; safety scans
+  clean; conditions statement present; NO execution — physical tree sweep
+  shows zero modifications today, repo sweep shows only draft/work-log files.
+- Next: submit the set to the advisor session for prospective review per
+  D-20261215-owner-delegation-to-advisor ("submit the corrected CASE-3-first
+  run card/harness for prospective review without executing it"). No waiver,
+  no retry; criterion (b) remains unmet.
