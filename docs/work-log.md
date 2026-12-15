@@ -5984,3 +5984,46 @@ No harness adaptation, no gate change, no physical re-run performed. Physical ru
 - No gate-level pass claimed anywhere in the subset; criterion (b) awaits
   human disposition; the bounded CASE-3 diagnostic (D-20261214-case3-
   disposition-b) is in flight (worker g607-case3-gls sub-61e0df58).
+
+
+## 2026-12-15 — CASE-3 bounded gate-level GLS diagnostic COMPLETE: CASE-3 PASS (bounded); criterion (b) still unsatisfied
+
+- Worker g607-case3-gls (sub-61e0df58) completed the disposition-b diagnostic on the
+  frozen D07-v2 netlist (164f1be2...dd3b, pin verified pre- and post-run; 7/7 image
+  files MATCH post_pins_d07v2; tools iverilog/vvp 12.0 stable, hashes per run card).
+  Output dir runs/gls-d07v2-case3-20261214/ (new); attempt1 re-verified 57/57 sha256
+  MATCH vs presnapshot, no added/removed files; no commit/push (task constraint), no
+  DUT/netlist/RTL edits, no tool installs.
+- Verdicts: CASE-3 = PASS (EXERCISED) — directed near-deadline scenario; simultaneous
+  STOP+deadline+real-overflow witnessed (pre-edge witness STOP=1, overflow-live=1,
+  run_ticks=1999999 -> Now=2000000); post-edge ticks=2000000 running=0 fault=0
+  reason=03 OE=00 rx=1 consumed=2; STATUS state=7 reason=03 ticks=2000000 partial=1
+  valid=0 rx=1; READ_RX prefix intact; held terminal; xmon clean; $finish 99426000 ps
+  IDENTICAL to the RTL reference; prior ticks=623 cycle-exact match. B1 FF unit test
+  PASS (errs=0); B2 deposit-survival probe PASS (x129=0 all snapshots). T1 NOT RUN
+  (excluded); T2-T6 NOT RUN (predeclared-eligible; separate acceptance-tb binary
+  pending coordinator direction).
+- Two documented harness-side deviations (design stimulus/values unchanged; all logs
+  preserved incl. failed attempts): D1 response-LEN expectation aligned to the
+  owner-adopted G5.03 Option B revision (b2f15f0, 68d2a7f9): current RTL fails the
+  UNMODIFIED frozen 2026-11-22 bench identically (got 80 18 00 @1376000), so the gate
+  DUT matches current RTL and the frozen case3.log expectations predate the revision;
+  its LEN-independent CASE-3 scenario values remain valid and all matched. D2 the
+  one-time tick fast-forward uses force/release instead of $deposit: $deposit on an FF
+  Q net does not update FF internal state (run_ticks[4] artifact: ticks=2000016;
+  diagnosed via probe trace + cell model ihp_dff_r->buf(Q,IQ)). Stop-rule analysis
+  recorded: no design mismatch/X/timeout in any attempt; both interruptions were proven
+  harness defects corrected once each; disclosed for owner review.
+- Conditions statement recorded in verdicts (mandatory): a clean CASE-3 CANNOT erase the
+  attempt1 T1 FAIL; criterion (b) ("GLS passes incl. gate-level CASE-3") remains
+  UNSATISFIED; human disposition pending; G6.07 stays REQUEST CHANGES; no waiver, no
+  silicon/timing/reset-safety claim.
+- Evidence: evidence/tracking/g607-case3-gls-runcard-2026-12-14/verdicts.md (sha256
+  3464504af68b106b3389a75063864f1e19b80d83ac8b59442a50d0d38c435a24) + runcard.md
+  (2ba2df10...be116) + attempt1-presnapshot.json; runs/gls-d07v2-case3-20261214/out/
+  (case3-run6.log scored PASS; cell-run.log; probe-run.log; failed attempts
+  case3-run*.log; rtl-bench-rerun.log; final-hashes.json); harness tb_case3_gls.sv
+  (9e466c82...d6108c) + tb_case3_probe.sv. This entry appended uncommitted per the
+  worker's task constraint; PROJECT_CONTEXT.md and Notion updates left to the
+  coordinator. Next eligible step (coordinator's call): human disposition of criterion
+  (b) and/or authorization of the T2-T6 acceptance-framing binary.

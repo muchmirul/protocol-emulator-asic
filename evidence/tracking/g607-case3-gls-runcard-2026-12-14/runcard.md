@@ -111,9 +111,13 @@ Enumeration source: runs/gls-d07v2-20261214/attempt1/cone_ff_leaves.json
 sha256 85f4ff321a4db6cb42e7a9ec643a94b3c92ced75f74022c254cbf03799a57f77. VERIFIED against the file: 555 cone FF leaves total; the genuinely
 un-reset datapath subset = record_data 104 bits [0..89, 110..115, 120..127], core.arg[19:0] 20
 bits, core.alt_row[3:0] 4 bits, core.data_unit.running 1 bit = 129 bits, matching the expected
-enumeration (~129: 104+20+4+1). The 24 record_data bits NOT in the file ([90..109], [116..119])
-are excluded — per the file, those paths to observed cones go through the enumerated arg/alt_row
-FFs. The file is followed as authoritative.
+enumeration (~129: 104+20+4+1). Naming note (verified against the netlist): the netlist contains NO wires named
+\dut.core.fetch_unit.record_data[90..109] or [116..119]; the FFs of exactly those record bits
+are named \dut.core.arg[19:0] (= record_data[109:90]) and \dut.core.alt_row[3:0] (=
+record_data[119:116]), each driven by a sg13cmos5l_dfrbpq_1 instance (e.g. arg[0]=_63500_,
+alt_row[0]=_63526_, RESET_B tied high per the cone snapshot). So the 129 deposited bits cover
+ALL 128 record_data bits (104 record_data-named + 20 arg-named + 4 alt_row-named) plus the
+data_unit.running FF. The file is followed as authoritative.
 
 Values: 0 on every enumerated bit. Rationale: silicon powers up random 0/1; 0-fill is the
 documented convention; this tests initial state only; ONE assignment at time zero per bit;
