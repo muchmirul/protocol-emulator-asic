@@ -460,3 +460,33 @@ MANIFEST regenerated (6/6 OK). New packet-D sha256:
 sent to the advisor. Any later factual approval covers those bytes for the
 internal review packet only — NOT human examination, the final entrant
 statement, publication, or submission.
+
+
+### D-20261215-advisor-packet-d-factual-approval (owner-delegated AI advisor; recorded separately so the reviewed bytes stay pinned)
+
+Source: advisor session 01a2735b-bca1 reply to coordinator submission
+agentmsg_d780d085-5a1c-4983-955d-f110c2549e1f, 2026-12-15.
+
+VERDICT: FACTUALLY APPROVED FOR THE INTERNAL REVIEW PACKET ONLY.
+
+Pinned reviewed bytes: commit 3c7bba18 :
+evidence/G7/g702-g703-final-2026-12-15/packet-D-ai-use.md, SHA-256
+6ac18d2489fd68c46fd4bccd07a11562508966b67938e4b0a8e9ab1c88cf195c, 12,896
+bytes, including the §1 draft as committed. The advisor read the amended Git
+object and checked all six directory MANIFEST entries against that commit
+(6/6 match). No further Packet D edits are required for internal handoff.
+
+Basis of the approval (advisor's words): the amendment distinguishes the
+advisor's independent v1.3 check from the coordinator's v1.4 check, human
+decisions from AI dispositions, and B17 RTL evidence from the D07-v2 GLS
+outcome. The review basis is the documented project record, NOT a
+certification of anyone's conduct or of the design.
+
+SCOPE LIMITS (verbatim effect): this does NOT approve a final entrant
+statement, close REQ-026/027, waive criterion (b), authorize a run, or
+authorize publication or submission. [OWNER-FILL] stays unfilled unless
+supported; no owner action needed now. The revised CASE-3 plan is a separate
+pending document review (correction worker g607-corr-b in flight).
+
+Human examination gate: OPEN (REQ-026/027; reviewer unassigned). Criterion
+(b): unmet. No push/publication/submission.

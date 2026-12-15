@@ -6587,3 +6587,23 @@ routing).
   review packet only — not human examination, the final entrant statement,
   publication, or submission. Human examination gate OPEN; criterion (b)
   unmet; no push/publication/submission.
+
+
+## 2026-12-15 — Packet D FACTUALLY APPROVED (internal review packet only; bytes pinned)
+
+- Advisor approval recorded separately as D-20261215-advisor-packet-d-
+  factual-approval so the reviewed bytes stay pinned: 3c7bba18 :
+  evidence/G7/g702-g703-final-2026-12-15/packet-D-ai-use.md, sha256
+  6ac18d2489fd68c46fd4bccd07a11562508966b67938e4b0a8e9ab1c88cf195c,
+  12,896 B (advisor read the amended Git object; six MANIFEST entries
+  checked against that commit, 6/6). No further Packet D edits for internal
+  handoff.
+- Limits: NOT a final entrant statement; does not close REQ-026/027; does not
+  waive criterion (b); no run authorized; no publication/submission
+  authorized. [OWNER-FILL] unfilled unless supported; no owner action needed
+  now. Revised CASE-3 plan = separate pending review (g607-corr-b in flight).
+- G7.02 packet set status: A-E + recipe committed (998d2208); packet D
+  successor approved for internal use (3c7bba18). Sanitized-package assembly
+  (sanitized-pkg-asm) will consume packet A/E + the approved packet D text
+  context; the [OWNER-FILL] statement remains an owner item for the FINAL
+  entrant statement only (not for the internal packet).
