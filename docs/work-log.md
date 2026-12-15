@@ -6182,3 +6182,9 @@ Implements D-20261214-g607-request-changes item 1 + the v1.3 manifest plan:
   receipt preserved untouched.
 - Next: validate v1.4 from its own commit; then present the packet to the
   owner for human-reviewer routing under REQ-026/027.
+
+- v1.4 validation from its own commit: `git archive bd018eb0 | tar -x` then
+  `sha256sum -c` = rc=0, **320/320 OK**; GDS paths confirmed absent; output
+  preserved clean-checkout-validation-v1.4-output.txt. PROJECT_CONTEXT
+  updated. Notion sync follows. Packet presentation to the owner for
+  REQ-026/027 reviewer routing is the next human touchpoint.
