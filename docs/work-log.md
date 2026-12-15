@@ -6850,3 +6850,28 @@ routing).
 - Remaining total-review sections: doc/packet consistency vs final state
   (largely covered by the sweep + per-commit verifications), Notion sync
   check, open-items roll-up -> REVIEW.md report.
+
+
+## 2026-12-15 — TOTAL REVIEW REPORT WRITTEN (evidence/tracking/g7-total-review-2026-12-15/REVIEW.md)
+
+- REVIEW.md (12,475 B, sha256 fc281170...): the capstone deliverable for the
+  owner's total-review request. Sections: (1) release lineage + integrity
+  (full commit chain f70f42e..ca24c16b; sidecar validation model; key pins;
+  the resolved HEAD-drift finding); (2) physical signoff status (recorded,
+  not re-run); (3) GLS/criterion-(b) honest status (T1 FAIL; authorized
+  CASE-3 INCONCLUSIVE; run6 outside-grant; T2-T6 HOLD; the corrected
+  PROJECT_CONTEXT CASE-3 line noted); (4) criterion-(b) planning set
+  (accepted for internal handoff; bytes pinned f236df45; controlling
+  readings; HOLD/no-new-run); (5) G7 docs + packets + candidate status
+  (incl. packet-D internal-only approval, candidate dispositions, 455-ref
+  path sweep clean); (6) decision-record inventory (15 IDs); (7) findings
+  and corrections during the review (5 items); (8) open items and gates
+  (human review reviewer unassigned; criterion (b) disposition options;
+  G7.05 form monitor; owner-only actions: entrant statement, publication
+  vehicle, submission execution); (9) objective audit for goal 02eda6ee
+  (chipsim mcp scope; pi-durateam n/a; advisor routing complete; Notion+repo
+  documentation maintained; web checks current); (10) conclusion: agent side
+  ready and internally consistent; goal NOT complete — human/external gates
+  remain by design.
+- This review is an AI-coordinator review over the documented record; NOT a
+  human release review, NOT a certification of the design.
