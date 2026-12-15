@@ -27,3 +27,13 @@ ITEM 3 — AI-USE STATEMENT ([OWNER-FILL] in the verification write-up). The jud
 ITEM 4 — G7.06 SUBMISSION MECHANICS + PUBLICATION TIMING. Owner-executed acts, in order: (i) assemble the sanitized public release package (public/private split per G7.01/G7.02 — coordinator can PREPARE this without publishing); (ii) publication (the 2026-11-06 grant covered PRIVATE push to muchmirul/protocol-emulator-asic; making the repo public or creating a public release repo is a NEW publication decision requiring explicit owner authorization); (iii) official submission via the final submission form — NOT YET POSTED ("will be added closer to the deadline"; G7.05 recheck stands; sign-up form is updates-only, owner may optionally fill it to receive the final-link updates). Also relevant: our flow is ~12 h > GitHub Actions' 6-hour limit, so the official custom-GDS-action route (latest ttihp27a release; still must pass precheck — which we do) applies at submission time. Questions: (a) approve preparing the sanitized public package now (no publication)? (b) preferred publication vehicle/timing (public repo vs release repo/branch) once the human release review passes? (c) will the owner fill the sign-up form for update notifications?
 
 No action is authorized by this ask beyond routing decisions; no push/publication/submission without the owner's explicit go. Reply with dispositions; recorded citing your message id, labeled owner-delegated via AI session.
+
+---
+
+## DELIVERY UPDATE (2026-12-15)
+
+Session 01a2735b-bca1 became reachable again (attachedClients=1); the ask
+above was DELIVERED as **agentmsg_900596ed-72d8-413e-a713-108460d4f83d**.
+Dispositions, when received, will be recorded citing this message id and
+labeled owner-delegated via AI session (final human items route to the
+owner per REQ-026/027). Original preserved text above unchanged.

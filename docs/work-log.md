@@ -6379,3 +6379,17 @@ routing).
   2026-12-03), G7.03 release recipe pinning, G7.05 cutoff recheck (final form
   not posted), then owner-side items (ask preserved b322b3a1; advisor session
   dormant pending owner reactivation).
+
+
+## 2026-12-15 — Owner-side ask DELIVERED to advisor session; HEAD sidecar re-verification OK
+
+- The consolidated owner-side ask (4 items: human-reviewer routing, criterion
+  (b) disposition, AI-use statement pattern, G7.06 mechanics) DELIVERED to
+  session 01a2735b-bca1 as **agentmsg_900596ed-72d8-413e-a713-108460d4f83d**
+  after the session became reachable again (attachedClients 0 -> 1). Delivery
+  recorded in the preserved ask file (append-only) + here. Dispositions to be
+  recorded on receipt, labeled owner-delegated.
+- Consistency check for the upcoming total review: v1.4 clean-checkout
+  sidecar re-verified at current HEAD (d227cd0e): git archive HEAD ->
+  sha256sum -c = rc=0, 320/320 OK (subsequent commits touched no
+  sidecar-covered file).
