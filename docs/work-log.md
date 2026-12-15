@@ -6505,3 +6505,53 @@ routing).
 - On record unchanged: T1 FAIL; authorized CASE-3 INCONCLUSIVE; run6
   outside-grant; T2-T6 HOLD; criterion (b) unmet. No execution/waiver/
   release/push/submission authorized.
+
+
+## 2026-12-15 — G7.02 review packets + G7.03 release recipe COMPLETE (verified + committed)
+
+- evidence/G7/g702-g703-final-2026-12-15/ (worker g702-g703-final; 6 packets
+  + MANIFEST 6/6 OK, coordinator-verified hashes/sizes; drafts-for-review,
+  every publication row gated on the open human release review):
+  - Packet A allowlist (23,550 B): 22 inclusion rows w/ hash-of-record
+    refreshed from manifest v1.4 + sidecar + G7 doc set + board plan + U9
+    trio; advisor clean-history-repo vehicle + standing decision folded in;
+    exclusion list current (runs/, bulky local-only per
+    external-artifacts.md, internal tracking, G0 scaffold); sanitized-package
+    prep steps (separate dir, GDS vs 8bcce75f...dbc36).
+  - Packet B license (7,732 B): 10 third-party rows; IHP PDK Apache-2.0
+    CORRECTED vs draft's "not redistributable" (evidence 08-third-party-
+    terms.md:10-12, header sha b0adbc84...); U9 info.yaml row added (adopted
+    9bf43572... + historical b836b13e... both preserved); tt-deck/LibreLane/
+    tools verify-not-asserted.
+  - Packet C dependencies (6,434 B): stdlib-only assembler RE-VERIFIED;
+    self-test = stdlib unittest (recipe corrected); iverilog GPL-2.0-or-
+    later per recorded -V output (08-third-party-terms.md:23-25 ->
+    04-harness/toolchain-versions.txt) CORRECTED vs draft's GPL-3.0; lock
+    77 pkgs (draft's 78 + "mremote" typo corrected); two-environment drift
+    note (dev yowasp 0.55/klayout 0.29 vs precheck venv 0.63/0.30.9).
+  - Packet D AI-use (9,677 B): DRAFT — what AI authored/tested/reviewed;
+    author-independence of checks (coordinator re-verification, clean-
+    checkout validation, G6.07 re-review — AI-to-AI, NOT human review);
+    human review = NONE yet, reviewer unassigned, gate open; no attestation
+    language; [OWNER-FILL] kept; advisor-delegate routing noted.
+  - Packet E privacy scan (8,151 B): RE-RUN on final tree — G7 doc set +
+    board plan + sidecar + validation outputs + u9 info.yaml CLEAN on all 9
+    pattern classes (zero-hit confirmed; 2 public organizer URLs only);
+    HITS: release-manifest.json / external-artifacts.md / u9 provenance.md
+    -> 6-item scrub list; no emails/keys tree-wide; muchmirul zero in scanned
+    set; 2 Notion-linked release-adjacent evidence files (g404 PROGRESS.md,
+    g502 review-gate.md) -> exclude/scrub at packaging.
+  - Recipe (23,039 B): lineage resolved with full hashes; clean-checkout
+    procedure + recorded 320/320 results; external-artifact retrieval (GDS
+    pin+size); phys-d07v2-01 reference hashes CORRECTED vs draft's
+    phys-01/B17 (util 68.716%, area 1,208,170 um2, worst-slow 4.3313 ns
+    verified from metrics.json); GLS honest status; publication steps remain
+    owner-gated placeholders; new gap noted: tt/ submodule empty vs
+    requirements-dev.in -r ref.
+- Coordinator verification: MANIFEST 6/6 rc=0; sizes match report; safety
+  scans clean outside packet-E's intentional pattern names (zero real Notion
+  URLs anywhere); GPL-2.0-or-later + Apache-2.0 pin + util/area citations
+  cross-checked against the cited evidence files.
+- Next per standing decision (4cb1a8ff): sanitized-package assembly in a
+  SEPARATE local directory per Packet A allowlist; Packet D exact draft to
+  the advisor for factual delegate approval.
