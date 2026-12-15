@@ -3549,3 +3549,33 @@ memory `asic-qwen-g6-flow-runstate-20261213` (v7, tip 6b8adaac-era state +
 this journal's backfill) remains the cross-session routing entry; the two
 now agree on the current state. Source: saved session log; event
 timestamps UTC. Records/harness-only.
+
+
+## 2026-12-15 — ASIC-20261215-autorefine-lownoise-runstate (automatic refinement, observed outcome)
+
+Automatic refinement observed in session `01a26d68` at
+2026-12-15T11:07:16Z (outcome id `41bf2895`, notice id `bd2923b8`;
+refinementId `refine_20261215110625278`; ids truncated to 8 chars from
+the saved session log). Observed effect — two LOCAL harness edits:
+(1) updated memory
+`asic-qwen-runstate-20261215-advisor-disposition-and-inflight-workers`:
+runstate refreshed to verified tip `eb26f8a0` (session-resume.md already
+annotated as historical — do NOT redo); all agent-side work complete;
+only human/external gates open (release review reviewer unassigned;
+owner-only entrant statement / publication vehicle / submission
+execution; official form unpublished, G7.05 monitoring); do not re-ask
+already-dispositioned items, re-ping the advisor or owner for
+non-urgent external gates, or re-derive superseded tips. (2) created
+prompt `asic_qwen_low_noise_reporting_on_unchanged_continuation_wakes`:
+on an unchanged continuation wake, run ONE consolidated light check
+(session-log harness events + advisor roster + git HEAD/status) and emit
+a SINGLE-LINE report; no full status audit, no web re-sweep in the same
+short interval; create no commits / Notion appends / runbooks /
+heartbeats / preparatory artifacts unless something actually changed or
+the owner asked; escalate to a full report only on a real change
+(owner/advisor message, new harness event, changed HEAD or dirty tree,
+submission form appearing, reviewer assigned). This is a
+harness-level runstate/policy update; no engineering file, gate, grant,
+job, heartbeat schedule, or model default changed. Source: saved session
+log; event timestamps UTC. Records/harness-only; Notion Progression
+index receives the matching event report.

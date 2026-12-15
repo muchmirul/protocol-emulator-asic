@@ -7022,3 +7022,17 @@ publication vehicle/submission execution; official form unpublished —
 G7.05 monitoring; deadline 2027-01-18 23:59 AoE). Navigation-summary
 update per owner rule; logs unchanged. Routine checks: no new harness
 events; advisor idle; repo otherwise clean.
+
+
+## 2026-12-15 — automatic refinement recorded (low-noise wake policy + runstate refresh)
+
+Session-log scan found automatic refinement `refine_20261215110625278`
+(outcome `41bf2895`, notice `bd2923b8`, 2026-12-15T11:07:16Z): local
+runstate memory refreshed to verified tip `eb26f8a0` (all agent-side work
+complete; only human/external gates open; session-resume annotation done,
+do not redo) and a session prompt created for low-noise reporting on
+unchanged continuation wakes (single consolidated light check, single-line
+report; no manufactured commits/appends/artifacts unless something
+changed or the owner asked). Recorded in docs/session-events.md entry
+`ASIC-20261215-autorefine-lownoise-runstate`; matching Notion event report
+appended. Harness/records-only; no engineering change.
