@@ -6607,3 +6607,51 @@ routing).
   (sanitized-pkg-asm) will consume packet A/E + the approved packet D text
   context; the [OWNER-FILL] statement remains an owner item for the FINAL
   entrant statement only (not for the internal packet).
+
+
+## 2026-12-15 — Criterion-(b) successor revisions COMPLETE (verified; documents only)
+
+- Worker g607-corr-b applied ALL advisor corrections (main review 1-5 +
+  T2-T6 addendum) as successor revisions (version notes at top; originals
+  preserved at d0a1b69b; exactly the 4 intended files modified):
+  runcard-v2-draft.md 33,551 B sha256 18a44fc4...b767;
+  t2-t6-checks-proposal.md 15,116 B 7246554c...e51d4;
+  decision-support.md 12,883 B 6ac6bee6...8ee; MANIFEST regenerated 3/3 OK.
+- Citation verification BEFORE writing (worker) + coordinator spot-checks:
+  tb_gls.sv:548 cap_fe declared WITHOUT width = 1 bit default (the two-bad-
+  stop wrap false-pass path is real; :567-570 1-bit increment, :629 cap_fe==
+  0); :585-596 startup reset + scored T1; :198-210 separate RUNNING rise/fall
+  bounds (T3 80000 @:626, T5 400000 @:654); :617 uio_oe single sample; :628
+  60k capture-done wait; :164-195 accumulate-not-stop; posedge handshake
+  deasserts; xmon_gls.sv:14-25 settle/abort>20/pins-only; RTL-control
+  03-rtl-control/results.xml lists all five case names (coordinator-verified);
+  attempt1 01-verdicts/gls-results.xml has only T1; run6 bench proxy line 55
+  INCLUDES !due_valid; STATUS valid=0 printed (:388) not asserted (:389-391);
+  contract sources located (interfaces.md, reset-recovery.md, workloads.md:45
+  2M-tick watchdog "timeout wins a same-cycle conflict"; STOP reason 0x03).
+- FIVE draft discrepancies found + corrected (not papered over): §8 proxy
+  omitted !due_valid (fixed + known-value check + overflow marked INFERRED);
+  §3 wrongly implied stock stdcell/udp models tracked in Set E 04-harness
+  (only func+diff are; local-only pointer disclosed); case names re-cited to
+  RTL-control XML; T2 "uio_oe throughout" -> single sample @tb:617; "10
+  tracked logs" -> nine .log + final-hashes.json. No advisor citation found
+  wrong.
+- Corrections applied: CASE-3 oracle defined (new §6.1: pre-edge witnesses,
+  sample times vs force/release, full expected list incl. valid-bit assertion
+  with run6 print-only disclosure, prefix + held-terminal, contract-sourced
+  expectations w/ RTL cross-check); directed counter injection + 4 probe
+  observables (bounded/separate); §9 reconciled (reached-check wrong/X =>
+  FAIL; pre-witness abort => INCONCLUSIVE; no fix/re-pin/relaunch under same
+  grant; reviewer acceptance of source+hashes+scoring before ANY vvp incl.
+  probes; CASE-3 vs acceptance-binary separation; 1.9/2 ms cap scoped to
+  CASE-3); existing-bench vs proposed split (fail-fast wrapper pinned
+  separately; no scored T1 replay; X window specified); decision-support
+  wording + hold-vs-waiver distinction; addendum items (first-bad-stop, T4
+  STOP-from-DONE, bound scoping, known-value checks, posedge deasserts).
+- Coordinator verification: MANIFEST 3/3 rc=0; sizes/hashes match report;
+  version notes present; safety scan clean; git status = exactly the 4
+  intended files; cap_fe 1-bit + five case names independently confirmed.
+- Next: submit to advisor as the separate pending document review. On record
+  unchanged: T1 FAIL; authorized CASE-3 INCONCLUSIVE; run6 outside-grant;
+  T2-T6 HOLD; criterion (b) UNMET. No execution/waiver/release/push/
+  submission.

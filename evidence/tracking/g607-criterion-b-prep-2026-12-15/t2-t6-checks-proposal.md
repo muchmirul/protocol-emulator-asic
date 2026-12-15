@@ -1,5 +1,12 @@
 # Proposed T2-T6 gate-level acceptance checks — DRAFT (2026-12-15)
 
+> **Successor revision (2026-12-15):** successor of the d01c/d0a1b69b draft,
+> corrected per D-20261215-advisor-rereview-criterion-b + T2-T6 source-check
+> addendum (same decision record,
+> evidence/tracking/g607-review-dispositions-2026-12-14/decision-record.md).
+> Original preserved in git history at d0a1b69b. This revision is DOCUMENTS
+> ONLY: no simulation, no implementation, no execution approval.
+
 **STATUS: DRAFT FOR HUMAN REVIEW. NOT AN AUTHORIZATION. NOT EXECUTED.**
 These five cases are ELIGIBLE ONLY after a qualifying CASE-3 PASS under a
 future prospective one-shot authorization (companion document:
@@ -11,8 +18,12 @@ No binary was built, ported, or run for this document.
 
 ## 1. Case names and the T2-T6 labeling reconciliation
 
-The five proposed cases use the acceptance-tb case names from the attempt1
-run record (results.xml / acceptance-tb naming):
+The five proposed cases use the acceptance-tb case names exactly as recorded
+in the RTL-control results.xml
+(evidence/G6/gls-evidence-d07v2-2026-12-14/03-rtl-control/results.xml, which
+lists all six testcase names). DISCLOSED source correction: the attempt1
+gate-level XML (01-verdicts/gls-results.xml) contains ONLY T1
+(reset_idle_contract, failure) — it is NOT the source of the five names:
 
 | label | acceptance-tb case name | one-line scope (from the tb header) |
 |---|---|---|
@@ -54,9 +65,11 @@ the run record):
 - RTL-control baseline 6/6 PASS (Set E): the SAME acceptance tb, unedited
   (source sha256 a8ffa3ccb8508c376aba0318eeeef8a99b4659dd997e263f2ae2bb94ac6e935a),
   passed 6/6 cases (errs=0) against the D07-v2 RTL at 50 ns clock, $finish at
-  13,101,475,000 ps (13.1 ms sim). This validates the tb and its
-  expectations, so a gate-level failure would be an RTL/gate divergence, not
-  a tb defect. Evidence:
+  13,101,475,000 ps (13.1 ms sim). DISCLOSED scope of this baseline: the 6/6
+  is useful evidence that the tb encodes the corrected convention and passes
+  at RTL level; it is NOT proof that a later gate-level failure cannot be a
+  bench/model problem — any gate-level failure must be root-caused, not
+  auto-attributed to the gates. Evidence:
   evidence/G6/gls-evidence-d07v2-2026-12-14/03-rtl-control/ (result + full
   log + results.xml + manifest with the 7 RTL file pins, re-verified
   2026-12-15). An RTL-level PASS is NOT a gate-level pass.
@@ -80,10 +93,35 @@ hash-pinned before any launch):
    stimulus driven on negedge; status sampled at negedge; X tolerated ONLY
    during reset; every wait bounded; registered pull-up pad model
    (uio_in <= pad; pad = oe ? out : 1); global watchdog $fatal at 30 ms sim.
+   DISCLOSED existing-bench behavior: the stock tb's waits are X-sensitive
+   (`while (!hready)` / `while (!rvalid)` loops do not fire when the signal
+   is X — they skip), and some handshake signals deassert at posedge (hvalid
+   tb_gls.sv:95; rready tb_gls.sv:133,140). PROPOSED REQUIREMENT: the new
+   binary explicitly checks the KNOWN values of LEN, frame CRC, handshake
+   (H_READY/R_VALID) and RUNNING with !== comparisons, rather than relying on
+   those waits/comparisons; the waits remain bounded timeouts only.
 3. Pin-level X-escape monitor instantiated (xmon_gls.sv, sha256
-   af1fa1d4f6041b4774de72f5211c994b427eaefd007a584e1c90b5ee9393bec6): any
-   X/Z sampled on uo_out/uio_out/uio_oe/pad after reset release prints
-   XMON-FAIL; abort above the event cap.
+   af1fa1d4f6041b4774de72f5211c994b427eaefd007a584e1c90b5ee9393bec6).
+   DISCLOSED existing behavior (xmon_gls.sv:14-25): sampling is on negedge
+   clk after reset release plus a 2-cycle settle (:14-18); each X observation
+   PRINTS XMON-FAIL but the monitor aborts only above 20 events (:24) and
+   does not increment the tb error counter; internal-node X is not covered
+   (header lines 3-7). EXACT X sampling window for the proposed binary:
+   negedge clk, after reset release + 2-cycle settle, pins uo_out/uio_out/
+   uio_oe/pad only. PROPOSED REQUIREMENT: a separately pinned fail-fast
+   wrapper/edit treats the FIRST XMON-FAIL as an immediate case failure.
+3a. Fail-fast vs stock accumulation (disclosed existing behavior): the stock
+   acceptance tb ACCUMULATES opcode/CRC/check errors (cur_errs;
+   tb_gls.sv:164-195) and reports at case end; it does NOT stop on first
+   failure. PROPOSED REQUIREMENT: the new binary uses a separately pinned
+   fail-fast edit/wrapper (pinned separately from the pristine a8ffa3cc...
+   source) that aborts on the first failed check; the stock accumulating
+   behavior is documented as existing bench behavior, NOT as the proposed
+   requirement.
+3b. No scored T1 replay in the new binary: the startup reset/release/settle
+   sequence (tb_gls.sv:585-586) is kept, but the reset_idle_contract checks
+   and its case_report are NOT scored (:587-592 excluded) — T1's attempt1
+   FAIL verdict is preserved and T1 remains excluded.
 4. X policy: every check compares with !== against KNOWN expected values.
    X-on-a-checked-net = FAIL. X is never treated as a match. No check is ever
    skipped to let the run continue.
@@ -119,22 +157,36 @@ values are known values; any X on a checked net fails the case.
   - (a) response status == 0x03 (S_BADCRC); sticky ALERT pin == 1; RUNNING == 0.
   - (b) RECOVER status == 0x00; ALERT == 0.
   - (c) response status == 0x01 (S_BADOPEC); ALERT == 1.
-  - (d) RECOVER status == 0x00; ALERT == 0; uio_oe == 0x00 throughout.
+  - (d) RECOVER status == 0x00; ALERT == 0; uio_oe == 0x00 sampled at the end
+    of the case (tb_gls.sv:617 — a single end-of-case sample; DISCLOSED: this
+    is NOT a continuous "throughout" assertion).
 - Gate-level note: pure host-path behavior; no core datapath X exposure
   expected; this case is also the earliest detector of any residual pin X.
 
 ### T3 load_arm_run_tx
 - Stimulus: load the uart_tx image (img_oe = 0x01), ARM with tx_count 16,
-  START; bounded wait for run end (80,000 cycles); capture 16 UART 8N1 bytes
-  on P0 (bounded capture wait 60,000 negedges).
+  START; bounded wait for run end; capture 16 UART 8N1 bytes on P0.
+  Bound scoping (tb_gls.sv:198-210, called with 80000 at :626): the 80,000-
+  cycle bound applies SEPARATELY to the RUNNING rise wait and the RUNNING
+  fall wait; the post-run capture-done wait is separately bounded at 60,000
+  negedges (tb_gls.sv:628).
 - Expected observations:
-  - UART capture: no framing errors; all 16 captured bytes === the TX pattern.
+  - UART capture: NO framing errors, checked PER STOP BIT with first-bad-stop
+    failure — the first bad stop bit fails the case immediately. DISCLOSED
+    false-pass path in the stock tb: `cap_fe` is 1 bit (tb_gls.sv:548) and
+    increments per bad stop (:567-570), so exactly two bad stops wrap the
+    count to zero and the `cap_fe == 0` check (:629) would PASS; the proposed
+    binary must NOT equate cap_fe == 0 with all 16 stops good. Per-command
+    success/framing checks are preserved.
+  - All 16 captured bytes === the TX pattern (known-value checks).
   - STAT state == ST_DONE (4'h6); uio_oe == 0x00 after the run.
 - Gate-level note: exercises the core datapath end-to-end (program fetch,
   serial TX). The 129-bit 0-fill applies; any X escaping to pins fails.
 
 ### T4 stop_returns_ready
-- Stimulus: framed STOP (opcode 0x7F) after the run; bounded settle.
+- Stimulus: framed STOP (opcode 0x7F) issued FROM DONE — the run has already
+  completed (ST_DONE in the T3 flow); DISCLOSED: this is NOT preemption of a
+  running program. Bounded settle.
 - Expected observations:
   - STOP response status == 0x00; H_READY returns to 1; RUNNING == 0;
     ALERT == 0; uio_oe == 0x00; STAT state == ST_STOPPED (4'h7).
@@ -143,13 +195,17 @@ values are known values; any X on a checked net fails the case.
 
 ### T5 limit_expiry_fault
 - Stimulus: load the uart_rx_fastlimit image (img_oe = 0x00), ARM with
-  tx_count 0, START; bounded wait up to 400,000 cycles for the global run
-  limit to expire with an idle line.
+  tx_count 0, START; bounded wait for the global run limit to expire with an
+  idle line. Bound scoping (tb_gls.sv:198-210, called with 400000 at :654):
+  the 400,000-cycle bound applies SEPARATELY to the RUNNING rise wait and
+  the RUNNING fall wait (up to 20 ms sim each phase worst case, inside the
+  30 ms suite watchdog).
 - Expected observations:
   - ALERT == 1; RUNNING == 0; uio_oe == 0x00; STAT state == ST_FAULT (4'h8).
-  - STATUS frame: fault reason {resb[2][3:0], resb[1][7:4]} == 0x11
-    (limit expiry; the reason field straddles the STATUS result byte
-    boundary per G3.03 sec.5).
+  - STATUS frame: fault reason {resb[2][3:0], resb[1][7:4]} == 0x11 as an
+    explicit known-value check (tb_gls.sv:663; limit expiry; the reason field
+    straddles the STATUS result byte boundary per G3.03 sec.5) — not inferred
+    from X-sensitive waits.
 - Gate-level note: the watchdog/limit path (2,000,000-cycle internal counter;
   the image's own limit fires first). Budget note: this is the longest case
   (up to 20 ms sim at gate level — see runcard-v2-draft.md section 11
@@ -173,15 +229,20 @@ For each case, the future run card addendum must record: case name; tb source
 limit; every expected value (as known-value checks, per section 4); the X
 policy statement; the per-case and total budget; the stop-rule citation; and
 the verdict mapping (PASS requires ALL checks with known values and no X on
-any checked/sampled net; any mismatch/X/timeout/abort => FAIL or
-INCONCLUSIVE per runcard-v2-draft.md section 9; anything unmappable =>
-INCONCLUSIVE, not PASS).
+any checked/sampled net; a mismatch or prohibited X at a REACHED check =>
+FAIL; a harness abort BEFORE the case's checks are reached => INCONCLUSIVE /
+not exercised; earlier per-case results preserved; anything unmappable =>
+INCONCLUSIVE, not PASS — per runcard-v2-draft.md section 9 as corrected by
+D-20261215-advisor-rereview-criterion-b).
 
 ## 6. Eligibility and conditions
 
 1. Eligibility: T2-T6 run ONLY after a qualifying CASE-3 PASS under a future
-   authorization, in the same single-attempt grant structure (CASE-3 first;
-   T2-T6 only on its pass; stop-on-first-failure across the whole run).
+   authorization (CASE-3 first; stop-on-first-failure across the whole run).
+   DISCLOSED: the T2-T6 acceptance binary is a SEPARATE invocation from the
+   single CASE-3 invocation — it is held until explicitly enabled by its own
+   authorization; a proxy-based CASE-3 result pending adjudication does not
+   unlock it (runcard-v2-draft.md sections 8, 9.7).
 2. Even a full T2-T6 PASS at gate level would NOT erase the attempt1 T1 FAIL,
    would not prove reset safety, timing, silicon behavior, or full GLS
    closure, and would not by itself satisfy criterion (b) without explicit

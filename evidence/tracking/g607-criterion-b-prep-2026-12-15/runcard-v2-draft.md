@@ -1,5 +1,12 @@
 # CORRECTED CASE-3-FIRST gate-level GLS run card — DRAFT v2 (2026-12-15)
 
+> **Successor revision (2026-12-15):** successor of the d01c/d0a1b69b draft,
+> corrected per D-20261215-advisor-rereview-criterion-b + T2-T6 source-check
+> addendum (same decision record,
+> evidence/tracking/g607-review-dispositions-2026-12-14/decision-record.md).
+> Original preserved in git history at d0a1b69b. This revision is DOCUMENTS
+> ONLY: no simulation, no implementation, no execution approval.
+
 **STATUS: DRAFT FOR HUMAN REVIEW. THIS IS NOT AN AUTHORIZATION.** No run may be
 launched from this card without a separate, prospective, explicit one-shot
 authorization recorded before any launch.
@@ -14,6 +21,9 @@ Prepared (without execution) per:
   justification of the overflow proxy, and a launcher that refuses to run stale
   output on compile failure and stops on any mismatch including a suspected
   harness defect — same decision-record.
+- D-20261215-advisor-rereview-criterion-b (advisor factual review of the
+  d0a1b69b drafts: REQUEST DOCUMENT CORRECTIONS) + its T2-T6 source-check
+  addendum — this successor revision applies both; same decision-record.
 
 Supersedes for any future authorization: the 2026-12-14 card
 evidence/tracking/g607-case3-gls-runcard-2026-12-14/runcard.md (pre-results pin
@@ -94,8 +104,12 @@ only — no RTL in the simulation.
 ## 3. Cell model variant + tool identities
 
 Cell models (byte-identical copies of the attempt1 harness set; hashes measured
-2026-12-14, prior run card section 3; tracked copies:
-evidence/G6/gls-evidence-d07v2-2026-12-14/04-harness/):
+2026-12-14, prior run card section 3). DISCLOSED inventory correction: Set E
+04-harness/ tracks ONLY the functional variant + its diff (plus the harness
+sources tb/xmon/runner); the stock PDK model and the UDP model are NOT tracked
+copies there — they are local-only in the attempt1 run dir
+(runs/gls-d07v2-20261214/attempt1/harness/, identified by path + sha256 in
+evidence/G6/gls-evidence-d07v2-2026-12-14/07-local-only-pointers.md):
 
 | file | sha256 | role |
 |---|---|---|
@@ -131,10 +145,14 @@ ARCHITECTURE-OPERATION.md, wire-framing section):
   (LEN excluding STATUS) mis-frame by one byte. The frozen g401-era TB read
   LEN + 5 bytes; against this design that is one byte past the host's response
   and deadlocks ("recv: no rvalid"). Every frame expectation in the new harness
-  MUST be derived from the pinned current host RTL
-  (g303_nibble_host.sv, sha256 89adb9de... above), NOT from frozen 2026-11-22
-  bench constants, and each derived expectation must be checked offline against
-  the release-docs framing statement above BEFORE launch.
+  MUST be sourced from the APPROVED CONTRACT DOCS, independent of the DUT:
+  docs/interfaces.md (G1.03 — wire framing, STATUS payload layout, error
+  codes), docs/reset-recovery.md (G1.06 — STOP/recovery/priority rules), and
+  docs/workloads.md (2,000,000-tick watchdog; "timeout wins a same-cycle
+  conflict"). NOT from frozen 2026-11-22 bench constants, and NOT sourced from
+  the DUT itself: the pinned current host RTL (g303_nibble_host.sv, sha256
+  89adb9de... above) and the release-docs framing statement above are
+  OFFLINE CROSS-CHECKS only, re-verified BEFORE launch.
 - Concrete correction vs the prior card: the aborted assertion expected
   LEN = 23 for the frame at t=1376000; the corrected oracle expects
   LEN = 24 (0x18) with status 0x00 — matching the observed
@@ -142,7 +160,10 @@ ARCHITECTURE-OPERATION.md, wire-framing section):
   current RTL identically, so this is an oracle staleness fix, not a DUT change.
 - The acceptance-tb convention already encodes the corrected convention: the
   same acceptance tb passed 6/6 at D07-v2 RTL on 2026-12-15
-  (evidence/G6/gls-evidence-d07v2-2026-12-14/03-rtl-control/).
+  (evidence/G6/gls-evidence-d07v2-2026-12-14/03-rtl-control/). DISCLOSED:
+  the 6/6 RTL control is useful BASELINE evidence; it is NOT proof that a
+  later gate-level failure cannot be a bench/model problem — any such failure
+  must be root-caused, not auto-attributed to the gates.
 
 ## 5. Preregistered 129-bit power-up zero-fill (UNCHANGED from the prior card)
 
@@ -176,10 +197,13 @@ Statement: the stimulus is DIRECTED. It is NOT 2,000,000 naturally elapsed
 cycles. Justification (unchanged): the watchdog deadline requires 2M running
 cycles = 100 ms sim time; at the measured vvp throughput (~7.8 us sim/s,
 attempt1 report) that is ~3.6 h wall — beyond budget (estimate, from the
-attempt1 measurement). The fast-forward skips idle cycles only; it does NOT
-constrain STOP, fault/reason arbitration, OE, STATUS, RX, or any sampled
-output: at the deadline edge the mapped design itself resolves the STOP-vs-
-pending-reject collision.
+attempt1 measurement). The fast-forward is a DIRECTED COUNTER INJECTION: it
+replaces the counter value at one directed point and is NOT equivalent to
+naturally executing the omitted cycles; the omitted cycles did not execute
+and must not be described as if they had. The injection does NOT constrain
+STOP, fault/reason arbitration, OE, STATUS, RX, or any sampled output: at
+the deadline edge the mapped design itself resolves the STOP-vs-pending-
+reject collision.
 
 Sequence (CASE=3 scenario ported from the RTL-level D07-v2 CASE-3 bench,
 watchdog_tb.sv sha256
@@ -200,16 +224,26 @@ e677c2114b7da5e2a952780707965fbcee21fac7d38128bbf6ba3d9b5d610380):
 5. CORRECTED MECHANISM (fixes the $deposit/FF-state artifact): the prior card
    used $deposit on the run_ticks Q nets; the later diagnostic showed $deposit
    on an FF Q net does not update the FF's internal state (observed artifact:
-   ticks=2000016). The corrected card preregisters a directed FORCE of the
-   21 run_ticks bit values (1999999 = 21'b111101000010001111111, bit-for-bit
-   identical to the prior card section 5 per-bit listing: bits [6:0]=1, [10]=1,
-   [15]=1, [20:17]=1, all others 0) held ACROSS the collision edge, then
-   RELEASE. Bring-up probe requirement (new): before any scored run, a probe
-   run must demonstrate that (a) the forced values reach the FF internal state
-   (the counter reads back 1999999 from inside the design, not just the Q net),
-   and (b) after release at the collision edge the design's own increment
-   yields 2000000. If the probe fails, the run does NOT launch (pre-launch
-   defect: fix + re-pin per section 9).
+   ticks=2000016). DISCLOSED limit of the corrected mechanism: forcing the FF
+   Q nets likewise does NOT by itself establish a pre-edge write to the FF's
+   hidden state — it overrides the Q nets and relies on the design's own
+   next-state logic to capture the correct value on the collision edge. The
+   card preregisters a directed FORCE of the 21 run_ticks bit values (1999999
+   = 21'b111101000010001111111, bit-for-bit identical to the prior card
+   section 5 per-bit listing: bits [6:0]=1, [10]=1, [15]=1, [20:17]=1, all
+   others 0) held ACROSS the collision edge, then RELEASE. Mechanism-probe
+   requirement (bounded and SEPARATE from the scored scenario — its own short
+   sim budget, its own output directory; it contains NO collision stimulus and
+   NO scored CASE-3 checks, and it is NOT a rehearsal or retry of CASE-3): the
+   probe must demonstrate four observables: (a) the forced values reach the
+   counter's next-state logic (visible at the next-state/D side, not just the
+   Q nets), (b) the design captures its own computed next value on the edge,
+   (c) release occurs after that capture, and (d) after release the design-
+   driven value is the known 2,000,000, read back from inside the design (the
+   design's own increment, not the forced value). A probe failure STOPS the
+   authorized sequence: it is recorded (log + reason) and the work returns for
+   disposition; there is NO fix/re-pin/relaunch under the same grant
+   (section 9.2).
 6. STOP=1 driven on ui_in[6] 2 ns into the same window (pin drive; the core
    sees stop combinationally); pre-edge witness log; the NEXT posedge is the
    DEADLINE EDGE (collision edge: STOP + Now=2,000,000 + genuine overflow
@@ -220,6 +254,43 @@ e677c2114b7da5e2a952780707965fbcee21fac7d38128bbf6ba3d9b5d610380):
 
 No other internal writes exist besides (a) the time-zero 129-bit deposit and
 (b) the single run_ticks force/release. One seed. No retry, no seed search.
+
+### 6.1 CASE-3 oracle — DEFINED expectations (added per D-20261215-advisor-rereview-criterion-b)
+
+The post-edge checks are not the oracle; the full defined expectation set is:
+
+- EXPECTATION SOURCE: the approved contract docs, independent of the DUT —
+  docs/interfaces.md (G1.03 wire framing + STATUS payload + error codes),
+  docs/reset-recovery.md (G1.06 STOP/recovery/priority; STOP reason 0x03 per
+  the G1.06 STOPPED rules as recorded in docs/g303-results-v1.0-draft.md
+  case e10), docs/workloads.md (2,000,000-tick watchdog; timeout wins a
+  same-cycle conflict). The pinned host RTL and the RTL reference log
+  (case3.log 5dd3bbd7...) are CROSS-CHECKS only.
+- PRE-EDGE WITNESSES, sampled after the force settles and BEFORE the collision
+  posedge (run6-bench timing: force, then +2 ns STOP=1, witnesses logged in
+  that window): STOP pin ui_in[6] === 1; run_ticks Q nets === 1999999 with
+  Now === 2,000,000 (combinational); overflow-live proxy === 1 (INFERRED,
+  section 8); rx_count === 1; rx_capacity === 1; held record kind === 0,
+  op === 5'h08; data_unit.running === 1; reason === 0x00 (no fault escape);
+  RUNNING pin uo_out[6] === 1.
+- TERMINAL EXPECTATIONS, sampled after the collision posedge (+1 ns, after
+  the release, run6-bench timing): host state === STOPPED (4'h7);
+  fault === 0; done === 0; reason === 0x03; uio_oe === 0x00; run_ticks ===
+  2,000,000; rx_count === 1; TX consumed === 2; RUNNING pin === 0.
+- STATUS FRAME (0x01): every STATUS field asserted as a KNOWN-VALUE check —
+  state === 4'h7, reason === 0x03, ticks === 2,000,000, partial === 1,
+  rx_count === 1 — plus the frame CRC computed per G1.03 over the received
+  bytes. DISCLOSED: in run6 the STATUS `valid` bit was PRINTED (valid=0) but
+  NOT asserted; the proposed harness asserts the valid bit as a known-value
+  check too, with its expected value pinned from the contract docs in the
+  pre-launch addendum (never print-only).
+- PREFIX ASSERTION: READ_RX (0x22, LEN 2) returns the intact RX prefix byte
+  equal to the known expected byte; rx_count === 1 and consumed === 2
+  unchanged after the read.
+- HELD-TERMINAL ASSERTION: after the prefix read, the terminal values remain
+  held (state/reason/ticks/oe unchanged).
+- Every check above is a !== known-value check; any X on a checked/sampled
+  net fails the case (section 9).
 
 ## 7. D07-v2 pin framing (unchanged from the prior card)
 
@@ -258,15 +329,20 @@ Overflow-witness proxy (disclosed reconstruction; used ONLY to time the
 fast-forward + STOP and to log the pre-edge overflow-live witness):
 
     overflow_live = running && record_valid && (rx_count >= rx_capacity)
-                    && (held record kind==0 && op==5'h08)
+                    && (held record kind==0 && op==5'h08) && !due_valid
 
 Justification (fidelity basis, from the offline decode of the CASE-3 program
 image replayed in section 6): the program contains NO timer ops (0x0f/0x10/
-0x11/0x12 — so due_valid stays 0 and the eligible condition reduces to
-running && held_valid) and NO kind-2 records (the only rx_push source is the
-kind-0 op-0x08 record, revisited by the loop); hence for THIS program
-raw_rx_full == overflow_live cycle-exactly. This is an argument about this
-program image, not a general equivalence proof.
+0x11/0x12 — so due_valid stays 0) and NO kind-2 records (the only rx_push
+source is the kind-0 op-0x08 record, revisited by the loop); hence for THIS
+program raw_rx_full == overflow_live cycle-exactly. This is an argument about
+this program image, not a general equivalence proof. CORRECTION
+(D-20261215-advisor-rereview-criterion-b): the run6 bench's proxy
+(runs/gls-d07v2-case3-20261214/harness/tb_case3_gls.sv line 55) includes
+`!due_valid`; the prior draft of this card omitted it. The proposed harness
+includes `!due_valid` in the proxy AND asserts due_valid === 0 as a separate
+known-value check (due_valid is a mappable named net, listed above). The
+overflow witness remains INFERRED (proxy) — never a direct observation.
 
 Cross-checks (mandatory, logged):
 - X1: the proxy fire tick must equal the RTL reference prior ticks = 623
@@ -278,6 +354,14 @@ Cross-checks (mandatory, logged):
 - X2: $finish sim time must match the RTL reference (99,426,000 ps); a
   mismatch is logged (corroborating alignment check, not a PASS criterion by
   itself).
+- DISCLOSED: tick-623 agreement and finish-time alignment are corroborating
+  ALIGNMENT evidence, NOT equivalence between the proxy and raw_rx_full.
+
+QUALIFYING-EVIDENCE REQUIREMENT (added per D-20261215-advisor-rereview-
+criterion-b): the pre-launch card addendum must state, BEFORE launch, what
+evidence would qualify as a CASE-3 outcome under this card, including the
+standard by which the overflow proxy is adjudicated. A proxy-based CASE-3
+result pending adjudication does NOT automatically unlock T2-T6.
 
 VERDICT MARKING REQUIREMENT: the verdict must mark, element by element, which
 collision witnesses are DIRECT named-net observations (STOP pin, run_ticks/
@@ -297,19 +381,33 @@ INCONCLUSIVE, not PASS.
    two harness defects mid-run and continued; under this rule the first
    abort would have ended the attempt (and did, under the adjudication of the
    prior run: the grant was spent by the first scored-run abort).
-2. Harness defects discovered PRE-LAUNCH (including by bring-up probes B1/B2
-   and the section-6 fast-forward probe): fix the harness, re-pin this card
-   (new sha256), record the diff and the reason, and only then launch. The
-   pinned card hash at launch time is the card of record.
+2. ANY compile, probe, or pre-launch verification failure (including bring-up
+   probes B1/B2 and the section-6 mechanism probe) STOPS that authorized
+   sequence: it is recorded (log, diff, reason) and the work returns for
+   disposition. There is NO fix/re-pin/relaunch under the same grant: a
+   corrected harness or re-pinned card requires a NEW prospective
+   authorization. Before ANY vvp launch — including probes — the reviewer
+   must have accepted the exact source files, the launcher and tool hashes,
+   and the scoring rules.
 3. Post-launch, ANY abort ends the attempt: the grant is spent; unfinished
    cases are recorded NOT RUN; the CASE-3 verdict is INCONCLUSIVE/not
    exercised; logs and waveforms are preserved; return for disposition.
 4. NO retry. NO seed search. Exactly one scored run per authorization.
-5. Per-case verdicts recorded as PASS / FAIL / INCONCLUSIVE / NOT RUN.
-   X on any checked/sampled net = FAIL for the case; X never matches
-   (all checks use !== against known expected values); no check is ever
-   skipped or suppressed to let the run continue.
+5. Per-case verdicts recorded as PASS / FAIL / INCONCLUSIVE / NOT RUN,
+   with this reconciliation (per D-20261215-advisor-rereview-criterion-b):
+   a run that REACHES a check and produces a wrong known output or a
+   prohibited X => FAIL for that case (NOT automatically INCONCLUSIVE); a
+   harness abort BEFORE the case's checks are reached (pre-witness abort) =>
+   INCONCLUSIVE / not exercised for that case; earlier per-case results are
+   preserved and never overwritten by later cases. X never matches (all
+   checks use !== against known expected values); no check is ever skipped
+   or suppressed to let the run continue.
 6. If CASE-3 FAILs, is INCONCLUSIVE, or times out: T2-T6 = NOT RUN.
+7. The CASE-3 grant covers exactly ONE CASE-3 invocation. The T2-T6
+   acceptance binary is a SEPARATE invocation: it is held until explicitly
+   enabled by its own future authorization; no CASE-3 result launches it
+   automatically (and a proxy-based CASE-3 result pending adjudication does
+   not unlock it — section 8).
 
 ## 10. Launcher REQUIREMENTS (specification only — implementation deferred to post-approval)
 
@@ -335,9 +433,12 @@ The launcher for an authorized run MUST:
 
 ## 11. Finite budgets
 
-- Per-case sim-time cap: 2 ms (directed scenario expected ~0.3-0.5 ms sim;
+- CASE-3 sim-time cap: 2 ms (directed scenario expected ~0.3-0.5 ms sim;
   the RTL reference reached terminal at 99.4 us bench timeline, $finish
-  99,426,000 ps). Global sim watchdog in the tb ($fatal at 1.9 ms).
+  99,426,000 ps). Global sim watchdog in the CASE-3 tb ($fatal at 1.9 ms).
+  SCOPE: these caps apply to the CASE-3 scored run ONLY. They do NOT apply
+  to T2-T6: the limit-expiry case (T5) can legitimately run up to 400,000
+  cycles = 20 ms sim, inside the acceptance tb's own 30 ms suite watchdog.
 - Wall-clock cap: 45 min per case; 3 h total (estimates from the attempt1
   measured throughput ~7.8 us sim/s).
 - T2-T6 (only if reached, separate binary): acceptance-tb global watchdog
@@ -350,7 +451,11 @@ The launcher for an authorized run MUST:
 
 Case order: CASE-3 FIRST. Predeclared remaining cases (T2-T6,
 t2-t6-checks-proposal.md) run ONLY after a qualifying CASE-3 PASS under the
-future authorization. T1 is EXCLUDED: the attempt1 T1 FAIL verdict
+future authorization. The CASE-3 run and the T2-T6 acceptance binary are
+SEPARATE invocations with separate binaries: the CASE-3 authorization covers
+only the single CASE-3 invocation; the acceptance binary stays held until
+explicitly enabled by its own authorization (section 9.7), and a proxy-based
+CASE-3 result pending adjudication does not unlock it (section 8). T1 is EXCLUDED: the attempt1 T1 FAIL verdict
 (2026-12-14) is preserved and separate; T1 is not rerun here.
 
 Verify BEFORE launch; any mismatch => STOP, no launch:
