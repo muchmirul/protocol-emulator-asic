@@ -7050,3 +7050,18 @@ docs/session-events.md entry `ASIC-20261215-autocompaction-post-lownoise`;
 matching Notion event report appended. Post-compaction checks: HEAD
 77039c59, clean tree, advisor idle, no other unrecorded events.
 Harness/records-only.
+
+
+## 2026-12-15 — automatic compaction recorded (pre blocker-status answer)
+
+Session-log scan on the post-compaction turn found an unrecorded
+automatic compaction event `ee8aedaf` (2026-12-15T11:52:39Z). Harness
+context-management compaction during consecutive low-noise continuation
+wakes; no agent-requested refinement or compaction; Python kernel state
+preserved. The event records 0 read files and 0 modified files — no
+engineering change. The same turn's direct owner question about the
+current blocker was answered from recorded state (no new engineering
+work). Recorded in docs/session-events.md entry
+`ASIC-20261215-autocompaction-blocker-ask`; matching Notion event report
+appended. Post-compaction checks: HEAD 9c91da20, clean tree, advisor
+idle, no other unrecorded events. Harness/records-only.

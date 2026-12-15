@@ -3603,3 +3603,30 @@ submission execution; official submission form not yet posted — G7.05
 monitoring; deadline 2027-01-18 23:59 AoE). Source: saved session log;
 event timestamps UTC. Records/harness-only; Notion Progression index
 receives the matching event report.
+
+
+## 2026-12-15 — ASIC-20261215-autocompaction-blocker-ask (automatic compaction, observed outcome)
+
+Automatic session compaction observed in session `01a26d68` at
+2026-12-15T11:52:39Z (event id `ee8aedaf`; id truncated to 8 chars from
+the saved session log). Context: consecutive low-noise continuation wakes
+after the previous automatic compaction record (`b63eaabf`, entry
+`ASIC-20261215-autocompaction-post-lownoise`), each handled with one
+consolidated light check and a single-line report. Trigger: harness
+context management (`fromHook: false`, tokensBefore 209954); no
+agent-requested refinement or compaction. The post-compaction turn
+received a direct owner question ("what is the blocker?"), which was
+answered from the recorded state without new engineering work. Observed
+effect: session context summarized; Python kernel state preserved
+([python-state] confirmation); the compaction event itself records 0 read
+files and 0 modified files — no engineering file, gate, grant, job,
+heartbeat schedule, or model default changed. Post-compaction verification
+(same turn): HEAD `9c91da20`, tree clean (0 tracked modifications),
+advisor idle (queuedCount 0), and this was the only unrecorded harness
+event after the 11:28 UTC cutoff. State unchanged: all agent-side work
+complete; human/external gates open (release review reviewer unassigned;
+owner-only entrant statement / publication vehicle / submission
+execution; official submission form not yet posted — G7.05 monitoring;
+deadline 2027-01-18 23:59 AoE). Source: saved session log; event
+timestamps UTC. Records/harness-only; Notion Progression index receives
+the matching event report.
