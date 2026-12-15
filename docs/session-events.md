@@ -3533,3 +3533,19 @@ untracked byte-copies (external-artifacts.md, size policy); the untracked
 Scope: records/harness-only backfill. No gate, grant, job, heartbeat,
 schedule, model default, or engineering file changed. Notion Progression
 index receives the matching event report.
+
+
+## 2026-12-15 — ASIC-20261215-autorefine-runstate-tip (automatic refinement, observed outcome)
+
+Automatic refinement notice observed in session `01a26d68` at
+2026-12-15T10:32:00Z (outcome id `1ef58bf4`, notice id `2eeda83b`; ids
+truncated to 8 chars from the saved session log). Observed effect:
+refreshed the LOCAL ASIC Qwen runstate memory to the current tip
+(`1d19fa82`, the decision-record note of the advisor's handoff-INDEX
+verification) with the committed handoff index pointer. This is a
+memory/harness-level runstate update; no engineering file, gate, grant,
+job, heartbeat schedule, or model default changed. The GLOBAL runstate
+memory `asic-qwen-g6-flow-runstate-20261213` (v7, tip 6b8adaac-era state +
+this journal's backfill) remains the cross-session routing entry; the two
+now agree on the current state. Source: saved session log; event
+timestamps UTC. Records/harness-only.
