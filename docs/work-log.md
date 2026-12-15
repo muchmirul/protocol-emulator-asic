@@ -6345,3 +6345,37 @@ routing).
 - Remaining for the G7 doc set: ARCHITECTURE-OPERATION.md (g701-arch-cont in
   flight, sections 1-2 done) + combined manifest; then the doc-set commit +
   the total review.
+
+
+## 2026-12-15 — G7.01 release documentation set COMPLETE (verified + committed)
+
+- evidence/G7/g701-release-docs-2026-12-15/ (5 docs + combined MANIFEST.sha256
+  5/5 OK, coordinator-verified):
+  - README-release.md (17,777 B, 84fa6697...074) — worker g701-readme-arch
+    (died after README; ARCHITECTURE completed by resume worker
+    g701-arch-cont sub-363c6574).
+  - ARCHITECTURE-OPERATION.md (45,339 B, ef3b9d34...e62cc) — 15 sections;
+    wire protocol + payloads byte-verified vs frozen RTL (CRC-16/CCITT-FALSE
+    vector 0x29B1, DISCOVER 24B, STATUS 17B); LEN-includes-STATUS owner
+    convention (G5.03 Option B / path A) stated exactly with the +1-byte
+    checker warning; record format cross-checked vs g2_c128.sv; 28-op scalar
+    set + 19 condition codes; 2,000,000-cycle watchdog verified in RTL;
+    block-level reference for all 7 Set A files (read directly); two
+    drafting corrections disclosed (short_wait 22,000 = DISCOVER-advertised
+    capability field, not an active counter; RECORD_BYTES=16).
+  - VERIFICATION.md (28,078 B, 7201344c...be19) + LIMITATIONS.md (12,560 B,
+    dc560dae...927) — worker g701-verification; 43/43 cited evidence paths
+    exist; [OWNER-FILL] AI-use marker; honest GLS section + REQ-026 review
+    method.
+  - TOOLS-EXAMPLES.md (23,947 B, 66f2d057...db66) — worker g701-tool-guide.
+- Coordinator checks: combined manifest 5/5; arch hash matches; public-safety
+  scans clean on all five (no local paths/Notion/emails/session IDs); RTL
+  spot-checks corroborated (RECORD_BYTES, 2000000, 29B1 present in frozen
+  sources); estimates labeled; no fabricated facts.
+- G7 doc package status: G7.01 five docs DONE (drafts-for-review; publication
+  still requires the pending human release review) + G7.04 board plan DONE
+  (8d9d5a7a). Remaining G7 prep: G7.02 review-packet update to final state
+  (allowlist/license/dependencies/AI-use/privacy-scan drafts exist from
+  2026-12-03), G7.03 release recipe pinning, G7.05 cutoff recheck (final form
+  not posted), then owner-side items (ask preserved b322b3a1; advisor session
+  dormant pending owner reactivation).
