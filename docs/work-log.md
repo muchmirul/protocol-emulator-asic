@@ -7036,3 +7036,17 @@ report; no manufactured commits/appends/artifacts unless something
 changed or the owner asked). Recorded in docs/session-events.md entry
 `ASIC-20261215-autorefine-lownoise-runstate`; matching Notion event report
 appended. Harness/records-only; no engineering change.
+
+
+## 2026-12-15 — automatic compaction recorded (post low-noise-wake period)
+
+Session-log scan on the post-compaction resumption turn found an
+unrecorded automatic compaction event `b63eaabf`
+(2026-12-15T11:27:49Z). This was a harness context-management compaction
+during consecutive low-noise continuation wakes; no agent-requested
+refinement or compaction; Python kernel state preserved. The event records
+0 read files and 0 modified files — no engineering change. Recorded in
+docs/session-events.md entry `ASIC-20261215-autocompaction-post-lownoise`;
+matching Notion event report appended. Post-compaction checks: HEAD
+77039c59, clean tree, advisor idle, no other unrecorded events.
+Harness/records-only.

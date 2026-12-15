@@ -3579,3 +3579,27 @@ harness-level runstate/policy update; no engineering file, gate, grant,
 job, heartbeat schedule, or model default changed. Source: saved session
 log; event timestamps UTC. Records/harness-only; Notion Progression
 index receives the matching event report.
+
+
+## 2026-12-15 — ASIC-20261215-autocompaction-post-lownoise (automatic compaction, observed outcome)
+
+Automatic session compaction observed in session `01a26d68` at
+2026-12-15T11:27:49Z (event id `b63eaabf`; id truncated to 8 chars from
+the saved session log). Context: consecutive low-noise continuation wakes
+after the 11:07:16Z automatic-refinement record (`41bf2895`/`bd2923b8`,
+entry `ASIC-20261215-autorefine-lownoise-runstate`), each handled with one
+consolidated light check and a single-line report. Trigger: harness
+context management; no agent-requested refinement or compaction. Observed
+effect: session context summarized; Python kernel state preserved
+([python-state] confirmation); the compaction event itself records 0 read
+files and 0 modified files — no engineering file, gate, grant, job,
+heartbeat schedule, or model default changed. Post-compaction verification
+(same turn): HEAD `77039c59`, tree clean (0 tracked modifications),
+advisor idle (queuedCount 0), no owner/advisor messages, and no other
+unrecorded harness events after the 11:08 UTC cutoff. State unchanged:
+all agent-side work complete; human/external gates open (release review
+reviewer unassigned; owner-only entrant statement / publication vehicle /
+submission execution; official submission form not yet posted — G7.05
+monitoring; deadline 2027-01-18 23:59 AoE). Source: saved session log;
+event timestamps UTC. Records/harness-only; Notion Progression index
+receives the matching event report.
