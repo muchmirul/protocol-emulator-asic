@@ -1,11 +1,11 @@
 {
   "manifest_id": "release-manifest-g6-2026-12-14",
-  "manifest_version": "1.3",
+  "manifest_version": "1.4",
   "created": "2026-12-14T12:25:24+00:00",
   "finalized": "2026-12-14T12:51:04+00:00",
   "created_by": "session 01a26d68-7fec-7253-89af-6d6fb471d2b8 documentation worker (G6.06; not the owner \u2014 no owner identity claimed)",
   "task": "G6.06 \"Assemble signoff reports and release manifest\" (card https://app.notion.com/p/3f8c71b6018381158110db7a3827c246)",
-  "status": "PREPARED \u2014 v1.3 fix package for G6.07 REQUEST CHANGES (2026-12-15); release NOT approved; human release review PENDING (REQ-026/027)",
+  "status": "PREPARED \u2014 v1.4; technical re-review ACCEPTED for handoff to human review (D-20261215-g607-rereview-accept); release NOT approved; human release review PENDING (REQ-026/027)",
   "structure_source": {
     "draft_skeleton": "evidence/tracking/g605-g606-prep-draft-2026-12-03/g606-draft.md (2026-12-03)",
     "identity_rules": "evidence/tracking/release-input-crosswalk-2026-12-03/crosswalk.md \u00a73",
@@ -32,6 +32,11 @@
       "version": "1.3",
       "date": "2026-12-15T04:31:02+00:00",
       "change": "G6.07 REQUEST CHANGES fix package (D-20261214-g607-request-changes): five precheck reports force-tracked + hash-pinned; clean-checkout sidecar release-manifest-v1.3-clean-checkout.sha256 added (271 carried v1.2 entries minus the two submission-GDS entries, plus the five reports, U9 adoption trio, Set E subset, CASE-3 run-card/verdicts/logs, external-artifacts.md, decision-record.md); external/local artifacts separated into external-artifacts.md with canonical-GDS retrieval instructions; U9 marked resolved-adopted (D-20261214-u9-infoyaml-adoption, e179b0b); U11 marked resolved (Set E committed f78b394b); CASE-3 adjudicated status recorded (D-20261215-case3-verdict-adjudication: authorized-attempt verdict INCONCLUSIVE/not exercised; run6 = outside-grant corroborating evidence only; T2-T6 HOLD). Original v1.2 sidecar + 273/273 working-tree result preserved unchanged as scoped history. Release NOT approved; human release review PENDING (REQ-026/027)."
+    },
+    {
+      "version": "1.4",
+      "date": "2026-12-15T04:37:14+00:00",
+      "change": "Re-review documentation corrections per D-20261215-g607-rereview-accept (owner-delegated AI evidence review; NOT human signoff/release approval): duplicate U13 renumbered to U15 with the acceptance disposition recorded against U15 only; 273/273 clarified as the historical v1.2 working-tree receipt (old sidecar not expected to pass against the current manifest hash); CASE-3 inventory wording corrected (nine .log files + final-hashes.json; final-hashes.json is a selective 11-file record, excluded binaries not claimed verified) in external-artifacts.md. Sidecar successor release-manifest-v1.4-clean-checkout.sha256 (identical 320-path scope) replaces release-manifest-v1.3-clean-checkout.sha256 (removed from tree; preserved in git history at 927c47a6/6d905485) and is validated from its own commit. Reviewed commit/receipt preserved."
     }
   ],
   "release_commit": {
@@ -1061,9 +1066,9 @@
       "status": "disclosed"
     },
     {
-      "id": "U13",
+      "id": "U15",
       "text": "G6.07 fix-package re-review: v1.3 fix commit + clean-checkout validation + decision record routed to the owner-delegated reviewer (session 01a2735b-bca1); re-review outcome pending",
-      "status": "open"
+      "status": "accepted-for-handoff: D-20261215-g607-rereview-accept (owner-delegated AI evidence review, reply to ask agentmsg_70068603) ACCEPTS the evidence-package fixes at 927c47a6 for handoff to human review under REQ-026/027, with three documentation corrections applied in v1.4: (1) this re-review entry renumbered U13->U15 (historical frozen-sidecar finding stays U13; disposition recorded against U15 only); (2) the 273/273 result is the historical v1.2 working-tree receipt, not a pass of the old sidecar against the current tree (release-manifest.json hash changed); (3) the CASE-3 tracked inventory = nine .log files + final-hashes.json (selective record of 11 key files, not a digest inventory of out/; excluded binaries NOT claimed verified). NOT a human signoff or release approval; does not authorize test rerun, release, push, or organizer submission."
     },
     {
       "id": "U14",
@@ -1103,9 +1108,10 @@
     },
     "sidecar": "release-manifest.json.sha256 (this directory) \u2014 '<hex>  <file>' lines, repo-relative paths from repo root, covering every file in the _worker-state.json sidecar_groups (manifest_of_record_dir, markdown_dir, set_A_sources, g6_run_launch_evidence, set_F_constraint_delta, set_G_programs) that exists in-repo; checked with sha256sum -c in the repo root at finalization",
     "sidecar_check_result": "ALL-OK (166/166 files) at 2026-12-14T14:27:30+00:00 (pre-finalization snapshot; sidecar_check snapshot rc=0). Authoritative final check: sidecar regenerated after this JSON edit, then `sha256sum -c` re-run in repo root \u2014 full output captured in sidecar-check-output.txt (this directory; intentionally outside the sidecar to avoid a self-hash cycle).",
-    "sidecar_v1_3": "release-manifest-v1.3-clean-checkout.sha256 (this directory) \u2014 '<hex>  <file>' lines, repo-relative; scope: 271 carried v1.2 entries (273 minus the two submission-GDS entries), five force-tracked attempt2 precheck reports, U9 adoption trio, Set E subset (30), CASE-3 tracking files (14), external-artifacts.md, decision-record.md, and this manifest at v1.3; excludes itself; every entry must verify from a clean checkout of the fix commit alone",
     "external_artifacts": "external-artifacts.md (this directory) \u2014 canonical GDS identity + retrieval/verification; bulky local-only run data pointers/digests; separated from the clean-checkout sidecar per D-20261214-g607-request-changes item 1",
-    "clean_checkout_validation_v1_3": "procedure: git archive <fix-commit-sha> | tar -x -C <tmpdir>; cd <tmpdir>; sha256sum -c evidence/G6/g606-release-manifest-2026-12-14/release-manifest-v1.3-clean-checkout.sha256 \u2014 all entries OK from the new commit alone; output saved post-commit (checkpoint commit) per the same pattern as the f70f42e release + d01c3dc checkpoint"
+    "clean_checkout_validation_v1_3": "procedure: git archive <fix-commit-sha> | tar -x -C <tmpdir>; cd <tmpdir>; sha256sum -c evidence/G6/g606-release-manifest-2026-12-14/release-manifest-v1.3-clean-checkout.sha256 \u2014 all entries OK from the new commit alone; output saved post-commit (checkpoint commit) per the same pattern as the f70f42e release + d01c3dc checkpoint",
+    "sidecar_v1_4": "release-manifest-v1.4-clean-checkout.sha256 (this directory) \u2014 successor to release-manifest-v1.3-clean-checkout.sha256 (removed from tree; preserved in git history). Identical 320-path scope; hashes updated for the v1.4 documentation corrections (release-manifest.json, external-artifacts.md, decision-record.md). Excludes itself; every entry must verify from a clean checkout of its own commit. 273/273 clarification: the v1.2 sidecar's 273/273 result is the historical working-tree receipt at the f70f42e tree (sidecar-check-output.txt) \u2014 it is not a pass of the old sidecar against the current tree, since release-manifest.json has changed hash.",
+    "clean_checkout_validation_v1_4": "procedure: git archive <v1.4-commit-sha> | tar -x -C <tmpdir>; sha256sum -c evidence/G6/g606-release-manifest-2026-12-14/release-manifest-v1.4-clean-checkout.sha256 in the extracted tree \u2014 all entries OK from that commit alone; output saved as clean-checkout-validation-v1.4-output.txt in the checkpoint commit. Historical: v1.3 validation at 927c47a6 (320/320 OK) preserved in clean-checkout-validation-v1.3-output.txt + checkpoint 6d905485; independently re-confirmed by the reviewer from Git objects alone (sha256sum --strict -c rc=0, byte-for-byte match with the receipt)."
   },
   "non_claims": [
     "The release commit does not exist. No commit was made by this task; no hash of a release commit is claimed (placeholders only).",

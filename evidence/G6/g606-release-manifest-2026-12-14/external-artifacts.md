@@ -1,13 +1,15 @@
 # External / local-only artifacts — G6 release file set (manifest v1.3)
 
-Companion to `release-manifest-v1.3-clean-checkout.sha256`. Per
+Companion to `release-manifest-v1.4-clean-checkout.sha256` (successor to the v1.3 sidecar; identical 320-path scope, hashes updated for the re-review documentation corrections). Per
 `D-20261214-g607-request-changes` item 1, the clean-checkout sidecar is
 SEPARATED from artifacts that do not exist in a clean checkout of the repo.
 This file lists those artifacts, their pinned identities, and retrieval +
 verification instructions. The historical working-tree sidecar
-`release-manifest.json.sha256` (273 entries, 273/273 OK at the f70f42e
-working tree, output preserved in `sidecar-check-output.txt`) is kept
-unchanged as scoped history.
+`release-manifest.json.sha256` (273 entries, output preserved in
+`sidecar-check-output.txt`) is kept unchanged as scoped history. Its
+273/273 result is the HISTORICAL v1.2 working-tree receipt as of the
+f70f42e tree — it is NOT a pass of the old sidecar against the current
+tree: `release-manifest.json` itself has since changed hash (v1.3/v1.4).
 
 ## 1. Canonical GDS (the ONE canonical layout)
 
@@ -48,7 +50,7 @@ unchanged as scoped history.
 
 ## 3. Clean-checkout sidecar scope
 
-`release-manifest-v1.3-clean-checkout.sha256` covers every repo-tracked
+`release-manifest-v1.4-clean-checkout.sha256` (successor to the v1.3 sidecar; identical 320-path scope, hashes updated for the re-review documentation corrections) covers every repo-tracked
 release-evidence file verifiable from a clean checkout of the fix commit:
 the 271 carried v1.2 entries (273 minus the two submission GDS entries),
 the five previously gitignore-skipped precheck reports (now force-tracked),

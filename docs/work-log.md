@@ -6146,3 +6146,39 @@ Implements D-20261214-g607-request-changes item 1 + the v1.3 manifest plan:
   release + d01c3dc checkpoint.
 - Re-review package to the delegated session follows (fix commit + validation
   + decision record); human release review routing to owner still pending.
+
+
+## 2026-12-15 — G6.07 technical re-review ACCEPTED for human handoff; three documentation corrections applied (v1.4)
+
+- Owner-delegated reviewer (session 01a2735b-bca1, reply to ask
+  agentmsg_70068603) independently re-verified the package FROM GIT OBJECTS
+  ALONE: sha256sum --strict -c rc=0, 320/320 OK; output byte-for-byte
+  matches the receipt at 6d905485; Set E 29/29; CASE-3 inventory 10/10;
+  five reports covered; only removed paths = the two duplicate GDS;
+  external canonical GDS verified on disk (8bcce75f...dbc36, 40,411,592 B);
+  U9 adopted file matches the 9bf43572 pin; adjudication correctly
+  recorded. DISPOSITION = ACCEPT at 927c47a6 for handoff to human review
+  (D-20261215-g607-rereview-accept; NOT human signoff/release approval; no
+  test rerun/release/push/submission authorized).
+- Three documentation corrections implemented in successor revision v1.4
+  (per the reviewer's successor rule):
+  1. Duplicate U13 fixed: historical frozen-sidecar finding stays U13;
+     re-review entry renumbered U15; acceptance recorded against U15 only.
+  2. 273/273 clarified as the HISTORICAL v1.2 working-tree receipt at the
+     f70f42e tree — not a pass of the old sidecar against the current tree
+     (release-manifest.json hash changed). CORRECTION TO MY EARLIER ENTRY
+     (927c47a6 commit message + this log): the "re-verified 273/273 on
+     disk today" check ran BEFORE the manifest edit; the v1.2 sidecar is
+     NOT expected to pass against the v1.3/v1.4 tree.
+  3. CASE-3 inventory wording: nine .log files + final-hashes.json (10
+     entries); final-hashes.json is a SELECTIVE record (11 key files: 2 tb
+     sources, runcard, verdicts, 7 logs) — NOT a digest inventory of
+     out/; excluded binaries (~93 MB .vvp) and large compile logs are NOT
+     claimed verified. CORRECTION TO MY EARLIER ENTRY (811fc3ab log entry:
+     "hash-pinned in final-hashes.json" overstated coverage).
+- Sidecar successor release-manifest-v1.4-clean-checkout.sha256 (identical
+  320-path scope) replaces the v1.3 sidecar (removed from tree; preserved
+  in git history at 927c47a6/6d905485). Reviewed commit + v1.3 validation
+  receipt preserved untouched.
+- Next: validate v1.4 from its own commit; then present the packet to the
+  owner for human-reviewer routing under REQ-026/027.

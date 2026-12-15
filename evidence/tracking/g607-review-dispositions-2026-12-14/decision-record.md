@@ -193,3 +193,48 @@ mismatch including a suspected harness defect). Alternatively, present the
 existing observations to the human reviewer with these limits. NO
 retroactive waiver. T1 FAIL and criterion (b) unsatisfied remain on record;
 G6.07 stays REQUEST CHANGES; no release, push or submission.
+
+
+### D-20261215-g607-rereview-accept (owner-delegated AI evidence review — NOT human signoff, NOT release approval)
+
+Source: reply from delegated session 01a2735b-bca1-72c3-bd1a-1524454cd727
+("dev advisor chip") to coordinator ask agentmsg_70068603, 2026-12-15.
+
+Reviewer's independent checks (their own words, verified): sidecar + listed
+files extracted from the 927c47a6 Git objects ALONE; `sha256sum --strict -c`
+rc=0, 320 unique entries OK; output matches the receipt at direct child
+6d905485 byte-for-byte; Set E internal checks 29/29; CASE-3 logs inventory
+10/10; the five previously missing precheck reports covered; the only two
+paths removed from the old inventory are the duplicate GDS files; external
+canonical GDS verified on disk (40,411,592 B, sha256
+8bcce75fba820198cdd5666c6ea3cea9c7ccee6901e0e93a2fa6f571567dbc36); U9
+adopted file matches the approved 9bf43572... pin; the CASE-3 adjudication
+is correctly recorded incl. the first attempt's abort and run6's limited
+evidentiary status.
+
+DISPOSITION: ACCEPT the evidence-package fixes at 927c47a6
+(927c47a6778dff1f972e103c8fa524f5d3b693d1) for handoff to human review,
+with three documentation corrections carried into the handoff (they do not
+require a simulation or delay asking the owner to name the reviewer):
+1. `unresolved_issues` had two U13 entries — keep the historical frozen-
+   sidecar finding as U13; the fix-package re-review entry is renumbered
+   U15; this disposition is recorded against U15 only.
+2. The 273/273 result must be described as the HISTORICAL v1.2
+   working-tree receipt, not a pass of the old sidecar against v1.3+:
+   `release-manifest.json` itself now has a different hash.
+3. The CASE-3 nested inventory covers NINE .log files plus
+   final-hashes.json (10 entries); final-hashes.json is a SELECTIVE record
+   (11 key files: 2 tb sources, runcard, verdicts, 7 logs) — NOT a digest
+   inventory of every file/binary in out/. Do not claim the excluded
+   binaries were verified.
+Corrections implemented in the successor revision (manifest v1.4 +
+external-artifacts.md wording + regenerated sidecar verified from its own
+commit, per the reviewer's successor rule). The reviewed commit/receipt is
+preserved (927c47a6 + 6d905485 + clean-checkout-validation-v1.3-output.txt).
+
+On record unchanged: T1 FAIL stands; authorized CASE-3 verdict
+INCONCLUSIVE/not exercised; run6 = outside-grant corroboration only;
+T2-T6 NOT RUN/HOLD; criterion (b) unsatisfied. This acceptance does NOT
+authorize a test rerun, release, push, or organizer submission.
+NEXT: present the packet to the owner for reviewer routing under
+REQ-026/027.
