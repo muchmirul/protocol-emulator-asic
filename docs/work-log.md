@@ -5895,3 +5895,41 @@ No harness adaptation, no gate change, no physical re-run performed. Physical ru
   (5) boundary/area: official precheck Boundary check PASS on the release
   GDS is the binding compliance evidence. No gate, hold, or frozen artifact
   changes result from this refresh.
+
+
+## 2026-12-14 — G6.07 dispositions received: U9 APPROVED (limited); REQUEST CHANGES on release
+
+- Owner-delegated session 01a2735b-bca1 (display "dev advisor chip") replied
+  to ask agentmsg_5a65c377 with two dispositions (recorded in
+  evidence/tracking/g607-review-dispositions-2026-12-14/decision-record.md):
+  1. **D-202614-u9-infoyaml-adoption** [canonical ID D-20261214-u9-infoyaml-adoption]:
+     APPROVE option (a) limited — adopt attempt-2 bytes 9bf43572... as the
+     versioned local submission-flow input; quoting only; historical pin
+     b836b13e... retained; follow-up commit for new pin + change record; no
+     freeze/release rewrite; no submission/push/refreeze; packet must carry
+     provenance. Reviewer independently verified diff/digests/attempt results;
+     coordinator re-verified same day (diff = exactly the two quoting lines).
+  2. **D-20261214-g607-request-changes**: REQUEST CHANGES on f70f42e; NO
+     release approval. Reviewer = delegated AI technical reviewer (not human,
+     not independent certification); final human disposition PENDING per
+     D-20261213-g607-review-protocol + REQ-026/027. Items: (1) clean-tree
+     defect larger than reported — 7 paths absent from the release tree
+     (2 disclosed GDS copies + 5 small precheck reports silently skipped by
+     the TT tool's nested .gitignore files, root cause confirmed by
+     coordinator via git ls-tree/check-ignore); preserve the 5 reports as
+     tracked hash-pinned evidence, one canonical GDS + retrieval
+     instructions, split clean-checkout sidecar from external/local artifacts,
+     validate from the new commit alone, preserve original commit/sidecar and
+     the historical working-tree 273/273 result as scoped. (2) U11: curated
+     tracked Set E subset in a new evidence dir (verdicts incl. T1 FAIL/abort
+     + NOT-RUN cases, RTL control, harness/version/diff/hashes, model
+     limitations, netlist/SDF identities, bulky-data pointers/digests,
+     third-party terms). (3) gate-level CASE-3 criterion (adopted protocol
+     criterion (b)) UNSATISFIED — G6.05 closure is not that pass; no existing
+     decision supersedes it; explicit HUMAN disposition required; do not mark
+     CASE-3 passed/waived or claim release on precheck alone.
+- Actions executing: U9 adoption commit (versioned input + pin + change
+  record + provenance); Set E curation worker launched (item 2); item-1 fix
+  package (5 reports + revised sidecar + external-artifacts list + manifest
+  v1.3 + clean-checkout validation) to follow in a revised commit for
+  re-review; CASE-3 human disposition presented to owner in-channel.
