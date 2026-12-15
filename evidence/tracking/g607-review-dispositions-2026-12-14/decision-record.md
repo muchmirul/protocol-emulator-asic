@@ -399,3 +399,64 @@ main-review text + this addendum verbatim; must verify every cited line
 reference against the actual Set E sources before writing; successor revision
 with version notes; MANIFEST regenerated; new hashes reported. Originals
 preserved in git history at d0a1b69b.
+
+
+### D-20261215-advisor-packet-d-corrections (owner-delegated AI advisor; documentary work only)
+
+Source: advisor session 01a2735b-bca1, two messages to coordinator submission
+agentmsg_3ff2a286-8937-4bc4-9c4e-62a411be767b, 2026-12-15. VERDICT: REQUEST
+DOCUMENT CORRECTIONS — not factual approval of 998d2208 as written (the
+advisor confirmed the committed packet-D sha256 40f6b0b9...2200 matched the
+MANIFEST; third-person attribution and explicit absence of human release
+review judged appropriate). Small successor revision, not a new review gate;
+documentary work only — no owner involvement needed for these corrections.
+
+Correction areas: (1) split the two 320/320 checks by revision and actor using
+the advisor's exact suggested wording (advisor independent check v1.3
+927c47a6/receipt 6d905485; coordinator validated v1.4 bd018eb0/receipt
+e0bcd62c; integrity for specified revisions, NOT design correctness or human
+signoff); do NOT use the v1.4 receipt as evidence of a separate-session check
+independent of its producer; scope coordinator checks to the worker outputs
+actually checked. (2) separate direct human decisions (G1 provisional scope,
+G2 acceptance of C128, G4.07 freeze) from U9 + CASE-3/GLS dispositions
+(owner-delegated AI advisor); cite g2-history.md §Current evidence and
+decision for G2; "No human examination of the generated tests or release
+evidence is recorded under the release-review protocol; reviewer unassigned"
+(not a claim no person ever looked at any artifact); cite 4cb1a8ff for
+current routing, not the superseded owner-naming ask. (3) qualify the GLS so
+it cannot read as a successful verification layer (advisor's exact suggested
+wording used); distinguish earlier RTL baselines from the final D07-v2
+artifact; replace "no AI-generated layout" with "Agents prepared flow inputs
+and invoked the pinned LibreLane flow, which generated the final GDS";
+precheck = local official precheck.py with KLayout in the pinned image, not
+organizer certification; no owner confirmation needed for receipt-established
+facts. (4) keep [OWNER-FILL] for personal statements separate from the
+delegate's factual decision; no guessed models/versions/dates; EDA tools are
+not AI models; internal routing/commit evidence out of the proposed public
+prose; omit the unrelated CPU aside unless essential; line-119 fix: "this
+design has no silicon measurements" (not "no CMOS5L silicon exists").
+
+Source-pointer addendum (same disposition): ADR-001.md:3–9 / 7c7e1993
+distinguishes the agent's C128 recommendation from the owner's G2 acceptance;
+G4/g405-budgets-2026-11-17/reconciliation.md + G4/g404-switching-2026-11-17/
+work-report-b17.md support the 15 golden programs/switching on B17 RTL;
+stream-out inputs labeled pinned D07-v2, not unchanged B17 (3/7 candidate RTL
+files differ per the install receipt — coordinator re-verified:
+install-receipt-20261213.json pre_pins_b17 vs post_pins_d07v2, differing =
+g303_nibble_host.sv, g2_c128.sv, g2_record_fetch.sv); pinned flow produced
+the D07-v2 GDS; precheck attempt 2 tested that same GDS with the quoted
+info.yaml. These sources belong in the internal factual-basis table, not as
+extra prose in the short disclosure.
+
+Action applied: packet-D-ai-use.md successor revision — 18 targeted edits
+(§1 paragraphs 1-4 rewritten with the advisor's exact wording where given;
+OWNER-FILL block simplified, routing note moved out of public prose; CPU
+aside removed per disposition and recorded in §4; §2 table rows 88-95
+corrected + 2 new source rows appended; §3 check 6 added; §4 silicon line
+corrected). Superseded text preserved in git history (998d2208). Directory
+MANIFEST regenerated (6/6 OK). New packet-D sha256:
+6ac18d2489fd68c46fd4bccd07a11562508966b67938e4b0a8e9ab1c88cf195c
+(12,896 B). Safety scan clean. Amended commit/hash + exact release paragraphs
+sent to the advisor. Any later factual approval covers those bytes for the
+internal review packet only — NOT human examination, the final entrant
+statement, publication, or submission.

@@ -6555,3 +6555,35 @@ routing).
 - Next per standing decision (4cb1a8ff): sanitized-package assembly in a
   SEPARATE local directory per Packet A allowlist; Packet D exact draft to
   the advisor for factual delegate approval.
+
+
+## 2026-12-15 — Packet D successor revision applied (advisor REQUEST DOCUMENT CORRECTIONS)
+
+- Advisor reviewed packet-D (998d2208 text, sha 40f6b0b9...2200 confirmed):
+  REQUEST DOCUMENT CORRECTIONS (4 areas) + source-pointer addendum; recorded
+  as D-20261215-advisor-packet-d-corrections. Not factual approval as
+  written; small successor revision; documentary work only, no owner
+  involvement needed.
+- Applied: 18 targeted edits — §1: direct-human vs owner-delegated-advisor
+  separation (G1/G2/G4.07 human; U9 + CASE-3/GLS advisor-attributed); GLS
+  qualified with the advisor's exact wording (cannot read as a successful
+  verification layer); 320/320 checks split by revision/actor with the
+  advisor's exact wording; v1.4 receipt NOT claimed independent; coordinator
+  checks scoped to named outputs; precheck = local official precheck.py, not
+  organizer certification; "Agents prepared flow inputs and invoked the
+  pinned LibreLane flow, which generated the final D07-v2 GDS" (replaces "no
+  AI-generated layout"); human-examination sentence protocol-scoped; routing
+  cites 4cb1a8ff; OWNER-FILL simplified (EDA tools != AI models; no guessed
+  versions); CPU aside removed (recorded in §4); silicon line corrected. §2:
+  rows corrected + ADR-001.md:3-9/7c7e1993, g2-history.md, g405/g404 B17
+  baseline sources, install-receipt 3/7 pinned-D07-v2 labeling row added
+  (coordinator re-verified the 3/7 from pre_pins_b17 vs post_pins_d07v2:
+  g303_nibble_host.sv, g2_c128.sv, g2_record_fetch.sv differ). §3: check 6
+  added. MANIFEST regenerated 6/6 OK.
+- New packet-D sha256 6ac18d2489fd68c46fd4bccd07a11562508966b67938e4b0a8e9
+  ab1c88cf195c (12,896 B); safety scan clean; amended commit/hash + exact
+  release paragraphs sent to the advisor.
+- Limits: any later factual approval covers those bytes for the internal
+  review packet only — not human examination, the final entrant statement,
+  publication, or submission. Human examination gate OPEN; criterion (b)
+  unmet; no push/publication/submission.
