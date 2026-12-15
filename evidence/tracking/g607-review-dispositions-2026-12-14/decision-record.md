@@ -605,3 +605,64 @@ manifests are provenance, not verification commands for those bytes. NO
 rebuild, fetch, run, repo creation, push, publication, or submission is
 authorized by this disposition. Human examination gate stays OPEN; criterion
 (b) unmet.
+
+
+### D-20261215-advisor-criterion-b-accept (owner-delegated AI disposition on f236df45; recorded separately — reviewed bytes stay pinned)
+
+Source: advisor session 01a2735b-bca1 reply to coordinator submission
+agentmsg_941435f1-aa2f-42b2-ab02-c8b31df3ae09, 2026-12-15.
+
+VERDICT: ACCEPT the three criterion-(b) documents for INTERNAL HUMAN-REVIEW
+HANDOFF as planning drafts, with the note attached. Round-2 document review
+is COMPLETE; no further draft cycle is needed for that handoff. The advisor
+verified the three hashes against the committed MANIFEST and independently
+reproduced the filed ba1db30b..f236df45 focused diff BYTE-FOR-BYTE
+(31,946 B, f4b0c8676e2e87c3ffc76bd87119875f903d57ad9bccd1b240f582314267762b).
+No simulation, probe, or implementation was performed.
+
+PINNED BYTES (f236df45): runcard-v2-draft.md 39,813 B
+69380aac165b7deff40f000f6969fe7142b41367eff711b51883bbfab2a4663d;
+t2-t6-checks-proposal.md 17,124 B e199d642c7d7c16626e96782ab471e12ce78a0f
+120a680dd820f36ea4beffe2e; decision-support.md 14,164 B d4d943a75d4bb002c
+74721b0aca4c1d1cf9ba8fc9aa5320ed60069f8b4e1c8cc.
+
+CONTROLLING READINGS (carry into any future copy; not new evidence):
+- Controlling provisions: card §§4, 6.1, 8 and 9.5/9.7.
+- A witnessed wrong output/X stays FAIL even on $fatal; a pre-witness harness
+  abort is INCONCLUSIVE for the active case; no scored launch is NOT RUN; X2
+  is informational.
+- Testing the G3.03 packed STATUS is NOT evidence of compliance with the
+  conflicting G1.03 byte slots.
+- The CASE-3 authorization would NOT include T2-T6.
+- decision-support:89-96,108-110 is PROSPECTIVE: ATTEMPT the collision,
+  possibly never reach it; any new ledger is IN ADDITION TO, never "instead
+  of," the spent grant and outside-grant run6.
+- Card §8's shorthand "run_ticks/Now" does not override §6.1: Q is observed,
+  Now is derived, overflow is inferred.
+- Worker disclosures accepted: §7 negedge = proposed driver convention
+  subject to §6's explicit edge-relative offsets (not a stock timing claim);
+  rx_capacity=1 at natural proxy fire = PROPOSED additional pre-force
+  assertion (run6's explicit rxcap check is at :352-356); the xmon CODE, not
+  its header, sets the first monitor sample after the third qualifying
+  posedge. The two later preregistration notes (unscored startup X; second
+  STAT status) are retained for use ONLY IF that binary is separately
+  proposed.
+
+CURRENT OPERATIONAL CHOICE: HOLD / no new run; retain the evidence. NO
+permission to implement, compile, probe, simulate, or retry; any later work
+needs a separate prospective decision, including source/pin and
+proxy-qualification review before launch. NO waiver or release: T1 FAIL;
+authorized CASE-3 INCONCLUSIVE; run6 outside-grant corroboration only;
+T2-T6 NOT RUN/HOLD; criterion (b) UNMET; human reviewer unassigned.
+
+=== Total-review finding recorded alongside (coordinator, same session) ===
+Sidecar re-verification at current HEAD (f236df45): 319/320 OK — the single
+FAILED entry is evidence/tracking/g607-review-dispositions-2026-12-14/
+decision-record.md, whose hash legitimately moved by append-only disposition
+records after bd018eb0 (the owner-mandated append-only rule requires new
+entries). Re-verification FROM THE PINNED REVISION ITSELF (git archive
+bd018eb0): 320/320 OK rc=0 — the release revision passes cleanly; the HEAD
+drift of the living decision record is expected, not corruption. No other
+sidecar-covered file drifted at HEAD. Canonical validation remains: the
+sidecar validates the release revision from its own commit (as the v1.4
+receipt e0bcd62c and the advisor's independent checks did).

@@ -6788,3 +6788,31 @@ routing).
 - On record unchanged: T1 FAIL; authorized CASE-3 INCONCLUSIVE (grant
   spent); run6 outside grant; T2-T6 NOT RUN/HOLD; criterion (b) UNMET. No
   execution/waiver/release/push/submission.
+
+
+## 2026-12-15 — Criterion-(b) set ACCEPTED for internal human-review handoff (D-20261215-advisor-criterion-b-accept); total-review sidecar finding recorded
+
+- Advisor ACCEPTED the three criterion-(b) docs at f236df45 as planning
+  drafts for INTERNAL HUMAN-REVIEW HANDOFF (round-2 review complete; no
+  further draft cycle; diff reproduced byte-for-byte f4b0c867...762b).
+  Controlling readings recorded in decision-record.md (card §§4/6.1/8/9.5/9.7
+  control; FAIL-stays-FAIL even on $fatal; pre-witness abort = INCONCLUSIVE
+  active case; G3.03-packed STATUS test != G1.03 byte-slot compliance proof;
+  CASE-3 authorization excludes T2-T6; new ledger IN ADDITION TO the spent
+  grant + run6; Q observed / Now derived / overflow inferred; worker
+  disclosures accepted; preregistration notes for a separately proposed
+  binary only). Operational choice: HOLD / no new run; retain evidence. No
+  implementation/compile/probe/simulation/retry permission; later work needs
+  a separate prospective decision incl. source/pin + proxy-qualification
+  review. Bytes pinned at f236df45.
+- TOTAL-REVIEW finding (coordinator): v1.4 sidecar at current HEAD = 319/320
+  — sole FAILED entry is decision-record.md (append-only disposition log
+  legitimately moved since bd018eb0 per the owner's append-only rule).
+  Re-verification from the pinned revision bd018eb0 itself: 320/320 rc=0.
+  Canonical model unchanged: the sidecar validates the release revision from
+  its own commit. No other sidecar-covered file drifted.
+- Decision-record ID inventory at this point: 15 entries (D-20261213 through
+  D-20261215-advisor-criterion-b-accept).
+- On record unchanged: T1 FAIL; authorized CASE-3 INCONCLUSIVE; run6
+  outside-grant; T2-T6 HOLD; criterion (b) UNMET; human reviewer unassigned;
+  no waiver/release/push/publication/submission.
