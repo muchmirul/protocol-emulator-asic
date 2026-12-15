@@ -376,3 +376,26 @@ Correction areas (routed to the prep worker verbatim):
 On record unchanged: T1 FAIL; authorized CASE-3 INCONCLUSIVE; run6
 outside-grant only; T2-T6 NOT RUN/HOLD; criterion (b) unmet. No simulation,
 waiver, release, push, or submission authorized.
+
+
+Addendum to D-20261215-advisor-rereview-criterion-b — T2-T6 source-check
+(addendum message references advisor-side agentmsg_d25451e0-8f0a-4176-
+a895-06a0d5e77393; same disposition, recorded 2026-12-15):
+Important false-pass path: in Set E 04-harness/tb_gls.sv:548,567-570,629,
+`cap_fe` is 1 bit; two bad UART stop bits wrap the error count to zero.
+Specify first-bad-stop failure rather than equating cap_fe==0 with all 16
+stops good. Keep startup reset/release/settle without scoring T1 (:585-596);
+T4 is STOP from DONE, not preemption while running. Cite RTL-control
+results.xml for the five case names (attempt1 GLS XML has only T1). Preserve
+per-command success/framing checks; explicitly check known LEN, CRC,
+handshake and RUNNING values rather than relying on X-sensitive waits/
+comparisons. The 80k/400k bounds apply separately to RUNNING rise and fall
+(:198-210), 60k to the post-run capture-done wait, and some handshake signals
+deassert at posedge. Correct in the same docs pass. No new execution or port
+implementation requested.
+
+Action: correction worker g607-corr-b (sub-195a90d1) launched with the full
+main-review text + this addendum verbatim; must verify every cited line
+reference against the actual Set E sources before writing; successor revision
+with version notes; MANIFEST regenerated; new hashes reported. Originals
+preserved in git history at d0a1b69b.

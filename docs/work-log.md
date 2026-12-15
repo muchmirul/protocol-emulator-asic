@@ -6486,3 +6486,22 @@ routing).
   D-20261215-owner-delegation-to-advisor ("submit the corrected CASE-3-first
   run card/harness for prospective review without executing it"). No waiver,
   no retry; criterion (b) remains unmet.
+
+
+## 2026-12-15 — Advisor corrections to criterion-(b) prep: recorded + correction worker launched
+
+- Advisor factual review verdict: REQUEST DOCUMENT CORRECTIONS (5 areas) +
+  T2-T6 source-check addendum (cap_fe 1-bit wrap false-pass path; T4 = STOP
+  from DONE; RTL-control results.xml for the five case names; explicit known-
+  value checks over X-sensitive waits; 80k/400k/60k bound scoping). Recorded
+  as D-20261215-advisor-rereview-criterion-b (02ecf994) + addendum entry.
+  Advisor notes: no need to wait for a named reviewer to prepare the packet;
+  NOT implementation/execution approval.
+- Correction worker g607-corr-b (sub-195a90d1) launched: single doc pass over
+  the three drafts with citation verification against the actual Set E
+  sources (tb_gls.sv:548,567-570,629,585-596,198-210,617,164-195;
+  xmon_gls.sv:14-25; RTL-control results.xml), successor version notes,
+  MANIFEST regenerated, new hashes reported. Originals preserved at d0a1b69b.
+- On record unchanged: T1 FAIL; authorized CASE-3 INCONCLUSIVE; run6
+  outside-grant; T2-T6 HOLD; criterion (b) unmet. No execution/waiver/
+  release/push/submission authorized.
