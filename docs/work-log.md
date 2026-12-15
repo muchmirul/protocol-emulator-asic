@@ -6188,3 +6188,63 @@ Implements D-20261214-g607-request-changes item 1 + the v1.3 manifest plan:
   preserved clean-checkout-validation-v1.4-output.txt. PROJECT_CONTEXT
   updated. Notion sync follows. Packet presentation to the owner for
   REQ-026/027 reviewer routing is the next human touchpoint.
+
+
+## 2026-12-15 — Direct live recheck of Jane Street / Tiny Tapeout competition pages (owner question: alignment)
+
+Owner asked whether all work is aligned with the latest competition info.
+Prior alignment basis: Notion mirror refresh 2026-12-14 (work-log 3eabf26)
++ competition-source-refresh report 2026-11-22. This step re-fetched the
+LIVE sources directly: blog.janestreet.com/protocol-emulator-asic-
+competition/ (HTTP 200) and tinytapeout.com/competitions/jane-street-tt-
+protocol-emulator/ (HTTP 200), 2026-12-15.
+
+ALIGNED (live page vs our records):
+- Deadline January 18th 2027; live blog now states the cutoff explicitly:
+  11:59pm AoE — matches our internal deadline record (the 2026-11-22
+  refresh noted no cutoff hour was posted then).
+- Max area 8x4 tiles; official tile_sizes.yaml 8x4 boundary = 0 0 1724.16
+  710.64 um = OUR die boundary EXACTLY (manifest flow_identity.tile_die).
+  The page's "(about 1.0 mm2)" is a loose approximation; the binding
+  8x4-tile rule is met exactly. Repo already sets tiles 8x4 +
+  ihp-sg13cmos5l on template main (per 2026-11-22 refresh).
+- Process IHP 130nm CMOS5L; shuttle March 2027 (~4 designs); winners
+  announced early February 2027.
+- Submission: link to PUBLIC open-source repo with RTL, tests, passing
+  GDS + precheck from the Tiny Tapeout flow; architecture + ISA docs;
+  assembler/toolchain with example programs; verification write-up; video
+  OPTIONAL; private development until submission allowed (our repo stays
+  private until owner-executed G7.06 push/submission).
+- Judging: no fixed weighting; flexibility (reprogrammability) primary;
+  write-up weighted heavily incl. readability; AI tools ALLOWED with
+  usage described in the write-up (already planned for G7 docs).
+- Final submission form: "will be added closer to the deadline" — G7.05
+  (recheck final form + cutoff) stands. Sign-up/interest form is for
+  UPDATES ONLY, not entry ("The linked interest form is for updates, not
+  entry" — 2026-11-22 refresh; live page: receives updates on tapeout
+  template, deadlines, final submission link).
+
+NEW/NOTABLE ITEMS CAPTURED FROM THE LIVE PAGES (feed into G7 docs):
+- "Gate-level simulation is STRONGLY RECOMMENDED" — a recommendation, not
+  a pass requirement. Directly relevant context for the owner's pending
+  criterion (b) disposition (our package carries GLS evidence +
+  disclosures + 3-corner STA; the official rule does not require a GLS
+  pass).
+- Designs hitting GitHub Actions' 6-hour limit: harden locally and submit
+  with Tiny Tapeout's custom GDS action (latest ttihp27a release); still
+  must pass precheck. Relevant to G7.06 mechanics (our flow is ~12 h).
+- Board/pins: 24 digital pins (8 in / 8 out / 8 bidir) + clk/reset; no
+  analog pads; ~10 ns pad round trip and ~66 MHz max output are ESTIMATES
+  (no CMOS5L silicon back yet); RP2350 demo board clock, 60 MHz OK; NO
+  clock frequency target; 3.3V I/O on the board (level shifting on a
+  Pmod); "flops do not start at 0 on an ASIC, so designs need to use
+  rst_n to reach a known state"; deselected designs power down and lose
+  state -> program reload needed. These belong in the G7 bring-up note +
+  X-disclosure (our rst_n reset covers control; 129 datapath bits are
+  don't-care-until-written — disclosed position unchanged).
+- Custom SDC files / SRAM power FAQ items confirmed present (SRAM N/A for
+  us, macros=0; custom SDC already used: PNR_SDC_FILE/SIGNOFF_SDC_FILE).
+
+No rule change vs the 2026-12-14 Notion mirror snapshot. No gate, grant,
+or authorization change. Next unchanged: owner routes human reviewer
+(REQ-026/027); G7 docs may proceed.
