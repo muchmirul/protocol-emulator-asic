@@ -6315,3 +6315,33 @@ routing).
 - G7 doc workers: g701-arch-cont + g704-board-cont RUNNING (resumes after the
   two provider deaths; README/tool-guide/verification/limitations already on
   disk and verified).
+
+
+## 2026-12-15 — G7.04 board bring-up plan COMPLETE (verified + committed)
+
+- evidence/G7/g704-board-plan-2026-12-15/BOARD-BRINGUP-PLAN.md (42,778 B,
+  sha256 c78d5c2400c593d2002b60d1c989d3b4b5cc514b5a404fcf9ab1ba92eb987a3b;
+  MANIFEST 1/1 OK) — worker g704-board-cont (resume after the original
+  g704-board-plan died to a provider error; the resume worker stripped the
+  truncated write's NUL padding at 16,384 B and preserved sections 1-4
+  verbatim).
+- Coordinator verification: hash matches report; manifest OK; 9 sections
+  complete; 27 VERIFICATION-PENDING markers (by design: board pin numbers
+  not guessed, delivered-board revision, pad tolerance, BOM values, silicon
+  tolerances, evidence-dir path); public-safety scan clean (no local paths /
+  Notion refs / emails / session IDs; only public organizer URLs); ZERO NUL
+  bytes (python check — a bash $'\x00' check is unreliable); no tracked-file
+  dirt.
+- Content: organizer board context (estimates labeled); pinout map; voltages;
+  external parts (REQ-006); reset/load (REQ-008) incl. deselection reload +
+  the 129-bit don-t-care-until-written posture wired into every step;
+  smallest-test-first bring-up (idle/reset -> UART TX golden uart-tx
+  a86b709c.../B17 ref 29113 ticks -> budget/STAT readback -> STOP/START ->
+  15-case suite -> CASE-3-style near-deadline test with honest gate-level
+  status + pre-registration requirement); speed-claim qualification (REQ-020:
+  STA evidence only, no frequency claim, nominal_clock_hz +2086.4 ppm
+  metadata caveat); scrub flags S1-S9; non-claims. Paper only; no
+  board/FPGA/silicon operations; no dates promised.
+- Remaining for the G7 doc set: ARCHITECTURE-OPERATION.md (g701-arch-cont in
+  flight, sections 1-2 done) + combined manifest; then the doc-set commit +
+  the total review.
