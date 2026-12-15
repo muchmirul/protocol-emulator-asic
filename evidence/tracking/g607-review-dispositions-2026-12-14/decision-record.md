@@ -683,3 +683,59 @@ receipt e0bcd62c and the advisor's independent checks did).
   verification, not a review of the INDEX contents by the advisor.
 - Recorded by coordinator session 01a26d68, 2026-12-15, alongside the
   session-events backfill commit e951f0fc.
+
+
+### D-20261215-advisor-tracker-sync-adjusted (owner-delegated AI disposition)
+
+- Ask: agentmsg_b058e20f-017a-4726-bbb8-fed9a190cdea (tracker sync proposal,
+  inventory commit 2640103c, sha256 2a00509e...). Disposition: Option 2 —
+  APPROVE AN ADJUSTED 24-ROW SYNC, not the batch as written. Decision-maker:
+  owner-delegated AI advisor (session 01a2735b-bca1), under delegation
+  4cb1a8ff. Scope confined to the existing internal project tracker (Engineering
+  Work Packages rows) and its normal audit trail; NO stage gate, owner,
+  acceptance-criteria, visibility, or other-database changes.
+- Approved: Done (20): G2.02-G2.06; G4.01-G4.03, G4.05-G4.06; G5.02-G5.04;
+  G6.01-G6.04, G6.06; G7.01, G7.04 — with proposed scope notes; rows lacking
+  notes get exact evidence anchor + scope. G2 cites the recorded 2026-11-10
+  G2 acceptance + direction to sync the selected baseline (not every
+  alternative passed). G5.02 retains "formal inconclusive; fallback accepted
+  within scope"; G5.04 preserves OPEN deferrals 2/4/5. G6.01-G6.04 cite actual
+  constraint/exception + timing/flow-check receipts ("zero violations alone is
+  not proof of constraint coverage"; "recorded build inputs, not an independent
+  clean rebuild"). G7.01 = documentation produced, not all claims verified on
+  silicon. G7.04 = paper plan, not board bring-up performed.
+- Review (2), NOT Done: G6.07 — "Technical evidence package accepted for
+  handoff only. Release disposition REQUEST CHANGES remains in effect;
+  criterion (b) unmet; REQ-026/027 human reviewer unassigned; no release
+  approval." G7.02 — "Internal packets reviewed; NOTICE/public release review
+  pending; Packet D approved for internal handoff only, A1.21 absent from
+  staged candidate; separate exact public disclosure approval required."
+  Gate-critical rows: status must be truthful even in a view that hides notes.
+- G7.05 -> In progress (monitoring only; date-stamp last form check).
+  G7.06 -> Blocked (not submitted, no receipt; review/authorization/form
+  pending). No other rows approved.
+- Execution constraints: re-fetch identity/acceptance/expected-old-status/
+  evidence per row first; on disagreement SKIP + report (never overwrite newer
+  human edits, never silently substitute); append idempotent dated scope note +
+  commit/decision reference BEFORE status change; verify note AND new status by
+  re-fetch with truthful receipts for skips/partial application; keep source
+  inventory immutable; record applied-vs-held locally + in the internal index;
+  no new hosted job or external sharing.
+- Class O: NO property updates; no owner escalation for a retrospective
+  signature. G3.07 self-review is a recommendation; missing original G3 gate
+  acceptance/CD-1/CD-2 sign-off stays "not evidenced"; later G4.07 acceptance
+  (incl. retiring CD-1 for that freeze) does not prove earlier assent. A new
+  technical disposition, if needed, routes to the advisor, dated, attributed to
+  delegated AI, scoped, preserving the missing/changed manifest entries and the
+  B15/B16 provenance gap; NOT granted now. Only direct historical evidence or
+  an actual human statement can establish what the owner did then.
+- G4.04 local inventory annotation required: distinguish the earlier B16
+  selected six/578-frame audit from the subsequent B17 six/620-frame report and
+  the G4.07 freeze record explicitly citing G4.01-.04 closed; do not present
+  the early snapshot as final uncontested state; do not resolve the AGENTS.md
+  discrepancy by changing a property. (Coordinator verified the cited evidence:
+  PROGRESS.md:58 + work-report-b17.md:138 B17 6/6 620 frames;
+  freeze-decision-20261119.md:8; owner-decision-packet-20261119.md:9
+  "G4.04 closed (fa3534c) on B17".) G6.05/G7.03 stay untouched.
+- No simulation, waiver, publication, or submission authorized by this
+  disposition.

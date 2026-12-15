@@ -6935,3 +6935,34 @@ routing).
 - Next: route the sync proposal to the owner-delegated advisor for the
   class-A batch; class-O rows stay untouched pending explicit owner
   decision records. Notion Progression index receives the summary.
+
+
+## 2026-12-15 — Tracker sync EXECUTED per advisor disposition (24/24 applied, 0 skipped)
+
+- Disposition: D-20261215-advisor-tracker-sync-adjusted (owner-delegated AI
+  advisor; ask agentmsg_b058e20f; Option 2 adjusted sync). Decision recorded
+  in decision-record.md; inventory addendum (G4.04 annotation distinguishing
+  the B16 578-frame audit / B17 620-frame report / G4.07 freeze record citing
+  G4.01-.04 closed; AGENTS.md discrepancy NOT resolved by property change)
+  appended to TRACKER-DRIFT-INVENTORY.md (original immutable).
+- Advisor-cited evidence independently verified before use: G2 2026-11-10
+  acceptance entries (work-log); B17 6/6 620-frame report
+  (g404 PROGRESS.md:58, work-report-b17.md:138); G4.07 freeze record
+  (freeze-decision-20261119.md:8 "G4.01-G4.04 closed";
+  owner-decision-packet-20261119.md:9 "G4.04 closed (fa3534c) on B17").
+- Execution per constraints: verify pass 24/24 (identity + acceptance +
+  expected old status; no human edits; no skips); idempotent dated scope note
+  (marker TRACKER-SYNC-20261215) appended BEFORE each status change; note +
+  new status verified by re-fetch per row; G6.07/G7.02 set to Review with the
+  advisor's verbatim notes (NOT Done); G7.05 In progress (monitoring; last
+  form check date-stamped 2026-12-15); G7.06 Blocked.
+- Post-check (independent re-query): Done 41 / Review 2 / In progress 1 /
+  Blocked 1 / Backlog 11 — the 11 Backlog rows are exactly Class-O
+  (G3.01-G3.07, G4.04, G6.05, G7.03) + reserved G7.07, untouched as required.
+  Receipts: evidence/tracking/g7-tracker-drift-2026-12-15/
+  SYNC-RECEIPTS-2026-12-15.md (machine receipts incl.).
+- Class O: no property updates; no owner escalation for retrospective
+  signature; G3 acceptance/CD-1/CD-2 stays "not evidenced"; new technical
+  dispositions route to the advisor (not granted now). No simulation, waiver,
+  publication, or submission authorized. Notion Progression index updated
+  with read-back verification.

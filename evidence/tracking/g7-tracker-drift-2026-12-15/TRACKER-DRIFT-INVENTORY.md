@@ -70,3 +70,38 @@ verify each change by re-fetch; record the applied set + receipts in
 docs/work-log.md and the Notion Progression index; commit this inventory's
 update noting what was applied vs deferred. Class-O rows stay untouched
 until an explicit owner decision record exists.
+
+
+## Addendum (2026-12-15, append-only — original inventory above stays immutable)
+
+### Advisor disposition recorded
+
+D-20261215-advisor-tracker-sync-adjusted (decision-record.md): Option 2 —
+adjusted 24-row sync approved (20 Done; G6.07 + G7.02 -> Review, NOT Done;
+G7.05 -> In progress; G7.06 -> Blocked). Class O untouched. Execution per the
+advisor's constraints; applied-vs-held receipts in SYNC-RECEIPTS-2026-12-15.md
+(this directory) + docs/work-log.md + the internal Notion index.
+
+### G4.04 annotation (per advisor instruction; discrepancy NOT resolved by property change)
+
+Three distinct records must not be conflated for G4.04:
+1. EARLIER B16 selected six/578-frame audit (g4-history.md;
+   evidence/G4/g404-switching-2026-11-17/report-v1.1-audit.md): initial
+   six-scenario matrix 574->578 frames/23 runs PASS under the repaired
+   checker; closure was REOPENED by the independent audit (missing reset, pin
+   assertions, builder drift, sparse STATUS ticks, omitted i2cnk/i2cack);
+   "G4.04 remains open" as of the 2026-11-17 history capture. This early
+   snapshot is NOT the final uncontested state.
+2. SUBSEQUENT B17 six/620-frame report (evidence/G4/g404-switching-2026-11-17/
+   PROGRESS.md:58; work-report-b17.md:138): fresh full matrix on B17 —
+   6/6 PASS, 620 frames, 0 CRC failures, 25 run starts/terminals, 33 pin
+   probes, 1 RESETMID, 0 budget overruns; wire cross-check 24/24 exact.
+3. G4.07 freeze record explicitly citing G4.01-.04 closed
+   (evidence/G4/g407-freeze-20261118/freeze-decision-20261119.md:8 "G4 gate:
+   PASS ... G4.01-G4.04 closed, G4.05 closed"; owner-decision-packet-
+   20261119.md:9 "G4.04 closed (fa3534c) on B17").
+AGENTS.md still states "G4.04 remains open after its selected-matrix PASS" —
+a genuine discrepancy with record 3. Per the advisor: this discrepancy is NOT
+resolved by changing a property; only direct historical evidence or an actual
+human statement can establish what the owner did then. G4.04 stays Class O
+(no property update); the annotation travels with the inventory.
