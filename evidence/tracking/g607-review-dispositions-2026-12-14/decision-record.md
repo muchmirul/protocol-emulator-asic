@@ -91,3 +91,52 @@ new physical run authorized.
 - Item 2: curated Set E evidence directory (worker executing).
 - Item 3: CASE-3 presentation routed to the OWNER (human) in-channel — the
   delegated reviewer explicitly reserved this as a human disposition.
+
+
+## D-20261214-case3-disposition-b — APPROVE option (b): bounded diagnostic GLS attempt
+
+Disposition on ask agentmsg_31b39aec-36c1-4258-ac7d-152b77262bbb, rendered by
+the owner-delegated session 01a2735b-bca1-72c3-bd1a-1524454cd727 (recorded as
+owner-delegated via AI session; final release review remains human):
+
+- AUTHORIZED: exactly ONE new local, functional zero-delay GLS attempt on the
+  frozen D07-v2 mapped netlist — exercise CASE-3 FIRST; only the
+  predeclared remaining cases run if CASE-3 succeeds.
+- NO waiver or change of criterion (b). NO automatic fallback to (a). G6.07
+  remains REQUEST CHANGES.
+- Pre-execution RUN CARD required: exact netlist, installed image, cell model
+  variant + tool hashes, harness diff, stimulus, pre-edge collision and
+  expected post-edge/settled observations, case order, finite cycle/time
+  budget and stop rule. Verify hashes; STOP before launch on mismatch or if a
+  separate owner-only grant is required. New output directory. Preserve
+  attempt1, its T1 FAIL, and all earlier receipts. No DUT/netlist edits, no
+  physical rerun, no new tool install.
+- State reaching: prefer the real reset/configuration interface. If power-up
+  modeling is necessary: ONE preregistered initial assignment at time zero
+  only, to an enumerated set of genuinely unreset datapath bits; record bits,
+  values/seed, rationale; tests that initial state only. Forbidden:
+  constraining control/outcome/sampled outputs, persistent forces, treating X
+  as a match, skipping a required check.
+- Directed near-deadline stimulus, if used, must be identified as such (not
+  2M naturally elapsed cycles). Original T1 verdict stays separate; do not
+  suppress an unexpected X to run more cases.
+- CASE-3 counts as EXERCISED only if simultaneous STOP + deadline + real
+  overflow are witnessed on the mapped design AND the original STOP priority,
+  OE, status, RX-prefix and held-terminal expectations are checked with known
+  values under D07-v2 framing. Unmappable net/observation or unreached
+  condition => INCONCLUSIVE, not PASS.
+- Stop rule: on first mismatch, relevant X, timeout, or abort => STOP,
+  preserve logs/waveform + per-case PASS/FAIL/INCONCLUSIVE/NOT RUN, return
+  for disposition. NO retry, NO seed search.
+- Even a clean CASE-3 result must state its conditions; it cannot erase T1
+  FAIL or prove reset safety, timing, silicon behavior, or full GLS closure.
+- Deliverables: run card, artifacts, hashes, verdicts — for human review.
+  No release, push, or submission authorized.
+
+Coordinator authorization-chain note: the delegated session granted this
+under the owner's standing routing instruction (owner in-channel direction
+2026-12-14 "as that session" on ask agentmsg_31b39aec). Coordinator
+assessment: a local functional GLS diagnostic is NOT on the owner-only list
+(submission, push, physical rerun, RTL change, refreeze); no separate
+owner-only grant is therefore required for launch — stated here for
+transparency; the owner may override in-channel at any time before/at launch.

@@ -5933,3 +5933,26 @@ No harness adaptation, no gate change, no physical re-run performed. Physical ru
   package (5 reports + revised sidecar + external-artifacts list + manifest
   v1.3 + clean-checkout validation) to follow in a revised commit for
   re-review; CASE-3 human disposition presented to owner in-channel.
+
+
+## 2026-12-14 — CASE-3 disposition = (b) bounded diagnostic GLS; run-card-gated launch
+
+- Delegated session disposition on agentmsg_31b39aec (recorded in
+  evidence/tracking/g607-review-dispositions-2026-12-14/decision-record.md as
+  D-20261214-case3-disposition-b): ONE new local functional zero-delay GLS
+  attempt, CASE-3 first, remaining predeclared cases only on success; no
+  waiver of criterion (b); no fallback to (a); G6.07 stays REQUEST CHANGES;
+  strict run-card + hash-verification + stop rules (no retry/seed search);
+  one preregistered time-zero initial assignment to enumerated genuinely
+  unreset datapath bits only if power-up modeling is necessary; directed
+  near-deadline stimulus must be identified as such; CASE-3 "exercised"
+  requires witnessed simultaneous STOP+deadline+real overflow with known-value
+  checks; unmappable => INCONCLUSIVE not PASS; clean result cannot erase T1
+  FAIL; deliverables to human review.
+- Execution worker g607-case3-gls launched (new output dir
+  runs/gls-d07v2-case3-20261214/; attempt1 + T1 FAIL + receipts preserved;
+  no DUT/netlist edits; no physical rerun; no new tool install). Run card to
+  be recorded and hash-verified BEFORE launch; launch aborts on mismatch or
+  if a separate owner-only grant is deemed required.
+- Coordinator authorization-chain assessment recorded in the decision file:
+  local GLS diagnostic not on the owner-only list; owner may override.
