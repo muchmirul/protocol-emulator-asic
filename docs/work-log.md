@@ -6130,3 +6130,19 @@ Implements D-20261214-g607-request-changes item 1 + the v1.3 manifest plan:
   the follow-up checkpoint commit, same pattern as f70f42e -> d01c3dc).
 - Still NOT approved for release; human release review PENDING (REQ-026/
   027); no push. Re-review package routes to session 01a2735b-bca1 next.
+
+
+## 2026-12-15 — v1.3 clean-checkout validation PASS (320/320) from fix commit alone
+
+- `git archive 927c47a6778dff1f972e103c8fa524f5d3b693d1 | tar -x -C /tmp/v13-verify`;
+  `sha256sum -c release-manifest-v1.3-clean-checkout.sha256` in the extracted
+  tree: rc=0, **320/320 OK**, zero failures — validation from the new commit
+  ALONE as required by D-20261214-g607-request-changes item 1.
+- Confirmed the two submission-GDS paths are absent from the archive (listed
+  in external-artifacts.md with canonical GDS pin 8bcce75f...dbc36 + retrieval
+  instructions); the five reports ARE present and verified.
+- Output preserved: evidence/G6/g606-release-manifest-2026-12-14/
+  clean-checkout-validation-v1.3-output.txt. Same pattern as the f70f42e
+  release + d01c3dc checkpoint.
+- Re-review package to the delegated session follows (fix commit + validation
+  + decision record); human release review routing to owner still pending.
