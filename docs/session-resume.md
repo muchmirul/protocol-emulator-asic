@@ -1,5 +1,7 @@
 # Resume the Jane Street ASIC project in a fresh session
 
+> **Update note (2026-12-15, appended — history below preserved):** this guide is the HISTORICAL handoff from session `01a20af1-a7e9-7366-8269-12f2ab23d644` (goal `798d747` era). The AUTHORITATIVE live state is `PROJECT_CONTEXT.md` (current checkpoint; goal `02eda6ee`; repo tip `ff94cf29`+). The blockers/next steps in the text below (G5.07 acceptance, D07-v2 G6 physical closure) are RESOLVED/historical — do not report them as current. Current remaining gates are human/external: human release review (reviewer unassigned), owner-only entrant statement / publication vehicle / submission execution, and the unpublished official submission form (G7.05 monitoring; deadline 2027-01-18 23:59 AoE).
+
 **Project date:** 2026-12-12. **Engineering basis:** `c1fbec50ca3e1fcf1141214a700de24a4e9d8a65` (before this handoff). The **working repository** is `/home/dev/protocol-emulator-asic-qwen`; use the same host and checkout. Git is the source for artifacts; Notion tracks decisions and progress; explicit in-channel decisions and their receipts establish authority. This guide changes no grant or gate.
 
 ## Start here

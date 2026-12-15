@@ -7006,3 +7006,19 @@ Serper key; used direct fetches):
 - No new harness events; advisor idle with the tracker sync acknowledged;
   repo clean at e76368d1 before this entry. No engineering state, gate,
   grant, job, or schedule change.
+
+
+## 2026-12-15 — session-resume.md annotated (historical-handoff pointer; no history replaced)
+
+docs/session-resume.md is the 2026-12-12 handoff from session 01a20af1
+(goal 798d747 era); its "Start here" prompt directs a fresh session to
+report blockers/next-eligible actions that are now RESOLVED/historical
+(G5.07 acceptance, D07-v2 G6 physical closure). Appended a clearly-marked
+update note at the top (annotation, not replacement — the historical text
+below is preserved): authoritative live state = PROJECT_CONTEXT.md current
+checkpoint (goal 02eda6ee; tip ff94cf29+); remaining gates are human/
+external (release review reviewer unassigned; owner-only entrant statement/
+publication vehicle/submission execution; official form unpublished —
+G7.05 monitoring; deadline 2027-01-18 23:59 AoE). Navigation-summary
+update per owner rule; logs unchanged. Routine checks: no new harness
+events; advisor idle; repo otherwise clean.
