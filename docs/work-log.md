@@ -6655,3 +6655,20 @@ routing).
   unchanged: T1 FAIL; authorized CASE-3 INCONCLUSIVE; run6 outside-grant;
   T2-T6 HOLD; criterion (b) UNMET. No execution/waiver/release/push/
   submission.
+
+
+## 2026-12-15 — Advisor preregistration addendum recorded (no action now); round-2 correction worker in flight
+
+- Advisor addendum (later acceptance-binary preregistration only): startup
+  pin-monitor X before T2 = suite setup failure + stop (T2-T6 NOT RUN, T1
+  unchanged); T5 stock bench checks first STAT status but only second STAT
+  reason (tb_gls.sv:658-663) — a second success-status assertion is a new
+  proposed check. Recorded in decision-record.md; NOT added to the running
+  worker's scope per the advisor's "no action beyond the existing document
+  request now."
+- Round-2 corrections worker g607-corr-b2 (sub-29f04767) in flight with the
+  four correction areas + the T2-T6:92-112 source-check addendum (blanket
+  negedge/X-tolerance claims removed; send_nib posedge sampling and xmon
+  settle>2 distinguished from future drivers; option-(a) heading "Hold;
+  retain the evidence for human review"); focused diff requested for the
+  advisor's read-only confirmation.

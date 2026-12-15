@@ -549,3 +549,18 @@ Return: just the amended commit, hashes, and a focused diff for read-only
 confirmation. NOT a request for implementation, probes, or execution. On
 record unchanged: T1 FAIL, authorized CASE-3 INCONCLUSIVE, run6 outside
 grant, T2-T6 NOT RUN/HOLD, (b) unmet; no waiver, release, or external action.
+
+
+Addendum to D-20261215-advisor-rereview-criterion-b-round2 — later
+acceptance-binary preregistration notes (advisor session 01a2735b-bca1,
+2026-12-15; "not another blocker on the current document revision"):
+(1) If the pin monitor fires during startup before T2 begins, record the
+observed X as a SUITE SETUP FAILURE and stop; T2-T6 are NOT RUN and the
+historical T1 is unchanged. (2) For T5 the stock bench checks the status of
+the first STAT but only the returned reason on the second STAT
+(tb_gls.sv:658-663); a second success-status assertion would be a NEW
+proposed check. "No action beyond the existing document request now."
+Status: RECORDED for the later acceptance-binary preregistration (the
+acceptance binary is held until explicitly enabled per the round-2
+corrections); NOT added to the running correction worker's scope, per the
+advisor's explicit no-further-action note.
