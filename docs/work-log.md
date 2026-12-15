@@ -6248,3 +6248,49 @@ NEW/NOTABLE ITEMS CAPTURED FROM THE LIVE PAGES (feed into G7 docs):
 No rule change vs the 2026-12-14 Notion mirror snapshot. No gate, grant,
 or authorization change. Next unchanged: owner routes human reviewer
 (REQ-026/027); G7 docs may proceed.
+
+
+## 2026-12-15 — G7 documentation production STARTED (scope + in-flight record)
+
+Per the active goal (finish the remaining job; document everything; check
+against updated Jane Street web info — the live recheck completed earlier
+today, work-log 40769b83). The remaining unblocked work is the G7
+documentation package. Existing Nov/Dec-3 drafts (g701-claim-map,
+g701/g705 cutoff checklist, g702/g703/g704 prep drafts) predate the
+physical run, release commit, official precheck, GLS + adjudication, and
+manifest v1.4 — workers update them into review-ready drafts per the G7.01
+card ("update existing working documents rather than inventing a new
+specification").
+
+In flight (4 parallel workers, output -> evidence/G7/g701-release-docs-
+2026-12-15/ + evidence/G7/g704-board-plan-2026-12-15/, DRAFT-FOR-REVIEW,
+no worker commits):
+- g701-readme-arch: release README + architecture/operation reference
+  (merge interfaces.md + operation-config-contract v1.0; nibble contract;
+  host-supplied items; external hardware boundary).
+- g701-verification: verification write-up + consolidated limitations
+  (claim map C1-C11 updated with G6 physical results, official precheck +
+  U9 adoption, GLS status incl. attempt1 T1 FAIL disclosure, Set E,
+  CASE-3 adjudication, SDF limitation, 3-corner STA; REQ-026 review
+  method; AI-use description pointer).
+- g701-tool-guide: tool/example guide (assembler, 15 golden programs,
+  per-protocol UART/SPI/I2C examples, load procedure, expected terminals).
+- g704-board-plan: paper-only board interfaces + silicon bring-up plan
+  (REQ-006/008/020; live-page data points: 24 digital pins, RP2350 60 MHz,
+  3.3V I/O via Pmod, rst_n known state, deselect state-loss + reload,
+  estimated-vs-measured labeling; smallest test precedes full protocols).
+
+Constraints for all: public-safe doc text (no Notion links, local absolute
+paths, emails, private refs in the doc bodies); repo-relative evidence
+pointers only; honest evidence citation with hashes; estimates labeled;
+no gate/status change (G7 cards remain Backlog pending G6.07 human
+review); no publish/push; no board/FPGA/silicon operations.
+
+Tooling note per the goal: chipsim MCP role is complete as authorized
+(project acceptance 6/6 PASS; physical track STOPPED by
+D-20261214-chipsim-physical-stop — no new chipsim physical action without
+authorization). Pi Durable: no applicable job exists for G7 doc production
+and AGENTS.md restricts Pi Durable to explicit owner requests — noted, not
+used. Session advisor (01a2735b-bca1): carries the approval/advice routing
+(re-review accepted; human-review packet presented; awaiting owner
+routing).
