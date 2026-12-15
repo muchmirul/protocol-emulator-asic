@@ -6294,3 +6294,24 @@ and AGENTS.md restricts Pi Durable to explicit owner requests — noted, not
 used. Session advisor (01a2735b-bca1): carries the approval/advice routing
 (re-review accepted; human-review packet presented; awaiting owner
 routing).
+
+
+## 2026-12-15 — Owner-side consolidated ask prepared; advisor session dormant (delivery pending)
+
+- Owner instruction (in-channel): route the owner-side items to the advisor
+  session. Consolidated ask prepared covering: (1) human-reviewer routing
+  (REQ-026/027, packet ready); (2) criterion (b) disposition (options
+  accept-with-disclosure / authorize bounded future work / other — with the
+  new official "strongly recommended, not required" GLS context); (3) the
+  AI-use statement pattern (coordinator drafts from the work record, owner
+  approves/edits); (4) G7.06 submission mechanics (prepare sanitized public
+  package without publishing? publication vehicle/timing? sign-up form
+  optional?).
+- Delivery BLOCKED: session 01a2735b-bca1 dormant (isSessionActive=False,
+  attachedClients=0); sends by id and name both "No sibling matches" — same
+  pattern as 2026-12-14 (resolved then by owner reactivation). Ask text
+  preserved at evidence/tracking/g7-owner-side-asks-2026-12-15/request.md;
+  retry on reachability; message id to be recorded here on delivery.
+- G7 doc workers: g701-arch-cont + g704-board-cont RUNNING (resumes after the
+  two provider deaths; README/tool-guide/verification/limitations already on
+  disk and verified).
