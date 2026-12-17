@@ -7142,3 +7142,13 @@ Owner asks for benchmark.md in the ASIC repo and bridge.md in ChipSim. Map held-
 Created `benchmark.md` (ten criteria; PS/2 execution vs a new blind protocol; T1, CASE-3 and conditional T2–T6) and ChipSim `bridge.md` (d963dee2, only that file). Added context pointer. PS/2 static selection ratification is not execution. Gate failure and unrun results preserved. Session history backfill recorded under ASIC-BENCH-1217-HISTORY.
 
 Checked `chipsim agent help`, `chipsim_workspace_projects`, installed MCP inventory (57 tools) and checkout sources. Installed 1.0.0 differs from local 0.3.0 checkout. No matching D07-v2 workspace handle. Python readback: 28 local link targets exist, all 30 referenced MCP tool names advertised, no NULs; this is not runtime validation. SHA-256: benchmark 49e53a4b44e27abc4a6e2e8e75d1205d322b10b17957bbfbb8c812c437e525c0, bridge d00170f2ae9021460919908231774ea7cf4aff189792f74c2b3159aa8b7c7c6a. No implementation, execution, constants, design, tracker, permission or publication changes. First proposed step: verify exact project binding and inspect retained T1 evidence via MCP.
+
+## 2026-12-17 — ASIC-D07-MCP-START | workspace registration in progress
+
+Owner requests prerequisites before implementing the plans. Register the existing D07-v2 directory in the local ChipSim workspace and check identity, source hashes, exposed targets and retained evidence. No implementation, setup, simulation, probing of simulator binaries, or physical runs.
+
+## 2026-12-17 — ASIC-D07-MCP-VERIFIED | ready for bridge development, not gate replay
+
+Added the existing `js-challenge-d07v2` handle to the local ChipSim workspace only. Reloaded MCP and checked all eight prior handles retained (now nine). Installed help, server 1.0.0 and 57-tool inventory match; project ID and root confirmed. `chipsim_project_preflight` verified 7/7 RTL SHA-256 pins from `evidence/tracking/g607-criterion-b-prep-2026-12-15/runcard-v2-draft.md` at observed revision `3a4ae8882005a457549cc8ba4adfb4b09b5aa3b339257b9e4244cee60e2d583b`.
+
+Read-only workflow plan, saved jobs and 422 artifact listings: simulation targets RTL only, release depends on physical. Eight intermediate netlists differ in size from the final 7,741,254-byte netlist (local SHA-256 rechecked against `evidence/G6/gls-evidence-d07v2-2026-12-14/06-netlist-sdf-identities.md`). T1 verdict and log exist separately under `runs/gls-d07v2-20261214/attempt1/`; no VCD/FST found there. ChipSim `bridge.md` updated at 15381e7. Next: implement read-only binding of actual evidence, not a rebuild. No changes to project design, constants, permissions or submissions. No simulation or implementation performed.

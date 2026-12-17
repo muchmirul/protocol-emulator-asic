@@ -1,5 +1,7 @@
 # Current project context
 
+> **2026-12-17 — D07-v2 MCP registration verified.** Supersedes the missing-handle note below: select `js-challenge-d07v2` (7/7 RTL hashes match). Next for the bridge: bind the existing final netlist and log-only T1 evidence by hash. Neither is listed as a standalone artifact of that project. No simulation or physical run authorized by registration.
+
 > **2026-12-17 — Scoped documentation update.** [Benchmark plan](benchmark.md) and ChipSim `bridge.md` cover the unproven protocol and failed gate tests. PS/2 selection is ratified at the static level only. The final D07-v2 project was not identifiable in the live MCP workspace; first verify project binding and recover the existing failure evidence. No implementation or simulation, no change to the pause or gate dispositions below.
 
 > **2026-12-15 — Owner pause instruction:** the owner directed (in-channel) to
