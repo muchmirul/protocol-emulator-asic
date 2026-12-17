@@ -7152,3 +7152,38 @@ Owner requests prerequisites before implementing the plans. Register the existin
 Added the existing `js-challenge-d07v2` handle to the local ChipSim workspace only. Reloaded MCP and checked all eight prior handles retained (now nine). Installed help, server 1.0.0 and 57-tool inventory match; project ID and root confirmed. `chipsim_project_preflight` verified 7/7 RTL SHA-256 pins from `evidence/tracking/g607-criterion-b-prep-2026-12-15/runcard-v2-draft.md` at observed revision `3a4ae8882005a457549cc8ba4adfb4b09b5aa3b339257b9e4244cee60e2d583b`.
 
 Read-only workflow plan, saved jobs and 422 artifact listings: simulation targets RTL only, release depends on physical. Eight intermediate netlists differ in size from the final 7,741,254-byte netlist (local SHA-256 rechecked against `evidence/G6/gls-evidence-d07v2-2026-12-14/06-netlist-sdf-identities.md`). T1 verdict and log exist separately under `runs/gls-d07v2-20261214/attempt1/`; no VCD/FST found there. ChipSim `bridge.md` updated at 15381e7. Next: implement read-only binding of actual evidence, not a rebuild. No changes to project design, constants, permissions or submissions. No simulation or implementation performed.
+
+
+## 2026-12-17 — ASIC-BENCHIMPL-START | benchmark harness implementation in progress
+
+Owner goal: implement benchmark.md, evaluate the result against Jane Street's
+updated challenge scoring, and explain how benchmark.md and bridge.md help.
+Bridge verified live: installed release switched to 1.0.1-bridge.43d6af2
+(release 1.0.0 retained for rollback); MCP now exposes 60 tools including
+input_bind, inspect_recorded, evidence_bundle. Read-only bridge checks passed:
+inspect_recorded (final netlist 164f1be2... + T1 log), evidence closure for
+verdicts.json and GDS (8bcce75f...dbc36, 40,411,592 B), artifact_read for the
+official precheck results.xml. Implementing benchmark/ harness (cases,
+runner, evaluation) in this repo; static + evidence + evaluate runs only.
+No simulation runs, no RTL/design changes, gate holds unchanged.
+
+## 2026-12-17 — ASIC-BENCHIMPL-RESULT | benchmark harness implemented; 7/7 runnable cases PASS
+
+Implemented `benchmark/` in this repo per `benchmark.md`: `cases.json` (17-case registry:
+criterion mapping J1-J7, evidence level, MCP route, status, authorization text),
+`run_benchmarks.py` (subcommands list/static/evidence/evaluate/run), `README.md`.
+Commands and results: `static` S1-S4 PASS (7/7 RTL hash pins vs runcard; final
+netlist 164f1be2...dd3b matches identity record; all program images fit 16 rows /
+256 B incl. PS/2 A'/B'; acceptance.json == 6 canonical cases). `evidence` E1-E3
+PASS through the ChipSim bridge (read-only): T1 record closure status log-only
+with explicit missing-waveform reason; verdicts.json bridge bytes == repo copy
+(8ba61cb1...), T1 FAIL + NOT-RUN entries confirmed, D07-v2 RTL control 6/6;
+GDS 8bcce75f...dbc36 matches external-artifacts record; precheck results.xml
+10 testcases / 0 failures; 7-binding closure recorded. `evaluate` wrote
+`evidence/benchmark-2026-12-17/REPORT.md` (Jane Street scorecard J1-J7, no
+numeric score per published rules; blocked cases with exact authorization).
+Assumptions/changed constants: none; binding IDs parsed at runtime from the
+ChipSim bridge qualification record. Limitations: no new simulation runs;
+R1/P1/P2/G1/G2/G3 remain BLOCKED; archived protocol results are B17-revision;
+T1 FAIL stands; no SDF-annotated GLS locally. Next: owner decisions on run
+authorizations and publication; Notion sync of this result.

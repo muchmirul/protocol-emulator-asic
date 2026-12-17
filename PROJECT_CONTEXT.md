@@ -2,6 +2,8 @@
 
 > **2026-12-17 — D07-v2 MCP registration verified.** Supersedes the missing-handle note below: select `js-challenge-d07v2` (7/7 RTL hashes match). Next for the bridge: bind the existing final netlist and log-only T1 evidence by hash. Neither is listed as a standalone artifact of that project. No simulation or physical run authorized by registration.
 
+> **2026-12-17 — Benchmark harness implemented (`benchmark/`).** `benchmark.md` is now executable: `cases.json` (17-case registry mapped to Jane Street criteria J1–J7), `run_benchmarks.py` (list/static/evidence/evaluate/run) and `README.md`. Results (2026-12-17): static S1–S4 PASS (7/7 RTL hash pins, final netlist digest, image budget, acceptance set); evidence E1–E3 PASS through the ChipSim bridge (T1 record log-only with explicit missing-waveform reason; verdicts bridge bytes == repo copy, T1 FAIL + NOT-RUN confirmed, D07-v2 RTL control 6/6; GDS + precheck 10/10 closure verified); evaluation in `evidence/benchmark-2026-12-17/REPORT.md` (no numeric score; Jane Street publishes none). Simulation cases R1/P1/P2/G1/G2/G3 remain BLOCKED with exact authorization text; T1 FAIL stands; no RTL/gate/physical changes; holds unchanged.
+
 > **2026-12-17 — Scoped documentation update.** [Benchmark plan](benchmark.md) and ChipSim `bridge.md` cover the unproven protocol and failed gate tests. PS/2 selection is ratified at the static level only. The final D07-v2 project was not identifiable in the live MCP workspace; first verify project binding and recover the existing failure evidence. No implementation or simulation, no change to the pause or gate dispositions below.
 
 > **2026-12-15 — Owner pause instruction:** the owner directed (in-channel) to

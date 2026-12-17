@@ -3640,3 +3640,4 @@ Backfill from saved coordinator log, prior checkpoint 02a544dc. No new action re
 - 2026-12-16 04:19:46, outcome a9ff4919 / notice 77b41b7c: local ASIC Qwen runstate refreshed for documentation checkpoint 02a544dc and C128 final-layout viewer memory created. Viewer used existing image, not simulation. No authorization changes.
 
 Next: separately scoped benchmark and MCP planning only; no design work resumed.
+- 2026-12-17, ASIC-BENCHIMPL-START/RESULT: benchmark harness implemented in-repo (`benchmark/`); bridge live at chipsim 1.0.1-bridge.43d6af2 (release 1.0.0 retained for rollback; 60 tools). static S1-S4 PASS, evidence E1-E3 PASS (read-only bridge verification), evaluate -> evidence/benchmark-2026-12-17/REPORT.md. Simulation cases R1/P1/P2/G1/G2/G3 BLOCKED pending explicit authorization; T1 FAIL stands; no RTL/gate/physical changes; holds unchanged.

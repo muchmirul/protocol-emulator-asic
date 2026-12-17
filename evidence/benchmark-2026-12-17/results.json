@@ -1,0 +1,201 @@
+{
+  "date": "2026-12-17",
+  "target": {
+    "top": "tt_um_g3_c128_256",
+    "revision": "D07-v2",
+    "project_handle": "js-challenge-d07v2",
+    "project_root": "/home/dev/chipsim-projects/js-challenge-d07v2",
+    "clock_hz": 20000000,
+    "image_rows_max": 16,
+    "image_bytes_max": 256
+  },
+  "results": [
+    {
+      "case": "E1",
+      "status": "PASS",
+      "detail": {
+        "netlist": {
+          "sha256": "164f1be251c3836f6afb3998b87e59cf8a16250ae810f8966e216c764173dd3b",
+          "bytes": 7741254
+        },
+        "log": {
+          "sha256": "c9ebcd5da69fa1c5ec61ae15cf5b7b56adf9f7d43c04847b1db0702c821ef000",
+          "bytes": 1904
+        },
+        "repo_log_sha_match": true,
+        "status": "log-only",
+        "trace": {
+          "available": false,
+          "reason": "No archived waveform was provided"
+        }
+      }
+    },
+    {
+      "case": "E2",
+      "status": "PASS",
+      "detail": {
+        "bridge_sha": "8ba61cb1b8bce7c6b2fdd64a329b99f16d1e3e42ed567c21a958452b77e870e4",
+        "repo_copy_match": true,
+        "t1_verdict": "FAIL",
+        "rtl_control_verdict": "PASS",
+        "not_run_keys": [
+          "T2_T3_T4_remaining_gls",
+          "T6_family_gls",
+          "SDF_subset"
+        ],
+        "test_count": 8
+      }
+    },
+    {
+      "case": "E3",
+      "status": "PASS",
+      "detail": {
+        "gds_bound": {
+          "sha256": "8bcce75fba820198cdd5666c6ea3cea9c7ccee6901e0e93a2fa6f571567dbc36",
+          "bytes": 40411592
+        },
+        "gds_expected": "8bcce75fba820198cdd5666c6ea3cea9c7ccee6901e0e93a2fa6f571567dbc36",
+        "precheck_testcases": 10,
+        "precheck_failures": 0,
+        "closure": {
+          "final/metrics.json": {
+            "sha256": "a16ffd872011cb5a906b115bc76337188fdc41ba9610d26e569f7a3b32c11402",
+            "bytes": 10059
+          },
+          "reports/sta/12-openroad-staprepnr/summary.rpt": {
+            "sha256": "c4316c93e563ce6a1f7954ccff8f6b95262997f17cc11862952b5bab8cef485d",
+            "bytes": 2778
+          },
+          "62-magic-drc/magic-drc.log": {
+            "sha256": "4e79fc42e7453763f2b859da40901c9e2269751d803f7ac3b3a716301021f950",
+            "bytes": 4430
+          },
+          "66-netgen-lvs/netgen-lvs.log": {
+            "sha256": "5bd1e4252f09188f23ebeb9a1580419ed0e5275d5ab011ceceecf4560e17d7b0",
+            "bytes": 54781
+          },
+          "72-misc-reportmanufacturability/manufacturability.rpt": {
+            "sha256": "038bd8e28c459644f9838180d7a82ccd04cac768605e2348af10b43fa259cf29",
+            "bytes": 58
+          },
+          "02-not-run-cases.md": {
+            "sha256": "4617e497a37300dcf879affa6111e151ed5eb892912b2413ab97a05babced2fc",
+            "bytes": 2895
+          },
+          "attempt2/precheck.log": {
+            "sha256": "e68990de654d259873848189b102177c429528a53e71a8a177c18659efbc3a49",
+            "bytes": 69209
+          }
+        }
+      }
+    },
+    {
+      "case": "S1",
+      "status": "PASS",
+      "detail": {
+        "files": 7,
+        "all_match": true,
+        "pins": {
+          "tt_um_g3_c128_256.v": {
+            "expected": "d205a9e07bcdcb10cbcb5b8ca8a1858bf57e0c98105be934d1c06a2e6b26a751",
+            "actual": "d205a9e07bcdcb10cbcb5b8ca8a1858bf57e0c98105be934d1c06a2e6b26a751",
+            "match": true
+          },
+          "g303_nibble_host.sv": {
+            "expected": "89adb9de0a4b06205a419a6d18447e4efdb6a177172aeb5e2734e851bc2335cf",
+            "actual": "89adb9de0a4b06205a419a6d18447e4efdb6a177172aeb5e2734e851bc2335cf",
+            "match": true
+          },
+          "g2_c128.sv": {
+            "expected": "c36a5bef01152c15c50bd116f77ddfa8391d310d7489f4782758a610006d7d79",
+            "actual": "c36a5bef01152c15c50bd116f77ddfa8391d310d7489f4782758a610006d7d79",
+            "match": true
+          },
+          "g2_record_fetch.sv": {
+            "expected": "b06f115ea22895b3866c1ac9104e7158f7fcb5a288d924b05df04a94c5512cc7",
+            "actual": "b06f115ea22895b3866c1ac9104e7158f7fcb5a288d924b05df04a94c5512cc7",
+            "match": true
+          },
+          "g2_ac_scalar_decode.sv": {
+            "expected": "a7c3c95166c83d1dea9d067e2cadf1fdf7cc4369b8b5f895196ae9c62394b7e4",
+            "actual": "a7c3c95166c83d1dea9d067e2cadf1fdf7cc4369b8b5f895196ae9c62394b7e4",
+            "match": true
+          },
+          "g2_ac_serial_payload.sv": {
+            "expected": "647f631c7a39e278e787f81fd95ab49093946767b72924be250293c6135acf84",
+            "actual": "647f631c7a39e278e787f81fd95ab49093946767b72924be250293c6135acf84",
+            "match": true
+          },
+          "g2_ac_pins.sv": {
+            "expected": "00c2aee19a1d8e23af1893825e36dc217cda977d7ff1d99c5d750587029d19f4",
+            "actual": "00c2aee19a1d8e23af1893825e36dc217cda977d7ff1d99c5d750587029d19f4",
+            "match": true
+          }
+        }
+      }
+    },
+    {
+      "case": "S2",
+      "status": "PASS",
+      "detail": {
+        "expected": "164f1be251c3836f6afb3998b87e59cf8a16250ae810f8966e216c764173dd3b",
+        "actual": "164f1be251c3836f6afb3998b87e59cf8a16250ae810f8966e216c764173dd3b",
+        "bytes": 7741254
+      }
+    },
+    {
+      "case": "S3",
+      "status": "PASS",
+      "detail": {
+        "limit_rows": 16,
+        "limit_bytes": 256,
+        "images": {
+          "uart-tx": {
+            "rows": 8,
+            "bytes": 128
+          },
+          "spi0": {
+            "rows": 6,
+            "bytes": 96
+          },
+          "i2c-100k": {
+            "rows": 14,
+            "bytes": 224
+          },
+          "ps2_a16": {
+            "rows": 16,
+            "bytes": 256,
+            "source": "prog_a2c_dev2host.json"
+          },
+          "ps2_b14": {
+            "rows": 14,
+            "bytes": 224,
+            "source": "prog_b3c_host2dev.json"
+          }
+        }
+      }
+    },
+    {
+      "case": "S4",
+      "status": "PASS",
+      "detail": {
+        "declared": [
+          "reset_idle_contract",
+          "framed_crc_reject",
+          "load_arm_run_tx",
+          "stop_returns_ready",
+          "limit_expiry_fault",
+          "reinit_after_reset"
+        ],
+        "canonical": [
+          "reset_idle_contract",
+          "framed_crc_reject",
+          "load_arm_run_tx",
+          "stop_returns_ready",
+          "limit_expiry_fault",
+          "reinit_after_reset"
+        ]
+      }
+    }
+  ]
+}

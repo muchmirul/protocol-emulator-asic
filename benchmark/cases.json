@@ -1,0 +1,250 @@
+{
+  "version": 1,
+  "generated": "2026-12-17",
+  "target": {
+    "top": "tt_um_g3_c128_256",
+    "revision": "D07-v2",
+    "project_handle": "js-challenge-d07v2",
+    "project_root": "/home/dev/chipsim-projects/js-challenge-d07v2",
+    "clock_hz": 20000000,
+    "image_rows_max": 16,
+    "image_bytes_max": 256
+  },
+  "transport": {
+    "cli": "chipsim workbench <tool> --project <project_root> --input <json>",
+    "mcp": "chipsim MCP connection, same tool inventory (chipsim_<tool>)",
+    "note": "The CLI and MCP expose the same managed workbench tools; every call used here has an MCP equivalent. No raw simulator invocations."
+  },
+  "janes_street_criteria": [
+    {
+      "id": "J1",
+      "name": "flexibility",
+      "text": "Flexibility is the main thing: can the chip be reprogrammed to support protocols it wasn't designed for?"
+    },
+    {
+      "id": "J2",
+      "name": "protocols",
+      "text": "Which protocols you demonstrate."
+    },
+    {
+      "id": "J3",
+      "name": "uniqueness",
+      "text": "Anything unique your architecture makes possible."
+    },
+    {
+      "id": "J4",
+      "name": "design_verification",
+      "text": "How you designed and verified it."
+    },
+    {
+      "id": "J5",
+      "name": "writeup",
+      "text": "We'll also weigh your write-up heavily, how easy it is to read."
+    },
+    {
+      "id": "J6",
+      "name": "submission",
+      "text": "Public repository with RTL, tests, passing GDS/precheck; architecture/ISA docs; assembler/toolchain with examples; verification write-up."
+    },
+    {
+      "id": "J7",
+      "name": "signoff",
+      "text": "Clean Tiny Tapeout flow and precheck; gate-level simulation strongly recommended."
+    }
+  ],
+  "cases": [
+    {
+      "id": "S1",
+      "name": "rtl_hash_pins",
+      "criterion": "J4",
+      "level": "static",
+      "route": "local",
+      "status": "runnable",
+      "notes": "7 RTL files vs runcard-v2-draft pins"
+    },
+    {
+      "id": "S2",
+      "name": "final_netlist_digest",
+      "criterion": "J4",
+      "level": "static",
+      "route": "local",
+      "status": "runnable",
+      "notes": "physical netlist vs 06-netlist-sdf-identities.md"
+    },
+    {
+      "id": "S3",
+      "name": "image_budget",
+      "criterion": "J1",
+      "level": "static",
+      "route": "local",
+      "status": "runnable",
+      "notes": "G3 goldens + PS/2 A'/B' rows<=16 bytes<=256"
+    },
+    {
+      "id": "S4",
+      "name": "acceptance_case_set",
+      "criterion": "J4",
+      "level": "static",
+      "route": "local",
+      "status": "runnable",
+      "notes": "acceptance.json == 6 canonical cases"
+    },
+    {
+      "id": "E1",
+      "name": "t1_record_binding",
+      "criterion": "J7",
+      "level": "evidence",
+      "route": "inspect_recorded",
+      "status": "runnable",
+      "notes": "netlist+T1 log closure; log-only reason"
+    },
+    {
+      "id": "E2",
+      "name": "verdicts_content",
+      "criterion": "J7",
+      "level": "evidence",
+      "route": "artifact_read",
+      "status": "runnable",
+      "notes": "bridge bytes == repo verdicts.json; T1 FAIL + 5 NOT-RUN"
+    },
+    {
+      "id": "E3",
+      "name": "physical_bindings",
+      "criterion": "J6",
+      "level": "evidence",
+      "route": "evidence+artifact_read",
+      "status": "runnable",
+      "notes": "GDS vs external-artifacts; precheck 10/10; closure set"
+    },
+    {
+      "id": "R1",
+      "name": "rtl_acceptance_rerun",
+      "criterion": "J4",
+      "level": "rtl",
+      "route": "simulation target",
+      "status": "blocked",
+      "authorization": "Owner run grant for the exact scope (benchmark.md 'Before any future execution'). Existing TB; historical RTL 6/6.",
+      "blocked_reason": "No simulation authorization; gate holds unchanged."
+    },
+    {
+      "id": "P1",
+      "name": "ps2_execution",
+      "criterion": "J1",
+      "level": "rtl+gate",
+      "route": "protocol.rtl / gate.replay",
+      "status": "blocked",
+      "authorization": "Separate grant; PS/2 peers/vectors need project-specific qualification (bridge qualification record).",
+      "blocked_reason": "Peers unqualified; no grant."
+    },
+    {
+      "id": "P2",
+      "name": "blind_protocol",
+      "criterion": "J1",
+      "level": "rtl+gate",
+      "route": "protocol.heldout",
+      "status": "blocked",
+      "authorization": "Independent reviewer selects+seals protocol; evaluator access contract; grant.",
+      "blocked_reason": "No sealed selection exists."
+    },
+    {
+      "id": "G1",
+      "name": "reset_diagnostics",
+      "criterion": "J7",
+      "level": "gate",
+      "route": "gate.reset",
+      "status": "blocked",
+      "authorization": "Separate grant for reset-variant study; T1 FAIL stands and is excluded from CASE-3.",
+      "blocked_reason": "No grant; T1 FAIL preserved."
+    },
+    {
+      "id": "G2",
+      "name": "case3_collision",
+      "criterion": "J7",
+      "level": "gate",
+      "route": "gate.case3",
+      "status": "blocked",
+      "authorization": "New prospective decision; the one-shot CASE-3 grant is spent (D-20261215-case3-verdict-adjudication).",
+      "blocked_reason": "Grant spent; verdict INCONCLUSIVE."
+    },
+    {
+      "id": "G3",
+      "name": "t2_t6_gate",
+      "criterion": "J7",
+      "level": "gate",
+      "route": "gate.acceptance",
+      "status": "blocked",
+      "authorization": "Accepted CASE-3 evidence + explicit enablement; T2-T6 are HOLD.",
+      "blocked_reason": "HOLD; NOT RUN."
+    },
+    {
+      "id": "A1",
+      "name": "uart_suite",
+      "criterion": "J2",
+      "level": "rtl-archived",
+      "route": "cite",
+      "status": "archived",
+      "evidence": "evidence/G4/g401-uart-2026-11-16/report.md",
+      "notes": "10/10, 115200-equivalent MSB-first"
+    },
+    {
+      "id": "A2",
+      "name": "spi_suite",
+      "criterion": "J2",
+      "level": "rtl-archived",
+      "route": "cite",
+      "evidence": "evidence/G4/g402-spi-2026-11-16/report.md",
+      "notes": "8/8, modes 0-3, 1 MHz full-duplex",
+      "status": "archived"
+    },
+    {
+      "id": "A3",
+      "name": "i2c_suite",
+      "criterion": "J2",
+      "level": "rtl-archived",
+      "route": "cite",
+      "evidence": "evidence/G4/g403-i2c-2026-11-17/report.md",
+      "notes": "10/10, 100/400 kHz",
+      "status": "archived"
+    },
+    {
+      "id": "A4",
+      "name": "switching_safety",
+      "criterion": "J1",
+      "level": "rtl-archived",
+      "route": "cite",
+      "evidence": "evidence/G4/g404-switching-2026-11-17/report.md",
+      "notes": "B17 6/6; G5.04 loader/STOP 12/12",
+      "status": "archived"
+    },
+    {
+      "id": "A5",
+      "name": "budget_closure",
+      "criterion": "J1",
+      "level": "rtl-archived",
+      "route": "cite",
+      "evidence": "evidence/G4/g405-budgets-2026-11-17/reconciliation.md",
+      "notes": "15/15 programs EXACT",
+      "status": "archived"
+    },
+    {
+      "id": "A6",
+      "name": "heldout_record",
+      "criterion": "J2",
+      "level": "archived",
+      "route": "cite",
+      "evidence": "evidence/G7/g701-release-docs-2026-12-15/VERIFICATION.md",
+      "notes": "C10 qualified-negative disclosure",
+      "status": "archived"
+    },
+    {
+      "id": "B1",
+      "name": "board_bringup",
+      "criterion": "J7",
+      "level": "board",
+      "route": "board.capture",
+      "status": "na",
+      "notes": "Not fabricated; no silicon result exists."
+    }
+  ],
+  "bindings_note": "Binding IDs parsed from /home/dev/chipsim-1.0/bridge-qualification.md at runtime; expected digests parsed from repo records."
+}
