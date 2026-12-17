@@ -7187,3 +7187,25 @@ ChipSim bridge qualification record. Limitations: no new simulation runs;
 R1/P1/P2/G1/G2/G3 remain BLOCKED; archived protocol results are B17-revision;
 T1 FAIL stands; no SDF-annotated GLS locally. Next: owner decisions on run
 authorizations and publication; Notion sync of this result.
+
+
+## 2026-12-17 — ASIC-FINALIZE-RESULT | final verification on current ChipSim + finalization record
+
+Owner instruction: "using the current chipsim newest version do a verification
+and finalizing the janestreet challenge." ChipSim version check: installed
+release 1.0.1-bridge.43d6af2 is the tip of codex/chipsim-1.0 (local and
+origin/codex/chipsim-1.0), packed from commit 43d6af2; worktree has no
+uncommitted code changes (only the untracked bridge-qualification record). MCP
+exposes 60 managed tools incl. input_bind / inspect_recorded / evidence_bundle.
+Re-ran the full benchmark harness against this build: static S1-S4 PASS,
+evidence E1-E3 PASS (7/7). Re-run produced byte-identical results.json and
+REPORT.md (git diff clean) -> verification is reproducible. Key digests
+reconfirmed: netlist 164f1be2...dd3b, verdicts 8ba61cb1..., GDS
+8bcce75f...dbc36, precheck 10/0. Finalization capstone written to
+docs/finalization-status-2026-12-17.md. Remaining gates are owner/process only:
+human release review REQ-026/027 (reviewer unassigned), entrant AI-use statement
+([OWNER-FILL]), official submission form (not yet posted, G7.05), optional
+simulation runs R1/P1/P2/G1/G2/G3 (BLOCKED pending explicit authorization), and
+disclosed limitations (T1 GLS FAIL stands, CASE-3 inconclusive, T2-T6 HOLD, no
+SDF-annotated GLS locally). No new simulation runs; no RTL/gate/physical
+changes; holds unchanged.
