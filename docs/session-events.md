@@ -3630,3 +3630,13 @@ execution; official submission form not yet posted — G7.05 monitoring;
 deadline 2027-01-18 23:59 AoE). Source: saved session log; event
 timestamps UTC. Records/harness-only; Notion Progression index receives
 the matching event report.
+
+## 2026-12-17 — ASIC-BENCH-1217-HISTORY | observed automatic events (UTC)
+
+Backfill from saved coordinator log, prior checkpoint 02a544dc. No new action requested by these events.
+
+- 2026-12-15 11:55:47, outcome 003fec1c / notice e1e1e15c: local low-noise wake prompt tightened. Owner pause still governs.
+- 2026-12-16 04:18:50, compaction 6e1325f0-a060-487b-aab9-501a2c075aee: 197144 tokens before; no files read or modified by compaction. Retained documentation/handoff state. Clarification to the journey-audit entry: documentation-only goal 38365795 subsequently completed, not the competition submission.
+- 2026-12-16 04:19:46, outcome a9ff4919 / notice 77b41b7c: local ASIC Qwen runstate refreshed for documentation checkpoint 02a544dc and C128 final-layout viewer memory created. Viewer used existing image, not simulation. No authorization changes.
+
+Next: separately scoped benchmark and MCP planning only; no design work resumed.

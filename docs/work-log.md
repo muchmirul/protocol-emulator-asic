@@ -7132,3 +7132,13 @@ updated on repo.
 **Limits:** this is records/documentation work only; no gate, grant, RTL,
 freeze, push, publication, submission, or physical run changed. The goal was
 NOT marked complete — submission is not owner-verified.
+
+## 2026-12-17 — ASIC-BENCH-1217-START | documentation in progress
+
+Owner asks for benchmark.md in the ASIC repo and bridge.md in ChipSim. Map held-out protocol and gate-level failures to test criteria and MCP coverage, preserving the other benchmarks. Inspect saved evidence and read-only MCP inventory. No implementation, new runs, publication, or changes to approvals or design constants. Earlier automatic events recorded under ASIC-BENCH-1217-HISTORY in the session journal.
+
+## 2026-12-17 — ASIC-BENCH-1217-PLANS | documentation delivered
+
+Created `benchmark.md` (ten criteria; PS/2 execution vs a new blind protocol; T1, CASE-3 and conditional T2–T6) and ChipSim `bridge.md` (d963dee2, only that file). Added context pointer. PS/2 static selection ratification is not execution. Gate failure and unrun results preserved. Session history backfill recorded under ASIC-BENCH-1217-HISTORY.
+
+Checked `chipsim agent help`, `chipsim_workspace_projects`, installed MCP inventory (57 tools) and checkout sources. Installed 1.0.0 differs from local 0.3.0 checkout. No matching D07-v2 workspace handle. Python readback: 28 local link targets exist, all 30 referenced MCP tool names advertised, no NULs; this is not runtime validation. SHA-256: benchmark 49e53a4b44e27abc4a6e2e8e75d1205d322b10b17957bbfbb8c812c437e525c0, bridge d00170f2ae9021460919908231774ea7cf4aff189792f74c2b3159aa8b7c7c6a. No implementation, execution, constants, design, tracker, permission or publication changes. First proposed step: verify exact project binding and inspect retained T1 evidence via MCP.
